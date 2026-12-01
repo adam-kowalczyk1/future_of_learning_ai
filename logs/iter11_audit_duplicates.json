@@ -1,0 +1,31 @@
+{
+ "corpus": "data/corpus.bin",
+ "windows": 6400,
+ "udzial_okien_z_powtorzeniem_16B": 0.9553,
+ "udzial_fragmentow_powtorzonych_16B": 0.4549,
+ "udzial_okien_z_powtorzeniem_32B": 0.3088,
+ "udzial_fragmentow_powtorzonych_32B": 0.1464,
+ "udzial_okien_z_powtorzeniem_64B": 0.0947,
+ "udzial_fragmentow_powtorzonych_64B": 0.0698,
+ "okna_nowe": 4424,
+ "okna_z_powtorzeniem": 1976,
+ "bpb_wszystkie": {
+  "n": 6400,
+  "fp96": 2.0409,
+  "ng16": 1.6636,
+  "zysk": 0.3773
+ },
+ "bpb_nowe": {
+  "n": 4424,
+  "fp96": 2.0768,
+  "ng16": 1.7566,
+  "zysk": 0.3203
+ },
+ "bpb_z_powtorzeniem": {
+  "n": 1976,
+  "fp96": 1.9604,
+  "ng16": 1.4555,
+  "zysk": 0.5049
+ },
+ "udzial_zysku_na_nowych": 0.849
+}

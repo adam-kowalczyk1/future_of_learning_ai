@@ -38,6 +38,14 @@ def chunk_hashes(x: np.ndarray, L: int) -> np.ndarray:
     return h
 
 
+def rows_hash(Wc: np.ndarray) -> np.ndarray:
+    """Ten sam hasz co chunk_hashes, liczony dla każdego wiersza (fragment o długości Wc.shape[1])."""
+    h = np.zeros(len(Wc), dtype=np.uint64)
+    for m in range(Wc.shape[1]):
+        h = h * P + Wc[:, m].astype(np.uint64) + np.uint64(1)
+    return h
+
+
 C = load_corpus(a.corpus, (2, 3, 4, 6), 16, device=a.device)
 data = C.full.cpu().numpy()
 train = data[: C.split]
@@ -47,8 +55,7 @@ out = {"corpus": a.corpus, "windows": VAL_WINDOWS}
 for L in (16, 32, 64):
     seen = np.unique(chunk_hashes(train, L))
     starts = np.arange(0, VAL_CTX - L + 1, L)
-    hw = np.stack([chunk_hashes(W[:, s : s + L].reshape(-1), L)[:: L] for s in starts], 1) if False else \
-        np.stack([np.array([chunk_hashes(row[s : s + L], L)[0] for row in W]) for s in starts], 1)
+    hw = np.stack([rows_hash(W[:, s : s + L]) for s in starts], 1)
     hit = seen[np.minimum(np.searchsorted(seen, hw), len(seen) - 1)] == hw  # (okna, fragmenty)
     out[f"udzial_okien_z_powtorzeniem_{L}B"] = round(float(hit.any(1).mean()), 4)
     out[f"udzial_fragmentow_powtorzonych_{L}B"] = round(float(hit.mean()), 4)

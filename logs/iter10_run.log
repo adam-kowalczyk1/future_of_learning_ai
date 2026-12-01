@@ -16,3 +16,13 @@ clA_ng_s0 step 1000 tok 8.2M t 113s val_bpb 1.7512
 clA_ng_s0 step 1250 tok 10.2M t 136s val_bpb 1.7160
 clA_ng_s0 step 1500 tok 12.3M t 158s val_bpb 1.6855
 clA_ng_s0 step 1750 tok 14.3M t 181s val_bpb 1.6708
+clA_ng_s0 step 2000 tok 16.4M t 204s val_bpb 1.6636
+WYNIK {"name": "clA_ng_s0", "n_mat": 442368, "n_other": 25228512, "mbytes": 51.342, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.6636}
+clB_fp_uni_s0 step 0 tok 0.0M t 0s val_bpb 2.9022
+clB_fp_uni_s0 step 250 tok 2.0M t 19s val_bpb 2.1758
+clB_fp_uni_s0 step 500 tok 4.1M t 38s val_bpb 2.0657
+clB_fp_uni_s0 step 750 tok 6.1M t 61s val_bpb 1.9819
+clB_fp_uni_s0 step 1000 tok 8.2M t 79s val_bpb 1.9508
+clB_fp_uni_s0 drugi korpus (data/corpus.bin): val_bpb przed 2.0409 po 2.4189
+WYNIK {"name": "clB_fp_uni_s0", "n_mat": 442368, "n_other": 62304, "mbytes": 1.009, "steps": 1000, "tokens": 8192000, "final_val_bpb": 1.9508}
+clB_fp_low_s0 step 0 tok 0.0M t 0s val_bpb 2.9022

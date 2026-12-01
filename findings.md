@@ -293,6 +293,61 @@ Następne pytanie: czy przewaga nad PID przetrwa nieidealności taniego serwa �
   Stribecka, enkoder 12-bit i prędkość liczoną z różnicy pozycji? → Iteracja 9.
 ```
 
+```text
+Iteracja: 8 | Domena: LLM | Sprzęt: M1 Max MPS (kod sprzed migracji: experiments/lm_bench.py)
+Oś przełomu & Mechanizm: niskobitowa pamięć — tablice n-gramów z Iteracji 6 kwantyzowane PO treningu, na wiersz:
+  16-bitowa skala dopasowana do błędu × jednolita siatka 2^b poziomów (b = 1: znak × średnia |w|). Bez dotrenowania.
+Kotwica problemu & Odrzucone ukryte założenie: że pamięć adresowana kontekstem potrzebuje 16 bitów na liczbę;
+  jedyny koszt Iteracji 6 to pamięć (51×), więc tu atakowany jest wprost.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): FLOPs i tokeny jak fp96 (5,56×10^13; 16,4 M).
+  val bpb / pamięć całego modelu [VERIFIED, logs/ng1{4,6,8}q_s0.json; seed 0]:
+      wiersze   FP16             8 bit           4 bit           3 bit           2 bit           1 bit
+      4×2^14    1,7129 / 13,6    1,7129 / 7,43   1,7139 / 4,29   1,7163 / 3,50   1,7283 / 2,71   1,8160 / 1,93 MB
+      4×2^16    1,6636 / 51,3    1,6636 / 26,7   1,6637 / 14,1   1,6666 / 11,0   1,6773 / 7,83   1,7581 / 4,68 MB
+      4×2^18    1,6387 / 202     1,6387 / 104    1,6395 / 53,4   1,6420 / 40,9   1,6528 / 28,3   1,7303 / 15,7 MB
+  Odniesienia: fp96 2,0366 (1,0 MB); fp240 1,6619 (5,84 MB, 5,43× FLOPs); tablice 4×2^12 FP16: 1,8025 (4,16 MB).
+  Granica pamięć–jakość: 1 bit nigdy nie leży na granicy; 2–4 bity tak. Przy ~4,2 MB: 2^14 @ 4 bit = 1,7139
+  wobec 2^12 @ FP16 = 1,8025 (−0,089 bpb przy tej samej pamięci).
+Artefakty Inżynieryjne & Testy (Full Dev): kwantyzacja przeniesiona do src/learning/quant.py; tests/test_lm.py
+  (błąd maleje z liczbą bitów) i złoty test 60 kroków (4,7119 / 4,7147 po 2 / 1 bicie) przechodzą.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 1cd3932 [VERIFIED]; arXiv 2610.31646: 4 bity
+  zachowują >99% zysku, 2 bity z 4× wierszami dają 122–126% zysku przy ~47% mniejszej pamięci [REPORTED].
+Test Zabójczy (Killer Test) & Audyt Red-Team: kontrola powtarzalności: bieg przed kwantyzacją = 1,6636 (jak ng16_s0).
+  H8a (4 bity zachowują ≥95% zysku): zachowane 99,97% (1,6637 vs 1,6636) → TAK.
+  H8b (2^18 @ 2 bit lepsze od 2^16 @ FP16 o więcej niż 2σ = 0,017): 1,6528 vs 1,6636, różnica 0,0108 → NIE.
+  Audyt: jeden seed; „reinwestycja” przy dużej pamięci daje 102,9% zysku, nie 122–126% z literatury.
+Werdykt: NIEROZSTRZYGNIĘTE  (Decyzja pętli: KEEP dla kwantyzacji 4-bit jako domyślnej; CAUTION dla „więcej wierszy
+  przy mniejszej liczbie bitów”)
+  Wniosek praktyczny: koszt pamięci Iteracji 6 spada z 51× do 14× bez straty jakości (4 bity), a konfiguracja
+  4×2^14 @ 4 bit daje 1,7139 przy 4,29 MB i FLOPs modelu bazowego.
+Następne pytanie: czy tablice 2-bitowe odzyskują stratę po krótkim dotrenowaniu (literatura: <5% treningu)?
+```
+
+```text
+Iteracja: 11 | Domena: LLM | Sprzęt: M1 Max MPS/CPU — audyt Red-Team potwierdzonej Iteracji 6 (protokół v2)
+Oś przełomu & Mechanizm: bez nowego mechanizmu; wroga kontrola twierdzenia „tablice n-gramów dają 1,666 bpb
+  przy FLOPs modelu bazowego”.
+Kotwica problemu & Odrzucone ukryte założenie: że podział korpusu 95/5 po bajtach daje czystą walidację.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość):
+  - Powtórzenia train/val [VERIFIED, logs/iter11_audit_duplicates.json]: 30,9% okien walidacyjnych zawiera
+    dosłowny 32-bajtowy fragment zbioru treningowego (14,6% fragmentów); dla 64 B: 9,5% okien; dla 16 B: 95,5%.
+  - Zysk osobno [VERIFIED, wagi seed 0 z fazy A Iteracji 10; odtwarzają 2,0409 i 1,6636]:
+      wszystkie okna (6400):     fp96 2,0409   z tablicami 1,6636   zysk 0,3773
+      okna nowe (4424):          fp96 2,0768   z tablicami 1,7566   zysk 0,3203  (84,9% zysku ogólnego)
+      okna z powtórzeniem (1976): fp96 1,9604  z tablicami 1,4555   zysk 0,5049
+Artefakty Inżynieryjne & Testy (Full Dev): scripts/audit_lm_duplicates.py; migracja całego kodu do src/
+  (commit 6d90727): 24 testy szybkie + 2 wolne przechodzą, w tym testy wycieku (indeks n-gramu nie zależy od
+  bajtów przyszłych; maska okna) i złote regresje (LM 4,7328 / 4,7102; PID-oracle 0,1391; model świata 0,1069).
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie a6c3add [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  A1 (zysk na oknach nowych ≥ 50% zysku ogólnego, ≥ 200 okien): 84,9% na 4424 oknach → twierdzenie UTRZYMANE.
+  A2 (trzeci seed, pełna separacja): w toku (logs/iter11_run.log).
+  Zarzut wycieku celu przez indeks n-gramu: oddalony testami jednostkowymi.
+  Liczby zgodne z surowymi logami: średnia po oknach = 2,0409 / 1,6636, jak w logach treningu.
+Werdykt: (po A2)
+Następne pytanie: (po A2)
+```
+
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
 ### 2.1 LLM od zera: algorytmika i dane — `llm_algorytmika_dane.md`

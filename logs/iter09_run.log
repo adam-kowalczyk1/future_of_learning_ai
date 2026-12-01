@@ -16,3 +16,5 @@ PID-50 seed 4: J,J_konc=(0.1712, 0.0533)
   WM seed 21 po 50 epizodach: J=0.1137 J_konc=0.0038 model_mse=0.1853
   WM seed 22 po 10 epizodach: J=0.1207 J_konc=0.0146 model_mse=0.2366
   WM seed 22 po 20 epizodach: J=0.1158 J_konc=0.0087 model_mse=0.2084
+  WM seed 22 po 30 epizodach: J=0.1139 J_konc=0.0069 model_mse=0.1837
+  WM seed 22 po 40 epizodach: J=0.1121 J_konc=0.0049 model_mse=0.1972
