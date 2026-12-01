@@ -576,6 +576,37 @@ Następne pytanie: czy po poprawce (komendy bezwzględne w modelu, polityka star
   nie szkodzi, a najlepiej pomaga? → Iteracja 17b.
 ```
 
+```text
+Iteracja: 16 | Domena: LLM | Sprzęt: M1 Max MPS (src/, scripts/lm.py)
+Oś przełomu & Mechanizm: bez nowego mechanizmu — test trwałości zysku tablic n-gramów przy 2,5× dłuższym treningu
+  na enwik8 (5000 kroków = 41 M tokenów, 43% jednego przejścia), 3 seedy na wariant.
+Kotwica problemu & Odrzucone ukryte założenie: że zysk z Iteracji 6 i 13 to trwała przewaga, a nie tylko szybszy
+  start, który gęsty model z czasem odrabia.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): FLOPs treningu 1,39×10^14 w obu wariantach;
+  pamięć pracy 4,0 GiB + 3,4 GiB MPS; czas biegu 340–430 s [VERIFIED, logs/e8L_*.json]:
+      po 5000 kroków          val bpb (3 seedy)            na oknach nowych
+      fp96                    2,1322 / 2,1301 / 2,1021     2,2141 / 2,2134 / 2,1846
+      fp96 + tablice          1,8779 / 1,8774 / 1,8794     1,9599 / 1,9595 / 1,9611
+      fp96 + tablice, 4 bity  1,8786 / 1,8786 / 1,8809
+  Zysk w funkcji kroków (średnia seedów, ten sam bieg): 0,87 (500) → 0,56 (1000) → 0,36 (2000) → 0,29 (3000) →
+  0,26 (4000) → 0,243 (5000). Na oknach nowych 0,244.
+  Dane: fp96 w 5000 kroków (41 M tokenów) nie dochodzi do poziomu, który model z tablicami ma po 2000 kroków
+  (2,0025 po 16,4 M tokenów), więc oszczędność tokenów do tego poziomu jest większa niż 2,5× [INFERRED].
+Artefakty Inżynieryjne & Testy (Full Dev): scripts/run_iter16.sh; bez zmian w src/; 38 testów szybkich przechodzi.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 6c2f689 [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H16a (pełna separacja 3 vs 3 seedy po 5000 kroków): 1,8794 < 2,1021 → TAK.
+  H16b (zysk ≥ 50% zysku z 2000 kroków, próg 0,2258): 0,2432 = 53,9% → TAK, ale blisko progu.
+  Audyt: liczby z plików JSON; 3 seedy; wynik na oknach nowych zgodny z ogólnym. Zysk maleje monotonicznie
+  z długością treningu i jeszcze się nie ustabilizował — z tych danych nie wynika, jaki będzie przy zbieżności.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP / PROCEED WITH CAUTION)
+  Przewaga jest realna w zakresie budżetów dostępnych na M1 Max, ale kurczy się z treningiem (0,45 → 0,24 przy
+  2,5× dłuższym biegu). To argument PRZECIW eskalacji na większe GPU, dopóki nie wiadomo, czy zysk zostaje
+  przy większym modelu.
+Następne pytanie: czy tablice dają zysk także modelowi 6× większemu (d = 240), który część tej pojemności ma już
+  w wagach? → Iteracja 18.
+```
+
 ## 1b. Pętla Zewnętrzna nr 2 (po Iteracjach 6–14) — 2026-12-01 21:35
 
 **Co dało realny zysk, a co było iluzją**

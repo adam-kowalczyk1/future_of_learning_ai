@@ -340,3 +340,17 @@ Kryteria:
 - Raportowane dodatkowo: PID strojony w modelu świata (z poprawionym modelem) i krzywa po 10..50 epizodach.
 
 Oczekiwanie zapisane przed pomiarem [HYPOTHESIS]: regulator serwa z limitem momentu działa już prawie optymalnie czasowo (rozpędzanie na limicie, hamowanie PD), więc realistyczny wynik to N1 bez N2.
+
+## Iteracja 18 — LLM — czy tablice n-gramów pomagają większemu modelowi (d = 240, enwik8) (2026-12-01)
+
+Skąd: w Iteracjach 6 i 13 tablice podnosiły mały model (0,44 M wag) prawie do poziomu modelu 6× większego. Jeśli większy model ma tę pojemność już w wagach, tablice mogą mu nic nie dać — wtedy mechanizm jest tylko tanim zamiennikiem szerokości dla bardzo małych modeli. Od tego (i od Iteracji 16: zysk maleje z treningiem) zależy sens eskalacji.
+
+Biegi (`scripts/run_iter18.sh`): enwik8, 2000 kroków, d = 240 (2,76 M wag w blokach), 3 seedy bez tablic (seed 0 już jest: 1,9924) i 3 seedy z tablicami 4×2^16 × 240 (128 MB FP16; z oceną po kwantyzacji 4-bit, ok. 33 MB).
+
+Kryteria:
+- H18a: każdy z 3 seedów z tablicami ma val bpb niższe niż każdy z 3 seedów fp240.
+- H18b: zysk ≥ 0,10 bpb (istotny praktycznie; dla d = 96 było 0,4516).
+- Werdykt: POTWIERDZONE, jeśli H18a i H18b; ODRZUCONE, jeśli H18a nie zachodzi; inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane dodatkowo: stosunek zysku d = 240 do zysku d = 96; wynik na oknach nowych; po kwantyzacji 4-bit; profil pamięci.
+
+Znane ograniczenia przed startem: wczesna faza uczenia (16,4 M tokenów); tablice rosną z d (wiersz ma d liczb), więc pamięć tablic to 128 MB FP16.

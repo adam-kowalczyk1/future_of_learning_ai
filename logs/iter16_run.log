@@ -72,3 +72,10 @@ e8L_ng16_s2 step 1500 tok 12.3M t 124s val_bpb 2.0313
 e8L_ng16_s2 step 2000 tok 16.4M t 166s val_bpb 1.9856
 e8L_ng16_s2 step 2500 tok 20.5M t 208s val_bpb 1.9513
 e8L_ng16_s2 step 3000 tok 24.6M t 252s val_bpb 1.9281
+e8L_ng16_s2 step 3500 tok 28.7M t 298s val_bpb 1.9086
+e8L_ng16_s2 step 4000 tok 32.8M t 342s val_bpb 1.8930
+e8L_ng16_s2 step 4500 tok 36.9M t 383s val_bpb 1.8849
+e8L_ng16_s2 step 5000 tok 41.0M t 426s val_bpb 1.8794
+e8L_ng16_s2 PTQ tablic 4 bit: val_bpb 1.8809 pamięć 14.117 MB
+e8L_ng16_s2 okna nowe (5507): val_bpb 1.9611 | wszystkie 1.8794
+WYNIK {"name": "e8L_ng16_s2", "mbytes": 51.342, "steps": 5000, "tokens": 40960000, "final_val_bpb": 1.8794, "profile": {"wall_s": 483.9, "peak_rss_gib": 4.03, "mps_driver_gib": 3.39, "within_limit": true}}
