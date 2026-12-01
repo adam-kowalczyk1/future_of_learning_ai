@@ -4,3 +4,80 @@ m20_adamw_lr1e-3_s0 step 500 tok 4.1M t 31s val_bpb 3.4255
 m20_adamw_lr1e-3_s0 step 750 tok 6.1M t 46s val_bpb 3.1813
 m20_adamw_lr1e-3_s0 step 1000 tok 8.2M t 62s val_bpb 3.0301
 m20_adamw_lr1e-3_s0 step 1250 tok 10.2M t 78s val_bpb 2.9325
+m20_adamw_lr1e-3_s0 step 1500 tok 12.3M t 94s val_bpb 2.8623
+m20_adamw_lr1e-3_s0 step 1750 tok 14.3M t 110s val_bpb 2.8233
+m20_adamw_lr1e-3_s0 step 2000 tok 16.4M t 126s val_bpb 2.7978
+m20_adamw_lr1e-3_s0 okna nowe (5507): val_bpb 2.8789 | wszystkie 2.7978
+WYNIK {"name": "m20_adamw_lr1e-3_s0", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.7978, "profile": {"wall_s": 162.2, "peak_rss_gib": 3.17, "mps_driver_gib": 1.36, "within_limit": true}}
+m20_adamw_lr4e-3_s0 step 0 tok 0.0M t 0s val_bpb 8.2317
+m20_adamw_lr4e-3_s0 step 250 tok 2.0M t 14s val_bpb 3.4106
+m20_adamw_lr4e-3_s0 step 500 tok 4.1M t 30s val_bpb 2.8848
+m20_adamw_lr4e-3_s0 step 750 tok 6.1M t 47s val_bpb 2.6337
+m20_adamw_lr4e-3_s0 step 1000 tok 8.2M t 63s val_bpb 2.4732
+m20_adamw_lr4e-3_s0 step 1250 tok 10.2M t 80s val_bpb 2.3739
+m20_adamw_lr4e-3_s0 step 1500 tok 12.3M t 98s val_bpb 2.3062
+m20_adamw_lr4e-3_s0 step 1750 tok 14.3M t 115s val_bpb 2.2672
+m20_adamw_lr4e-3_s0 step 2000 tok 16.4M t 133s val_bpb 2.2425
+m20_adamw_lr4e-3_s0 okna nowe (5507): val_bpb 2.3249 | wszystkie 2.2425
+WYNIK {"name": "m20_adamw_lr4e-3_s0", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.2425, "profile": {"wall_s": 171.3, "peak_rss_gib": 3.34, "mps_driver_gib": 1.36, "within_limit": true}}
+m20_muon_lr0.01_s0 step 0 tok 0.0M t 0s val_bpb 8.2317
+m20_muon_lr0.01_s0 step 250 tok 2.0M t 18s val_bpb 3.3106
+m20_muon_lr0.01_s0 step 500 tok 4.1M t 39s val_bpb 2.6088
+m20_muon_lr0.01_s0 step 750 tok 6.1M t 59s val_bpb 2.3971
+m20_muon_lr0.01_s0 step 1000 tok 8.2M t 80s val_bpb 2.2898
+m20_muon_lr0.01_s0 step 1250 tok 10.2M t 100s val_bpb 2.2196
+m20_muon_lr0.01_s0 step 1500 tok 12.3M t 121s val_bpb 2.1672
+m20_muon_lr0.01_s0 step 1750 tok 14.3M t 141s val_bpb 2.1394
+m20_muon_lr0.01_s0 step 2000 tok 16.4M t 161s val_bpb 2.1175
+m20_muon_lr0.01_s0 okna nowe (5507): val_bpb 2.1991 | wszystkie 2.1175
+WYNIK {"name": "m20_muon_lr0.01_s0", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.1175, "profile": {"wall_s": 198.8, "peak_rss_gib": 3.35, "mps_driver_gib": 1.36, "within_limit": true}}
+m20_muon_lr0.02_s0 step 0 tok 0.0M t 0s val_bpb 8.2317
+m20_muon_lr0.02_s0 step 250 tok 2.0M t 17s val_bpb 3.0203
+m20_muon_lr0.02_s0 step 500 tok 4.1M t 38s val_bpb 2.5157
+m20_muon_lr0.02_s0 step 750 tok 6.1M t 58s val_bpb 2.3589
+m20_muon_lr0.02_s0 step 1000 tok 8.2M t 78s val_bpb 2.2631
+m20_muon_lr0.02_s0 step 1250 tok 10.2M t 98s val_bpb 2.1973
+m20_muon_lr0.02_s0 step 1500 tok 12.3M t 119s val_bpb 2.1404
+m20_muon_lr0.02_s0 step 1750 tok 14.3M t 139s val_bpb 2.1079
+m20_muon_lr0.02_s0 step 2000 tok 16.4M t 159s val_bpb 2.0866
+m20_muon_lr0.02_s0 okna nowe (5507): val_bpb 2.1689 | wszystkie 2.0866
+WYNIK {"name": "m20_muon_lr0.02_s0", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.0866, "profile": {"wall_s": 196.7, "peak_rss_gib": 3.35, "mps_driver_gib": 1.36, "within_limit": true}}
+m20_muon_lr0.04_s0 step 0 tok 0.0M t 0s val_bpb 8.2317
+m20_muon_lr0.04_s0 step 250 tok 2.0M t 17s val_bpb 2.9273
+m20_muon_lr0.04_s0 step 500 tok 4.1M t 38s val_bpb 2.5089
+m20_muon_lr0.04_s0 step 750 tok 6.1M t 58s val_bpb 2.3682
+m20_muon_lr0.04_s0 step 1000 tok 8.2M t 78s val_bpb 2.2581
+m20_muon_lr0.04_s0 step 1250 tok 10.2M t 100s val_bpb 2.1934
+m20_muon_lr0.04_s0 step 1500 tok 12.3M t 121s val_bpb 2.1269
+m20_muon_lr0.04_s0 step 1750 tok 14.3M t 141s val_bpb 2.0926
+m20_muon_lr0.04_s0 step 2000 tok 16.4M t 161s val_bpb 2.0679
+m20_muon_lr0.04_s0 okna nowe (5507): val_bpb 2.1494 | wszystkie 2.0679
+WYNIK {"name": "m20_muon_lr0.04_s0", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.0679, "profile": {"wall_s": 198.7, "peak_rss_gib": 3.35, "mps_driver_gib": 1.36, "within_limit": true}}
+NAJLEPSZE LR: adamw 4e-3, muon 0.04
+m20_adamw_lr4e-3_s1 step 0 tok 0.0M t 0s val_bpb 8.1766
+m20_adamw_lr4e-3_s1 step 250 tok 2.0M t 14s val_bpb 3.4368
+m20_adamw_lr4e-3_s1 step 500 tok 4.1M t 31s val_bpb 2.8523
+m20_adamw_lr4e-3_s1 step 750 tok 6.1M t 49s val_bpb 2.5884
+m20_adamw_lr4e-3_s1 step 1000 tok 8.2M t 66s val_bpb 2.4475
+m20_adamw_lr4e-3_s1 step 1250 tok 10.2M t 83s val_bpb 2.3517
+m20_adamw_lr4e-3_s1 step 1500 tok 12.3M t 100s val_bpb 2.2846
+m20_adamw_lr4e-3_s1 step 1750 tok 14.3M t 118s val_bpb 2.2446
+m20_adamw_lr4e-3_s1 step 2000 tok 16.4M t 135s val_bpb 2.2224
+m20_adamw_lr4e-3_s1 okna nowe (5507): val_bpb 2.3048 | wszystkie 2.2224
+WYNIK {"name": "m20_adamw_lr4e-3_s1", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.2224, "profile": {"wall_s": 173.6, "peak_rss_gib": 3.34, "mps_driver_gib": 1.36, "within_limit": true}}
+m20_muon_lr0.04_s1 step 0 tok 0.0M t 0s val_bpb 8.1766
+m20_muon_lr0.04_s1 step 250 tok 2.0M t 18s val_bpb 2.9355
+m20_muon_lr0.04_s1 step 500 tok 4.1M t 38s val_bpb 2.5239
+m20_muon_lr0.04_s1 step 750 tok 6.1M t 58s val_bpb 2.3513
+m20_muon_lr0.04_s1 step 1000 tok 8.2M t 78s val_bpb 2.2540
+m20_muon_lr0.04_s1 step 1250 tok 10.2M t 99s val_bpb 2.1823
+m20_muon_lr0.04_s1 step 1500 tok 12.3M t 119s val_bpb 2.1228
+m20_muon_lr0.04_s1 step 1750 tok 14.3M t 139s val_bpb 2.0849
+m20_muon_lr0.04_s1 step 2000 tok 16.4M t 159s val_bpb 2.0656
+m20_muon_lr0.04_s1 okna nowe (5507): val_bpb 2.1463 | wszystkie 2.0656
+WYNIK {"name": "m20_muon_lr0.04_s1", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.0656, "profile": {"wall_s": 195.1, "peak_rss_gib": 3.35, "mps_driver_gib": 1.36, "within_limit": true}}
+m20_adamw_lr4e-3_s2 step 0 tok 0.0M t 0s val_bpb 8.2122
+m20_adamw_lr4e-3_s2 step 250 tok 2.0M t 15s val_bpb 3.4415
+m20_adamw_lr4e-3_s2 step 500 tok 4.1M t 32s val_bpb 2.8309
+m20_adamw_lr4e-3_s2 step 750 tok 6.1M t 50s val_bpb 2.5621
+m20_adamw_lr4e-3_s2 step 1000 tok 8.2M t 67s val_bpb 2.4294

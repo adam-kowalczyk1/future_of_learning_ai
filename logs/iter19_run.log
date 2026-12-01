@@ -1,0 +1,11 @@
+wprost (1.1191, 1.1299)  PID-50 [(0.4533, 0.3373), (0.5422, 0.4876), (0.6025, 0.5251), (0.5386, 0.4572), (0.3996, 0.3018)]  PID-przeszukiwanie (0.2683, 0.1651)  PID+komp. (0.3146, 0.2418)  (136s)
+  WM seed 20 po 10 epizodach: J=0.243 J_konc=0.1449 model_mse=0.0414
+  WM seed 20 po 20 epizodach: J=0.1293 J_konc=0.0225 model_mse=0.0249
+  WM seed 20 po 30 epizodach: J=0.117 J_konc=0.0146 model_mse=0.0241
+  WM seed 20 po 40 epizodach: J=0.1126 J_konc=0.0105 model_mse=0.0250
+  WM seed 20 po 50 epizodach: J=0.1142 J_konc=0.0131 model_mse=0.0268
+PID-W-WYOBRAŹNI {"seed": 20, "J": [0.2142, 0.0755]}
+  WM seed 21 po 10 epizodach: J=0.2861 J_konc=0.2048 model_mse=0.0302
+  WM seed 21 po 20 epizodach: J=0.1401 J_konc=0.0328 model_mse=0.0214
+  WM seed 21 po 30 epizodach: J=0.1202 J_konc=0.0154 model_mse=0.0213
+  WM seed 21 po 40 epizodach: J=0.1161 J_konc=0.0128 model_mse=0.0229

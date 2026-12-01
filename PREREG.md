@@ -389,3 +389,19 @@ Kryteria:
 - Raportowane dodatkowo: zmierzony czas kroku, wynik na oknach nowych, wrażliwość na lr.
 
 Znane ograniczenia przed startem: lr wybierane po tym samym zbiorze walidacyjnym (po 3 wartości na rodzinę, symetrycznie); model 0,5 M parametrów; 17% przejścia po korpusie.
+
+## Iteracja 21 — Audyt Red-Team: czy potwierdzone wyniki LLM przetrwają uczciwe strojenie tempa uczenia (2026-12-01)
+
+Powód (znaleziony w trakcie Iteracji 20): AdamW z lr 4e-3 daje na enwik8 2,2425 / 2,2224, a z lr 2e-3 — używanym we WSZYSTKICH dotychczasowych iteracjach LLM — 2,4651. Baseline był więc niedostrojony o ok. 0,22 bpb, a 4e-3 to krawędź siatki, więc optimum może leżeć jeszcze wyżej. W Iteracji 1 zapisałem „lr nie strojone osobno” jako ograniczenie; teraz to ograniczenie podważa wnioski. Ten sam problem dotyczy Iteracji 20: najlepsze lr obu optymalizatorów leżą na krawędzi siatek.
+
+Zarzut do sprawdzenia: zysk tablic n-gramów (Iteracje 6, 11, 13, 16, 18) i przewaga Muona (Iteracja 20) mogą być artefaktem tego, że oba mechanizmy przyspieszają wczesne uczenie podobnie jak wyższe lr.
+
+Procedura (`scripts/lr_bracket.py`, `scripts/run_iter21.sh`; enwik8, fp96, 2000 kroków): dla każdej rodziny podwajaj lr, dopóki val bpb (seed 0) się poprawia, aż optimum znajdzie się WEWNĄTRZ siatki; potem seedy 1 i 2 przy najlepszym lr. Rodziny: (a) baseline AdamW; (b) baseline + tablice 4×2^16; (c) Muon z lr pomocniczego AdamW równym najlepszemu lr z (a). Rozbieżność treningu liczy się jako porażka danego lr.
+
+Kryteria (zapisane przed pomiarem):
+- T1 (tablice): przy najlepszym lr każdej rodziny wszystkie 3 seedy z tablicami są lepsze od wszystkich 3 seedów baseline'u ORAZ zysk ≥ 0,10 bpb. Spełnione → Iteracje 6/13 UTRZYMANE z nową, mniejszą liczbą; zysk < 0,10 albo brak separacji → OBNIŻONE do NIEROZSTRZYGNIĘTE; tablice nie lepsze od baseline'u → OBALONE.
+- T2 (Muon, rozstrzyga Iterację 20): przy najlepszych lr wszystkie 3 seedy Muona lepsze od wszystkich 3 seedów AdamW ORAZ oszczędność tokenów ≥ 1,3× (średnia krzywa Muona osiąga końcowe bpb AdamW do kroku 1538).
+- Werdykt audytu: POTWIERDZONE, jeśli T1 spełnione; ODRZUCONE, jeśli tablice obalone; inaczej NIEROZSTRZYGNIĘTE. T2 raportowane osobno jako werdykt Iteracji 20.
+- Warunek ważności: optimum każdej rodziny musi leżeć wewnątrz siatki (`bracketed: true`); jeśli nie — wynik tej rodziny jest tylko dolnym ograniczeniem i nie może dać POTWIERDZONE.
+
+Skutki dla wcześniejszych wpisów (do naniesienia po pomiarze): wszystkie liczby LLM przy lr 2e-3 pozostają prawdziwe jako pomiary, ale porównania z „gęstym baseline'em” trzeba czytać jako porównania z baseline'em niedostrojonym.
