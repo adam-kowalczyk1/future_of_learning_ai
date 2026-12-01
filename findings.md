@@ -694,6 +694,40 @@ Następne pytanie: czy przy tych samych 6 stawach, ale ze sterowaniem momentem (
   mechanizm działa? → Iteracja 19.
 ```
 
+```text
+Iteracja: 20 | Domena: LLM | Sprzęt: M1 Max MPS (src/learning/muon.py, scripts/lm.py --opt muon)
+Oś przełomu & Mechanizm: optymalizator — Muon (aktualizacja = przybliżona ortogonalizacja pędu gradientu iteracją
+  Newtona–Schulza) dla 16 macierzy wag w blokach; osadzenia, głowica i normy przy AdamW.
+Kotwica problemu & Odrzucone ukryte założenie: że AdamW jest optymalny na jednostkę danych także w małej skali
+  i bez sprzętu H100; pytanie ze wzorca 0-D.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, fp96, 2000 kroków (16,4 M tokenów).
+  Dobór lr na seedzie 0 [VERIFIED, logs/m20_*.json]:
+      AdamW:  lr 1e-3 → 2,7978   lr 2e-3 → 2,4651   lr 4e-3 → 2,2425
+      Muon:   lr 0,01 → 2,1175   lr 0,02 → 2,0866   lr 0,04 → 2,0679   (pomocniczy AdamW lr 2e-3)
+  Trzy seedy przy najlepszym lr z siatki:
+      AdamW lr 4e-3:  2,2425 / 2,2224 / 2,2034  (średnia 2,2228; okna nowe 2,286–2,325)
+      Muon lr 0,04:   2,0679 / 2,0656 / 2,0718  (średnia 2,0684; okna nowe 2,146–2,153)
+  Muon osiąga końcowy poziom AdamW (2,2228) w kroku ~1128 z 2000 → 1,77× mniej tokenów [INFERRED, interpolacja].
+  Koszt: narzut ortogonalizacji ~3,6% FLOPs kroku (analitycznie); zmierzony czas biegu 195–199 s wobec 171–178 s,
+  czyli krok ok. 1,19× dłuższy po odjęciu ~60 s wczytywania korpusu [VERIFIED czas; INFERRED podział].
+Artefakty Inżynieryjne & Testy (Full Dev): src/learning/muon.py odwzorowany z pobranego źródła KellerJordan/Muon
+  (commit f98f1ca); tests/test_muon.py (wartości osobliwe po 5 krokach, niezależność od skali gradientu, spadek
+  straty); ścieżka AdamW niezmieniona (złota regresja przechodzi); 43 testy szybkie.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie d7ccb13 [VERIFIED]; literatura: ~1,4× przy 0,1 B
+  parametrów w uczciwie strojonych porównaniach, słabszy przy małych batchach [REPORTED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H20a (pełna separacja 3 vs 3 seedy): 2,0718 < 2,2034 → TAK.   H20b (≥ 1,3× mniej tokenów): 1,77× → TAK.
+  AUDYT BLOKUJE POTWIERDZENIE: najlepsze lr OBU optymalizatorów leży na krawędzi siatki (AdamW 4e-3, Muon 0,04),
+  więc żaden nie jest dostrojony; pomocniczy AdamW w biegach Muona miał lr 2e-3, czyli niedostrojone.
+  Przy okazji wyszło, że lr 2e-3 używane we wszystkich wcześniejszych iteracjach LLM jest o ~0,22 bpb gorsze
+  od 4e-3 — to podważa wcześniejsze porównania z „gęstym baseline'em” (patrz Iteracja 21).
+Werdykt: NIEROZSTRZYGNIĘTE  (Decyzja pętli: PROCEED — rozstrzyga kryterium T2 w Iteracji 21, z siatką lr domkniętą
+  dla obu optymalizatorów)
+  Uwaga: wg litery prerejestracji oba kryteria są spełnione; wstrzymuję POTWIERDZONE, bo warunek „uczciwie
+  strojony baseline” nie jest spełniony.
+Następne pytanie: ile z przewagi 0,154 bpb zostaje, gdy oba optymalizatory mają lr w optimum?
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
