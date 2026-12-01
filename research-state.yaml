@@ -1,6 +1,6 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: INNER
-ostatni_zapis: "2026-12-01T23:20+01:00"
+ostatni_zapis: "2026-12-01T23:26+01:00"
 iteracje_zakonczone:
   1: "NIEROZSTRZYGNIĘTE — ternary przy równych bitach: 1,7729 vs 2,0366 (równe tokeny, TAK), vs 1,6580 (równe FLOPs treningu, NIE)"
   2: "NIEROZSTRZYGNIĘTE — model świata 0,1026 vs PID-oracle 0,1391; kryterium H2a wadliwe"
@@ -16,6 +16,7 @@ iteracje_zakonczone:
   14: "POTWIERDZONE — PID strojony w modelu świata: 0,1416 vs PID-50 0,2134 i PID-oracle 0,1391; polityka neuronowa 0,1019"
   16: "POTWIERDZONE — enwik8, 5000 kroków: tablice 1,8782 vs fp96 2,1215; zysk 0,2432 = 53,9% zysku z 2000 kroków (maleje z treningiem)"
   17: "ODRZUCONE — SO-ARM100 (pierwsza adaptacja): polityka 0,1390 vs komenda wprost 0,1038; żaden PID na wierzchu serwa też nie bije odruchu"
+  17b: "ODRZUCONE — SO-ARM100 po poprawce adaptacji: 0,1393 (bez zmiany) vs wprost 0,1038; brak zapasu ponad odruch (najlepsze przesterowanie 0,1036)"
   18: "NIEROZSTRZYGNIĘTE — tablice przy d = 240: zysk 0,0828 (18% zysku przy d = 96), separacja seedów tak, próg 0,10 nie; eskalacja odłożona"
   15: "ODRZUCONE — stronicowanie tablic: 1,9539 na nowej domenie (próg 1,951), gorzej niż model od zera (1,8894)"
   10: "ODRZUCONE — uczenie ciągłe: tablice + wolny pień zapominają +0,350 bpb wobec +0,378 w baseline (próg 0,189)"
@@ -23,16 +24,16 @@ iteracje_zakonczone:
   6: "POTWIERDZONE — tablice n-gramów 4×2^16: 1,6663 vs fp96 2,0366 przy równych FLOPs; kontrola przesuniętych indeksów 2,0539; 2^12 wierszy: 1,8025; koszt: pamięć 51,3 MB"
 petla_zewnetrzna_1: "zrobiona 20:10 (findings.md sekcja 1a): operator Problem Reformulation, kierunek DEEPEN na dwóch osiach"
 iteracje_w_toku:
-  17b: "Robotyka, SO-ARM100, poprawiona adaptacja: logs/iter17b_run.log → logs/iter17b_so100.json. Seedy 10–13: 0,1414 / 0,1360 / 0,1379 / 0,1408 (gorzej niż wprost 0,1038) → ODRZUCONE wg N1 po ostatnim seedzie. Diagnostyka: najlepsze proste przesterowanie 0,1036."
-  19: "Robotyka, SO-ARM100 sterowany momentem: startuje po 17b → logs/iter19_run.log, logs/iter19_so100_torque.json (seedy 20–24). Kryteria C1, C2 w PREREG.md."
-  20: "LLM, Muon vs AdamW na enwik8: bash scripts/run_iter20.sh → logs/iter20_run.log, logs/m20_*.json (faza 1: dobór lr; faza 2: seedy 1, 2). Kryteria H20a, H20b (≥1,3× tokenów) w PREREG.md. Źródło Muona: data/dl_muon/ (pobrane 23:10)."
+  19: "Robotyka, SO-ARM100 sterowany momentem: logs/iter19_run.log → logs/iter19_so100_torque.json (seedy 20–24). Kryteria C1, C2 w PREREG.md."
+  20: "LLM, Muon vs AdamW na enwik8: bash scripts/run_iter20.sh → logs/iter20_run.log, logs/m20_*.json. Kryteria H20a, H20b (≥1,3× tokenów)."
+petla_zewnetrzna_3: "zrobiona 23:20 (findings.md sekcja 1c): oba mechanizmy doszły do granic; operator GitHub & arXiv Mining (Muon); kierunek BROADEN"
 petla_zewnetrzna_2: "zrobiona 21:35 (findings.md sekcja 1b): operator Structural Bisociation (stronicowanie), kierunek DEEPEN na obu osiach"
 protokol: "v2 od 20:30 (PROTOCOL.md, sekcja Aktualizacja v2): src/ + tests/ + scripts/, .venv z pytest/ruff/mujoco, src/eval zamrożony, format iteracji z polami Sprzęt i Artefakty, commity protokołu jako research(protocol): ..., ≥3 seedy dla kluczowych twierdzeń. Uruchamiać: .venv/bin/python scripts/lm.py | scripts/arm.py; testy: .venv/bin/pytest (szybkie) i .venv/bin/pytest -m slow."
 legacy: "stary kod przeniesiony do legacy/ (21:05); PREREG.md jest w katalogu głównym; nowe biegi tylko przez scripts/"
-nastepny_krok: "Po 15 i 16: wpisy w formacie v2. Potem Iteracja 17 (SO-101 / SO-ARM100 w MuJoCo, pobrać model do osobnego katalogu) i pozycje 2–5 z IDEAS_QUEUE.md. Następna Pętla Zewnętrzna po Iteracji 18 albo po 3 odrzuceniach z rzędu."
+nastepny_krok: "Po 19 i 20: wpisy w formacie v2. Potem z IDEAS_QUEUE.md: backprop blokowy (pamięć treningu), dotrenowanie tablic 2-bit, regulator pośredni z nauczonego modelu, rzadkie aktualizacje tablic. Następna Pętla Zewnętrzna po Iteracji 23 albo po 3 odrzuceniach z rzędu."
 najlepszy_wynik: "Robotyka (symulacja, także MuJoCo): polityka z modelu świata J = 0,102 po 50 epizodach wobec 0,136–0,139 dla najlepszego PID; PID strojony w modelu 0,142. LLM: fp96 + tablice n-gramów (14 MB po kwantyzacji 4-bit) = 1,664 (man) / 2,003 (enwik8) przy FLOPs i tokenach fp96 (2,045 / 2,454)."
-odrzucone_z_rzedu: 0  # 15 i 17 odrzucone, 16 potwierdzone pomiędzy
-iteracje_od_petli_zewnetrznej: 3  # 15, 16, 17; Pętla Zewnętrzna nr 3 po 17b i 18
+odrzucone_z_rzedu: 1  # 17b (przed nim 18 nierozstrzygnięte)
+iteracje_od_petli_zewnetrznej: 0
 literatura: "raport gotowy i wysłany: reports/Oszczędny trening modeli od zera.md; notatki w research_notes/"
 zasady_lokalne:
   - "użytkownik 2026-12-01 20:52: »Możesz pobrać jak chcesz pobieraj co chcesz« — dane i zależności pobierać bez pytania, do osobnych katalogów, potem raportować"
