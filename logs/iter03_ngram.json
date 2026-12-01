@@ -1,0 +1,55 @@
+{
+ "orders": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  8,
+  12
+ ],
+ "train_bytes": 22862336,
+ "runs": [
+  {
+   "bits": 15,
+   "mbytes": 1.049,
+   "alpha": 4,
+   "val_bpb": 7.3069,
+   "train_s": 29.1,
+   "eval_s": 1.2,
+   "train_increments": 1463189176,
+   "lookups_per_byte": 64
+  },
+  {
+   "bits": 18,
+   "mbytes": 8.389,
+   "alpha": 4,
+   "val_bpb": 6.966,
+   "train_s": 23.9,
+   "eval_s": 1.2,
+   "train_increments": 1463189176,
+   "lookups_per_byte": 64
+  },
+  {
+   "bits": 21,
+   "mbytes": 67.109,
+   "alpha": 4,
+   "val_bpb": 6.226,
+   "train_s": 25.8,
+   "eval_s": 1.5,
+   "train_increments": 1463189176,
+   "lookups_per_byte": 64
+  },
+  {
+   "bits": 24,
+   "mbytes": 536.871,
+   "alpha": 4,
+   "val_bpb": 4.2671,
+   "train_s": 30.7,
+   "eval_s": 1.9,
+   "train_increments": 1463189176,
+   "lookups_per_byte": 64
+  }
+ ]
+}

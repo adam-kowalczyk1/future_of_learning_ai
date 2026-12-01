@@ -20,3 +20,6 @@ fp96_s1 step 2000 tok 16.4M t 117s val_bpb 2.0324
 WYNIK {"name": "fp96_s1", "n_mat": 442368, "n_other": 62304, "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.0324}
 tern240_s0 step 0 tok 0.0M t 0s val_bpb 8.0981
 tern240_s0 step 250 tok 2.0M t 55s val_bpb 2.9931
+tern240_s0 step 500 tok 4.1M t 180s val_bpb 2.3578
+tern240_s0 step 750 tok 6.1M t 247s val_bpb 2.0948
+tern240_s0 step 1000 tok 8.2M t 317s val_bpb 1.9680

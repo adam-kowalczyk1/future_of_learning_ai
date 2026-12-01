@@ -58,3 +58,18 @@ Kryteria (σ = rozstęp seedów fp96 z Iteracji 1 = 0,0085 bpb):
 - Raportowane dodatkowo: odległość do LZMA (1,316), czas ścienny uczenia na CPU, liczba inkrementacji i odczytów na bajt, analityczny bilans energii.
 
 Znane ograniczenia przed startem: korpus stron man jest silnie powtarzalny (sprzyja modelom kopiującym); model zliczający nie generalizuje poza widziane konteksty i nie jest użytecznym generatorem tekstu; kontekst maks. 12 bajtów wobec 128 w Transformerze; brak uczonego miksera (PAQ używa miksowania logistycznego).
+
+## Iteracja 4 — LLM — zliczanie z dokładnymi licznikami i weryfikacją kontekstu (2026-12-01)
+
+Powód powrotu do osi po odrzuceniu H3 (nowe równanie, nie ta sama hipoteza): w H3 kolizje haszy mieszały liczniki obcych kontekstów (rząd 12: ~180 M wpisów na 2^24 komórek), a rekurencja Dirichleta ufała im jak prawdziwym. Tu kontekst jest weryfikowany kluczem 64-bit; kontekst niewidziany oddaje całą masę niższemu rzędowi. Estymator: interpolowane odejmowanie bezwzględne, bajtowo: `p_k(y|ctx) = max(c(ctx,y) − D, 0)/c(ctx) + D·N1+(ctx)/c(ctx)·p_{k−1}`. Kod: `experiments/ngram_exact.py`; test w kodzie: suma p po 256 bajtach = 1.
+
+Ewaluator: ten sam (6400 okien × 128 bajtów, kontekst ucięty do początku okna). Rzędy 1,2,3,4,5,6,8,12. Jedno D ∈ {0,3; 0,5; 0,7; 0,85; 0,95} wybrane na ostatnim 1% zbioru treningowego. Pamięć liczona jako 11 bajtów na zachowaną parę (kontekst, bajt); próg liczności min_count ∈ {1, 2, 4, 16, 64, 256} przycina pary.
+
+Hipoteza H4: tak zbudowany model zliczający (uczenie = sortowanie i zliczanie, bez gradientu) ma niższe val bpb niż gęsty Transformer z Iteracji 1.
+
+Kryteria (σ = 0,0085 bpb):
+- H4a (równa pamięć): największy model o pamięci ≤ 1,1 MB ma `bpb < 2,0367 − 2σ` (fp96, 16,4 M tokenów). Jeśli żaden próg nie daje ≤ 1,1 MB, H4a liczy się jako niespełnione.
+- H4b (dowolna pamięć): `bpb(najlepszy) < bpb(najlepszy Transformer z Iteracji 1, łącznie z fp240 i fp96_flops)`.
+- Werdykt: POTWIERDZONE, jeśli H4a i H4b; NIEROZSTRZYGNIĘTE, jeśli tylko H4b; ODRZUCONE, jeśli H4b nie zachodzi.
+
+Znane ograniczenia przed startem: jak w Iteracji 3 (korpus powtarzalny, kontekst ≤ 12 bajtów, brak generalizacji poza widziane konteksty); wyszukiwanie w NumPy przez `searchsorted` (log N odczytów), a bilans energii zakłada tablicę haszującą z weryfikacją (1–2 odczyty) — to założenie, nie pomiar.

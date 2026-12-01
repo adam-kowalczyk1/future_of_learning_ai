@@ -1,0 +1,6 @@
+WYNIK {"bits": 15, "mbytes": 1.049, "alpha": 4, "val_bpb": 7.3069, "train_s": 29.1, "eval_s": 1.2, "train_increments": 1463189176, "lookups_per_byte": 64}
+WYNIK {"bits": 18, "mbytes": 8.389, "alpha": 4, "val_bpb": 6.966, "train_s": 23.9, "eval_s": 1.2, "train_increments": 1463189176, "lookups_per_byte": 64}
+WYNIK {"bits": 21, "mbytes": 67.109, "alpha": 4, "val_bpb": 6.226, "train_s": 25.8, "eval_s": 1.5, "train_increments": 1463189176, "lookups_per_byte": 64}
+/Users/admin/future_of_learning_ai/experiments/ngram_bench.py:68: RuntimeWarning: divide by zero encountered in log2
+  logp += np.log2(np.where(bit == 1, p1, 1 - p1))
+WYNIK {"bits": 24, "mbytes": 536.871, "alpha": 4, "val_bpb": 4.2671, "train_s": 30.7, "eval_s": 1.9, "train_increments": 1463189176, "lookups_per_byte": 64}
