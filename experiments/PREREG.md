@@ -169,3 +169,27 @@ Kryteria:
 - Raportowane dodatkowo: błąd końcowy (ostatnie 0,5 s) — strefa martwa i tarcie statyczne powinny uderzać głównie w niego; porównanie z PD+kompensacja-oracle.
 
 Znane ograniczenia przed startem: brak prawdziwego luzu przekładni (histerezy pozycji), brak limitu prędkości i nasycenia prądu; parametry nieidealności niezmierzone; nadal symulacja.
+
+## Iteracja 10 — LLM — uczenie ciągłe: tablice n-gramów jako szybka pamięć, pień wolny (2026-12-01)
+
+Skąd: wymiar 4 (brak katastrofalnego zapominania) nie był jeszcze testowany. Wzorzec 0-A (mini-AGI): zapomina wspólny pień, pomaga 10× niższy lr pnia `[REPORTED]`. Iteracja 6: tablice n-gramów to pamięć adresowana kontekstem — aktualizacja dla nowej domeny dotyka głównie wierszy jej własnych n-gramów. Hipoteza mechanizmu: jeśli plastyczność przenieść do tablic (lr pełne), a pień spowolnić (lr × 0,1), nowa domena uczy się w wierszach, których stara prawie nie używa, więc zapominanie spada bez spowolnienia nauki.
+
+Dane: A = `data/corpus.bin` (strony man, 24,3 MB); B = `data/code.bin` (źródła biblioteki standardowej Pythona, 753 pliki, 12 735 525 bajtów, sha256 `9c29d9ec84506c4b…`, zbudowane lokalnie). Walidacja każdej domeny: ostatnie 5%, 6400 stałych okien × 128 bajtów.
+
+Procedura (`experiments/run_iter10.sh`, seedy 0 i 1): faza A = 2000 kroków na A (jak dotąd); faza B = 1000 kroków na B od wag z fazy A, nowy AdamW, ten sam kształt harmonogramu lr (szczyt 2e-3 × mnożnik). Warianty fazy B:
+| nazwa | model | lr w fazie B | rola |
+|---|---|---|---|
+| fp_uni | fp96 | pełne | gęsty baseline |
+| fp_low | fp96 | × 0,1 dla wszystkiego | KONTROLA: „po prostu niższy lr” |
+| ng_uni | fp96 + tablice 4×2^16 | pełne | tablice bez ochrony pnia |
+| ng_slowtrunk | fp96 + tablice 4×2^16 | pień × 0,1, tablice pełne | mechanizm |
+
+Metryki: zapominanie F = bpb_A(po B) − bpb_A(przed B); nauka = bpb_B(po B). Kontrola kodu: fp96 w fazie A musi dać 2,0409 (seed 0), z tablicami 1,6636.
+
+Kryteria (σ = większy rozstęp seedów danej metryki wśród porównywanych wariantów):
+- H10a: średnie F(ng_slowtrunk) < 0,5 · średnie F(fp_uni).
+- H10b: ng_slowtrunk dominuje kontrolę niskiego lr: bpb_B(ng_slowtrunk) < bpb_B(fp_low) − 2σ ORAZ F(ng_slowtrunk) ≤ F(fp_low) + 2σ.
+- Werdykt: POTWIERDZONE, jeśli H10a i H10b; NIEROZSTRZYGNIĘTE, jeśli tylko H10a; ODRZUCONE, jeśli H10a nie zachodzi.
+- Raportowane dodatkowo: bpb_A i bpb_B po fazie B dla wszystkich 4 wariantów oraz ich suma.
+
+Znane ograniczenia przed startem: dwie domeny, jedna kolejność (A → B), 2 seedy; tablice obu domen dzielą wiersze przez haszowanie (kolizje i wspólne n-gramy ASCII); faza B krótka (8,2 M tokenów); brak wariantu z przeplataniem danych, który wg literatury jest najskuteczniejszy.
