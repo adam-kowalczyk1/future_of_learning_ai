@@ -1,38 +1,42 @@
-# Podsumowanie dla człowieka — stan na 2026-12-01 20:10
+# Podsumowanie dla człowieka — stan na 2026-12-01 20:50
 
-**W 30 sekund:** po ok. 70 minutach pracy zakończonych jest 6 iteracji i pierwsza Pętla Zewnętrzna. Jedna rzecz jest potwierdzona (robotyka, tylko w symulacji), po stronie LLM nie ma jeszcze żadnego czystego zysku — każda próba tylko przesuwała koszt między osiami. Dwie kolejne iteracje liczą się w tle.
+**W 30 sekund:** przyjąłem drugą wersję protokołu (pełne repozytorium, testy, audyt Red-Team). Zakończonych jest 9 iteracji; dwa mechanizmy są potwierdzone (model świata w robotyce — tylko symulacja; tablice n-gramów w małym modelu językowym), reszta to odrzucenia albo przesunięcia kosztu. Cztery testy liczą się w tle.
+
+## Co zmieniła druga wersja protokołu
+- Kod przeniesiony z luźnych skryptów do `src/` (dane, modele, uczenie, symulator, zamrożony ewaluator, profiler) z `tests/` i `scripts/`. 28 testów szybkich i 2 wolne przechodzą; „złote” testy potwierdzają, że nowy kod odtwarza wcześniejsze liczby co do czwartego miejsca.
+- Założyłem lokalne środowisko `.venv` i zainstalowałem w nim z PyPI: `pytest`, `ruff`, `mujoco` (bazowy Python bez zmian).
+- Numeracji nie zaczynałem od nowa — dotychczasowe wyniki i pamięć zostają, nowy standard obowiązuje od Iteracji 11.
+- `to_human/SCALING_ESCALATION.md`: na razie nic nie wymaga większego GPU.
 
 ## Werdykty
 
 | Iteracja | Co sprawdzałem | Werdykt | Najważniejsza liczba |
 |---|---|---|---|
-| 2 + 2b | Mały model świata + polityka trenowana w wyobraźni, ramię z opóźnieniem 50 ms, 50 epizodów | **POTWIERDZONE** (2b) | Błąd 0,102 rad w 8 z 8 seedów; PID strojony bez limitu danych: 0,139; PID z tym samym budżetem: 0,18–0,31 |
-| 5 | Ta sama polityka na zmienionym obiekcie, bez ponownego uczenia | **POTWIERDZONE** | Lepsza od PID-oracle na 7 z 7 zaburzeń; najgorsza degradacja 1,77× (opóźnienie 80 ms) |
-| 1 | Wagi ternarne przy tej samej liczbie bitów co FP16 | NIEROZSTRZYGNIĘTE | Przy równych tokenach lepsze (1,773 vs 2,037 bitu/bajt), przy równych obliczeniach treningu gorsze (1,773 vs 1,658) |
-| 3 | Uczenie przez zliczanie, tablice haszowane bez weryfikacji | ODRZUCONE | 4,27–7,31 bitu/bajt |
-| 4 | Uczenie przez zliczanie, dokładne liczniki | ODRZUCONE | 1,736 przy 232 MB; przy 1 MB aż 5,31; najlepszy Transformer 1,658 przy 1 MB |
+| 2b | Model świata + polityka w wyobraźni, ramię z opóźnieniem 50 ms, 50 epizodów | **POTWIERDZONE** | Błąd 0,102 rad (8 z 8 seedów) wobec 0,139 dla PID strojonego bez limitu danych |
+| 5 | Ta sama polityka na zmienionym obiekcie | **POTWIERDZONE** | Lepsza od PID-oracle na 7 z 7 zaburzeń |
+| 7 | Okno historii akcji 10 zamiast 5 kroków | **POTWIERDZONE** | Adaptacja przy opóźnieniu 80 ms: 0,184 → 0,138 (przy oknie 5 pogarszała) |
+| 6 | Haszowane tablice n-gramów w małym Transformerze | **POTWIERDZONE** (audyt w toku) | 1,666 bitu/bajt przy obliczeniach modelu bazowego (2,037); bez tablic to samo wymaga 5,4× więcej obliczeń |
+| 8 | Kwantyzacja tych tablic po treningu | NIEROZSTRZYGNIĘTE | 4 bity zachowują 99,97% zysku (pamięć 51 → 14 MB); „więcej wierszy przy 2 bitach” lepsze tylko o 0,011 |
+| 1 | Wagi ternarne przy tej samej liczbie bitów | NIEROZSTRZYGNIĘTE | Lepsze przy równych tokenach, gorsze przy równych obliczeniach treningu |
+| 3, 4 | Uczenie przez samo zliczanie n-gramów | ODRZUCONE | 4,3–7,3 (haszowane) i 1,736 przy 232 MB (dokładne) wobec 1,658 przy 1 MB |
 
-## Co z tego wynika
-- **Robotyka:** w symulacji 30 sekund ruchu (10 epizodów) wystarcza, żeby nauczona polityka pobiła każdy PID, jaki da się nastroić na tym obiekcie. Koszt: ok. 470× więcej arytmetyki na krok niż PID, co w liczbach bezwzględnych jest pomijalne (model analityczny: ~9,5 nJ na krok). Słabość: dotrenowanie na 10 epizodach nie pomaga, a przy opóźnieniu dłuższym niż okno historii akcji szkodzi.
-- **LLM:** na tym korpusie i w tej skali najlepszy jest zwykły wąski model FP16 trenowany dłużej. Wagi ternarne oszczędzają tokeny, ale kosztują 2,2× więcej obliczeń treningu do tej samej straty; ich zysk energii przy wnioskowaniu to ~1,07× przy batchu 1 (model analityczny, nie pomiar), bo dominuje pobieranie wag z pamięci. Zliczanie bez gradientu wymienia ~4 rzędy mniej operacji na ~2 rzędy więcej pamięci.
-- **Wzorzec:** zysk dało wstrzyknięcie struktury zadania (model dynamiki, historia akcji), nie zmiana arytmetyki.
-
-## Odstępstwo, o którym powinieneś wiedzieć
-W Iteracji 2 moje własne kryterium (lepiej niż PID-50 o więcej niż dwa rozstępy) nie zostało spełnione o 0,0001 rad, co wg litery dawało ODRZUCONE. Zapisałem NIEROZSTRZYGNIĘTE, bo kryterium było wadliwe (margines szumu z chwiejności słabszej kontroli), i zrobiłem replikację 2b na pięciu świeżych seedach z kryterium zapisanym przed startem. Dopiero ona dała POTWIERDZONE.
+## Audyt Red-Team (Iteracja 11, w toku)
+- **Znalazłem wadę ewaluatora:** 31% okien walidacyjnych zawiera dosłowny 32-bajtowy fragment tekstu treningowego (strony man mają aliasy i szablony).
+- **Twierdzenie Iteracji 6 to przetrwało:** na oknach bez powtórzeń zysk tablic wynosi 0,320 bitu/bajt, czyli 85% zysku ogólnego (0,377).
+- Trzeci seed (wymóg nowego protokołu) się liczy. Od Iteracji 12 każdy wynik LLM będę podawał także na oknach bez powtórzeń.
 
 ## Co się liczy teraz
-- **Iteracja 6 (LLM):** haszowane osadzenia n-gramów uczone gradientem — czy tani odczyt z tablicy zastępuje szerokość sieci przy tych samych obliczeniach. Jest kontrola z przesuniętymi indeksami.
-- **Iteracja 7 (robotyka):** okno historii akcji 10 zamiast 5 kroków — czy adaptacja przy opóźnieniu 80 ms zaczyna działać.
+- **Iteracja 9:** czy przewaga nad PID przetrwa nieidealności taniego serwa (strefa martwa, tarcie statyczne, enkoder 12-bit). Dwa pierwsze seedy: 0,113–0,114 wobec 0,147 dla PID-oracle.
+- **Iteracja 10:** uczenie ciągłe (strony man → kod Pythona): czy tablice jako „szybka pamięć” przy wolnym pniu zmniejszają zapominanie.
+- **Iteracja 12:** replikacja wyniku robotyki w MuJoCo. Testy krzyżowe przed startem: grawitacja i macierz bezwładności zgodne z moim symulatorem, trajektorie różnią się o ≤ 0,015 rad na sekundę ruchu.
 
 ## Ograniczenia całości
-- Robotyka: własny symulator w PyTorch, stan z propriocepcji (bez wizji), jedno zadanie, bez luzów i strefy martwej serw. Nic nie było uruchamiane na fizycznym robocie.
-- LLM: korpus stron man (24 MB, silnie powtarzalny), modele ~0,5–3 M parametrów, 1–2 seedy.
-- Energia: wyłącznie model analityczny ze stałymi 7 nm z literatury; żadnego pomiaru dżuli.
-- Literatura: liczby z raportu czytały wątki pomocnicze; sam ich w źródłach nie sprawdzałem.
+- Robotyka: wyłącznie symulacja, stan z propriocepcji (bez wizji), jedno zadanie. Nic nie było uruchamiane na fizycznym robocie.
+- LLM: modele ~0,5–3 M parametrów, korpus 24 MB stron man z powtórzeniami; mechanizm tablic n-gramów nie jest nowy (opisuje go m.in. arXiv 2610.31646, znany mi tylko ze streszczenia).
+- Energia: wyłącznie model analityczny ze stałymi 7 nm z literatury; żadnego pomiaru dżuli (bez `sudo powermetrics`).
 
 ## Do Twojej decyzji (nie blokuje pętli)
-- enwik8 (100 MB) dałby porównywalność z literaturą; nie pobrałem go bez Twojej zgody.
-- MuJoCo nie ma w tym Pythonie i go nie instalowałem.
+- Pobranie enwik8 (100 MB) jako standardowego korpusu — nadal bez Twojej zgody nie pobieram; szczegóły w `to_human/SCALING_ESCALATION.md`.
 
 ## Gdzie co jest
-`findings.md` (wpisy iteracji i Pętla Zewnętrzna), `results.tsv`, `DEAD_ENDS.md`, `IDEAS_QUEUE.md`, `experiments/PREREG.md` (kryteria zapisane przed każdym testem), `reports/Oszczędny trening modeli od zera.md` (raport z literatury), `logs/`.
+`findings.md` (wpisy iteracji, Pętla Zewnętrzna), `results.tsv`, `DEAD_ENDS.md`, `IDEAS_QUEUE.md`, `experiments/PREREG.md` (kryteria zapisane przed każdym testem), `src/`, `tests/`, `scripts/`, `reports/` (raport z literatury), `logs/`.

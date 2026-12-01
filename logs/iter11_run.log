@@ -4,3 +4,4 @@ fp96_s2 step 500 tok 4.1M t 63s val_bpb 2.7904
 fp96_s2 step 750 tok 6.1M t 95s val_bpb 2.4773
 fp96_s2 step 1000 tok 8.2M t 128s val_bpb 2.3203
 fp96_s2 step 1250 tok 10.2M t 158s val_bpb 2.1936
+fp96_s2 step 1500 tok 12.3M t 190s val_bpb 2.1238
