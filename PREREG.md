@@ -264,3 +264,25 @@ Kryteria:
 
 Audyt Red-Team po biegu: PID-w-wyobraźni nie może dostać ani jednego prawdziwego epizodu ponad 50; oceniany tym samym `test_J`.
 Znane ograniczenia przed startem: model uczony na danych zebranych przez politykę neuronową (rozkład stanów polityki, nie PID); epizod 300 kroków w modelu uczonym na przewidywanie jednego kroku może dryfować.
+
+## Iteracja 15 — LLM — uczenie ciągłe przez stronicowanie tablic: zamrożony pień + świeża tablica na domenę (2026-12-01)
+
+Skąd (Structural Bisociation: stronicowanie pamięci z systemów operacyjnych / stronicowani eksperci ze wzorca 0-A): Iteracja 10 pokazała, że wspólne tablice są nadpisywane przez nową domenę (+0,35 bpb zapominania). Jeśli każda domena dostaje WŁASNĄ stronę tablic, a pień jest zamrożony, zapominanie starej domeny wynosi dokładnie 0 z konstrukcji (jej wagi i tablice nie zmieniają się ani o bit). Pytanie nie brzmi więc „czy zapomina”, tylko: czy sama świeża tablica przy zamrożonym pniu potrafi nauczyć się nowej domeny.
+
+Procedura (`scripts/run_iter15.sh`, seedy 0–2; wagi fazy A z Iteracji 10, seed 2 dotrenowany tym samym przepisem): faza B = 1000 kroków na kodzie Pythona.
+| nazwa | co się uczy w fazie B | zapominanie A |
+|---|---|---|
+| paged | tylko świeża tablica 4×2^16 (wyzerowana), pień zamrożony | 0 z konstrukcji (stare tablice nietknięte i używane dla A) |
+| frozen_shared | tylko WSPÓLNA tablica (ta z fazy A), pień zamrożony | mierzone — KONTROLA: ile zapominania to samo nadpisywanie tablic |
+| scratchB | cały model od zera na B, 1000 kroków | nie dotyczy — odniesienie „bez transferu” |
+Odniesienia z Iteracji 10 (pełne dostrajanie): fp96 → 1,951 na B przy zapominaniu +0,378; z tablicami → 1,727 przy +0,383.
+
+Założenie jawne: przy wnioskowaniu wiadomo, z której domeny jest tekst (wybór strony tablic). To ustawienie „task-incremental”; rozpoznawanie domeny bez etykiety nie jest tu testowane.
+
+Kryteria (σ = rozstęp seedów bpb_B wariantu paged):
+- H15a (nauka nowej domeny bez zapominania): średnie bpb_B(paged) ≤ 1,951 (poziom pełnego dostrajania gęstego baseline'u, który przy tym zapomina +0,378).
+- H15b (transfer z pnia): średnie bpb_B(paged) < bpb_B(scratchB) − 2σ.
+- Werdykt: POTWIERDZONE, jeśli H15a i H15b; ODRZUCONE, jeśli H15a nie zachodzi; NIEROZSTRZYGNIĘTE, jeśli H15a tak, a H15b nie.
+- Raportowane dodatkowo: zapominanie wariantu frozen_shared (rozkład zapominania z Iteracji 10 na pień vs tablice); odległość do 1,727; koszt pamięci strony (14 MB po kwantyzacji 4-bit, wg Iteracji 8).
+
+Audyt Red-Team po biegu: bpb_A dla wariantu paged liczone z wyzerowaną tablicą NIE jest miarą zapominania (stare tablice są podmieniane) — nie raportować go jako takiej; sprawdzić, że w wariancie paged wagi pnia po treningu są bitowo równe wagom z punktu kontrolnego.

@@ -43,6 +43,7 @@ ap.add_argument("--eval_also", default="", help="drugi korpus: val bpb przed i p
 ap.add_argument("--load", default="")
 ap.add_argument("--save", default="")
 ap.add_argument("--trunk_lr_mult", type=float, default=1.0)
+ap.add_argument("--reset_tables", type=int, default=0, help="1 = po wczytaniu wag wyzeruj tablice n-gramów (świeża strona pamięci dla nowej domeny)")
 ap.add_argument("--novel", type=int, default=1, help="1 = podaj też val bpb na oknach bez dosłownych powtórzeń z treningu")
 ap.add_argument("--device", default="mps")
 a = ap.parse_args()
@@ -57,6 +58,9 @@ with Profile() as prof:
     m = ByteLM(cfg).to(a.device)
     if a.load:
         m.load_state_dict(torch.load(a.load, map_location=a.device))
+        if a.reset_tables:
+            for e in m.ng:
+                torch.nn.init.zeros_(e.weight)
     also = {"start": round(val_bpb(m, C2), 4)} if C2 else {}
     curve = train_lm(m, C, a.steps, a.lr, a.bs, a.eval_every, a.trunk_lr_mult, a.name, lambda s: print(s, flush=True))
     c, ptq = cost(m), {}

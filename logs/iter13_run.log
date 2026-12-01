@@ -84,3 +84,5 @@ e8_fp240_s0 step 500 tok 4.1M t 65s val_bpb 2.5358
 e8_fp240_s0 step 750 tok 6.1M t 98s val_bpb 2.3221
 e8_fp240_s0 step 1000 tok 8.2M t 131s val_bpb 2.1954
 e8_fp240_s0 step 1250 tok 10.2M t 159s val_bpb 2.1156
+e8_fp240_s0 step 1500 tok 12.3M t 187s val_bpb 2.0521
+e8_fp240_s0 step 1750 tok 14.3M t 216s val_bpb 2.0156
