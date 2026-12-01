@@ -300,3 +300,22 @@ Kryteria:
 - Raportowane dodatkowo: zysk na oknach nowych; ile tokenów potrzebuje fp96, by osiągnąć bpb modelu z tablicami po 2000 krokach (2,0025) — współczynnik oszczędności danych odczytany z krzywej.
 
 Znane ograniczenia przed startem: nadal mniej niż jedno przejście po korpusie i model 0,5 M parametrów; krzywe z harmonogramu 5000 kroków nie są identyczne z biegami 2000 kroków (inna szybkość wygaszania lr).
+
+## Iteracja 17 — Robotyka — SO-ARM100 w MuJoCo: 6 stawów, pozycyjny interfejs serw (2026-12-01)
+
+Skąd: najsłabszy punkt dowodów robotyki to jedno zadanie o 2 stopniach swobody ze sterowaniem momentem. Tu: model prawdziwego taniego ramienia (SO-ARM100 z mujoco_menagerie, pobrany do `data/dl_menagerie/`, commit 79a68d4), 6 stawów, i interfejs taki jak w prawdziwych serwach — wysyła się POZYCJĘ, a regulator wewnątrz serwa (kp = 50, tłumienie krytyczne, limit 3,5 N·m) robi resztę.
+
+Zadanie (`src/sim/so100.py`): akcja = przesunięcie komendy względem celu, cmd = clip(q* + u), |u| ≤ 1 rad; cała komenda opóźniona o 50 ms (przed pierwszą serwo trzyma pozycję startową); szum pomiaru jak dotąd; kolizje wyłączone; epizod 3 s; start i cel losowe w środkowych 90% zakresu każdego stawu. Metryka J = średni |q − q*| po czasie i 6 stawach na 30 stałych zadaniach (`src/eval/controls_nd.py`, zamrożony). Próba przed startem: „wyślij cel wprost” (u = 0) daje J = 0,1038 (błąd końcowy 0,0031); ręcznie dobrany PID na wierzchu daje 0,18 — serwo jest już dobrze nastrojone, więc to mocna kontrola.
+
+Metoda: ta sama procedura co dotąd (5 rund × 10 epizodów, okno historii 10), model 96→256→256→12, polityka 96→128→128→6; eksploracja w rundzie 0: przesunięcie proporcjonalne do błędu z losowym wzmocnieniem. Bieg: `.venv/bin/python scripts/so100.py --seeds 5 --out logs/iter17_so100.json`.
+
+Kontrole: (a) wprost, u = 0; (b) PID-50: 50 epizodów strojenia 18 wzmocnień; (c) PID strojony przeszukiwaniem na prawdziwym obiekcie, 13 000 epizodów; (d) PID strojony w modelu świata z tych samych 50 epizodów (55 000 epizodów w wyobraźni).
+
+Kryteria:
+- C1: każdy z 5 seedów polityki ma J niższe niż komenda wprost (0,1038).
+- C2: każdy z 5 seedów polityki ma J niższe niż każdy z 5 seedów PID-50.
+- C3: średnie J polityki < średnie J PID strojonego w modelu świata.
+- Werdykt: POTWIERDZONE, jeśli C1, C2 i C3; ODRZUCONE, jeśli średnia polityki ≥ 0,1038 (uczenie nie bije wysłania celu wprost); inaczej NIEROZSTRZYGNIĘTE.
+
+Audyt Red-Team po biegu: wszystkie regulatory oceniane tym samym `test_J_nd`; polityka nie widzi niczego poza pomiarem, celem i własną historią przesunięć; złoty test kontroli wprost (0,1038) w `tests/test_so100.py`.
+Znane ograniczenia przed startem: kolizje wyłączone; brak luzu przekładni; parametry serwa z modelu menagerie, nie z pomiaru; 50 epizodów na 6 stawów to mniej danych na wymiar niż dotąd.

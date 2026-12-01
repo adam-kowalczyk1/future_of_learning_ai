@@ -1,0 +1,52 @@
+from pathlib import Path
+
+import pytest
+import torch
+
+pytest.importorskip("mujoco")
+from src.eval.controls_nd import direct, pid_nd, sample_K_nd
+from src.eval.controls_nd import test_J_nd as eval_J
+from src.sim.so100 import XML, So100, So100Params
+
+pytestmark = pytest.mark.skipif(not Path(XML).exists(), reason="wymaga pobranego modelu SO-ARM100 (data/dl_menagerie)")
+
+
+def test_tasks_inside_joint_ranges():
+    arm = So100()
+    q0, qt = arm.tasks(200, torch.Generator().manual_seed(0))
+    rng = torch.tensor(arm.m.jnt_range, dtype=torch.float32)
+    assert q0.shape == (200, 6) and (q0 >= rng[:, 0]).all() and (qt <= rng[:, 1]).all()
+
+
+def test_whole_command_is_delayed():
+    """Przed dotarciem pierwszej komendy serwo trzyma pozycję startową: ruch < 0,01 rad przez `delay` kroków."""
+    arm = So100(So100Params(delay=5, noise=0.0, T=30))
+    q0, qt = arm.tasks(3, torch.Generator().manual_seed(0))
+    _, _, rec = arm.rollout(direct(arm), q0, qt, torch.Generator().manual_seed(1))
+    moved = [(r[0] - rec[0][0]).abs().max().item() for r in rec]
+    assert max(moved[:6]) < 0.01 and moved[20] > 0.1
+
+
+def test_thread_count_does_not_change_results():
+    q0, qt = So100().tasks(5, torch.Generator().manual_seed(0))
+    K = sample_K_nd(5, 6, torch.Generator().manual_seed(1))
+    outs = []
+    for th in (1, 8):
+        arm = So100(So100Params(T=40), threads=th)
+        outs.append(arm.rollout(pid_nd(K, arm), q0, qt, torch.Generator().manual_seed(2))[0])
+    assert torch.equal(outs[0], outs[1])
+
+
+def test_pid_nd_output_bounded_by_integral_clamp():
+    arm = So100(So100Params(T=5))
+    K = torch.zeros(2, 3, 6)
+    K[:, 1] = 30.0
+    c = pid_nd(K, arm)
+    for _ in range(200):
+        u = c(torch.zeros(2, 6), torch.zeros(2, 6), torch.full((2, 6), 3.0), None)
+    assert u.abs().max() <= arm.p.umax + 1e-6
+
+
+def test_golden_direct_baseline():
+    arm = So100()
+    assert eval_J(arm, lambda: direct(arm)) == (0.1038, 0.0031)

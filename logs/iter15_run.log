@@ -9,3 +9,29 @@ WYNIK {"name": "p15_paged_s0", "mbytes": 51.342, "steps": 1000, "tokens": 819200
 p15_frozen_shared_s0 step 0 tok 0.0M t 0s val_bpb 2.7221
 p15_frozen_shared_s0 step 250 tok 2.0M t 17s val_bpb 2.0243
 p15_frozen_shared_s0 step 500 tok 4.1M t 35s val_bpb 1.9652
+p15_frozen_shared_s0 step 750 tok 6.1M t 52s val_bpb 1.9446
+p15_frozen_shared_s0 step 1000 tok 8.2M t 69s val_bpb 1.9360
+p15_frozen_shared_s0 drugi korpus (data/corpus.bin): val_bpb przed 1.6636 po 1.9718
+p15_frozen_shared_s0 okna nowe (5237): val_bpb 2.0142 | wszystkie 1.936
+WYNIK {"name": "p15_frozen_shared_s0", "mbytes": 51.342, "steps": 1000, "tokens": 8192000, "final_val_bpb": 1.936, "profile": {"wall_s": 83.4, "peak_rss_gib": 1.71, "mps_driver_gib": 2.41, "within_limit": true}}
+p15_paged_s1 step 0 tok 0.0M t 0s val_bpb 4.0628
+p15_paged_s1 step 250 tok 2.0M t 17s val_bpb 2.0681
+p15_paged_s1 step 500 tok 4.1M t 34s val_bpb 1.9872
+p15_paged_s1 step 750 tok 6.1M t 52s val_bpb 1.9611
+p15_paged_s1 step 1000 tok 8.2M t 69s val_bpb 1.9524
+p15_paged_s1 drugi korpus (data/corpus.bin): val_bpb przed 3.8264 po 2.2604
+p15_paged_s1 okna nowe (5237): val_bpb 2.0333 | wszystkie 1.9524
+WYNIK {"name": "p15_paged_s1", "mbytes": 51.342, "steps": 1000, "tokens": 8192000, "final_val_bpb": 1.9524, "profile": {"wall_s": 83.1, "peak_rss_gib": 1.71, "mps_driver_gib": 2.41, "within_limit": true}}
+p15_frozen_shared_s1 step 0 tok 0.0M t 0s val_bpb 2.7201
+p15_frozen_shared_s1 step 250 tok 2.0M t 18s val_bpb 2.0223
+p15_frozen_shared_s1 step 500 tok 4.1M t 35s val_bpb 1.9641
+p15_frozen_shared_s1 step 750 tok 6.1M t 52s val_bpb 1.9437
+p15_frozen_shared_s1 step 1000 tok 8.2M t 70s val_bpb 1.9366
+p15_frozen_shared_s1 drugi korpus (data/corpus.bin): val_bpb przed 1.6689 po 1.9541
+p15_frozen_shared_s1 okna nowe (5237): val_bpb 2.0154 | wszystkie 1.9366
+WYNIK {"name": "p15_frozen_shared_s1", "mbytes": 51.342, "steps": 1000, "tokens": 8192000, "final_val_bpb": 1.9366, "profile": {"wall_s": 84.0, "peak_rss_gib": 1.71, "mps_driver_gib": 2.41, "within_limit": true}}
+clA_ng_s2 step 0 tok 0.0M t 0s val_bpb 8.1675
+clA_ng_s2 step 250 tok 2.0M t 18s val_bpb 2.0857
+clA_ng_s2 step 500 tok 4.1M t 36s val_bpb 1.8759
+clA_ng_s2 step 750 tok 6.1M t 53s val_bpb 1.7900
+clA_ng_s2 step 1000 tok 8.2M t 71s val_bpb 1.7480
