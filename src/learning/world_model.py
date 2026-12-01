@@ -27,9 +27,14 @@ def feat_p(q, dq, qt, buf, umax):
     return torch.cat([torch.sin(q), torch.cos(q), dq / 5, torch.sin(qt), torch.cos(qt), qt - q, buf / umax], 1)
 
 
-def policy_ctrl(pi, umax):
+def policy_ctrl(pi, umax, abs_cmd=False):
+    """Regulator dla prawdziwego obiektu; zwraca przesunięcie/moment. abs_cmd: obiekt podaje historię przesunięć
+    względem celu, a polityka i model pracują na komendach bezwzględnych (cel + przesunięcie)."""
+
     def ctrl(q, dq, qt, buf):
         with torch.no_grad():
+            if abs_cmd:
+                buf = buf + qt.repeat(1, buf.shape[1] // qt.shape[1])
             return umax * torch.tanh(pi(feat_p(q, dq, qt, buf, umax)))
 
     return ctrl
@@ -54,7 +59,7 @@ def fit_model(model, D, gen, umax, steps=1500, B=512):
     return ostd, loss.item()
 
 
-def train_policy(pi, model, ostd, D, gen, umax, steps=600, B=256, H=60, lo=LO, hi=HI):
+def train_policy(pi, model, ostd, D, gen, umax, steps=600, B=256, H=60, lo=LO, hi=HI, abs_cmd=False):
     nj = D["q"].shape[1]
     opt = torch.optim.Adam(pi.parameters(), 1e-3)
     for p in model.parameters():
@@ -67,11 +72,12 @@ def train_policy(pi, model, ostd, D, gen, umax, steps=600, B=256, H=60, lo=LO, h
         qt = torch.where(hold[:, None], q + 0.05 * torch.randn(B, nj, generator=gen), qt)
         loss, up = 0.0, buf[:, -nj:]
         for _ in range(H):
-            u = umax * torch.tanh(pi(feat_p(q, dq, qt, buf, umax)))
+            a = umax * torch.tanh(pi(feat_p(q, dq, qt, buf, umax)))
+            u = qt + a if abs_cmd else a  # komenda bezwzględna = cel + przesunięcie
             d = model(feat_m(q, dq, buf, u, umax)) * ostd
             q, dq = q + d[:, :nj], (dq + d[:, nj:]).clamp(-20, 20)
             buf = torch.cat([buf[:, nj:], u], 1)
-            loss = loss + F.smooth_l1_loss(q, qt, beta=0.05) + 1e-3 * (u / umax).pow(2).mean() + 1e-2 * ((u - up) / umax).pow(2).mean()
+            loss = loss + F.smooth_l1_loss(q, qt, beta=0.05) + 1e-3 * (a / umax).pow(2).mean() + 1e-2 * ((u - up) / umax).pow(2).mean()
             up = u
         opt.zero_grad()
         (loss / H).backward()
@@ -93,9 +99,13 @@ def train_wm(arm: Arm, seed, hist=None, rounds=5, eps=10, on_round=None, widths=
     inaczej obowiązuje ramię 2-członowe z src/sim/arm.py."""
     hist, umax, nj = hist or arm.p.delay, arm.p.umax, getattr(arm, "nj", 2)
     task_fn, lo, hi = getattr(arm, "tasks", tasks), getattr(arm, "lo", LO), getattr(arm, "hi", HI)
+    abs_cmd = getattr(arm, "abs_cmd", False)
     gen = torch.Generator().manual_seed(seed)
     torch.manual_seed(seed)
     model, pi = mlp((4 + hist) * nj, widths[0], 2 * nj), mlp((6 + hist) * nj, widths[1], nj)
+    if getattr(arm, "zero_init_policy", False):  # polityka resztkowa startuje dokładnie z odruchu „komenda = cel”
+        nn.init.zeros_(pi[-1].weight)
+        nn.init.zeros_(pi[-1].bias)
     D, t_fit = None, 0.0
     for rnd in range(rounds):
         q0, qt = task_fn(eps, gen)
@@ -105,15 +115,15 @@ def train_wm(arm: Arm, seed, hist=None, rounds=5, eps=10, on_round=None, widths=
             Kx = torch.cat([1 + 7 * torch.rand(eps, 2, generator=gen), torch.zeros(eps, 2), 0.05 + 0.25 * torch.rand(eps, 2, generator=gen)], 1)
             _, _, rec = arm.rollout(pid(Kx, arm), q0, qt, gen, hist=hist, noise=0.15)
         else:
-            _, _, rec = arm.rollout(policy_ctrl(pi, umax), q0, qt, gen, hist=hist, noise=0.05)
+            _, _, rec = arm.rollout(policy_ctrl(pi, umax, abs_cmd), q0, qt, gen, hist=hist, noise=0.05)
         D = to_data(rec, D)
         t0 = time.time()
         ostd, mloss = fit_model(model, D, gen, umax)
-        train_policy(pi, model, ostd, D, gen, umax, lo=lo, hi=hi)
+        train_policy(pi, model, ostd, D, gen, umax, lo=lo, hi=hi, abs_cmd=abs_cmd)
         t_fit += time.time() - t0
         if on_round:
             on_round(rnd, pi, mloss)
-    return {"model": model, "pi": pi, "D": D, "gen": gen, "hist": hist, "ostd": ostd, "lo": lo, "hi": hi, "task_fn": task_fn, "t_fit": round(t_fit, 1)}
+    return {"model": model, "pi": pi, "D": D, "gen": gen, "hist": hist, "ostd": ostd, "lo": lo, "hi": hi, "task_fn": task_fn, "abs_cmd": abs_cmd, "t_fit": round(t_fit, 1)}
 
 
 def adapt(arm_new: Arm, wm, episodes=10):
@@ -122,11 +132,11 @@ def adapt(arm_new: Arm, wm, episodes=10):
     umax, gen, hist = arm_new.p.umax, wm["gen"], wm["hist"]
     model, pi = copy.deepcopy(wm["model"]), copy.deepcopy(wm["pi"])
     q0, qt = wm.get("task_fn", tasks)(episodes, gen)
-    _, _, rec = arm_new.rollout(policy_ctrl(pi, umax), q0, qt, gen, hist=hist, noise=0.05)
+    _, _, rec = arm_new.rollout(policy_ctrl(pi, umax, wm.get("abs_cmd", False)), q0, qt, gen, hist=hist, noise=0.05)
     Dn = to_data(rec)
     Dmix = {k: torch.cat([Dn[k]] * 4 + [wm["D"][k]]) for k in Dn}
     ostd, _ = fit_model(model, Dmix, gen, umax)
-    train_policy(pi, model, ostd, Dn, gen, umax, lo=wm.get("lo", LO), hi=wm.get("hi", HI))
+    train_policy(pi, model, ostd, Dn, gen, umax, lo=wm.get("lo", LO), hi=wm.get("hi", HI), abs_cmd=wm.get("abs_cmd", False))
     return pi
 
 
@@ -135,15 +145,19 @@ class ModelArm:
     (bez szumu, bez dodatkowych danych). Pozwala stroić w modelu dowolny regulator, np. PID zamrożonym tunerem."""
 
     def __init__(s, wm, params):
-        s.model, s.ostd, s.hist, s.p = wm["model"], wm["ostd"], wm["hist"], params
+        s.model, s.ostd, s.hist, s.p, s.abs_cmd = wm["model"], wm["ostd"], wm["hist"], params, wm.get("abs_cmd", False)
 
     @torch.no_grad()
     def rollout(s, ctrl, q0, qt, gen=None, hist=None, noise=0.0):
         p, (n, nj) = s.p, q0.shape
         q, dq, buf = q0.clone(), torch.zeros(n, nj), torch.zeros(n, s.hist * nj)
+        if s.abs_cmd:  # historia komend bezwzględnych; na starcie serwo „trzyma pozycję startową”
+            buf, qt_h = q0.repeat(1, s.hist), qt.repeat(1, s.hist)
         err, fin = torch.zeros(n), torch.zeros(n)
         for t in range(p.T):
-            u = ctrl(q, dq, qt, buf).clamp(-p.umax, p.umax)
+            u = ctrl(q, dq, qt, buf - qt_h if s.abs_cmd else buf).clamp(-p.umax, p.umax)
+            if s.abs_cmd:
+                u = qt + u
             d = s.model(feat_m(q, dq, buf, u, p.umax)) * s.ostd
             q, dq = q + d[:, :nj], (dq + d[:, nj:]).clamp(-20, 20)
             buf = torch.cat([buf[:, nj:], u], 1)

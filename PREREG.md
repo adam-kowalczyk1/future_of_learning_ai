@@ -319,3 +319,24 @@ Kryteria:
 
 Audyt Red-Team po biegu: wszystkie regulatory oceniane tym samym `test_J_nd`; polityka nie widzi niczego poza pomiarem, celem i własną historią przesunięć; złoty test kontroli wprost (0,1038) w `tests/test_so100.py`.
 Znane ograniczenia przed startem: kolizje wyłączone; brak luzu przekładni; parametry serwa z modelu menagerie, nie z pomiaru; 50 epizodów na 6 stawów to mniej danych na wymiar niż dotąd.
+
+## Iteracja 17b — Robotyka — SO-ARM100, poprawiona adaptacja: komendy bezwzględne w modelu świata, polityka startuje z odruchu (2026-12-01)
+
+Stan Iteracji 17 w chwili zapisu (3 z 5 seedów): polityka 0,1381 / 0,1390 / 0,1405, czyli GORZEJ niż komenda wprost (0,1038); PID strojony w modelu 0,1361–0,1505. Bieg 17 zostanie dokończony i oceniony wg własnych kryteriów (zapowiada się ODRZUCONE).
+
+Rozpoznana wada adaptacji (nie samej idei): w Iteracji 17 akcją było PRZESUNIĘCIE względem celu, a model świata dostawał tylko przesunięcia — bez celu. Komenda serwa to cel + przesunięcie, więc (a) model nie miał zmiennej, od której zależy dynamika, (b) przy treningu w wyobraźni losowałem nowe cele dla stanów z bufora, przez co historia komend „w drodze” zmieniała znaczenie. Drugi błąd projektu: polityka startowała z losowych wag, choć u = 0 to już mocny odruch.
+
+Zmiany (jedna poprawka adaptacji, dwie linie zasady):
+1. Model świata i polityka pracują na komendach BEZWZGLĘDNYCH (cel + przesunięcie); historia komend zaczyna się od „trzymaj pozycję startową” (`abs_cmd` w `src/learning/world_model.py`, zapis w `src/sim/so100.py`).
+2. Ostatnia warstwa polityki wyzerowana na starcie: polityka resztkowa zaczyna dokładnie od komendy wprost i odchodzi od niej tylko wtedy, gdy model przewiduje zysk.
+Ramię 2-członowe: ścieżka kodu bez zmian (złoty test 0,1069 przechodzi; 38 testów szybkich).
+
+Bieg: `.venv/bin/python scripts/so100.py --seed0 10 --seeds 5 --out logs/iter17b_so100.json` (świeże seedy 10–14; kontrole te same co w 17).
+
+Kryteria:
+- N1 (nie gorzej niż odruch): średnie J polityki ≤ 0,1038 + 0,002.
+- N2 (lepiej niż odruch): każdy z 5 seedów polityki ma J < 0,1038 ORAZ średnia < 0,1038 − 0,005.
+- Werdykt: POTWIERDZONE, jeśli N2; NIEROZSTRZYGNIĘTE, jeśli tylko N1 (uczenie nie szkodzi, ale nie pomaga — serwo jest już blisko optimum); ODRZUCONE, jeśli N1 nie zachodzi.
+- Raportowane dodatkowo: PID strojony w modelu świata (z poprawionym modelem) i krzywa po 10..50 epizodach.
+
+Oczekiwanie zapisane przed pomiarem [HYPOTHESIS]: regulator serwa z limitem momentu działa już prawie optymalnie czasowo (rozpędzanie na limicie, hamowanie PD), więc realistyczny wynik to N1 bez N2.

@@ -42,7 +42,7 @@ with Profile() as prof:
         curve = []
 
         def on_round(rnd, pi, mloss, s=s, curve=curve):
-            J, fin = test_J_nd(arm, lambda: policy_ctrl(pi, arm.p.umax), a.hist)
+            J, fin = test_J_nd(arm, lambda: policy_ctrl(pi, arm.p.umax, arm.abs_cmd), a.hist)
             curve.append({"epizody": 10 * (rnd + 1), "J": J, "J_konc": fin, "model_mse": round(mloss, 4)})
             print(f"  WM seed {s} po {10*(rnd+1)} epizodach: J={J} J_konc={fin} model_mse={mloss:.4f}", flush=True)
 

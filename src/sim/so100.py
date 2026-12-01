@@ -29,6 +29,8 @@ class So100Params:
 
 class So100:
     nj = 6
+    abs_cmd = True  # model świata i polityka pracują na komendach bezwzględnych (cel + przesunięcie)
+    zero_init_policy = True  # polityka resztkowa startuje z odruchu „komenda = cel”
 
     def __init__(s, p: So100Params | None = None, threads: int = 8, xml: str = XML):
         s.p = p or So100Params()
@@ -63,7 +65,8 @@ class So100:
                 datas[i].ctrl[:] = cmd[i]
                 mujoco.mj_step(s.m, datas[i], p.sub)
 
-        q, dq, eps, acts = q0.clone(), torch.zeros(n, nj), torch.zeros(n, nj), torch.zeros(n, L * nj)
+        q, dq, eps = q0.clone(), torch.zeros(n, nj), torch.zeros(n, nj)
+        acts, qt_h = (q0 - qt).repeat(1, L), qt.repeat(1, H)  # historia przesunięć; na starcie cel + przesunięcie = pozycja startowa
         pending = [q0.double().numpy()] * p.delay  # komendy w drodze do serwa; na początku „trzymaj pozycję startową”
         err, fin, rec = torch.zeros(n), torch.zeros(n), []
         for t in range(p.T):
@@ -75,9 +78,11 @@ class So100:
                 eps = 0.9 * eps + noise * torch.randn(n, nj, generator=gen)
                 u = u + eps
             u = u.clamp(-p.umax, p.umax)
-            rec.append((qo, dqo, buf, u))
-            acts = torch.cat([acts[:, nj:], u], 1)
-            pending.append(np.clip(qt_np + u.double().numpy(), s._rng[:, 0], s._rng[:, 1]))
+            new_cmd = np.clip(qt_np + u.double().numpy(), s._rng[:, 0], s._rng[:, 1])
+            sent = torch.from_numpy(new_cmd).float()
+            rec.append((qo, dqo, buf + qt_h, sent))  # zapis dla modelu świata: komendy bezwzględne
+            acts = torch.cat([acts[:, nj:], sent - qt], 1)
+            pending.append(new_cmd)
             cmd = pending.pop(0)  # komenda wysłana `delay` kroków temu
             list(s._pool.map(lambda idx: step(idx, cmd), chunks))
             q = torch.from_numpy(np.stack([d.qpos for d in datas])).float()

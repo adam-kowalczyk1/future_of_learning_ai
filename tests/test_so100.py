@@ -50,3 +50,12 @@ def test_pid_nd_output_bounded_by_integral_clamp():
 def test_golden_direct_baseline():
     arm = So100()
     assert eval_J(arm, lambda: direct(arm)) == (0.1038, 0.0031)
+
+
+def test_record_holds_absolute_commands_consistent_with_delay():
+    """Zapis dla modelu świata: historia komend bezwzględnych zaczyna się od pozycji startowej, a wysłana komenda = cel."""
+    arm = So100(So100Params(noise=0.0, T=8))
+    q0, qt = arm.tasks(2, torch.Generator().manual_seed(0))
+    _, _, rec = arm.rollout(direct(arm), q0, qt, torch.Generator().manual_seed(1), hist=10)
+    assert torch.allclose(rec[0][2], q0.repeat(1, 10), atol=1e-6) and torch.allclose(rec[0][3], qt, atol=1e-6)
+    assert torch.allclose(rec[3][2][:, -18:], qt.repeat(1, 3), atol=1e-6) and torch.allclose(rec[3][2][:, :42], q0.repeat(1, 7), atol=1e-6)
