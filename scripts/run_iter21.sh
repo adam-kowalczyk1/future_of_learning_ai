@@ -10,4 +10,4 @@ B --tag a21_fp96 --start 8e-3 --known 1e-3:2.7978,2e-3:2.4651,4e-3:2.2425 -- $E
 B --tag a21_ng16 --start 4e-3 --known 2e-3:2.0021 -- $E --ngram_orders 2,3,4,6
 # Muon: lr pomocniczego AdamW = najlepsze lr baseline'u; znane punkty przy aux 2e-3 nie są porównywalne, więc siatka od 0,02
 BEST=$(.venv/bin/python -c "import json;print(json.load(open('logs/a21_fp96_bracket.json'))['best'])")
-B --tag a21_muon --param --muon_lr --start 0.02 -- $E --opt muon --lr $BEST
+B --tag a21_muon --param muon_lr --start 0.02 -- $E --opt muon --lr $BEST

@@ -1,7 +1,7 @@
 """Uczciwe strojenie tempa uczenia: podwajaj lr od wartości startowej, dopóki val bpb się poprawia (maks. `--max_doublings`),
 tak żeby optimum NIE leżało na krawędzi siatki; potem uruchom dodatkowe seedy przy najlepszym lr.
 
-Rodzina = stałe argumenty scripts/lm.py; strojony jest `--lr` (AdamW) albo `--muon_lr` (Muon).
+Rodzina = stałe argumenty scripts/lm.py; strojony jest `lr` (AdamW) albo `muon_lr` (Muon).
 Przykład: .venv/bin/python scripts/lr_bracket.py --tag a21_fp96 --start 4e-3 --known 1e-3:2.7978,2e-3:2.4651 -- --corpus data/dl_enwik8/enwik8
 Wynik: logs/<tag>_bracket.json + pojedyncze logs/<tag>_lr<lr>_s<seed>.json.
 """
@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ap = argparse.ArgumentParser()
 ap.add_argument("--tag", required=True)
-ap.add_argument("--param", default="--lr", choices=["--lr", "--muon_lr"])
+ap.add_argument("--param", default="lr", choices=["lr", "muon_lr"], help="strojony parametr scripts/lm.py (bez myślników)")
 ap.add_argument("--start", type=float, required=True)
 ap.add_argument("--known", default="", help="już zmierzone punkty seed 0: lr:bpb,lr:bpb (nie są powtarzane)")
 ap.add_argument("--max_doublings", type=int, default=4)
@@ -28,7 +28,7 @@ def run(lr: float, seed: int) -> float:
     name = f"{a.tag}_lr{lr:g}_s{seed}"
     out = ROOT / "logs" / f"{name}.json"
     if not out.exists():
-        r = subprocess.run([sys.executable, "scripts/lm.py", "--name", name, "--seed", str(seed), a.param, f"{lr:g}", *rest], cwd=ROOT, capture_output=True, text=True)
+        r = subprocess.run([sys.executable, "scripts/lm.py", "--name", name, "--seed", str(seed), "--" + a.param, f"{lr:g}", *rest], cwd=ROOT, capture_output=True, text=True)
         if r.returncode != 0:  # rozbieżność (strata nieskończona) albo limit czasu: traktuj jako porażkę tego lr
             print(f"{name}: NIEUDANY ({r.stderr.strip().splitlines()[-1][:120] if r.stderr.strip() else 'kod ' + str(r.returncode)})", flush=True)
             return float("inf")

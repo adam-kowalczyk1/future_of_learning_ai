@@ -8,3 +8,12 @@ a21_ng16_lr0.004_s0: val_bpb 1.9389
 a21_ng16_lr0.008_s0: val_bpb 1.9059
 a21_ng16_lr0.016_s0: val_bpb 1.8994
 a21_ng16_lr0.032_s0: val_bpb 1.8954
+a21_ng16_lr0.064_s0: val_bpb 1.9203
+a21_ng16_lr0.032_s1: val_bpb 1.8974
+a21_ng16_lr0.032_s2: val_bpb 1.9249
+WYNIK {"tag": "a21_ng16", "param": "--lr", "points_seed0": {"0.002": 2.0021, "0.004": 1.9389, "0.008": 1.9059, "0.016": 1.8994, "0.032": 1.8954, "0.064": 1.9203}, "best": 0.032, "bracketed": true, "best_seeds": [1.8954, 1.8974, 1.9249], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--ngram_orders", "2,3,4,6"]}
+usage: lr_bracket.py [-h] --tag TAG [--param {--lr,--muon_lr}] --start START
+                     [--known KNOWN] [--max_doublings MAX_DOUBLINGS]
+                     [--seeds SEEDS]
+                     ...
+lr_bracket.py: error: argument --param: expected one argument
