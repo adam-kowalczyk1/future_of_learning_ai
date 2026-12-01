@@ -20,3 +20,8 @@ PID-oracle (0.138, 0.0359)  PD+komp.-oracle (0.1117, 0.0094)  PID-50 [(0.1965, 0
   WM seed 33 po 40 epizodach: J=0.1029 J_konc=0.0021
   WM seed 33 po 50 epizodach: J=0.1025 J_konc=0.0016
   WM seed 34 po 10 epizodach: J=0.1106 J_konc=0.01
+  WM seed 34 po 20 epizodach: J=0.1036 J_konc=0.0028
+  WM seed 34 po 30 epizodach: J=0.1028 J_konc=0.0019
+  WM seed 34 po 40 epizodach: J=0.1028 J_konc=0.002
+  WM seed 34 po 50 epizodach: J=0.1029 J_konc=0.0021
+WYNIK {"pid_oracle": [0.138, 0.0359], "pid50": [0.1965, 0.2701, 0.1945, 0.1962, 0.1948], "wm_50ep": [0.1029, 0.1023, 0.1024, 0.1025, 0.1029], "profile": {"wall_s": 1402.4, "peak_rss_gib": 0.98, "mps_driver_gib": 0.0, "within_limit": true}}

@@ -1,0 +1,219 @@
+{
+ "params": {
+  "mode": "wm",
+  "seeds": 5,
+  "seed0": 30,
+  "delay": 5,
+  "hist": 10,
+  "servo": 0,
+  "sim": "mujoco",
+  "out": "logs/iter12_mujoco.json"
+ },
+ "pid_oracle": [
+  0.138,
+  0.0359
+ ],
+ "pd_gravcomp_oracle": [
+  0.1117,
+  0.0094
+ ],
+ "pid50": [
+  [
+   0.1965,
+   0.0668
+  ],
+  [
+   0.2701,
+   0.1701
+  ],
+  [
+   0.1945,
+   0.097
+  ],
+  [
+   0.1962,
+   0.1008
+  ],
+  [
+   0.1948,
+   0.0929
+  ]
+ ],
+ "wm": [
+  [
+   {
+    "epizody": 10,
+    "J": 0.1128,
+    "J_konc": 0.0124,
+    "model_mse": 0.0155
+   },
+   {
+    "epizody": 20,
+    "J": 0.1065,
+    "J_konc": 0.0061,
+    "model_mse": 0.0176
+   },
+   {
+    "epizody": 30,
+    "J": 0.1038,
+    "J_konc": 0.003,
+    "model_mse": 0.0216
+   },
+   {
+    "epizody": 40,
+    "J": 0.1025,
+    "J_konc": 0.0016,
+    "model_mse": 0.0223
+   },
+   {
+    "epizody": 50,
+    "J": 0.1029,
+    "J_konc": 0.0021,
+    "model_mse": 0.0246
+   }
+  ],
+  [
+   {
+    "epizody": 10,
+    "J": 0.108,
+    "J_konc": 0.0069,
+    "model_mse": 0.0116
+   },
+   {
+    "epizody": 20,
+    "J": 0.1037,
+    "J_konc": 0.0027,
+    "model_mse": 0.0153
+   },
+   {
+    "epizody": 30,
+    "J": 0.1027,
+    "J_konc": 0.0018,
+    "model_mse": 0.0197
+   },
+   {
+    "epizody": 40,
+    "J": 0.1028,
+    "J_konc": 0.0019,
+    "model_mse": 0.0208
+   },
+   {
+    "epizody": 50,
+    "J": 0.1023,
+    "J_konc": 0.0016,
+    "model_mse": 0.0228
+   }
+  ],
+  [
+   {
+    "epizody": 10,
+    "J": 0.1093,
+    "J_konc": 0.0084,
+    "model_mse": 0.0136
+   },
+   {
+    "epizody": 20,
+    "J": 0.1057,
+    "J_konc": 0.0052,
+    "model_mse": 0.0181
+   },
+   {
+    "epizody": 30,
+    "J": 0.1026,
+    "J_konc": 0.0016,
+    "model_mse": 0.0196
+   },
+   {
+    "epizody": 40,
+    "J": 0.1037,
+    "J_konc": 0.0031,
+    "model_mse": 0.0216
+   },
+   {
+    "epizody": 50,
+    "J": 0.1024,
+    "J_konc": 0.0016,
+    "model_mse": 0.0227
+   }
+  ],
+  [
+   {
+    "epizody": 10,
+    "J": 0.11,
+    "J_konc": 0.0096,
+    "model_mse": 0.011
+   },
+   {
+    "epizody": 20,
+    "J": 0.1038,
+    "J_konc": 0.0028,
+    "model_mse": 0.0166
+   },
+   {
+    "epizody": 30,
+    "J": 0.1031,
+    "J_konc": 0.0024,
+    "model_mse": 0.0192
+   },
+   {
+    "epizody": 40,
+    "J": 0.1029,
+    "J_konc": 0.0021,
+    "model_mse": 0.0219
+   },
+   {
+    "epizody": 50,
+    "J": 0.1025,
+    "J_konc": 0.0016,
+    "model_mse": 0.0229
+   }
+  ],
+  [
+   {
+    "epizody": 10,
+    "J": 0.1106,
+    "J_konc": 0.01,
+    "model_mse": 0.0072
+   },
+   {
+    "epizody": 20,
+    "J": 0.1036,
+    "J_konc": 0.0028,
+    "model_mse": 0.0122
+   },
+   {
+    "epizody": 30,
+    "J": 0.1028,
+    "J_konc": 0.0019,
+    "model_mse": 0.0153
+   },
+   {
+    "epizody": 40,
+    "J": 0.1028,
+    "J_konc": 0.002,
+    "model_mse": 0.0175
+   },
+   {
+    "epizody": 50,
+    "J": 0.1029,
+    "J_konc": 0.0021,
+    "model_mse": 0.0191
+   }
+  ]
+ ],
+ "wm_train_s": [
+  317.7,
+  200.0,
+  193.7,
+  192.1,
+  230.2
+ ],
+ "macs_polityka": 6272,
+ "macs_model": 20480,
+ "profile": {
+  "wall_s": 1402.4,
+  "peak_rss_gib": 0.98,
+  "mps_driver_gib": 0.0,
+  "within_limit": true
+ }
+}

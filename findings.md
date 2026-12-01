@@ -240,6 +240,36 @@ Następne pytanie: czy tablice rozdzielone między domeny (osobny zestaw wierszy
   eksperci w wersji tablicowej) albo przeplatanie danych dają zapominanie < 0,19?
 ```
 
+```text
+Iteracja: 12 | Domena: Robotyka (tylko symulacja) | Sprzęt: M1 Max CPU, MuJoCo 4.1 + PyTorch
+Oś przełomu & Mechanizm: ten sam mechanizm (model świata + polityka w wyobraźni, okno historii 10), ale cała
+  interakcja i ocena w MuJoCo — niezależnym silniku fizyki z natywnym tarciem suchym (więz) zamiast tanh.
+Kotwica problemu & Odrzucone ukryte założenie: że potwierdzone wyniki robotyki (2b, 5, 7, 9) są artefaktem
+  symulatora, który sam napisałem.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość):
+  - Dane: 50 epizodów w MuJoCo (150 s); po 10 epizodach J = 0,108–0,113.
+  - Obliczenia: trening 192–318 s CPU na seed; cały bieg 1402 s; szczyt pamięci procesu 0,98 GiB [VERIFIED].
+  - Jakość J [rad] (błąd końcowy) [VERIFIED, logs/iter12_mujoco.json]:
+      polityka z modelu świata, seedy 30–34:  0,1029 / 0,1023 / 0,1024 / 0,1025 / 0,1029  (0,0016–0,0021)
+      PID-50:                                 0,1965 / 0,2701 / 0,1945 / 0,1962 / 0,1948
+      PID-oracle strojony w MuJoCo:           0,1380  (0,036)
+      PD + kompensacja grawitacji-oracle:     0,1117  (0,009)
+    Własny symulator (2b): polityka 0,1017–0,1020, PID-oracle 0,1391 — różnica między silnikami ≤ 1%.
+Artefakty Inżynieryjne & Testy (Full Dev): src/sim/arm_mujoco.py (MJCF generowany z ArmParams, wsad ramion
+  w jednym modelu); tests/test_arm_mujoco.py: grawitacja zgodna z modelem analitycznym do 1e-5 N·m, macierz
+  bezwładności do 1e-6, trajektorie bez tarcia suchego ≤ 0,03 rad na 1 s, wynik niezależny od podziału wsadu,
+  złota liczba transferu PID-oracle (0,1410). scripts/arm.py --sim mujoco.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 543cdd4 [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team: kontrole strojone od nowa w MuJoCo (55 000 epizodów każda).
+  C1 (pełna separacja od PID-50): 0,1029 < 0,1945 → TAK.   C2 (każdy seed < PID-oracle 0,1380): TAK.
+  Audyt: zadania testowe i ziarno szumu wspólne (zamrożony test_J); polityka widzi to samo co PID plus własną
+  historię akcji; liczby zgodne z plikiem JSON; 5 seedów.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP — wynik nie jest artefaktem własnego symulatora)
+  Zostaje ograniczenie: ta sama parametryzacja obiektu i jedno zadanie; MuJoCo zmienia integrator i tarcie.
+Następne pytanie: ile z tego zysku daje sam model świata (PID strojony w wyobraźni), a ile klasa regulatora?
+  → Iteracja 14.
+```
+
 ## 1a. Pętla Zewnętrzna nr 1 (po Iteracjach 1, 2, 2b, 3, 4, 5) — 2026-12-01 20:10
 
 **Co dało realny zysk, a co było iluzją**
