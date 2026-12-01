@@ -1,6 +1,6 @@
-# Podsumowanie dla człowieka — stan na 2026-12-02 00:15
+# Podsumowanie dla człowieka — stan na 2026-12-02 00:45
 
-**W 30 sekund:** po ok. 5 h zakończone są 22 iteracje i trzy Pętle Zewnętrzne. Ostatnia godzina przyniosła dwie korekty moich własnych wyników: punkty odniesienia były niedostrojone — tempo uczenia w testach językowych i wzmocnienia PID w robotyce. Po korekcie oba potwierdzone mechanizmy nadal dają zysk, ale wyraźnie mniejszy, niż raportowałem wcześniej. Audyt tempa uczenia jeszcze się liczy.
+**W 30 sekund:** po ok. 5 h zakończone są 22 iteracje i trzy Pętle Zewnętrzne. Ostatnia godzina przyniosła dwie korekty moich własnych wyników: punkty odniesienia były niedostrojone — tempo uczenia w testach językowych i wzmocnienia PID w robotyce. Po korekcie potwierdzone mechanizmy nadal dają zysk, ale wyraźnie mniejszy, niż raportowałem wcześniej; doszedł trzeci potwierdzony: optymalizator Muon. Pełna tabela korekt jest w `findings.md`, sekcja 1d.
 
 ## Korekta 1 — robotyka (audyt zakończony)
 Kontrole PID strojone losowym przeszukiwaniem były słabsze niż PID dobrany zwykłą siatką.
@@ -18,11 +18,19 @@ Kontrole PID strojone losowym przeszukiwaniem były słabsze niż PID dobrany zw
 
 Uczciwe sformułowanie: z 50 epizodów, bez znajomości modelu obiektu, powstaje regulator tak dobry jak dobrze nastrojony klasyczny z pełną wiedzą o grawitacji. To zysk w danych i wiedzy wstępnej, nie w jakości ponad klasykę.
 
-## Korekta 2 — modele językowe (audyt w toku)
-- Punkt odniesienia w dotychczasowych testach miał tempo uczenia 2e-3. Optimum to 0,016; dostrojony mały model ma na enwik8 2,12 bitu/bajt zamiast 2,45.
-- Model z tablicami n-gramów po strojeniu ma ok. 1,90 (strojenie jeszcze trwa). Zysk tablic to więc ok. 0,22–0,23 zamiast 0,45 — nadal wyraźny, ale o połowę mniejszy.
-- Muon kontra AdamW: przy niedomkniętych siatkach Muon wygrywa o 0,154 i potrzebuje 1,77× mniej tokenów; rozstrzygnie strojenie obu stron.
-- Wcześniejsze wnioski, które nie zależą od tej korekty: zysk tablic maleje z długością treningu i z rozmiarem modelu; tablice nie chronią przed zapominaniem.
+## Korekta 2 — modele językowe (audyt zakończony)
+Punkt odniesienia w dotychczasowych testach miał tempo uczenia 2e-3; optimum to 0,016. Po strojeniu każdej strony osobno (enwik8, 16,4 M tokenów, 3 seedy, optimum wewnątrz siatki):
+
+| Wariant małego modelu | Bity na bajt | Zysk |
+|---|---|---|
+| Punkt odniesienia (AdamW) | 2,123 | — |
+| + tablice n-gramów | 1,906 | 0,217 (wcześniej podawałem 0,45) |
+| Muon zamiast AdamW | 2,022 | 0,100; ten sam poziom przy 1,58× mniejszej liczbie tokenów |
+
+- **Tablice n-gramów: utrzymane**, ale z o połowę mniejszym zyskiem. Zdanie „zamykają 98% luki do modelu o 5,4× większych obliczeniach” jest nieważne.
+- **Muon: potwierdzony** dopiero po strojeniu obu stron (zgodnie z literaturą, która podaje ok. 1,4× w małej skali).
+- **Do powtórzenia przy dostrojonym tempie:** jak zysk tablic zmienia się z długością treningu i rozmiarem modelu (Iteracje 16 i 18 mają teraz status hipotezy).
+- W toku: czy zyski Muona i tablic się sumują (Iteracja 24).
 
 ## Pozostałe werdykty (bez zmian)
 - Wagi ternarne przy tej samej liczbie bitów (1): przesunięcie kosztu, nie zysk. Uwaga: też mierzone przy niedostrojonym tempie uczenia.
