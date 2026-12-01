@@ -1,6 +1,6 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: INNER
-ostatni_zapis: "2026-12-01T20:10+01:00"
+ostatni_zapis: "2026-12-01T20:23+01:00"
 iteracje_zakonczone:
   1: "NIEROZSTRZYGNIĘTE — ternary przy równych bitach: 1,7729 vs 2,0366 (równe tokeny, TAK), vs 1,6580 (równe FLOPs treningu, NIE)"
   2: "NIEROZSTRZYGNIĘTE — model świata 0,1026 vs PID-oracle 0,1391; kryterium H2a wadliwe"
@@ -8,14 +8,15 @@ iteracje_zakonczone:
   3: "ODRZUCONE — haszowane n-gramy bez weryfikacji: 4,27–7,31 bpb"
   4: "ODRZUCONE — dokładne liczniki: 1,7362 przy 232 MB; 5,31 przy 0,64 MB; najlepszy Transformer 1,6580"
   5: "POTWIERDZONE — OOD: WM lepszy od PID-oracle na 7/7 zaburzeń; adaptacja przy 80 ms pogarsza (0,1817 → 0,2142)"
+  6: "POTWIERDZONE — tablice n-gramów 4×2^16: 1,6663 vs fp96 2,0366 przy równych FLOPs; kontrola przesuniętych indeksów 2,0539; 2^12 wierszy: 1,8025; koszt: pamięć 51,3 MB"
 petla_zewnetrzna_1: "zrobiona 20:10 (findings.md sekcja 1a): operator Problem Reformulation, kierunek DEEPEN na dwóch osiach"
 iteracje_w_toku:
-  6: "LLM, haszowane osadzenia n-gramów. bash experiments/run_iter06.sh > logs/iter06_run.log (5 biegów: fp96_chk_s0, ng16_s0, ng16_s1, ng12_s0, ng16_shift_s0). Kryteria H6a–c w PREREG. fp96_chk musi dać 2,0409 (krok 750 zgodny: 2,4571)."
-  7: "Robotyka, okno historii 10. python3 experiments/arm_ood.py --hist 10 --out logs/iter07_ood_hist10.json > logs/iter07_run.log. Kryteria H7a (nominalny ≤ 0,1076), H7b (adaptacja przy 80 ms poprawia każdy seed i średnia < 0,1817)."
+  7: "Robotyka, okno historii 10. logs/iter07_run.log → logs/iter07_ood_hist10.json. Kryteria H7a (nominalny ≤ 0,1076), H7b (adaptacja przy 80 ms poprawia każdy seed i średnia < 0,1817). Zero-shot już jest: 80 ms = 0,1795/0,1862/0,1849 (bez poprawy względem okna 5)."
+  8: "LLM, tablice niskobitowe. bash experiments/run_iter08.sh > logs/iter08_run.log (ng16q_s0, ng14q_s0, ng18q_s0; PTQ 8/4/3/2/1 bit). Kryteria H8a, H8b w PREREG; ng16q_s0 musi przed kwantyzacją dać 1,6636."
 nastepny_krok: "Po 6 i 7: wpisy do findings.md + results.tsv (+ DEAD_ENDS przy ODRZUCONE), potem kolejne z IDEAS_QUEUE.md (0b realizm serw: luz i strefa martwa; 0c PID strojony w wyobraźni; 0d tablice niskobitowe). Następna Pętla Zewnętrzna po Iteracji 9 albo po 3 odrzuceniach z rzędu."
-najlepszy_wynik: "Robotyka (symulacja): polityka z modelu świata J = 0,102 po 50 epizodach wobec PID-oracle 0,139, potwierdzone na 8 seedach i 7 zaburzeniach. LLM: brak czystego zysku; punkt Pareto to wąski FP16 trenowany dłużej (1,658 bpb, 1 MB)."
+najlepszy_wynik: "Robotyka (symulacja): polityka z modelu świata J = 0,102 po 50 epizodach wobec PID-oracle 0,139, potwierdzone na 8 seedach i 7 zaburzeniach. LLM: fp96 + haszowane osadzenia n-gramów = 1,666 bpb przy FLOPs i tokenach fp96 (2,037); to samo bpb bez tablic wymaga 5,43× więcej FLOPs; koszt 51 MB pamięci."
 odrzucone_z_rzedu: 0
-iteracje_od_petli_zewnetrznej: 0
+iteracje_od_petli_zewnetrznej: 1
 literatura: "raport gotowy i wysłany: reports/Oszczędny trening modeli od zera.md; notatki w research_notes/"
 zasady_lokalne:
   - "git: repo tylko w tym katalogu; przed git reset sprawdzić git rev-parse --show-toplevel"
