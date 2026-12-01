@@ -286,3 +286,17 @@ Kryteria (σ = rozstęp seedów bpb_B wariantu paged):
 - Raportowane dodatkowo: zapominanie wariantu frozen_shared (rozkład zapominania z Iteracji 10 na pień vs tablice); odległość do 1,727; koszt pamięci strony (14 MB po kwantyzacji 4-bit, wg Iteracji 8).
 
 Audyt Red-Team po biegu: bpb_A dla wariantu paged liczone z wyzerowaną tablicą NIE jest miarą zapominania (stare tablice są podmieniane) — nie raportować go jako takiej; sprawdzić, że w wariancie paged wagi pnia po treningu są bitowo równe wagom z punktu kontrolnego.
+
+## Iteracja 16 — LLM — czy zysk tablic n-gramów utrzymuje się przy dłuższym treningu (enwik8, 2,5× budżetu) (2026-12-01)
+
+Skąd: Iteracje 6 i 13 mierzą wczesną fazę uczenia (16,4 M tokenów). Możliwe, że tablice tylko przyspieszają początek, a przy dłuższym treningu gęsty model je dogania; wtedy nie ma czego skalować ani eskalować.
+
+Biegi (`scripts/run_iter16.sh`): enwik8, 5000 kroków = 41 M tokenów (43% jednego przejścia), 3 seedy fp96 i 3 seedy fp96 + tablice 4×2^16 (z oceną po kwantyzacji 4-bit), harmonogram kosinusowy po 5000 krokach, ocena co 500 kroków. Limit czasu biegu 1200 s (powyżej 10 min pilota — świadome odstępstwo dla testu potwierdzającego).
+
+Kryteria:
+- H16a: każdy z 3 seedów z tablicami ma val bpb niższe niż każdy z 3 seedów fp96 po 5000 krokach.
+- H16b: zysk po 5000 krokach ≥ 50% zysku po 2000 krokach (0,4516 → próg 0,2258).
+- Werdykt: POTWIERDZONE, jeśli H16a i H16b; ODRZUCONE, jeśli H16a nie zachodzi; inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane dodatkowo: zysk na oknach nowych; ile tokenów potrzebuje fp96, by osiągnąć bpb modelu z tablicami po 2000 krokach (2,0025) — współczynnik oszczędności danych odczytany z krzywej.
+
+Znane ograniczenia przed startem: nadal mniej niż jedno przejście po korpusie i model 0,5 M parametrów; krzywe z harmonogramu 5000 kroków nie są identyczne z biegami 2000 kroków (inna szybkość wygaszania lr).
