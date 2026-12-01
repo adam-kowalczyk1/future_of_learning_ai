@@ -36,3 +36,45 @@ clA_ng_s2 step 500 tok 4.1M t 36s val_bpb 1.8759
 clA_ng_s2 step 750 tok 6.1M t 53s val_bpb 1.7900
 clA_ng_s2 step 1000 tok 8.2M t 71s val_bpb 1.7480
 clA_ng_s2 step 1250 tok 10.2M t 89s val_bpb 1.7097
+clA_ng_s2 step 1500 tok 12.3M t 111s val_bpb 1.6835
+clA_ng_s2 step 1750 tok 14.3M t 133s val_bpb 1.6678
+clA_ng_s2 step 2000 tok 16.4M t 154s val_bpb 1.6594
+clA_ng_s2 okna nowe (4424): val_bpb 1.7511 | wszystkie 1.6594
+WYNIK {"name": "clA_ng_s2", "mbytes": 51.342, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.6594, "profile": {"wall_s": 173.2, "peak_rss_gib": 1.47, "mps_driver_gib": 2.4, "within_limit": true}}
+p15_paged_s2 step 0 tok 0.0M t 0s val_bpb 4.0153
+p15_paged_s2 step 250 tok 2.0M t 19s val_bpb 2.0793
+p15_paged_s2 step 500 tok 4.1M t 38s val_bpb 1.9958
+p15_paged_s2 step 750 tok 6.1M t 61s val_bpb 1.9661
+p15_paged_s2 step 1000 tok 8.2M t 81s val_bpb 1.9563
+p15_paged_s2 drugi korpus (data/corpus.bin): val_bpb przed 3.81 po 2.2788
+p15_paged_s2 okna nowe (5237): val_bpb 2.0372 | wszystkie 1.9563
+WYNIK {"name": "p15_paged_s2", "mbytes": 51.342, "steps": 1000, "tokens": 8192000, "final_val_bpb": 1.9563, "profile": {"wall_s": 99.8, "peak_rss_gib": 1.71, "mps_driver_gib": 2.41, "within_limit": true}}
+p15_frozen_shared_s2 step 0 tok 0.0M t 0s val_bpb 2.7249
+p15_frozen_shared_s2 step 250 tok 2.0M t 20s val_bpb 2.0260
+p15_frozen_shared_s2 step 500 tok 4.1M t 40s val_bpb 1.9670
+p15_frozen_shared_s2 step 750 tok 6.1M t 61s val_bpb 1.9445
+p15_frozen_shared_s2 step 1000 tok 8.2M t 82s val_bpb 1.9372
+p15_frozen_shared_s2 drugi korpus (data/corpus.bin): val_bpb przed 1.6594 po 1.9735
+p15_frozen_shared_s2 okna nowe (5237): val_bpb 2.0154 | wszystkie 1.9372
+WYNIK {"name": "p15_frozen_shared_s2", "mbytes": 51.342, "steps": 1000, "tokens": 8192000, "final_val_bpb": 1.9372, "profile": {"wall_s": 101.1, "peak_rss_gib": 1.71, "mps_driver_gib": 2.41, "within_limit": true}}
+p15_scratchB_s0 step 0 tok 0.0M t 0s val_bpb 8.0656
+p15_scratchB_s0 step 250 tok 2.0M t 22s val_bpb 2.2109
+p15_scratchB_s0 step 500 tok 4.1M t 43s val_bpb 2.0146
+p15_scratchB_s0 step 750 tok 6.1M t 65s val_bpb 1.9279
+p15_scratchB_s0 step 1000 tok 8.2M t 87s val_bpb 1.8967
+p15_scratchB_s0 okna nowe (5237): val_bpb 1.9815 | wszystkie 1.8967
+WYNIK {"name": "p15_scratchB_s0", "mbytes": 51.342, "steps": 1000, "tokens": 8192000, "final_val_bpb": 1.8967, "profile": {"wall_s": 101.3, "peak_rss_gib": 0.96, "mps_driver_gib": 2.4, "within_limit": true}}
+p15_scratchB_s1 step 0 tok 0.0M t 0s val_bpb 8.2034
+p15_scratchB_s1 step 250 tok 2.0M t 22s val_bpb 2.2128
+p15_scratchB_s1 step 500 tok 4.1M t 45s val_bpb 1.9972
+p15_scratchB_s1 step 750 tok 6.1M t 67s val_bpb 1.9175
+p15_scratchB_s1 step 1000 tok 8.2M t 90s val_bpb 1.8909
+p15_scratchB_s1 okna nowe (5237): val_bpb 1.9766 | wszystkie 1.8909
+WYNIK {"name": "p15_scratchB_s1", "mbytes": 51.342, "steps": 1000, "tokens": 8192000, "final_val_bpb": 1.8909, "profile": {"wall_s": 103.7, "peak_rss_gib": 0.96, "mps_driver_gib": 2.4, "within_limit": true}}
+p15_scratchB_s2 step 0 tok 0.0M t 0s val_bpb 8.1534
+p15_scratchB_s2 step 250 tok 2.0M t 23s val_bpb 2.2151
+p15_scratchB_s2 step 500 tok 4.1M t 46s val_bpb 1.9951
+p15_scratchB_s2 step 750 tok 6.1M t 69s val_bpb 1.9170
+p15_scratchB_s2 step 1000 tok 8.2M t 92s val_bpb 1.8806
+p15_scratchB_s2 okna nowe (5237): val_bpb 1.9664 | wszystkie 1.8806
+WYNIK {"name": "p15_scratchB_s2", "mbytes": 51.342, "steps": 1000, "tokens": 8192000, "final_val_bpb": 1.8806, "profile": {"wall_s": 106.0, "peak_rss_gib": 0.96, "mps_driver_gib": 2.4, "within_limit": true}}

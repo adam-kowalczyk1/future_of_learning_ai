@@ -1,0 +1,5 @@
+wprost (0.1038, 0.0031)  PID-50 [(0.1792, 0.0375), (0.1472, 0.0242), (0.1531, 0.0193), (0.1338, 0.0179), (0.1461, 0.0295)]  PID-przeszukiwanie (0.1362, 0.0226)  (74s)
+  WM seed 0 po 10 epizodach: J=0.2139 J_konc=0.0815 model_mse=0.0760
+  WM seed 0 po 20 epizodach: J=0.1704 J_konc=0.0476 model_mse=0.0576
+  WM seed 0 po 30 epizodach: J=0.1554 J_konc=0.0385 model_mse=0.0560
+  WM seed 0 po 40 epizodach: J=0.1464 J_konc=0.0308 model_mse=0.0524

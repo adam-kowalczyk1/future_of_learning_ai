@@ -509,6 +509,38 @@ Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP / PROCEED)
 Następne pytanie: czy zysk utrzymuje się przy dłuższym treningu (2,5× i więcej) i przy większym modelu?
 ```
 
+```text
+Iteracja: 15 | Domena: LLM | Sprzęt: M1 Max MPS (src/, scripts/lm.py)
+Oś przełomu & Mechanizm: uczenie ciągłe przez stronicowanie pamięci — pień zamrożony po domenie A, nowa domena B
+  dostaje świeżą (wyzerowaną) stronę tablic n-gramów; stare tablice zostają nietknięte dla A.
+Kotwica problemu & Odrzucone ukryte założenie: że nową domenę trzeba uczyć we wspólnych wagach; przy osobnej
+  stronie tablic i zamrożonym pniu zapominanie A jest zerowe z konstrukcji.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): faza B = 1000 kroków (8,2 M tokenów) na kodzie
+  Pythona, 3 seedy [VERIFIED, logs/p15_*.json]:
+      wariant                                   bpb na B (3 seedy)           zapominanie A
+      paged: zamrożony pień + świeża tablica    1,9531 / 1,9524 / 1,9563     0 z konstrukcji
+      frozen_shared: zamrożony pień, wspólna    1,9360 / 1,9366 / 1,9372     +0,308 / +0,285 / +0,314
+      scratchB: cały model od zera tylko na B   1,8967 / 1,8909 / 1,8806     nie dotyczy
+      (z Iteracji 10) pełne dostrajanie fp96    1,951                        +0,378
+      (z Iteracji 10) pełne dostrajanie z tabl. 1,727                        +0,383
+  Koszt strony: 14 MB po kwantyzacji 4-bit; trening wymaga wstecznego przejścia przez zamrożony pień (FLOPs bez zysku).
+Artefakty Inżynieryjne & Testy (Full Dev): scripts/lm.py --reset_tables, kontrola trunk_unchanged (wagi pnia
+  bitowo równe punktowi kontrolnemu: True we wszystkich 6 biegach z zamrożonym pniem); scripts/run_iter15.sh.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 738540e [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H15a (bpb_B ≤ 1,951): średnia 1,9539 → NIE (brakło 0,003).
+  H15b (lepiej niż model uczony od zera na B): 1,9539 vs 1,8894 → NIE; od zera jest lepiej o 0,065.
+  Audyt: bpb_A z wyzerowaną tablicą nie jest raportowane jako zapominanie; 3 seedy; liczby z plików JSON.
+  Rozkład zapominania z Iteracji 10 [INFERRED]: przy zamrożonym pniu samo nadpisywanie wspólnych tablic daje
+  +0,30 bpb, czyli większość z +0,35–0,38.
+Werdykt: ODRZUCONE  (Decyzja pętli: DISCARD — flaga --reset_tables zostaje jako narzędzie pomiaru)
+  Zamrożony pień nie daje transferu: osobny mały model na domenę (pień 1 MB + tablice) ma zero zapominania
+  z konstrukcji ORAZ lepszą jakość na nowej domenie (1,889) niż stronicowanie (1,954). Kryterium prostoty
+  rozstrzyga na korzyść osobnych modeli; wiedza o domenie siedzi w tablicach, nie w pniu.
+Następne pytanie: (oś uczenia ciągłego zamknięta po dwóch odrzuceniach) czy zysk tablic utrzymuje się przy
+  dłuższym treningu? → Iteracja 16.
+```
+
 ## 1b. Pętla Zewnętrzna nr 2 (po Iteracjach 6–14) — 2026-12-01 21:35
 
 **Co dało realny zysk, a co było iluzją**
