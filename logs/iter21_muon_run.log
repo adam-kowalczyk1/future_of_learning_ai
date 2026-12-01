@@ -1,0 +1,6 @@
+a21_muon_lr0.02_s0: val_bpb 2.0254
+a21_muon_lr0.04_s0: val_bpb 2.0231
+a21_muon_lr0.08_s0: val_bpb 2.0426
+a21_muon_lr0.04_s1: val_bpb 2.019
+a21_muon_lr0.04_s2: val_bpb 2.0245
+WYNIK {"tag": "a21_muon", "param": "muon_lr", "points_seed0": {"0.02": 2.0254, "0.04": 2.0231, "0.08": 2.0426}, "best": 0.04, "bracketed": true, "best_seeds": [2.0231, 2.019, 2.0245], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--opt", "muon", "--lr", "0.016"]}

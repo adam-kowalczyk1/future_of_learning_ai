@@ -794,6 +794,54 @@ Następne pytanie: ile prawdziwych epizodów potrzebuje dobry klasyczny tuner PD
   dojść do 0,131 — i czy model świata z 50 epizodów pozwala dostroić PD siatką w wyobraźni do tego poziomu?
 ```
 
+```text
+Iteracja: 21 | Domena: LLM | Sprzęt: M1 Max MPS — audyt Red-Team: strojenie tempa uczenia z domknięciem siatki
+Oś przełomu & Mechanizm: bez nowego mechanizmu — każda rodzina (baseline AdamW, baseline + tablice n-gramów, Muon)
+  dostaje własne lr, podwajane aż optimum znajdzie się wewnątrz siatki; potem 3 seedy przy najlepszym lr.
+Kotwica problemu & Odrzucone ukryte założenie: że lr 2e-3, użyte we wszystkich wcześniejszych iteracjach LLM, jest
+  rozsądnym punktem odniesienia dla wszystkich wariantów.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, fp96, 2000 kroków (16,4 M tokenów)
+  [VERIFIED, logs/a21_*_bracket.json]:
+      rodzina                 siatka lr (seed 0)                                              najlepsze   3 seedy                    średnia
+      baseline AdamW          1e-3 2,798 | 2e-3 2,465 | 4e-3 2,243 | 8e-3 2,132 | 0,016 2,116 | 0,032 2,176   0,016   2,1164 / 2,1268 / 2,1242   2,1225
+      baseline + tablice      2e-3 2,002 | 4e-3 1,939 | 8e-3 1,906 | 0,016 1,899 | 0,032 1,895 | 0,064 1,920   0,032   1,8954 / 1,8974 / 1,9249   1,9059
+      Muon (aux AdamW 0,016)  0,02 2,025 | 0,04 2,023 | 0,08 2,043                                             0,04    2,0231 / 2,0190 / 2,0245   2,0222
+  Wszystkie trzy optima leżą wewnątrz siatki. Baseline przy lr 2e-3 był niedostrojony o 0,33 bpb (2,454 → 2,1225).
+  Tablice: zysk 0,2166 bpb (na oknach nowych 0,2185). Muon: 0,1003 bpb przy równych tokenach; końcowy poziom
+  AdamW osiąga w kroku ~1269 z 2000, czyli 1,58× mniej tokenów. Czas biegu: Muon 177–189 s, AdamW 174–176 s.
+Artefakty Inżynieryjne & Testy (Full Dev): scripts/lr_bracket.py (strojenie z domknięciem, obsługa rozbieżności),
+  scripts/run_iter21.sh; błąd CLI narzędzia naprawiony w 1. próbie (nazwa parametru brana za flagę).
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 25ca1fe [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  T1 (tablice: pełna separacja i zysk ≥ 0,10 przy najlepszych lr obu stron): 1,9249 < 2,1164, zysk 0,2166 → TAK.
+  T2 (Muon: pełna separacja i ≥ 1,3× mniej tokenów): 2,0245 < 2,1164; 1,58× → TAK.
+  Warunek ważności (optimum wewnątrz siatki): spełniony dla wszystkich trzech rodzin.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP — z nowymi liczbami)
+  - Tablice n-gramów (Iteracje 6, 13): UTRZYMANE, zysk 0,217 bpb zamiast raportowanych 0,45.
+  - Muon (Iteracja 20): POTWIERDZONE po strojeniu obu stron — 0,100 bpb przy równych tokenach, 1,58× mniej tokenów
+    do poziomu AdamW (literatura: ~1,4× przy 0,1 B parametrów [REPORTED]).
+Następne pytanie: czy oba zyski się sumują (Muon + tablice, każde przy własnym lr)? → Iteracja 24.
+```
+
+## 1d. Korekty wcześniejszych wpisów po audytach (Iteracje 21 i 22) — 2026-12-02 00:40
+
+Pomiary w starszych wpisach są prawdziwe, ale część porównań używała niedostrojonych punktów odniesienia. Co obowiązuje teraz:
+
+| Wpis | Co było napisane | Co obowiązuje po audycie |
+|---|---|---|
+| Iteracje 6, 13 (tablice n-gramów) | zysk 0,38–0,45 bpb; „98% luki do modelu o 5,4× większych FLOPs zamknięte” | zysk 0,217 bpb na enwik8 przy dostrojonych lr obu stron; zdanie o „98% luki” jest NIEWAŻNE (model fp240 też miał lr 2e-3) |
+| Iteracja 16 (dłuższy trening) | zysk maleje 0,45 → 0,24 przy 2,5× treningu | mierzone przy lr 2e-3 — kierunek prawdopodobny, liczby do powtórzenia przy dostrojonym lr; nie traktować jako ustalone |
+| Iteracja 18 (model 6× większy) | zysk 0,083 | mierzone przy lr 2e-3 dla obu — do powtórzenia; wniosek „mechanizm słabnie ze skalą” ma status hipotezy |
+| Iteracja 1 (wagi ternarne) | ternarny lepszy przy równych tokenach, gorszy przy równych FLOPs | mierzone przy lr 2e-3 dla wszystkich wariantów — werdykt NIEROZSTRZYGNIĘTE zostaje, liczby porównawcze nieaktualne |
+| Iteracje 8, 10, 15 (kwantyzacja tablic, uczenie ciągłe) | wnioski względne między wariantami z tablicami | mierzone przy lr 2e-3; wnioski jakościowe prawdopodobnie zostają, niepowtórzone |
+| Iteracja 20 (Muon) | NIEROZSTRZYGNIĘTE do czasu strojenia | POTWIERDZONE w Iteracji 21: 1,58× mniej tokenów |
+| Iteracje 2, 2b, 12 (robotyka) | polityka bije „PID-oracle” (0,139) o 26% i „PD + kompensacja-oracle” (0,112) | polityka ~0,102 bije najlepszy PID (0,131) o 22%; z najlepszym PD + kompensacją z prawdziwego modelu (0,104) REMIS |
+| Iteracja 5 (odporność) | lepsza od PID-oracle na 7 z 7 zaburzeń | lepsza od najlepszego PD na 8 z 8; od PD + kompensacji na 6 z 8 (gorsza przy zmienionym opóźnieniu) |
+| Iteracja 14 (PID strojony w modelu) | dorównuje PID-oracle (0,142 vs 0,139) | do najlepszego PD (0,131) brakuje 8%; strojenie siatką w modelu — Iteracja 23 |
+| Iteracja 19 (SO-ARM100, moment) | — | NIEROZSTRZYGNIĘTE: polityka 0,113 ≈ dobrze nastrojony PD 0,116 |
+
+**Zasada na przyszłość:** żadnego `POTWIERDZONE`, dopóki punkt odniesienia nie jest nastrojony do optimum leżącego wewnątrz siatki (lr; wzmocnienia regulatora).
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

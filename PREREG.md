@@ -423,3 +423,17 @@ Kryteria:
 - Raportowane dodatkowo: PD strojony w modelu bez kompensacji wobec 0,1308; średni błąd nauczonego członu wyprzedzającego względem prawdziwej grawitacji [N·m]; czy optimum siatki leży na krawędzi.
 
 Znane ograniczenia przed startem: struktura „PD + stały człon” zakłada, że głównym nieliniowym składnikiem jest grawitacja — prawda dla tego obiektu, niekoniecznie dla innych; jeden obiekt, własny symulator.
+
+## Iteracja 24 — LLM — czy zyski Muona i tablic n-gramów się sumują (enwik8) (2026-12-02)
+
+Skąd: po audycie Iteracji 21 oba mechanizmy mają potwierdzony zysk przy dostrojonych lr: tablice 0,2166 bpb (1,9059), Muon 0,1003 bpb (2,0222), baseline 2,1225. Działają na różne rzeczy (pojemność dla krótkich kontekstów vs geometria aktualizacji wag ukrytych), więc hipoteza: zyski są w dużej mierze addytywne.
+
+Bieg: Muon (lr 0,04, z Iteracji 21) dla macierzy w blokach + tablice 4×2^16 przy AdamW; strojone jest lr pomocniczego AdamW (tablice, osadzenia, głowica) narzędziem `scripts/lr_bracket.py` od 0,008 z podwajaniem do domknięcia; 3 seedy przy najlepszym: `.venv/bin/python scripts/lr_bracket.py --tag a24_muon_ng16 --start 0.008 -- --corpus data/dl_enwik8/enwik8 --opt muon --muon_lr 0.04 --ngram_orders 2,3,4,6`.
+
+Kryteria:
+- H24a: każdy z 3 seedów połączenia ma val bpb niższe niż każdy z 3 seedów lepszego pojedynczego mechanizmu (tablice: 1,8954 / 1,8974 / 1,9249).
+- H24b (addytywność): zysk połączenia względem baseline'u (2,1225) ≥ 0,8 · (0,2166 + 0,1003) = 0,2535, czyli średnie bpb ≤ 1,8690.
+- Werdykt: POTWIERDZONE, jeśli H24a i H24b; NIEROZSTRZYGNIĘTE, jeśli tylko H24a; ODRZUCONE, jeśli H24a nie zachodzi.
+- Warunek ważności: optimum lr wewnątrz siatki. Raportowane: wynik na oknach nowych, czas biegu.
+
+Znane ograniczenia przed startem: lr Muona wzięte z Iteracji 21 (strojone bez tablic), nie strojone łącznie; model 0,5 M parametrów, wczesna faza uczenia.

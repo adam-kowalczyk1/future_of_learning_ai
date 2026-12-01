@@ -1,0 +1,18 @@
+PID-oracle (0.1391, 0.0242)  PD+komp.-oracle (0.1115, 0.0088)  PID-50 [(0.1846, 0.078), (0.2002, 0.0411), (0.1974, 0.0467), (0.2043, 0.0504), (0.2288, 0.1298)]  (16s)
+  WM seed 50 po 10 epizodach: J=0.108 J_konc=0.0075
+  WM seed 50 po 20 epizodach: J=0.1028 J_konc=0.0024
+  WM seed 50 po 30 epizodach: J=0.1025 J_konc=0.0024
+  WM seed 50 po 40 epizodach: J=0.1019 J_konc=0.0016
+  WM seed 50 po 50 epizodach: J=0.1016 J_konc=0.0013
+  WM seed 51 po 10 epizodach: J=0.1083 J_konc=0.0081
+  WM seed 51 po 20 epizodach: J=0.1027 J_konc=0.0024
+  WM seed 51 po 30 epizodach: J=0.1028 J_konc=0.0026
+  WM seed 51 po 40 epizodach: J=0.102 J_konc=0.0019
+  WM seed 51 po 50 epizodach: J=0.1016 J_konc=0.0013
+  WM seed 52 po 10 epizodach: J=0.1086 J_konc=0.0085
+  WM seed 52 po 20 epizodach: J=0.1037 J_konc=0.0038
+  WM seed 52 po 30 epizodach: J=0.1025 J_konc=0.0023
+  WM seed 52 po 40 epizodach: J=0.1019 J_konc=0.0016
+  WM seed 52 po 50 epizodach: J=0.1022 J_konc=0.002
+  WM seed 53 po 10 epizodach: J=0.108 J_konc=0.0078
+  WM seed 53 po 20 epizodach: J=0.1028 J_konc=0.0025
