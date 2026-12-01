@@ -138,6 +138,92 @@ Następne pytanie: czy okno historii akcji dłuższe niż największe spodziewan
   pogorszenie przy 80 ms i pozwala adaptacji działać, bez straty na obiekcie nominalnym?
 ```
 
+```text
+Iteracja: 1 | Domena: LLM
+Oś przełomu & Mechanizm: fizyka obliczeń — wagi ternarne {-1,0,+1} + aktywacje 8-bit trenowane od zera (QAT, STE),
+  model poszerzony tak, by zajmował tyle samo bitów wag co gęsty FP16 (d = 240 vs d = 96; 1,016 vs 1,009 MB).
+Kotwica problemu & Odrzucone ukryte założenie: że wagi muszą być FP16; ale też założenie z prac o BitNet, że
+  zysk „na bit” jest darmowy — tu sprawdzane przy równych bitach ORAZ równych FLOPs treningu.
+Bilans liczb (FLOPs/VRAM, Energia, Dane, Jakość):
+  - Jakość, val bpb [VERIFIED, logs/*.json]:
+      fp96        (1,009 MB, 16,4 M tokenów, 5,56×10^13 FLOPs):  2,0409 / 2,0324  (średnia 2,0366)
+      tern240     (1,016 MB, 16,4 M tokenów, 3,02×10^14 FLOPs):  1,7561 / 1,7897  (średnia 1,7729)
+      fp240       (5,841 MB, 16,4 M tokenów, 3,02×10^14 FLOPs):  1,6619
+      fp96_flops  (1,009 MB, 89,0 M tokenów, 3,02×10^14 FLOPs):  1,6580
+  - Podatek ternarny przy tej samej szerokości: +0,111 bpb (1,7729 vs 1,6619) [VERIFIED, 1 seed fp240].
+  - Obliczenia treningu: krok QAT 1,9× wolniejszy niż FP tej samej szerokości (5,1 vs 9,8 it/s, czysty pomiar
+    na MPS) [VERIFIED]. Wąski FP16 dochodzi do 1,7729 po ~40,4 M tokenów = 1,37×10^14 FLOPs, czyli 2,2× mniej
+    FLOPs niż model ternarny, za cenę 2,5× więcej tokenów (kolejne przejścia po tym samym korpusie)
+    [INFERRED, interpolacja krzywej].
+  - Energia wnioskowania (model analityczny 7 nm, nie pomiar; experiments/energy_model.py): przy równych bitach
+    i batchu 1: fp96 2,05 µJ/token, tern240 1,92 µJ/token → 1,07×, bo 1,77 µJ to pobranie wag z pamięci.
+    Przy batchu 64: 0,310 vs 0,166 µJ → 1,9× (akumulator 32-bit) do 3,2× (założenia prac BitNet).
+    Uwaga Amdahla: w tern240 iloczyny aktywacja × aktywacja w uwadze to ~40% arytmetyki przy kontekście 128.
+  - Energia treningu (ta sama tabela): tern240 i fp96_flops po 255 J samej arytmetyki FP32, fp96 47 J [INFERRED].
+  - Dane: ten sam korpus 23 MB; model szeroki jest 5,4× oszczędniejszy w tokenach, wąski w FLOPs.
+Dowód / Literatura / Kod [etykiety]: experiments/lm_bench.py, run_iter01.sh, prerejestracja w commicie 3b5556d
+  [VERIFIED]. Literatura: TriLM 3,9 B ≈ FloatLM 1,1 B w stracie; małe modele ternarne potrzebują ~2× szerszych
+  warstw; energia BitNet wszędzie szacowana, koszt treningu nieraportowany [REPORTED]. Schemat BitLinear
+  odtworzony z pamięci, niesprawdzony względem kodu Microsoftu [NOT VERIFIED].
+Test Zabójczy (Killer Test) & Kontrola negatywna: σ = 0,0336 (rozstęp seedów tern240).
+  H1a (równe bity, równe tokeny): 1,7729 < 2,0366 − 2σ = 1,9694 → TAK.
+  H1b (równe bity, równe FLOPs treningu; gęsty baseline trenowany 5,43× dłużej): 1,7729 < 1,6580 − 2σ → NIE;
+  wąski FP16 jest lepszy o 0,115 bpb.
+  Dodatkowo: przy równych FLOPs treningu wąski FP16 (1 MB) dorównuje szerokiemu FP16 (5,8 MB): 1,658 vs 1,662.
+Werdykt: NIEROZSTRZYGNIĘTE  (Decyzja pętli: CAUTION — nie rozwijać poszerzania ternarnego w tej skali)
+  Model ternarny wygrywa tylko wtedy, gdy ograniczeniem jest liczba tokenów, a nie obliczenia treningu; przy
+  stałym budżecie FLOPs i tej samej pamięci wnioskowania lepszy jest zwykły FP16 trenowany dłużej.
+Następne pytanie: czy istnieje sposób trenowania ternarnego bez 5,4× narzutu FLOPs — np. bez wag ukrytych FP
+  (pozycja 3 kolejki) — skoro literatura mówi, że mała aktualizacja wymaga licznika o wysokiej rozdzielczości?
+```
+
+```text
+Iteracja: 4 | Domena: LLM
+Oś przełomu & Mechanizm: pamięć zamiast arytmetyki, wersja poprawiona — dokładne liczniki n-gramów bajtowych
+  (rzędy 1–12) z weryfikacją kontekstu kluczem 64-bit i interpolowanym odejmowaniem bezwzględnym. Uczenie =
+  sortowanie i zliczanie w jednym przejściu, bez gradientu.
+Kotwica problemu & Odrzucone ukryte założenie: jak w Iteracji 3; nowe równanie względem odrzuconej wersji:
+  niewidziany kontekst oddaje całą masę niższemu rzędowi zamiast czytać liczniki obcych kontekstów.
+Bilans liczb (FLOPs/VRAM, Energia, Dane, Jakość):
+  - Jakość i pamięć [VERIFIED, logs/iter04_ngram_exact.json] (próg liczności → MB → val bpb):
+      1 → 231,8 MB → 1,7362 | 2 → 86,4 → 1,9077 | 4 → 35,9 → 2,1884 | 16 → 8,57 → 2,9395 |
+      64 → 2,34 → 3,9777 | 256 → 0,64 → 5,3105
+  - Obliczenia: 128–151 s na jednym rdzeniu CPU (maszyna obciążona) [VERIFIED]; 16 sortowań po ~23 M kluczy,
+    czyli rząd 10^10 porównań [INFERRED]. Gęsty fp96 dochodzi do 1,7362 po ~48,1 M tokenów = 1,63×10^14 FLOPs
+    [INFERRED, interpolacja], więc ok. 4 rzędy wielkości więcej operacji elementarnych.
+  - Pamięć: 230× więcej niż fp96 dla porównywalnej jakości; przycinanie do ~1 MB niszczy jakość.
+  - Dane: 22,9 M bajtów, jedno przejście.
+Dowód / Literatura / Kod [etykiety]: experiments/ngram_exact.py, prerejestracja w commicie 41f2171 [VERIFIED];
+  test w kodzie: suma p po 256 bajtach = 1 [VERIFIED].
+Test Zabójczy (Killer Test) & Kontrola negatywna: gęste Transformery z Iteracji 1 na tym samym ewaluatorze.
+  H4a (pamięć ≤ 1,1 MB): 5,3105 vs 2,0366 → NIE.
+  H4b (dowolna pamięć): 1,7362 vs 1,6580 (fp96_flops) i 1,6619 (fp240) → NIE.
+Werdykt: ODRZUCONE  (Decyzja pętli: DISCARD jako zamiennik Transformera; KEEP jako tani składnik/prior)
+  Co przetrwało: bez gradientu, w ~2,5 min na jednym rdzeniu, model zliczający bije fp96 po 16,4 M tokenów
+  (2,037) i model ternarny (1,773); przegrywa dopiero z Transformerami o 5,4× większym budżecie FLOPs.
+  To wymiana operacji na pamięć (4 rzędy mniej operacji, 2 rzędy więcej pamięci), nie zysk we wszystkich
+  czterech wymiarach.
+Następne pytanie: czy ten sam rodzaj pamięci, ale uczony gradientem i wpięty w mały Transformer (haszowane
+  osadzenia n-gramów), daje zysk jakości przy niezmienionych FLOPs? → Iteracja 6.
+```
+
+## 1a. Pętla Zewnętrzna nr 1 (po Iteracjach 1, 2, 2b, 3, 4, 5) — 2026-12-01 20:10
+
+**Co dało realny zysk, a co było iluzją**
+
+| Mechanizm | Wymiar, w którym wygrywa | Wymiar, w którym płaci | Status |
+|---|---|---|---|
+| Model świata + polityka w wyobraźni (robotyka, symulacja) | jakość: J 0,102 vs 0,139 dla PID-oracle; dane: 10 epizodów wystarcza; odporność: 7 z 7 zaburzeń | arytmetyka sterowania ~470× większa niż w PID (nadal ~9,5 nJ na krok); adaptacja zawodzi, gdy opóźnienie wychodzi poza okno historii | POTWIERDZONE (8 z 8 seedów) |
+| Wagi ternarne przy równych bitach | tokeny: 5,4× mniej do tej samej straty | FLOPs treningu: 2,2× więcej do tej samej straty; energia wnioskowania tylko 1,07× lepsza przy batchu 1 | NIEROZSTRZYGNIĘTE — przesunięcie kosztu |
+| Zliczanie dokładne zamiast gradientu | operacje treningu: ~4 rzędy mniej | pamięć: 230× więcej; jakość niższa od dłużej trenowanego Transformera | ODRZUCONE jako zamiennik |
+| Zliczanie haszowane bez weryfikacji | — | jakość 4,3–7,3 bpb | ODRZUCONE |
+
+**Wzorzec `[INFERRED]`:** jedyny czysty zysk przyszedł z wstrzyknięcia struktury zadania (model dynamiki obiektu, historia akcji jako stan przy opóźnieniu), a nie ze zmiany arytmetyki. W LLM każda próba tylko przesuwała koszt między osiami: bity ↔ FLOPs treningu (ternary), operacje ↔ pamięć (zliczanie), tokeny ↔ FLOPs (szerokość). Na tym korpusie i w tej skali wąski FP16 trenowany dłużej jest punktem Pareto: 1 MB, 1,658 bpb, tyle samo FLOPs co modele 5,8× większe. Zgadza się to z wnioskiem raportu z literatury: zysk przeżywa pomiar, gdy zmniejsza wielkość fizycznie dominującą koszt.
+
+**Operator: Problem Reformulation.** Zamiast przyspieszać uczenie tego, co da się zapamiętać, uczynić je zbędnym: pamięć kontekstów (tani odczyt z tablicy) przejmuje to, co powtarzalne, a sieć uczy się reszty. Iteracja 4 pokazała, że sama pamięć daje 1,736 bpb bez gradientu; Iteracja 6 sprawdza wersję uczoną gradientem, wpiętą w Transformer, przy niezmienionych FLOPs. Literatura: tablice n-gramów w rekordzie #92 modded-nanogpt i praca o tablicach niskobitowych (arXiv 2610.31646) `[REPORTED]`.
+
+**Kierunek: DEEPEN na dwóch osiach.** Robotyka: okno historii (Iteracja 7), realizm serw (luz, strefa martwa), PID strojony w wyobraźni jako test prostoty. LLM: pamięć zamiast szerokości (Iteracja 6), potem tablice niskobitowe. Nie CONCLUDE: po stronie LLM nie ma jeszcze żadnego potwierdzonego zysku, a robotyka jest potwierdzona tylko na jednym symulowanym obiekcie.
+
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
 ### 2.1 LLM od zera: algorytmika i dane — `llm_algorytmika_dane.md`

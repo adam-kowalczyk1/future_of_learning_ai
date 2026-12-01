@@ -59,3 +59,5 @@ fp96_flops_s0 step 7000 tok 57.3M t 531s val_bpb 1.7062
 fp96_flops_s0 step 8000 tok 65.5M t 601s val_bpb 1.6888
 fp96_flops_s0 step 9000 tok 73.7M t 670s val_bpb 1.6739
 fp96_flops_s0 step 10000 tok 81.9M t 736s val_bpb 1.6626
+fp96_flops_s0 step 10870 tok 89.0M t 789s val_bpb 1.6580
+WYNIK {"name": "fp96_flops_s0", "n_mat": 442368, "n_other": 62304, "mbytes": 1.009, "steps": 10870, "tokens": 89047040, "final_val_bpb": 1.658}

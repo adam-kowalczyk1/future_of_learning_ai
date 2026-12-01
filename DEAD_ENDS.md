@@ -5,6 +5,7 @@ Zasada: wrócić do wpisu tylko z nową liczbą, nowym równaniem albo zmianą o
 | iter | hipoteza | liczba, która ją zabiła | warunek powrotu |
 |---|---|---|---|
 | 3 | Haszowane n-gramy bitowe (rzędy 1–12, liczniki uint16, rekurencja Dirichleta) BEZ weryfikacji kontekstu jako tańszy od Transformera model bajtowy | val bpb 7,307 / 6,966 / 6,226 / 4,267 przy 1,05 / 8,4 / 67 / 537 MB wobec 2,037 dla fp96 (1,009 MB); w rzędzie 12 ~11 obcych kontekstów na komórkę nawet przy 537 MB | Tylko z weryfikacją kontekstu (suma kontrolna albo klucz) lub z uczonym mikserem wag rzędów; sama większa tablica nie wystarczy |
+| 4 | Dokładne liczniki n-gramów bajtowych (rzędy 1–12, odejmowanie bezwzględne) jako ZAMIENNIK małego Transformera | przy ≤1,1 MB: 5,31 bpb wobec 2,037; najlepszy wynik 1,7362 przy 232 MB wobec 1,658 dla fp96 trenowanego na 89 M tokenów (1 MB) | Jako składnik, nie zamiennik: pamięć uczona gradientem w Transformerze (Iteracja 6) albo prior logitów; albo korpus, na którym Transformer nie może trenować wielu przejść |
 
 ## Odrzucone na podstawie literatury (bez własnego testu; liczby `[REPORTED]` z `research_notes/`)
 
