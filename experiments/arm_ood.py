@@ -7,7 +7,12 @@ Metryka: J jak w arm_wm.py, na tych samych 30 zadaniach testowych. Uruchamiać z
 import json, sys, time
 import torch
 
-sys.argv = [sys.argv[0]]
+import argparse
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--hist", type=int, default=0)
+_ap.add_argument("--out", default="logs/iter05_ood.json")
+_a = _ap.parse_args()
+sys.argv = [sys.argv[0], "--hist", str(_a.hist)]
 sys.path.insert(0, "experiments")
 import arm_wm as m
 
@@ -31,12 +36,12 @@ def rollout(ctrl, q0, qt, gen, noise=0.0):
     """Jak m.rollout, ale prawdziwe opóźnienie i szum czujników pochodzą ze STATE; regulator nadal widzi 5 ostatnich akcji."""
     n, d, ns = q0.shape[0], STATE["delay"], STATE["noise"]
     q, dq, eps = q0.clone(), torch.zeros(n, 2), torch.zeros(n, 2)
-    hist = torch.zeros(n, max(d, m.DELAY) * 2)  # najstarsza akcja pierwsza
+    hist = torch.zeros(n, max(d, m.HIST) * 2)  # najstarsza akcja pierwsza
     err, fin, rec = torch.zeros(n), torch.zeros(n), []
     for t in range(m.T):
         qo = q + ns * 0.002 * torch.randn(n, 2, generator=gen)
         dqo = dq + ns * 0.02 * torch.randn(n, 2, generator=gen)
-        buf = hist[:, -m.DELAY * 2 :]
+        buf = hist[:, -m.HIST * 2 :]
         u = ctrl(qo, dqo, qt, buf)
         if noise:
             eps = 0.9 * eps + noise * torch.randn(n, 2, generator=gen)
@@ -64,7 +69,7 @@ def train_wm(seed):
     """Dokładnie procedura m.run_wm (ten sam seed), ale zwraca model, politykę i dane."""
     gen = torch.Generator().manual_seed(seed)
     torch.manual_seed(seed)
-    model, pi, D = m.mlp(8 + 2 * m.DELAY, 128, 4), m.mlp(12 + 2 * m.DELAY, 64, 2), None
+    model, pi, D = m.mlp(8 + 2 * m.HIST, 128, 4), m.mlp(12 + 2 * m.HIST, 64, 2), None
     for rnd in range(5):
         q0, qt = m.tasks(10, gen)
         if rnd == 0:
@@ -119,5 +124,5 @@ if __name__ == "__main__":
             r["wm"].append(test(lambda: m.policy_ctrl(pi2)))
         out["adaptacja_10ep"][name] = r
         print("ADAPTACJA", name, json.dumps(r), flush=True)
-    json.dump(out, open("logs/iter05_ood.json", "w"), indent=1, ensure_ascii=False)
+    json.dump(out, open(_a.out, "w"), indent=1, ensure_ascii=False)
     print(f"WYNIK zapisany ({time.time()-t0:.0f}s)")

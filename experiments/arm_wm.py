@@ -13,10 +13,12 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--seeds", type=int, default=3)
 ap.add_argument("--seed0", type=int, default=0)
 ap.add_argument("--delay", type=int, default=5)
+ap.add_argument("--hist", type=int, default=0, help="okno historii akcji widziane przez model i politykę; 0 = równe opóźnieniu")
 ap.add_argument("--out", default="logs/iter02_arm.json")
 a = ap.parse_args()
 
 DT, SUB, T, UMAX, DELAY = 0.01, 5, 300, 1.5, a.delay
+HIST = max(a.hist, DELAY)  # bufor: HIST ostatnich akcji, najstarsza pierwsza
 L1, L2, M1, M2, IR, BV, TC = 0.12, 0.14, 0.25, 0.20, 0.01, 0.2, 0.03
 LC1, LC2 = L1 / 2, L2 / 2
 A_ = M1 * L1**2 / 12 + M2 * L2**2 / 12 + M1 * LC1**2 + M2 * (L1**2 + LC2**2) + IR
@@ -47,7 +49,7 @@ def tasks(n, gen):
 def rollout(ctrl, q0, qt, gen, noise=0.0):
     """ctrl(q_obs, dq_obs, qt, buf_flat) -> u. Zwraca J na epizod, błąd z ostatnich 0,5 s, zapis obserwacji."""
     n = q0.shape[0]
-    q, dq, buf, eps = q0.clone(), torch.zeros(n, 2), torch.zeros(n, DELAY * 2), torch.zeros(n, 2)
+    q, dq, buf, eps = q0.clone(), torch.zeros(n, 2), torch.zeros(n, HIST * 2), torch.zeros(n, 2)
     err, fin, rec = torch.zeros(n), torch.zeros(n), []
     for t in range(T):
         qo = q + 0.002 * torch.randn(n, 2, generator=gen)
@@ -58,7 +60,7 @@ def rollout(ctrl, q0, qt, gen, noise=0.0):
             u = u + eps
         u = u.clamp(-UMAX, UMAX)
         rec.append((qo, dqo, buf, u))
-        applied = buf[:, :2]  # moment zadany DELAY kroków temu
+        applied = buf[:, (HIST - DELAY) * 2 : (HIST - DELAY) * 2 + 2]  # moment zadany DELAY kroków temu
         buf = torch.cat([buf[:, 2:], u], 1)
         for _ in range(SUB):
             dq = (dq + DT / SUB * accel(q, dq, applied)).clamp(-100, 100)
@@ -201,7 +203,7 @@ def test(ctrl_fn):
 def run_wm(seed):
     gen = torch.Generator().manual_seed(seed)
     torch.manual_seed(seed)
-    model, pi = mlp(8 + 2 * DELAY, 128, 4), mlp(12 + 2 * DELAY, 64, 2)
+    model, pi = mlp(8 + 2 * HIST, 128, 4), mlp(12 + 2 * HIST, 64, 2)
     D, t_fit, curve = None, 0.0, []
     for rnd in range(5):  # 5 rund × 10 epizodów = 50 epizodów
         q0, qt = tasks(10, gen)
@@ -237,8 +239,8 @@ if __name__ == "__main__":
         curve, tf = run_wm(a.seed0 + s)
         out["wm"].append(curve)
         out["wm_train_s"].append(tf)
-    out["macs_polityka"] = (12 + 2 * DELAY) * 64 + 64 * 64 + 64 * 2
-    out["macs_model"] = (8 + 2 * DELAY) * 128 + 128 * 128 + 128 * 4
+    out["macs_polityka"] = (12 + 2 * HIST) * 64 + 64 * 64 + 64 * 2
+    out["macs_model"] = (8 + 2 * HIST) * 128 + 128 * 128 + 128 * 4
     json.dump(out, open(a.out, "w"), indent=1)
     print("WYNIK", json.dumps({"pid_oracle": out["pid_oracle"], "pd_gravcomp_oracle": out["pd_gravcomp_oracle"], "pid50": out["pid50"],
                                "wm_50ep": [c[-1]["J"] for c in out["wm"]], "wm_train_s": out["wm_train_s"]}))

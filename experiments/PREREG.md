@@ -122,3 +122,17 @@ Kryteria (σ = większy z rozstępów seedów fp96 (0,0085) i ng16):
 - Raportowane dodatkowo: ng12 (ta sama oś przy 12× mniejszych tablicach), bilans bitów i energii odczytów.
 
 Znane ograniczenia przed startem: AdamW aktualizuje gęsto całe tablice (prawdziwa implementacja użyłaby rzadkich aktualizacji; analityczne FLOPs liczą tylko dotknięte wiersze); tablice 51 MB nie mieszczą się w SRAM, więc każdy odczyt wiersza to DRAM; korpus powtarzalny sprzyja pamięci.
+
+## Iteracja 7 — Robotyka — okno historii akcji 10 kroków zamiast 5 (2026-12-01)
+
+Skąd: w Iteracji 5 adaptacja na 10 epizodach przy opóźnieniu 80 ms POGORSZYŁA politykę (0,1817 → 0,2142); hipoteza przyczyny: okno 5 akcji nie obejmuje akcji sprzed 8 kroków, więc model nie może dopasować dynamiki.
+
+Zmiana: jedna liczba — okno historii akcji widziane przez model świata i politykę = 10 kroków (100 ms); obiekt nominalny bez zmian (opóźnienie 50 ms). Kod: `python3 experiments/arm_ood.py --hist 10 --out logs/iter07_ood_hist10.json` (ta sama procedura, seedy 0–2, zadania testowe i zaburzenia co w Iteracji 5). Sprawdzone przed startem: przy domyślnym oknie kod odtwarza J PID-oracle = 0,1391.
+
+Kryteria:
+- H7a (brak kosztu na obiekcie nominalnym): średnia J(okno 10, nominalny) ≤ 0,1076 (okno 5: 0,1026; tolerancja 0,005).
+- H7b (adaptacja działa): przy opóźnieniu 80 ms KAŻDY z 3 seedów ma po adaptacji J niższe niż przed nią ORAZ średnia po adaptacji < 0,1817 (zero-shot okna 5).
+- Werdykt: POTWIERDZONE, jeśli H7a i H7b; ODRZUCONE, jeśli H7b nie zachodzi; NIEROZSTRZYGNIĘTE, jeśli H7b tak, a H7a nie.
+- Raportowane dodatkowo: zero-shot na wszystkich 7 zaburzeniach vs okno 5 i PID-oracle.
+
+Znane ograniczenia przed startem: większe wejście modelu (28 zamiast 18 wymiarów) przy tych samych 50 epizodach może pogorszyć dopasowanie; nadal tylko symulacja.
