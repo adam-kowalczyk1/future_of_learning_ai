@@ -1,3 +1,32 @@
 PID-oracle (0.1391, 0.0242)  PD+komp.-oracle (0.1115, 0.0088)  PID-50 [(0.2295, 0.0476), (0.1995, 0.056), (0.2061, 0.0435), (0.1651, 0.0609), (0.2666, 0.1741)]  (22s)
   WM seed 40 po 10 epizodach: J=0.1073 J_konc=0.0073
   WM seed 40 po 20 epizodach: J=0.1025 J_konc=0.0023
+  WM seed 40 po 30 epizodach: J=0.1024 J_konc=0.0022
+  WM seed 40 po 40 epizodach: J=0.1021 J_konc=0.002
+  WM seed 40 po 50 epizodach: J=0.1015 J_konc=0.0012
+  WM seed 41 po 10 epizodach: J=0.1095 J_konc=0.0097
+  WM seed 41 po 20 epizodach: J=0.1039 J_konc=0.0039
+  WM seed 41 po 30 epizodach: J=0.1031 J_konc=0.003
+  WM seed 41 po 40 epizodach: J=0.1017 J_konc=0.0015
+  WM seed 41 po 50 epizodach: J=0.1027 J_konc=0.0025
+  WM seed 42 po 10 epizodach: J=0.1084 J_konc=0.0085
+  WM seed 42 po 20 epizodach: J=0.1038 J_konc=0.0037
+  WM seed 42 po 30 epizodach: J=0.1026 J_konc=0.0024
+  WM seed 42 po 40 epizodach: J=0.1021 J_konc=0.0019
+  WM seed 42 po 50 epizodach: J=0.1018 J_konc=0.0016
+  WM seed 43 po 10 epizodach: J=0.1089 J_konc=0.009
+  WM seed 43 po 20 epizodach: J=0.1054 J_konc=0.0056
+  WM seed 43 po 30 epizodach: J=0.1037 J_konc=0.0035
+  WM seed 43 po 40 epizodach: J=0.1019 J_konc=0.0017
+  WM seed 43 po 50 epizodach: J=0.1021 J_konc=0.002
+  WM seed 44 po 10 epizodach: J=0.107 J_konc=0.0068
+  WM seed 44 po 20 epizodach: J=0.1042 J_konc=0.0043
+  WM seed 44 po 30 epizodach: J=0.1022 J_konc=0.002
+  WM seed 44 po 40 epizodach: J=0.1027 J_konc=0.0027
+  WM seed 44 po 50 epizodach: J=0.1015 J_konc=0.0013
+PID-W-WYOBRAŹNI {"seed": 40, "J": [0.143, 0.0246], "J_w_modelu": 0.1417, "K": [5.228, 4.091, 21.281, 0.687, 0.406, 0.115]}
+PID-W-WYOBRAŹNI {"seed": 41, "J": [0.143, 0.0246], "J_w_modelu": 0.1437, "K": [5.228, 4.091, 21.281, 0.687, 0.406, 0.115]}
+PID-W-WYOBRAŹNI {"seed": 42, "J": [0.1426, 0.0246], "J_w_modelu": 0.1398, "K": [5.066, 3.799, 22.794, 0.606, 0.382, 0.104]}
+PID-W-WYOBRAŹNI {"seed": 43, "J": [0.143, 0.0246], "J_w_modelu": 0.1427, "K": [5.228, 4.091, 21.281, 0.687, 0.406, 0.115]}
+PID-W-WYOBRAŹNI {"seed": 44, "J": [0.1364, 0.0351], "J_w_modelu": 0.136, "K": [6.434, 4.31, 0.152, 0.162, 0.405, 0.29]}
+WYNIK {"pid_oracle": [0.1391, 0.0242], "pid50": [0.2295, 0.1995, 0.2061, 0.1651, 0.2666], "wm_50ep": [0.1015, 0.1027, 0.1018, 0.1021, 0.1015], "profile": {"wall_s": 1225.0, "peak_rss_gib": 1.23, "mps_driver_gib": 0.0, "within_limit": true}}

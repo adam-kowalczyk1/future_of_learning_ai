@@ -270,6 +270,42 @@ Następne pytanie: ile z tego zysku daje sam model świata (PID strojony w wyobr
   → Iteracja 14.
 ```
 
+```text
+Iteracja: 14 | Domena: Robotyka (tylko symulacja) | Sprzęt: M1 Max CPU (własny symulator, src/)
+Oś przełomu & Mechanizm: rozdzielenie dwóch składników potwierdzonego zysku. Nauczony model świata (50 epizodów,
+  okno 10) staje się obiektem (ModelArm), a zamrożony tuner PID robi w nim 55 000 epizodów — zero dodatkowych
+  prawdziwych danych. Wzmocnienia oceniane na prawdziwym obiekcie.
+Kotwica problemu & Odrzucone ukryte założenie: że zysk wymaga neuronowej polityki; może sam model wystarcza,
+  żeby klasyczny regulator dostroić jak przy nieograniczonych danych (kryterium prostoty).
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość):
+  - Dane: 50 prawdziwych epizodów (te same, na których uczy się model); strojenie PID: 0 prawdziwych epizodów.
+  - Obliczenia: cały bieg 1225 s CPU, szczyt pamięci 1,23 GiB [VERIFIED]. PID w pracy: ~12 działań na krok.
+  - Jakość J [rad], seedy 40–44 [VERIFIED, logs/iter14_pid_imagined.json]:
+      PID-50 (50 prawdziwych epizodów strojenia):   0,2295 / 0,1995 / 0,2061 / 0,1651 / 0,2666  (średnia 0,2134)
+      PID strojony w modelu świata:                 0,1430 / 0,1430 / 0,1426 / 0,1430 / 0,1364  (średnia 0,1416)
+      ten sam PID policzony w samym modelu:         0,1417 / 0,1437 / 0,1398 / 0,1427 / 0,1360
+      PID-oracle (55 000 prawdziwych epizodów):     0,1391
+      polityka neuronowa z tych samych seedów:      0,1015 / 0,1027 / 0,1018 / 0,1021 / 0,1015  (średnia 0,1019)
+Artefakty Inżynieryjne & Testy (Full Dev): ModelArm w src/learning/world_model.py (ten sam interfejs rollout co
+  Arm, więc zamrożone tunery działają bez zmian); tests/test_world_model.py (model zerowy → J = |q0 − q*|);
+  scripts/arm.py --mode pidimg. 32 testy przechodzą.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 5fa05cc [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  C1 (każdy seed lepszy od każdego PID-50): 0,1430 < 0,1651 → TAK.
+  C2 (średnia ≤ 1,10 × PID-oracle = 0,153): 0,1416 → TAK.
+  Audyt: tuner nie dotknął prawdziwego obiektu (działa na ModelArm); ocena tym samym test_J; model przewiduje J
+  własnego PID z błędem ≤ 0,003 na 3-sekundowych epizodach, mimo że uczono go przewidywać jeden krok.
+  Korekta wcześniejszego nazewnictwa: seed 44 znalazł w modelu PID o J = 0,1364, LEPSZY niż „PID-oracle”
+  (0,1391). „PID-oracle” to więc wynik losowego przeszukiwania z 55 000 epizodów, a nie dowiedzione optimum
+  klasy PID. Najlepszy znany PID na tym obiekcie: 0,1364; polityka neuronowa jest od niego lepsza o 25%.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP — obie drogi: PID strojony w modelu jako wariant prosty, polityka
+  neuronowa jako wariant najlepszy)
+  Rozkład zysku [INFERRED]: model świata daje 0,213 → 0,142 (dane: 50 epizodów zamiast 55 000 dla tej samej
+  jakości PID); zmiana klasy regulatora daje dalsze 0,142 → 0,102.
+Następne pytanie: czy regulator pośredni (PD + kompensacja grawitacji z NAUCZONEGO modelu + predyktor opóźnienia)
+  zamyka resztę luki do polityki neuronowej przy kilkunastu działaniach na krok?
+```
+
 ## 1a. Pętla Zewnętrzna nr 1 (po Iteracjach 1, 2, 2b, 3, 4, 5) — 2026-12-01 20:10
 
 **Co dało realny zysk, a co było iluzją**
