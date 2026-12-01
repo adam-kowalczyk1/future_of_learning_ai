@@ -1,3 +1,6 @@
 WYNIK {"min_count": 1, "pairs": 21073841, "mbytes": 231.81, "D": 0.85, "val_bpb": 1.7362, "train_s": 147.2, "eval_s": 14.9, "lookups_per_byte": 24}
 WYNIK {"min_count": 2, "pairs": 7855923, "mbytes": 86.42, "D": 0.95, "val_bpb": 1.9077, "train_s": 135.2, "eval_s": 5.7, "lookups_per_byte": 24}
 WYNIK {"min_count": 4, "pairs": 3259526, "mbytes": 35.85, "D": 0.95, "val_bpb": 2.1884, "train_s": 127.5, "eval_s": 5.6, "lookups_per_byte": 24}
+WYNIK {"min_count": 16, "pairs": 778768, "mbytes": 8.57, "D": 0.95, "val_bpb": 2.9395, "train_s": 151.0, "eval_s": 3.5, "lookups_per_byte": 24}
+WYNIK {"min_count": 64, "pairs": 212835, "mbytes": 2.34, "D": 0.95, "val_bpb": 3.9777, "train_s": 148.2, "eval_s": 2.4, "lookups_per_byte": 24}
+WYNIK {"min_count": 256, "pairs": 57831, "mbytes": 0.64, "D": 0.95, "val_bpb": 5.3105, "train_s": 148.5, "eval_s": 1.6, "lookups_per_byte": 24}

@@ -32,3 +32,27 @@ tern240_s1 step 0 tok 0.0M t 0s val_bpb 8.0870
 tern240_s1 step 250 tok 2.0M t 68s val_bpb 2.9756
 tern240_s1 step 500 tok 4.1M t 135s val_bpb 2.3659
 tern240_s1 step 750 tok 6.1M t 207s val_bpb 2.1236
+tern240_s1 step 1000 tok 8.2M t 278s val_bpb 1.9947
+tern240_s1 step 1250 tok 10.2M t 349s val_bpb 1.9170
+tern240_s1 step 1500 tok 12.3M t 420s val_bpb 1.8534
+tern240_s1 step 1750 tok 14.3M t 491s val_bpb 1.8054
+tern240_s1 step 2000 tok 16.4M t 562s val_bpb 1.7897
+WYNIK {"name": "tern240_s1", "n_mat": 2764800, "n_other": 162480, "mbytes": 1.016, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.7897}
+fp240_s0 step 0 tok 0.0M t 0s val_bpb 8.1402
+fp240_s0 step 250 tok 2.0M t 38s val_bpb 2.8063
+fp240_s0 step 500 tok 4.1M t 75s val_bpb 2.1127
+fp240_s0 step 750 tok 6.1M t 113s val_bpb 1.9449
+fp240_s0 step 1000 tok 8.2M t 154s val_bpb 1.8354
+fp240_s0 step 1250 tok 10.2M t 196s val_bpb 1.7665
+fp240_s0 step 1500 tok 12.3M t 237s val_bpb 1.7113
+fp240_s0 step 1750 tok 14.3M t 284s val_bpb 1.6770
+fp240_s0 step 2000 tok 16.4M t 327s val_bpb 1.6619
+WYNIK {"name": "fp240_s0", "n_mat": 2764800, "n_other": 155760, "mbytes": 5.841, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.6619}
+fp96_flops_s0 step 0 tok 0.0M t 0s val_bpb 8.0620
+fp96_flops_s0 step 1000 tok 8.2M t 79s val_bpb 2.2454
+fp96_flops_s0 step 2000 tok 16.4M t 155s val_bpb 1.9610
+fp96_flops_s0 step 3000 tok 24.6M t 234s val_bpb 1.8714
+fp96_flops_s0 step 4000 tok 32.8M t 310s val_bpb 1.8149
+fp96_flops_s0 step 5000 tok 41.0M t 388s val_bpb 1.7700
+fp96_flops_s0 step 6000 tok 49.2M t 458s val_bpb 1.7312
+fp96_flops_s0 step 7000 tok 57.3M t 531s val_bpb 1.7062

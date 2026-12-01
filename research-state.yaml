@@ -7,7 +7,7 @@ iteracje_zakonczone:
 iteracje_w_toku:
   1: "LLM, wagi ternarne. logs/iter01_run.log. Gotowe: fp96_s0 2,0409; fp96_s1 2,0324; tern240_s0 1,7561. Czekają: tern240_s1, fp240_s0, fp96_flops_s0. Potem werdykt wg PREREG (H1a, H1b) + experiments/energy_model.py."
   2b: "Replikacja na seedach 10–14: logs/iter02b_run.log → logs/iter02b_arm.json. Kryteria C1 (pełna separacja od PID-50) i C2 (każdy seed < 0,1391)."
-  4: "LLM, dokładne liczniki: logs/iter04_run.log → logs/iter04_ngram_exact.json. Dotąd: min_count 1 → 1,7362 bpb (232 MB); min_count 2 → 1,9077 (86 MB). H4b zależy od najlepszego Transformera z Iteracji 1."
+  4: "LLM, dokładne liczniki — BIEG ZAKOŃCZONY 19:45, werdykt czeka na koniec Iteracji 1 (H4b porównuje z najlepszym Transformerem). bpb / MB: 1,7362 / 231,8 (min_count 1); 1,9077 / 86,4; 2,1884 / 35,9; 2,9395 / 8,57; 3,9777 / 2,34; 5,3105 / 0,64. H4a NIE (≤1,1 MB: 5,31 vs 2,037). Iteracja 1 dotąd: tern240 = 1,7561 / 1,7897 (H1a TAK: średnia 1,7729 < 2,0367 − 2·0,0336); czekają fp240_s0 i fp96_flops_s0."
   5: "Robotyka OOD: logs/iter05_run.log → logs/iter05_ood.json. Kryteria H5a/H5b w PREREG."
 nastepny_krok: "Po zakończeniu 1, 2b, 4, 5: wpisy do findings.md + results.tsv, potem Pętla Zewnętrzna (synteza, operator, kierunek) i aktualizacja to_human/SUMMARY_LATEST.md"
 najlepszy_wynik: "Robotyka: polityka z modelu świata J = 0,1026 po 50 epizodach wobec PID-oracle 0,1391 (wymaga potwierdzenia 2b). LLM: tern240 1,7561 bpb przy tych samych bitach co fp96 (2,037) — wstępnie, 1 seed."

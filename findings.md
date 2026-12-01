@@ -78,6 +78,43 @@ Następne pytanie: czy przewaga utrzymuje się na świeżych seedach (2b) i poza
   opóźnienie (Iteracja 5)?
 ```
 
+```text
+Iteracja: 5 | Domena: Robotyka (tylko symulacja)
+Oś przełomu & Mechanizm: jakość poza rozkładem. Polityka z Iteracji 2 (model świata + wyobraźnia, 50 epizodów
+  na obiekcie nominalnym) testowana BEZ ponownego uczenia na 7 zaburzonych obiektach; kontrole też bez strojenia.
+Kotwica problemu & Odrzucone ukryte założenie: że polityka uczona w wąskim modelu świata jest krucha, a PID
+  odporny z natury — czyli że zysk z Iteracji 2 znika po zmianie masy, tarcia albo opóźnienia.
+Bilans liczb (FLOPs/VRAM, Energia, Dane, Jakość):
+  - Dane i obliczenia: jak w Iteracji 2 (50 epizodów, ~5 min CPU na seed); test zero-shot nie zużywa danych.
+  - Jakość J [rad], średnia z 3 seedów [VERIFIED, logs/iter05_ood.json]:
+      obiekt               polityka WM   PID-oracle   PD+komp.(nominalna)   PID-50    WM / nominalny
+      nominalny              0,1026       0,1391        0,1115              0,2029      1,00×
+      masa członu 2 ×1,5     0,1159       0,1542        0,1356              0,2149      1,13×
+      masa członu 2 ×2       0,1336       0,1740        0,1628              0,2308      1,30×
+      tarcie ×2              0,1511       0,1919        0,1604              0,2514      1,47×
+      tarcie ×0,5            0,0980       0,2503        0,1637              0,2417      0,95×
+      opóźnienie 30 ms       0,1153       0,1265        0,1017              0,1767      1,12×
+      opóźnienie 80 ms       0,1817       0,3010        0,2133              0,2826      1,77×
+      szum czujników ×5      0,1045       0,1398        0,1117              0,2028      1,02×
+  - Adaptacja +10 epizodów na zaburzonym obiekcie (opisowo): masa ×2: 0,1336 → 0,1284; tarcie ×2:
+    0,1511 → 0,1521 (bez zysku); opóźnienie 80 ms: 0,1817 → 0,2142 (POGORSZENIE; seedy 0,243 / 0,210 / 0,190).
+Dowód / Literatura / Kod [etykiety]: experiments/arm_ood.py, prerejestracja w commicie 315c847 [VERIFIED].
+  Kontrola powtarzalności: ponowny trening z tymi samymi seedami odtworzył liczby Iteracji 2 co do 4. miejsca
+  (0,1016 / 0,1049 / 0,1014) [VERIFIED].
+Test Zabójczy (Killer Test) & Kontrola negatywna: PID-oracle, PD + kompensacja grawitacji wg modelu nominalnego,
+  PID-50 — wszystkie na tych samych zaburzonych obiektach.
+  H5a: polityka lepsza od PID-oracle na 7 z 7 zaburzeń (wymagane ≥6) → TAK.
+  H5b: najgorsza degradacja 1,77× (opóźnienie 80 ms), próg 2× → TAK.
+  Poza kryteriami: PD + kompensacja-oracle wygrywa z polityką przy opóźnieniu 30 ms (0,1017 vs 0,1153).
+  Mechanizm porażki adaptacji [INFERRED]: polityka i model widzą 5 ostatnich akcji; przy opóźnieniu 8 kroków
+  bieżący skutek zależy od akcji spoza okna, więc model nie może dopasować dynamiki, a dotrenowanie na 10
+  epizodach psuje to, czego nauczył się wcześniej.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP / PROCEED WITH CAUTION — tylko symulacja, zaburzenia jednoczynnikowe,
+  te same 3 seedy co w Iteracji 2; bez luzów, strefy martwej i limitów prędkości prawdziwych serw)
+Następne pytanie: czy okno historii akcji dłuższe niż największe spodziewane opóźnienie (np. 10 kroków) usuwa
+  pogorszenie przy 80 ms i pozwala adaptacji działać, bez straty na obiekcie nominalnym?
+```
+
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
 ### 2.1 LLM od zera: algorytmika i dane — `llm_algorytmika_dane.md`

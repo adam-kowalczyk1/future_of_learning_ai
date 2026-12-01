@@ -1,0 +1,13 @@
+trening nominalny gotowy (886s)
+ZERO-SHOT nominalny {"pid_oracle": 0.1391, "pd_gravcomp_oracle": 0.1115, "pid50": [0.2015, 0.2287, 0.1785], "wm": [0.1016, 0.1049, 0.1014]}
+ZERO-SHOT masa2 x1.5 {"pid_oracle": 0.1542, "pd_gravcomp_oracle": 0.1356, "pid50": [0.2092, 0.25, 0.1854], "wm": [0.1157, 0.1162, 0.1158]}
+ZERO-SHOT masa2 x2 (ładunek) {"pid_oracle": 0.174, "pd_gravcomp_oracle": 0.1628, "pid50": [0.2233, 0.2754, 0.1936], "wm": [0.1336, 0.1331, 0.134]}
+ZERO-SHOT tarcie x2 {"pid_oracle": 0.1919, "pd_gravcomp_oracle": 0.1604, "pid50": [0.2384, 0.3037, 0.2122], "wm": [0.1501, 0.1531, 0.1502]}
+ZERO-SHOT tarcie x0.5 {"pid_oracle": 0.2503, "pd_gravcomp_oracle": 0.1637, "pid50": [0.2939, 0.194, 0.2372], "wm": [0.097, 0.1, 0.0969]}
+ZERO-SHOT opóźnienie 30 ms {"pid_oracle": 0.1265, "pd_gravcomp_oracle": 0.1017, "pid50": [0.166, 0.2178, 0.1462], "wm": [0.1182, 0.1134, 0.1142]}
+ZERO-SHOT opóźnienie 80 ms {"pid_oracle": 0.301, "pd_gravcomp_oracle": 0.2133, "pid50": [0.307, 0.252, 0.2887], "wm": [0.1777, 0.1853, 0.182]}
+ZERO-SHOT szum czujników x5 {"pid_oracle": 0.1398, "pd_gravcomp_oracle": 0.1117, "pid50": [0.2013, 0.2286, 0.1785], "wm": [0.1039, 0.1061, 0.1036]}
+ADAPTACJA masa2 x2 (ładunek) {"pid50": [0.214, 0.2754, 0.1936], "wm": [0.1281, 0.1288, 0.1284]}
+ADAPTACJA opóźnienie 80 ms {"pid50": [0.307, 0.252, 0.2717], "wm": [0.2429, 0.2098, 0.1898]}
+ADAPTACJA tarcie x2 {"pid50": [0.2201, 0.2928, 0.2108], "wm": [0.1524, 0.1518, 0.1521]}
+WYNIK zapisany (1458s)

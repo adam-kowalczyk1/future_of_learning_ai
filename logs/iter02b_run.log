@@ -5,3 +5,24 @@ PID-50 seed 2: J,J_konc=(0.3118, 0.2034)
 PID-50 seed 3: J,J_konc=(0.229, 0.0441)
 PID-50 seed 4: J,J_konc=(0.278, 0.1711)
   WM seed 10 po 10 epizodach: J=0.1091 J_konc=0.0092 model_mse=0.0096
+  WM seed 10 po 20 epizodach: J=0.1027 J_konc=0.0025 model_mse=0.0131
+  WM seed 10 po 30 epizodach: J=0.1023 J_konc=0.0022 model_mse=0.0156
+  WM seed 10 po 40 epizodach: J=0.1019 J_konc=0.0018 model_mse=0.0182
+  WM seed 10 po 50 epizodach: J=0.102 J_konc=0.0019 model_mse=0.0217
+  WM seed 11 po 10 epizodach: J=0.1094 J_konc=0.0094 model_mse=0.0112
+  WM seed 11 po 20 epizodach: J=0.1034 J_konc=0.0033 model_mse=0.0167
+  WM seed 11 po 30 epizodach: J=0.1021 J_konc=0.0019 model_mse=0.0188
+  WM seed 11 po 40 epizodach: J=0.1023 J_konc=0.0023 model_mse=0.0214
+  WM seed 11 po 50 epizodach: J=0.1017 J_konc=0.0015 model_mse=0.0230
+  WM seed 12 po 10 epizodach: J=0.108 J_konc=0.008 model_mse=0.0080
+  WM seed 12 po 20 epizodach: J=0.1034 J_konc=0.0033 model_mse=0.0134
+  WM seed 12 po 30 epizodach: J=0.1025 J_konc=0.0024 model_mse=0.0158
+  WM seed 12 po 40 epizodach: J=0.1025 J_konc=0.0024 model_mse=0.0181
+  WM seed 12 po 50 epizodach: J=0.102 J_konc=0.002 model_mse=0.0187
+  WM seed 13 po 10 epizodach: J=0.1078 J_konc=0.0076 model_mse=0.0080
+  WM seed 13 po 20 epizodach: J=0.1033 J_konc=0.0033 model_mse=0.0125
+  WM seed 13 po 30 epizodach: J=0.1026 J_konc=0.0025 model_mse=0.0164
+  WM seed 13 po 40 epizodach: J=0.1019 J_konc=0.0018 model_mse=0.0181
+  WM seed 13 po 50 epizodach: J=0.1017 J_konc=0.0015 model_mse=0.0184
+  WM seed 14 po 10 epizodach: J=0.1069 J_konc=0.0063 model_mse=0.0083
+  WM seed 14 po 20 epizodach: J=0.1033 J_konc=0.0032 model_mse=0.0146
