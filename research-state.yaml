@@ -1,6 +1,6 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: INNER
-ostatni_zapis: "2026-12-01T21:40+01:00"
+ostatni_zapis: "2026-12-01T21:55+01:00"
 iteracje_zakonczone:
   1: "NIEROZSTRZYGNIĘTE — ternary przy równych bitach: 1,7729 vs 2,0366 (równe tokeny, TAK), vs 1,6580 (równe FLOPs treningu, NIE)"
   2: "NIEROZSTRZYGNIĘTE — model świata 0,1026 vs PID-oracle 0,1391; kryterium H2a wadliwe"
@@ -19,8 +19,9 @@ iteracje_zakonczone:
   6: "POTWIERDZONE — tablice n-gramów 4×2^16: 1,6663 vs fp96 2,0366 przy równych FLOPs; kontrola przesuniętych indeksów 2,0539; 2^12 wierszy: 1,8025; koszt: pamięć 51,3 MB"
 petla_zewnetrzna_1: "zrobiona 20:10 (findings.md sekcja 1a): operator Problem Reformulation, kierunek DEEPEN na dwóch osiach"
 iteracje_w_toku:
-  15: "LLM, stronicowanie tablic: bash scripts/run_iter15.sh → logs/iter15_run.log, logs/p15_*.json (3 seedy × paged, frozen_shared; 3 × scratchB). Kryteria H15a (bpb_B ≤ 1,951), H15b (lepiej niż od zera) w PREREG.md. Sprawdzić pole trunk_unchanged w JSON."
-  16: "LLM, dłuższy trening na enwik8: bash scripts/run_iter16.sh → logs/iter16_run.log, logs/e8L_*.json (startuje po Iteracji 15). Kryteria H16a, H16b (zysk ≥ 0,2258) w PREREG.md."
+  15: "LLM, stronicowanie tablic: bash scripts/run_iter15.sh → logs/iter15_run.log, logs/p15_*.json. Pierwszy wynik: paged_s0 bpb_B = 1,9531 (próg H15a: ≤ 1,951 — na granicy). Kryteria H15a, H15b w PREREG.md; sprawdzić pole trunk_unchanged."
+  16: "LLM, dłuższy trening na enwik8: bash scripts/run_iter16.sh → logs/iter16_run.log, logs/e8L_*.json (po Iteracji 15). Kryteria H16a, H16b (zysk ≥ 0,2258)."
+  17: "Robotyka, SO-ARM100 w MuJoCo (6 stawów, interfejs pozycyjny): .venv/bin/python scripts/so100.py --seeds 5 --out logs/iter17_so100.json → logs/iter17_run.log. Kontrola wprost J = 0,1038. Kryteria C1–C3 w PREREG.md. Model w data/dl_menagerie/ (pobrany 21:40)."
 petla_zewnetrzna_2: "zrobiona 21:35 (findings.md sekcja 1b): operator Structural Bisociation (stronicowanie), kierunek DEEPEN na obu osiach"
 protokol: "v2 od 20:30 (PROTOCOL.md, sekcja Aktualizacja v2): src/ + tests/ + scripts/, .venv z pytest/ruff/mujoco, src/eval zamrożony, format iteracji z polami Sprzęt i Artefakty, commity protokołu jako research(protocol): ..., ≥3 seedy dla kluczowych twierdzeń. Uruchamiać: .venv/bin/python scripts/lm.py | scripts/arm.py; testy: .venv/bin/pytest (szybkie) i .venv/bin/pytest -m slow."
 legacy: "stary kod przeniesiony do legacy/ (21:05); PREREG.md jest w katalogu głównym; nowe biegi tylko przez scripts/"
