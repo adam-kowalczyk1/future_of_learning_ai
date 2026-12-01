@@ -1,6 +1,6 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: INNER
-ostatni_zapis: "2026-12-01T21:10+01:00"
+ostatni_zapis: "2026-12-01T21:40+01:00"
 iteracje_zakonczone:
   1: "NIEROZSTRZYGNIĘTE — ternary przy równych bitach: 1,7729 vs 2,0366 (równe tokeny, TAK), vs 1,6580 (równe FLOPs treningu, NIE)"
   2: "NIEROZSTRZYGNIĘTE — model świata 0,1026 vs PID-oracle 0,1391; kryterium H2a wadliwe"
@@ -11,20 +11,23 @@ iteracje_zakonczone:
   7: "POTWIERDZONE — okno historii 10: adaptacja przy 80 ms 0,1835 → 0,1382 (okno 5: pogorszenie do 0,2142); nominalny 0,1020"
   9: "POTWIERDZONE — nieidealności serwa: WM 0,1112–0,1137 vs PID-oracle 0,1471 i PID-50 0,171–0,337 (5 seedów)"
   11: "POTWIERDZONE — audyt Red-Team Iteracji 6: 30,9% okien z powtórzeniem; zysk na oknach nowych 84,9% zysku ogólnego; 3 seedy z pełną separacją (2,0445 vs 1,6640)"
+  12: "POTWIERDZONE — MuJoCo: WM 0,1023–0,1029 vs PID-oracle 0,1380 i PID-50 0,1945–0,2701 (5 seedów)"
+  13: "POTWIERDZONE — enwik8: tablice 2,0025 vs fp96 2,4541 (3 seedy), kontrola 2,4783, zysk na oknach nowych 101%, 97,8% luki do fp240"
+  14: "POTWIERDZONE — PID strojony w modelu świata: 0,1416 vs PID-50 0,2134 i PID-oracle 0,1391; polityka neuronowa 0,1019"
   10: "ODRZUCONE — uczenie ciągłe: tablice + wolny pień zapominają +0,350 bpb wobec +0,378 w baseline (próg 0,189)"
   8: "NIEROZSTRZYGNIĘTE — kwantyzacja tablic po treningu: 4 bity = 1,6637 przy 14,1 MB (99,97% zysku); 2^18 @ 2 bit lepsze tylko o 0,011"
   6: "POTWIERDZONE — tablice n-gramów 4×2^16: 1,6663 vs fp96 2,0366 przy równych FLOPs; kontrola przesuniętych indeksów 2,0539; 2^12 wierszy: 1,8025; koszt: pamięć 51,3 MB"
 petla_zewnetrzna_1: "zrobiona 20:10 (findings.md sekcja 1a): operator Problem Reformulation, kierunek DEEPEN na dwóch osiach"
 iteracje_w_toku:
-  12: "Robotyka, replikacja w MuJoCo → logs/iter12_mujoco.json. Kontrole w MuJoCo: PID-oracle 0,1380; PD+komp. 0,1117; PID-50 0,1945–0,2701. WM seedy 30–32: 0,1029 / 0,1023 / 0,1024; zostały 33, 34. Kryteria C1, C2 w PREREG.md."
-  13: "LLM, replikacja tablic n-gramów na enwik8: bash scripts/run_iter13.sh → logs/iter13_run.log, logs/e8_*.json (8 biegów). Kryteria H13a–c w PREREG.md."
-  14: "Robotyka, PID strojony w wyobraźni: scripts/arm.py --mode pidimg --hist 10 --seed0 40 --seeds 5 → logs/iter14_pid_imagined.json. Kryteria C1 (lepszy od każdego PID-50), C2 (średnia ≤ 0,153) w PREREG.md."
+  15: "LLM, stronicowanie tablic: bash scripts/run_iter15.sh → logs/iter15_run.log, logs/p15_*.json (3 seedy × paged, frozen_shared; 3 × scratchB). Kryteria H15a (bpb_B ≤ 1,951), H15b (lepiej niż od zera) w PREREG.md. Sprawdzić pole trunk_unchanged w JSON."
+  16: "LLM, dłuższy trening na enwik8: bash scripts/run_iter16.sh → logs/iter16_run.log, logs/e8L_*.json (startuje po Iteracji 15). Kryteria H16a, H16b (zysk ≥ 0,2258) w PREREG.md."
+petla_zewnetrzna_2: "zrobiona 21:35 (findings.md sekcja 1b): operator Structural Bisociation (stronicowanie), kierunek DEEPEN na obu osiach"
 protokol: "v2 od 20:30 (PROTOCOL.md, sekcja Aktualizacja v2): src/ + tests/ + scripts/, .venv z pytest/ruff/mujoco, src/eval zamrożony, format iteracji z polami Sprzęt i Artefakty, commity protokołu jako research(protocol): ..., ≥3 seedy dla kluczowych twierdzeń. Uruchamiać: .venv/bin/python scripts/lm.py | scripts/arm.py; testy: .venv/bin/pytest (szybkie) i .venv/bin/pytest -m slow."
 legacy: "stary kod przeniesiony do legacy/ (21:05); PREREG.md jest w katalogu głównym; nowe biegi tylko przez scripts/"
-nastepny_krok: "Po 9, 10, 11 (wpisy w formacie v2): wpisy do findings.md + results.tsv (+ DEAD_ENDS przy ODRZUCONE), potem kolejne z IDEAS_QUEUE.md (replikacja robotyki w MuJoCo; PID strojony w wyobraźni; dotrenowanie tablic 2-bit; od Iteracji 12 każdy wynik LLM także na oknach nowych). Następna Pętla Zewnętrzna po Iteracji 9 albo po 3 odrzuceniach z rzędu."
-najlepszy_wynik: "Robotyka (symulacja): polityka z modelu świata J = 0,102 po 50 epizodach wobec PID-oracle 0,139, potwierdzone na 8 seedach i 7 zaburzeniach. LLM: fp96 + haszowane osadzenia n-gramów = 1,666 bpb przy FLOPs i tokenach fp96 (2,037); to samo bpb bez tablic wymaga 5,43× więcej FLOPs; koszt 51 MB pamięci."
+nastepny_krok: "Po 15 i 16: wpisy w formacie v2. Potem Iteracja 17 (SO-101 / SO-ARM100 w MuJoCo, pobrać model do osobnego katalogu) i pozycje 2–5 z IDEAS_QUEUE.md. Następna Pętla Zewnętrzna po Iteracji 18 albo po 3 odrzuceniach z rzędu."
+najlepszy_wynik: "Robotyka (symulacja, także MuJoCo): polityka z modelu świata J = 0,102 po 50 epizodach wobec 0,136–0,139 dla najlepszego PID; PID strojony w modelu 0,142. LLM: fp96 + tablice n-gramów (14 MB po kwantyzacji 4-bit) = 1,664 (man) / 2,003 (enwik8) przy FLOPs i tokenach fp96 (2,045 / 2,454)."
 odrzucone_z_rzedu: 0
-iteracje_od_petli_zewnetrznej: 5  # Pętla Zewnętrzna nr 2 należna po zakończeniu Iteracji 10, 12, 13
+iteracje_od_petli_zewnetrznej: 0
 literatura: "raport gotowy i wysłany: reports/Oszczędny trening modeli od zera.md; notatki w research_notes/"
 zasady_lokalne:
   - "użytkownik 2026-12-01 20:52: »Możesz pobrać jak chcesz pobieraj co chcesz« — dane i zależności pobierać bez pytania, do osobnych katalogów, potem raportować"
