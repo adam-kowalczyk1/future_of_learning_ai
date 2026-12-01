@@ -1,6 +1,6 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: INNER
-ostatni_zapis: "2026-12-02T00:16+01:00"
+ostatni_zapis: "2026-12-02T00:35+01:00"
 iteracje_zakonczone:
   1: "NIEROZSTRZYGNIĘTE — ternary przy równych bitach: 1,7729 vs 2,0366 (równe tokeny, TAK), vs 1,6580 (równe FLOPs treningu, NIE)"
   2: "NIEROZSTRZYGNIĘTE — model świata 0,1026 vs PID-oracle 0,1391; kryterium H2a wadliwe"
@@ -27,7 +27,8 @@ iteracje_zakonczone:
   6: "POTWIERDZONE — tablice n-gramów 4×2^16: 1,6663 vs fp96 2,0366 przy równych FLOPs; kontrola przesuniętych indeksów 2,0539; 2^12 wierszy: 1,8025; koszt: pamięć 51,3 MB"
 petla_zewnetrzna_1: "zrobiona 20:10 (findings.md sekcja 1a): operator Problem Reformulation, kierunek DEEPEN na dwóch osiach"
 iteracje_w_toku:
-  21: "AUDYT lr: logs/iter21_run.log, logs/a21_*_bracket.json. Baseline DOMKNIĘTY: lr 0,016 → 2,1164 / 2,1268 / 2,1242 (średnia 2,1225). Tablice (seed 0): 0,004 → 1,9389; 0,008 → 1,9059; 0,016 → 1,8994; 0,032 → 1,8954; trwa 0,064 i seedy. Potem Muon z aux lr 0,016. Kryteria T1, T2 w PREREG.md. PO WYNIKU: nanieść korektę na wpisy Iteracji 1, 6, 13, 16, 18, 20 w findings.md."
+  21: "AUDYT lr. T1 GOTOWE: baseline lr 0,016 → 2,1164 / 2,1268 / 2,1242 (śr. 2,1225, domknięte); tablice lr 0,032 → 1,8954 / 1,8974 / 1,9249 (śr. 1,9059, domknięte) → zysk 0,2166, separacja TAK → T1 UTRZYMANE (nowa liczba 0,217 zamiast 0,45). T2 (Muon) w toku po naprawie błędu CLI: logs/iter21_muon_run.log → logs/a21_muon_bracket.json (aux lr 0,016, muon_lr od 0,02). PO T2: wpis Iteracji 21 w findings.md + korekty wpisów 1, 6, 13, 16, 18, 20 + wiersz results.tsv."
+  23: "Robotyka, regulator pośredni (PD + kompensacja grawitacji z nauczonego modelu, strojony w modelu): scripts/arm.py --mode pdff --hist 10 --seed0 50 --seeds 5 → logs/iter23_run.log, logs/iter23_pdff.json. Kryteria S1 (≤ 0,1089), S2 (≤ polityka + 0,003) w PREREG.md."
 petla_zewnetrzna_3: "zrobiona 23:20 (findings.md sekcja 1c): oba mechanizmy doszły do granic; operator GitHub & arXiv Mining (Muon); kierunek BROADEN"
 petla_zewnetrzna_2: "zrobiona 21:35 (findings.md sekcja 1b): operator Structural Bisociation (stronicowanie), kierunek DEEPEN na obu osiach"
 protokol: "v2 od 20:30 (PROTOCOL.md, sekcja Aktualizacja v2): src/ + tests/ + scripts/, .venv z pytest/ruff/mujoco, src/eval zamrożony, format iteracji z polami Sprzęt i Artefakty, commity protokołu jako research(protocol): ..., ≥3 seedy dla kluczowych twierdzeń. Uruchamiać: .venv/bin/python scripts/lm.py | scripts/arm.py; testy: .venv/bin/pytest (szybkie) i .venv/bin/pytest -m slow."
