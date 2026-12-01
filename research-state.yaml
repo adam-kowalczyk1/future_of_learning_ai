@@ -1,6 +1,6 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: INNER
-ostatni_zapis: "2026-12-01T20:23+01:00"
+ostatni_zapis: "2026-12-01T20:45+01:00"
 iteracje_zakonczone:
   1: "NIEROZSTRZYGNIĘTE — ternary przy równych bitach: 1,7729 vs 2,0366 (równe tokeny, TAK), vs 1,6580 (równe FLOPs treningu, NIE)"
   2: "NIEROZSTRZYGNIĘTE — model świata 0,1026 vs PID-oracle 0,1391; kryterium H2a wadliwe"
@@ -8,15 +8,20 @@ iteracje_zakonczone:
   3: "ODRZUCONE — haszowane n-gramy bez weryfikacji: 4,27–7,31 bpb"
   4: "ODRZUCONE — dokładne liczniki: 1,7362 przy 232 MB; 5,31 przy 0,64 MB; najlepszy Transformer 1,6580"
   5: "POTWIERDZONE — OOD: WM lepszy od PID-oracle na 7/7 zaburzeń; adaptacja przy 80 ms pogarsza (0,1817 → 0,2142)"
+  7: "POTWIERDZONE — okno historii 10: adaptacja przy 80 ms 0,1835 → 0,1382 (okno 5: pogorszenie do 0,2142); nominalny 0,1020"
+  8: "NIEROZSTRZYGNIĘTE — kwantyzacja tablic po treningu: 4 bity = 1,6637 przy 14,1 MB (99,97% zysku); 2^18 @ 2 bit lepsze tylko o 0,011"
   6: "POTWIERDZONE — tablice n-gramów 4×2^16: 1,6663 vs fp96 2,0366 przy równych FLOPs; kontrola przesuniętych indeksów 2,0539; 2^12 wierszy: 1,8025; koszt: pamięć 51,3 MB"
 petla_zewnetrzna_1: "zrobiona 20:10 (findings.md sekcja 1a): operator Problem Reformulation, kierunek DEEPEN na dwóch osiach"
 iteracje_w_toku:
-  7: "Robotyka, okno historii 10. logs/iter07_run.log → logs/iter07_ood_hist10.json. Kryteria H7a (nominalny ≤ 0,1076), H7b (adaptacja przy 80 ms poprawia każdy seed i średnia < 0,1817). Zero-shot już jest: 80 ms = 0,1795/0,1862/0,1849 (bez poprawy względem okna 5)."
-  8: "LLM, tablice niskobitowe. bash experiments/run_iter08.sh > logs/iter08_run.log (ng16q_s0, ng14q_s0, ng18q_s0; PTQ 8/4/3/2/1 bit). Kryteria H8a, H8b w PREREG; ng16q_s0 musi przed kwantyzacją dać 1,6636."
-nastepny_krok: "Po 6 i 7: wpisy do findings.md + results.tsv (+ DEAD_ENDS przy ODRZUCONE), potem kolejne z IDEAS_QUEUE.md (0b realizm serw: luz i strefa martwa; 0c PID strojony w wyobraźni; 0d tablice niskobitowe). Następna Pętla Zewnętrzna po Iteracji 9 albo po 3 odrzuceniach z rzędu."
+  9: "Robotyka, nieidealności serwa (kod legacy: experiments/arm_wm.py --servo 1 --hist 10 --seed0 20 --seeds 5 → logs/iter09_servo.json). Kontrole: PID-oracle 0,1471; PD+komp. 0,1292; PID-50 0,171–0,337. WM dotąd: 0,1128; 0,1137. Kryteria C1, C2 w PREREG."
+  10: "LLM, uczenie ciągłe A→B (kod legacy: bash experiments/run_iter10.sh → logs/iter10_run.log, logs/clB_*.json). Dotąd fp_uni_s0: bpb_A 2,0409 → 2,4189, bpb_B 1,9508. Kryteria H10a, H10b w PREREG."
+  11: "Audyt Red-Team Iteracji 6. A1 UTRZYMANE: 30,9% okien z powtórzeniem 32 B; zysk na oknach nowych 0,3203 = 84,9% zysku ogólnego. A2 w toku: logs/iter11_run.log (fp96_s2, ng16_s2 nowym kodem scripts/lm.py). Po A2 uzupełnić werdykt w findings.md (wpis Iteracji 11) i results.tsv."
+protokol: "v2 od 20:30 (PROTOCOL.md, sekcja Aktualizacja v2): src/ + tests/ + scripts/, .venv z pytest/ruff/mujoco, src/eval zamrożony, format iteracji z polami Sprzęt i Artefakty, commity protokołu jako research(protocol): ..., ≥3 seedy dla kluczowych twierdzeń. Uruchamiać: .venv/bin/python scripts/lm.py | scripts/arm.py; testy: .venv/bin/pytest (szybkie) i .venv/bin/pytest -m slow."
+do_zrobienia_po_biegach_legacy: "gdy skończą się Iteracje 9 i 10: git mv experiments legacy (PREREG.md przenieść do katalogu głównego jako PREREG.md); od tej pory tylko scripts/"
+nastepny_krok: "Po 9, 10, 11 (wpisy w formacie v2): wpisy do findings.md + results.tsv (+ DEAD_ENDS przy ODRZUCONE), potem kolejne z IDEAS_QUEUE.md (replikacja robotyki w MuJoCo; PID strojony w wyobraźni; dotrenowanie tablic 2-bit; od Iteracji 12 każdy wynik LLM także na oknach nowych). Następna Pętla Zewnętrzna po Iteracji 9 albo po 3 odrzuceniach z rzędu."
 najlepszy_wynik: "Robotyka (symulacja): polityka z modelu świata J = 0,102 po 50 epizodach wobec PID-oracle 0,139, potwierdzone na 8 seedach i 7 zaburzeniach. LLM: fp96 + haszowane osadzenia n-gramów = 1,666 bpb przy FLOPs i tokenach fp96 (2,037); to samo bpb bez tablic wymaga 5,43× więcej FLOPs; koszt 51 MB pamięci."
 odrzucone_z_rzedu: 0
-iteracje_od_petli_zewnetrznej: 1
+iteracje_od_petli_zewnetrznej: 3
 literatura: "raport gotowy i wysłany: reports/Oszczędny trening modeli od zera.md; notatki w research_notes/"
 zasady_lokalne:
   - "git: repo tylko w tym katalogu; przed git reset sprawdzić git rev-parse --show-toplevel"

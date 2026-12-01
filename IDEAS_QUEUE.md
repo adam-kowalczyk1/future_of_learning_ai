@@ -1,12 +1,16 @@
 # Kolejka hipotez (min. 5; poniżej 3 → uzupełnić)
 
 Kolejność = priorytet (potencjał falsyfikacji / koszt). Po użyciu przenieść do `findings.md` albo `DEAD_ENDS.md`.
-Ostatnia aktualizacja: 2026-12-01 20:05, po Iteracjach 2, 2b, 3, 4, 5.
+Ostatnia aktualizacja: 2026-12-01 20:45, po Iteracjach 1–8 i przyjęciu protokołu v2.
 
 ## W toku / prerejestrowane
-- **Iteracja 6 [LLM | pamięć zamiast szerokości]** haszowane osadzenia n-gramów uczone gradientem (`experiments/run_iter06.sh`, kryteria H6a–c w PREREG). Literatura: „Low-Bit N-Gram Embeddings for Language Models” (arXiv 2610.31646, 2026-10-22): tablice 4-bit zachowują >99% zysku przy ~75% mniejszej pamięci; tablice 2-bit z 4× większą liczbą wierszy dają 122–126% zysku tablicy 16-bit przy ~47% mniejszej pamięci `[REPORTED, streszczenie Lacuna, pracy nie czytałem]`.
+- **Iteracje 9, 10, 11** w toku (patrz `research-state.yaml`). Iteracja 6 (tablice n-gramów) POTWIERDZONA. Literatura: „Low-Bit N-Gram Embeddings for Language Models” (arXiv 2610.31646, 2026-10-22): tablice 4-bit zachowują >99% zysku przy ~75% mniejszej pamięci; tablice 2-bit z 4× większą liczbą wierszy dają 122–126% zysku tablicy 16-bit przy ~47% mniejszej pamięci `[REPORTED, streszczenie Lacuna, pracy nie czytałem]`.
 
 ## Następne
+00a. **[Robotyka | wiarygodność symulatora] (protokół v2: MuJoCo).** Replikacja Iteracji 2b w MuJoCo (niezależny silnik fizyki, MJCF 2-członowego ramienia, opóźnienie w opakowaniu): czy polityka z modelu świata nadal bije PID-oracle? Warunek obalenia: wynik znika albo odwraca się poza własnym symulatorem.
+00b. **[LLM | czysta walidacja]** Od Iteracji 12 każdy wynik LLM podawać także na oknach „nowych” (bez dosłownego powtórzenia 32 B z treningu; 69% okien). Rozszerzyć src/eval o tę metrykę jako nowy plik (bez zmiany istniejących).
+00c. **[LLM | dotrenowanie tablic 2-bit]** Czy krótkie dotrenowanie (≤5% kroków) odzyskuje stratę tablic 2-bitowych (1,6773 vs 1,6636)? Literatura: tak `[REPORTED]`.
+00d. **[LLM | dłuższy trening]** Czy przewaga tablic utrzymuje się przy 5× większym budżecie (model bazowy dochodzi wtedy do 1,658)?
 0a. **[Robotyka | okno historii] → Iteracja 7.** Okno historii akcji 10 kroków zamiast 5: czy usuwa degradację przy opóźnieniu 80 ms (1,77×) i pozwala adaptacji działać, bez straty na obiekcie nominalnym? Kontrola: okno 5 (Iteracja 5), PID-oracle. Wymaga parametru długości okna w `arm_wm.py` (dziś okno = opóźnienie nominalne).
 0b. **[Robotyka | realizm serw]** Dodać do symulatora luz przekładni i strefę martwą (cechy SO-101) i powtórzyć Iterację 2b: czy polityka z modelu świata nadal bije PID-oracle? Powiązane hipotezy Lacuna (tylko tytuły, nieczytane): „Backlash-Aware Safety Filters for Exploring on Sloppy Robots” https://lacuna.tiptreesystems.com/hypothesis/backlash-aware-safety-filters-for-exploring-on-sloppy-robots-2cfe8cea82133c64 ; „Hindsight Smoothing as a Teacher for Delay-Compensating State Estimators” https://lacuna.tiptreesystems.com/hypothesis/hindsight-smoothing-as-a-teacher-for-delay-compensating-state-estimators-cb660a5ea1cd9cb5
 0c. **[Robotyka | prostota]** PID strojony W WYOBRAŹNI (w tym samym modelu świata, bez dodatkowych epizodów): jeśli zbliża się do PID-oracle (0,139), to model świata jest użyteczny także dla klasycznego regulatora; polityka neuronowa ma zostać tylko, jeśli nadal wygrywa (kryterium prostoty).

@@ -26,3 +26,4 @@ clB_fp_uni_s0 step 1000 tok 8.2M t 79s val_bpb 1.9508
 clB_fp_uni_s0 drugi korpus (data/corpus.bin): val_bpb przed 2.0409 po 2.4189
 WYNIK {"name": "clB_fp_uni_s0", "n_mat": 442368, "n_other": 62304, "mbytes": 1.009, "steps": 1000, "tokens": 8192000, "final_val_bpb": 1.9508}
 clB_fp_low_s0 step 0 tok 0.0M t 0s val_bpb 2.9022
+clB_fp_low_s0 step 250 tok 2.0M t 29s val_bpb 2.2718
