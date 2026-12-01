@@ -31,3 +31,28 @@ e8_fp240_ng16_s1 step 1500 tok 12.3M t 336s val_bpb 1.9373
 e8_fp240_ng16_s1 step 1750 tok 14.3M t 393s val_bpb 1.9154
 e8_fp240_ng16_s1 step 2000 tok 16.4M t 450s val_bpb 1.9028
 e8_fp240_ng16_s1 PTQ tablic 4 bit: val_bpb 1.9034 pamięć 37.823 MB
+e8_fp240_ng16_s1 okna nowe (5507): val_bpb 1.9833 | wszystkie 1.9028
+WYNIK {"name": "e8_fp240_ng16_s1", "mbytes": 131.672, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.9028, "profile": {"wall_s": 543.3, "peak_rss_gib": 4.03, "mps_driver_gib": 5.49, "within_limit": true}}
+e8_fp240_s2 step 0 tok 0.0M t 0s val_bpb 8.2410
+e8_fp240_s2 step 250 tok 2.0M t 44s val_bpb 3.0963
+e8_fp240_s2 step 500 tok 4.1M t 88s val_bpb 2.5336
+e8_fp240_s2 step 750 tok 6.1M t 134s val_bpb 2.3175
+e8_fp240_s2 step 1000 tok 8.2M t 177s val_bpb 2.1879
+e8_fp240_s2 step 1250 tok 10.2M t 222s val_bpb 2.0959
+e8_fp240_s2 step 1500 tok 12.3M t 267s val_bpb 2.0300
+e8_fp240_s2 step 1750 tok 14.3M t 312s val_bpb 1.9875
+e8_fp240_s2 step 2000 tok 16.4M t 356s val_bpb 1.9644
+e8_fp240_s2 okna nowe (5507): val_bpb 2.0456 | wszystkie 1.9644
+WYNIK {"name": "e8_fp240_s2", "mbytes": 5.841, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.9644, "profile": {"wall_s": 432.9, "peak_rss_gib": 3.35, "mps_driver_gib": 2.42, "within_limit": true}}
+e8_fp240_ng16_s2 step 0 tok 0.0M t 0s val_bpb 8.2410
+e8_fp240_ng16_s2 step 250 tok 2.0M t 55s val_bpb 2.3635
+e8_fp240_ng16_s2 step 500 tok 4.1M t 109s val_bpb 2.1638
+e8_fp240_ng16_s2 step 750 tok 6.1M t 164s val_bpb 2.0777
+e8_fp240_ng16_s2 step 1000 tok 8.2M t 219s val_bpb 2.0215
+e8_fp240_ng16_s2 step 1250 tok 10.2M t 273s val_bpb 1.9755
+e8_fp240_ng16_s2 step 1500 tok 12.3M t 327s val_bpb 1.9392
+e8_fp240_ng16_s2 step 1750 tok 14.3M t 380s val_bpb 1.9186
+e8_fp240_ng16_s2 step 2000 tok 16.4M t 435s val_bpb 1.9064
+e8_fp240_ng16_s2 PTQ tablic 4 bit: val_bpb 1.9069 pamięć 37.823 MB
+e8_fp240_ng16_s2 okna nowe (5507): val_bpb 1.9878 | wszystkie 1.9064
+WYNIK {"name": "e8_fp240_ng16_s2", "mbytes": 131.672, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.9064, "profile": {"wall_s": 528.0, "peak_rss_gib": 4.03, "mps_driver_gib": 5.49, "within_limit": true}}

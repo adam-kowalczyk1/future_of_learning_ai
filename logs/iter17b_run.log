@@ -14,3 +14,14 @@ PID-W-WYOBRAŹNI {"seed": 11, "J": [0.1694, 0.0506]}
   WM seed 12 po 10 epizodach: J=0.212 J_konc=0.1245 model_mse=0.1257
   WM seed 12 po 20 epizodach: J=0.1799 J_konc=0.0826 model_mse=0.1026
   WM seed 12 po 30 epizodach: J=0.1632 J_konc=0.0651 model_mse=0.1108
+  WM seed 12 po 40 epizodach: J=0.1442 J_konc=0.0454 model_mse=0.1074
+  WM seed 12 po 50 epizodach: J=0.1379 J_konc=0.0376 model_mse=0.0982
+PID-W-WYOBRAŹNI {"seed": 12, "J": [0.1544, 0.0411]}
+  WM seed 13 po 10 epizodach: J=0.2266 J_konc=0.1397 model_mse=0.1178
+  WM seed 13 po 20 epizodach: J=0.1884 J_konc=0.0977 model_mse=0.1010
+  WM seed 13 po 30 epizodach: J=0.1674 J_konc=0.0743 model_mse=0.0972
+  WM seed 13 po 40 epizodach: J=0.1488 J_konc=0.0501 model_mse=0.0863
+  WM seed 13 po 50 epizodach: J=0.1408 J_konc=0.041 model_mse=0.0711
+PID-W-WYOBRAŹNI {"seed": 13, "J": [0.2904, 0.1982]}
+  WM seed 14 po 10 epizodach: J=0.2109 J_konc=0.1195 model_mse=0.1256
+  WM seed 14 po 20 epizodach: J=0.1763 J_konc=0.0737 model_mse=0.1011

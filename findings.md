@@ -607,6 +607,35 @@ Następne pytanie: czy tablice dają zysk także modelowi 6× większemu (d = 24
   w wagach? → Iteracja 18.
 ```
 
+```text
+Iteracja: 18 | Domena: LLM | Sprzęt: M1 Max MPS (src/, scripts/lm.py)
+Oś przełomu & Mechanizm: bez nowego mechanizmu — test, czy tablice n-gramów pomagają modelowi 6× większemu
+  (d = 240, 2,76 M wag w blokach) na enwik8; 3 seedy na wariant, 2000 kroków.
+Kotwica problemu & Odrzucone ukryte założenie: że zysk z Iteracji 6/13 skaluje się z modelem; alternatywa:
+  tablice tylko zastępują pojemność, której mały model nie ma, a większy już ma w wagach.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): FLOPs treningu 3,02×10^14 w obu wariantach;
+  pamięć pracy z tablicami 4,0 GiB + 5,5 GiB MPS; bieg 434–494 s [VERIFIED, logs/e8_fp240*.json]:
+      model                          pamięć wag          val bpb (3 seedy)            okna nowe
+      fp240                          5,84 MB             1,9924 / 2,0028 / 1,9644     2,0736 / 2,0844 / 2,0456
+      fp240 + tablice 4×2^16         131,7 MB (FP16)     1,9020 / 1,9028 / 1,9064     1,9827 / 1,9833 / 1,9878
+      fp240 + tablice, 4 bity        37,8 MB             1,9026 / 1,9034 / 1,9069
+  Zysk: 0,0828 bpb (na oknach nowych 0,0833), czyli 18% zysku małego modelu (0,4516 przy d = 96).
+  Zestawienie punktów przy 16,4 M tokenów: fp96 + tablice (14 MB, 1× FLOPs) 2,003; fp240 (5,8 MB, 5,4× FLOPs)
+  1,987; fp240 + tablice (38 MB, 5,4× FLOPs) 1,904.
+Artefakty Inżynieryjne & Testy (Full Dev): scripts/run_iter18.sh; bez zmian w src/; 39 testów szybkich przechodzi.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 5729d7b [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H18a (pełna separacja 3 vs 3 seedy): 1,9064 < 1,9644 → TAK.
+  H18b (zysk ≥ 0,10 bpb): 0,0828 → NIE.
+  Audyt: liczby z plików JSON; 3 seedy; okna nowe zgodne z ogólnymi.
+Werdykt: NIEROZSTRZYGNIĘTE  (Decyzja pętli: CAUTION — nie eskalować)
+  Tablice nadal pomagają większemu modelowi, ale 5,5× mniej niż małemu. Razem z Iteracją 16 (zysk maleje
+  z długością treningu: 0,45 → 0,24) obraz jest spójny: w tym układzie tablice n-gramów są tanim zamiennikiem
+  pojemności dla bardzo małych, krótko trenowanych modeli, a nie przewagą, która rośnie ze skalą.
+Następne pytanie: (oś tablic zamknięta dla eskalacji) gdzie zostaje praktyczna nisza — model ≤ 1 MB wag + tablice
+  14 MB na urządzeniu z tanią pamięcią flash i drogimi obliczeniami?
+```
+
 ## 1b. Pętla Zewnętrzna nr 2 (po Iteracjach 6–14) — 2026-12-01 21:35
 
 **Co dało realny zysk, a co było iluzją**
