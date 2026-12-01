@@ -354,3 +354,20 @@ Kryteria:
 - Raportowane dodatkowo: stosunek zysku d = 240 do zysku d = 96; wynik na oknach nowych; po kwantyzacji 4-bit; profil pamięci.
 
 Znane ograniczenia przed startem: wczesna faza uczenia (16,4 M tokenów); tablice rosną z d (wiersz ma d liczb), więc pamięć tablic to 128 MB FP16.
+
+## Iteracja 19 — Robotyka — SO-ARM100 sterowany momentem: 6 stawów tam, gdzie jest zapas ponad odruch (2026-12-01)
+
+Skąd: Iteracje 17/17b mieszały dwa pytania — liczbę stopni swobody i gotową pętlę wewnętrzną. Diagnostyka (logs/iter17_diag_overdrive_grid.json): przy pozycyjnym interfejsie serwa najlepsze proste przesterowanie daje J = 0,1036 wobec 0,1038 dla komendy wprost, czyli nie ma czego poprawiać. Tu to samo ramię (masy, bezwładności, tarcie 0,1, armature 0,1 z modelu menagerie), ale BEZ regulatora w serwie: akcja = moment znormalizowany limitem 3,5 N·m, opóźniony o 50 ms (`So100Torque`). Próba przed startem: zerowy moment J = 1,12 (ramię opada); ręczny PID 0,22; ręczny PID + kompensacja grawitacji 0,20; wyższe wzmocnienia destabilizuje opóźnienie (0,31–0,32).
+
+Metoda: procedura bez zmian (5 rund × 10 epizodów, okno 10, model 256, polityka 128, start polityki z losowych wag jak w Iteracji 2). Bieg: `.venv/bin/python scripts/so100.py --torque 1 --seed0 20 --seeds 5 --out logs/iter19_so100_torque.json`.
+
+Kontrole: PID-50; PID strojony przeszukiwaniem na prawdziwym obiekcie (13 000 epizodów); PID + kompensacja grawitacji z PRAWDZIWEGO modelu, strojony tak samo (13 000 epizodów); PID strojony w modelu świata.
+
+Kryteria:
+- C1: każdy z 5 seedów polityki ma J niższe niż każdy z 5 seedów PID-50.
+- C2: każdy z 5 seedów polityki ma J niższe niż PID strojony przeszukiwaniem (13 000 epizodów).
+- Werdykt: POTWIERDZONE, jeśli C1 i C2; ODRZUCONE, jeśli średnia polityki ≥ J PID strojonego przeszukiwaniem; inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane dodatkowo: odległość do PID + kompensacja-oracle; PID strojony w modelu; krzywa po 10..50 epizodach.
+
+Oczekiwanie zapisane przed pomiarem [HYPOTHESIS]: ryzyko porażki jest realne — w Iteracji 17b polityka po pierwszej rundzie wyobraźni odeszła od dobrego startu (0,104 → 0,20), co wskazuje na błędy modelu przy 6 stawach i 10–50 epizodach.
+Znane ograniczenia przed startem: kolizje wyłączone; sterowanie momentem nie odpowiada interfejsowi prawdziwych serw SO-101 (te przyjmują pozycję) — to test liczby stopni swobody, nie gotowości do wdrożenia.

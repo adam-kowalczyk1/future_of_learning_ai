@@ -1,0 +1,32 @@
+e8_fp240_ng16_s0 step 0 tok 0.0M t 0s val_bpb 8.2273
+e8_fp240_ng16_s0 step 250 tok 2.0M t 47s val_bpb 2.3541
+e8_fp240_ng16_s0 step 500 tok 4.1M t 93s val_bpb 2.1497
+e8_fp240_ng16_s0 step 750 tok 6.1M t 139s val_bpb 2.0684
+e8_fp240_ng16_s0 step 1000 tok 8.2M t 187s val_bpb 2.0090
+e8_fp240_ng16_s0 step 1250 tok 10.2M t 238s val_bpb 1.9703
+e8_fp240_ng16_s0 step 1500 tok 12.3M t 291s val_bpb 1.9370
+e8_fp240_ng16_s0 step 1750 tok 14.3M t 346s val_bpb 1.9161
+e8_fp240_ng16_s0 step 2000 tok 16.4M t 402s val_bpb 1.9020
+e8_fp240_ng16_s0 PTQ tablic 4 bit: val_bpb 1.9026 pamięć 37.823 MB
+e8_fp240_ng16_s0 okna nowe (5507): val_bpb 1.9827 | wszystkie 1.902
+WYNIK {"name": "e8_fp240_ng16_s0", "mbytes": 131.672, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.902, "profile": {"wall_s": 494.3, "peak_rss_gib": 4.03, "mps_driver_gib": 5.49, "within_limit": true}}
+e8_fp240_s1 step 0 tok 0.0M t 0s val_bpb 8.3060
+e8_fp240_s1 step 250 tok 2.0M t 45s val_bpb 3.0439
+e8_fp240_s1 step 500 tok 4.1M t 89s val_bpb 2.5222
+e8_fp240_s1 step 750 tok 6.1M t 133s val_bpb 2.3122
+e8_fp240_s1 step 1000 tok 8.2M t 179s val_bpb 2.1982
+e8_fp240_s1 step 1250 tok 10.2M t 224s val_bpb 2.1167
+e8_fp240_s1 step 1500 tok 12.3M t 270s val_bpb 2.0589
+e8_fp240_s1 step 1750 tok 14.3M t 315s val_bpb 2.0229
+e8_fp240_s1 step 2000 tok 16.4M t 359s val_bpb 2.0028
+e8_fp240_s1 okna nowe (5507): val_bpb 2.0844 | wszystkie 2.0028
+WYNIK {"name": "e8_fp240_s1", "mbytes": 5.841, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.0028, "profile": {"wall_s": 433.8, "peak_rss_gib": 3.35, "mps_driver_gib": 2.42, "within_limit": true}}
+e8_fp240_ng16_s1 step 0 tok 0.0M t 0s val_bpb 8.3060
+e8_fp240_ng16_s1 step 250 tok 2.0M t 57s val_bpb 2.3506
+e8_fp240_ng16_s1 step 500 tok 4.1M t 114s val_bpb 2.1630
+e8_fp240_ng16_s1 step 750 tok 6.1M t 169s val_bpb 2.0699
+e8_fp240_ng16_s1 step 1000 tok 8.2M t 225s val_bpb 2.0155
+e8_fp240_ng16_s1 step 1250 tok 10.2M t 280s val_bpb 1.9697
+e8_fp240_ng16_s1 step 1500 tok 12.3M t 336s val_bpb 1.9373
+e8_fp240_ng16_s1 step 1750 tok 14.3M t 393s val_bpb 1.9154
+e8_fp240_ng16_s1 step 2000 tok 16.4M t 450s val_bpb 1.9028

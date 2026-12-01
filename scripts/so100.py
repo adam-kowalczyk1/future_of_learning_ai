@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.eval.controls_nd import N_TEST, direct, pid_nd, test_J_nd, tune_pid_50_nd, tune_pid_search_nd
 from src.learning.world_model import ModelArm, macs, policy_ctrl, train_wm
 from src.profile.profiler import Profile
-from src.sim.so100 import So100, So100Params
+from src.sim.so100 import So100, So100Params, So100Torque
 
 torch.set_num_threads(4)
 ap = argparse.ArgumentParser()
@@ -22,9 +22,23 @@ ap.add_argument("--seeds", type=int, default=5)
 ap.add_argument("--seed0", type=int, default=0)
 ap.add_argument("--delay", type=int, default=5)
 ap.add_argument("--hist", type=int, default=10)
+ap.add_argument("--torque", type=int, default=0, help="1 = sterowanie momentem (bez regulatora w serwie)")
 ap.add_argument("--out", required=True)
 a = ap.parse_args()
-arm, W = So100(So100Params(delay=a.delay)), (256, 128)
+arm, W = (So100Torque if a.torque else So100)(So100Params(delay=a.delay)), (256, 128)
+
+
+class WithFF:
+    """Obiekt z doliczonym członem wyprzedzającym grawitacji z PRAWDZIWEGO modelu (tylko dla kontroli PD + kompensacja)."""
+
+    def __init__(s, base):
+        s.base, s.p, s.nj, s.tasks = base, base.p, base.nj, base.tasks
+
+    def rollout(s, ctrl, q0, qt, gen, hist=None, noise=0.0):
+        ff = s.base.gravity_ff(qt)
+        return s.base.rollout(lambda q, dq, qt_, buf: ctrl(q, dq, qt_, buf) + ff, q0, qt, gen, hist=hist, noise=noise)
+
+
 rep = lambda K: K[None].repeat(N_TEST, 1, 1)
 
 with Profile() as prof:
@@ -35,7 +49,11 @@ with Profile() as prof:
     out["pid50"] = [test_J_nd(arm, lambda: pid_nd(rep(K), arm)) for K in K50]
     Ks = tune_pid_search_nd(arm, torch.Generator().manual_seed(777), 2000, 5, rounds=(0.3, 0.15, 0.07), n_pert=200)  # 13 000 epizodów
     out["pid_search_13k"] = test_J_nd(arm, lambda: pid_nd(rep(Ks), arm))
-    print(f"wprost {out['direct']}  PID-50 {out['pid50']}  PID-przeszukiwanie {out['pid_search_13k']}  ({time.time()-t0:.0f}s)", flush=True)
+    if a.torque:  # PD/PID + kompensacja grawitacji z prawdziwego modelu, strojony tym samym przeszukiwaniem (13 000 epizodów)
+        ffarm = WithFF(arm)
+        Kf = tune_pid_search_nd(ffarm, torch.Generator().manual_seed(778), 2000, 5, rounds=(0.3, 0.15, 0.07), n_pert=200)
+        out["pid_gravcomp_search_13k"] = test_J_nd(ffarm, lambda: pid_nd(rep(Kf), arm))
+    print(f"wprost {out['direct']}  PID-50 {out['pid50']}  PID-przeszukiwanie {out['pid_search_13k']}  PID+komp. {out.get('pid_gravcomp_search_13k')}  ({time.time()-t0:.0f}s)", flush=True)
     out["wm"], out["wm_train_s"], out["pid_imagined"] = [], [], []
     out["macs_polityka"], out["macs_model"] = macs(a.hist, arm.nj, W)
     for s in seeds:
