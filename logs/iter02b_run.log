@@ -1,0 +1,7 @@
+PID-oracle J,J_konc=(0.1391, 0.0242)  PID+komp.grawitacji-oracle=(0.1115, 0.0088)  (25s)
+PID-50 seed 0: J,J_konc=(0.2046, 0.0374)
+PID-50 seed 1: J,J_konc=(0.2223, 0.0667)
+PID-50 seed 2: J,J_konc=(0.3118, 0.2034)
+PID-50 seed 3: J,J_konc=(0.229, 0.0441)
+PID-50 seed 4: J,J_konc=(0.278, 0.1711)
+  WM seed 10 po 10 epizodach: J=0.1091 J_konc=0.0092 model_mse=0.0096
