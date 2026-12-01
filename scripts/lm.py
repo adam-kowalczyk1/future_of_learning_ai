@@ -45,6 +45,8 @@ ap.add_argument("--save", default="")
 ap.add_argument("--trunk_lr_mult", type=float, default=1.0)
 ap.add_argument("--reset_tables", type=int, default=0, help="1 = po wczytaniu wag wyzeruj tablice n-gramów (świeża strona pamięci dla nowej domeny)")
 ap.add_argument("--novel", type=int, default=1, help="1 = podaj też val bpb na oknach bez dosłownych powtórzeń z treningu")
+ap.add_argument("--opt", choices=["adamw", "muon"], default="adamw")
+ap.add_argument("--muon_lr", type=float, default=0.02)
 ap.add_argument("--device", default="mps")
 a = ap.parse_args()
 signal.alarm(a.timeout_s)
@@ -63,7 +65,7 @@ with Profile() as prof:
                 torch.nn.init.zeros_(e.weight)
     trunk0 = {n: p.detach().clone() for n, p in m.named_parameters() if not n.startswith("ng.")} if a.trunk_lr_mult == 0 else None
     also = {"start": round(val_bpb(m, C2), 4)} if C2 else {}
-    curve = train_lm(m, C, a.steps, a.lr, a.bs, a.eval_every, a.trunk_lr_mult, a.name, lambda s: print(s, flush=True))
+    curve = train_lm(m, C, a.steps, a.lr, a.bs, a.eval_every, a.trunk_lr_mult, a.name, lambda s: print(s, flush=True), a.opt, a.muon_lr)
     c, ptq = cost(m), {}
     trunk_unchanged = all(torch.equal(p, trunk0[n]) for n, p in m.named_parameters() if n in trunk0) if trunk0 else None
     if orders and a.ng_ptq_bits:

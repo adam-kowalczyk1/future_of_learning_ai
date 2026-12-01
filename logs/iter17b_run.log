@@ -25,3 +25,5 @@ PID-W-WYOBRAŹNI {"seed": 12, "J": [0.1544, 0.0411]}
 PID-W-WYOBRAŹNI {"seed": 13, "J": [0.2904, 0.1982]}
   WM seed 14 po 10 epizodach: J=0.2109 J_konc=0.1195 model_mse=0.1256
   WM seed 14 po 20 epizodach: J=0.1763 J_konc=0.0737 model_mse=0.1011
+  WM seed 14 po 30 epizodach: J=0.1601 J_konc=0.0599 model_mse=0.1008
+  WM seed 14 po 40 epizodach: J=0.1485 J_konc=0.0466 model_mse=0.0906

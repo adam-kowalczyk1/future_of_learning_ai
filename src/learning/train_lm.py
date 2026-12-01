@@ -8,15 +8,23 @@ import torch.nn.functional as F
 
 from src.data.corpus import Corpus, windows
 from src.eval.lm_eval import val_bpb
+from src.learning.muon import Muon
 from src.models.lm import ByteLM, cost
 
 
-def train_lm(model: ByteLM, corpus: Corpus, steps=2000, lr=2e-3, bs=64, eval_every=250, trunk_lr_mult=1.0, name="", log=print):
+def train_lm(model: ByteLM, corpus: Corpus, steps=2000, lr=2e-3, bs=64, eval_every=250, trunk_lr_mult=1.0, name="", log=print, opt_name="adamw", muon_lr=0.02):
     dev, ctx = corpus.full.device, model.cfg.ctx
     ng_params = list(model.ng.parameters())
     trunk = [p for p in model.parameters() if all(p is not q for q in ng_params)]
     groups = [{"params": trunk, "mult": trunk_lr_mult}] + ([{"params": ng_params, "mult": 1.0}] if ng_params else [])
-    opt = torch.optim.AdamW(groups, lr=lr, betas=(0.9, 0.95), weight_decay=0.0)
+    opts = [torch.optim.AdamW(groups, lr=lr, betas=(0.9, 0.95), weight_decay=0.0)]
+    if opt_name == "muon":  # Muon dla macierzy wag w blokach; osadzenia, głowica, normy i tablice zostają przy AdamW
+        hidden = [p for n, p in model.named_parameters() if n.startswith("blocks.") and p.ndim == 2]
+        rest = [p for p in trunk if all(p is not h for h in hidden)]
+        groups = [{"params": rest, "mult": trunk_lr_mult}] + ([{"params": ng_params, "mult": 1.0}] if ng_params else [])
+        opts = [torch.optim.AdamW(groups, lr=lr, betas=(0.9, 0.95), weight_decay=0.0), Muon(hidden, lr=muon_lr)]
+        for gp in opts[1].param_groups:
+            gp["mult"], gp["base"] = trunk_lr_mult, muon_lr
     flops_tok = cost(model)["flops_train_tok"]
     t_train, step, curve = 0.0, 0, []
     while True:
@@ -29,15 +37,18 @@ def train_lm(model: ByteLM, corpus: Corpus, steps=2000, lr=2e-3, bs=64, eval_eve
                 return curve
         t0 = time.perf_counter()
         cur = lr * min(1.0, (step + 1) / 100) * (0.1 + 0.45 * (1 + math.cos(math.pi * step / steps)))
-        for gp in opt.param_groups:
-            gp["lr"] = cur * gp["mult"]
+        for o in opts:
+            for gp in o.param_groups:
+                gp["lr"] = cur / lr * gp["base"] * gp["mult"] if "base" in gp else cur * gp["mult"]
         x, y, ng = windows(corpus, 0, torch.randint(0, corpus.split - ctx - 1, (bs,), device=dev), ctx)
         loss = F.cross_entropy(model(x, ng).view(-1, 256), y.reshape(-1))
         if not torch.isfinite(loss):
             raise FloatingPointError(f"{name}: strata nieskończona w kroku {step}")
-        opt.zero_grad(set_to_none=True)
+        for o in opts:
+            o.zero_grad(set_to_none=True)
         loss.backward()
-        opt.step()
+        for o in opts:
+            o.step()
         if dev.type == "mps":
             torch.mps.synchronize()
         step += 1

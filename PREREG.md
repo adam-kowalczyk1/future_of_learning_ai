@@ -371,3 +371,21 @@ Kryteria:
 
 Oczekiwanie zapisane przed pomiarem [HYPOTHESIS]: ryzyko porażki jest realne — w Iteracji 17b polityka po pierwszej rundzie wyobraźni odeszła od dobrego startu (0,104 → 0,20), co wskazuje na błędy modelu przy 6 stawach i 10–50 epizodach.
 Znane ograniczenia przed startem: kolizje wyłączone; sterowanie momentem nie odpowiada interfejsowi prawdziwych serw SO-101 (te przyjmują pozycję) — to test liczby stopni swobody, nie gotowości do wdrożenia.
+
+## Iteracja 20 — LLM — Muon vs AdamW przy równych tokenach (enwik8) (2026-12-01)
+
+Skąd (Pętla Zewnętrzna nr 3, operator GitHub & arXiv Mining): pytanie ze wzorca 0-D — ile zysku optymalizatora ortogonalizującego zostaje na M1 Max, bez FP8 i sztuczek H100. Literatura: w uczciwie strojonych porównaniach ~1,4× mniej tokenów przy 0,1 B parametrów, ~1,1× przy 1,2 B; słaby przy małych batchach `[REPORTED]`.
+
+Implementacja: `src/learning/muon.py`, odwzorowana z pobranego źródła KellerJordan/Muon (`data/dl_muon/repo/muon.py`, commit f98f1ca) `[VERIFIED]`: Newton–Schulz 5 kroków (3,4445; −4,7750; 2,0315), pęd 0,95 z krokiem Nesterowa, skalowanie max(1, m/n)^0,5; float32 zamiast bfloat16. Muon tylko dla 16 macierzy wag w blokach; osadzenia, pozycje, głowica i wzmocnienia norm — AdamW (lr 2e-3), jak zaleca README. Testy: `tests/test_muon.py` (43 testy szybkie przechodzą); ścieżka AdamW bez zmian (złota regresja przechodzi).
+
+Biegi (`scripts/run_iter20.sh`): enwik8, fp96, 2000 kroków, batch 8192 tokenów, ten sam harmonogram. Faza 1 (seed 0): AdamW lr ∈ {1e-3, 2e-3, 4e-3}; Muon lr ∈ {0,01; 0,02; 0,04}. Faza 2: najlepsze lr każdej rodziny × seedy 1 i 2.
+
+Bilans przed pomiarem: narzut ortogonalizacji 16 macierzy ≈ 1,0 GFLOP na krok wobec 27,8 GFLOP kroku modelu, czyli ~3,6% `[INFERRED, wzór w ns_flops]`.
+
+Kryteria:
+- H20a: każdy z 3 seedów Muona (najlepsze lr) ma val bpb niższe niż każdy z 3 seedów AdamW (najlepsze lr).
+- H20b: oszczędność tokenów ≥ 1,3×: średnia krzywa Muona osiąga końcowe średnie bpb AdamW najpóźniej w kroku 1538 (interpolacja między ocenami co 250 kroków).
+- Werdykt: POTWIERDZONE, jeśli H20a i H20b; ODRZUCONE, jeśli H20a nie zachodzi; inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane dodatkowo: zmierzony czas kroku, wynik na oknach nowych, wrażliwość na lr.
+
+Znane ograniczenia przed startem: lr wybierane po tym samym zbiorze walidacyjnym (po 3 wartości na rodzinę, symetrycznie); model 0,5 M parametrów; 17% przejścia po korpusie.
