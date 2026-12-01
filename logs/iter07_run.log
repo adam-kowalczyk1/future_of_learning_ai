@@ -8,3 +8,6 @@ ZERO-SHOT opóźnienie 30 ms {"pid_oracle": 0.1265, "pd_gravcomp_oracle": 0.1017
 ZERO-SHOT opóźnienie 80 ms {"pid_oracle": 0.301, "pd_gravcomp_oracle": 0.2133, "pid50": [0.307, 0.252, 0.2887], "wm": [0.1795, 0.1862, 0.1849]}
 ZERO-SHOT szum czujników x5 {"pid_oracle": 0.1398, "pd_gravcomp_oracle": 0.1117, "pid50": [0.2013, 0.2286, 0.1785], "wm": [0.1041, 0.1045, 0.1041]}
 ADAPTACJA masa2 x2 (ładunek) {"pid50": [0.214, 0.2754, 0.1936], "wm": [0.1276, 0.1275, 0.1256]}
+ADAPTACJA opóźnienie 80 ms {"pid50": [0.307, 0.252, 0.2717], "wm": [0.1362, 0.1399, 0.1386]}
+ADAPTACJA tarcie x2 {"pid50": [0.2201, 0.2928, 0.2108], "wm": [0.1506, 0.1522, 0.1511]}
+WYNIK zapisany (1152s)

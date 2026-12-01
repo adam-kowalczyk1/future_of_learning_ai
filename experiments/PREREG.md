@@ -153,3 +153,19 @@ Kryteria (σ = 0,0085):
 - Raportowane dodatkowo: cała granica pamięć–bpb (15 punktów) oraz najlepsza konfiguracja o pamięci ≤ 5,84 MB (fp240) w porównaniu z fp240 = 1,6619 przy 5,43× większych FLOPs.
 
 Znane ograniczenia przed startem: jeden seed; tylko kwantyzacja po treningu (bez QAT i bez dotrenowania); trening 2^18 wierszy z gęstym AdamW może nie zmieścić się w limicie 900 s — wtedy wpis `crash` i wariant 2^17.
+
+## Iteracja 9 — Robotyka — czy przewaga nad PID przetrwa nieidealności taniego serwa (2026-12-01)
+
+Skąd: wszystkie dotychczasowe wyniki robotyki są na obiekcie gładkim, z idealnym pomiarem prędkości. Tanie serwa (klasa SO-101) mają strefę martwą, tarcie statyczne i grubo kwantowany pomiar. To najtańszy test, który może obalić przenoszalność wyniku 2b.
+
+Zmiana obiektu (`arm_wm.py --servo 1`): strefa martwa momentu 0,08 N·m; tarcie Stribecka (szczyt 0,09 N·m przy prędkości bliskiej zera, 0,03 N·m w ruchu); enkoder 12-bit (0,00153 rad); prędkość liczona z różnicy kolejnych odczytów (kwant 0,153 rad/s). Parametry dobrane przeze mnie jako rząd wielkości, NIE zmierzone na żadnym serwie `[HYPOTHESIS]`. Opóźnienie 50 ms bez zmian. Okno historii 10 (ustawienie przyjęte po Iteracji 7).
+
+Bieg: `python3 experiments/arm_wm.py --servo 1 --hist 10 --seed0 20 --seeds 5 --out logs/iter09_servo.json` (świeże seedy 20–24 i 120–124; PID-oracle i PD+kompensacja strojone od nowa NA TYM obiekcie, 55 000 epizodów każdy). Sprawdzone przed startem: przy `--servo 0` kod odtwarza J PID-oracle = 0,1391; stare wzmocnienia PID-oracle na obiekcie z serwem dają 0,1488.
+
+Kryteria:
+- C1: każdy z 5 seedów polityki ma J niższe niż każdy z 5 seedów PID-50.
+- C2: każdy z 5 seedów polityki ma J niższe niż PID-oracle strojony na tym obiekcie.
+- Werdykt: POTWIERDZONE, jeśli C1 i C2; ODRZUCONE, jeśli średnia polityki ≥ J PID-oracle; inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane dodatkowo: błąd końcowy (ostatnie 0,5 s) — strefa martwa i tarcie statyczne powinny uderzać głównie w niego; porównanie z PD+kompensacja-oracle.
+
+Znane ograniczenia przed startem: brak prawdziwego luzu przekładni (histerezy pozycji), brak limitu prędkości i nasycenia prądu; parametry nieidealności niezmierzone; nadal symulacja.

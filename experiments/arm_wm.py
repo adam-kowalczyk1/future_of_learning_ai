@@ -14,6 +14,7 @@ ap.add_argument("--seeds", type=int, default=3)
 ap.add_argument("--seed0", type=int, default=0)
 ap.add_argument("--delay", type=int, default=5)
 ap.add_argument("--hist", type=int, default=0, help="okno historii akcji widziane przez model i politykę; 0 = równe opóźnieniu")
+ap.add_argument("--servo", type=int, default=0, help="1 = nieidealności taniego serwa: strefa martwa momentu, tarcie Stribecka, enkoder 12-bit, prędkość z różnicy pozycji")
 ap.add_argument("--out", default="logs/iter02_arm.json")
 a = ap.parse_args()
 
@@ -26,6 +27,7 @@ B_ = M2 * L1 * LC2
 D_ = M2 * L2**2 / 12 + M2 * LC2**2 + IR
 G1, G2 = (M1 * LC1 + M2 * L1) * 9.81, M2 * LC2 * 9.81
 LO, HI = torch.tensor([0.2, -1.8]), torch.tensor([2.9, 1.8])
+SERVO, DB, TS, ENC = a.servo, 0.08, 0.09, 2 * 3.141592653589793 / 4096  # strefa martwa [N·m], tarcie statyczne [N·m], rozdzielczość enkodera [rad]
 
 
 def gravity(q):
@@ -37,7 +39,12 @@ def accel(q, dq, u):
     c2, s2 = torch.cos(q[:, 1]), torch.sin(q[:, 1])
     m11, m12, m22 = A_ + 2 * B_ * c2, D_ - IR + B_ * c2, D_
     h = torch.stack([-B_ * s2 * (2 * dq[:, 0] * dq[:, 1] + dq[:, 1] ** 2), B_ * s2 * dq[:, 0] ** 2], 1)
-    r = u - h - gravity(q) - BV * dq - TC * torch.tanh(dq / 0.05)
+    if SERVO:  # strefa martwa momentu + tarcie Stribecka (szczyt TS przy prędkości bliskiej zera)
+        u = torch.sign(u) * (u.abs() - DB).clamp(min=0)
+        fr = BV * dq + torch.tanh(dq / 0.05) * (TC + (TS - TC) * torch.exp(-((dq / 0.1) ** 2)))
+    else:
+        fr = BV * dq + TC * torch.tanh(dq / 0.05)
+    r = u - h - gravity(q) - fr
     det = m11 * m22 - m12**2
     return torch.stack([(m22 * r[:, 0] - m12 * r[:, 1]) / det, (m11 * r[:, 1] - m12 * r[:, 0]) / det], 1)
 
@@ -54,6 +61,10 @@ def rollout(ctrl, q0, qt, gen, noise=0.0):
     for t in range(T):
         qo = q + 0.002 * torch.randn(n, 2, generator=gen)
         dqo = dq + 0.02 * torch.randn(n, 2, generator=gen)
+        if SERVO:  # enkoder 12-bit; prędkość z różnicy kolejnych odczytów
+            qo = torch.round(qo / ENC) * ENC
+            dqo = (qo - qprev) / DT if t else torch.zeros(n, 2)
+            qprev = qo
         u = ctrl(qo, dqo, qt, buf)
         if noise:
             eps = 0.9 * eps + noise * torch.randn(n, 2, generator=gen)

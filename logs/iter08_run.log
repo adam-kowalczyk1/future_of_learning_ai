@@ -1,1 +1,19 @@
 ng16q_s0 step 0 tok 0.0M t 0s val_bpb 8.0620
+ng16q_s0 step 250 tok 2.0M t 23s val_bpb 2.1013
+ng16q_s0 step 500 tok 4.1M t 43s val_bpb 1.8775
+ng16q_s0 step 750 tok 6.1M t 63s val_bpb 1.7986
+ng16q_s0 step 1000 tok 8.2M t 84s val_bpb 1.7512
+ng16q_s0 step 1250 tok 10.2M t 105s val_bpb 1.7160
+ng16q_s0 step 1500 tok 12.3M t 126s val_bpb 1.6855
+ng16q_s0 step 1750 tok 14.3M t 148s val_bpb 1.6708
+ng16q_s0 step 2000 tok 16.4M t 171s val_bpb 1.6636
+ng16q_s0 PTQ tablic 8 bit: val_bpb 1.6636 pamięć 26.700 MB
+ng16q_s0 PTQ tablic 4 bit: val_bpb 1.6637 pamięć 14.117 MB
+ng16q_s0 PTQ tablic 3 bit: val_bpb 1.6666 pamięć 10.971 MB
+ng16q_s0 PTQ tablic 2 bit: val_bpb 1.6773 pamięć 7.825 MB
+ng16q_s0 PTQ tablic 1 bit: val_bpb 1.7581 pamięć 4.679 MB
+WYNIK {"name": "ng16q_s0", "n_mat": 442368, "n_other": 25228512, "mbytes": 51.342, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.6636}
+ng14q_s0 step 0 tok 0.0M t 0s val_bpb 8.0620
+ng14q_s0 step 250 tok 2.0M t 19s val_bpb 2.1669
+ng14q_s0 step 500 tok 4.1M t 39s val_bpb 1.9378
+ng14q_s0 step 750 tok 6.1M t 59s val_bpb 1.8524

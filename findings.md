@@ -265,6 +265,34 @@ Następne pytanie: czy koszt pamięci da się zbić tablicami niskobitowymi (4, 
   przy stałej pamięci lepiej mieć więcej wierszy o mniejszej liczbie bitów? → Iteracja 8.
 ```
 
+```text
+Iteracja: 7 | Domena: Robotyka (tylko symulacja)
+Oś przełomu & Mechanizm: stan polityki przy opóźnieniu — okno historii akcji widziane przez model świata i
+  politykę wydłużone z 5 do 10 kroków (100 ms). Jedna zmieniona liczba; obiekt nominalny bez zmian.
+Kotwica problemu & Odrzucone ukryte założenie: że porażka adaptacji z Iteracji 5 to kruchość uczenia na 10
+  epizodach; hipoteza alternatywna: model nie mógł reprezentować opóźnienia dłuższego niż jego okno.
+Bilans liczb (FLOPs/VRAM, Energia, Dane, Jakość):
+  - Obliczenia: polityka 6 272 zamiast 5 632 MAC na krok (+11%); model 20 480 zamiast 19 200 MAC.
+  - Dane: 50 epizodów nominalnych + 10 epizodów adaptacji (30 s) na zmienionym obiekcie.
+  - Jakość J [rad], średnia z 3 seedów [VERIFIED, logs/iter07_ood_hist10.json vs logs/iter05_ood.json]:
+      obiekt nominalny:        okno 5: 0,1026    okno 10: 0,1020
+      opóźnienie 80 ms, bez adaptacji:   0,1817 → 0,1835 (bez zmiany)
+      opóźnienie 80 ms, po 10 epizodach: okno 5: 0,2142 (pogorszenie)   okno 10: 0,1382 (seedy 0,136 / 0,140 / 0,139)
+      masa ×2 po 10 epizodach:           okno 5: 0,1284                 okno 10: 0,1269
+      tarcie ×2 po 10 epizodach:         okno 5: 0,1521                 okno 10: 0,1513 (bez zysku w obu)
+      pozostałe zaburzenia bez adaptacji: różnice ≤ 0,003 między oknami.
+Dowód / Literatura / Kod [etykiety]: experiments/arm_ood.py --hist 10; prerejestracja w commicie e705f3d
+  [VERIFIED]; test regresji: przy domyślnym oknie kod odtwarza J PID-oracle = 0,1391 [VERIFIED].
+Test Zabójczy (Killer Test) & Kontrola negatywna: okno 5 z Iteracji 5 jako kontrola (ta sama procedura i seedy).
+  H7a (brak kosztu nominalnego, próg 0,1076): 0,1020 → TAK.
+  H7b (adaptacja przy 80 ms poprawia każdy seed i średnia < 0,1817): 3 z 3 seedów, średnia 0,1382 → TAK.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP — okno 10 staje się ustawieniem domyślnym w dalszych testach)
+  Wniosek [INFERRED]: polityka nie przenosi się sama na dłuższe opóźnienie (zero-shot bez zmian), ale gdy okno
+  obejmuje prawdziwe opóźnienie, 30 s nowych danych obniża błąd o 25%. Adaptacja do tarcia ×2 nadal nie działa.
+Następne pytanie: czy przewaga nad PID przetrwa nieidealności taniego serwa — strefę martwą momentu, tarcie
+  Stribecka, enkoder 12-bit i prędkość liczoną z różnicy pozycji? → Iteracja 9.
+```
+
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
 ### 2.1 LLM od zera: algorytmika i dane — `llm_algorytmika_dane.md`
