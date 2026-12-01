@@ -341,11 +341,42 @@ Artefakty Inżynieryjne & Testy (Full Dev): scripts/audit_lm_duplicates.py; migr
 Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie a6c3add [VERIFIED].
 Test Zabójczy (Killer Test) & Audyt Red-Team:
   A1 (zysk na oknach nowych ≥ 50% zysku ogólnego, ≥ 200 okien): 84,9% na 4424 oknach → twierdzenie UTRZYMANE.
-  A2 (trzeci seed, pełna separacja): w toku (logs/iter11_run.log).
+  A2 (trzeci seed, pełna separacja): fp96 = 2,0409 / 2,0324 / 2,0601 (średnia 2,0445); z tablicami =
+    1,6636 / 1,6689 / 1,6594 (średnia 1,6640); każdy seed z tablicami lepszy od każdego seeda fp96 → TAK.
+    Trzeci seed liczony nowym kodem (scripts/lm.py); po kwantyzacji 4-bit 1,6604 (strata 0,001).
   Zarzut wycieku celu przez indeks n-gramu: oddalony testami jednostkowymi.
   Liczby zgodne z surowymi logami: średnia po oknach = 2,0409 / 1,6636, jak w logach treningu.
-Werdykt: (po A2)
-Następne pytanie: (po A2)
+  Profil (seed 2, z tablicami): szczyt procesu 1,26 GiB + 2,39 GiB MPS [VERIFIED].
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP — Iteracja 6 utrzymana; ewaluator rozszerzony o metrykę okien nowych)
+  Zysk 0,3805 bpb przy równych FLOPs i tokenach (3 seedy), z czego 85% utrzymuje się na oknach bez powtórzeń.
+  Zastrzeżenie, które zostaje: jeden korpus (strony man), model 0,5 M parametrów.
+Następne pytanie: czy mechanizm przenosi się na standardowy korpus enwik8 (14% okien z powtórzeniami)? → Iteracja 13.
+```
+
+```text
+Iteracja: 9 | Domena: Robotyka (tylko symulacja) | Sprzęt: M1 Max CPU (kod sprzed migracji: experiments/arm_wm.py)
+Oś przełomu & Mechanizm: ten sam mechanizm (model świata + polityka w wyobraźni, okno historii 10) na obiekcie
+  z nieidealnościami taniego serwa: strefa martwa momentu 0,08 N·m, tarcie Stribecka (0,09 N·m przy starcie,
+  0,03 w ruchu), enkoder 12-bit, prędkość z różnicy odczytów (kwant 0,153 rad/s).
+Kotwica problemu & Odrzucone ukryte założenie: że wynik 2b zależy od gładkiego obiektu i idealnego pomiaru
+  prędkości. Parametry nieidealności są rzędu wielkości, niezmierzone na żadnym serwie [HYPOTHESIS].
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość):
+  - Dane: 50 epizodów (150 s); po 10 epizodach J = 0,120–0,125. Trening 282–391 s CPU na seed (maszyna obciążona).
+  - Jakość J [rad] (błąd końcowy w nawiasie) [VERIFIED, logs/iter09_servo.json]:
+      polityka z modelu świata, 5 świeżych seedów: 0,1128 / 0,1137 / 0,1112 / 0,1114 / 0,1123  (0,004–0,005)
+      PID-50:                                      0,2891 / 0,2263 / 0,3365 / 0,2809 / 0,1712
+      PID-oracle strojony na tym obiekcie:         0,1471  (0,043)
+      PD + kompensacja grawitacji-oracle:          0,1292  (0,016)
+    Względem obiektu gładkiego (2b): polityka 0,102 → 0,112 (+10%), PID-oracle 0,139 → 0,147 (+6%).
+Artefakty Inżynieryjne & Testy (Full Dev): nieidealności przeniesione do src/sim/arm.py (ArmParams.servo);
+  złoty test tests/test_arm.py: stare wzmocnienia PID-oracle na obiekcie z serwem dają 0,1488 / 0,0313.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie a690cca [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team: kontrole strojone od nowa na tym obiekcie (55 000 epizodów).
+  C1 (pełna separacja od PID-50): 0,1137 < 0,1712 → TAK.   C2 (każdy seed < PID-oracle 0,1471): TAK.
+  Audyt: te same zadania testowe i ziarno szumu dla wszystkich; polityka i PID widzą te same skwantowane pomiary.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP / PROCEED WITH CAUTION — brak prawdziwego luzu przekładni i limitów
+  prędkości; parametry serwa niezmierzone)
+Następne pytanie: czy wynik utrzymuje się w niezależnym silniku fizyki (MuJoCo)? → Iteracja 12.
 ```
 
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
