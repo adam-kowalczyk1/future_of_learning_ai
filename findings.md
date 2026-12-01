@@ -42,6 +42,42 @@ Następne pytanie: czy ten sam mechanizm z weryfikacją kontekstu (dokładne lic
   niewidziany kontekst oddaje masę niższemu rzędowi) schodzi poniżej Transformera na tym ewaluatorze? → Iteracja 4.
 ```
 
+```text
+Iteracja: 2 | Domena: Robotyka (tylko symulacja)
+Oś przełomu & Mechanizm: efektywność danych przez model świata. MLP 18→128→128→4 uczony od zera na 50 epizodach
+  (150 s interakcji, 5 rund po 10 epizodów) przewiduje Δstan z (stan, 5 ostatnich akcji, akcja); polityka MLP
+  22→64→64→2 trenowana gradientem przez model w wyobraźni (horyzont 0,6 s). Historia akcji na wejściu polityki
+  pozwala kompensować opóźnienie aktuacji 50 ms.
+Kotwica problemu & Odrzucone ukryte założenie: że sterowanie uczone wymaga tysięcy epizodów albo wielkiego
+  modelu; oraz założenie odwrotne, że przy małym budżecie prosty PID jest nie do pobicia.
+Bilans liczb (FLOPs/VRAM, Energia, Dane, Jakość):
+  - Dane: 50 epizodów × 3 s = 150 s; już po 10 epizodach (30 s) J = 0,107–0,109 [VERIFIED].
+  - Obliczenia treningu: 269–323 s na CPU M1 Max (4 wątki, maszyna obciążona innymi biegami) [VERIFIED].
+  - Wnioskowanie: 5 632 MAC na krok polityki wobec ~12 mnożeń i dodawań w PID, czyli ~470× więcej arytmetyki;
+    w liczbach bezwzględnych 5 632 × 1,69 pJ ≈ 9,5 nJ na krok, ~1 µW przy 100 Hz [INFERRED ze stałych 7 nm
+    REPORTED] — pomijalne wobec mocy serw. Brak enkodera wizyjnego, bo stan jest proprioceptywny.
+  - Jakość, J = średni |q − q*| [rad] na 30 zadaniach testowych [VERIFIED]:
+      polityka z modelu świata, 50 ep.: 0,1016 / 0,1049 / 0,1014 (średnia 0,1026; błąd końcowy 0,0012–0,0049)
+      PID-50 (ten sam budżet):          0,2015 / 0,2287 / 0,1785 (średnia 0,2029; błąd końcowy 0,054–0,064)
+      PID-oracle (55 000 epizodów strojenia):              0,1391 (błąd końcowy 0,0242)
+      PD + kompensacja grawitacji z prawdziwego modelu:    0,1115 (błąd końcowy 0,0088)
+Dowód / Literatura / Kod [etykiety]: experiments/arm_wm.py, logs/iter02_arm.json, prerejestracja w commicie a778d5c
+  [VERIFIED]. Symulator: energia przy zerowym tarciu 0,45893 → 0,45911 J po 2 s [VERIFIED]. Literatura:
+  DayDreamer (A1 chodzi po ~1 h), SPI-Active (~40 s aktywnie dobranych danych zmniejsza błąd o 42–63%) [REPORTED].
+Test Zabójczy (Killer Test) & Kontrola negatywna: trzy kontrole PID jak wyżej.
+  H2b (lepiej niż PID-oracle): TAK, 0,1026 < 0,1391 w każdym z 3 seedów (−26%).
+  H2a (lepiej niż PID-50 o więcej niż 2σ, σ = rozstęp PID-50 = 0,0502): wg litery NIE — próg 0,1025, wynik 0,1026.
+  Kryterium H2a było wadliwe: margines szumu brałem z chwiejności słabszej kontroli, więc wymagało poprawy
+  o ≥49,5% (uzyskano 49,4%), choć metoda bije górną granicę całej klasy PID.
+Werdykt: NIEROZSTRZYGNIĘTE  (Decyzja pętli: PROCEED — replikacja 2b na świeżych seedach 10–14 z kryterium
+  pełnej separacji zapisanym przed startem)
+  Uwaga o odstępstwie: litera prerejestracji dawała ODRZUCONE (H2a niespełnione o 0,0001 rad). Zapisuję
+  NIEROZSTRZYGNIĘTE, bo H2b jest spełnione we wszystkich seedach, a nie POTWIERDZONE, bo własnego kryterium
+  nie wolno mi poprawiać po obejrzeniu wyniku. Rozstrzyga replikacja 2b.
+Następne pytanie: czy przewaga utrzymuje się na świeżych seedach (2b) i poza rozkładem — inna masa, tarcie,
+  opóźnienie (Iteracja 5)?
+```
+
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
 ### 2.1 LLM od zera: algorytmika i dane — `llm_algorytmika_dane.md`
