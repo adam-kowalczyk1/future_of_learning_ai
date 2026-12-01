@@ -3,7 +3,7 @@
 Metryka: val bpb (bity na bajt) na 6400 stałych oknach po 128 bajtów z ostatnich 5% korpusu.
 Budżet: --steps kroków (harmonogram kosinusowy po krokach), twardy limit --timeout_s. Log: logs/<name>.json z krzywą
 (tokeny, analityczne FLOPs, czas, val_bpb), żeby porównywać przy równych tokenach, FLOPs albo czasie.
-Uruchamiać z katalogu projektu: python3 experiments/lm_bench.py --name x
+Uruchamiać z katalogu projektu: python3 legacy/lm_bench.py --name x
 """
 import argparse, json, math, signal, sys, time
 import numpy as np, torch, torch.nn as nn, torch.nn.functional as F

@@ -1,7 +1,7 @@
 """Analityczny bilans energii (NIE pomiar). Stałe: Jouppi et al. 2021 (TPUv4i), Table 2, kolumna 7 nm,
 przepisane w research_notes/.../fizyka_energia_niskobitowe.md [REPORTED]. Pamięć = pJ na dostęp 64-bitowy.
 Model: wnioskowanie autoregresyjne z batchem B (wagi czytane raz na krok, współdzielone przez B sekwencji).
-Uruchamiać z katalogu projektu: python3 experiments/energy_model.py
+Uruchamiać z katalogu projektu: python3 legacy/energy_model.py
 """
 PJ = {"add_i8": 0.007, "add_i32": 0.030, "mul_i8": 0.070, "add_fp16": 0.160, "mul_fp16": 0.340, "add_fp32": 0.380, "mul_fp32": 1.310,
       "sram_1mb_64b": 14.0, "hbm2_64b": 350.0, "ddr_64b": 1300.0}

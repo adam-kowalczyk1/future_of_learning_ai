@@ -6,7 +6,7 @@ Bajt = 8 decyzji binarnych (MSB pierwszy); kontekst bitu = hasz(k poprzednich ba
 Rozkład jest znormalizowany z konstrukcji (każda decyzja binarna), więc kolizje haszy dodają szum, ale nie
 zaniżają bpb. Pamięć: na rząd tablica 2^b × 2 liczników uint16 (n0, n1).
 Rekurencja po rzędach: p_k(bit=1) = (n1 + alfa * p_{k-1}) / (n0 + n1 + alfa), p_0 = 0,5.
-Uruchamiać z katalogu projektu: python3 experiments/ngram_bench.py
+Uruchamiać z katalogu projektu: python3 legacy/ngram_bench.py
 """
 import argparse, json, time
 import numpy as np, torch

@@ -39,4 +39,4 @@
 - Pobranie enwik8 (100 MB) jako standardowego korpusu — nadal bez Twojej zgody nie pobieram; szczegóły w `to_human/SCALING_ESCALATION.md`.
 
 ## Gdzie co jest
-`findings.md` (wpisy iteracji, Pętla Zewnętrzna), `results.tsv`, `DEAD_ENDS.md`, `IDEAS_QUEUE.md`, `experiments/PREREG.md` (kryteria zapisane przed każdym testem), `src/`, `tests/`, `scripts/`, `reports/` (raport z literatury), `logs/`.
+`findings.md` (wpisy iteracji, Pętla Zewnętrzna), `results.tsv`, `DEAD_ENDS.md`, `IDEAS_QUEUE.md`, `PREREG.md` (kryteria zapisane przed każdym testem), `src/`, `tests/`, `scripts/`, `reports/` (raport z literatury), `logs/`.

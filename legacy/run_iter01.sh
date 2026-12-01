@@ -1,7 +1,7 @@
 #!/bin/bash
 # Iteracja 1: sześć biegów sekwencyjnie; awaria jednego nie zatrzymuje pozostałych.
 cd "$(dirname "$0")/.." || exit 1
-b() { python3 experiments/lm_bench.py "$@"; }
+b() { python3 legacy/lm_bench.py "$@"; }
 b --name fp96_s0 --d 96 --seed 0
 b --name fp96_s1 --d 96 --seed 1
 b --name tern240_s0 --d 240 --wq ternary --aq 8 --seed 0

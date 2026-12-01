@@ -1,7 +1,7 @@
 #!/bin/bash
 # Iteracja 10: uczenie ciągłe A (strony man) -> B (kod Pythona); zapominanie A po treningu na B.
 cd "$(dirname "$0")/.." || exit 1
-b() { python3 experiments/lm_bench.py "$@"; }
+b() { python3 legacy/lm_bench.py "$@"; }
 NG="--ngram_orders 2,3,4,6 --ngram_rows_log2 16"
 for s in 0 1; do
   b --name clA_fp_s$s --d 96 --seed $s --save logs/ckpt_fp_s$s.pt

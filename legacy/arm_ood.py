@@ -13,7 +13,7 @@ _ap.add_argument("--hist", type=int, default=0)
 _ap.add_argument("--out", default="logs/iter05_ood.json")
 _a = _ap.parse_args()
 sys.argv = [sys.argv[0], "--hist", str(_a.hist)]
-sys.path.insert(0, "experiments")
+sys.path.insert(0, "legacy")
 import arm_wm as m
 
 NOM = dict(M2=m.M2, BV=m.BV, TC=m.TC, delay=m.DELAY, noise=1.0)

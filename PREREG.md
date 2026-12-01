@@ -2,7 +2,7 @@
 
 ## Iteracja 1 — LLM — wagi ternarne od zera przy równych bitach wnioskowania (2026-12-01)
 
-Ewaluator (zamrożony): `experiments/lm_bench.py`, korpus `data/corpus.bin` (24 308 705 bajtów, sha256 `6332a4d907d3e0e1…`), walidacja = ostatnie 5%, 6400 stałych okien × 128 bajtów, metryka val bpb. Transformer 4 warstwy, 4 głowy, ctx 128, batch 64, AdamW lr 2e-3, kosinus po krokach, bez weight decay.
+Ewaluator (zamrożony): `legacy/lm_bench.py`, korpus `data/corpus.bin` (24 308 705 bajtów, sha256 `6332a4d907d3e0e1…`), walidacja = ostatnie 5%, 6400 stałych okien × 128 bajtów, metryka val bpb. Transformer 4 warstwy, 4 głowy, ctx 128, batch 64, AdamW lr 2e-3, kosinus po krokach, bez weight decay.
 
 Hipoteza H1: bajtowy Transformer z wagami ternarnymi {-1,0,+1} i aktywacjami 8-bit (QAT, STE), poszerzony tak, by zajmował TYLE SAMO bitów wag co gęsty FP16 (ternary liczone po 2 bity/wagę; embeddingi, pozycje i głowica FP16 w obu), osiąga niższe val bpb.
 
@@ -24,7 +24,7 @@ Znane ograniczenia przed startem: 1–2 seedy; korpus techniczny (strony man), n
 
 ## Iteracja 2 — Robotyka — model świata + trening w wyobraźni vs PID przy opóźnieniu 50 ms (2026-12-01)
 
-Ewaluator (zamrożony): `experiments/arm_wm.py`, TYLKO symulacja. Ramię 2-członowe w pionie (grawitacja do 0,52 N·m przy limicie 1,5 N·m, tarcie lepkie 0,2 i Coulomba 0,03, bezwładność wirnika 0,01), opóźnienie aktuacji 5 kroków × 10 ms, szum czujników (0,002 rad, 0,02 rad/s). Epizod 3 s. Metryka J = średni |q − q*| [rad] po czasie i stawach na 30 stałych zadaniach testowych (seed 9999), niżej = lepiej. Symulator sprawdzony: energia przy zerowym tarciu 0,45893 → 0,45911 J po 2 s.
+Ewaluator (zamrożony): `legacy/arm_wm.py`, TYLKO symulacja. Ramię 2-członowe w pionie (grawitacja do 0,52 N·m przy limicie 1,5 N·m, tarcie lepkie 0,2 i Coulomba 0,03, bezwładność wirnika 0,01), opóźnienie aktuacji 5 kroków × 10 ms, szum czujników (0,002 rad, 0,02 rad/s). Epizod 3 s. Metryka J = średni |q − q*| [rad] po czasie i stawach na 30 stałych zadaniach testowych (seed 9999), niżej = lepiej. Symulator sprawdzony: energia przy zerowym tarciu 0,45893 → 0,45911 J po 2 s.
 
 Hipoteza H2: MLP-model świata (18→128→128→4) uczony od zera na 50 epizodach (150 s interakcji, 5 rund po 10 epizodów) + polityka MLP (22→64→64→2) trenowana gradientem przez model w wyobraźni (horyzont 0,6 s) daje niższe J niż PID strojony tym samym budżetem 50 epizodów.
 
@@ -43,7 +43,7 @@ Znane ograniczenia przed startem: stan pełny z propriocepcji (brak wizji, więc
 
 ## Iteracja 3 — LLM — „uczenie = zliczanie”: haszowane n-gramy bitowe zamiast gradientu (2026-12-01)
 
-Ewaluator (zamrożony, ten sam co w Iteracji 1): 6400 okien × 128 bajtów z ostatnich 5% `data/corpus.bin`, kontekst ucięty do początku okna, metryka val bpb. Kod: `experiments/ngram_bench.py`. Rozkład znormalizowany z konstrukcji (8 decyzji binarnych na bajt); test: suma p po 256 bajtach = 1,0 dla 40 kontekstów; model bez tablic daje dokładnie 8 bpb.
+Ewaluator (zamrożony, ten sam co w Iteracji 1): 6400 okien × 128 bajtów z ostatnich 5% `data/corpus.bin`, kontekst ucięty do początku okna, metryka val bpb. Kod: `legacy/ngram_bench.py`. Rozkład znormalizowany z konstrukcji (8 decyzji binarnych na bajt); test: suma p po 256 bajtach = 1,0 dla 40 kontekstów; model bez tablic daje dokładnie 8 bpb.
 
 Skąd pomysł: (a) zmierzona kontrola „odruchowa”: LZMA-9e daje bpb(val|train) = 1,316 w 28 s na jednym rdzeniu CPU, bz2 1,624, zlib 2,117, przy 2,041/2,032 dla Transformera fp96 po 16,4 M tokenów; (b) rekord #92 modded-nanogpt używa haszowanej tablicy n-gramów (wg notatek z przeglądu literatury).
 
@@ -61,7 +61,7 @@ Znane ograniczenia przed startem: korpus stron man jest silnie powtarzalny (sprz
 
 ## Iteracja 4 — LLM — zliczanie z dokładnymi licznikami i weryfikacją kontekstu (2026-12-01)
 
-Powód powrotu do osi po odrzuceniu H3 (nowe równanie, nie ta sama hipoteza): w H3 kolizje haszy mieszały liczniki obcych kontekstów (rząd 12: ~180 M wpisów na 2^24 komórek), a rekurencja Dirichleta ufała im jak prawdziwym. Tu kontekst jest weryfikowany kluczem 64-bit; kontekst niewidziany oddaje całą masę niższemu rzędowi. Estymator: interpolowane odejmowanie bezwzględne, bajtowo: `p_k(y|ctx) = max(c(ctx,y) − D, 0)/c(ctx) + D·N1+(ctx)/c(ctx)·p_{k−1}`. Kod: `experiments/ngram_exact.py`; test w kodzie: suma p po 256 bajtach = 1.
+Powód powrotu do osi po odrzuceniu H3 (nowe równanie, nie ta sama hipoteza): w H3 kolizje haszy mieszały liczniki obcych kontekstów (rząd 12: ~180 M wpisów na 2^24 komórek), a rekurencja Dirichleta ufała im jak prawdziwym. Tu kontekst jest weryfikowany kluczem 64-bit; kontekst niewidziany oddaje całą masę niższemu rzędowi. Estymator: interpolowane odejmowanie bezwzględne, bajtowo: `p_k(y|ctx) = max(c(ctx,y) − D, 0)/c(ctx) + D·N1+(ctx)/c(ctx)·p_{k−1}`. Kod: `legacy/ngram_exact.py`; test w kodzie: suma p po 256 bajtach = 1.
 
 Ewaluator: ten sam (6400 okien × 128 bajtów, kontekst ucięty do początku okna). Rzędy 1,2,3,4,5,6,8,12. Jedno D ∈ {0,3; 0,5; 0,7; 0,85; 0,95} wybrane na ostatnim 1% zbioru treningowego. Pamięć liczona jako 11 bajtów na zachowaną parę (kontekst, bajt); próg liczności min_count ∈ {1, 2, 4, 16, 64, 256} przycina pary.
 
@@ -80,7 +80,7 @@ Wynik Iteracji 2 (commit a778d5c): WM-50 J = 0,1016 / 0,1049 / 0,1014 (średnia 
 
 Wada kryterium H2a (rozpoznana po wyniku, dlatego nie zmieniam werdyktu Iteracji 2 wstecz, tylko robię nowy test): margines szumu zdefiniowałem jako rozstęp szczęścia strojenia SŁABSZEJ kontroli (PID-50). Im bardziej chwiejny baseline, tym trudniej go „pobić”; przy rozstępie 0,05 kryterium wymagało poprawy o ≥49,5%. Jednocześnie metoda bije górną granicę całej klasy PID (H2b), co jest warunkiem mocniejszym merytorycznie.
 
-Test potwierdzający: `python3 experiments/arm_wm.py --seed0 10 --seeds 5 --out logs/iter02b_arm.json` (świeże seedy 10–14 dla modelu świata i 110–114 dla PID-50; ten sam obiekt, zadania testowe i budżet 50 epizodów).
+Test potwierdzający: `python3 legacy/arm_wm.py --seed0 10 --seeds 5 --out logs/iter02b_arm.json` (świeże seedy 10–14 dla modelu świata i 110–114 dla PID-50; ten sam obiekt, zadania testowe i budżet 50 epizodów).
 
 Kryteria (zapisane przed startem):
 - C1: KAŻDY z 5 seedów WM ma J niższe niż KAŻDY z 5 seedów PID-50 (pełna separacja; dla 5 vs 5 losowa szansa 1/252).
@@ -89,7 +89,7 @@ Kryteria (zapisane przed startem):
 
 ## Iteracja 5 — Robotyka — odporność poza rozkładem i adaptacja 10 epizodów (2026-12-01)
 
-Kod: `experiments/arm_ood.py`. Polityki i PID strojone na obiekcie NOMINALNYM (seedy 0–2, procedura z Iteracji 2), testowane bez zmian na 7 zaburzeniach: masa członu 2 ×1,5 i ×2, tarcie ×2 i ×0,5, opóźnienie 30 ms i 80 ms (regulator nadal widzi 5 ostatnich akcji), szum czujników ×5. PD+kompensacja używa grawitacji z modelu nominalnego. Metryka J na tych samych 30 zadaniach.
+Kod: `legacy/arm_ood.py`. Polityki i PID strojone na obiekcie NOMINALNYM (seedy 0–2, procedura z Iteracji 2), testowane bez zmian na 7 zaburzeniach: masa członu 2 ×1,5 i ×2, tarcie ×2 i ×0,5, opóźnienie 30 ms i 80 ms (regulator nadal widzi 5 ostatnich akcji), szum czujników ×5. PD+kompensacja używa grawitacji z modelu nominalnego. Metryka J na tych samych 30 zadaniach.
 
 Hipoteza H5 (odporność): polityka z modelu świata zachowuje przewagę nad PID-oracle poza rozkładem.
 - H5a: średnia J(WM) < J(PID-oracle) na co najmniej 6 z 7 zaburzeń.
@@ -104,7 +104,7 @@ Znane ograniczenia przed startem: zaburzenia jednoczynnikowe; seedy te same co w
 
 Skąd: Iteracja 4 pokazała, że sama dokładna pamięć kontekstów daje 1,736 bpb bez gradientu, ale kosztem 232 MB; rekord #92 modded-nanogpt używa haszowanej tablicy n-gramów uczonej gradientem `[REPORTED]`. Pytanie: czy tani odczyt z tablicy (kilka wierszy na token, prawie zero FLOPs) zastępuje obliczenia w małym Transformerze.
 
-Mechanizm: do wejścia fp96 (4 warstwy, d = 96) dodaję sumę K = 4 osadzeń indeksowanych haszem ostatnich k ∈ {2, 3, 4, 6} bajtów (tablice 2^b wierszy × 96, inicjalizacja zerami, uczone gradientem). N-gram wychodzący poza początek okna dostaje wiersz „brak kontekstu”, więc model nie widzi niczego spoza 128 bajtów okna. Kod: `experiments/lm_bench.py --ngram_orders 2,3,4,6 --ngram_rows_log2 b`. Bez flagi ścieżka kodu jest ta sama co w Iteracji 1 (sprawdzenie: fp96_s0 musi odtworzyć 2,0409).
+Mechanizm: do wejścia fp96 (4 warstwy, d = 96) dodaję sumę K = 4 osadzeń indeksowanych haszem ostatnich k ∈ {2, 3, 4, 6} bajtów (tablice 2^b wierszy × 96, inicjalizacja zerami, uczone gradientem). N-gram wychodzący poza początek okna dostaje wiersz „brak kontekstu”, więc model nie widzi niczego spoza 128 bajtów okna. Kod: `legacy/lm_bench.py --ngram_orders 2,3,4,6 --ngram_rows_log2 b`. Bez flagi ścieżka kodu jest ta sama co w Iteracji 1 (sprawdzenie: fp96_s0 musi odtworzyć 2,0409).
 
 Biegi (wszystkie 2000 kroków = 16,4 M tokenów, jak fp96):
 | nazwa | tablice | pamięć FP16 | po co |
@@ -127,7 +127,7 @@ Znane ograniczenia przed startem: AdamW aktualizuje gęsto całe tablice (prawdz
 
 Skąd: w Iteracji 5 adaptacja na 10 epizodach przy opóźnieniu 80 ms POGORSZYŁA politykę (0,1817 → 0,2142); hipoteza przyczyny: okno 5 akcji nie obejmuje akcji sprzed 8 kroków, więc model nie może dopasować dynamiki.
 
-Zmiana: jedna liczba — okno historii akcji widziane przez model świata i politykę = 10 kroków (100 ms); obiekt nominalny bez zmian (opóźnienie 50 ms). Kod: `python3 experiments/arm_ood.py --hist 10 --out logs/iter07_ood_hist10.json` (ta sama procedura, seedy 0–2, zadania testowe i zaburzenia co w Iteracji 5). Sprawdzone przed startem: przy domyślnym oknie kod odtwarza J PID-oracle = 0,1391.
+Zmiana: jedna liczba — okno historii akcji widziane przez model świata i politykę = 10 kroków (100 ms); obiekt nominalny bez zmian (opóźnienie 50 ms). Kod: `python3 legacy/arm_ood.py --hist 10 --out logs/iter07_ood_hist10.json` (ta sama procedura, seedy 0–2, zadania testowe i zaburzenia co w Iteracji 5). Sprawdzone przed startem: przy domyślnym oknie kod odtwarza J PID-oracle = 0,1391.
 
 Kryteria:
 - H7a (brak kosztu na obiekcie nominalnym): średnia J(okno 10, nominalny) ≤ 0,1076 (okno 5: 0,1026; tolerancja 0,005).
@@ -141,7 +141,7 @@ Znane ograniczenia przed startem: większe wejście modelu (28 zamiast 18 wymiar
 
 Skąd: Iteracja 6 potwierdziła zysk tablic n-gramów (1,6663 vs 2,0366 przy równych FLOPs), ale za 51× więcej pamięci. arXiv 2610.31646 raportuje, że tablice 4-bit zachowują >99% zysku, a tablice 2-bit z 4× większą liczbą wierszy dają 122–126% zysku tablicy 16-bit przy ~47% mniejszej pamięci `[REPORTED, streszczenie; pracy nie czytałem]`.
 
-Mechanizm: kwantyzacja PO treningu (bez dotrenowania), na wiersz: 16-bitowa skala dopasowana do błędu (5 kandydatów) × jednolita siatka 2^b poziomów; b = 1: znak × średnia |w|. Reszta modelu (fp96) bez zmian, FP16. Kod: `lm_bench.py --ng_ptq_bits 8,4,3,2,1`; biegi w `experiments/run_iter08.sh` (2^14, 2^16, 2^18 wierszy; seed 0; 2000 kroków).
+Mechanizm: kwantyzacja PO treningu (bez dotrenowania), na wiersz: 16-bitowa skala dopasowana do błędu (5 kandydatów) × jednolita siatka 2^b poziomów; b = 1: znak × średnia |w|. Reszta modelu (fp96) bez zmian, FP16. Kod: `lm_bench.py --ng_ptq_bits 8,4,3,2,1`; biegi w `legacy/run_iter08.sh` (2^14, 2^16, 2^18 wierszy; seed 0; 2000 kroków).
 
 Pamięć całkowita modelu po kwantyzacji = 1,009 MB − (część FP16 tablic) + 4·(wiersze + 1)·(96·b + 16)/8 bajtów.
 
@@ -160,7 +160,7 @@ Skąd: wszystkie dotychczasowe wyniki robotyki są na obiekcie gładkim, z ideal
 
 Zmiana obiektu (`arm_wm.py --servo 1`): strefa martwa momentu 0,08 N·m; tarcie Stribecka (szczyt 0,09 N·m przy prędkości bliskiej zera, 0,03 N·m w ruchu); enkoder 12-bit (0,00153 rad); prędkość liczona z różnicy kolejnych odczytów (kwant 0,153 rad/s). Parametry dobrane przeze mnie jako rząd wielkości, NIE zmierzone na żadnym serwie `[HYPOTHESIS]`. Opóźnienie 50 ms bez zmian. Okno historii 10 (ustawienie przyjęte po Iteracji 7).
 
-Bieg: `python3 experiments/arm_wm.py --servo 1 --hist 10 --seed0 20 --seeds 5 --out logs/iter09_servo.json` (świeże seedy 20–24 i 120–124; PID-oracle i PD+kompensacja strojone od nowa NA TYM obiekcie, 55 000 epizodów każdy). Sprawdzone przed startem: przy `--servo 0` kod odtwarza J PID-oracle = 0,1391; stare wzmocnienia PID-oracle na obiekcie z serwem dają 0,1488.
+Bieg: `python3 legacy/arm_wm.py --servo 1 --hist 10 --seed0 20 --seeds 5 --out logs/iter09_servo.json` (świeże seedy 20–24 i 120–124; PID-oracle i PD+kompensacja strojone od nowa NA TYM obiekcie, 55 000 epizodów każdy). Sprawdzone przed startem: przy `--servo 0` kod odtwarza J PID-oracle = 0,1391; stare wzmocnienia PID-oracle na obiekcie z serwem dają 0,1488.
 
 Kryteria:
 - C1: każdy z 5 seedów polityki ma J niższe niż każdy z 5 seedów PID-50.
@@ -176,7 +176,7 @@ Skąd: wymiar 4 (brak katastrofalnego zapominania) nie był jeszcze testowany. W
 
 Dane: A = `data/corpus.bin` (strony man, 24,3 MB); B = `data/code.bin` (źródła biblioteki standardowej Pythona, 753 pliki, 12 735 525 bajtów, sha256 `9c29d9ec84506c4b…`, zbudowane lokalnie). Walidacja każdej domeny: ostatnie 5%, 6400 stałych okien × 128 bajtów.
 
-Procedura (`experiments/run_iter10.sh`, seedy 0 i 1): faza A = 2000 kroków na A (jak dotąd); faza B = 1000 kroków na B od wag z fazy A, nowy AdamW, ten sam kształt harmonogramu lr (szczyt 2e-3 × mnożnik). Warianty fazy B:
+Procedura (`legacy/run_iter10.sh`, seedy 0 i 1): faza A = 2000 kroków na A (jak dotąd); faza B = 1000 kroków na B od wag z fazy A, nowy AdamW, ten sam kształt harmonogramu lr (szczyt 2e-3 × mnożnik). Warianty fazy B:
 | nazwa | model | lr w fazie B | rola |
 |---|---|---|---|
 | fp_uni | fp96 | pełne | gęsty baseline |

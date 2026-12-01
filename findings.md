@@ -26,7 +26,7 @@ Bilans liczb (FLOPs/VRAM, Energia, Dane, Jakość):
     wobec 47 J samej arytmetyki FP32 dla fp96 [INFERRED ze stałych REPORTED].
   - Dane: 22,9 M bajtów, jedno przejście.
   - Jakość: val bpb 7,307 / 6,966 / 6,226 / 4,267 [VERIFIED] wobec 2,041 / 2,032 dla fp96.
-Dowód / Literatura / Kod [etykiety]: experiments/ngram_bench.py, logs/iter03_ngram.json, commit 41f2171 [VERIFIED].
+Dowód / Literatura / Kod [etykiety]: legacy/ngram_bench.py, logs/iter03_ngram.json, commit 41f2171 [VERIFIED].
   Test poprawności: suma p po 256 bajtach = 1,0; model bez tablic = 8,000 bpb [VERIFIED].
   Złapany błąd: pierwsza wersja (estymator bajtowy z haszowaniem par) dawała 0,87 bpb przy 4096 komórkach,
   bo kolizje zawyżały p celu, a rozkład nie sumował się do 1 — wynik odrzucony przed prerejestracją.
@@ -61,7 +61,7 @@ Bilans liczb (FLOPs/VRAM, Energia, Dane, Jakość):
       PID-50 (ten sam budżet):          0,2015 / 0,2287 / 0,1785 (średnia 0,2029; błąd końcowy 0,054–0,064)
       PID-oracle (55 000 epizodów strojenia):              0,1391 (błąd końcowy 0,0242)
       PD + kompensacja grawitacji z prawdziwego modelu:    0,1115 (błąd końcowy 0,0088)
-Dowód / Literatura / Kod [etykiety]: experiments/arm_wm.py, logs/iter02_arm.json, prerejestracja w commicie a778d5c
+Dowód / Literatura / Kod [etykiety]: legacy/arm_wm.py, logs/iter02_arm.json, prerejestracja w commicie a778d5c
   [VERIFIED]. Symulator: energia przy zerowym tarciu 0,45893 → 0,45911 J po 2 s [VERIFIED]. Literatura:
   DayDreamer (A1 chodzi po ~1 h), SPI-Active (~40 s aktywnie dobranych danych zmniejsza błąd o 42–63%) [REPORTED].
 Test Zabójczy (Killer Test) & Kontrola negatywna: trzy kontrole PID jak wyżej.
@@ -91,7 +91,7 @@ Bilans liczb (FLOPs/VRAM, Energia, Dane, Jakość):
       polityka z modelu świata, 50 ep.: 0,1020 / 0,1017 / 0,1020 / 0,1017 / 0,1020
       PID-50:                           0,2046 / 0,2223 / 0,3118 / 0,2290 / 0,2780
       PID-oracle 0,1391; PD + kompensacja grawitacji-oracle 0,1115
-Dowód / Literatura / Kod [etykiety]: experiments/arm_wm.py --seed0 10 --seeds 5; prerejestracja w commicie 315c847.
+Dowód / Literatura / Kod [etykiety]: legacy/arm_wm.py --seed0 10 --seeds 5; prerejestracja w commicie 315c847.
 Test Zabójczy (Killer Test) & Kontrola negatywna:
   C1 (każdy seed metody lepszy od każdego seeda PID-50): TAK, 0,1020 < 0,2046 (szansa losowa 1/252).
   C2 (każdy seed metody lepszy od PID-oracle): TAK, 0,1020 < 0,1391.
@@ -121,7 +121,7 @@ Bilans liczb (FLOPs/VRAM, Energia, Dane, Jakość):
       szum czujników ×5      0,1045       0,1398        0,1117              0,2028      1,02×
   - Adaptacja +10 epizodów na zaburzonym obiekcie (opisowo): masa ×2: 0,1336 → 0,1284; tarcie ×2:
     0,1511 → 0,1521 (bez zysku); opóźnienie 80 ms: 0,1817 → 0,2142 (POGORSZENIE; seedy 0,243 / 0,210 / 0,190).
-Dowód / Literatura / Kod [etykiety]: experiments/arm_ood.py, prerejestracja w commicie 315c847 [VERIFIED].
+Dowód / Literatura / Kod [etykiety]: legacy/arm_ood.py, prerejestracja w commicie 315c847 [VERIFIED].
   Kontrola powtarzalności: ponowny trening z tymi samymi seedami odtworzył liczby Iteracji 2 co do 4. miejsca
   (0,1016 / 0,1049 / 0,1014) [VERIFIED].
 Test Zabójczy (Killer Test) & Kontrola negatywna: PID-oracle, PD + kompensacja grawitacji wg modelu nominalnego,
@@ -155,13 +155,13 @@ Bilans liczb (FLOPs/VRAM, Energia, Dane, Jakość):
     na MPS) [VERIFIED]. Wąski FP16 dochodzi do 1,7729 po ~40,4 M tokenów = 1,37×10^14 FLOPs, czyli 2,2× mniej
     FLOPs niż model ternarny, za cenę 2,5× więcej tokenów (kolejne przejścia po tym samym korpusie)
     [INFERRED, interpolacja krzywej].
-  - Energia wnioskowania (model analityczny 7 nm, nie pomiar; experiments/energy_model.py): przy równych bitach
+  - Energia wnioskowania (model analityczny 7 nm, nie pomiar; legacy/energy_model.py): przy równych bitach
     i batchu 1: fp96 2,05 µJ/token, tern240 1,92 µJ/token → 1,07×, bo 1,77 µJ to pobranie wag z pamięci.
     Przy batchu 64: 0,310 vs 0,166 µJ → 1,9× (akumulator 32-bit) do 3,2× (założenia prac BitNet).
     Uwaga Amdahla: w tern240 iloczyny aktywacja × aktywacja w uwadze to ~40% arytmetyki przy kontekście 128.
   - Energia treningu (ta sama tabela): tern240 i fp96_flops po 255 J samej arytmetyki FP32, fp96 47 J [INFERRED].
   - Dane: ten sam korpus 23 MB; model szeroki jest 5,4× oszczędniejszy w tokenach, wąski w FLOPs.
-Dowód / Literatura / Kod [etykiety]: experiments/lm_bench.py, run_iter01.sh, prerejestracja w commicie 3b5556d
+Dowód / Literatura / Kod [etykiety]: legacy/lm_bench.py, run_iter01.sh, prerejestracja w commicie 3b5556d
   [VERIFIED]. Literatura: TriLM 3,9 B ≈ FloatLM 1,1 B w stracie; małe modele ternarne potrzebują ~2× szerszych
   warstw; energia BitNet wszędzie szacowana, koszt treningu nieraportowany [REPORTED]. Schemat BitLinear
   odtworzony z pamięci, niesprawdzony względem kodu Microsoftu [NOT VERIFIED].
@@ -193,7 +193,7 @@ Bilans liczb (FLOPs/VRAM, Energia, Dane, Jakość):
     [INFERRED, interpolacja], więc ok. 4 rzędy wielkości więcej operacji elementarnych.
   - Pamięć: 230× więcej niż fp96 dla porównywalnej jakości; przycinanie do ~1 MB niszczy jakość.
   - Dane: 22,9 M bajtów, jedno przejście.
-Dowód / Literatura / Kod [etykiety]: experiments/ngram_exact.py, prerejestracja w commicie 41f2171 [VERIFIED];
+Dowód / Literatura / Kod [etykiety]: legacy/ngram_exact.py, prerejestracja w commicie 41f2171 [VERIFIED];
   test w kodzie: suma p po 256 bajtach = 1 [VERIFIED].
 Test Zabójczy (Killer Test) & Kontrola negatywna: gęste Transformery z Iteracji 1 na tym samym ewaluatorze.
   H4a (pamięć ≤ 1,1 MB): 5,3105 vs 2,0366 → NIE.
@@ -205,6 +205,39 @@ Werdykt: ODRZUCONE  (Decyzja pętli: DISCARD jako zamiennik Transformera; KEEP j
   czterech wymiarach.
 Następne pytanie: czy ten sam rodzaj pamięci, ale uczony gradientem i wpięty w mały Transformer (haszowane
   osadzenia n-gramów), daje zysk jakości przy niezmienionych FLOPs? → Iteracja 6.
+```
+
+```text
+Iteracja: 10 | Domena: LLM | Sprzęt: M1 Max MPS (kod sprzed migracji: legacy/lm_bench.py)
+Oś przełomu & Mechanizm: uczenie ciągłe bez zapominania przez lokalizację plastyczności — tablice n-gramów
+  (pamięć adresowana kontekstem) uczone pełnym lr, pień (reszta sieci) z lr × 0,1. Połączenie wzorca 0-A
+  (wolny pień) z potwierdzoną Iteracją 6.
+Kotwica problemu & Odrzucone ukryte założenie: że zapominanie siedzi we wspólnych gęstych wagach, więc
+  przeniesienie nauki nowej domeny do „własnych” wierszy tablicy je ograniczy.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): faza A = 2000 kroków na stronach man, faza B =
+  1000 kroków (8,2 M tokenów) na kodzie Pythona (12,7 MB); FLOPs jak fp96. Dwa seedy [VERIFIED, logs/clB_*.json]:
+      wariant fazy B              zapominanie A (bpb)     bpb na B     bpb na A po B     suma
+      fp96, lr pełne              +0,378 / +0,378         1,951        2,419 / 2,411     4,366
+      fp96, lr × 0,1 (kontrola)   +0,308 / +0,297         2,162        2,348 / 2,330     4,501
+      tablice, lr pełne           +0,384 / +0,383         1,727        2,047 / 2,052     3,777
+      tablice, pień × 0,1         +0,354 / +0,345         1,817        2,018 / 2,014     3,833
+Artefakty Inżynieryjne & Testy (Full Dev): funkcje fazy B (drugi korpus, zapis/odczyt wag, mnożnik lr pnia)
+  przeniesione do src/learning/train_lm.py i scripts/lm.py; kontrola kodu: faza A odtworzyła 2,0409 i 1,6636.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie e780105 [VERIFIED]; mini-AGI: zapomina pień,
+  pomaga 10× niższy lr pnia (97,3% retencji) [REPORTED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H10a (zapominanie co najmniej o połowę mniejsze niż w gęstym baseline): 0,350 vs próg 0,189 → NIE.
+  H10b: nauka B lepsza niż w kontroli niskiego lr (1,817 vs 2,162) — TAK, ale zapominanie większe
+  (0,350 > 0,302 + 2σ) — NIE.
+  Mechanizm porażki [INFERRED]: tablice też zapominają. N-gramy rzędu 2–4 są w dużej części wspólne dla obu
+  domen (ASCII, białe znaki, słowa angielskie), a haszowanie miesza resztę, więc nowa domena nadpisuje te
+  same wiersze. Sam 10× niższy lr całości zmniejsza zapominanie tylko o 20%.
+Werdykt: ODRZUCONE  (Decyzja pętli: DISCARD hipotezy „tablice + wolny pień chronią przed zapominaniem”; kod fazy B
+  zostaje jako narzędzie pomiaru)
+  Co przetrwało: model z tablicami jest po fazie B lepszy na OBU domenach w liczbach bezwzględnych (suma 3,78
+  wobec 4,37), ale to zysk jakości, nie mniejsze zapominanie.
+Następne pytanie: czy tablice rozdzielone między domeny (osobny zestaw wierszy na domenę, czyli stronicowani
+  eksperci w wersji tablicowej) albo przeplatanie danych dają zapominanie < 0,19?
 ```
 
 ## 1a. Pętla Zewnętrzna nr 1 (po Iteracjach 1, 2, 2b, 3, 4, 5) — 2026-12-01 20:10
@@ -246,7 +279,7 @@ Bilans liczb (FLOPs/VRAM, Energia, Dane, Jakość):
     czyli +6% do 2,05 µJ fp96 przy batchu 1 [INFERRED]. Energia treningu: ~5,4× mniej arytmetyki niż droga
     przez dłuższy trening albo szerszy model (47 J vs 255 J w tej samej tabeli) [INFERRED].
   - Dane: 5,43× mniej tokenów do tego samego bpb niż fp96 trenowany dłużej.
-Dowód / Literatura / Kod [etykiety]: experiments/lm_bench.py --ngram_orders 2,3,4,6, run_iter06.sh, prerejestracja
+Dowód / Literatura / Kod [etykiety]: legacy/lm_bench.py --ngram_orders 2,3,4,6, run_iter06.sh, prerejestracja
   w commicie 0a9abbd [VERIFIED]. Literatura: tablica n-gramów w rekordzie #92 modded-nanogpt [REPORTED];
   „Low-Bit N-Gram Embeddings for Language Models”, arXiv 2610.31646 — tablice 4-bit zachowują >99% zysku,
   tablice 2-bit z 4× większą liczbą wierszy dają 122–126% zysku przy ~47% mniejszej pamięci [REPORTED,
@@ -281,7 +314,7 @@ Bilans liczb (FLOPs/VRAM, Energia, Dane, Jakość):
       masa ×2 po 10 epizodach:           okno 5: 0,1284                 okno 10: 0,1269
       tarcie ×2 po 10 epizodach:         okno 5: 0,1521                 okno 10: 0,1513 (bez zysku w obu)
       pozostałe zaburzenia bez adaptacji: różnice ≤ 0,003 między oknami.
-Dowód / Literatura / Kod [etykiety]: experiments/arm_ood.py --hist 10; prerejestracja w commicie e705f3d
+Dowód / Literatura / Kod [etykiety]: legacy/arm_ood.py --hist 10; prerejestracja w commicie e705f3d
   [VERIFIED]; test regresji: przy domyślnym oknie kod odtwarza J PID-oracle = 0,1391 [VERIFIED].
 Test Zabójczy (Killer Test) & Kontrola negatywna: okno 5 z Iteracji 5 jako kontrola (ta sama procedura i seedy).
   H7a (brak kosztu nominalnego, próg 0,1076): 0,1020 → TAK.
@@ -294,7 +327,7 @@ Następne pytanie: czy przewaga nad PID przetrwa nieidealności taniego serwa �
 ```
 
 ```text
-Iteracja: 8 | Domena: LLM | Sprzęt: M1 Max MPS (kod sprzed migracji: experiments/lm_bench.py)
+Iteracja: 8 | Domena: LLM | Sprzęt: M1 Max MPS (kod sprzed migracji: legacy/lm_bench.py)
 Oś przełomu & Mechanizm: niskobitowa pamięć — tablice n-gramów z Iteracji 6 kwantyzowane PO treningu, na wiersz:
   16-bitowa skala dopasowana do błędu × jednolita siatka 2^b poziomów (b = 1: znak × średnia |w|). Bez dotrenowania.
 Kotwica problemu & Odrzucone ukryte założenie: że pamięć adresowana kontekstem potrzebuje 16 bitów na liczbę;
@@ -354,7 +387,7 @@ Następne pytanie: czy mechanizm przenosi się na standardowy korpus enwik8 (14%
 ```
 
 ```text
-Iteracja: 9 | Domena: Robotyka (tylko symulacja) | Sprzęt: M1 Max CPU (kod sprzed migracji: experiments/arm_wm.py)
+Iteracja: 9 | Domena: Robotyka (tylko symulacja) | Sprzęt: M1 Max CPU (kod sprzed migracji: legacy/arm_wm.py)
 Oś przełomu & Mechanizm: ten sam mechanizm (model świata + polityka w wyobraźni, okno historii 10) na obiekcie
   z nieidealnościami taniego serwa: strefa martwa momentu 0,08 N·m, tarcie Stribecka (0,09 N·m przy starcie,
   0,03 w ruchu), enkoder 12-bit, prędkość z różnicy odczytów (kwant 0,153 rad/s).

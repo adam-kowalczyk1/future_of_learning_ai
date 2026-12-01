@@ -18,7 +18,7 @@ addopts = "-q -m 'not slow'"
 [tool.ruff]
 line-length = 150
 target-version = "py311"
-extend-exclude = ["experiments", "legacy"]
+extend-exclude = ["legacy"]
 
 [tool.ruff.lint]
 ignore = ["E701", "E702", "E741", "B023", "SIM115", "PLW1510", "RUF007"]  # B023: lambdy w pętlach są wywoływane od razu
