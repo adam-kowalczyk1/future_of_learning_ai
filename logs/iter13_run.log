@@ -6,3 +6,4 @@ e8_fp96_s0 step 1000 tok 8.2M t 61s val_bpb 2.7137
 e8_fp96_s0 step 1250 tok 10.2M t 76s val_bpb 2.6063
 e8_fp96_s0 step 1500 tok 12.3M t 91s val_bpb 2.5331
 e8_fp96_s0 step 1750 tok 14.3M t 107s val_bpb 2.4926
+e8_fp96_s0 step 2000 tok 16.4M t 122s val_bpb 2.4651
