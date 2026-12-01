@@ -46,3 +46,29 @@ e8L_ng16_s1 step 2000 tok 16.4M t 150s val_bpb 1.9896
 e8L_ng16_s1 step 2500 tok 20.5M t 190s val_bpb 1.9532
 e8L_ng16_s1 step 3000 tok 24.6M t 231s val_bpb 1.9301
 e8L_ng16_s1 step 3500 tok 28.7M t 273s val_bpb 1.9119
+e8L_ng16_s1 step 4000 tok 32.8M t 314s val_bpb 1.8945
+e8L_ng16_s1 step 4500 tok 36.9M t 354s val_bpb 1.8840
+e8L_ng16_s1 step 5000 tok 41.0M t 395s val_bpb 1.8774
+e8L_ng16_s1 PTQ tablic 4 bit: val_bpb 1.8786 pamięć 14.117 MB
+e8L_ng16_s1 okna nowe (5507): val_bpb 1.9595 | wszystkie 1.8774
+WYNIK {"name": "e8L_ng16_s1", "mbytes": 51.342, "steps": 5000, "tokens": 40960000, "final_val_bpb": 1.8774, "profile": {"wall_s": 450.9, "peak_rss_gib": 4.03, "mps_driver_gib": 3.39, "within_limit": true}}
+e8L_fp96_s2 step 0 tok 0.0M t 0s val_bpb 8.2122
+e8L_fp96_s2 step 500 tok 4.1M t 31s val_bpb 3.1200
+e8L_fp96_s2 step 1000 tok 8.2M t 64s val_bpb 2.6550
+e8L_fp96_s2 step 1500 tok 12.3M t 100s val_bpb 2.4275
+e8L_fp96_s2 step 2000 tok 16.4M t 134s val_bpb 2.3153
+e8L_fp96_s2 step 2500 tok 20.5M t 168s val_bpb 2.2439
+e8L_fp96_s2 step 3000 tok 24.6M t 203s val_bpb 2.1947
+e8L_fp96_s2 step 3500 tok 28.7M t 237s val_bpb 2.1578
+e8L_fp96_s2 step 4000 tok 32.8M t 272s val_bpb 2.1279
+e8L_fp96_s2 step 4500 tok 36.9M t 307s val_bpb 2.1112
+e8L_fp96_s2 step 5000 tok 41.0M t 342s val_bpb 2.1021
+e8L_fp96_s2 okna nowe (5507): val_bpb 2.1846 | wszystkie 2.1021
+WYNIK {"name": "e8L_fp96_s2", "mbytes": 1.009, "steps": 5000, "tokens": 40960000, "final_val_bpb": 2.1021, "profile": {"wall_s": 383.0, "peak_rss_gib": 3.38, "mps_driver_gib": 1.36, "within_limit": true}}
+e8L_ng16_s2 step 0 tok 0.0M t 0s val_bpb 8.2122
+e8L_ng16_s2 step 500 tok 4.1M t 40s val_bpb 2.2543
+e8L_ng16_s2 step 1000 tok 8.2M t 82s val_bpb 2.1044
+e8L_ng16_s2 step 1500 tok 12.3M t 124s val_bpb 2.0313
+e8L_ng16_s2 step 2000 tok 16.4M t 166s val_bpb 1.9856
+e8L_ng16_s2 step 2500 tok 20.5M t 208s val_bpb 1.9513
+e8L_ng16_s2 step 3000 tok 24.6M t 252s val_bpb 1.9281

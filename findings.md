@@ -541,6 +541,41 @@ Następne pytanie: (oś uczenia ciągłego zamknięta po dwóch odrzuceniach) cz
   dłuższym treningu? → Iteracja 16.
 ```
 
+```text
+Iteracja: 17 | Domena: Robotyka (tylko symulacja) | Sprzęt: M1 Max CPU, MuJoCo 4.1 (model SO-ARM100 z mujoco_menagerie)
+Oś przełomu & Mechanizm: ten sam mechanizm (model świata + polityka w wyobraźni, 50 epizodów, okno 10) na modelu
+  prawdziwego taniego ramienia: 6 stawów, POZYCYJNY interfejs serw (wysyła się pozycję; regulator w serwie
+  kp = 50 z limitem 3,5 N·m), cała komenda opóźniona o 50 ms. Akcja = przesunięcie komendy względem celu.
+Kotwica problemu & Odrzucone ukryte założenie: że potwierdzony wynik (2 stawy, sterowanie momentem) przenosi się
+  na ramię z gotową, dobrze nastrojoną pętlą wewnętrzną i 6 stopniami swobody.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość):
+  - Dane: 50 epizodów (150 s). Obliczenia: trening 478–631 s CPU na seed; bieg 2840 s; szczyt 3,8 GiB.
+    Polityka 29 440 MAC na krok, model 90 112 MAC [VERIFIED].
+  - Jakość J [rad] [VERIFIED, logs/iter17_so100.json]:
+      komenda wprost (u = 0):                     0,1038  (błąd końcowy 0,0031)
+      PID-50 na wierzchu serwa:                   0,1792 / 0,1472 / 0,1531 / 0,1338 / 0,1461
+      PID strojony przeszukiwaniem (13 000 ep.):  0,1362
+      PID strojony w modelu świata:               0,1440 / 0,1361 / 0,1505 / 0,1356 / 0,1246
+      polityka z modelu świata, 50 epizodów:      0,1381 / 0,1390 / 0,1405 / 0,1345 / 0,1429  (średnia 0,1390)
+      krzywa polityki: 0,21 (10 ep.) → 0,17 → 0,155 → 0,144 → 0,139 (50 ep.) — nadal maleje.
+Artefakty Inżynieryjne & Testy (Full Dev): src/sim/so100.py, src/eval/controls_nd.py (zamrożony), scripts/so100.py,
+  tests/test_so100.py (opóźnienie całej komendy, niezależność od liczby wątków, złota liczba 0,1038);
+  src/learning/world_model.py uogólniony na dowolną liczbę stawów (złoty test ramienia 2-członowego przechodzi).
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 47e2ac6 [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  C1 (każdy seed lepszy od komendy wprost): NIE.  C2 (lepszy od każdego PID-50): NIE.  C3 (lepszy od PID
+  strojonego w modelu): NIE (0,1390 vs 0,1382).  Warunek odrzucenia (średnia ≥ 0,1038): spełniony.
+  Audyt własnej adaptacji: model świata dostawał przesunięcia komendy, ale nie cel, od którego komenda zależy;
+  przy treningu w wyobraźni z nowo losowanymi celami historia komend „w drodze” zmieniała znaczenie. To wada
+  mojej adaptacji, nie dowód przeciw mechanizmowi — ale wynik biegu jest, jaki jest.
+Werdykt: ODRZUCONE  (Decyzja pętli: DISCARD tej adaptacji; poprawiona wersja z nowymi kryteriami = Iteracja 17b)
+  Twardy fakt niezależny od adaptacji: na tym obiekcie żaden regulator nałożony na serwo — ani PID strojony
+  13 000 epizodów, ani polityka — nie pobił wysłania celu wprost. Serwo z limitem momentu jest już blisko
+  sterowania optymalnego czasowo.
+Następne pytanie: czy po poprawce (komendy bezwzględne w modelu, polityka startuje z odruchu) uczenie przynajmniej
+  nie szkodzi, a najlepiej pomaga? → Iteracja 17b.
+```
+
 ## 1b. Pętla Zewnętrzna nr 2 (po Iteracjach 6–14) — 2026-12-01 21:35
 
 **Co dało realny zysk, a co było iluzją**

@@ -19,3 +19,14 @@ PID-W-WYOBRAŹNI {"seed": 1, "J": [0.1361, 0.0261]}
 PID-W-WYOBRAŹNI {"seed": 2, "J": [0.1505, 0.0325]}
   WM seed 3 po 10 epizodach: J=0.2125 J_konc=0.0839 model_mse=0.0642
   WM seed 3 po 20 epizodach: J=0.1678 J_konc=0.0434 model_mse=0.0567
+  WM seed 3 po 30 epizodach: J=0.1518 J_konc=0.0319 model_mse=0.0536
+  WM seed 3 po 40 epizodach: J=0.1421 J_konc=0.0247 model_mse=0.0488
+  WM seed 3 po 50 epizodach: J=0.1345 J_konc=0.0215 model_mse=0.0420
+PID-W-WYOBRAŹNI {"seed": 3, "J": [0.1356, 0.021]}
+  WM seed 4 po 10 epizodach: J=0.1994 J_konc=0.0819 model_mse=0.0774
+  WM seed 4 po 20 epizodach: J=0.1757 J_konc=0.0554 model_mse=0.0568
+  WM seed 4 po 30 epizodach: J=0.1567 J_konc=0.0387 model_mse=0.0535
+  WM seed 4 po 40 epizodach: J=0.1412 J_konc=0.0293 model_mse=0.0531
+  WM seed 4 po 50 epizodach: J=0.1429 J_konc=0.0253 model_mse=0.0497
+PID-W-WYOBRAŹNI {"seed": 4, "J": [0.1246, 0.0197]}
+WYNIK {"direct": [0.1038, 0.0031], "pid50": [0.1792, 0.1472, 0.1531, 0.1338, 0.1461], "pid_search_13k": [0.1362, 0.0226], "pid_imagined": [0.144, 0.1361, 0.1505, 0.1356, 0.1246], "wm_50ep": [0.1381, 0.139, 0.1405, 0.1345, 0.1429], "profile": {"wall_s": 2839.9, "peak_rss_gib": 3.82, "mps_driver_gib": 0.0, "within_limit": true}}
