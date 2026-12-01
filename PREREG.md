@@ -405,3 +405,21 @@ Kryteria (zapisane przed pomiarem):
 - Warunek ważności: optimum każdej rodziny musi leżeć wewnątrz siatki (`bracketed: true`); jeśli nie — wynik tej rodziny jest tylko dolnym ograniczeniem i nie może dać POTWIERDZONE.
 
 Skutki dla wcześniejszych wpisów (do naniesienia po pomiarze): wszystkie liczby LLM przy lr 2e-3 pozostają prawdziwe jako pomiary, ale porównania z „gęstym baseline'em” trzeba czytać jako porównania z baseline'em niedostrojonym.
+
+## Iteracja 23 — Robotyka — regulator pośredni: PD + kompensacja grawitacji z NAUCZONEGO modelu, strojony w modelu (2026-12-02)
+
+Skąd (kryterium prostoty po audycie Iteracji 22): polityka neuronowa (ok. 0,102) tylko dorównuje PD z kompensacją grawitacji z prawdziwego modelu (0,1037). Jeśli tę samą kompensację da się wyciągnąć z modelu świata nauczonego na 50 epizodach, a PD dostroić siatką w tym modelu, to prosty regulator (ok. 12 działań na krok + stały człon na epizod) zastępuje sieć o 6272 mnożeniach na krok — i cały zysk sprowadza się do modelu świata jako narzędzia identyfikacji i strojenia.
+
+Mechanizm (`src/learning/world_model.py`): `learned_gravity_ff` — moment u*, przy którym model przewiduje zerowe przyspieszenie w spoczynku w celu (krok Newtona na różnicach skończonych, liczony raz na epizod); `grid_tune_pd` — siatka domknięta 7×7×6×6 (Kp1, Kp2, Kd1, Kd2), w całości w `ModelArm`, zero dodatkowych prawdziwych epizodów. Test jednostkowy członu wyprzedzającego na modelu afinicznym przechodzi (44 testy szybkie).
+
+Bieg: `.venv/bin/python scripts/arm.py --mode pdff --hist 10 --seed0 50 --seeds 5 --out logs/iter23_pdff.json` (własny symulator, obiekt nominalny, świeże seedy 50–54; ten sam model świata służy polityce neuronowej i regulatorowi pośredniemu).
+
+Odniesienia z audytu Iteracji 22 (strojone wprost na zadaniach testowych, z prawdziwym modelem): najlepszy PD 0,1308; najlepszy PD + kompensacja 0,1037.
+
+Kryteria:
+- S1: średnie J(PD + kompensacja z nauczonego modelu) ≤ 1,05 · 0,1037 = 0,1089.
+- S2: średnie J(PD + kompensacja z nauczonego modelu) ≤ średnie J(polityka neuronowa z tych samych seedów) + 0,003.
+- Werdykt: POTWIERDZONE, jeśli S1 i S2 (prosty regulator zastępuje sieć); ODRZUCONE, jeśli średnia > 0,1308 (nauczona kompensacja nic nie daje ponad zwykły PD); inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane dodatkowo: PD strojony w modelu bez kompensacji wobec 0,1308; średni błąd nauczonego członu wyprzedzającego względem prawdziwej grawitacji [N·m]; czy optimum siatki leży na krawędzi.
+
+Znane ograniczenia przed startem: struktura „PD + stały człon” zakłada, że głównym nieliniowym składnikiem jest grawitacja — prawda dla tego obiektu, niekoniecznie dla innych; jeden obiekt, własny symulator.

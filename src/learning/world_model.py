@@ -166,3 +166,48 @@ class ModelArm:
             if t >= p.T - 50:
                 fin += e
         return torch.nan_to_num(err / p.T, nan=1e9, posinf=1e9), torch.nan_to_num(fin / 50, nan=1e9, posinf=1e9), []
+
+
+def learned_gravity_ff(wm, umax):
+    """Człon wyprzedzający z NAUCZONEGO modelu: moment u*, przy którym model przewiduje zerowe przyspieszenie
+    w spoczynku w celu (q = q*, dq = 0, historia akcji = u*). Model jest w tym punkcie prawie afiniczny względem u,
+    więc u* wychodzi z jednego kroku Newtona na różnicach skończonych (nj + 1 ewaluacji modelu na cel).
+    Wynik zależy tylko od celu, więc jest liczony raz na epizod (pamięć podręczna po tensorze celu)."""
+    model, ostd, hist = wm["model"], wm["ostd"], wm["hist"]
+    cache = {}
+
+    @torch.no_grad()
+    def accel(qt, u):  # przewidywana zmiana prędkości w spoczynku w celu
+        z = torch.zeros_like(qt)
+        return (model(feat_m(qt, z, u.repeat(1, hist), u, umax)) * ostd)[:, qt.shape[1]:]
+
+    @torch.no_grad()
+    def ff(qt):
+        key = (qt.data_ptr(), tuple(qt.shape))
+        if key not in cache:
+            n, nj = qt.shape
+            u = torch.zeros(n, nj)
+            for _ in range(3):
+                a0, d = accel(qt, u), 0.05 * umax
+                Bm = torch.stack([(accel(qt, u + d * torch.eye(nj)[i]) - a0) / d for i in range(nj)], 2)  # (n, nj, nj)
+                u = (u - torch.linalg.solve(Bm, a0.unsqueeze(2)).squeeze(2)).clamp(-umax, umax)
+            cache.clear()
+            cache[key] = u
+        return cache[key]
+
+    return ff
+
+
+def grid_tune_pd(arm_like, gen, ff=None, n_tasks=10, kps=(1.0, 2.0, 4.0, 7.0, 12.0, 20.0, 35.0), kds=(0.05, 0.1, 0.2, 0.4, 0.8, 1.5)):
+    """Strojenie PD ramienia 2-członowego siatką domkniętą (Kp1, Kp2, Kd1, Kd2), Ki = 0, na `n_tasks` zadaniach z `gen`.
+    arm_like: prawdziwy obiekt albo ModelArm (wtedy bez żadnego prawdziwego epizodu). Zwraca (K, J_na_siatce, na_krawędzi)."""
+    import itertools
+
+    q0, qt = tasks(n_tasks, gen)
+    grid = torch.tensor([(a, b, 0.0, 0.0, c, d) for a, b, c, d in itertools.product(kps, kps, kds, kds)])
+    c = len(grid)
+    J, _, _ = arm_like.rollout(pid(grid.repeat_interleave(n_tasks, 0), arm_like, ff), q0.repeat(c, 1), qt.repeat(c, 1), gen)
+    J = J.view(c, n_tasks).mean(1)
+    K = grid[J.argmin()]
+    edge = bool(K[0] in (kps[0], kps[-1]) or K[1] in (kps[0], kps[-1]) or K[4] in (kds[0], kds[-1]) or K[5] in (kds[0], kds[-1]))
+    return K, J.min().item(), edge

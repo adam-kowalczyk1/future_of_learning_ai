@@ -17,13 +17,13 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.eval.arm_eval import N_TEST, test_J, test_tasks
 from src.eval.controls import pid, tune_pid_50, tune_pid_oracle
-from src.learning.world_model import ModelArm, adapt, macs, policy_ctrl, train_wm
+from src.learning.world_model import ModelArm, adapt, grid_tune_pd, learned_gravity_ff, macs, policy_ctrl, train_wm
 from src.profile.profiler import Profile
 from src.sim.arm import Arm, ArmParams
 
 torch.set_num_threads(4)
 ap = argparse.ArgumentParser()
-ap.add_argument("--mode", choices=["wm", "ood", "pidimg"], default="wm")
+ap.add_argument("--mode", choices=["wm", "ood", "pidimg", "pdff"], default="wm")
 ap.add_argument("--seeds", type=int, default=3)
 ap.add_argument("--seed0", type=int, default=0)
 ap.add_argument("--delay", type=int, default=5)
@@ -74,6 +74,21 @@ with Profile() as prof:
             r = {"seed": s, "J": test_J(arm, lambda: pid(rep(Ki), arm)), "J_w_modelu": J_model, "K": [round(x, 3) for x in Ki.tolist()]}
             out["pid_imagined"].append(r)
             print("PID-W-WYOBRAŹNI", json.dumps(r), flush=True)
+
+    if a.mode == "pdff":  # regulator pośredni: PD strojony siatką W MODELU + kompensacja grawitacji z NAUCZONEGO modelu
+        out["pd_model"], out["pdff_model"] = [], []
+        q0t, qtt = test_tasks()
+        for s, w in zip(seeds, wms):
+            marm, ffl = ModelArm(w, arm.p), learned_gravity_ff(w, arm.p.umax)
+            Kp_, jm, edge = grid_tune_pd(marm, torch.Generator().manual_seed(777))
+            r1 = {"seed": s, "J": test_J(arm, lambda: pid(rep(Kp_), arm)), "J_w_modelu": round(jm, 4), "krawedz": edge, "K": [round(x, 3) for x in Kp_.tolist()]}
+            Kf_, jm, edge = grid_tune_pd(marm, torch.Generator().manual_seed(777), ff=ffl)
+            ff_err = (ffl(qtt) - arm.gravity(qtt)).abs().mean().item()
+            r2 = {"seed": s, "J": test_J(arm, lambda: pid(rep(Kf_), arm, ffl)), "J_w_modelu": round(jm, 4), "krawedz": edge, "K": [round(x, 3) for x in Kf_.tolist()],
+                  "blad_ff_Nm": round(ff_err, 4)}
+            out["pd_model"].append(r1)
+            out["pdff_model"].append(r2)
+            print("PD-W-MODELU", json.dumps(r1), "| PD+FF-W-MODELU", json.dumps(r2), flush=True)
 
     if a.mode == "ood":
         out["zero_shot"], out["adaptacja_10ep"] = {}, {}

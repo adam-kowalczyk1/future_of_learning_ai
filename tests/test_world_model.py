@@ -49,3 +49,22 @@ def test_model_arm_with_zero_model_keeps_state_and_matches_metric():
     seen = []
     J, fin, _ = marm.rollout(lambda q, dq, qt_, buf: (seen.append(buf.shape[1]), torch.ones(6, 2))[1], q0, qt)
     assert torch.allclose(J, (q0 - qt).abs().mean(1), atol=1e-6) and torch.allclose(fin, J * 20 / 50, atol=1e-6) and set(seen) == {20}
+
+
+def test_learned_gravity_ff_recovers_affine_model_solution():
+    """Na modelu afinicznym w u (Δdq = a(q) + B·u) człon wyprzedzający musi dać u* = -B⁻¹·a dokładnie."""
+    from src.learning.world_model import learned_gravity_ff
+
+    Bm, hist, umax = torch.tensor([[0.8, 0.1], [0.2, 0.5]]), 3, 1.5
+
+    class Affine(torch.nn.Module):
+        def forward(self, f):  # f = [sin q, cos q, dq/5, buf/umax (hist*2), u/umax]
+            a = torch.stack([0.3 * f[:, 2], -0.2 * f[:, 3]], 1)  # a(q) zależne od cos q
+            u = f[:, -2:] * umax
+            return torch.cat([torch.zeros(len(f), 2), a + u @ Bm.T], 1)
+
+    ff = learned_gravity_ff({"model": Affine(), "ostd": torch.ones(4), "hist": hist}, umax)
+    qt = torch.tensor([[0.4, -0.7], [1.9, 0.3]])
+    a = torch.stack([0.3 * torch.cos(qt[:, 0]), -0.2 * torch.cos(qt[:, 1])], 1)
+    assert torch.allclose(ff(qt), -torch.linalg.solve(Bm, a.T).T, atol=1e-4)
+    assert ff(qt) is ff(qt)  # liczone raz na cel
