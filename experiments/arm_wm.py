@@ -11,6 +11,7 @@ import torch, torch.nn as nn, torch.nn.functional as F
 torch.set_num_threads(4)
 ap = argparse.ArgumentParser()
 ap.add_argument("--seeds", type=int, default=3)
+ap.add_argument("--seed0", type=int, default=0)
 ap.add_argument("--delay", type=int, default=5)
 ap.add_argument("--out", default="logs/iter02_arm.json")
 a = ap.parse_args()
@@ -229,11 +230,11 @@ if __name__ == "__main__":
     out["pid_oracle_K"], out["pd_gravcomp_oracle_K"] = [round(x, 3) for x in Ko.tolist()], [round(x, 3) for x in Kg.tolist()]
     print(f"PID-oracle J,J_konc={out['pid_oracle']}  PID+komp.grawitacji-oracle={out['pd_gravcomp_oracle']}  ({time.time()-t0:.0f}s)", flush=True)
     for s in range(a.seeds):
-        K = tune_pid_50(torch.Generator().manual_seed(100 + s))
+        K = tune_pid_50(torch.Generator().manual_seed(100 + a.seed0 + s))
         out["pid50"].append(test(lambda: pid(K.repeat(30, 1))))
         print(f"PID-50 seed {s}: J,J_konc={out['pid50'][-1]}", flush=True)
     for s in range(a.seeds):
-        curve, tf = run_wm(s)
+        curve, tf = run_wm(a.seed0 + s)
         out["wm"].append(curve)
         out["wm_train_s"].append(tf)
     out["macs_polityka"] = (12 + 2 * DELAY) * 64 + 64 * 64 + 64 * 2

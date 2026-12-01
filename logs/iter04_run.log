@@ -1,0 +1,2 @@
+WYNIK {"min_count": 1, "pairs": 21073841, "mbytes": 231.81, "D": 0.85, "val_bpb": 1.7362, "train_s": 147.2, "eval_s": 14.9, "lookups_per_byte": 24}
+WYNIK {"min_count": 2, "pairs": 7855923, "mbytes": 86.42, "D": 0.95, "val_bpb": 1.9077, "train_s": 135.2, "eval_s": 5.7, "lookups_per_byte": 24}

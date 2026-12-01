@@ -73,3 +73,29 @@ Kryteria (σ = 0,0085 bpb):
 - Werdykt: POTWIERDZONE, jeśli H4a i H4b; NIEROZSTRZYGNIĘTE, jeśli tylko H4b; ODRZUCONE, jeśli H4b nie zachodzi.
 
 Znane ograniczenia przed startem: jak w Iteracji 3 (korpus powtarzalny, kontekst ≤ 12 bajtów, brak generalizacji poza widziane konteksty); wyszukiwanie w NumPy przez `searchsorted` (log N odczytów), a bilans energii zakłada tablicę haszującą z weryfikacją (1–2 odczyty) — to założenie, nie pomiar.
+
+## Iteracja 2b — replikacja potwierdzająca na świeżych seedach, z poprawionym kryterium (2026-12-01)
+
+Wynik Iteracji 2 (commit a778d5c): WM-50 J = 0,1016 / 0,1049 / 0,1014 (średnia 0,1026); PID-50 J = 0,2015 / 0,2287 / 0,1785 (średnia 0,2029, rozstęp 0,0502); PID-oracle 0,1391; PD+kompensacja-oracle 0,1115. H2b spełnione (0,1026 < 0,1391). H2a wg litery NIE: próg 0,2029 − 2·0,0502 = 0,1025, a 0,1026 > 0,1025 (brakło 0,0001 rad).
+
+Wada kryterium H2a (rozpoznana po wyniku, dlatego nie zmieniam werdyktu Iteracji 2 wstecz, tylko robię nowy test): margines szumu zdefiniowałem jako rozstęp szczęścia strojenia SŁABSZEJ kontroli (PID-50). Im bardziej chwiejny baseline, tym trudniej go „pobić”; przy rozstępie 0,05 kryterium wymagało poprawy o ≥49,5%. Jednocześnie metoda bije górną granicę całej klasy PID (H2b), co jest warunkiem mocniejszym merytorycznie.
+
+Test potwierdzający: `python3 experiments/arm_wm.py --seed0 10 --seeds 5 --out logs/iter02b_arm.json` (świeże seedy 10–14 dla modelu świata i 110–114 dla PID-50; ten sam obiekt, zadania testowe i budżet 50 epizodów).
+
+Kryteria (zapisane przed startem):
+- C1: KAŻDY z 5 seedów WM ma J niższe niż KAŻDY z 5 seedów PID-50 (pełna separacja; dla 5 vs 5 losowa szansa 1/252).
+- C2: KAŻDY z 5 seedów WM ma J niższe niż PID-oracle (0,1391).
+- Werdykt: POTWIERDZONE, jeśli C1 i C2; ODRZUCONE, jeśli średnia WM ≥ średnia PID-50; w pozostałych przypadkach NIEROZSTRZYGNIĘTE.
+
+## Iteracja 5 — Robotyka — odporność poza rozkładem i adaptacja 10 epizodów (2026-12-01)
+
+Kod: `experiments/arm_ood.py`. Polityki i PID strojone na obiekcie NOMINALNYM (seedy 0–2, procedura z Iteracji 2), testowane bez zmian na 7 zaburzeniach: masa członu 2 ×1,5 i ×2, tarcie ×2 i ×0,5, opóźnienie 30 ms i 80 ms (regulator nadal widzi 5 ostatnich akcji), szum czujników ×5. PD+kompensacja używa grawitacji z modelu nominalnego. Metryka J na tych samych 30 zadaniach.
+
+Hipoteza H5 (odporność): polityka z modelu świata zachowuje przewagę nad PID-oracle poza rozkładem.
+- H5a: średnia J(WM) < J(PID-oracle) na co najmniej 6 z 7 zaburzeń.
+- H5b: na żadnym zaburzeniu średnia J(WM) nie przekracza 2× jej wartości nominalnej.
+- Werdykt: POTWIERDZONE, jeśli H5a i H5b; ODRZUCONE, jeśli WM przegrywa z PID-oracle na ≥4 z 7 zaburzeń; inaczej NIEROZSTRZYGNIĘTE.
+
+Adaptacja (raportowana opisowo, bez osobnego werdyktu): +10 epizodów na zaburzonym obiekcie dla „masa ×2”, „opóźnienie 80 ms”, „tarcie ×2”. Polityka: dotrenowanie modelu i polityki. PID-50: 2 perturbacje własnych wzmocnień × 5 zadań, z wyborem lepszego po teście (optymistycznie dla PID).
+
+Znane ograniczenia przed startem: zaburzenia jednoczynnikowe; seedy te same co w Iteracji 2; prawdziwy robot ma też luzy, strefę martwą i nasycenia prędkości, których tu nie ma.

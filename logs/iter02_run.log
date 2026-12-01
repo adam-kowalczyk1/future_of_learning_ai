@@ -12,3 +12,9 @@ PID-50 seed 2: J,J_konc=(0.1785, 0.0635)
   WM seed 1 po 30 epizodach: J=0.1024 J_konc=0.0022 model_mse=0.0148
   WM seed 1 po 40 epizodach: J=0.1016 J_konc=0.0013 model_mse=0.0177
   WM seed 1 po 50 epizodach: J=0.1049 J_konc=0.0049 model_mse=0.0206
+  WM seed 2 po 10 epizodach: J=0.1076 J_konc=0.0075 model_mse=0.0083
+  WM seed 2 po 20 epizodach: J=0.1046 J_konc=0.0046 model_mse=0.0132
+  WM seed 2 po 30 epizodach: J=0.102 J_konc=0.0018 model_mse=0.0165
+  WM seed 2 po 40 epizodach: J=0.1018 J_konc=0.0017 model_mse=0.0184
+  WM seed 2 po 50 epizodach: J=0.1014 J_konc=0.0012 model_mse=0.0201
+WYNIK {"pid_oracle": [0.1391, 0.0242], "pd_gravcomp_oracle": [0.1115, 0.0088], "pid50": [[0.2015, 0.0541], [0.2287, 0.0591], [0.1785, 0.0635]], "wm_50ep": [0.1016, 0.1049, 0.1014], "wm_train_s": [323.4, 274.3, 269.1]}
