@@ -23,3 +23,4 @@ tern240_s0 step 250 tok 2.0M t 55s val_bpb 2.9931
 tern240_s0 step 500 tok 4.1M t 180s val_bpb 2.3578
 tern240_s0 step 750 tok 6.1M t 247s val_bpb 2.0948
 tern240_s0 step 1000 tok 8.2M t 317s val_bpb 1.9680
+tern240_s0 step 1250 tok 10.2M t 390s val_bpb 1.8862

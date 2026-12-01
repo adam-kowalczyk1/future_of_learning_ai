@@ -4,4 +4,13 @@ Zasada: wrócić do wpisu tylko z nową liczbą, nowym równaniem albo zmianą o
 
 | iter | hipoteza | liczba, która ją zabiła | warunek powrotu |
 |---|---|---|---|
-| — | (jeszcze brak wpisów) | — | — |
+| 3 | Haszowane n-gramy bitowe (rzędy 1–12, liczniki uint16, rekurencja Dirichleta) BEZ weryfikacji kontekstu jako tańszy od Transformera model bajtowy | val bpb 7,307 / 6,966 / 6,226 / 4,267 przy 1,05 / 8,4 / 67 / 537 MB wobec 2,037 dla fp96 (1,009 MB); w rzędzie 12 ~11 obcych kontekstów na komórkę nawet przy 537 MB | Tylko z weryfikacją kontekstu (suma kontrolna albo klucz) lub z uczonym mikserem wag rzędów; sama większa tablica nie wystarczy |
+
+## Odrzucone na podstawie literatury (bez własnego testu; liczby `[REPORTED]` z `research_notes/`)
+
+| hipoteza | liczba | warunek powrotu |
+|---|---|---|
+| Sam optymalizator (Muon/SOAP) jako źródło zysku rzędu wielkości w tokenach | uczciwie strojone porównania: ~1,4× przy 0,1 B parametrów, ~1,1× przy 1,2 B; słaby przy małych batchach | wynik ≥3× w niezależnym, strojonym porównaniu na jednym małym GPU |
+| Curriculum / selekcja danych jako >2× mniej tokenów od zera | curricula: 18–45% mniej kroków tylko we wczesnej fazie; przycinanie po perplexity do 1,45× i wymaga modelu referencyjnego; BabyLM: curricula zawodzą 3 edycje z rzędu | metoda bez nauczyciela z rachunkiem FLOPs selekcji i zyskiem >2× |
+| Rekurencja wag na języku jako wygrana przy równych FLOPs | jedna rekurencja warta ~r^0,46 bloku; strata +0,05–0,08 nata przy r = 4; pętlowy 410 M = jakość 580 M przy koszcie treningu 1 B | tylko jako oszczędność bitów/pamięci (pozycja 6 kolejki), nie FLOPs |
+| Reguły bez backpropu (PC, FF, DFA, forward gradient) jako tańszy trening LM na GPU | luka do BP: DFA ×1,74, forward gradient ×2,6–5,1, FF ×9,2 w perplexity; PC 3,3–7,2× dłuższa epoka | sprzęt analogowy/neuromorficzny z pomiarem energii treningu albo uczenie blokowe (pozycja 4 kolejki) |

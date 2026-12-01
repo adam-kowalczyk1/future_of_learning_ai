@@ -4,7 +4,43 @@ Etykiety: `[VERIFIED]` policzone tutaj w kodzie albo przeczytane przeze mnie w t
 
 ## 1. Iteracje
 
-(Wpisy w formacie protokołu poniżej; najnowsze na dole.)
+(Wpisy w formacie protokołu poniżej, w kolejności zakończenia.)
+
+### Punkt odniesienia dla ewaluatora LLM (kontrola „odruchowa”) `[VERIFIED]`
+Klasyczne kompresory na tym samym korpusie, bpb(val | train) = (|C(train+val)| − |C(train)|)·8/|val|: zlib-9 2,117; bz2-9 1,624; LZMA-9e 1,316 (28 s na jednym rdzeniu CPU, bez mnożeń zmiennoprzecinkowych). Gęsty Transformer fp96 po 16,4 M tokenów: 2,041 / 2,032 (dwa seedy). Zastrzeżenie: kompresory widzą cały strumień walidacyjny i cały zbiór treningowy jako słownik, a Transformer okna po 128 bajtów, więc to nie jest ten sam protokół; liczba pokazuje jednak, że korpus stron man jest silnie powtarzalny i że mechanizmy kopiujące są tu bardzo tanie.
+
+```text
+Iteracja: 3 | Domena: LLM
+Oś przełomu & Mechanizm: pamięć zamiast arytmetyki — „uczenie = zliczanie”. Haszowane n-gramy bitowe
+  (rzędy 1,2,3,4,5,6,8,12; na rząd tablica 2^b × 2 liczników uint16), jedno przejście po danych, same
+  inkrementacje, wygładzanie Dirichleta p_k = (n1 + α·p_{k−1})/(n0 + n1 + α). Bez gradientu.
+Kotwica problemu & Odrzucone ukryte założenie: że model predykcyjny tekstu trzeba uczyć gradientem.
+  Motywacja liczbowa: LZMA 1,316 bpb w 28 s CPU [VERIFIED]; haszowana tablica n-gramów w rekordzie #92
+  modded-nanogpt [REPORTED].
+Bilans liczb (FLOPs/VRAM, Energia, Dane, Jakość):
+  - Obliczenia: 1,46×10^9 inkrementacji w treningu (64 na bajt) [VERIFIED] wobec 2,78×10^13 MAC dla fp96
+    na 16,4 M tokenów [INFERRED, wzór analityczny] → ok. 19 000× mniej operacji. Uczenie 24–31 s na jednym
+    rdzeniu CPU przy równoległym obciążeniu maszyny [VERIFIED].
+  - Pamięć: 1,05 / 8,4 / 67 / 537 MB (b = 15/18/21/24).
+  - Energia (model analityczny 7 nm, nie pomiar): trening 0,041 J (tablice 1 MB w SRAM) do 3,8 J (537 MB w DDR)
+    wobec 47 J samej arytmetyki FP32 dla fp96 [INFERRED ze stałych REPORTED].
+  - Dane: 22,9 M bajtów, jedno przejście.
+  - Jakość: val bpb 7,307 / 6,966 / 6,226 / 4,267 [VERIFIED] wobec 2,041 / 2,032 dla fp96.
+Dowód / Literatura / Kod [etykiety]: experiments/ngram_bench.py, logs/iter03_ngram.json, commit 41f2171 [VERIFIED].
+  Test poprawności: suma p po 256 bajtach = 1,0; model bez tablic = 8,000 bpb [VERIFIED].
+  Złapany błąd: pierwsza wersja (estymator bajtowy z haszowaniem par) dawała 0,87 bpb przy 4096 komórkach,
+  bo kolizje zawyżały p celu, a rozkład nie sumował się do 1 — wynik odrzucony przed prerejestracją.
+Test Zabójczy (Killer Test) & Kontrola negatywna: ten sam zamrożony ewaluator co Transformer (6400 okien × 128 B).
+  Kontrola: gęsty Transformer fp96 (1,009 MB, 16,4 M tokenów). H3a (równa pamięć): 7,307 vs 2,037 → nie.
+  H3b (dowolna pamięć): 4,267 vs 2,037 → nie.
+  Mechanizm porażki [INFERRED]: w rzędzie 12 jest ok. 1,8×10^8 wpisów (kontekst, prefiks bitowy) na 1,7×10^7
+  komórek (b = 24), czyli ~11 obcych kontekstów na komórkę; rekurencja ufa licznikom tym bardziej, im są większe,
+  więc ostatnie rzędy nadpisują dobre estymaty niskich rzędów szumem. α wybrane = 4, górna krawędź siatki,
+  dla wszystkich rozmiarów [VERIFIED] — objaw nadmiernego zaufania do liczników.
+Werdykt: ODRZUCONE  (Decyzja pętli: DISCARD dla haszowania bez weryfikacji kontekstu; kod zostaje jako zapis wyniku negatywnego)
+Następne pytanie: czy ten sam mechanizm z weryfikacją kontekstu (dokładne liczniki, odejmowanie bezwzględne,
+  niewidziany kontekst oddaje masę niższemu rzędowi) schodzi poniżej Transformera na tym ewaluatorze? → Iteracja 4.
+```
 
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 

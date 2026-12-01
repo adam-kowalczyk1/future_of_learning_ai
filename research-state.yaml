@@ -1,11 +1,19 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: INNER
-iteracja: 1
-status_iteracji: "w toku — 6 biegów lm_bench w tle (logs/iter01_run.log), prerejestracja w experiments/PREREG.md (commit 3b5556d)"
-aktywna_hipoteza: "H1: bajtowy Transformer ternarny (W1.58, A8) poszerzony do tych samych bitów co FP16 ma niższe val bpb przy równych tokenach i równych FLOPs treningu"
-nastepna_iteracja: "2 — Robotyka: model świata + trening w wyobraźni vs PID, ramię 2-członowe z opóźnieniem 50 ms, budżet 50 epizodów (experiments/arm_wm.py)"
-najlepszy_wynik: "brak (pierwsza iteracja w toku)"
-iteracje_od_outer_loop: 0
-odrzucone_z_rzedu: 0
-literatura_w_tle: "4 wątki deep-research → research_notes/Oszczędny trening modeli od zera/; po ich zakończeniu raport do reports/"
-ostatni_zapis: "2026-12-01T19:40+01:00"
+ostatni_zapis: "2026-12-01T19:31+01:00"
+iteracje_zakonczone: [3]
+iteracje_w_toku:
+  1: "LLM, wagi ternarne przy równych bitach. Biegi w tle: bash experiments/run_iter01.sh > logs/iter01_run.log. Gotowe: fp96_s0 = 2,0409, fp96_s1 = 2,0324 bpb. Czekają: tern240_s0/s1, fp240_s0, fp96_flops_s0. Po zakończeniu: logs/*.json → werdykt wg experiments/PREREG.md, bilans energii z experiments/energy_model.py."
+  2: "Robotyka, model świata vs PID. W tle: logs/iter02_run.log → logs/iter02_arm.json. Dotąd: PID-oracle J = 0,1391; PD+kompensacja-oracle 0,1115; PID-50 = 0,2015 / 0,2287 / 0,1785; WM po 50 epizodach: seed 0 = 0,1016, seed 1 = 0,1049; seed 2 w toku."
+  4: "LLM, zliczanie z dokładnymi licznikami. W tle: logs/iter04_run.log → logs/iter04_ngram_exact.json."
+nastepna_iteracja: "5 — Robotyka OOD: python3 experiments/arm_ood.py (wymaga logs/iter02_arm.json); najpierw dopisać prerejestrację do experiments/PREREG.md i zrobić commit"
+po_iteracji_4: "Pętla Zewnętrzna (4 iteracje zakończone): synteza w findings.md + to_human/SUMMARY_LATEST.md, wybór DEEPEN/BROADEN/PIVOT"
+najlepszy_wynik: "wstępnie: polityka z modelu świata J ≈ 0,10 po 50 epizodach wobec PID-oracle 0,139 (Iteracja 2, niezakończona)"
+odrzucone_z_rzedu: 1
+literatura: "4 wątki zakończone → research_notes/Oszczędny trening modeli od zera/; raport końcowy pisany w tle → reports/Oszczędny trening modeli od zera.md (po zakończeniu wysłać człowiekowi i streścić w 3–5 zdaniach)"
+zasady_lokalne:
+  - "git: repo tylko w tym katalogu; przed git reset sprawdzić git rev-parse --show-toplevel"
+  - "zsh nie dzieli zmiennych na słowa — serie biegów uruchamiać przez skrypt bash albo funkcję"
+  - "czasy ścienne z biegów równoległych są zawyżone; czyste pomiary kroków: fp96 16,3 it/s, fp240 9,8 it/s, tern240 5,1 it/s (MPS, batch 64, ctx 128)"
+  - "deep-research (kilka wątków) tylko w Pętli Zewnętrznej albo gdy kolejka < 3"
+  - "każdy nowy estymator prawdopodobieństwa: test sumy do 1 PRZED prerejestracją (błąd 0,87 bpb w Iteracji 3)"

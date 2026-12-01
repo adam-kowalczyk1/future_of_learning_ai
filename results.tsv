@@ -1,1 +1,2 @@
 iter	commit	domena	jakosc	flops_vram	energia	dane	status	opis
+3	41f2171	LLM	val bpb 7,307/6,966/6,226/4,267 przy 1,05/8,4/67/537 MB; fp96 = 2,037	1,46e9 inkrementacji treningu (64/bajt); 64 odczyty/bajt; 24-31 s CPU	model 7 nm: 0,041-3,8 J trening vs 47 J arytmetyki fp96 (nie pomiar)	22,9 M bajtow, 1 przejscie	ODRZUCONE	Haszowane n-gramy bitowe bez weryfikacji kontekstu: kolizje wysokich rzedow zatruwaja estymaty
