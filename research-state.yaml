@@ -1,0 +1,11 @@
+# Stan pętli badawczej (aktualizowany po każdej iteracji)
+faza: INNER
+iteracja: 1
+status_iteracji: "w toku — 6 biegów lm_bench w tle (logs/iter01_run.log), prerejestracja w experiments/PREREG.md (commit 3b5556d)"
+aktywna_hipoteza: "H1: bajtowy Transformer ternarny (W1.58, A8) poszerzony do tych samych bitów co FP16 ma niższe val bpb przy równych tokenach i równych FLOPs treningu"
+nastepna_iteracja: "2 — Robotyka: model świata + trening w wyobraźni vs PID, ramię 2-członowe z opóźnieniem 50 ms, budżet 50 epizodów (experiments/arm_wm.py)"
+najlepszy_wynik: "brak (pierwsza iteracja w toku)"
+iteracje_od_outer_loop: 0
+odrzucone_z_rzedu: 0
+literatura_w_tle: "4 wątki deep-research → research_notes/Oszczędny trening modeli od zera/; po ich zakończeniu raport do reports/"
+ostatni_zapis: "2026-12-01T19:40+01:00"

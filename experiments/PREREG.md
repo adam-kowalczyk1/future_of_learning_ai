@@ -21,3 +21,22 @@ Kryteria (szum σ = rozstęp między seedami s0 i s1 tej samej konfiguracji, wi�
 - Raportowane dodatkowo: podatek ternarny `bpb(tern240) − bpb(fp240)`, czas ścienny kroku QAT vs FP, analityczny bilans energii arytmetyki na token.
 
 Znane ograniczenia przed startem: 1–2 seedy; korpus techniczny (strony man), nie język ogólny; trening w FP32 na MPS, „FP16” dotyczy tylko zapisu wag; LR nie strojone osobno dla żadnej konfiguracji; schemat BitLinear odtworzony z pamięci.
+
+## Iteracja 2 — Robotyka — model świata + trening w wyobraźni vs PID przy opóźnieniu 50 ms (2026-12-01)
+
+Ewaluator (zamrożony): `experiments/arm_wm.py`, TYLKO symulacja. Ramię 2-członowe w pionie (grawitacja do 0,52 N·m przy limicie 1,5 N·m, tarcie lepkie 0,2 i Coulomba 0,03, bezwładność wirnika 0,01), opóźnienie aktuacji 5 kroków × 10 ms, szum czujników (0,002 rad, 0,02 rad/s). Epizod 3 s. Metryka J = średni |q − q*| [rad] po czasie i stawach na 30 stałych zadaniach testowych (seed 9999), niżej = lepiej. Symulator sprawdzony: energia przy zerowym tarciu 0,45893 → 0,45911 J po 2 s.
+
+Hipoteza H2: MLP-model świata (18→128→128→4) uczony od zera na 50 epizodach (150 s interakcji, 5 rund po 10 epizodów) + polityka MLP (22→64→64→2) trenowana gradientem przez model w wyobraźni (horyzont 0,6 s) daje niższe J niż PID strojony tym samym budżetem 50 epizodów.
+
+Kontrole negatywne:
+- PID-50: 6 losowych zestawów wzmocnień × 5 zadań + 4 perturbacje najlepszego × 5 zadań = 50 epizodów (3 seedy).
+- PID-oracle: strojenie bez limitu danych (55 000 epizodów) — górna granica klasy PID na tym obiekcie.
+- PD + kompensacja grawitacji z PRAWDZIWEGO modelu, strojony jak oracle — klasyczna referencja z pełną wiedzą o obiekcie.
+
+Kryteria (σ = rozstęp J między 3 seedami, większy z rozstępów metody i PID-50):
+- H2a: `J(WM, 50 ep) < J(PID-50) − 2σ` (średnie po seedach).
+- H2b: `J(WM, 50 ep) < J(PID-oracle)`.
+- Werdykt: POTWIERDZONE, jeśli H2a i H2b; NIEROZSTRZYGNIĘTE, jeśli tylko H2a; ODRZUCONE, jeśli H2a nie zachodzi.
+- Raportowane dodatkowo: krzywa J po 10/20/30/40/50 epizodach, czas treningu na CPU, MAC na krok polityki vs PID, odległość do PD+kompensacja-oracle.
+
+Znane ograniczenia przed startem: stan pełny z propriocepcji (brak wizji, więc brak kosztu enkodera — wynik nie przenosi się na zadania wymagające percepcji); jeden obiekt i jedno opóźnienie; symulator własny, nie MuJoCo; 3 seedy.
