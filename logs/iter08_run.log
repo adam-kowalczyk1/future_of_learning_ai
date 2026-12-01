@@ -21,3 +21,25 @@ ng14q_s0 step 1000 tok 8.2M t 79s val_bpb 1.8042
 ng14q_s0 step 1250 tok 10.2M t 100s val_bpb 1.7648
 ng14q_s0 step 1500 tok 12.3M t 122s val_bpb 1.7354
 ng14q_s0 step 1750 tok 14.3M t 148s val_bpb 1.7204
+ng14q_s0 step 2000 tok 16.4M t 170s val_bpb 1.7129
+ng14q_s0 PTQ tablic 8 bit: val_bpb 1.7129 pamięć 7.432 MB
+ng14q_s0 PTQ tablic 4 bit: val_bpb 1.7139 pamięć 4.286 MB
+ng14q_s0 PTQ tablic 3 bit: val_bpb 1.7163 pamięć 3.500 MB
+ng14q_s0 PTQ tablic 2 bit: val_bpb 1.7283 pamięć 2.713 MB
+ng14q_s0 PTQ tablic 1 bit: val_bpb 1.816 pamięć 1.927 MB
+WYNIK {"name": "ng14q_s0", "n_mat": 442368, "n_other": 6354144, "mbytes": 13.593, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.7129}
+ng18q_s0 step 0 tok 0.0M t 0s val_bpb 8.0620
+ng18q_s0 step 250 tok 2.0M t 33s val_bpb 2.0695
+ng18q_s0 step 500 tok 4.1M t 65s val_bpb 1.8472
+ng18q_s0 step 750 tok 6.1M t 99s val_bpb 1.7691
+ng18q_s0 step 1000 tok 8.2M t 131s val_bpb 1.7254
+ng18q_s0 step 1250 tok 10.2M t 163s val_bpb 1.6912
+ng18q_s0 step 1500 tok 12.3M t 194s val_bpb 1.6598
+ng18q_s0 step 1750 tok 14.3M t 226s val_bpb 1.6462
+ng18q_s0 step 2000 tok 16.4M t 257s val_bpb 1.6387
+ng18q_s0 PTQ tablic 8 bit: val_bpb 1.6387 pamięć 103.770 MB
+ng18q_s0 PTQ tablic 4 bit: val_bpb 1.6395 pamięć 53.438 MB
+ng18q_s0 PTQ tablic 3 bit: val_bpb 1.642 pamięć 40.855 MB
+ng18q_s0 PTQ tablic 2 bit: val_bpb 1.6528 pamięć 28.272 MB
+ng18q_s0 PTQ tablic 1 bit: val_bpb 1.7303 pamięć 15.689 MB
+WYNIK {"name": "ng18q_s0", "n_mat": 442368, "n_other": 100725984, "mbytes": 202.337, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.6387}

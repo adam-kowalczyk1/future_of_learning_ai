@@ -61,3 +61,27 @@ Następne pytanie:
 - Korpus LLM: `data/corpus.bin` zbudowany lokalnie ze stron man (bez pobierania z sieci); walidacja = ostatnie 5% bajtów.
 - Wcześniejszy audyt bio-ML użytkownika: `/Users/admin/Downloads/research_bio_ml_20261112.md` (tylko do odczytu).
 - Przegląd literatury (deep-research): `research_notes/Oszczędny trening modeli od zera/`, raport w `reports/`.
+
+## Aktualizacja v2 (drugi prompt użytkownika, 2026-12-01 ~20:30) — obowiązuje od Iteracji 11
+
+Numeracja iteracji i dotychczasowa pamięć zostają; zmienia się standard pracy.
+
+- **Sprzęt i limity:** Apple M1 Max, 32 GiB pamięci wspólnej; szczyt procesu ≤ 20–24 GiB; zero `sudo` (żadnego `powermetrics`) — moc tylko jako szacunek `[INFERRED]` z czasu, pamięci i zliczonych MAC/FLOPs/bajtów. Preferowany stos: PyTorch (`mps`/`cpu`) lub MLX; przy niestabilnych operatorach MPS test porównawczy z `cpu`. Robotyka: MuJoCo (headless), zawsze Sim-First. C/C++ NEON lub Metal tylko dla potwierdzonych wąskich gardeł.
+- **Środowisko:** `.venv/` (lokalne, z pakietami systemowymi) + `pytest`, `ruff`, `mujoco`; uruchamiać przez `.venv/bin/python` i `.venv/bin/pytest`.
+- **Struktura repo:** `pyproject.toml`, `src/{models,learning,data,sim,kernels,eval,profile}`, `tests/`, `scripts/`, `deploy/`, `to_human/`. `src/eval/` jest ZAMROŻONY (sumy w `src/eval/FROZEN.sha256`, pilnuje ich test). Stary kod z `experiments/` → `legacy/` po zakończeniu biegów, które go używają.
+- **Cztery role na iterację:** (1) Research Architect — hipoteza, równania, literatura; (2) Data & Simulation Engineer — deterministyczne dane/symulator, zero wycieku i ukrytych przywilejów obserwacji; (3) Systems Engineer — kod w `src/`, testy w `tests/`, `pytest` PRZED pilotem; (4) Red-Team Auditor — przed każdym `POTWIERDZONE` szuka: fałszywej prawdy referencyjnej, oszustwa w normalizacji metryk, liczb niezgodnych z surowymi logami, martwego kodu ewaluacji, ukrytego kosztu enkodera/nauczyciela, niestabilności na innym ziarnie (≥ 3 seedy dla kluczowych twierdzeń).
+- **Zatrzask w gicie:** protokół testu commitowany jako `research(protocol): ...` przed pomiarem; KEEP = commit zmian w `src/`, DISCARD = cofnięcie zmian w `src/` z zachowaniem logów wiedzy.
+- **Limit biegu:** 3–10 min na szybki pilot.
+- **Eskalacja:** jeśli potwierdzony lokalnie kierunek przekracza M1 Max — pakiet w `deploy/` (skrypt, wymagania, komenda, koszt w USD i GPU-godzinach), 2-minutowy smoke test lokalnie, notatka w `to_human/SCALING_ESCALATION.md`, i praca idzie dalej na osiach lokalnych.
+- **Format iteracji v2:**
+```text
+Iteracja: [N] | Domena: [LLM | Robotyka | Wspólna zasada] | Sprzęt: [M1 Max MLX/MPS/CPU | Cloud Prep]
+Oś przełomu & Mechanizm:
+Kotwica problemu & Odrzucone ukryte założenie:
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość):
+Artefakty Inżynieryjne & Testy (Full Dev): [pliki w src/, wynik pytest, wynik profilera]
+Dowód / Literatura / Kod [etykiety]:
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+Werdykt: POTWIERDZONE | ODRZUCONE | NIEROZSTRZYGNIĘTE  (Decyzja pętli: KEEP/DISCARD lub PROCEED/CAUTION/ABANDON)
+Następne pytanie:
+```

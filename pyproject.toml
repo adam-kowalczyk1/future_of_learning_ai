@@ -1,0 +1,24 @@
+[project]
+name = "future-of-learning-ai"
+version = "0.2.0"
+description = "Pętla badawcza: trening od zera modeli językowych i sterowania robotów przy ułamku obliczeń, energii i danych"
+requires-python = ">=3.11"
+dependencies = ["torch>=2.2", "numpy>=1.26"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+sim = ["mujoco>=3.2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["slow: testy integracyjne (sekundy do minut); uruchamiane przez: pytest -m slow"]
+addopts = "-q -m 'not slow'"
+
+[tool.ruff]
+line-length = 150
+target-version = "py311"
+extend-exclude = ["experiments", "legacy"]
+
+[tool.ruff.lint]
+ignore = ["E701", "E702", "E741", "B023", "SIM115", "PLW1510", "RUF007"]  # B023: lambdy w pętlach są wywoływane od razu

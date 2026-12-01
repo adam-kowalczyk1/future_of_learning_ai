@@ -1,0 +1,44 @@
+"""Pętla treningu bajtowego LM: budżet kroków, rozgrzewka + kosinus po krokach, osobny mnożnik lr dla pnia
+(wszystko poza tablicami n-gramów). Zwraca krzywą (krok, tokeny, FLOPs, czas, val bpb)."""
+import math
+import time
+
+import torch
+import torch.nn.functional as F
+
+from src.data.corpus import Corpus, windows
+from src.eval.lm_eval import val_bpb
+from src.models.lm import ByteLM, cost
+
+
+def train_lm(model: ByteLM, corpus: Corpus, steps=2000, lr=2e-3, bs=64, eval_every=250, trunk_lr_mult=1.0, name="", log=print):
+    dev, ctx = corpus.full.device, model.cfg.ctx
+    ng_params = list(model.ng.parameters())
+    trunk = [p for p in model.parameters() if all(p is not q for q in ng_params)]
+    groups = [{"params": trunk, "mult": trunk_lr_mult}] + ([{"params": ng_params, "mult": 1.0}] if ng_params else [])
+    opt = torch.optim.AdamW(groups, lr=lr, betas=(0.9, 0.95), weight_decay=0.0)
+    flops_tok = cost(model)["flops_train_tok"]
+    t_train, step, curve = 0.0, 0, []
+    while True:
+        if step % eval_every == 0 or step >= steps:
+            bpb = val_bpb(model, corpus)
+            tok = step * bs * ctx
+            curve.append({"step": step, "tokens": tok, "train_flops": tok * flops_tok, "t_train_s": round(t_train, 1), "val_bpb": round(bpb, 4)})
+            log(f"{name} step {step} tok {tok/1e6:.1f}M t {t_train:.0f}s val_bpb {bpb:.4f}")
+            if step >= steps:
+                return curve
+        t0 = time.perf_counter()
+        cur = lr * min(1.0, (step + 1) / 100) * (0.1 + 0.45 * (1 + math.cos(math.pi * step / steps)))
+        for gp in opt.param_groups:
+            gp["lr"] = cur * gp["mult"]
+        x, y, ng = windows(corpus, 0, torch.randint(0, corpus.split - ctx - 1, (bs,), device=dev), ctx)
+        loss = F.cross_entropy(model(x, ng).view(-1, 256), y.reshape(-1))
+        if not torch.isfinite(loss):
+            raise FloatingPointError(f"{name}: strata nieskończona w kroku {step}")
+        opt.zero_grad(set_to_none=True)
+        loss.backward()
+        opt.step()
+        if dev.type == "mps":
+            torch.mps.synchronize()
+        step += 1
+        t_train += time.perf_counter() - t0

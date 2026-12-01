@@ -1,0 +1,123 @@
+"""Model świata + trening polityki w wyobraźni dla ramienia z opóźnieniem aktuacji.
+
+Model: MLP (stan, okno `hist` ostatnich akcji, akcja) -> Δstan, uczony na rzeczywistych epizodach.
+Polityka: MLP (stan, cel, okno akcji) -> moment, trenowana gradientem przez zamrożony model (horyzont 0,6 s).
+Procedura: 5 rund po 10 epizodów (runda 0: eksploracja PD o losowych wzmocnieniach + szum).
+"""
+import copy
+import time
+
+import torch
+import torch.nn.functional as F
+from torch import nn
+
+from src.eval.controls import pid
+from src.sim.arm import HI, LO, Arm, tasks
+
+
+def mlp(i, h, o):
+    return nn.Sequential(nn.Linear(i, h), nn.SiLU(), nn.Linear(h, h), nn.SiLU(), nn.Linear(h, o))
+
+
+def feat_m(q, dq, buf, u, umax):
+    return torch.cat([torch.sin(q), torch.cos(q), dq / 5, buf / umax, u / umax], 1)
+
+
+def feat_p(q, dq, qt, buf, umax):
+    return torch.cat([torch.sin(q), torch.cos(q), dq / 5, torch.sin(qt), torch.cos(qt), qt - q, buf / umax], 1)
+
+
+def policy_ctrl(pi, umax):
+    def ctrl(q, dq, qt, buf):
+        with torch.no_grad():
+            return umax * torch.tanh(pi(feat_p(q, dq, qt, buf, umax)))
+
+    return ctrl
+
+
+def to_data(rec, D=None):
+    qo, dqo, buf, u = (torch.stack([r[i] for r in rec]) for i in range(4))  # (T, n, ·)
+    new = {"q": qo[:-1], "dq": dqo[:-1], "buf": buf[:-1], "u": u[:-1], "y": torch.cat([qo[1:] - qo[:-1], dqo[1:] - dqo[:-1]], 2)}
+    new = {k: v.reshape(-1, v.shape[-1]) for k, v in new.items()}
+    return new if D is None else {k: torch.cat([D[k], new[k]]) for k in new}
+
+
+def fit_model(model, D, gen, umax, steps=1500, B=512):
+    ostd = D["y"].std(0) + 1e-6
+    opt = torch.optim.Adam(model.parameters(), 1e-3)
+    for _ in range(steps):
+        i = torch.randint(0, len(D["q"]), (B,), generator=gen)
+        loss = F.mse_loss(model(feat_m(D["q"][i], D["dq"][i], D["buf"][i], D["u"][i], umax)), D["y"][i] / ostd)
+        opt.zero_grad()
+        loss.backward()
+        opt.step()
+    return ostd, loss.item()
+
+
+def train_policy(pi, model, ostd, D, gen, umax, steps=600, B=256, H=60):
+    opt = torch.optim.Adam(pi.parameters(), 1e-3)
+    for p in model.parameters():
+        p.requires_grad_(False)
+    for _ in range(steps):
+        i = torch.randint(0, len(D["q"]), (B,), generator=gen)
+        q, dq, buf = D["q"][i], D["dq"][i], D["buf"][i]
+        qt = LO + (HI - LO) * torch.rand(B, 2, generator=gen)
+        hold = torch.rand(B, generator=gen) < 0.3  # 30% startów: cel tuż obok, żeby uczyć utrzymywania pozycji
+        qt = torch.where(hold[:, None], q + 0.05 * torch.randn(B, 2, generator=gen), qt)
+        loss, up = 0.0, buf[:, -2:]
+        for _ in range(H):
+            u = umax * torch.tanh(pi(feat_p(q, dq, qt, buf, umax)))
+            d = model(feat_m(q, dq, buf, u, umax)) * ostd
+            q, dq = q + d[:, :2], (dq + d[:, 2:]).clamp(-20, 20)
+            buf = torch.cat([buf[:, 2:], u], 1)
+            loss = loss + F.smooth_l1_loss(q, qt, beta=0.05) + 1e-3 * (u / umax).pow(2).mean() + 1e-2 * ((u - up) / umax).pow(2).mean()
+            up = u
+        opt.zero_grad()
+        (loss / H).backward()
+        nn.utils.clip_grad_norm_(pi.parameters(), 1.0)
+        opt.step()
+    for p in model.parameters():
+        p.requires_grad_(True)
+
+
+def macs(hist):
+    """Mnożenia z dodawaniem na krok: (polityka, model)."""
+    return (12 + 2 * hist) * 64 + 64 * 64 + 64 * 2, (8 + 2 * hist) * 128 + 128 * 128 + 128 * 4
+
+
+def train_wm(arm: Arm, seed, hist=None, rounds=5, eps=10, on_round=None):
+    """Zwraca słownik: model, pi, D, gen, hist, t_fit. on_round(runda, pi) wywoływane po każdej rundzie."""
+    hist, umax = hist or arm.p.delay, arm.p.umax
+    gen = torch.Generator().manual_seed(seed)
+    torch.manual_seed(seed)
+    model, pi = mlp(8 + 2 * hist, 128, 4), mlp(12 + 2 * hist, 64, 2)
+    D, t_fit = None, 0.0
+    for rnd in range(rounds):
+        q0, qt = tasks(eps, gen)
+        if rnd == 0:  # eksploracja: PD o losowych wzmocnieniach + szum
+            Kx = torch.cat([1 + 7 * torch.rand(eps, 2, generator=gen), torch.zeros(eps, 2), 0.05 + 0.25 * torch.rand(eps, 2, generator=gen)], 1)
+            _, _, rec = arm.rollout(pid(Kx, arm), q0, qt, gen, hist=hist, noise=0.15)
+        else:
+            _, _, rec = arm.rollout(policy_ctrl(pi, umax), q0, qt, gen, hist=hist, noise=0.05)
+        D = to_data(rec, D)
+        t0 = time.time()
+        ostd, mloss = fit_model(model, D, gen, umax)
+        train_policy(pi, model, ostd, D, gen, umax)
+        t_fit += time.time() - t0
+        if on_round:
+            on_round(rnd, pi, mloss)
+    return {"model": model, "pi": pi, "D": D, "gen": gen, "hist": hist, "t_fit": round(t_fit, 1)}
+
+
+def adapt(arm_new: Arm, wm, episodes=10):
+    """Adaptacja do zmienionego obiektu: `episodes` epizodów bieżącą polityką, dotrenowanie kopii modelu i polityki.
+    Nowe dane ważone 4:1 względem starych w dopasowaniu modelu; starty wyobraźni tylko z nowego obiektu."""
+    umax, gen, hist = arm_new.p.umax, wm["gen"], wm["hist"]
+    model, pi = copy.deepcopy(wm["model"]), copy.deepcopy(wm["pi"])
+    q0, qt = tasks(episodes, gen)
+    _, _, rec = arm_new.rollout(policy_ctrl(pi, umax), q0, qt, gen, hist=hist, noise=0.05)
+    Dn = to_data(rec)
+    Dmix = {k: torch.cat([Dn[k]] * 4 + [wm["D"][k]]) for k in Dn}
+    ostd, _ = fit_model(model, Dmix, gen, umax)
+    train_policy(pi, model, ostd, Dn, gen, umax)
+    return pi
