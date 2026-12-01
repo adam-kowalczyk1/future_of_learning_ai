@@ -86,3 +86,6 @@ e8_fp240_s0 step 1000 tok 8.2M t 131s val_bpb 2.1954
 e8_fp240_s0 step 1250 tok 10.2M t 159s val_bpb 2.1156
 e8_fp240_s0 step 1500 tok 12.3M t 187s val_bpb 2.0521
 e8_fp240_s0 step 1750 tok 14.3M t 216s val_bpb 2.0156
+e8_fp240_s0 step 2000 tok 16.4M t 251s val_bpb 1.9924
+e8_fp240_s0 okna nowe (5507): val_bpb 2.0736 | wszystkie 1.9924
+WYNIK {"name": "e8_fp240_s0", "mbytes": 5.841, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.9924, "profile": {"wall_s": 306.1, "peak_rss_gib": 3.32, "mps_driver_gib": 2.42, "within_limit": true}}

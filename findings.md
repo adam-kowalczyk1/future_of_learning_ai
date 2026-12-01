@@ -478,6 +478,62 @@ Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP / PROCEED WITH CAUTION — brak pra
 Następne pytanie: czy wynik utrzymuje się w niezależnym silniku fizyki (MuJoCo)? → Iteracja 12.
 ```
 
+```text
+Iteracja: 13 | Domena: LLM | Sprzęt: M1 Max MPS (src/, scripts/lm.py)
+Oś przełomu & Mechanizm: ten sam mechanizm co w Iteracji 6 (haszowane tablice n-gramów 4×2^16 dodawane do wejścia
+  małego Transformera), na standardowym korpusie enwik8 (100 MB Wikipedii) zamiast stron man.
+Kotwica problemu & Odrzucone ukryte założenie: że zysk z Iteracji 6 to własność powtarzalnego korpusu stron man.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): wszystkie biegi 2000 kroków = 16,4 M tokenów
+  (ok. 17% jednego przejścia), FLOPs treningu 5,56×10^13 (fp240: 3,02×10^14) [VERIFIED, logs/e8_*.json]:
+      model                              pamięć     val bpb (3 seedy)            na oknach nowych (5507 z 6400)
+      fp96                               1,0 MB     2,4651 / 2,4587 / 2,4385     2,5491 / 2,5429 / 2,5231
+      fp96 + tablice                     51,3 MB    2,0021 / 2,0042 / 2,0013     2,0813 / 2,0840 / 2,0813
+      fp96 + tablice, 4 bity             14,1 MB    2,0028 / 2,0052 / 2,0021
+      kontrola: indeksy przesunięte      51,3 MB    2,4783                       2,5625
+      fp240 (5,43× FLOPs)                5,84 MB    1,9924                       2,0736
+  Zysk tablic: 0,4516 bpb na wszystkich oknach, 0,4562 na nowych (101%); zamknięte 97,8% luki fp96 → fp240.
+  Pamięć pracy: 4,0 GiB procesu + 3,4 GiB MPS (limit 24 GiB) [VERIFIED].
+Artefakty Inżynieryjne & Testy (Full Dev): src/eval/lm_novel.py (metryka okien nowych, tests/test_lm_novel.py),
+  scripts/run_iter13.sh; 32 testy szybkie przechodzą. enwik8: data/dl_enwik8/, sha256 2b49720ec4d78c3c….
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 3df233f [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H13a (pełna separacja 3 vs 3 seedy): 2,0042 < 2,4385 → TAK.
+  H13b (kontrola przesuniętych indeksów < 20% zysku): −5,4% zysku (lekko gorzej niż baseline) → TAK.
+  H13c (zysk na oknach nowych ≥ 50% zysku ogólnego): 101% → TAK.
+  Audyt: liczby policzone z plików JSON; testy wycieku jak w Iteracji 11; 3 seedy.
+  Protokół NIE jest standardowym enwik8 (95/5 zamiast 90/5/5, kontekst 128 B, 17% przejścia), więc 2,00 bpb
+  nie wolno porównywać z wynikami z literatury.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP / PROCEED)
+  Na dwóch korpusach tablice n-gramów zamykają ~98% luki do modelu o 5,4× większych obliczeniach treningu,
+  przy 14× większej pamięci (4 bity). Otwarte: wynik dotyczy wczesnej fazy uczenia i modelu 0,5 M parametrów.
+Następne pytanie: czy zysk utrzymuje się przy dłuższym treningu (2,5× i więcej) i przy większym modelu?
+```
+
+## 1b. Pętla Zewnętrzna nr 2 (po Iteracjach 6–14) — 2026-12-01 21:35
+
+**Co dało realny zysk, a co było iluzją**
+
+| Mechanizm | Stan dowodów | Zysk | Koszt / granica |
+|---|---|---|---|
+| Robotyka: model świata + polityka w wyobraźni | POTWIERDZONE pięć razy: świeże seedy (2b), 7 zaburzeń (5), okno historii (7), nieidealności serwa (9), MuJoCo (12) | J 0,102 wobec 0,136–0,139 dla najlepszego znanego PID; 10–50 epizodów | tylko symulacja, jedno zadanie, 2 stopnie swobody, stan z propriocepcji |
+| Robotyka: PID strojony w modelu świata (14) | POTWIERDZONE, 5 seedów | 50 epizodów daje PID jak z 55 000 epizodów (0,142 vs 0,139) | jakość ograniczona klasą PID |
+| LLM: haszowane tablice n-gramów (6, 11, 13) | POTWIERDZONE na dwóch korpusach, 3 seedy, audyt powtórzeń | 0,38–0,45 bpb przy równych FLOPs i tokenach; ~98% luki do modelu o 5,4× większych FLOPs | pamięć ×14 (4 bity); tylko wczesna faza uczenia i mały model; mechanizm znany z literatury |
+| LLM: kwantyzacja tablic (8) | 4 bity potwierdzone, „reinwestycja” nierozstrzygnięta | pamięć tablic −72% bez straty | 1 bit traci 25% zysku |
+| LLM: tablice + wolny pień w uczeniu ciągłym (10) | ODRZUCONE | — | zapominanie +0,35 bpb, jak bez tablic |
+| LLM: wagi ternarne przy równych bitach (1) | NIEROZSTRZYGNIĘTE | tokeny ×5,4 mniej | FLOPs treningu ×2,2 więcej |
+| LLM: samo zliczanie (3, 4) | ODRZUCONE | operacje treningu −4 rzędy | pamięć +2 rzędy, jakość niższa |
+
+**Wzorzec `[INFERRED]`:** oba potwierdzone mechanizmy robią to samo — zastępują drogie, ogólne uczenie tanią, ustrukturyzowaną pamięcią tego, co w zadaniu lokalne i powtarzalne: model dynamiki obiektu zamiast tysięcy epizodów prób, wiersz tablicy dla krótkiego kontekstu zamiast szerokości sieci. W obu przypadkach kontrola negatywna (PID bez modelu; przesunięte indeksy) pokazuje, że zysk pochodzi ze struktury, nie z liczby parametrów. I w obu granica jest ta sama: mechanizm pomaga tam, gdzie lokalna struktura wystarcza, a nie zastępuje reszty (polityka neuronowa nadal bije PID; tablice nie chronią przed zapominaniem).
+
+**Korekty po audytach:** (1) walidacja stron man zawierała 31% okien z powtórzeniami — wynik LLM przetrwał, ewaluator rozszerzony; (2) „PID-oracle” nie jest optimum klasy PID (znaleziono lepszy: 0,1364); (3) kryterium H2a z Iteracji 2 było wadliwe — naprawione replikacją.
+
+**Operator: Structural Bisociation (stronicowanie pamięci).** Porażka Iteracji 10 pochodzi z dzielenia tych samych wierszy przez dwie domeny. Przeniesienie zasady z systemów operacyjnych: każda domena dostaje własną stronę tablic, pień jest zamrożony → zapominanie zero z konstrukcji; pytanie testowe to zdolność uczenia się nowej domeny samą tablicą (Iteracja 15, w toku).
+
+**Kierunek: DEEPEN na obu osiach, nie CONCLUDE.**
+- LLM: (a) czy zysk tablic utrzymuje się przy dłuższym treningu i większym modelu na enwik8 — od tego zależy, czy jest co eskalować; (b) rzadkie aktualizacje tablic, bo zmierzone wąskie gardło to gęsty optymalizator (krok 1,4–1,5× wolniejszy).
+- Robotyka: więcej stopni swobody na modelu prawdziwego ramienia (SO-101 w MuJoCo) — najsłabszy punkt dowodów to jedno zadanie o 2 stopniach swobody.
+- Eskalacja: nadal nic nie wymaga większego GPU (największy bieg: 7,4 GiB).
+
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
 ### 2.1 LLM od zera: algorytmika i dane — `llm_algorytmika_dane.md`
