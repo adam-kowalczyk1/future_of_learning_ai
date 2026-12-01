@@ -1,6 +1,6 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: INNER
-ostatni_zapis: "2026-12-01T20:45+01:00"
+ostatni_zapis: "2026-12-01T20:57+01:00"
 iteracje_zakonczone:
   1: "NIEROZSTRZYGNIĘTE — ternary przy równych bitach: 1,7729 vs 2,0366 (równe tokeny, TAK), vs 1,6580 (równe FLOPs treningu, NIE)"
   2: "NIEROZSTRZYGNIĘTE — model świata 0,1026 vs PID-oracle 0,1391; kryterium H2a wadliwe"
@@ -9,21 +9,25 @@ iteracje_zakonczone:
   4: "ODRZUCONE — dokładne liczniki: 1,7362 przy 232 MB; 5,31 przy 0,64 MB; najlepszy Transformer 1,6580"
   5: "POTWIERDZONE — OOD: WM lepszy od PID-oracle na 7/7 zaburzeń; adaptacja przy 80 ms pogarsza (0,1817 → 0,2142)"
   7: "POTWIERDZONE — okno historii 10: adaptacja przy 80 ms 0,1835 → 0,1382 (okno 5: pogorszenie do 0,2142); nominalny 0,1020"
+  9: "POTWIERDZONE — nieidealności serwa: WM 0,1112–0,1137 vs PID-oracle 0,1471 i PID-50 0,171–0,337 (5 seedów)"
+  11: "POTWIERDZONE — audyt Red-Team Iteracji 6: 30,9% okien z powtórzeniem; zysk na oknach nowych 84,9% zysku ogólnego; 3 seedy z pełną separacją (2,0445 vs 1,6640)"
   8: "NIEROZSTRZYGNIĘTE — kwantyzacja tablic po treningu: 4 bity = 1,6637 przy 14,1 MB (99,97% zysku); 2^18 @ 2 bit lepsze tylko o 0,011"
   6: "POTWIERDZONE — tablice n-gramów 4×2^16: 1,6663 vs fp96 2,0366 przy równych FLOPs; kontrola przesuniętych indeksów 2,0539; 2^12 wierszy: 1,8025; koszt: pamięć 51,3 MB"
 petla_zewnetrzna_1: "zrobiona 20:10 (findings.md sekcja 1a): operator Problem Reformulation, kierunek DEEPEN na dwóch osiach"
 iteracje_w_toku:
-  9: "Robotyka, nieidealności serwa (kod legacy: experiments/arm_wm.py --servo 1 --hist 10 --seed0 20 --seeds 5 → logs/iter09_servo.json). Kontrole: PID-oracle 0,1471; PD+komp. 0,1292; PID-50 0,171–0,337. WM dotąd: 0,1128; 0,1137. Kryteria C1, C2 w PREREG."
-  10: "LLM, uczenie ciągłe A→B (kod legacy: bash experiments/run_iter10.sh → logs/iter10_run.log, logs/clB_*.json). Dotąd fp_uni_s0: bpb_A 2,0409 → 2,4189, bpb_B 1,9508. Kryteria H10a, H10b w PREREG."
-  11: "Audyt Red-Team Iteracji 6. A1 UTRZYMANE: 30,9% okien z powtórzeniem 32 B; zysk na oknach nowych 0,3203 = 84,9% zysku ogólnego. A2 w toku: logs/iter11_run.log (fp96_s2, ng16_s2 nowym kodem scripts/lm.py). Po A2 uzupełnić werdykt w findings.md (wpis Iteracji 11) i results.tsv."
+  10: "LLM, uczenie ciągłe A→B (kod legacy: bash experiments/run_iter10.sh → logs/iter10_run.log, logs/clB_*.json). Seed 0: zapominanie F: fp_uni +0,378 (B 1,951); fp_low +0,308 (B 2,164); ng_uni +0,384 (B 1,728); ng_slowtrunk +0,354 (B 1,817) → H10a dla seeda 0 NIE (0,354 nie jest < 0,189). Seed 1 w toku. Kryteria H10a, H10b w PREREG."
+  12: "Robotyka, replikacja w MuJoCo: .venv/bin/python scripts/arm.py --mode wm --sim mujoco --hist 10 --seed0 30 --seeds 5 → logs/iter12_mujoco.json. Kontrole w MuJoCo: PID-oracle 0,1380; PD+komp. 0,1117; PID-50 0,1945–0,2701. WM seed 30: 0,1029. Kryteria C1, C2 w PREREG."
+  13: "LLM, replikacja tablic n-gramów na enwik8: bash scripts/run_iter13.sh → logs/iter13_run.log, logs/e8_*.json (startuje po zakończeniu Iteracji 10). Kryteria H13a–c w PREREG. enwik8 w data/dl_enwik8/ (pobrany 20:53 za zgodą użytkownika)."
 protokol: "v2 od 20:30 (PROTOCOL.md, sekcja Aktualizacja v2): src/ + tests/ + scripts/, .venv z pytest/ruff/mujoco, src/eval zamrożony, format iteracji z polami Sprzęt i Artefakty, commity protokołu jako research(protocol): ..., ≥3 seedy dla kluczowych twierdzeń. Uruchamiać: .venv/bin/python scripts/lm.py | scripts/arm.py; testy: .venv/bin/pytest (szybkie) i .venv/bin/pytest -m slow."
 do_zrobienia_po_biegach_legacy: "gdy skończą się Iteracje 9 i 10: git mv experiments legacy (PREREG.md przenieść do katalogu głównego jako PREREG.md); od tej pory tylko scripts/"
 nastepny_krok: "Po 9, 10, 11 (wpisy w formacie v2): wpisy do findings.md + results.tsv (+ DEAD_ENDS przy ODRZUCONE), potem kolejne z IDEAS_QUEUE.md (replikacja robotyki w MuJoCo; PID strojony w wyobraźni; dotrenowanie tablic 2-bit; od Iteracji 12 każdy wynik LLM także na oknach nowych). Następna Pętla Zewnętrzna po Iteracji 9 albo po 3 odrzuceniach z rzędu."
 najlepszy_wynik: "Robotyka (symulacja): polityka z modelu świata J = 0,102 po 50 epizodach wobec PID-oracle 0,139, potwierdzone na 8 seedach i 7 zaburzeniach. LLM: fp96 + haszowane osadzenia n-gramów = 1,666 bpb przy FLOPs i tokenach fp96 (2,037); to samo bpb bez tablic wymaga 5,43× więcej FLOPs; koszt 51 MB pamięci."
 odrzucone_z_rzedu: 0
-iteracje_od_petli_zewnetrznej: 3
+iteracje_od_petli_zewnetrznej: 5  # Pętla Zewnętrzna nr 2 należna po zakończeniu Iteracji 10, 12, 13
 literatura: "raport gotowy i wysłany: reports/Oszczędny trening modeli od zera.md; notatki w research_notes/"
 zasady_lokalne:
+  - "użytkownik 2026-12-01 20:52: »Możesz pobrać jak chcesz pobieraj co chcesz« — dane i zależności pobierać bez pytania, do osobnych katalogów, potem raportować"
+  - "na maszynie działa obcy proces użytkownika z innego projektu (hardware/real_arm/...) — nie dotykać; własne procesy zabijać tylko po PID, nigdy wzorcem"
   - "git: repo tylko w tym katalogu; przed git reset sprawdzić git rev-parse --show-toplevel"
   - "zsh nie dzieli zmiennych na słowa — serie biegów uruchamiać przez skrypt bash albo funkcję"
   - "czasy ścienne z biegów równoległych są zawyżone; czyste pomiary kroków: fp96 16,3 it/s, fp240 9,8 it/s, tern240 5,1 it/s (MPS, batch 64, ctx 128)"
