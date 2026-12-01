@@ -842,6 +842,41 @@ Pomiary w starszych wpisach są prawdziwe, ale część porównań używała nie
 
 **Zasada na przyszłość:** żadnego `POTWIERDZONE`, dopóki punkt odniesienia nie jest nastrojony do optimum leżącego wewnątrz siatki (lr; wzmocnienia regulatora).
 
+```text
+Iteracja: 23 | Domena: Robotyka (tylko symulacja) | Sprzęt: M1 Max CPU (własny symulator, src/)
+Oś przełomu & Mechanizm: regulator pośredni zamiast sieci — PD o stałych wzmocnieniach + stały człon wyprzedzający
+  równy momentowi grawitacji w celu, wyciągnięty z NAUCZONEGO modelu świata (krok Newtona na modelu, raz na epizod);
+  wzmocnienia strojone siatką 7×7×6×6 w całości w modelu. Zero prawdziwych epizodów ponad 50 użytych do modelu.
+Kotwica problemu & Odrzucone ukryte założenie: że do wykorzystania modelu świata potrzebna jest polityka neuronowa.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość):
+  - Wnioskowanie: ok. 12 działań na krok + jednorazowo kilka ewaluacji modelu na epizod, wobec 6272 MAC na krok polityki.
+  - Dane: te same 50 epizodów co polityka. Bieg 1233 s CPU, szczyt 1,06 GiB.
+  - Jakość J [rad], seedy 50–54 [VERIFIED, logs/iter23_pdff.json]:
+      polityka neuronowa:                         0,1016 / 0,1016 / 0,1022 / 0,1025 / 0,1019  (średnia 0,1020)
+      PD + kompensacja z nauczonego modelu:       0,1083 / 0,1091 / 0,1078 / 0,1077 / 0,1079  (średnia 0,1082;
+                                                  błąd końcowy 0,0008–0,0017)
+      PD strojony w modelu, bez kompensacji:      0,1355 (wszystkie seedy wybrały te same wzmocnienia)
+      odniesienia z prawdziwym modelem (audyt 22): najlepszy PD 0,1308; najlepszy PD + kompensacja 0,1037
+      PID-50: 0,185–0,229
+  - Nauczona kompensacja grawitacji myli się średnio o 0,003–0,006 N·m przy grawitacji do 0,52 N·m (ok. 1%).
+Artefakty Inżynieryjne & Testy (Full Dev): learned_gravity_ff i grid_tune_pd w src/learning/world_model.py; test na
+  modelu afinicznym (u* = −B⁻¹a) w tests/test_world_model.py; scripts/arm.py --mode pdff; 44 testy szybkie.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 23645c4 [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  S1 (≤ 1,05 × najlepszy klasyczny z prawdziwym modelem = 0,1089): 0,1082 → TAK.
+  S2 (≤ polityka + 0,003 = 0,1050): 0,1082 → NIE; polityka jest lepsza o 5,7%.
+  Audyt: optimum siatki wewnątrz we wszystkich biegach; siatka jest zgrubna (wybrane Kp = 4; 4, Kd = 0,2; 0,2 przy
+  optimum z audytu ok. 4,1; 3,1; 0,30; 0,17), więc część z 4% straty do 0,1037 to rozdzielczość siatki, niesprawdzone.
+  Model źle przewiduje J samego PD bez kompensacji (0,090 w modelu wobec 0,1355 naprawdę) — poza rozkładem danych
+  zbieranych przez politykę — ale wybrane wzmocnienia i tak są blisko najlepszych (0,1355 vs 0,1308).
+Werdykt: NIEROZSTRZYGNIĘTE  (Decyzja pętli: KEEP obu form; rekomendacja wg kryterium prostoty: regulator pośredni
+  tam, gdzie liczy się prostota i czytelność, polityka tam, gdzie liczy się ostatnie 6% jakości)
+  Wniosek [INFERRED]: prawie cały zysk robotyki pochodzi z modelu świata nauczonego na 50 epizodach. Z tego samego
+  modelu prosty regulator dochodzi do 0,108 (PID-50: 0,19–0,23; najlepszy PD bez modelu: 0,131), a sieć dokłada 6%.
+Następne pytanie: (oś robotyki na ramieniu 2-członowym wyczerpana) czy identyfikacja + prosty regulator działa
+  równie dobrze przy 6 stawach sterowanych momentem, gdzie polityka tylko dorównała PD?
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

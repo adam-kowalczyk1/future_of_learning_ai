@@ -17,3 +17,16 @@ PID-oracle (0.1391, 0.0242)  PD+komp.-oracle (0.1115, 0.0088)  PID-50 [(0.1846, 
   WM seed 53 po 10 epizodach: J=0.108 J_konc=0.0078
   WM seed 53 po 20 epizodach: J=0.1028 J_konc=0.0025
   WM seed 53 po 30 epizodach: J=0.102 J_konc=0.0018
+  WM seed 53 po 40 epizodach: J=0.1024 J_konc=0.0021
+  WM seed 53 po 50 epizodach: J=0.1025 J_konc=0.0023
+  WM seed 54 po 10 epizodach: J=0.1076 J_konc=0.0073
+  WM seed 54 po 20 epizodach: J=0.1037 J_konc=0.0036
+  WM seed 54 po 30 epizodach: J=0.1041 J_konc=0.0039
+  WM seed 54 po 40 epizodach: J=0.1022 J_konc=0.0019
+  WM seed 54 po 50 epizodach: J=0.1019 J_konc=0.0018
+PD-W-MODELU {"seed": 50, "J": [0.1355, 0.0331], "J_w_modelu": 0.0912, "krawedz": false, "K": [7.0, 4.0, 0.0, 0.0, 0.4, 0.2]} | PD+FF-W-MODELU {"seed": 50, "J": [0.1083, 0.0017], "J_w_modelu": 0.0609, "krawedz": false, "K": [4.0, 4.0, 0.0, 0.0, 0.2, 0.2], "blad_ff_Nm": 0.0063}
+PD-W-MODELU {"seed": 51, "J": [0.1355, 0.0331], "J_w_modelu": 0.0904, "krawedz": false, "K": [7.0, 4.0, 0.0, 0.0, 0.4, 0.2]} | PD+FF-W-MODELU {"seed": 51, "J": [0.1091, 0.0013], "J_w_modelu": 0.0595, "krawedz": false, "K": [2.0, 4.0, 0.0, 0.0, 0.1, 0.2], "blad_ff_Nm": 0.0032}
+PD-W-MODELU {"seed": 52, "J": [0.1355, 0.0331], "J_w_modelu": 0.0902, "krawedz": false, "K": [7.0, 4.0, 0.0, 0.0, 0.4, 0.2]} | PD+FF-W-MODELU {"seed": 52, "J": [0.1078, 0.001], "J_w_modelu": 0.06, "krawedz": false, "K": [4.0, 4.0, 0.0, 0.0, 0.2, 0.2], "blad_ff_Nm": 0.004}
+PD-W-MODELU {"seed": 53, "J": [0.1355, 0.0331], "J_w_modelu": 0.0912, "krawedz": false, "K": [7.0, 4.0, 0.0, 0.0, 0.4, 0.2]} | PD+FF-W-MODELU {"seed": 53, "J": [0.1077, 0.0008], "J_w_modelu": 0.0603, "krawedz": false, "K": [4.0, 4.0, 0.0, 0.0, 0.2, 0.2], "blad_ff_Nm": 0.0028}
+PD-W-MODELU {"seed": 54, "J": [0.1355, 0.0331], "J_w_modelu": 0.0896, "krawedz": false, "K": [7.0, 4.0, 0.0, 0.0, 0.4, 0.2]} | PD+FF-W-MODELU {"seed": 54, "J": [0.1079, 0.001], "J_w_modelu": 0.0599, "krawedz": false, "K": [4.0, 4.0, 0.0, 0.0, 0.2, 0.2], "blad_ff_Nm": 0.004}
+WYNIK {"pid_oracle": [0.1391, 0.0242], "pid50": [0.1846, 0.2002, 0.1974, 0.2043, 0.2288], "wm_50ep": [0.1016, 0.1016, 0.1022, 0.1025, 0.1019], "profile": {"wall_s": 1233.2, "peak_rss_gib": 1.06, "mps_driver_gib": 0.0, "within_limit": true}}
