@@ -17,6 +17,7 @@ import torch.nn.functional as F
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.data.corpus import VAL_CTX, VAL_WINDOWS, load_corpus, windows
+from src.eval.lm_novel import chunk_hashes, rows_hash
 from src.models.lm import ByteLM, LMConfig
 
 ap = argparse.ArgumentParser()
@@ -27,25 +28,6 @@ ap.add_argument("--chunk", type=int, default=32)
 ap.add_argument("--out", default="logs/iter11_audit_duplicates.json")
 ap.add_argument("--device", default="mps")
 a = ap.parse_args()
-P = np.uint64(0x100000001B3)
-
-
-def chunk_hashes(x: np.ndarray, L: int) -> np.ndarray:
-    """h[i] = hasz bajtów x[i:i+L] (64-bit, wielomianowy)."""
-    h = np.zeros(len(x) - L + 1, dtype=np.uint64)
-    for m in range(L):
-        h = h * P + x[m : len(x) - L + 1 + m].astype(np.uint64) + np.uint64(1)
-    return h
-
-
-def rows_hash(Wc: np.ndarray) -> np.ndarray:
-    """Ten sam hasz co chunk_hashes, liczony dla każdego wiersza (fragment o długości Wc.shape[1])."""
-    h = np.zeros(len(Wc), dtype=np.uint64)
-    for m in range(Wc.shape[1]):
-        h = h * P + Wc[:, m].astype(np.uint64) + np.uint64(1)
-    return h
-
-
 C = load_corpus(a.corpus, (2, 3, 4, 6), 16, device=a.device)
 data = C.full.cpu().numpy()
 train = data[: C.split]

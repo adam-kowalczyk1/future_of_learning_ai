@@ -1,0 +1,6 @@
+PID-oracle (0.138, 0.0359)  PD+komp.-oracle (0.1117, 0.0094)  PID-50 [(0.1965, 0.0668), (0.2701, 0.1701), (0.1945, 0.097), (0.1962, 0.1008), (0.1948, 0.0929)]  (265s)
+  WM seed 30 po 10 epizodach: J=0.1128 J_konc=0.0124
+  WM seed 30 po 20 epizodach: J=0.1065 J_konc=0.0061
+  WM seed 30 po 30 epizodach: J=0.1038 J_konc=0.003
+  WM seed 30 po 40 epizodach: J=0.1025 J_konc=0.0016
+  WM seed 30 po 50 epizodach: J=0.1029 J_konc=0.0021

@@ -225,3 +225,25 @@ Kryteria:
 Audyt Red-Team (do sprawdzenia po biegu): te same zadania testowe i ziarno szumu dla wszystkich regulatorów; polityka nie dostaje żadnej obserwacji, której nie ma PID (poza własną historią akcji); liczby w findings.md zgodne z `logs/iter12_mujoco.json`.
 
 Znane ograniczenia przed startem: nadal symulacja i ta sama parametryzacja obiektu; MuJoCo zmienia integrator i model tarcia, nie zmienia zadania.
+
+## Iteracja 13 — LLM — replikacja tablic n-gramów na standardowym korpusie enwik8 (2026-12-01)
+
+Skąd: jedyny potwierdzony mechanizm LLM (Iteracja 6, utrzymany w audycie Iteracji 11) był mierzony na korpusie stron man, w którym 30,9% okien walidacyjnych powtarza tekst treningowy. Użytkownik zezwolił na pobieranie; enwik8 pobrany z mattmahoney.net/dc/enwik8.zip do `data/dl_enwik8/` (100 000 000 bajtów, sha256 `2b49720ec4d78c3c…`).
+
+Ewaluator bez zmian w logice: trening = pierwsze 95 MB, walidacja = ostatnie 5 MB, 6400 stałych okien × 128 bajtów, kontekst ucięty do okna. To NIE jest standardowy protokół enwik8 (90/5/5, długi kontekst), więc liczby nie są porównywalne z tablicami wyników z literatury; porównanie jest wewnętrzne, przy równych tokenach i FLOPs. Każdy bieg podaje też wynik na oknach nowych (`src/eval/lm_novel.py`; w próbie dymnej 5507 z 6400 okien jest nowych).
+
+Biegi (`scripts/run_iter13.sh`, wszystkie 2000 kroków = 16,4 M tokenów, ok. 17% jednego przejścia po korpusie):
+- e8_fp96_s0..2 — gęsty baseline (1,0 MB);
+- e8_ng16_s0..2 — fp96 + tablice 4×2^16 (rzędy 2, 3, 4, 6), z oceną po kwantyzacji 4-bit;
+- e8_ng16_shift_s0 — KONTROLA: indeksy przesunięte o 1 000 003 pozycje;
+- e8_fp240_s0 — odniesienie o 5,43× większych FLOPs.
+
+Kryteria:
+- H13a: każdy z 3 seedów z tablicami ma val bpb niższe niż każdy z 3 seedów fp96 (pełna separacja).
+- H13b: kontrola przesuniętych indeksów daje mniej niż 20% zysku tablic (zysk = bpb(fp96) − bpb).
+- H13c: zysk liczony na oknach nowych wynosi co najmniej 50% zysku na wszystkich oknach.
+- Werdykt: POTWIERDZONE, jeśli H13a, H13b i H13c; ODRZUCONE, jeśli H13a nie zachodzi (mechanizm nie przenosi się na enwik8); inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane dodatkowo: jaka część luki fp96 → fp240 jest zamknięta; wynik po kwantyzacji 4-bit; profil pamięci (próba dymna: 3,9 GiB procesu + 3,4 GiB MPS).
+
+Audyt Red-Team po biegu: zgodność liczb z `logs/e8_*.json`; brak wycieku (te same testy co w Iteracji 11); 3 seedy.
+Znane ograniczenia przed startem: 16,4 M tokenów to mały ułamek enwik8 — wynik dotyczy wczesnej fazy uczenia; model 0,5 M parametrów.

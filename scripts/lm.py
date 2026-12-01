@@ -14,6 +14,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.data.corpus import load_corpus
 from src.eval.lm_eval import val_bpb
+from src.eval.lm_novel import novel_mask, val_bpb_by_novelty
 from src.learning.quant import quant_rows, table_mbytes
 from src.learning.train_lm import train_lm
 from src.models.lm import ByteLM, LMConfig, cost
@@ -42,6 +43,7 @@ ap.add_argument("--eval_also", default="", help="drugi korpus: val bpb przed i p
 ap.add_argument("--load", default="")
 ap.add_argument("--save", default="")
 ap.add_argument("--trunk_lr_mult", type=float, default=1.0)
+ap.add_argument("--novel", type=int, default=1, help="1 = podaj też val bpb na oknach bez dosłownych powtórzeń z treningu")
 ap.add_argument("--device", default="mps")
 a = ap.parse_args()
 signal.alarm(a.timeout_s)
@@ -73,8 +75,11 @@ with Profile() as prof:
         print(f"{a.name} drugi korpus ({a.eval_also}): val_bpb przed {also['start']} po {also['end']}", flush=True)
     if a.save:
         torch.save(m.state_dict(), a.save)
+    by_novelty = val_bpb_by_novelty(m, C, novel_mask(C)) if a.novel else {}
+    if by_novelty:
+        print(f"{a.name} okna nowe ({by_novelty['n_novel']}): val_bpb {by_novelty['novel']} | wszystkie {by_novelty['all']}", flush=True)
 
-out = {"name": a.name, "cfg": vars(a), "model": asdict(cfg), **c, "ptq": ptq, "also": also, "steps": a.steps, "tokens": a.steps * a.bs * a.ctx,
+out = {"name": a.name, "cfg": vars(a), "model": asdict(cfg), **c, "ptq": ptq, "also": also, "by_novelty": by_novelty, "steps": a.steps, "tokens": a.steps * a.bs * a.ctx,
        "final_val_bpb": curve[-1]["val_bpb"], "curve": curve, "profile": prof.report()}
 json.dump(out, open(f"logs/{a.name}.json", "w"))
 print("WYNIK", json.dumps({k: out[k] for k in ("name", "mbytes", "steps", "tokens", "final_val_bpb", "profile")}), flush=True)
