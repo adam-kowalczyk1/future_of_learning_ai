@@ -1,18 +1,22 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: INNER
-ostatni_zapis: "2026-12-01T19:37+01:00"
+ostatni_zapis: "2026-12-01T20:10+01:00"
 iteracje_zakonczone:
-  3: "ODRZUCONE — haszowane n-gramy bez weryfikacji kontekstu: 4,27–7,31 bpb"
-  2: "NIEROZSTRZYGNIĘTE — model świata bije PID-oracle 3/3 (0,1026 vs 0,1391), ale kryterium H2a niespełnione o 0,0001; rozstrzyga replikacja 2b"
+  1: "NIEROZSTRZYGNIĘTE — ternary przy równych bitach: 1,7729 vs 2,0366 (równe tokeny, TAK), vs 1,6580 (równe FLOPs treningu, NIE)"
+  2: "NIEROZSTRZYGNIĘTE — model świata 0,1026 vs PID-oracle 0,1391; kryterium H2a wadliwe"
+  2b: "POTWIERDZONE — replikacja, 5 świeżych seedów 0,1017–0,1020; pełna separacja od PID-50"
+  3: "ODRZUCONE — haszowane n-gramy bez weryfikacji: 4,27–7,31 bpb"
+  4: "ODRZUCONE — dokładne liczniki: 1,7362 przy 232 MB; 5,31 przy 0,64 MB; najlepszy Transformer 1,6580"
+  5: "POTWIERDZONE — OOD: WM lepszy od PID-oracle na 7/7 zaburzeń; adaptacja przy 80 ms pogarsza (0,1817 → 0,2142)"
+petla_zewnetrzna_1: "zrobiona 20:10 (findings.md sekcja 1a): operator Problem Reformulation, kierunek DEEPEN na dwóch osiach"
 iteracje_w_toku:
-  1: "LLM, wagi ternarne. logs/iter01_run.log. Gotowe: fp96_s0 2,0409; fp96_s1 2,0324; tern240_s0 1,7561. Czekają: tern240_s1, fp240_s0, fp96_flops_s0. Potem werdykt wg PREREG (H1a, H1b) + experiments/energy_model.py."
-  2b: "Replikacja na seedach 10–14: logs/iter02b_run.log → logs/iter02b_arm.json. Kryteria C1 (pełna separacja od PID-50) i C2 (każdy seed < 0,1391)."
-  4: "LLM, dokładne liczniki — BIEG ZAKOŃCZONY 19:45, werdykt czeka na koniec Iteracji 1 (H4b porównuje z najlepszym Transformerem). bpb / MB: 1,7362 / 231,8 (min_count 1); 1,9077 / 86,4; 2,1884 / 35,9; 2,9395 / 8,57; 3,9777 / 2,34; 5,3105 / 0,64. H4a NIE (≤1,1 MB: 5,31 vs 2,037). Iteracja 1 dotąd: tern240 = 1,7561 / 1,7897 (H1a TAK: średnia 1,7729 < 2,0367 − 2·0,0336); czekają fp240_s0 i fp96_flops_s0."
-  5: "Robotyka OOD: logs/iter05_run.log → logs/iter05_ood.json. Kryteria H5a/H5b w PREREG."
-nastepny_krok: "Po zakończeniu 1, 2b, 4, 5: wpisy do findings.md + results.tsv, potem Pętla Zewnętrzna (synteza, operator, kierunek) i aktualizacja to_human/SUMMARY_LATEST.md"
-najlepszy_wynik: "Robotyka: polityka z modelu świata J = 0,1026 po 50 epizodach wobec PID-oracle 0,1391 (wymaga potwierdzenia 2b). LLM: tern240 1,7561 bpb przy tych samych bitach co fp96 (2,037) — wstępnie, 1 seed."
+  6: "LLM, haszowane osadzenia n-gramów. bash experiments/run_iter06.sh > logs/iter06_run.log (5 biegów: fp96_chk_s0, ng16_s0, ng16_s1, ng12_s0, ng16_shift_s0). Kryteria H6a–c w PREREG. fp96_chk musi dać 2,0409 (krok 750 zgodny: 2,4571)."
+  7: "Robotyka, okno historii 10. python3 experiments/arm_ood.py --hist 10 --out logs/iter07_ood_hist10.json > logs/iter07_run.log. Kryteria H7a (nominalny ≤ 0,1076), H7b (adaptacja przy 80 ms poprawia każdy seed i średnia < 0,1817)."
+nastepny_krok: "Po 6 i 7: wpisy do findings.md + results.tsv (+ DEAD_ENDS przy ODRZUCONE), potem kolejne z IDEAS_QUEUE.md (0b realizm serw: luz i strefa martwa; 0c PID strojony w wyobraźni; 0d tablice niskobitowe). Następna Pętla Zewnętrzna po Iteracji 9 albo po 3 odrzuceniach z rzędu."
+najlepszy_wynik: "Robotyka (symulacja): polityka z modelu świata J = 0,102 po 50 epizodach wobec PID-oracle 0,139, potwierdzone na 8 seedach i 7 zaburzeniach. LLM: brak czystego zysku; punkt Pareto to wąski FP16 trenowany dłużej (1,658 bpb, 1 MB)."
 odrzucone_z_rzedu: 0
-literatura: "4 wątki zakończone → research_notes/Oszczędny trening modeli od zera/; raport końcowy pisany w tle → reports/Oszczędny trening modeli od zera.md (po zakończeniu wysłać człowiekowi i streścić w 3–5 zdaniach)"
+iteracje_od_petli_zewnetrznej: 0
+literatura: "raport gotowy i wysłany: reports/Oszczędny trening modeli od zera.md; notatki w research_notes/"
 zasady_lokalne:
   - "git: repo tylko w tym katalogu; przed git reset sprawdzić git rev-parse --show-toplevel"
   - "zsh nie dzieli zmiennych na słowa — serie biegów uruchamiać przez skrypt bash albo funkcję"
@@ -20,3 +24,5 @@ zasady_lokalne:
   - "deep-research (kilka wątków) tylko w Pętli Zewnętrznej albo gdy kolejka < 3"
   - "każdy nowy estymator prawdopodobieństwa: test sumy do 1 PRZED prerejestracją (błąd 0,87 bpb w Iteracji 3)"
   - "margines szumu w kryteriach brać z rozrzutu METODY albo z pełnej separacji seedów, nie z chwiejności słabszej kontroli (lekcja z H2a)"
+  - "po każdej zmianie ewaluatora: test regresji domyślnej ścieżki (fp96_s0 → 2,0409; PID-oracle → 0,1391) przed nowym biegiem"
+  - "limit czasu biegu lm_bench to 900 s czasu ściennego; bieg 10 870 kroków zmieścił się ledwo (789 s treningu) — dłuższe biegi dzielić albo podnieść --timeout_s"

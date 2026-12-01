@@ -5,3 +5,7 @@ fp96_chk_s0 step 750 tok 6.1M t 47s val_bpb 2.4571
 fp96_chk_s0 step 1000 tok 8.2M t 62s val_bpb 2.2855
 fp96_chk_s0 step 1250 tok 10.2M t 76s val_bpb 2.1773
 fp96_chk_s0 step 1500 tok 12.3M t 93s val_bpb 2.1023
+fp96_chk_s0 step 1750 tok 14.3M t 110s val_bpb 2.0627
+fp96_chk_s0 step 2000 tok 16.4M t 128s val_bpb 2.0409
+WYNIK {"name": "fp96_chk_s0", "n_mat": 442368, "n_other": 62304, "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.0409}
+ng16_s0 step 0 tok 0.0M t 0s val_bpb 8.0620

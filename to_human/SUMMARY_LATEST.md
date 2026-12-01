@@ -1,22 +1,38 @@
-# Podsumowanie dla człowieka — stan na 2026-12-01 19:31
+# Podsumowanie dla człowieka — stan na 2026-12-01 20:10
 
-**W 30 sekund:** pętla działa od ok. 19:00. Zakończona 1 iteracja (odrzucona), 3 kolejne liczą się w tle, przegląd literatury (4 wątki) jest gotowy, raport z niego się pisze. Nic jeszcze nie jest `POTWIERDZONE`.
+**W 30 sekund:** po ok. 70 minutach pracy zakończonych jest 6 iteracji i pierwsza Pętla Zewnętrzna. Jedna rzecz jest potwierdzona (robotyka, tylko w symulacji), po stronie LLM nie ma jeszcze żadnego czystego zysku — każda próba tylko przesuwała koszt między osiami. Dwie kolejne iteracje liczą się w tle.
 
-## Co już wiadomo
-- **Punkt odniesienia, który zmienia poprzeczkę (zmierzone tutaj):** na korpusie testowym (strony man, 24,3 MB) zwykły LZMA daje 1,316 bitu/bajt w 28 s na jednym rdzeniu CPU. Mały Transformer (1 MB wag) po 16,4 M tokenów na GPU M1 Max: 2,04. Protokoły nie są identyczne (LZMA widzi dłuższy kontekst), ale każdy „oszczędny LLM od zera” musi się z tą liczbą zmierzyć.
-- **Iteracja 3 — ODRZUCONE:** uczenie przez samo zliczanie n-gramów w tablicach haszowanych bez weryfikacji kontekstu daje 4,27–7,31 bitu/bajt nawet przy 537 MB pamięci. Powód: kolizje w wysokich rzędach.
-- **Iteracja 2 — wstępnie obiecujące (2 z 3 seedów):** w symulacji ramienia 2-członowego z opóźnieniem 50 ms polityka uczona w małym modelu świata na 50 epizodach (150 s ruchu) ma błąd J ≈ 0,102–0,105 rad. PID strojony tym samym budżetem: 0,18–0,23. PID strojony bez limitu danych: 0,139. Werdykt po trzecim seedzie.
-- **Bilans energii (model analityczny, stałe 7 nm z literatury — nie pomiar):** przy równej liczbie bitów wag i batchu 1 model ternarny zużywa na token tylko ~1,07× mniej energii niż FP16, bo dominuje pobieranie wag z pamięci, nie arytmetyka. Liczba „71× mniej energii” z prac BitNet dotyczy samej arytmetyki.
-- **Z literatury (raportowane, niesprawdzane przeze mnie w źródłach):** nie ma ani jednego zmierzonego zysku rzędu wielkości w energii treningu od zera. Reguły bez backpropu, sam optymalizator, curriculum i rekurencja przy równych FLOPs nie dają takiego zysku — wpisane do `DEAD_ENDS.md`.
+## Werdykty
+
+| Iteracja | Co sprawdzałem | Werdykt | Najważniejsza liczba |
+|---|---|---|---|
+| 2 + 2b | Mały model świata + polityka trenowana w wyobraźni, ramię z opóźnieniem 50 ms, 50 epizodów | **POTWIERDZONE** (2b) | Błąd 0,102 rad w 8 z 8 seedów; PID strojony bez limitu danych: 0,139; PID z tym samym budżetem: 0,18–0,31 |
+| 5 | Ta sama polityka na zmienionym obiekcie, bez ponownego uczenia | **POTWIERDZONE** | Lepsza od PID-oracle na 7 z 7 zaburzeń; najgorsza degradacja 1,77× (opóźnienie 80 ms) |
+| 1 | Wagi ternarne przy tej samej liczbie bitów co FP16 | NIEROZSTRZYGNIĘTE | Przy równych tokenach lepsze (1,773 vs 2,037 bitu/bajt), przy równych obliczeniach treningu gorsze (1,773 vs 1,658) |
+| 3 | Uczenie przez zliczanie, tablice haszowane bez weryfikacji | ODRZUCONE | 4,27–7,31 bitu/bajt |
+| 4 | Uczenie przez zliczanie, dokładne liczniki | ODRZUCONE | 1,736 przy 232 MB; przy 1 MB aż 5,31; najlepszy Transformer 1,658 przy 1 MB |
+
+## Co z tego wynika
+- **Robotyka:** w symulacji 30 sekund ruchu (10 epizodów) wystarcza, żeby nauczona polityka pobiła każdy PID, jaki da się nastroić na tym obiekcie. Koszt: ok. 470× więcej arytmetyki na krok niż PID, co w liczbach bezwzględnych jest pomijalne (model analityczny: ~9,5 nJ na krok). Słabość: dotrenowanie na 10 epizodach nie pomaga, a przy opóźnieniu dłuższym niż okno historii akcji szkodzi.
+- **LLM:** na tym korpusie i w tej skali najlepszy jest zwykły wąski model FP16 trenowany dłużej. Wagi ternarne oszczędzają tokeny, ale kosztują 2,2× więcej obliczeń treningu do tej samej straty; ich zysk energii przy wnioskowaniu to ~1,07× przy batchu 1 (model analityczny, nie pomiar), bo dominuje pobieranie wag z pamięci. Zliczanie bez gradientu wymienia ~4 rzędy mniej operacji na ~2 rzędy więcej pamięci.
+- **Wzorzec:** zysk dało wstrzyknięcie struktury zadania (model dynamiki, historia akcji), nie zmiana arytmetyki.
+
+## Odstępstwo, o którym powinieneś wiedzieć
+W Iteracji 2 moje własne kryterium (lepiej niż PID-50 o więcej niż dwa rozstępy) nie zostało spełnione o 0,0001 rad, co wg litery dawało ODRZUCONE. Zapisałem NIEROZSTRZYGNIĘTE, bo kryterium było wadliwe (margines szumu z chwiejności słabszej kontroli), i zrobiłem replikację 2b na pięciu świeżych seedach z kryterium zapisanym przed startem. Dopiero ona dała POTWIERDZONE.
 
 ## Co się liczy teraz
-- Iteracja 1: czy model ternarny poszerzony do tej samej liczby bitów bije FP16 (także przy równych FLOPs treningu).
-- Iteracja 4: zliczanie n-gramów z dokładnymi licznikami (poprawiona wersja odrzuconej Iteracji 3).
-- Następna (5): czy polityka z modelu świata wytrzymuje zmianę masy, tarcia i opóźnienia bez ponownego uczenia.
+- **Iteracja 6 (LLM):** haszowane osadzenia n-gramów uczone gradientem — czy tani odczyt z tablicy zastępuje szerokość sieci przy tych samych obliczeniach. Jest kontrola z przesuniętymi indeksami.
+- **Iteracja 7 (robotyka):** okno historii akcji 10 zamiast 5 kroków — czy adaptacja przy opóźnieniu 80 ms zaczyna działać.
+
+## Ograniczenia całości
+- Robotyka: własny symulator w PyTorch, stan z propriocepcji (bez wizji), jedno zadanie, bez luzów i strefy martwej serw. Nic nie było uruchamiane na fizycznym robocie.
+- LLM: korpus stron man (24 MB, silnie powtarzalny), modele ~0,5–3 M parametrów, 1–2 seedy.
+- Energia: wyłącznie model analityczny ze stałymi 7 nm z literatury; żadnego pomiaru dżuli.
+- Literatura: liczby z raportu czytały wątki pomocnicze; sam ich w źródłach nie sprawdzałem.
 
 ## Do Twojej decyzji (nie blokuje pętli)
-- Korpus zbudowałem lokalnie ze stron man, żeby niczego nie pobierać. Standardowy enwik8 (100 MB) dałby porównywalność z literaturą — nie pobrałem go bez Twojej zgody.
-- Robotyka idzie na własnym symulatorze w PyTorch; MuJoCo nie ma w tym Pythonie i nie instalowałem go.
+- enwik8 (100 MB) dałby porównywalność z literaturą; nie pobrałem go bez Twojej zgody.
+- MuJoCo nie ma w tym Pythonie i go nie instalowałem.
 
 ## Gdzie co jest
-`findings.md` (synteza i wpisy iteracji), `DEAD_ENDS.md`, `IDEAS_QUEUE.md`, `results.tsv`, `experiments/PREREG.md` (kryteria zapisane przed każdym testem), `research_notes/` (notatki z literatury), `logs/`.
+`findings.md` (wpisy iteracji i Pętla Zewnętrzna), `results.tsv`, `DEAD_ENDS.md`, `IDEAS_QUEUE.md`, `experiments/PREREG.md` (kryteria zapisane przed każdym testem), `reports/Oszczędny trening modeli od zera.md` (raport z literatury), `logs/`.
