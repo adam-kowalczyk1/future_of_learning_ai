@@ -24,6 +24,7 @@ ap.add_argument("--wq", choices=["fp", "ternary"], default="fp")
 ap.add_argument("--aq", type=int, default=0, help="bity aktywacji na wejściu warstw liniowych; 0 = FP")
 ap.add_argument("--ngram_orders", default="", help="np. 2,3,4,6: haszowane osadzenia n-gramów dodawane do wejścia")
 ap.add_argument("--ngram_rows_log2", type=int, default=16)
+ap.add_argument("--ng_ptq_bits", default="", help="np. 8,4,2,1: po treningu oceń model z tablicami n-gramów skwantyzowanymi do b bitów")
 ap.add_argument("--ngram_shift", type=int, default=0, help="kontrola negatywna: indeksy n-gramów przesunięte o tyle pozycji (zrywa związek z kontekstem)")
 ap.add_argument("--device", default="mps")
 a = ap.parse_args()
@@ -169,7 +170,41 @@ while True:
     step += 1
     t_train += time.perf_counter() - t0
 
-out = {"name": a.name, "cfg": vars(a), "n_mat": n_mat, "n_other": n_other, "bits": bits, "mbytes": round(bits / 8e6, 3),
+
+
+def quant_rows(w, b):
+    """Kwantyzacja po treningu, na wiersz: 16-bitowa skala dopasowana do błędu (5 kandydatów) × jednolita siatka
+    2^b poziomów; b = 1: znak × średnia |w|. Wzorowane na opisie arXiv 2610.31646 [REPORTED], uproszczone."""
+    if b == 1:
+        return torch.sign(w) * w.abs().mean(1, keepdim=True)
+    lv, mx = 2 ** b - 1, w.abs().amax(1, keepdim=True).clamp(min=1e-12)
+    best, best_err = None, None
+    for c in (1.0, 0.8, 0.6, 0.45, 0.3):
+        sc = mx * c
+        wq = (torch.round((w / sc).clamp(-1, 1) * 0.5 * lv + 0.5 * lv) / lv * 2 - 1) * sc
+        err = (wq - w).pow(2).sum(1, keepdim=True)
+        if best is None:
+            best, best_err = wq, err
+        else:
+            better = err < best_err
+            best, best_err = torch.where(better, wq, best), torch.where(better, err, best_err)
+    return best
+
+
+ptq = {}
+if NG and a.ng_ptq_bits:
+    W0 = [e.weight.data.clone() for e in m.ng]
+    n_ng = len(NG) * (NG_ROWS + 1) * a.d
+    for b in [int(x) for x in a.ng_ptq_bits.split(",")]:
+        for e, w in zip(m.ng, W0):
+            e.weight.data.copy_(quant_rows(w, b))
+        mb = (bits - 16 * n_ng + len(NG) * (NG_ROWS + 1) * (a.d * b + 16)) / 8e6
+        ptq[b] = {"val_bpb": round(evaluate(), 4), "mbytes": round(mb, 3)}
+        print(f"{a.name} PTQ tablic {b} bit: val_bpb {ptq[b]['val_bpb']} pamięć {mb:.3f} MB", flush=True)
+    for e, w in zip(m.ng, W0):
+        e.weight.data.copy_(w)
+
+out = {"name": a.name, "cfg": vars(a), "ptq": ptq, "n_mat": n_mat, "n_other": n_other, "bits": bits, "mbytes": round(bits / 8e6, 3),
        "flops_fwd_tok": flops_fwd_tok, "steps": step, "tokens": step * a.bs * a.ctx, "final_val_bpb": curve[-1]["val_bpb"], "curve": curve}
 json.dump(out, open(f"logs/{a.name}.json", "w"))
 print("WYNIK", json.dumps({k: out[k] for k in ("name", "n_mat", "n_other", "mbytes", "steps", "tokens", "final_val_bpb")}), flush=True)

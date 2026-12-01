@@ -224,6 +224,47 @@ Następne pytanie: czy ten sam rodzaj pamięci, ale uczony gradientem i wpięty 
 
 **Kierunek: DEEPEN na dwóch osiach.** Robotyka: okno historii (Iteracja 7), realizm serw (luz, strefa martwa), PID strojony w wyobraźni jako test prostoty. LLM: pamięć zamiast szerokości (Iteracja 6), potem tablice niskobitowe. Nie CONCLUDE: po stronie LLM nie ma jeszcze żadnego potwierdzonego zysku, a robotyka jest potwierdzona tylko na jednym symulowanym obiekcie.
 
+```text
+Iteracja: 6 | Domena: LLM
+Oś przełomu & Mechanizm: pamięć zamiast szerokości i dodatkowych kroków. Do wejścia małego Transformera (fp96)
+  dodana suma 4 osadzeń indeksowanych haszem ostatnich 2, 3, 4 i 6 bajtów (tablice 2^b wierszy × 96, start od
+  zer, uczone gradientem). Koszt arytmetyczny: 4 odczyty wiersza i 4·96 dodawań na token (<0,04% FLOPs modelu).
+Kotwica problemu & Odrzucone ukryte założenie: że pojemność trzeba kupować mnożeniami macierzy (szerokość,
+  głębokość) albo kolejnymi przejściami po danych; tu pojemność to wiersze tablicy, czytane rzadko.
+Bilans liczb (FLOPs/VRAM, Energia, Dane, Jakość):
+  - Jakość, val bpb, wszystkie biegi po 16,4 M tokenów i 5,56×10^13 FLOPs treningu [VERIFIED, logs/*.json]:
+      fp96 (1,009 MB):                         2,0409 / 2,0324  (kontrola kodu fp96_chk: 2,0409, identycznie)
+      fp96 + tablice 4×2^16 (51,3 MB):         1,6636 / 1,6689  (średnia 1,6663)
+      fp96 + tablice 4×2^12 (4,16 MB):         1,8025
+      kontrola: tablice 4×2^16, indeksy przesunięte o 1 000 003 pozycje (51,3 MB):  2,0539
+    Punkty odniesienia z Iteracji 1 przy 5,43× większych FLOPs treningu: fp240 1,6619; fp96_flops 1,6580.
+  - Obliczenia: ten sam wynik (~1,66) co gęste modele o 5,43× większym budżecie FLOPs i tokenów. Czas ścienny
+    kroku 1,4–1,5× dłuższy niż fp96 (183–198 s vs 128 s), bo AdamW aktualizuje gęsto całe tablice; z rzadkimi
+    aktualizacjami narzut powinien zniknąć [INFERRED, niesprawdzone].
+  - Pamięć: 51× więcej bitów niż fp96 (FP16); wersja 4,16 MB zamyka 62% luki do fp240.
+  - Energia wnioskowania (model analityczny 7 nm, nie pomiar): 4 wiersze × 192 B z DRAM ≈ 0,125 µJ na token,
+    czyli +6% do 2,05 µJ fp96 przy batchu 1 [INFERRED]. Energia treningu: ~5,4× mniej arytmetyki niż droga
+    przez dłuższy trening albo szerszy model (47 J vs 255 J w tej samej tabeli) [INFERRED].
+  - Dane: 5,43× mniej tokenów do tego samego bpb niż fp96 trenowany dłużej.
+Dowód / Literatura / Kod [etykiety]: experiments/lm_bench.py --ngram_orders 2,3,4,6, run_iter06.sh, prerejestracja
+  w commicie 0a9abbd [VERIFIED]. Literatura: tablica n-gramów w rekordzie #92 modded-nanogpt [REPORTED];
+  „Low-Bit N-Gram Embeddings for Language Models”, arXiv 2610.31646 — tablice 4-bit zachowują >99% zysku,
+  tablice 2-bit z 4× większą liczbą wierszy dają 122–126% zysku przy ~47% mniejszej pamięci [REPORTED,
+  streszczenie Lacuna; pracy nie czytałem]. Mechanizm nie jest więc nowy; nowy jest pomiar przy równych FLOPs
+  na modelu bajtowym z kontrolą przesuniętych indeksów.
+Test Zabójczy (Killer Test) & Kontrola negatywna: σ = 0,0085.
+  H6a (równe tokeny i FLOPs vs fp96): 1,6663 < 2,0366 − 2σ = 2,0196 → TAK.
+  H6b (kontrola przesuniętych indeksów): 1,6663 < 2,0539 − 2σ → TAK; same dodatkowe parametry nic nie dają
+  (2,0539 vs 2,0409), cały zysk pochodzi z tożsamości kontekstu.
+  H6c (≥50% luki do fp240): zamknięte 98,8% luki ((2,0366 − 1,6663) / (2,0366 − 1,6619)) → TAK.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP / PROCEED)
+  Zysk w trzech wymiarach naraz (FLOPs treningu, tokeny, jakość przy stałym budżecie) za cenę czwartego
+  (pamięć ×51 albo ×4 przy mniejszym zysku). Zastrzeżenia: korpus silnie powtarzalny sprzyja pamięci
+  kontekstów; 2 seedy; nie sprawdzono, czy przewaga utrzymuje się przy dłuższym treningu.
+Następne pytanie: czy koszt pamięci da się zbić tablicami niskobitowymi (4, 2, 1 bit) bez utraty zysku i czy
+  przy stałej pamięci lepiej mieć więcej wierszy o mniejszej liczbie bitów? → Iteracja 8.
+```
+
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
 ### 2.1 LLM od zera: algorytmika i dane — `llm_algorytmika_dane.md`

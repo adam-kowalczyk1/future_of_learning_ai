@@ -136,3 +136,20 @@ Kryteria:
 - Raportowane dodatkowo: zero-shot na wszystkich 7 zaburzeniach vs okno 5 i PID-oracle.
 
 Znane ograniczenia przed startem: większe wejście modelu (28 zamiast 18 wymiarów) przy tych samych 50 epizodach może pogorszyć dopasowanie; nadal tylko symulacja.
+
+## Iteracja 8 — LLM — niskobitowe tablice n-gramów: czy koszt pamięci Iteracji 6 da się zbić (2026-12-01)
+
+Skąd: Iteracja 6 potwierdziła zysk tablic n-gramów (1,6663 vs 2,0366 przy równych FLOPs), ale za 51× więcej pamięci. arXiv 2610.31646 raportuje, że tablice 4-bit zachowują >99% zysku, a tablice 2-bit z 4× większą liczbą wierszy dają 122–126% zysku tablicy 16-bit przy ~47% mniejszej pamięci `[REPORTED, streszczenie; pracy nie czytałem]`.
+
+Mechanizm: kwantyzacja PO treningu (bez dotrenowania), na wiersz: 16-bitowa skala dopasowana do błędu (5 kandydatów) × jednolita siatka 2^b poziomów; b = 1: znak × średnia |w|. Reszta modelu (fp96) bez zmian, FP16. Kod: `lm_bench.py --ng_ptq_bits 8,4,3,2,1`; biegi w `experiments/run_iter08.sh` (2^14, 2^16, 2^18 wierszy; seed 0; 2000 kroków).
+
+Pamięć całkowita modelu po kwantyzacji = 1,009 MB − (część FP16 tablic) + 4·(wiersze + 1)·(96·b + 16)/8 bajtów.
+
+Kryteria (σ = 0,0085):
+- Kontrola powtarzalności: ng16q_s0 przed kwantyzacją musi odtworzyć ng16_s0 = 1,6636.
+- H8a (4 bity zachowują zysk): `bpb(2^16 @ 4 bit) ≤ 2,0366 − 0,95·(2,0366 − bpb(2^16 FP))`.
+- H8b (reinwestycja pamięci): `bpb(2^18 @ 2 bit, ~28 MB) < bpb(2^16 FP16, 51,3 MB) − 2σ`.
+- Werdykt: POTWIERDZONE, jeśli H8a i H8b; NIEROZSTRZYGNIĘTE, jeśli tylko H8a; ODRZUCONE, jeśli H8a nie zachodzi.
+- Raportowane dodatkowo: cała granica pamięć–bpb (15 punktów) oraz najlepsza konfiguracja o pamięci ≤ 5,84 MB (fp240) w porównaniu z fp240 = 1,6619 przy 5,43× większych FLOPs.
+
+Znane ograniczenia przed startem: jeden seed; tylko kwantyzacja po treningu (bez QAT i bez dotrenowania); trening 2^18 wierszy z gęstym AdamW może nie zmieścić się w limicie 900 s — wtedy wpis `crash` i wariant 2^17.

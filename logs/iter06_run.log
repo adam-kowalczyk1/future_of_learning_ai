@@ -9,3 +9,42 @@ fp96_chk_s0 step 1750 tok 14.3M t 110s val_bpb 2.0627
 fp96_chk_s0 step 2000 tok 16.4M t 128s val_bpb 2.0409
 WYNIK {"name": "fp96_chk_s0", "n_mat": 442368, "n_other": 62304, "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.0409}
 ng16_s0 step 0 tok 0.0M t 0s val_bpb 8.0620
+ng16_s0 step 250 tok 2.0M t 27s val_bpb 2.1013
+ng16_s0 step 500 tok 4.1M t 50s val_bpb 1.8775
+ng16_s0 step 750 tok 6.1M t 73s val_bpb 1.7986
+ng16_s0 step 1000 tok 8.2M t 97s val_bpb 1.7512
+ng16_s0 step 1250 tok 10.2M t 120s val_bpb 1.7160
+ng16_s0 step 1500 tok 12.3M t 147s val_bpb 1.6855
+ng16_s0 step 1750 tok 14.3M t 172s val_bpb 1.6708
+ng16_s0 step 2000 tok 16.4M t 198s val_bpb 1.6636
+WYNIK {"name": "ng16_s0", "n_mat": 442368, "n_other": 25228512, "mbytes": 51.342, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.6636}
+ng16_s1 step 0 tok 0.0M t 0s val_bpb 8.1915
+ng16_s1 step 250 tok 2.0M t 27s val_bpb 2.0844
+ng16_s1 step 500 tok 4.1M t 49s val_bpb 1.8735
+ng16_s1 step 750 tok 6.1M t 71s val_bpb 1.7913
+ng16_s1 step 1000 tok 8.2M t 93s val_bpb 1.7513
+ng16_s1 step 1250 tok 10.2M t 115s val_bpb 1.7127
+ng16_s1 step 1500 tok 12.3M t 138s val_bpb 1.6926
+ng16_s1 step 1750 tok 14.3M t 160s val_bpb 1.6766
+ng16_s1 step 2000 tok 16.4M t 183s val_bpb 1.6689
+WYNIK {"name": "ng16_s1", "n_mat": 442368, "n_other": 25228512, "mbytes": 51.342, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.6689}
+ng12_s0 step 0 tok 0.0M t 0s val_bpb 8.0620
+ng12_s0 step 250 tok 2.0M t 20s val_bpb 2.2995
+ng12_s0 step 500 tok 4.1M t 40s val_bpb 2.0544
+ng12_s0 step 750 tok 6.1M t 60s val_bpb 1.9596
+ng12_s0 step 1000 tok 8.2M t 79s val_bpb 1.9000
+ng12_s0 step 1250 tok 10.2M t 99s val_bpb 1.8595
+ng12_s0 step 1500 tok 12.3M t 120s val_bpb 1.8278
+ng12_s0 step 1750 tok 14.3M t 140s val_bpb 1.8121
+ng12_s0 step 2000 tok 16.4M t 159s val_bpb 1.8025
+WYNIK {"name": "ng12_s0", "n_mat": 442368, "n_other": 1635552, "mbytes": 4.156, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.8025}
+ng16_shift_s0 step 0 tok 0.0M t 0s val_bpb 8.0620
+ng16_shift_s0 step 250 tok 2.0M t 22s val_bpb 3.2665
+ng16_shift_s0 step 500 tok 4.1M t 44s val_bpb 2.7564
+ng16_shift_s0 step 750 tok 6.1M t 66s val_bpb 2.4687
+ng16_shift_s0 step 1000 tok 8.2M t 88s val_bpb 2.2984
+ng16_shift_s0 step 1250 tok 10.2M t 110s val_bpb 2.1873
+ng16_shift_s0 step 1500 tok 12.3M t 132s val_bpb 2.1137
+ng16_shift_s0 step 1750 tok 14.3M t 154s val_bpb 2.0727
+ng16_shift_s0 step 2000 tok 16.4M t 176s val_bpb 2.0539
+WYNIK {"name": "ng16_shift_s0", "n_mat": 442368, "n_other": 25228512, "mbytes": 51.342, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.0539}
