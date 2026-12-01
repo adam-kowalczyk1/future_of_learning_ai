@@ -1,6 +1,6 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: INNER
-ostatni_zapis: "2026-12-02T00:45+01:00"
+ostatni_zapis: "2026-12-02T01:00+01:00"
 iteracje_zakonczone:
   1: "NIEROZSTRZYGNIĘTE — ternary przy równych bitach: 1,7729 vs 2,0366 (równe tokeny, TAK), vs 1,6580 (równe FLOPs treningu, NIE)"
   2: "NIEROZSTRZYGNIĘTE — model świata 0,1026 vs PID-oracle 0,1391; kryterium H2a wadliwe"
@@ -16,6 +16,7 @@ iteracje_zakonczone:
   14: "POTWIERDZONE — PID strojony w modelu świata: 0,1416 vs PID-50 0,2134 i PID-oracle 0,1391; polityka neuronowa 0,1019"
   16: "POTWIERDZONE — enwik8, 5000 kroków: tablice 1,8782 vs fp96 2,1215; zysk 0,2432 = 53,9% zysku z 2000 kroków (maleje z treningiem)"
   17: "ODRZUCONE — SO-ARM100 (pierwsza adaptacja): polityka 0,1390 vs komenda wprost 0,1038; żaden PID na wierzchu serwa też nie bije odruchu"
+  23: "NIEROZSTRZYGNIĘTE — PD + kompensacja grawitacji z nauczonego modelu 0,1082 (w granicy 5% klasycznego optimum 0,1037), ale polityka neuronowa 0,1020 lepsza o 5,7%"
   21: "POTWIERDZONE (audyt lr) — przy dostrojonych lr: baseline 2,1225; tablice 1,9059 (zysk 0,2166, nie 0,45); Muon 2,0222 (0,1003; 1,58× mniej tokenów) → Iteracja 20 rozstrzygnięta jako POTWIERDZONE. Tabela korekt: findings.md sekcja 1d."
   19: "NIEROZSTRZYGNIĘTE — SO-ARM100 moment: polityka 0,1134; kontrole z prerejestracji 0,27–0,60, ale audyt: prosty PD z siatki 0,1155, PD + komp. 0,1066"
   20: "NIEROZSTRZYGNIĘTE — Muon 2,0684 vs AdamW 2,2228 (lr na krawędzi siatek); rozstrzyga T2 w Iteracji 21"
@@ -28,8 +29,9 @@ iteracje_zakonczone:
   6: "POTWIERDZONE — tablice n-gramów 4×2^16: 1,6663 vs fp96 2,0366 przy równych FLOPs; kontrola przesuniętych indeksów 2,0539; 2^12 wierszy: 1,8025; koszt: pamięć 51,3 MB"
 petla_zewnetrzna_1: "zrobiona 20:10 (findings.md sekcja 1a): operator Problem Reformulation, kierunek DEEPEN na dwóch osiach"
 iteracje_w_toku:
-  23: "Robotyka, regulator pośredni (PD + kompensacja grawitacji z nauczonego modelu, strojony w modelu): logs/iter23_run.log → logs/iter23_pdff.json (seedy 50–54). Kryteria S1 (≤ 0,1089), S2 (≤ polityka + 0,003)."
-  24: "LLM, Muon + tablice (enwik8): scripts/lr_bracket.py --tag a24_muon_ng16 ... → logs/iter24_run.log, logs/a24_muon_ng16_bracket.json. Kryteria H24a (separacja od tablic 1,8954/1,8974/1,9249), H24b (średnia ≤ 1,8690)."
+  24: "LLM, Muon + tablice (enwik8): logs/iter24_run.log → logs/a24_muon_ng16_bracket.json. Pierwszy punkt: aux lr 0,008 → 1,8772. Kryteria H24a (separacja od tablic 1,8954/1,8974/1,9249), H24b (średnia ≤ 1,8690)."
+  25: "Robotyka, PD + kompensacja z nauczonego modelu przy 6 stawach (SO-ARM100, moment): scripts/so100.py --torque 1 --pdff 1 --seed0 30 --seeds 5 → logs/iter25_run.log, logs/iter25_so100_pdff.json. Kryteria S1 (≤ 0,1119), S2 (< polityka)."
+  26: "LLM, tablice przy d = 240 z dostrojonym lr: bash scripts/run_iter26.sh (po 24) → logs/iter26_run.log, logs/a26_*_bracket.json. Kryteria H26a, H26b (zysk ≥ 0,10)."
 petla_zewnetrzna_3: "zrobiona 23:20 (findings.md sekcja 1c): oba mechanizmy doszły do granic; operator GitHub & arXiv Mining (Muon); kierunek BROADEN"
 petla_zewnetrzna_2: "zrobiona 21:35 (findings.md sekcja 1b): operator Structural Bisociation (stronicowanie), kierunek DEEPEN na obu osiach"
 protokol: "v2 od 20:30 (PROTOCOL.md, sekcja Aktualizacja v2): src/ + tests/ + scripts/, .venv z pytest/ruff/mujoco, src/eval zamrożony, format iteracji z polami Sprzęt i Artefakty, commity protokołu jako research(protocol): ..., ≥3 seedy dla kluczowych twierdzeń. Uruchamiać: .venv/bin/python scripts/lm.py | scripts/arm.py; testy: .venv/bin/pytest (szybkie) i .venv/bin/pytest -m slow."
@@ -37,7 +39,7 @@ legacy: "stary kod przeniesiony do legacy/ (21:05); PREREG.md jest w katalogu g�
 nastepny_krok: "Po 23 i 24: wpisy w formacie v2. Potem: powtórzyć przy dostrojonym lr testy skalowania tablic (dłuższy trening, większy model — Iteracje 16/18 mają status hipotezy), backprop blokowy (pamięć treningu), Muon na dłuższym treningu. Pętla Zewnętrzna nr 4 po Iteracji 24."
 najlepszy_wynik: "PO AUDYTACH. LLM (enwik8, fp96, 2000 kroków, lr strojone osobno, optimum wewnątrz siatki): baseline AdamW 2,1225; tablice n-gramów 1,9059 (zysk 0,217); Muon 2,0222 (zysk 0,100; 1,58× mniej tokenów). Robotyka (symulacja): polityka z modelu świata z 50 epizodów J ≈ 0,102 — o 22% lepsza od najlepszego PID (0,131), remis z PD + kompensacją grawitacji z prawdziwego modelu (0,104); przy 6 stawach (moment) równa dobrze nastrojonemu PD."
 odrzucone_z_rzedu: 1  # 17b (przed nim 18 nierozstrzygnięte)
-iteracje_od_petli_zewnetrznej: 4  # 19, 20, 21, 22
+iteracje_od_petli_zewnetrznej: 5  # 19, 20, 21, 22, 23 — Pętla Zewnętrzna nr 4 przy następnym impulsie
 literatura: "raport gotowy i wysłany: reports/Oszczędny trening modeli od zera.md; notatki w research_notes/"
 zasady_lokalne:
   - "KAŻDA kontrola klasyczna w robotyce: wzmocnienia z siatki domkniętej (optimum wewnątrz), nie z losowego przeszukiwania (lekcja z Iteracji 19/22)"
