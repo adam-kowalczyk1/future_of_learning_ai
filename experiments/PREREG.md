@@ -40,3 +40,21 @@ Kryteria (σ = rozstęp J między 3 seedami, większy z rozstępów metody i PID
 - Raportowane dodatkowo: krzywa J po 10/20/30/40/50 epizodach, czas treningu na CPU, MAC na krok polityki vs PID, odległość do PD+kompensacja-oracle.
 
 Znane ograniczenia przed startem: stan pełny z propriocepcji (brak wizji, więc brak kosztu enkodera — wynik nie przenosi się na zadania wymagające percepcji); jeden obiekt i jedno opóźnienie; symulator własny, nie MuJoCo; 3 seedy.
+
+## Iteracja 3 — LLM — „uczenie = zliczanie”: haszowane n-gramy bitowe zamiast gradientu (2026-12-01)
+
+Ewaluator (zamrożony, ten sam co w Iteracji 1): 6400 okien × 128 bajtów z ostatnich 5% `data/corpus.bin`, kontekst ucięty do początku okna, metryka val bpb. Kod: `experiments/ngram_bench.py`. Rozkład znormalizowany z konstrukcji (8 decyzji binarnych na bajt); test: suma p po 256 bajtach = 1,0 dla 40 kontekstów; model bez tablic daje dokładnie 8 bpb.
+
+Skąd pomysł: (a) zmierzona kontrola „odruchowa”: LZMA-9e daje bpb(val|train) = 1,316 w 28 s na jednym rdzeniu CPU, bz2 1,624, zlib 2,117, przy 2,041/2,032 dla Transformera fp96 po 16,4 M tokenów; (b) rekord #92 modded-nanogpt używa haszowanej tablicy n-gramów (wg notatek z przeglądu literatury).
+
+Hipoteza H3: model zliczający (rzędy 1,2,3,4,5,6,8,12; na rząd tablica 2^b × 2 liczników uint16; jedno przejście po danych, same inkrementacje; wygładzanie Dirichleta z jednym alfa wybranym na ostatnim 1% zbioru treningowego) osiąga niższe val bpb niż gęsty Transformer przy co najmniej 100× mniejszej liczbie operacji arytmetycznych treningu.
+
+Biegi: b ∈ {15, 18, 21, 24} → pamięć 1,05 / 8,4 / 67 / 537 MB.
+
+Kryteria (σ = rozstęp seedów fp96 z Iteracji 1 = 0,0085 bpb):
+- H3a (równa pamięć wag ≈ 1 MB): `bpb(ngram, b=15) < bpb(fp96) − 2σ`, gdzie bpb(fp96) = średnia z dwóch seedów = 2,0367.
+- H3b (dowolna pamięć ≤ 537 MB): `bpb(najlepszy ngram) < bpb(najlepszy Transformer z Iteracji 1, łącznie z fp240 i fp96_flops)`.
+- Werdykt: POTWIERDZONE, jeśli H3a i H3b; NIEROZSTRZYGNIĘTE, jeśli tylko H3b (wygrana kupiona pamięcią); ODRZUCONE, jeśli H3b nie zachodzi.
+- Raportowane dodatkowo: odległość do LZMA (1,316), czas ścienny uczenia na CPU, liczba inkrementacji i odczytów na bajt, analityczny bilans energii.
+
+Znane ograniczenia przed startem: korpus stron man jest silnie powtarzalny (sprzyja modelom kopiującym); model zliczający nie generalizuje poza widziane konteksty i nie jest użytecznym generatorem tekstu; kontekst maks. 12 bajtów wobec 128 w Transformerze; brak uczonego miksera (PAQ używa miksowania logistycznego).
