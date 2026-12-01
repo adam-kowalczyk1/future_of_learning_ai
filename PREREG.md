@@ -247,3 +247,20 @@ Kryteria:
 
 Audyt Red-Team po biegu: zgodność liczb z `logs/e8_*.json`; brak wycieku (te same testy co w Iteracji 11); 3 seedy.
 Znane ograniczenia przed startem: 16,4 M tokenów to mały ułamek enwik8 — wynik dotyczy wczesnej fazy uczenia; model 0,5 M parametrów.
+
+## Iteracja 14 — Robotyka — PID strojony w wyobraźni: ile zysku daje model świata, a ile sieć (2026-12-01)
+
+Rola Architect (kryterium prostoty): potwierdzony zysk robotyki ma dwa składniki — (a) model świata uczony na 50 epizodach, (b) neuronowa polityka zamiast PID. Jeśli sam model wystarcza, żeby zwykły PID dostroić tak dobrze jak przy 55 000 prawdziwych epizodów, to (a) jest użyteczne także dla klasycznego regulatora, a sieć ma zostać tylko za to, co daje ponad PID.
+
+Mechanizm: po standardowej procedurze (50 epizodów, okno historii 10) model świata staje się obiektem (`ModelArm` w `src/learning/world_model.py`); ZAMROŻONY tuner `tune_pid_oracle` (55 000 epizodów) działa w całości w modelu, bez żadnego dodatkowego prawdziwego epizodu. Wynikowe wzmocnienia oceniane na prawdziwym obiekcie zamrożonym ewaluatorem. Test jednostkowy `ModelArm` dopisany (32 testy przechodzą).
+
+Bieg: `.venv/bin/python scripts/arm.py --mode pidimg --hist 10 --seed0 40 --seeds 5 --out logs/iter14_pid_imagined.json` (własny symulator, obiekt nominalny, świeże seedy 40–44; PID-50 na seedach 140–144).
+
+Kryteria:
+- C1: każdy z 5 seedów PID-w-wyobraźni ma J niższe niż każdy z 5 seedów PID-50 (ten sam budżet 50 prawdziwych epizodów).
+- C2: średnie J(PID-w-wyobraźni) ≤ 1,10 · J(PID-oracle) = 0,153.
+- Werdykt: POTWIERDZONE, jeśli C1 i C2; ODRZUCONE, jeśli średnia PID-w-wyobraźni ≥ średnia PID-50; inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane dodatkowo: J tego samego PID liczone w modelu (wierność modelu na 3-sekundowych epizodach) oraz J polityki neuronowej z tych samych seedów — różnica to wkład samej klasy regulatora.
+
+Audyt Red-Team po biegu: PID-w-wyobraźni nie może dostać ani jednego prawdziwego epizodu ponad 50; oceniany tym samym `test_J`.
+Znane ograniczenia przed startem: model uczony na danych zebranych przez politykę neuronową (rozkład stanów polityki, nie PID); epizod 300 kroków w modelu uczonym na przewidywanie jednego kroku może dryfować.

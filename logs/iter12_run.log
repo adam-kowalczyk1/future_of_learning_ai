@@ -18,3 +18,5 @@ PID-oracle (0.138, 0.0359)  PD+komp.-oracle (0.1117, 0.0094)  PID-50 [(0.1965, 0
   WM seed 33 po 20 epizodach: J=0.1038 J_konc=0.0028
   WM seed 33 po 30 epizodach: J=0.1031 J_konc=0.0024
   WM seed 33 po 40 epizodach: J=0.1029 J_konc=0.0021
+  WM seed 33 po 50 epizodach: J=0.1025 J_konc=0.0016
+  WM seed 34 po 10 epizodach: J=0.1106 J_konc=0.01

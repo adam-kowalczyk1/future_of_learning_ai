@@ -35,3 +35,17 @@ def test_golden_world_model_seed0_first_round():
     arm, out = Arm(), []
     train_wm(arm, 0, rounds=1, on_round=lambda r, pi, ml: out.append(eval_J(arm, lambda: policy_ctrl(pi, arm.p.umax))))
     assert out[0][0] == pytest.approx(0.1069, abs=2e-4)
+
+
+def test_model_arm_with_zero_model_keeps_state_and_matches_metric():
+    """Model przewidujący zerową zmianę: stan stoi, więc J = średni |q0 - q*|, a regulator widzi okno `hist` akcji."""
+    from src.learning.world_model import ModelArm
+
+    zero = mlp(8 + 20, 8, 4)
+    for prm in zero.parameters():
+        torch.nn.init.zeros_(prm)
+    marm = ModelArm({"model": zero, "ostd": torch.ones(4), "hist": 10}, ArmParams(T=20))
+    q0, qt = tasks(6, torch.Generator().manual_seed(0))
+    seen = []
+    J, fin, _ = marm.rollout(lambda q, dq, qt_, buf: (seen.append(buf.shape[1]), torch.ones(6, 2))[1], q0, qt)
+    assert torch.allclose(J, (q0 - qt).abs().mean(1), atol=1e-6) and torch.allclose(fin, J * 20 / 50, atol=1e-6) and set(seen) == {20}

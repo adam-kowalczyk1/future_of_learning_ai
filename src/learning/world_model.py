@@ -106,7 +106,7 @@ def train_wm(arm: Arm, seed, hist=None, rounds=5, eps=10, on_round=None):
         t_fit += time.time() - t0
         if on_round:
             on_round(rnd, pi, mloss)
-    return {"model": model, "pi": pi, "D": D, "gen": gen, "hist": hist, "t_fit": round(t_fit, 1)}
+    return {"model": model, "pi": pi, "D": D, "gen": gen, "hist": hist, "ostd": ostd, "t_fit": round(t_fit, 1)}
 
 
 def adapt(arm_new: Arm, wm, episodes=10):
@@ -121,3 +121,27 @@ def adapt(arm_new: Arm, wm, episodes=10):
     ostd, _ = fit_model(model, Dmix, gen, umax)
     train_policy(pi, model, ostd, Dn, gen, umax)
     return pi
+
+
+class ModelArm:
+    """Nauczony model świata w roli obiektu: ten sam interfejs rollout() co Arm, ale epizody dzieją się w wyobraźni
+    (bez szumu, bez dodatkowych danych). Pozwala stroić w modelu dowolny regulator, np. PID zamrożonym tunerem."""
+
+    def __init__(s, wm, params):
+        s.model, s.ostd, s.hist, s.p = wm["model"], wm["ostd"], wm["hist"], params
+
+    @torch.no_grad()
+    def rollout(s, ctrl, q0, qt, gen=None, hist=None, noise=0.0):
+        p, n = s.p, q0.shape[0]
+        q, dq, buf = q0.clone(), torch.zeros(n, 2), torch.zeros(n, s.hist * 2)
+        err, fin = torch.zeros(n), torch.zeros(n)
+        for t in range(p.T):
+            u = ctrl(q, dq, qt, buf).clamp(-p.umax, p.umax)
+            d = s.model(feat_m(q, dq, buf, u, p.umax)) * s.ostd
+            q, dq = q + d[:, :2], (dq + d[:, 2:]).clamp(-20, 20)
+            buf = torch.cat([buf[:, 2:], u], 1)
+            e = (q - qt).abs().mean(1)
+            err += e
+            if t >= p.T - 50:
+                fin += e
+        return torch.nan_to_num(err / p.T, nan=1e9, posinf=1e9), torch.nan_to_num(fin / 50, nan=1e9, posinf=1e9), []
