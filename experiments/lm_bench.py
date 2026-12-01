@@ -22,6 +22,9 @@ ap.add_argument("--lr", type=float, default=2e-3)
 ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--wq", choices=["fp", "ternary"], default="fp")
 ap.add_argument("--aq", type=int, default=0, help="bity aktywacji na wejściu warstw liniowych; 0 = FP")
+ap.add_argument("--ngram_orders", default="", help="np. 2,3,4,6: haszowane osadzenia n-gramów dodawane do wejścia")
+ap.add_argument("--ngram_rows_log2", type=int, default=16)
+ap.add_argument("--ngram_shift", type=int, default=0, help="kontrola negatywna: indeksy n-gramów przesunięte o tyle pozycji (zrywa związek z kontekstem)")
 ap.add_argument("--device", default="mps")
 a = ap.parse_args()
 signal.alarm(a.timeout_s)  # twardy limit czasu: przekroczenie zabija proces (crash)
@@ -31,15 +34,28 @@ VAL_CTX, VAL_WINDOWS = 128, 6400
 
 data = np.fromfile("data/corpus.bin", dtype=np.uint8)
 split = int(len(data) * 0.95)
-train = torch.from_numpy(data[:split]).to(dev)
-val = torch.from_numpy(data[split:]).to(dev)
-val_pos = torch.randint(0, len(val) - VAL_CTX - 1, (VAL_WINDOWS,), generator=torch.Generator().manual_seed(1234)).to(dev)
+full = torch.from_numpy(data).to(dev)
+NG = [int(k) for k in a.ngram_orders.split(",") if k]
+NG_ROWS = 1 << a.ngram_rows_log2  # wiersz NG_ROWS = „brak kontekstu” (n-gram wychodziłby poza okno)
+ng_idx = []
+for k in NG:  # ng_idx[k][i] = hasz bajtów data[i-k+1..i], czyli n-gram KOŃCZĄCY się na pozycji i
+    h = np.zeros(len(data) - k + 1, dtype=np.uint64)
+    for mm in range(k):
+        h = h * np.uint64(0x100000001B3) + data[mm : len(data) - k + 1 + mm].astype(np.uint64) + np.uint64(1)
+    ix = np.zeros(len(data), dtype=np.int32)
+    ix[k - 1 :] = ((h * np.uint64(0x9E3779B97F4A7C15)) >> np.uint64(64 - a.ngram_rows_log2)).astype(np.int32)
+    ng_idx.append(torch.from_numpy(np.roll(ix, a.ngram_shift)).to(dev))
+N_TRAIN, N_VAL = split, len(data) - split
+val_pos = torch.randint(0, N_VAL - VAL_CTX - 1, (VAL_WINDOWS,), generator=torch.Generator().manual_seed(1234)).to(dev)
 
 
-def windows(src, pos, ctx):
-    idx = pos[:, None] + torch.arange(ctx + 1, device=dev)
-    w = src[idx].long()
-    return w[:, :-1], w[:, 1:]
+def windows(off, pos, ctx):
+    """off = 0 (trening) albo split (walidacja). Zwraca x, y oraz indeksy n-gramów (lista B×ctx) z maską okna."""
+    idx = off + pos[:, None] + torch.arange(ctx + 1, device=dev)
+    w = full[idx].long()
+    j = torch.arange(ctx, device=dev)
+    ng = [torch.where(j >= k - 1, t[idx[:, :-1]].long(), NG_ROWS) for k, t in zip(NG, ng_idx)]  # kontekst nie wychodzi poza okno
+    return w[:, :-1], w[:, 1:], ng
 
 
 class RMSNorm(nn.Module):
@@ -94,9 +110,14 @@ class LM(nn.Module):
         s.emb, s.pos = nn.Embedding(256, a.d), nn.Embedding(max(a.ctx, VAL_CTX), a.d)
         s.blocks = nn.ModuleList(Block(a.d, a.heads, a.wq, a.aq) for _ in range(a.layers))
         s.nf, s.head = RMSNorm(a.d), nn.Linear(a.d, 256, bias=False)
+        s.ng = nn.ModuleList(nn.Embedding(NG_ROWS + 1, a.d) for _ in NG)
+        for e in s.ng:
+            nn.init.zeros_(e.weight)  # start identyczny z modelem bez n-gramów
 
-    def forward(s, x):
+    def forward(s, x, ng=()):
         h = s.emb(x) + s.pos(torch.arange(x.shape[1], device=x.device))
+        for e, i in zip(s.ng, ng):
+            h = h + e(i)
         for b in s.blocks:
             h = b(h)
         return s.head(s.nf(h))
@@ -106,7 +127,7 @@ m = LM().to(dev)
 n_mat = a.layers * 12 * a.d * a.d  # wagi macierzy w blokach (te, które mogą być ternarne)
 n_other = sum(p.numel() for p in m.parameters()) - n_mat  # embeddingi, pozycje, głowica, normy: zawsze FP16
 bits = (2 if a.wq == "ternary" else 16) * n_mat + 16 * n_other  # ternary liczone po 2 bity (pakowanie I2_S)
-flops_fwd_tok = a.layers * (24 * a.d * a.d + 4 * a.ctx * a.d) + 2 * 256 * a.d  # analitycznie, na token
+flops_fwd_tok = a.layers * (24 * a.d * a.d + 4 * a.ctx * a.d) + 2 * 256 * a.d + len(NG) * a.d  # analitycznie, na token
 flops_train_tok = 3 * flops_fwd_tok
 
 
@@ -115,8 +136,8 @@ def evaluate():
     m.eval()
     tot = 0.0
     for i in range(0, VAL_WINDOWS, 400):
-        x, y = windows(val, val_pos[i:i + 400], VAL_CTX)
-        tot += F.cross_entropy(m(x).view(-1, 256), y.reshape(-1), reduction="sum").item()
+        x, y, ng = windows(split, val_pos[i:i + 400], VAL_CTX)
+        tot += F.cross_entropy(m(x, ng).view(-1, 256), y.reshape(-1), reduction="sum").item()
     m.train()
     return tot / (VAL_WINDOWS * VAL_CTX) / math.log(2)
 
@@ -135,8 +156,8 @@ while True:
     lr = a.lr * min(1.0, (step + 1) / 100) * (0.1 + 0.45 * (1 + math.cos(math.pi * step / a.steps)))
     for gp in opt.param_groups:
         gp["lr"] = lr
-    x, y = windows(train, torch.randint(0, len(train) - a.ctx - 1, (a.bs,), device=dev), a.ctx)
-    loss = F.cross_entropy(m(x).view(-1, 256), y.reshape(-1))
+    x, y, ng = windows(0, torch.randint(0, N_TRAIN - a.ctx - 1, (a.bs,), device=dev), a.ctx)
+    loss = F.cross_entropy(m(x, ng).view(-1, 256), y.reshape(-1))
     if not torch.isfinite(loss):
         print(f"{a.name} CRASH: strata nieskończona w kroku {step}", flush=True)
         sys.exit(2)

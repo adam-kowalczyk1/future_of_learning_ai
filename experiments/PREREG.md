@@ -99,3 +99,26 @@ Hipoteza H5 (odporność): polityka z modelu świata zachowuje przewagę nad PID
 Adaptacja (raportowana opisowo, bez osobnego werdyktu): +10 epizodów na zaburzonym obiekcie dla „masa ×2”, „opóźnienie 80 ms”, „tarcie ×2”. Polityka: dotrenowanie modelu i polityki. PID-50: 2 perturbacje własnych wzmocnień × 5 zadań, z wyborem lepszego po teście (optymistycznie dla PID).
 
 Znane ograniczenia przed startem: zaburzenia jednoczynnikowe; seedy te same co w Iteracji 2; prawdziwy robot ma też luzy, strefę martwą i nasycenia prędkości, których tu nie ma.
+
+## Iteracja 6 — LLM — haszowane osadzenia n-gramów: pamięć zamiast głębi i szerokości (2026-12-01)
+
+Skąd: Iteracja 4 pokazała, że sama dokładna pamięć kontekstów daje 1,736 bpb bez gradientu, ale kosztem 232 MB; rekord #92 modded-nanogpt używa haszowanej tablicy n-gramów uczonej gradientem `[REPORTED]`. Pytanie: czy tani odczyt z tablicy (kilka wierszy na token, prawie zero FLOPs) zastępuje obliczenia w małym Transformerze.
+
+Mechanizm: do wejścia fp96 (4 warstwy, d = 96) dodaję sumę K = 4 osadzeń indeksowanych haszem ostatnich k ∈ {2, 3, 4, 6} bajtów (tablice 2^b wierszy × 96, inicjalizacja zerami, uczone gradientem). N-gram wychodzący poza początek okna dostaje wiersz „brak kontekstu”, więc model nie widzi niczego spoza 128 bajtów okna. Kod: `experiments/lm_bench.py --ngram_orders 2,3,4,6 --ngram_rows_log2 b`. Bez flagi ścieżka kodu jest ta sama co w Iteracji 1 (sprawdzenie: fp96_s0 musi odtworzyć 2,0409).
+
+Biegi (wszystkie 2000 kroków = 16,4 M tokenów, jak fp96):
+| nazwa | tablice | pamięć FP16 | po co |
+|---|---|---|---|
+| fp96_chk_s0 | brak | 1,009 MB | test, że zmiana kodu nie ruszyła baseline'u |
+| ng16_s0, ng16_s1 | 4 × 2^16 wierszy | ~51 MB | mechanizm |
+| ng12_s0 | 4 × 2^12 wierszy | ~4,2 MB | mechanizm przy pamięci porównywalnej z fp240 (5,84 MB) |
+| ng16_shift_s0 | jak ng16, indeksy przesunięte o 1 000 003 pozycje | ~51 MB | KONTROLA NEGATYWNA: te same parametry i rozkład indeksów, zerwany związek z kontekstem |
+
+Kryteria (σ = większy z rozstępów seedów fp96 (0,0085) i ng16):
+- H6a (równe tokeny i praktycznie równe FLOPs): `bpb(ng16) < 2,0367 − 2σ`.
+- H6b (zysk pochodzi z kontekstu, nie z parametrów): `bpb(ng16) < bpb(ng16_shift) − 2σ`.
+- H6c (ile szerokości zastępuje pamięć): `bpb(ng16) ≤ 1,8493`, czyli zamknięte ≥50% luki między fp96 (2,0367) a fp240 (1,6619), który kosztuje 5,43× więcej FLOPs.
+- Werdykt: POTWIERDZONE, jeśli H6a, H6b i H6c; NIEROZSTRZYGNIĘTE, jeśli H6a i H6b bez H6c; ODRZUCONE, jeśli H6a albo H6b nie zachodzi.
+- Raportowane dodatkowo: ng12 (ta sama oś przy 12× mniejszych tablicach), bilans bitów i energii odczytów.
+
+Znane ograniczenia przed startem: AdamW aktualizuje gęsto całe tablice (prawdziwa implementacja użyłaby rzadkich aktualizacji; analityczne FLOPs liczą tylko dotknięte wiersze); tablice 51 MB nie mieszczą się w SRAM, więc każdy odczyt wiersza to DRAM; korpus powtarzalny sprzyja pamięci.
