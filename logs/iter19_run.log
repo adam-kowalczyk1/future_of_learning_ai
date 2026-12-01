@@ -9,3 +9,4 @@ PID-W-WYOBRAŹNI {"seed": 20, "J": [0.2142, 0.0755]}
   WM seed 21 po 20 epizodach: J=0.1401 J_konc=0.0328 model_mse=0.0214
   WM seed 21 po 30 epizodach: J=0.1202 J_konc=0.0154 model_mse=0.0213
   WM seed 21 po 40 epizodach: J=0.1161 J_konc=0.0128 model_mse=0.0229
+  WM seed 21 po 50 epizodach: J=0.1124 J_konc=0.0095 model_mse=0.0273

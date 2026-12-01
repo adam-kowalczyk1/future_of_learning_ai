@@ -1,6 +1,6 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: INNER
-ostatni_zapis: "2026-12-01T23:26+01:00"
+ostatni_zapis: "2026-12-01T23:45+01:00"
 iteracje_zakonczone:
   1: "NIEROZSTRZYGNIĘTE — ternary przy równych bitach: 1,7729 vs 2,0366 (równe tokeny, TAK), vs 1,6580 (równe FLOPs treningu, NIE)"
   2: "NIEROZSTRZYGNIĘTE — model świata 0,1026 vs PID-oracle 0,1391; kryterium H2a wadliwe"
@@ -24,8 +24,9 @@ iteracje_zakonczone:
   6: "POTWIERDZONE — tablice n-gramów 4×2^16: 1,6663 vs fp96 2,0366 przy równych FLOPs; kontrola przesuniętych indeksów 2,0539; 2^12 wierszy: 1,8025; koszt: pamięć 51,3 MB"
 petla_zewnetrzna_1: "zrobiona 20:10 (findings.md sekcja 1a): operator Problem Reformulation, kierunek DEEPEN na dwóch osiach"
 iteracje_w_toku:
-  19: "Robotyka, SO-ARM100 sterowany momentem: logs/iter19_run.log → logs/iter19_so100_torque.json (seedy 20–24). Kryteria C1, C2 w PREREG.md."
-  20: "LLM, Muon vs AdamW na enwik8: bash scripts/run_iter20.sh → logs/iter20_run.log, logs/m20_*.json. Kryteria H20a, H20b (≥1,3× tokenów)."
+  19: "Robotyka, SO-ARM100 sterowany momentem: logs/iter19_run.log → logs/iter19_so100_torque.json. Kontrole: PID-50 0,40–0,60; PID 13k 0,2683; PID+komp. 0,3146. WM seed 20: 0,1142 po 50 epizodach (0,243 po 10); PID w modelu 0,2142. Kryteria C1, C2."
+  20: "LLM, Muon vs AdamW (enwik8): logs/iter20_run.log. Faza 1: AdamW 1e-3 2,7978; 2e-3 2,4651; 4e-3 2,2425 | Muon 0,01 2,1175; 0,02 2,0866; 0,04 2,0679. OBA optima na krawędzi siatki → werdykt wg litery po seedach 1, 2, ale rozstrzyga Iteracja 21 (T2)."
+  21: "AUDYT lr (ważne): baseline przy lr 2e-3 był niedostrojony o ~0,22 bpb. bash scripts/run_iter21.sh (po Iteracji 20) → logs/iter21_run.log, logs/a21_*_bracket.json. Kryteria T1 (tablice: separacja + zysk ≥ 0,10 przy najlepszych lr), T2 (Muon) w PREREG.md. Po wyniku nanieść skutki na wpisy Iteracji 1, 6, 13, 16, 18 w findings.md."
 petla_zewnetrzna_3: "zrobiona 23:20 (findings.md sekcja 1c): oba mechanizmy doszły do granic; operator GitHub & arXiv Mining (Muon); kierunek BROADEN"
 petla_zewnetrzna_2: "zrobiona 21:35 (findings.md sekcja 1b): operator Structural Bisociation (stronicowanie), kierunek DEEPEN na obu osiach"
 protokol: "v2 od 20:30 (PROTOCOL.md, sekcja Aktualizacja v2): src/ + tests/ + scripts/, .venv z pytest/ruff/mujoco, src/eval zamrożony, format iteracji z polami Sprzęt i Artefakty, commity protokołu jako research(protocol): ..., ≥3 seedy dla kluczowych twierdzeń. Uruchamiać: .venv/bin/python scripts/lm.py | scripts/arm.py; testy: .venv/bin/pytest (szybkie) i .venv/bin/pytest -m slow."
@@ -36,6 +37,7 @@ odrzucone_z_rzedu: 1  # 17b (przed nim 18 nierozstrzygnięte)
 iteracje_od_petli_zewnetrznej: 0
 literatura: "raport gotowy i wysłany: reports/Oszczędny trening modeli od zera.md; notatki w research_notes/"
 zasady_lokalne:
+  - "KAŻDE porównanie LLM: lr strojone osobno dla każdego ramienia narzędziem scripts/lr_bracket.py, optimum wewnątrz siatki (lekcja z Iteracji 20/21: baseline przy lr 2e-3 był niedostrojony)"
   - "użytkownik 2026-12-01 20:52: »Możesz pobrać jak chcesz pobieraj co chcesz« — dane i zależności pobierać bez pytania, do osobnych katalogów, potem raportować"
   - "na maszynie działa obcy proces użytkownika z innego projektu (hardware/real_arm/...) — nie dotykać; własne procesy zabijać tylko po PID, nigdy wzorcem"
   - "git: repo tylko w tym katalogu; przed git reset sprawdzić git rev-parse --show-toplevel"

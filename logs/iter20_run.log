@@ -81,3 +81,4 @@ m20_adamw_lr4e-3_s2 step 250 tok 2.0M t 15s val_bpb 3.4415
 m20_adamw_lr4e-3_s2 step 500 tok 4.1M t 32s val_bpb 2.8309
 m20_adamw_lr4e-3_s2 step 750 tok 6.1M t 50s val_bpb 2.5621
 m20_adamw_lr4e-3_s2 step 1000 tok 8.2M t 67s val_bpb 2.4294
+m20_adamw_lr4e-3_s2 step 1250 tok 10.2M t 85s val_bpb 2.3246
