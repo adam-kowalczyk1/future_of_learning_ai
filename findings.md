@@ -79,6 +79,29 @@ Następne pytanie: czy przewaga utrzymuje się na świeżych seedach (2b) i poza
 ```
 
 ```text
+Iteracja: 2b | Domena: Robotyka (tylko symulacja) — replikacja potwierdzająca Iteracji 2
+Oś przełomu & Mechanizm: ten sam co w Iteracji 2 (model świata + trening polityki w wyobraźni, 50 epizodów),
+  świeże seedy 10–14 dla metody i 110–114 dla PID-50; kryteria pełnej separacji zapisane przed startem.
+Kotwica problemu & Odrzucone ukryte założenie: że wynik Iteracji 2 był szczęściem trzech seedów albo
+  artefaktem wadliwego kryterium szumu.
+Bilans liczb (FLOPs/VRAM, Energia, Dane, Jakość):
+  - Dane: 50 epizodów (150 s); po 10 epizodach J = 0,1069–0,1094 [VERIFIED].
+  - Obliczenia: 258–351 s treningu na CPU na seed (maszyna obciążona) [VERIFIED].
+  - Jakość J [rad] [VERIFIED, logs/iter02b_arm.json]:
+      polityka z modelu świata, 50 ep.: 0,1020 / 0,1017 / 0,1020 / 0,1017 / 0,1020
+      PID-50:                           0,2046 / 0,2223 / 0,3118 / 0,2290 / 0,2780
+      PID-oracle 0,1391; PD + kompensacja grawitacji-oracle 0,1115
+Dowód / Literatura / Kod [etykiety]: experiments/arm_wm.py --seed0 10 --seeds 5; prerejestracja w commicie 315c847.
+Test Zabójczy (Killer Test) & Kontrola negatywna:
+  C1 (każdy seed metody lepszy od każdego seeda PID-50): TAK, 0,1020 < 0,2046 (szansa losowa 1/252).
+  C2 (każdy seed metody lepszy od PID-oracle): TAK, 0,1020 < 0,1391.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP — w granicach: symulacja własna, stan z propriocepcji, jedno zadanie)
+  Łącznie z Iteracją 2: 8 z 8 seedów metody w zakresie 0,1014–0,1049; rozrzut metody 0,0035, rozrzut PID-50 0,13.
+Następne pytanie: jak w Iteracji 5 — dłuższe okno historii akcji; oraz czy przewaga przetrwa luzy i strefę
+  martwą serw (cechy SO-101), których symulator jeszcze nie ma.
+```
+
+```text
 Iteracja: 5 | Domena: Robotyka (tylko symulacja)
 Oś przełomu & Mechanizm: jakość poza rozkładem. Polityka z Iteracji 2 (model świata + wyobraźnia, 50 epizodów
   na obiekcie nominalnym) testowana BEZ ponownego uczenia na 7 zaburzonych obiektach; kontrole też bez strojenia.
