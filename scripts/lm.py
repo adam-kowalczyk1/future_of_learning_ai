@@ -61,9 +61,11 @@ with Profile() as prof:
         if a.reset_tables:
             for e in m.ng:
                 torch.nn.init.zeros_(e.weight)
+    trunk0 = {n: p.detach().clone() for n, p in m.named_parameters() if not n.startswith("ng.")} if a.trunk_lr_mult == 0 else None
     also = {"start": round(val_bpb(m, C2), 4)} if C2 else {}
     curve = train_lm(m, C, a.steps, a.lr, a.bs, a.eval_every, a.trunk_lr_mult, a.name, lambda s: print(s, flush=True))
     c, ptq = cost(m), {}
+    trunk_unchanged = all(torch.equal(p, trunk0[n]) for n, p in m.named_parameters() if n in trunk0) if trunk0 else None
     if orders and a.ng_ptq_bits:
         W0 = [e.weight.data.clone() for e in m.ng]
         base_mb = (c["bits"] - 16 * len(orders) * (C.rows + 1) * a.d) / 8e6
@@ -83,7 +85,7 @@ with Profile() as prof:
     if by_novelty:
         print(f"{a.name} okna nowe ({by_novelty['n_novel']}): val_bpb {by_novelty['novel']} | wszystkie {by_novelty['all']}", flush=True)
 
-out = {"name": a.name, "cfg": vars(a), "model": asdict(cfg), **c, "ptq": ptq, "also": also, "by_novelty": by_novelty, "steps": a.steps, "tokens": a.steps * a.bs * a.ctx,
+out = {"name": a.name, "cfg": vars(a), "model": asdict(cfg), **c, "ptq": ptq, "also": also, "by_novelty": by_novelty, "trunk_unchanged": trunk_unchanged, "steps": a.steps, "tokens": a.steps * a.bs * a.ctx,
        "final_val_bpb": curve[-1]["val_bpb"], "curve": curve, "profile": prof.report()}
 json.dump(out, open(f"logs/{a.name}.json", "w"))
 print("WYNIK", json.dumps({k: out[k] for k in ("name", "mbytes", "steps", "tokens", "final_val_bpb", "profile")}), flush=True)
