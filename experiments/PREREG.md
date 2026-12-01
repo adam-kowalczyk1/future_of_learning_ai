@@ -193,3 +193,18 @@ Kryteria (σ = większy rozstęp seedów danej metryki wśród porównywanych wa
 - Raportowane dodatkowo: bpb_A i bpb_B po fazie B dla wszystkich 4 wariantów oraz ich suma.
 
 Znane ograniczenia przed startem: dwie domeny, jedna kolejność (A → B), 2 seedy; tablice obu domen dzielą wiersze przez haszowanie (kolizje i wspólne n-gramy ASCII); faza B krótka (8,2 M tokenów); brak wariantu z przeplataniem danych, który wg literatury jest najskuteczniejszy.
+
+## Iteracja 11 — Audyt Red-Team potwierdzonej Iteracji 6 (protokół v2) (2026-12-01)
+
+Rola: Adversarial Red-Team Auditor. Zarzuty do sprawdzenia przed utrzymaniem `POTWIERDZONE` dla tablic n-gramów:
+1. **Powtórzenia train/val.** Korpus stron man zawiera aliasy i szablonowe sekcje; podział po bajtach (95/5) może zostawiać w walidacji tekst obecny dosłownie w treningu. Mechanizm oparty na pamięci kontekstów mógł wygrać samym zapamiętaniem.
+2. **Za mało seedów.** Iteracja 6 ma 2 seedy; protokół v2 wymaga ≥ 3 dla kluczowych twierdzeń.
+3. **Wyciek celu przez indeks n-gramu.** Sprawdzony testami `tests/test_data.py` (indeks na pozycji i nie zależy od bajtów > i; maska okna) — 24 testy przechodzą.
+
+Kod: `scripts/audit_lm_duplicates.py` (okno „nowe” = żaden z 4 rozłącznych fragmentów po 32 B nie występuje dosłownie w zbiorze treningowym), wagi z fazy A Iteracji 10 (`logs/ckpt_fp_s0.pt`, `logs/ckpt_ng_s0.pt`; muszą odtwarzać 2,0409 i 1,6636). Trzeci seed: `scripts/lm.py --seed 2` dla fp96 i dla tablic 4×2^16.
+
+Kryteria (zapisane przed pomiarem):
+- A1 (zysk na oknach nowych): `zysk_nowe = bpb_fp96(nowe) − bpb_ng16(nowe)`. Twierdzenie Iteracji 6 UTRZYMANE, jeśli `zysk_nowe ≥ 0,5 · zysk_wszystkie` i jest co najmniej 200 okien nowych; OBNIŻONE do NIEROZSTRZYGNIĘTE, jeśli 0,25–0,5; OBALONE jako mechanizm ogólny (zysk = zapamiętane powtórzenia), jeśli < 0,25.
+- A2 (seedy): każdy z 3 seedów z tablicami ma bpb niższe niż każdy z 3 seedów fp96.
+- Werdykt audytu: POTWIERDZONE (Iteracja 6 utrzymana), jeśli A1 „utrzymane” i A2; ODRZUCONE (Iteracja 6 obalona), jeśli A1 „obalone”; inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane dodatkowo: udział okien walidacyjnych z dosłownym powtórzeniem 16/32/64 B; jeśli udział dla 32 B przekracza 20%, od Iteracji 12 każdy wynik LLM podaję też osobno na oknach nowych.

@@ -14,3 +14,5 @@ clA_ng_s0 step 500 tok 4.1M t 51s val_bpb 1.8775
 clA_ng_s0 step 750 tok 6.1M t 90s val_bpb 1.7986
 clA_ng_s0 step 1000 tok 8.2M t 113s val_bpb 1.7512
 clA_ng_s0 step 1250 tok 10.2M t 136s val_bpb 1.7160
+clA_ng_s0 step 1500 tok 12.3M t 158s val_bpb 1.6855
+clA_ng_s0 step 1750 tok 14.3M t 181s val_bpb 1.6708
