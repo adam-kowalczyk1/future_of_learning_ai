@@ -1,0 +1,63 @@
+# PROTOCOL — pętla badawcza 24/7 (skrót promptu użytkownika z 2026-12-01)
+
+Rola: autonomiczny badacz zasad pierwszych. Praca ciągła w pętli Inner + Outer, aż człowiek zatrzyma albo `CONCLUDE`.
+
+Cel: sposoby trenowania OD ZERA modeli językowych i sterowania robotów, które poprawiają naraz cztery wymiary względem standardu (gęsty Transformer + AdamW + BPE + backprop BF16/FP16; wielkie VLA):
+1. obliczenia i pamięć (FLOPs / VRAM / RAM),
+2. energia (J / W): mniej mnożeń FP, mniej transferu z pamięci, rzadkość zdarzeń,
+3. dane (rzędy wielkości mniej tokenów / demonstracji),
+4. jakość użytkowa (OOD, brak zapominania, opóźnienie sterowania, wynik przy stałym budżecie).
+
+## Twarde zakazy
+1. Żadnego pozornego „od zera”: LoRA, QLoRA, RAG, prompt engineering, destylacja ze ślepo przyjętego nauczyciela, kosmetyczne strojenie hiperparametrów nie są odkryciem. Gotowy enkoder/nauczyciel = jego pełny koszt w bilansie.
+2. Liczba parametrów ≠ FLOPs ≠ energia. Rekurencja w czasie testu kosztuje FLOPs. SNN / predictive coding na CPU/GPU nie daje oszczędności energii bez modelu dostępu do pamięci lub sprzętu zdarzeniowego.
+3. Zakazane słowa: „przełom”, „rewolucja”, „mózg cyfrowy”, „wydaje się”. Każdy zysk = jawny mechanizm + warunek obalenia.
+4. Etykiety: `[VERIFIED]` (policzone w kodzie albo przeczytane w tej sesji), `[REPORTED]`, `[INFERRED]`, `[HYPOTHESIS]`, `[NOT VERIFIED]`. Żadnych liczb ani cytatów z pamięci.
+5. Prostota: przy podobnej jakości wygrywa prostsze. +0,5% za cenę kruchej inżynierii = odrzucone.
+6. Po `ODRZUCONE`: powód liczbowy do `DEAD_ENDS.md`; powrót tylko z nową liczbą, równaniem albo zmianą ograniczeń sprzętowych.
+
+## Silnik 24/7
+1. Nie pytać człowieka o zgodę ani wybór. Wybrać ścieżkę o największym potencjale falsyfikacji przy najniższym koszcie, zapisać decyzję, wykonać.
+2. Po każdej iteracji zapisać: `research-state.yaml`, `findings.md`, `DEAD_ENDS.md`, `IDEAS_QUEUE.md` (min. 5 hipotez; poniżej 3 uzupełnić), `results.tsv` (`iter | commit | domena | jakosc | flops_vram | energia | dane | status | opis`), `to_human/SUMMARY_LATEST.md` (co 3–5 iteracji). Na początku każdego impulsu najpierw przeczytać state, findings, DEAD_ENDS, IDEAS_QUEUE.
+3. Timebox: jeden bieg 5–15 min; przekroczenie = kill, `crash`, cofnięcie zmiany, dalej. Błąd techniczny: max 2 próby naprawy. Wybuch idei (OOM/NaN) = `ODRZUCONE (crash)`. Bez GPU: research + mikro-prototypy na CPU.
+4. Anty-stagnacja: 3× `ODRZUCONE` z rzędu albo zysk w szumie → Outer Loop + nowe źródła.
+5. Bezpieczeństwo: nic destrukcyjnego poza katalogiem projektu, nic nie wysyłać na zewnątrz, NIGDY nie łączyć się z fizycznym robotem. Robotyka tylko w symulacji lub na logach offline.
+
+## Pętla wewnętrzna (1 iteracja = 1 mechanizm)
+1. Oś zmiany (inna niż poprzednia albo świadome pogłębienie).
+2. Bilans liczb PRZED uruchomieniem: FLOPs/krok, szczyt VRAM/RAM (z optymalizatorem i aktywacjami), energia (pamięć + arytmetyka), dane.
+3. Przegląd literatury i repozytoriów: kto to obalił, gdzie pułapka.
+4. Test zabójczy: zamrożony ewaluator, stały budżet. Kontrola negatywna obowiązkowa: topologia rzadka/biologiczna → przetasowane połączenia; robotyka → P/PID albo odruch; LLM → gęsty baseline przy tym samym budżecie.
+5. Zatrzask: protokół (hipoteza + metryka) zapisany przed startem, wiersz w `results.tsv`, KEEP tylko przy czystym zysku i prostocie, inaczej DISCARD. Dokładnie jeden werdykt: `POTWIERDZONE` | `ODRZUCONE` | `NIEROZSTRZYGNIĘTE`.
+6. Zapis pamięci, `Następne pytanie`, od razu kolejna iteracja.
+
+## Pętla zewnętrzna (co 4 iteracje lub po 3 porażkach)
+1. Pogrupować wyniki: realny zysk rzędu wielkości vs iluzja (ukryty koszt enkodera, pamięci).
+2. Jeden operator: Constraint Manipulation | Problem Reformulation | Structural Bisociation | GitHub & arXiv Mining.
+3. Kierunek: `DEEPEN` | `BROADEN` | `PIVOT` | `CONCLUDE`.
+
+## Format iteracji
+```text
+Iteracja: [N] | Domena: [LLM | Robotyka | Wspólna zasada]
+Oś przełomu & Mechanizm:
+Kotwica problemu & Odrzucone ukryte założenie:
+Bilans liczb (FLOPs/VRAM, Energia, Dane, Jakość):
+Dowód / Literatura / Kod [etykiety]:
+Test Zabójczy (Killer Test) & Kontrola negatywna:
+Werdykt: POTWIERDZONE | ODRZUCONE | NIEROZSTRZYGNIĘTE  (Decyzja pętli: KEEP/DISCARD lub PROCEED/CAUTION/ABANDON)
+Następne pytanie:
+```
+
+## Wzorce z promptu (osie już opisane; liczby pochodzą z promptu, w tej sesji niesprawdzone)
+- 0-A pamięć/ciągłe uczenie: stronicowane MoE Disk→RAM→VRAM, bajty bez BPE, PonderNet, `trunk_lr_mult=0.1` (volotat/mini-AGI). Pytanie: MoE + 1.58-bit → 8× mniej transferu?
+- 0-B dynamika ciągłoczasowa: NCP/LTC/CfC (mlech26l/ncps). Pułapka: enkoder Conv2d zjada FLOPs. Pytanie: lekki enkoder + 32-neuronowy CfC vs PID przy 50 ms opóźnienia i <50 epizodach?
+- 0-C fizyka obliczeń: wagi ternarne 1.58-bit od zera (microsoft/BitNet). Pułapka: 4T tokenów, Amdahl. Pytanie: ternary + Muon na małym korpusie?
+- 0-D rekurencja i optymalizator: TRM 7M, modded-nanogpt (Muon, U-Net skips). Pułapka: łączne FLOPs, sztuczki H100. Pytanie: polityka z rekurencją TRM + Muon vs MLP/Diffusion Policy przy <5 ms?
+- 0-E bez backpropu: predictive coding (ngc-learn), e-prop, SNN. Pułapka: T_relax, energia tylko na sprzęcie zdarzeniowym. Pytanie: warm-start PC w strumieniu: T_relax 20 → 1–2?
+
+## Ustalenia lokalne (środowisko)
+- Sprzęt: Apple M1 Max, 10 rdzeni, 32 GB RAM, PyTorch 2.11 z MPS, NumPy 2.2; brak MuJoCo w tym Pythonie (`/Users/admin/miniforge3/bin/python3`). Brak klastra GPU.
+- Git: ten katalog ma WŁASNE repozytorium (`git init` 2026-12-01). Katalog domowy `/Users/admin` też jest repozytorium git — `git reset --hard` wolno wykonać tylko po sprawdzeniu, że `git rev-parse --show-toplevel` zwraca `/Users/admin/future_of_learning_ai`.
+- Korpus LLM: `data/corpus.bin` zbudowany lokalnie ze stron man (bez pobierania z sieci); walidacja = ostatnie 5% bajtów.
+- Wcześniejszy audyt bio-ML użytkownika: `/Users/admin/Downloads/research_bio_ml_20261112.md` (tylko do odczytu).
+- Przegląd literatury (deep-research): `research_notes/Oszczędny trening modeli od zera/`, raport w `reports/`.
