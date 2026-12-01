@@ -30,3 +30,4 @@ e8_fp240_ng16_s1 step 1250 tok 10.2M t 280s val_bpb 1.9697
 e8_fp240_ng16_s1 step 1500 tok 12.3M t 336s val_bpb 1.9373
 e8_fp240_ng16_s1 step 1750 tok 14.3M t 393s val_bpb 1.9154
 e8_fp240_ng16_s1 step 2000 tok 16.4M t 450s val_bpb 1.9028
+e8_fp240_ng16_s1 PTQ tablic 4 bit: val_bpb 1.9034 pamięć 37.823 MB
