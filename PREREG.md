@@ -453,3 +453,17 @@ Kryteria:
 - Raportowane: PD strojony w modelu bez kompensacji; błąd nauczonej kompensacji względem prawdziwej (w jednostkach znormalizowanego momentu); czy optimum siatki leży na krawędzi.
 
 Znane ograniczenia przed startem: tylko symulacja; sterowanie momentem nie jest interfejsem prawdziwych serw SO-101; kolizje wyłączone.
+
+## Iteracja 26 — LLM — zysk tablic n-gramów przy modelu 6× większym, z dostrojonym lr obu stron (enwik8) (2026-12-02)
+
+Skąd: Iteracja 18 dała zysk 0,083 bpb przy d = 240, ale przy niedostrojonym lr 2e-3 dla obu stron; po audycie Iteracji 21 ma status hipotezy. Od wyniku zależy, czy mechanizm jest tylko zamiennikiem pojemności dla bardzo małych modeli.
+
+Biegi (`scripts/run_iter26.sh`): enwik8, d = 240 (2,76 M wag w blokach), 2000 kroków; `scripts/lr_bracket.py` osobno dla fp240 i fp240 + tablice 4×2^16 (podwajanie lr od 4e-3 do domknięcia, potem 3 seedy przy najlepszym).
+
+Kryteria:
+- H26a: każdy z 3 seedów z tablicami lepszy od każdego z 3 seedów fp240 (przy najlepszych lr).
+- H26b: zysk ≥ 0,10 bpb (dla d = 96 po strojeniu: 0,2166).
+- Werdykt: POTWIERDZONE, jeśli H26a i H26b; ODRZUCONE, jeśli brak separacji albo zysk < 0,05 (mechanizm tylko dla bardzo małych modeli); inaczej NIEROZSTRZYGNIĘTE.
+- Warunek ważności: optima wewnątrz siatek. Raportowane: stosunek zysku do d = 96; okna nowe; profil pamięci.
+
+Znane ograniczenia przed startem: wczesna faza uczenia (16,4 M tokenów); biegi d = 240 trwają ok. 6–8 min (limit 1200 s).
