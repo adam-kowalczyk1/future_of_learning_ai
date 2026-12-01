@@ -29,10 +29,13 @@ ap.add_argument("--seed0", type=int, default=0)
 ap.add_argument("--delay", type=int, default=5)
 ap.add_argument("--hist", type=int, default=0, help="okno historii akcji; 0 = równe opóźnieniu")
 ap.add_argument("--servo", type=int, default=0)
+ap.add_argument("--sim", choices=["torch", "mujoco"], default="torch", help="silnik fizyki: własny (PyTorch) albo MuJoCo")
 ap.add_argument("--out", required=True)
 a = ap.parse_args()
 
 nominal = ArmParams(delay=a.delay, servo=bool(a.servo))
+if a.sim == "mujoco":
+    from src.sim.arm_mujoco import MujocoArm as Arm
 arm, hist = Arm(nominal), max(a.hist, a.delay)
 PLANTS = {"nominalny": {}, "masa2 x1.5": {"m2": 0.30}, "masa2 x2 (ładunek)": {"m2": 0.40}, "tarcie x2": {"bv": 0.4, "tc": 0.06},
           "tarcie x0.5": {"bv": 0.1, "tc": 0.015}, "opóźnienie 30 ms": {"delay": 3}, "opóźnienie 80 ms": {"delay": 8}, "szum czujników x5": {"noise": 5.0}}

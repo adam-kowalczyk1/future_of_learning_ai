@@ -16,8 +16,8 @@ import torch
 import torch.nn.functional as F
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from src.data.corpus import VAL_CTX, VAL_WINDOWS, load_corpus, windows  # noqa: E402
-from src.models.lm import ByteLM, LMConfig  # noqa: E402
+from src.data.corpus import VAL_CTX, VAL_WINDOWS, load_corpus, windows
+from src.models.lm import ByteLM, LMConfig
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--corpus", default="data/corpus.bin")

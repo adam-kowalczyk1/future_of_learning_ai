@@ -208,3 +208,20 @@ Kryteria (zapisane przed pomiarem):
 - A2 (seedy): każdy z 3 seedów z tablicami ma bpb niższe niż każdy z 3 seedów fp96.
 - Werdykt audytu: POTWIERDZONE (Iteracja 6 utrzymana), jeśli A1 „utrzymane” i A2; ODRZUCONE (Iteracja 6 obalona), jeśli A1 „obalone”; inaczej NIEROZSTRZYGNIĘTE.
 - Raportowane dodatkowo: udział okien walidacyjnych z dosłownym powtórzeniem 16/32/64 B; jeśli udział dla 32 B przekracza 20%, od Iteracji 12 każdy wynik LLM podaję też osobno na oknach nowych.
+
+## Iteracja 12 — Robotyka — replikacja w MuJoCo: czy wynik nie jest artefaktem własnego symulatora (2026-12-01)
+
+Role v2. Architect: jedyny potwierdzony mechanizm robotyki (Iteracje 2b, 5, 7) był mierzony wyłącznie na symulatorze, który sam napisałem; protokół v2 wskazuje MuJoCo. Simulation Engineer: `src/sim/arm_mujoco.py` — to samo ramię (masy, długości, bezwładność wirnika jako `armature`, tarcie lepkie jako `damping`), ale dynamikę liczy MuJoCo 4.1, a tarcie suche to natywne `frictionloss` (więz z prawdziwym przyleganiem) zamiast tanh. Opóźnienie 50 ms i szum czujników w opakowaniu, jak dotąd.
+
+Kontrola krzyżowa przed pomiarem (`tests/test_arm_mujoco.py`, 28 testów przechodzi): grawitacja zgodna do 1e-5 N·m, macierz bezwładności do 1e-6, trajektorie bez tarcia suchego różnią się o ≤ 0,015 rad na 1 s ruchu o zakresie 2,3 rad; wzmocnienia PID-oracle z własnego symulatora dają w MuJoCo J = 0,1410 (u mnie 0,1391).
+
+Bieg: `.venv/bin/python scripts/arm.py --mode wm --sim mujoco --hist 10 --seed0 30 --seeds 5 --out logs/iter12_mujoco.json` (świeże seedy 30–34 i 130–134; PID-oracle i PD+kompensacja strojone od nowa W MuJoCo, 55 000 epizodów każdy; model świata i polityka uczone wyłącznie na epizodach z MuJoCo).
+
+Kryteria:
+- C1: każdy z 5 seedów polityki ma J niższe niż każdy z 5 seedów PID-50.
+- C2: każdy z 5 seedów polityki ma J niższe niż PID-oracle strojony w MuJoCo.
+- Werdykt: POTWIERDZONE, jeśli C1 i C2; ODRZUCONE, jeśli średnia polityki ≥ J PID-oracle; inaczej NIEROZSTRZYGNIĘTE.
+
+Audyt Red-Team (do sprawdzenia po biegu): te same zadania testowe i ziarno szumu dla wszystkich regulatorów; polityka nie dostaje żadnej obserwacji, której nie ma PID (poza własną historią akcji); liczby w findings.md zgodne z `logs/iter12_mujoco.json`.
+
+Znane ograniczenia przed startem: nadal symulacja i ta sama parametryzacja obiektu; MuJoCo zmienia integrator i model tarcia, nie zmienia zadania.
