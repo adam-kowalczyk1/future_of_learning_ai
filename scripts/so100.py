@@ -12,7 +12,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.eval.controls_nd import N_TEST, direct, pid_nd, test_J_nd, tune_pid_50_nd, tune_pid_search_nd
-from src.learning.world_model import ModelArm, macs, policy_ctrl, train_wm
+from src.learning.world_model import ModelArm, grid_tune_pd_shared, learned_gravity_ff, macs, policy_ctrl, train_wm
 from src.profile.profiler import Profile
 from src.sim.so100 import So100, So100Params, So100Torque
 
@@ -23,6 +23,7 @@ ap.add_argument("--seed0", type=int, default=0)
 ap.add_argument("--delay", type=int, default=5)
 ap.add_argument("--hist", type=int, default=10)
 ap.add_argument("--torque", type=int, default=0, help="1 = sterowanie momentem (bez regulatora w serwie)")
+ap.add_argument("--pdff", type=int, default=0, help="1 = zamiast PID w wyobraźni: PD wspólny + kompensacja grawitacji z nauczonego modelu (tylko --torque 1)")
 ap.add_argument("--out", required=True)
 a = ap.parse_args()
 arm, W = (So100Torque if a.torque else So100)(So100Params(delay=a.delay)), (256, 128)
@@ -69,6 +70,17 @@ with Profile() as prof:
         out["wm_train_s"].append(wm["t_fit"])
         marm = ModelArm(wm, arm.p)
         marm.nj, marm.tasks = arm.nj, arm.tasks
+        if a.pdff:  # regulator pośredni: PD wspólny strojony siatką w modelu, bez i z kompensacją grawitacji z nauczonego modelu
+            ffl = learned_gravity_ff(wm, arm.p.umax)
+            q_t = arm.tasks(N_TEST, torch.Generator().manual_seed(9999))[1]
+            Kp_, _, e1 = grid_tune_pd_shared(marm, torch.Generator().manual_seed(777))
+            Kf_, _, e2 = grid_tune_pd_shared(marm, torch.Generator().manual_seed(777), ff=ffl)
+            r = {"seed": s, "J_pd": test_J_nd(arm, lambda: pid_nd(rep(Kp_), arm)), "J": test_J_nd(arm, lambda: pid_nd(rep(Kf_), arm, ffl)),
+                 "K_pd": [round(Kp_[0, 0].item(), 2), round(Kp_[2, 0].item(), 2)], "K_pdff": [round(Kf_[0, 0].item(), 2), round(Kf_[2, 0].item(), 2)], "krawedz": [e1, e2],
+                 "blad_ff": round((ffl(q_t) - arm.gravity_ff(q_t)).abs().mean().item(), 4)}
+            out["pid_imagined"].append(r)
+            print("PD+FF-W-MODELU", json.dumps(r), flush=True)
+            continue
         Ki = tune_pid_search_nd(marm, torch.Generator().manual_seed(777), 4000, 10, rounds=(0.3, 0.15, 0.07), n_pert=500)  # 55 000 epizodów w modelu
         r = {"seed": s, "J": test_J_nd(arm, lambda: pid_nd(rep(Ki), arm))}
         out["pid_imagined"].append(r)

@@ -211,3 +211,24 @@ def grid_tune_pd(arm_like, gen, ff=None, n_tasks=10, kps=(1.0, 2.0, 4.0, 7.0, 12
     K = grid[J.argmin()]
     edge = bool(K[0] in (kps[0], kps[-1]) or K[1] in (kps[0], kps[-1]) or K[4] in (kds[0], kds[-1]) or K[5] in (kds[0], kds[-1]))
     return K, J.min().item(), edge
+
+
+def grid_tune_pd_shared(arm_like, gen, ff=None, n_tasks=10, kps=(0.7, 1.0, 1.4, 2.0, 2.8, 4.0, 5.6), kds=(0.1, 0.15, 0.25, 0.4, 0.6, 0.8, 1.1)):
+    """Strojenie PD o wzmocnieniach WSPÓLNYCH dla wszystkich stawów (ramiona o dowolnej liczbie stawów), siatka domknięta
+    (Kp, Kd), Ki = 0. arm_like: prawdziwy obiekt albo ModelArm z ustawionymi nj i tasks. Zwraca (K (3, nj), J, na_krawędzi)."""
+    import itertools
+
+    from src.eval.controls_nd import pid_nd
+
+    nj = arm_like.nj
+    q0, qt = arm_like.tasks(n_tasks, gen)
+    grid = list(itertools.product(kps, kds))
+    K = torch.zeros(len(grid), 3, nj)
+    for i, (kp, kd) in enumerate(grid):
+        K[i, 0], K[i, 2] = kp, kd
+    c = len(grid)
+    J, _, _ = arm_like.rollout(pid_nd(K.repeat_interleave(n_tasks, 0), arm_like, ff), q0.repeat(c, 1), qt.repeat(c, 1), gen)
+    J = J.view(c, n_tasks).mean(1)
+    i = int(J.argmin())
+    edge = grid[i][0] in (kps[0], kps[-1]) or grid[i][1] in (kds[0], kds[-1])
+    return K[i], J[i].item(), edge

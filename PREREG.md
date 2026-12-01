@@ -437,3 +437,19 @@ Kryteria:
 - Warunek ważności: optimum lr wewnątrz siatki. Raportowane: wynik na oknach nowych, czas biegu.
 
 Znane ograniczenia przed startem: lr Muona wzięte z Iteracji 21 (strojone bez tablic), nie strojone łącznie; model 0,5 M parametrów, wczesna faza uczenia.
+
+## Iteracja 25 — Robotyka — regulator pośredni przy 6 stawach: PD + kompensacja grawitacji z nauczonego modelu (SO-ARM100, moment) (2026-12-02)
+
+Skąd: w Iteracji 19 polityka neuronowa przy 6 stawach tylko dorównała dobrze nastrojonemu PD (0,1134 vs 0,1155), a PD z kompensacją grawitacji z PRAWDZIWEGO modelu był lepszy (0,1066). W Iteracji 23 (2 stawy) kompensacja wyciągnięta z nauczonego modelu myliła się o ~1% i dała regulator w granicy 5% klasycznego optimum. Pytanie: czy przy 6 stawach identyfikacja z 50 epizodów + prosty regulator bije politykę neuronową?
+
+Mechanizm: `learned_gravity_ff` (bez zmian, dowolna liczba stawów) + `grid_tune_pd_shared` — PD o wzmocnieniach wspólnych dla stawów, siatka domknięta 7×7 (Kp, Kd) w całości w modelu świata. Bieg: `.venv/bin/python scripts/so100.py --torque 1 --pdff 1 --seed0 30 --seeds 5 --out logs/iter25_so100_pdff.json` (świeże seedy 30–34; polityka neuronowa uczona z tego samego modelu służy jako punkt porównania).
+
+Odniesienia z audytu Iteracji 19 (siatka wprost na zadaniach testowych): PD 0,1155; PD + kompensacja z prawdziwego modelu 0,1066.
+
+Kryteria:
+- S1: średnie J(PD + kompensacja z nauczonego modelu) ≤ 1,05 · 0,1066 = 0,1119.
+- S2: średnie J(PD + kompensacja z nauczonego modelu) < średnie J(polityka neuronowa z tych samych seedów).
+- Werdykt: POTWIERDZONE, jeśli S1 i S2 (przy 6 stawach prosty regulator z nauczonego modelu jest lepszy od sieci); ODRZUCONE, jeśli średnia > 0,1155 (nauczona kompensacja nic nie daje ponad zwykły PD); inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane: PD strojony w modelu bez kompensacji; błąd nauczonej kompensacji względem prawdziwej (w jednostkach znormalizowanego momentu); czy optimum siatki leży na krawędzi.
+
+Znane ograniczenia przed startem: tylko symulacja; sterowanie momentem nie jest interfejsem prawdziwych serw SO-101; kolizje wyłączone.
