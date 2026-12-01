@@ -28,3 +28,5 @@ PID-W-WYOBRAŹNI {"seed": 13, "J": [0.2904, 0.1982]}
   WM seed 14 po 30 epizodach: J=0.1601 J_konc=0.0599 model_mse=0.1008
   WM seed 14 po 40 epizodach: J=0.1485 J_konc=0.0466 model_mse=0.0906
   WM seed 14 po 50 epizodach: J=0.1402 J_konc=0.0383 model_mse=0.0851
+PID-W-WYOBRAŹNI {"seed": 14, "J": [0.1502, 0.0307]}
+WYNIK {"direct": [0.1038, 0.0031], "pid50": [0.1599, 0.1567, 0.1453, 0.1564, 0.1531], "pid_search_13k": [0.1362, 0.0226], "pid_imagined": [0.1671, 0.1694, 0.1544, 0.2904, 0.1502], "wm_50ep": [0.1414, 0.136, 0.1379, 0.1408, 0.1402], "profile": {"wall_s": 2987.4, "peak_rss_gib": 2.82, "mps_driver_gib": 0.0, "within_limit": true}}

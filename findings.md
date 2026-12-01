@@ -661,6 +661,56 @@ Następne pytanie: (oś tablic zamknięta dla eskalacji) gdzie zostaje praktyczn
 - Robotyka: więcej stopni swobody na modelu prawdziwego ramienia (SO-101 w MuJoCo) — najsłabszy punkt dowodów to jedno zadanie o 2 stopniach swobody.
 - Eskalacja: nadal nic nie wymaga większego GPU (największy bieg: 7,4 GiB).
 
+```text
+Iteracja: 17b | Domena: Robotyka (tylko symulacja) | Sprzęt: M1 Max CPU, MuJoCo 4.1 (SO-ARM100, interfejs pozycyjny)
+Oś przełomu & Mechanizm: poprawiona adaptacja Iteracji 17 — model świata i polityka pracują na komendach
+  bezwzględnych (cel + przesunięcie), polityka resztkowa startuje dokładnie z odruchu „komenda = cel”.
+Kotwica problemu & Odrzucone ukryte założenie: że porażka Iteracji 17 wynikała z wady adaptacji (model nie
+  widział celu), a nie z samego mechanizmu na tym obiekcie.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): jak w Iteracji 17; trening 517–634 s CPU na seed.
+  J [rad], świeże seedy 10–14 [VERIFIED, logs/iter17b_so100.json]:
+      komenda wprost:                          0,1038
+      polityka po 10 / 20 / 30 / 40 epizodach: 0,196–0,227 / 0,168–0,188 / 0,153–0,167 / 0,143–0,149
+      polityka po 50 epizodach:                0,1414 / 0,1360 / 0,1379 / 0,1408 / 0,1402  (średnia 0,1393)
+      PID strojony w modelu świata:            0,1671 / 0,1694 / 0,1544 / 0,2904 / 0,1502
+      PID-50: 0,145–0,160; PID strojony 13 000 epizodów: 0,1362
+  Diagnostyka poza kryteriami (logs/iter17_diag_overdrive_grid.json): najlepsze proste przesterowanie
+  u = Kp·e − Kd·dq, wybrane wprost na zadaniach testowych, daje 0,1036 wobec 0,1038 — brak zapasu.
+Artefakty Inżynieryjne & Testy (Full Dev): tryb abs_cmd i zerowa inicjalizacja polityki w
+  src/learning/world_model.py; zapis komend bezwzględnych w src/sim/so100.py; test zapisu w tests/test_so100.py.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 5032c11 [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  N1 (średnia ≤ 0,1058): 0,1393 → NIE.   N2: NIE.
+  Audyt własnej diagnozy: poprawka nie zmieniła wyniku (0,1393 wobec 0,1390 w Iteracji 17), więc „model nie
+  widział celu” NIE było przyczyną porażki. Twardszy fakt: polityka startuje z 0,1038 (odruch), a już po
+  pierwszej rundzie treningu w wyobraźni ma 0,20 — uczenie w modelu z 10 epizodów przy 6 stawach psuje dobry
+  start, a 50 epizodów go nie odrabia.
+Werdykt: ODRZUCONE  (Decyzja pętli: DISCARD dla interfejsu pozycyjnego; zmiany kodu zostają, bo nie ruszają
+  ścieżki ramienia 2-członowego)
+  Granica mechanizmu [INFERRED]: model świata + wyobraźnia pomaga tylko tam, gdzie (a) jest zapas ponad prosty
+  odruch i (b) model z kilkudziesięciu epizodów jest dość dokładny. Na serwie z dobrze nastrojoną pętlą
+  wewnętrzną nie zachodzi (a); przy 6 stawach wątpliwe jest (b).
+Następne pytanie: czy przy tych samych 6 stawach, ale ze sterowaniem momentem (jest zapas: ręczny PID 0,22),
+  mechanizm działa? → Iteracja 19.
+```
+
+## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
+
+**Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
+
+| Mechanizm | Gdzie działa (zmierzone) | Gdzie przestaje (zmierzone) |
+|---|---|---|
+| Haszowane tablice n-gramów w LM | mały model (0,44 M wag), krótki trening: 0,38–0,45 bpb przy równych FLOPs, dwa korpusy | zysk maleje z treningiem (0,45 → 0,24 przy 2,5×) i z modelem (0,45 → 0,083 przy 6× większym); nie chroni przed zapominaniem (Iteracje 10, 15) |
+| Model świata + polityka w wyobraźni | ramię 2-członowe sterowane momentem: 0,102 vs 0,136–0,139 dla PID; pięć niezależnych sprawdzeń | SO-ARM100 z regulatorem w serwie: 0,139 vs 0,104 dla wysłania celu wprost (Iteracje 17, 17b); tam nie ma zapasu ponad odruch |
+
+**Wzorzec `[INFERRED]`:** tania, ustrukturyzowana pamięć lokalnej struktury pomaga wtedy, gdy punkt odniesienia tej struktury nie ma. Mały model nie ma pojemności na statystyki krótkich kontekstów — tablice ją dają; większy model już ją ma. PID nie zna dynamiki obiektu — model świata ją daje; serwo z dobrą pętlą wewnętrzną już ją „zna”. W obu dziedzinach zysk nie rośnie ze skalą, tylko wypełnia lukę słabego punktu odniesienia.
+
+**Błędy własne wychwycone w tym cyklu:** diagnoza „model nie widział celu” (Iteracja 17) okazała się nietrafna — poprawka 17b nie zmieniła wyniku. Zostaje w zapisie jako ostrzeżenie przed tłumaczeniem porażki błędem adaptacji bez testu.
+
+**Operator: GitHub & arXiv Mining.** Pobrane źródło KellerJordan/Muon → Iteracja 20 (Muon vs AdamW przy równych tokenach, z doborem lr). To pytanie ze wzorca 0-D; literatura obiecuje ~1,4× w małej skali `[REPORTED]`.
+
+**Kierunek: BROADEN.** Dwie osie pogłębiane od Pętli nr 1 dały to, co mogły w tej skali. Dalej: (1) optymalizator (Iteracja 20), (2) rozstrzygnięcie pytania o 6 stopni swobody przy sterowaniu momentem (Iteracja 19), (3) nietknięte dotąd osie z kolejki: pamięć treningu przez backprop blokowy, dotrenowanie tablic niskobitowych, regulator pośredni z nauczonego modelu. Nie CONCLUDE: główne osie z protokołu (reguły lokalne, energia treningu) nie mają jeszcze własnego testu, tylko odrzucenia z literatury.
+
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
 ### 2.1 LLM od zera: algorytmika i dane — `llm_algorytmika_dane.md`
