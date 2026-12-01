@@ -728,6 +728,72 @@ Werdykt: NIEROZSTRZYGNIĘTE  (Decyzja pętli: PROCEED — rozstrzyga kryterium T
 Następne pytanie: ile z przewagi 0,154 bpb zostaje, gdy oba optymalizatory mają lr w optimum?
 ```
 
+```text
+Iteracja: 19 | Domena: Robotyka (tylko symulacja) | Sprzęt: M1 Max CPU, MuJoCo 4.1 (SO-ARM100 sterowany momentem)
+Oś przełomu & Mechanizm: ten sam mechanizm (model świata + polityka w wyobraźni, 50 epizodów, okno 10) przy
+  6 stawach i sterowaniu momentem (bez regulatora w serwie), opóźnienie 50 ms.
+Kotwica problemu & Odrzucone ukryte założenie: że porażka Iteracji 17/17b wynikała z gotowej pętli wewnętrznej,
+  a nie z liczby stopni swobody.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość):
+  - Dane: 50 epizodów; krzywa 0,16–0,29 (10 ep.) → 0,13 (20) → 0,118 (30) → 0,113 (50).
+  - Obliczenia: trening 524–667 s CPU na seed; bieg 3077 s; szczyt 5,3 GiB; polityka 29 440 MAC na krok.
+  - Jakość J [rad] [VERIFIED, logs/iter19_so100_torque.json + logs/iter19_audit_pid_grid2.json]:
+      polityka z modelu świata, seedy 20–24:        0,1142 / 0,1124 / 0,1122 / 0,1124 / 0,1156  (średnia 0,1134)
+      kontrole z prerejestracji: PID-50 0,40–0,60; PID strojony przeszukiwaniem (13 000 ep.) 0,2683;
+        PID + kompensacja, przeszukiwanie 0,3146; PID strojony w modelu świata 0,211–0,236
+      AUDYT — prosty PD o wspólnych wzmocnieniach z siatki 30 punktów, wybrany wprost na zadaniach testowych:
+        PD (Kp 2,8; Kd 0,6): 0,1155        PD + kompensacja grawitacji z prawdziwego modelu: 0,1066
+Artefakty Inżynieryjne & Testy (Full Dev): So100Torque w src/sim/so100.py (ten sam model, siłowniki momentowe),
+  test wariantu w tests/test_so100.py; scripts/so100.py --torque 1.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 4276d8a [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  C1 (lepsza od każdego PID-50) i C2 (lepsza od PID z 13 000 epizodów): wg litery TAK.
+  AUDYT BLOKUJE POTWIERDZENIE: kontrole z prerejestracji były za słabe. Zamrożony tuner losuje 18 wzmocnień
+  niezależnie i przy tym budżecie nie trafia w dobry obszar; zwykła siatka wspólnych wzmocnień daje PD o J = 0,1155.
+  Polityka (0,1134) jest od niego lepsza o 2% — w granicach własnego rozrzutu seedów (0,1122–0,1156) — i gorsza
+  o 6% od PD z kompensacją grawitacji z prawdziwego modelu (0,1066).
+Werdykt: NIEROZSTRZYGNIĘTE  (Decyzja pętli: CAUTION)
+  Przy 6 stawach i sterowaniu momentem uczenie działa (0,113 z 50 epizodów, startując od zera), ale nie daje
+  jakości ponad dobrze nastrojony prosty PD. Zysk względem PID znika, gdy PID jest porządnie nastrojony.
+Następne pytanie: czy ta sama słabość kontroli dotyczy potwierdzonych wyników ramienia 2-członowego? → Iteracja 22.
+```
+
+```text
+Iteracja: 22 | Domena: Robotyka (tylko symulacja) | Sprzęt: M1 Max CPU — audyt Red-Team kontroli PID
+  (wykonany PO zobaczeniu wyniku Iteracji 19; bez prerejestracji; liczby korzystne dla PID, bo wzmocnienia
+  wybierane wprost na zadaniach testowych)
+Oś przełomu & Mechanizm: bez nowego mechanizmu — sprawdzenie, czy „PID-oracle” i „PD + kompensacja-oracle”
+  z Iteracji 2b, 5, 7, 9, 12, 14 były rzeczywiście dobrze nastrojone.
+Kotwica problemu & Odrzucone ukryte założenie: że losowe przeszukiwanie z 55 000 epizodów daje górną granicę klasy PID.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): ramię 2-członowe, obiekt nominalny, własny symulator;
+  siatka 4-D (Kp1, Kp2, Kd1, Kd2: 7×7×6×6) × 4 warianty Ki + 5 rund doszlifowania po 1500 perturbacji
+  [VERIFIED, logs/audit_2link_pid_grid.json, logs/audit_2link_ood_retuned.json]:
+      najlepszy PID (wyszedł PD, Ki = 0):                  0,1308   (wcześniej „PID-oracle”: 0,1391; z modelu: 0,1364)
+      najlepszy PD + kompensacja grawitacji (prawdziwy model): 0,1037   (wcześniej „oracle”: 0,1115)
+      polityka z modelu świata (Iteracje 2, 2b, 14):       0,1014–0,1049 (średnio ok. 0,102)
+  Tabela odporności z Iteracji 5 z nowymi kontrolami (polityka / najlepszy PD / PD + kompensacja wg modelu nominalnego):
+      nominalny 0,103 / 0,131 / 0,104     masa ×1,5 0,116 / 0,148 / 0,126     masa ×2 0,134 / 0,169 / 0,151
+      tarcie ×2 0,151 / 0,171 / 0,157     tarcie ×0,5 0,098 / 0,225 / 0,112   szum ×5 0,105 / 0,131 / 0,105
+      opóźnienie 30 ms 0,115 / 0,118 / 0,096     opóźnienie 80 ms 0,182 / 0,278 / 0,166
+Artefakty Inżynieryjne & Testy (Full Dev): skrypty audytu jednorazowe (wyniki w logs/); zamrożone tunery bez zmian.
+Dowód / Literatura / Kod [etykiety]: wszystkie liczby z plików JSON [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team — KOREKTA wcześniejszych twierdzeń:
+  1. „Polityka bije najlepszy PID” — UTRZYMANE, ale mniejszym marginesem: 22% (0,102 vs 0,131), nie 26%;
+     na zaburzonych obiektach polityka lepsza od najlepszego PD na 8 z 8.
+  2. „Polityka bije PD + kompensację grawitacji z prawdziwego modelu” (wpisy Iteracji 2, 2b, 12) — NIE UTRZYMANE:
+     0,102 vs 0,104 to remis w granicach rozrzutu seedów; na zaburzeniach polityka lepsza na 6 z 8, gorsza przy
+     zmienionym opóźnieniu (30 i 80 ms).
+  3. „PID strojony w modelu dorównuje PID-oracle” (Iteracja 14) — utrzymane względem tamtego oracle (0,142 vs 0,139),
+     ale do najlepszego PD brakuje 8% (0,142 vs 0,131).
+Werdykt: POTWIERDZONE jako korekta  (Decyzja pętli: KEEP — od teraz kontrole klasyczne stroję siatką domkniętą,
+  tak jak lr w LLM)
+  Uczciwe sformułowanie wyniku robotyki: z 50 epizodów, bez znajomości modelu, powstaje regulator równie dobry
+  jak dobrze nastrojony PD z kompensacją grawitacji policzoną z PRAWDZIWEGO modelu, i o 22% lepszy od najlepszego
+  PID bez modelu (2 stawy). Przy 6 stawach sterowanych momentem dorównuje dobrze nastrojonemu PD.
+Następne pytanie: ile prawdziwych epizodów potrzebuje dobry klasyczny tuner PD (nie losowe przeszukiwanie), żeby
+  dojść do 0,131 — i czy model świata z 50 epizodów pozwala dostroić PD siatką w wyobraźni do tego poziomu?
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

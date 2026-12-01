@@ -1,0 +1,42 @@
+{
+ "nominalny": {
+  "wm": 0.1026,
+  "pd_best": 0.1309,
+  "pd_gravcomp_best": 0.1038
+ },
+ "masa2 x1.5": {
+  "wm": 0.1159,
+  "pd_best": 0.148,
+  "pd_gravcomp_best": 0.1258
+ },
+ "masa2 x2 (ładunek)": {
+  "wm": 0.1336,
+  "pd_best": 0.1685,
+  "pd_gravcomp_best": 0.1514
+ },
+ "tarcie x2": {
+  "wm": 0.1511,
+  "pd_best": 0.171,
+  "pd_gravcomp_best": 0.1571
+ },
+ "tarcie x0.5": {
+  "wm": 0.098,
+  "pd_best": 0.2253,
+  "pd_gravcomp_best": 0.1122
+ },
+ "opóźnienie 30 ms": {
+  "wm": 0.1153,
+  "pd_best": 0.1183,
+  "pd_gravcomp_best": 0.0963
+ },
+ "opóźnienie 80 ms": {
+  "wm": 0.1817,
+  "pd_best": 0.2784,
+  "pd_gravcomp_best": 0.1663
+ },
+ "szum czujników x5": {
+  "wm": 0.1045,
+  "pd_best": 0.131,
+  "pd_gravcomp_best": 0.1048
+ }
+}

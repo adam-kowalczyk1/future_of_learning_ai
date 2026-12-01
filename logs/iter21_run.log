@@ -1,0 +1,10 @@
+a21_fp96_lr0.008_s0: val_bpb 2.1318
+a21_fp96_lr0.016_s0: val_bpb 2.1164
+a21_fp96_lr0.032_s0: val_bpb 2.1763
+a21_fp96_lr0.016_s1: val_bpb 2.1268
+a21_fp96_lr0.016_s2: val_bpb 2.1242
+WYNIK {"tag": "a21_fp96", "param": "--lr", "points_seed0": {"0.001": 2.7978, "0.002": 2.4651, "0.004": 2.2425, "0.008": 2.1318, "0.016": 2.1164, "0.032": 2.1763}, "best": 0.016, "bracketed": true, "best_seeds": [2.1164, 2.1268, 2.1242], "rest": ["--corpus", "data/dl_enwik8/enwik8"]}
+a21_ng16_lr0.004_s0: val_bpb 1.9389
+a21_ng16_lr0.008_s0: val_bpb 1.9059
+a21_ng16_lr0.016_s0: val_bpb 1.8994
+a21_ng16_lr0.032_s0: val_bpb 1.8954
