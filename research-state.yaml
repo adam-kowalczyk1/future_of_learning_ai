@@ -1,6 +1,6 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: INNER
-ostatni_zapis: "2026-12-02T04:55+01:00"
+ostatni_zapis: "2026-12-02T04:56+01:00"
 iteracje_zakonczone:
   1: "NIEROZSTRZYGNIĘTE — ternary przy równych bitach: 1,7729 vs 2,0366 (równe tokeny, TAK), vs 1,6580 (równe FLOPs treningu, NIE)"
   2: "NIEROZSTRZYGNIĘTE — model świata 0,1026 vs PID-oracle 0,1391; kryterium H2a wadliwe"
@@ -42,6 +42,7 @@ iteracje_zakonczone:
 petla_zewnetrzna_1: "zrobiona 20:10 (findings.md sekcja 1a): operator Problem Reformulation, kierunek DEEPEN na dwóch osiach"
 iteracje_w_toku:
   32: "LLM, tablice przy d = 240 z rozdzielonym lr (pień 0,004 stałe, lr tablic strojone: lr_bracket --fixed_trunk_lr): bash scripts/run_iter32.sh → logs/iter32_run.log, logs/h32_fp240_ng16_bracket.json; uruchamiane po pojawieniu się logs/k31_L4both_bracket.json. Kryteria jak w 26 (separacja od 1,8969; zysk ≥ 0,10)."
+  38: "Robotyka (sym.), polityka w zidentyfikowanym symulatorze z 5 i 2 epizodów, świeże seedy 50–54: logs/iter38_run_{nominal,servo}.log → logs/iter38_identpolicy_{nominal,servo}.json (dwa procesy CPU równolegle, ~2 h). Kryteria przy k = 5: Q1 nominalny ≤ 0,1040, Q2 serwo ≤ 0,1145; ODRZUCONE przy > 0,1072 / > 0,1196."
   37: "LLM, kernel: optymalizator wierszowy LazyRowAdam (src/kernels/sparse_rows.py, --table_opt rows, --table_lr_mult): bash scripts/run_iter37.sh → logs/iter37_run.log, logs/e37_rows_bracket.json. Kryteria K1 (średnia ≤ 1,8286, każdy seed ≤ 1,8311), K2 (ruch bajtów ≤ 141 MB/krok); ODRZUCONE przy średniej > 1,8486."
   37_uwaga_czas: "ZMIERZONE przy obciążonej maszynie (mikrobenchmark, 4 tablice 65 537 × 96, MPS): krok LazyRowAdam 53–110 ms wobec 12,4 ms gęstego AdamW — mniej bajtów, ale 4–9× WOLNIEJ (unique + indeksowany odczyt/zapis na MPS). Bieg e37 trwa przez to ~10+ min. Mniej bajtów ≠ mniej czasu; bez pomiaru dżuli model energii tego nie rozstrzyga. Następny kernel (po 37, jeśli K1 przejdzie): tablice i ich aktualizacja po stronie CPU w pamięci hosta (jak w COUNT), do GPU idą tylko odczytane wiersze; pomiar czasu na nieobciążonej maszynie."
 petla_zewnetrzna_6: "zrobiona 04:45 (findings.md sekcja 1g): operator Constraint Manipulation — miara kosztu = modelowana energia z ruchem bajtów; wąskie gardło = optymalizator tablic; kierunek DEEPEN (Iteracja 37: rzadkie aktualizacje; potem czyste czasy i pełna epoka)"
