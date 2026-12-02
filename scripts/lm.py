@@ -148,6 +148,8 @@ with Profile() as prof:
         for i in range(0, VAL_WINDOWS, bsz):
             x_, y_, ng_ = windows(C, C.split, C.val_pos[i : i + bsz], VAL_CTX)
             tot += F.cross_entropy(m(x_, ng_).view(-1, 256), y_.reshape(-1), reduction="none").view(-1, VAL_CTX).sum(0)
+            if a.device == "mps":  # bez tego pamięć podręczna MPS rosła do 27 GiB i spowalniała kolejne biegi (Iteracja 57, przebieg unieważniony)
+                torch.mps.empty_cache()
         tot = (tot / VAL_WINDOWS / math.log(2)).cpu()
         return {"all": round(tot.mean().item(), 4), "0-15": round(tot[:16].mean().item(), 4), "16-63": round(tot[16:64].mean().item(), 4), "64-127": round(tot[64:].mean().item(), 4)}
 

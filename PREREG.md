@@ -1024,3 +1024,9 @@ Kryteria:
 - Warunek wyjścia z Pętli Zewnętrznej nr 12: przy ODRZUCONE albo przy spełnionej regule interpretacji linia „pamięć posortowana” jest zakończona.
 
 Znane ograniczenia przed startem: drugi czytnik wydłuża krok (ok. 176 ms wobec 119), więc model zrobi mniej kroków w tym samym czasie — to wchodzi w wynik; lr nie strojone osobno (zachowawczo dla nowej metody); sortowanie drugiego magazynu podwaja czas przygotowania (ok. 19 s) i pamięć magazynu; pilot 15 s (poza kryteriami): 1,759 po 85 krokach.
+
+Uzupełnienie do Iteracji 57 przed powtórnym pomiarem (2026-12-02 18:35):
+- Pierwszy przebieg (18:10–18:26) UNIEWAŻNIONY, wyniki w `logs/invalid/`: diagnostyka ścisłej oceny z dwoma magazynami zostawiała w pamięci podręcznej MPS do 27 GiB (limit protokołu 20–24 GiB), co spowalniało kolejne biegi (krok 177 → 226 → 246 → 270 → 256 ms; kroki w budżecie 586 → 385). Liczby, które widziałem (pozycje 64–127, ściśle): DT+K 1,4685 / 1,4806 / 1,4850; DT+H 1,4909; DT+R 1,5034 — nieporównywalne, bo każdy bieg miał inną liczbę kroków. Poprawka: `torch.mps.empty_cache()` po każdej porcji oceny (szczyt MPS 5,7 GiB).
+- Maszyna jest teraz obciążona przez inne procesy (bieg odniesienia 15 s: 107 kroków wobec 126 o 17:10), więc odniesienie DT z 17:30 nie jest już porównywalne. Zmiana: DT mierzę ponownie, NA PRZEMIAN z ramionami (kolejność: DT, DT+K, DT+H, DT+R dla seeda 0, potem DT, DT+K dla seedów 1 i 2).
+- Kryteria bez zmiany progów zysku, ale względem DT z tego samego przebiegu: H57 POTWIERDZONE, gdy średnia DT+K ≤ średnia DT − 0,010 i każdy seed DT+K lepszy od każdego seeda DT; ODRZUCONE, gdy zysk < 0,003; inaczej NIEROZSTRZYGNIĘTE. Reguła interpretacji (klasy losowe) bez zmian, na seedzie 0.
+- Raportuję kroki i czas kroku każdego biegu; jeśli czas kroku tego samego ramienia różni się między seedami o więcej niż 15%, zapisuję wynik jako NIEROZSTRZYGNIĘTE z powodu warunków pomiaru.
