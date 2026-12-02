@@ -1889,6 +1889,27 @@ Eskalacja: nadal nie — literatura odpowiada na pytanie o skalę, a lokalnie br
 4. Potem: narzut kroku (większy wsad amortyzuje gęstą aktualizację tablic; mniej tablic) — tylko jeśli Iteracja 45 pokaże, że czas jest nadal ograniczeniem.
 Nie CONCLUDE; eskalacja niepotrzebna (pomiary mieszczą się w minutach).
 
+## 1j. Pętla Zewnętrzna nr 9 (po Iteracjach 45–48; cel v3) — 2026-12-02 10:05
+
+**Co doszło**
+
+| Iteracja | Wynik | Werdykt |
+|---|---|---|
+| 45 | równy czas treningu (104 s): 1 warstwa + tablice + Muon 1,813 vs 4 warstwy z tablicami 1,862 vs baseline 2,123 | POTWIERDZONE |
+| 46 | robotyka, czas do regulatora: 3× krótsze uczenie polityki kosztuje ~2% jakości | NIEROZSTRZYGNIĘTE |
+| 47 | 6 stawów: identyfikacja z 5 epizodów = regulator strojony na obiekcie (0,1067), 6% lepiej niż sieć z 50 epizodów | POTWIERDZONE |
+| 48 | 6 stawów + położenia środków mas: nieznany ładunek bez straty; sprężystość spoza modelu: +6% | POTWIERDZONE |
+
+**Wzorzec `[INFERRED]`: ta sama budowa w obu domenach.** Struktura podana z góry (tablice krótkich kontekstów; równania ruchu) daje naraz szybkość i dokładność, bo zastępuje uczenie gradientem czymś tańszym — i w obu domenach płaci się tym samym: założeniem. Tam, gdzie założenie przestaje wystarczać, przewaga topnieje w mierzalny sposób: w LLM, gdy trening się wydłuża (zysk 0,81 → 0,30 → 0,21, pełna epoka w toku) i gdy pień jest szerszy (0,217 → 0,075); w robotyce, gdy obiekt ma efekt spoza równań (sprężystość: z remisu z odniesieniem do +6%). Rozszerzenie klasy modeli o brakujący człon przywraca wynik w całości (środki mas: +4,1% → 0%).
+
+**Operator: Problem Reformulation — „struktura + reszta o postaci ogólnej”.** Zamiast dopisywać do modelu każdy kolejny efekt z osobna (ładunek, potem sprężystość, potem…), dodać do regresji ogólną bazę momentu zależnego od położenia i prędkości (na staw: stała, q, sin q, cos q) — nadal postać zamknięta, nadal sekundy liczenia. Test: obiekt C (sprężystość) ma wrócić do odniesienia, a NOWY obiekt D z efektem spoza także tej bazy ma pokazać, gdzie leży kolejna granica.
+
+**Kierunek: DEEPEN pod celem v3.**
+1. Iteracja 49 (robotyka, CPU): baza resztowa w identyfikacji 6-stawowej; obiekty C i D.
+2. Po Iteracji 40: weryfikacja czasu najlepszego ramienia z Iteracji 45 na nieobciążonej maszynie; potem narzut kroku — przy równym czasie: większy wsad i mniej wierszy tablic (stały narzut ~15–17 ms na krok to głównie gęsta aktualizacja tablic).
+3. Iteracja 40 (pełna epoka): werdykt po domknięciu siatki ramienia 4-warstwowego.
+Nie CONCLUDE; eskalacja niepotrzebna.
+
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
 ### 2.1 LLM od zera: algorytmika i dane — `llm_algorytmika_dane.md`
