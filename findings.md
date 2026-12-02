@@ -1130,6 +1130,43 @@ Następne pytanie: jak ta granica przesuwa się z budżetem (Iteracje 29, 35) i 
   (Iteracja 31) usuwa także koszt uczenia tablic?
 ```
 
+```text
+Iteracja: 35 | Domena: LLM | Sprzęt: M1 Max MPS (src/, scripts/lr_bracket.py, scripts/run_iter35.sh)
+Oś przełomu & Mechanizm: bez nowego mechanizmu — kontrola zastrzeżenia z Iteracji 28: czy model z JEDNĄ warstwą
+  (tablice n-gramów + Muon) nadal wygrywa, gdy trening jest 2,5× dłuższy (5000 kroków = 41,0 M tokenów).
+Kotwica problemu & Odrzucone ukryte założenie: że przewaga płytkiego modelu to artefakt krótkiego budżetu i zniknie,
+  gdy głęboki pień dostanie czas na naukę.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, 5000 kroków, lr strojone osobno w każdym
+  ramieniu, wszystkie optima wewnątrz siatek (dla baseline'u i ramienia 1-warstwowego po dołożeniu niższego punktu)
+  [VERIFIED, logs/d35_L1combo5000_bracket.json, logs/t29_base5000_bracket.json, logs/t29_combo5000_bracket.json]:
+                                         FLOPs tren./token   val bpb (seedy 0/1/2)       średnia  okna nowe
+      B5000: baseline fp96, 4 warstwy    3,391e6 (1×)        1,9646 / 1,9486 / 1,9354    1,9495   2,016–2,045
+      C5000: 4 warstwy + tablice + Muon  3,393e6 (1×)        1,7352 / 1,7369 / 1,7435    1,7385   1,818–1,826
+      1 warstwa + tablice + Muon         9,596e5 (3,53×)     1,7781 / 1,7743 / 1,7821    1,7782   1,859–1,867
+  siatki lr (seed 0): baseline 0,004 → 2,0196 | 0,008 → 1,9646 | 0,016 → 1,9704;
+                      1 warstwa 0,016 → 1,7842 | 0,032 → 1,7781 | 0,064 → 1,7864.
+  Strata głębokości (1 vs 4 warstwy, obie z tablicami i Muonem): 0,039 przy 2000 kroków → 0,040 przy 5000 kroków.
+  Zysk ramienia 1-warstwowego nad baseline'em: 0,265 przy 2000 kroków → 0,171 przy 5000 kroków.
+  Tablice 4-bitowe po treningu: 1,7813 / 1,7803 / 1,7854 (+0,003 do +0,006); model 13,5 MB.
+  Z krzywej (interpolacja, harmonogram 5000 kroków) [INFERRED]: ramię 1-warstwowe osiąga końcowy poziom B5000
+  w kroku ~1120, czyli przy ~4,5× mniejszej liczbie tokenów i ~16× mniejszych FLOPs treningu łącznie.
+  Pamięć pracy 3,6 GiB RSS + 3,4 GiB MPS. Czasy zanieczyszczone (3–4 zadania GPU naraz).
+Artefakty Inżynieryjne & Testy (Full Dev): scripts/run_iter35.sh; bez zmian w src/.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 73c1b01 [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  D1 (każdy seed 1 warstwy lepszy od każdego seeda B5000): 1,7821 < 1,9354 → TAK (zapas 0,153).
+  D2 (strata do C5000 ≤ 0,08): 0,040 → TAK.
+  Audyt: (1) strata głębokości nie rośnie między 16 M a 41 M tokenów, ale to dwa punkty w obrębie pół dekady —
+  41 M to wciąż mniej niż jedna epoka enwik8 (95 M), a baseline poprawia się w tym przedziale szybciej niż oba
+  warianty z tablicami (zysk maleje 0,265 → 0,171), więc przecięcie przy dużo dłuższym treningu jest możliwe;
+  (2) liczba „16×” pochodzi z interpolacji krzywej, nie z biegu zaprojektowanego na krótki budżet (por. Iteracja 27);
+  (3) optima lr wewnątrz siatek dopiero po dołożeniu punktów niższych (zgodnie z prerejestracją).
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP / PROCEED)
+  Przy 41 M tokenów model z jedną warstwą + tablice + Muon jest lepszy od dostrojonego 4-warstwowego baseline'u
+  o 0,171 bpb przy 3,5× mniejszych FLOPs na token, a do wersji 4-warstwowej traci tyle samo co przy 16 M (0,04).
+Następne pytanie: czy to się utrzyma na pełnej epoce (95 M tokenów)? → test po opróżnieniu kolejki, na nieobciążonej maszynie.
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

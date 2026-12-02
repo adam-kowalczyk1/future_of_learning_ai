@@ -1,2 +1,4 @@
 k31_L4counts_lr0.004_s0: val_bpb 2.0465
 k31_L4counts_lr0.004_s1: val_bpb 2.0489
+k31_L4counts_lr0.004_s2: val_bpb 2.0497
+WYNIK {"tag": "k31_L4counts", "param": "lr", "points_seed0": {"0.004": 2.0465, "0.008": 2.0467, "0.016": 2.0705}, "best": 0.004, "bracketed": false, "best_seeds": [2.0465, 2.0489, 2.0497], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--ngram_orders", "2,3,4,6", "--count_topk", "8,4", "--tables", "counts"]}

@@ -1,0 +1,32 @@
+{
+ "tag": "t29_combo5000",
+ "param": "lr",
+ "points_seed0": {
+  "0.032": 1.7408,
+  "0.064": 1.7352,
+  "0.128": 1.7464
+ },
+ "best": 0.064,
+ "bracketed": true,
+ "best_seeds": [
+  1.7352,
+  1.7369,
+  1.7435
+ ],
+ "rest": [
+  "--corpus",
+  "data/dl_enwik8/enwik8",
+  "--opt",
+  "muon",
+  "--muon_lr",
+  "0.04",
+  "--ngram_orders",
+  "2,3,4,6",
+  "--steps",
+  "5000",
+  "--eval_every",
+  "500",
+  "--timeout_s",
+  "1800"
+ ]
+}
