@@ -706,3 +706,34 @@ Kryteria:
 - Raportowane: największy spełniający mnożnik; okna nowe; tablice 4-bitowe; ruch bajtów optymalizatora i energia z modelu (gęsto i wierszowo) — zgodnie z zasadą z Iteracji 36.
 
 Znane ograniczenia przed startem: FLOPs to nie energia — przy gęstej aktualizacji tablic 400 kroków ramienia P96 kosztuje w modelu ~0,95× energii baseline'u (brak oszczędności); baseline po 2000 krokach jest niedouczony (Iteracja 30); pamięć modelu 5–14 MB wobec 1 MB.
+
+## Iteracja 42 — LLM — czyste czasy kroku na NIEOBCIĄŻONEJ maszynie: czy optymalizator wierszowy jest wolniejszy od gęstego? (2026-12-02)
+
+Skąd: wszystkie dotychczasowe czasy pochodzą z biegów równoległych. Iteracja 37 (maszyna obciążona): trening z optymalizatorem wierszowym 415–475 s wobec 175–180 s gęstego; mikrobenchmark kroku optymalizatora 53–110 ms wobec 12 ms. Wcześniejsze twierdzenia „krok z tablicami ~1,3–1,4× dłuższy” też nie mają czystego pomiaru.
+
+Pomiar (`scripts/run_timing.sh`, uruchamiany dopiero, gdy nie działa żaden mój proces treningowy ani symulacyjny): dla każdego wariantu 1000 kroków na enwik8, czas kroku = (t_train(1000) − t_train(250)) / 750 (pierwsze 250 kroków odrzucone jako rozgrzewka; czas liczony z synchronizacją MPS, bez ewaluacji i wczytywania). Warianty: baseline; tablice (gęsto); Muon; Muon + tablice (gęsto); Muon + tablice (wierszowo); 1 warstwa d = 96 i d = 32 (Muon + tablice); 0 warstw + tablice; fp240.
+
+Kryteria (hipoteza: optymalizator wierszowy na MPS jest wolniejszy):
+- W1: czas kroku „Muon + tablice wierszowo” ≥ 1,2 × czas kroku „Muon + tablice gęsto”.
+- Werdykt: POTWIERDZONE, jeśli W1 (kernel na MPS spowalnia — do wymiany na wersję po stronie hosta); ODRZUCONE, jeśli wierszowy ≤ 1,0 × gęsty (spowolnienie było artefaktem obciążenia); inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane: tabela czasów kroku i tokenów/s wszystkich wariantów, szczyt RSS i pamięć MPS; korekta wcześniejszych zdań o czasie, jeśli różnią się o > 10%.
+
+Znane ograniczenia przed startem: jeden przebieg na wariant (rozrzut nieoszacowany — dlatego próg 1,2×, nie 1,0×); na maszynie działa obcy proces użytkownika, którego nie kontroluję; czas to nie energia.
+
+## Iteracja 40 — LLM — pełna epoka: zysk Muon + tablice i płytkiego modelu przy 95 M tokenów (enwik8, 11 600 kroków) (2026-12-02)
+
+Skąd: Iteracje 29 i 35 — zysk 4 warstw + tablice + Muon maleje z budżetem (0,813 → 0,304 → 0,211 przy 3,3 / 16,4 / 41 M tokenów; ~tokeny^-0,40), strata płytkiego modelu do głębokiego stoi w miejscu (0,039 → 0,040), a przewaga ramienia o 20× mniejszych FLOPs topnieje (0,173 → 0,048 w Iteracji 39). Wszystko poniżej jednej epoki. Jawny długi test: biegi po 10–20 min (ponad lokalny limit 900 s — świadomie), sekwencyjnie, po pomiarze czasów.
+
+Biegi (`scripts/run_iter40.sh`; 11 600 kroków × 8192 tokeny = 95,0 M tokenów losowanych z części treningowej; `scripts/lr_bracket.py` z domknięciem; 3 seedy):
+- B: baseline fp96, 4 warstwy, AdamW, lr od 0,004.
+- C: 4 warstwy + tablice 4×2^16 + Muon lr 0,04, lr AdamW od 0,032.
+- L: 1 warstwa + tablice + Muon lr 0,04, lr AdamW od 0,016.
+
+Kryteria (werdykt dotyczy C względem B):
+- E1: każdy z 3 seedów C lepszy od każdego z 3 seedów B.
+- E2: zysk (różnica średnich) ≥ 0,10 bpb (trend tokeny^-0,40 przewiduje 0,15).
+- Werdykt: POTWIERDZONE, jeśli E1 i E2; ODRZUCONE, jeśli brak separacji albo zysk < 0,05; inaczej NIEROZSTRZYGNIĘTE.
+- Warunek ważności: optima lr B i C wewnątrz siatek.
+- Raportowane (bez werdyktu): L względem B (czy płytki model o 3,5× mniejszych FLOPs nadal wygrywa po epoce) i względem C (strata głębokości); wykładnik trendu z czterech punktów; krok, w którym C osiąga końcowy poziom B (interpolacja); okna nowe; tablice 4-bitowe; energia z modelu z ruchem bajtów.
+
+Znane ograniczenia przed startem: jeden korpus, jeden rozmiar modelu; „epoka” to 95 M losowanych tokenów, nie jedno przejście po danych; lr Muona stałe.
