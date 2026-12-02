@@ -1,0 +1,25 @@
+{
+ "tag": "t29_base5000",
+ "param": "lr",
+ "points_seed0": {
+  "0.008": 1.9646,
+  "0.016": 1.9704
+ },
+ "best": 0.008,
+ "bracketed": false,
+ "best_seeds": [
+  1.9646,
+  1.9486,
+  1.9354
+ ],
+ "rest": [
+  "--corpus",
+  "data/dl_enwik8/enwik8",
+  "--steps",
+  "5000",
+  "--eval_every",
+  "500",
+  "--timeout_s",
+  "1800"
+ ]
+}

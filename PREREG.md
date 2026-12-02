@@ -621,3 +621,20 @@ Kryteria (średnia z 5 seedów):
 - Raportowane: błąd końcowy; wyniki na seed; czas uczenia polityki; porównanie przy równych danych (polityka z sieci-modelu po 10 epizodach: 0,107–0,109 / 0,120–0,125).
 
 Znane ograniczenia przed startem: obiekt nominalny w założonej klasie modeli; starty wyobraźni tylko ze stanów eksploracji (bez rund na polityce); tylko symulacja, 2 stawy.
+
+## Iteracja 35 — LLM — głębokość × budżet: 1 warstwa + tablice + Muon przy 2,5× dłuższym treningu (enwik8) (2026-12-02)
+
+Skąd: Iteracja 28 — przy 2000 kroków model z 1 warstwą traci do 4 warstw (obie z tablicami i Muonem) tylko 0,039 bpb (1,858 vs 1,819) i bije baseline o 0,26. Audyt tamże: wynik może być artefaktem krótkiego budżetu, w którym głęboki pień jest niedouczony. Test: czy przewaga płytkiego modelu utrzymuje się, gdy budżet rośnie 2,5×?
+
+Bieg (`scripts/run_iter35.sh`): d = 96, 1 warstwa, tablice 4×2^16, Muon lr 0,04, 5000 kroków (41,0 M tokenów), lr AdamW strojone `scripts/lr_bracket.py` od 0,032 z domknięciem, potem 3 seedy.
+
+Odniesienia z Iteracji 29 (liczone równolegle, 5000 kroków, lr strojone): baseline fp96 AdamW (B5000) oraz 4 warstwy + tablice + Muon (C5000).
+
+Kryteria:
+- D1: każdy z 3 seedów ramienia 1-warstwowego lepszy od każdego z 3 seedów B5000 (te same tokeny, 3,53× mniej FLOPs na token).
+- D2: strata względem C5000 (różnica średnich) ≤ 0,08 bpb (przy 2000 kroków: 0,039).
+- Werdykt: POTWIERDZONE, jeśli D1 i D2; ODRZUCONE, jeśli D1 niespełnione (płytki model przestaje wygrywać z baseline'em już przy 41 M tokenów); inaczej NIEROZSTRZYGNIĘTE.
+- Warunek ważności: optima lr wewnątrz siatek (także w odniesieniach z Iteracji 29).
+- Raportowane: trend straty głębokości (0,039 przy 2000 kroków → ? przy 5000); okna nowe; tablice 4-bitowe.
+
+Znane ograniczenia przed startem: dwa punkty budżetu nie wyznaczają punktu przecięcia; 41 M tokenów to nadal mniej niż jedna epoka enwik8 (95 M); kryteria zapisane przed poznaniem wyników C5000.

@@ -1,0 +1,33 @@
+{
+ "tag": "g30_L1d32",
+ "param": "lr",
+ "points_seed0": {
+  "0.032": 1.9517,
+  "0.064": 1.9496,
+  "0.128": 1.9486,
+  "0.256": 1.956
+ },
+ "best": 0.128,
+ "bracketed": true,
+ "best_seeds": [
+  1.9486,
+  1.9486,
+  1.9522
+ ],
+ "rest": [
+  "--corpus",
+  "data/dl_enwik8/enwik8",
+  "--ngram_orders",
+  "2,3,4,6",
+  "--ng_ptq_bits",
+  "4",
+  "--layers",
+  "1",
+  "--d",
+  "32",
+  "--opt",
+  "muon",
+  "--muon_lr",
+  "0.04"
+ ]
+}

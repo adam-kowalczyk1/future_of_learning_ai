@@ -5,3 +5,15 @@ g30_L0d96_lr0.064_s1: val_bpb 2.0799
 g30_L0d96_lr0.064_s2: val_bpb 2.0847
 WYNIK {"tag": "g30_L0d96", "param": "lr", "points_seed0": {"0.032": 2.081, "0.064": 2.0765, "0.128": 2.0784}, "best": 0.064, "bracketed": true, "best_seeds": [2.0765, 2.0799, 2.0847], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--ngram_orders", "2,3,4,6", "--ng_ptq_bits", "4", "--layers", "0"]}
 g30_L1d32_lr0.032_s0: val_bpb 1.9517
+g30_L1d32_lr0.064_s0: val_bpb 1.9496
+g30_L1d32_lr0.128_s0: val_bpb 1.9486
+g30_L1d32_lr0.256_s0: val_bpb 1.956
+g30_L1d32_lr0.128_s1: val_bpb 1.9486
+g30_L1d32_lr0.128_s2: val_bpb 1.9522
+WYNIK {"tag": "g30_L1d32", "param": "lr", "points_seed0": {"0.032": 1.9517, "0.064": 1.9496, "0.128": 1.9486, "0.256": 1.956}, "best": 0.128, "bracketed": true, "best_seeds": [1.9486, 1.9486, 1.9522], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--ngram_orders", "2,3,4,6", "--ng_ptq_bits", "4", "--layers", "1", "--d", "32", "--opt", "muon", "--muon_lr", "0.04"]}
+g30_L1d48_lr0.032_s0: val_bpb 1.9079
+g30_L1d48_lr0.064_s0: val_bpb 1.9019
+g30_L1d48_lr0.128_s0: val_bpb 1.9104
+g30_L1d48_lr0.064_s1: val_bpb 1.9073
+g30_L1d48_lr0.064_s2: val_bpb 1.9135
+WYNIK {"tag": "g30_L1d48", "param": "lr", "points_seed0": {"0.032": 1.9079, "0.064": 1.9019, "0.128": 1.9104}, "best": 0.064, "bracketed": true, "best_seeds": [1.9019, 1.9073, 1.9135], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--ngram_orders", "2,3,4,6", "--ng_ptq_bits", "4", "--layers", "1", "--d", "48", "--opt", "muon", "--muon_lr", "0.04"]}
