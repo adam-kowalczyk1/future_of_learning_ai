@@ -1046,6 +1046,52 @@ Werdykt: ODRZUCONE  (Decyzja pętli: w testowanej postaci — wspólne lr — ta
 Następne pytanie: ile wynosi zysk przy d = 240, gdy tablice mają własne lr? → Iteracja 32.
 ```
 
+```text
+Iteracja: 33 | Domena: Robotyka (wyłącznie symulacja, ramię 2-członowe) | Sprzęt: M1 Max CPU (src/learning/sysid.py, scripts/arm_sysid.py)
+Oś przełomu & Mechanizm: dane i obliczenia — zamiast uczyć sieć-model świata (50 epizodów, ~300 s uczenia), rozwiązać
+  jeden układ najmniejszych kwadratów na 8 parametrów równań ruchu + opóźnienie (z reszty), zbudować z nich symulator,
+  nastroić w nim PD siatką i dodać kompensację grawitacji ze zidentyfikowanych parametrów.
+Kotwica problemu & Odrzucone ukryte założenie: że model obiektu trzeba aproksymować siecią; równania ruchu ramienia
+  są liniowe w parametrach, więc „uczenie” ma postać zamkniętą (bisocjacja z tablicami zliczeń, Pętla Zewnętrzna nr 5).
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): 30 zadań testowych, seedy 40–44
+  [VERIFIED, logs/iter33_sysid_nominal.json, logs/iter33_sysid_servo.json; odniesienia do sieci: Iteracje 2b, 9, 23]:
+                                                        OBIEKT NOMINALNY      OBIEKT Z NIEIDEALNOŚCIAMI SERWA
+      identyfikacja LS, 2 epizody  → PD + kompensacja   0,1073 (0,1072–0,1073)   0,1229 (0,1187–0,1329)
+      identyfikacja LS, 5 epizodów                      0,1072                   0,1196 (0,1189–0,1209)
+      identyfikacja LS, 10 epizodów                     0,1072 (5 × 0,1072)      0,1196 (0,1192–0,1199)
+      PD + prawdziwa grawitacja, siatka NA OBIEKCIE     0,1073                   0,1230
+      PD bez kompensacji, siatka na obiekcie            0,1355                   0,1468
+      polityka z sieci-modelu świata po 10 epizodach    0,107–0,109              0,120–0,125
+      polityka z sieci-modelu świata po 50 epizodach    0,1017–0,1025            0,1112–0,1137
+  Zidentyfikowane opóźnienie: 5 kroków (prawdziwe 5) na nominalnym; 6 na serwie (prędkość z różnic enkodera dodaje
+  pół kroku). Błąd kompensacji: 0,0001–0,0005 N·m (nominalny), 0,02 N·m (serwo — parametry „grawitacji” i tarcia
+  wchłaniają strefę martwą: G1 0,432 zamiast 0,383; dzięki temu wynik jest lepszy niż z prawdziwą grawitacją).
+  Błąd końcowy: nominalny 0,0003 rad; serwo 0,012–0,013 rad wobec 0,004–0,005 polityki z 50 epizodów.
+  Koszt: rozwiązanie LS 11–22 ms (1180 próbek, 11 kandydatów opóźnienia) wobec 258–391 s uczenia sieci na seed
+  (~15 000× mniej); regulator ~18 działań na krok wobec 5632–6272 MAC polityki; cały bieg 153 s i 149 s CPU
+  (dominuje strojenie siatką w symulatorze: 17 640 epizodów symulowanych, zero prawdziwych).
+Artefakty Inżynieryjne & Testy (Full Dev): src/learning/sysid.py (explore, identify, true_theta), scripts/arm_sysid.py,
+  tests/test_sysid.py (odzyskanie parametrów i opóźnień 3/5/8 bez szumu; zidentyfikowany model jako symulator);
+  53 testy szybkie + 2 wolne przechodzą.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 582747a [VERIFIED]. Liniowość dynamiki manipulatora
+  w parametrach bezwładnościowych i identyfikacja LS to wiedza podręcznikowa [INFERRED, bez cytatu].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  R1 (nominalny, k = 10: J ≤ 0,1089): 0,1072 → TAK.
+  R2 (serwo, k = 10: J ≤ 1,05 · 0,1230 = 0,1292): 0,1196 → TAK (lepiej niż odniesienie strojone na obiekcie).
+  Audyt: (1) obiekt nominalny leży dokładnie w założonej klasie modeli („zbrodnia odwrotna”), a obiekt serwa różni się
+  tylko tarciem, strefą martwą i czujnikami — ta sama struktura bryłowa; obiektu o innej strukturze (podatność, inna
+  kinematyka) nie testowałem; (2) próg R1 liczyłem od 0,1037 (dokładniejsze strojenie z audytu Iteracji 22);
+  ta sama zgrubna siatka na obiekcie daje 0,1073 — metoda dorównuje siatce, a do 0,1037 brakuje 3,4%;
+  (3) polityka neuronowa z 50 epizodów pozostaje lepsza o 5% (nominalny) i 6% (serwo), a na serwie ma 3× mniejszy
+  błąd końcowy — sieć radzi sobie z tym, czego struktura nie opisuje; przy RÓWNYCH danych (10 epizodów) identyfikacja
+  jest równa lub lepsza; (4) metoda zakłada znajomość postaci równań, kroku sterowania, limitu momentu i szumu.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP / PROCEED)
+  Z 2–5 epizodów i jednego rozwiązania LS powstaje regulator równy strojonemu bezpośrednio na obiekcie; to 5–25×
+  mniej danych i ~10^4× mniej obliczeń niż sieć-model świata, kosztem 5–6% jakości względem polityki z 50 epizodów.
+Następne pytanie: czy politykę neuronową da się uczyć w ZIDENTYFIKOWANYM symulatorze (10 epizodów zamiast 50) i czy
+  mała sieć ucząca się tylko reszty (strefa martwa, Stribeck) zamyka lukę 6% na obiekcie serwa?
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
