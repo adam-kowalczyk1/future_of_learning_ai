@@ -1,4 +1,4 @@
-# Podsumowanie dla człowieka — stan na 2026-12-02 23:15
+# Podsumowanie dla człowieka — stan na 2026-12-03 00:15
 
 **W 30 sekund:** o 15:10 kurs został zmieniony na szukanie rzeczy, których nikt jeszcze nie zrobił. Od tego czasu: (1) mój kolejny pomysł okazał się opublikowany (COUNT, X 2026); (2) klasyczny kompresor PPMd okazał się dokładniejszy i wielokrotnie szybszy od wszystkich moich modeli językowych z ostatnich 50 iteracji; (3) pierwsza nowa hipoteza („uczenie przez sortowanie”) dała remis z dotychczasowym przepisem; (4) jej rozwinięcie — pamięć, która rośnie w trakcie czytania, bez żadnego kroku uczenia — bije strojony PPMd (1,476 wobec 1,562), ale przegrywa z mocniejszym kompresorem zpaq (1,437). To solidny wynik, nie przełom: podobne rzeczy kompresory z mieszaniem kontekstów robią od lat. Wyniki robotyki (symulacja) bez zmian.
 
@@ -41,6 +41,7 @@ Najmocniejszy wynik wieczoru, w kontrolowanych porównaniach przy równej liczbi
 | Po okresie samodzielnej nauki (kroki 600–1000) | 1,983 | 1,887 | 1,853 |
 | Różnica | 0,068 | 0,122 | 0,140 |
 
+- **Efekt rośnie też z rozmiarem modelu** (Iteracja 64): przy modelu 5× większym różnica po 2000 kroków to 0,177 (2,035 wobec 1,859) zamiast 0,081, a wariant „od początku” jest o 0,13 gorszy od sieci bez żadnych statystyk.
 - **Efekt jest trwały i rośnie z długością treningu** (Iteracja 62). Model uczony od początku z podpowiedzią nie jest wolniejszy, tylko utyka: po 49 M tokenów jest gorszy nawet od sieci, która statystyk w ogóle nie dostała.
 - **Liczy się kolejność** (Iteracja 59): losowe wyłączanie podpowiedzi (2,087) i odwrotna kolejność (2,060) nie pomagają.
 - **Miękki start nie wystarcza** (Iteracja 63): gdy model sam decyduje, kiedy włączyć podpowiedź, włącza ją w pierwszych 250–500 krokach, bo to od razu obniża stratę — i ląduje w tej samej pułapce (2,051).
@@ -141,7 +142,8 @@ Przy dokładnie równym czasie treningu 588 s: punkt odniesienia 1,848; jedna wa
 
 ## Co dalej
 
-- Tor „dynamika uczenia”: czy pułapka podpowiedzi utrzymuje się przy 5× większym modelu (Iteracja 64); jeśli tak — pakiet do sprawdzenia w większej skali.
+- **Do Twojej decyzji:** pakiet do sprawdzenia pułapki podpowiedzi na modelu o rząd wielkości większym jest gotowy w `deploy/prior_order/` (szacunek: 5–9 GPU-godzin, ok. 10–20 USD, niezmierzone). Opis w `to_human/SCALING_ESCALATION.md`. Sam niczego poza laptopem nie uruchamiam.
+- Tor „dynamika uczenia” lokalnie: przegląd literatury wokół tego wyniku, okno włączenia, uczone tablice na wyjściu.
 - Tor robotyczny (symulacja): dłuższy budżet Iteracji 61 w toku; kolejne hipotezy po sprawdzeniu nowości.
 - Zaparkowane: pamięć posortowana (Iteracje 54–57), wagi jednobitowe bez ukrytej kopii (58).
 

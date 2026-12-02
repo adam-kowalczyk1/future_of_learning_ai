@@ -1,6 +1,18 @@
-# Eskalacja na większe GPU — stan na 2026-12-01 20:45
+# Eskalacja na większe GPU — stan na 2026-12-03 00:15
 
-**Obecnie nic nie wymaga eskalacji.** Wszystkie dotychczasowe biegi mieszczą się na M1 Max z dużym zapasem (największy: tablice 4×2^18, ok. 2–3 GiB; limit pracy 24 GiB).
+## Kandydat gotowy do sprawdzenia w większej skali: pułapka gotowej podpowiedzi (`deploy/prior_order/`)
+
+**Co wyszło lokalnie.** Poprawny priorytet zliczeń n-gramów dodawany do wyjścia sieci szkodzi trwale, jeśli jest dostępny od pierwszego kroku, a pomaga, jeśli sieć dostaje go po okresie samodzielnej nauki. Różnica rośnie z długością treningu (0,068 → 0,122 → 0,140 bita/bajt po 2000 / 4000 / 6000 kroków) i z rozmiarem modelu (0,081 przy 0,44 M wag → 0,177 przy 2,8 M wag). Kontrole: liczy się kolejność, miękki start nie wystarcza, różnica tempa uczenia tego nie tłumaczy (Iteracje 59, 62, 63, 64).
+
+**Czego laptop nie rozstrzygnie.** Czy efekt utrzymuje się przy modelu o rząd wielkości większym (25 M parametrów, 30 000 kroków). To jest pierwszy wynik tej pętli, który rośnie ze skalą zamiast maleć.
+
+**Pakiet.** `deploy/prior_order/run.sh` + `README.md` (kryteria zapisane z góry, komenda, koszt). Szacunek: 5–9 GPU-godzin na jednym GPU klasy A100, ok. 10–20 USD — niezmierzone, z rachunku FLOPs. Test lokalny przechodzi. Ścieżka CUDA nie była uruchamiana.
+
+**Decyzja należy do Ciebie.** Niczego nie uruchamiam poza laptopem i niczego nie wysyłam na zewnątrz. Pętla pracuje dalej lokalnie (przegląd literatury wokół tego wyniku, okno włączenia, uczone tablice na wyjściu).
+
+## Wcześniejszy stan (2026-12-01 20:45)
+
+**Wtedy nic nie wymagało eskalacji.** Wszystkie ówczesne biegi mieszczą się na M1 Max z dużym zapasem (największy: tablice 4×2^18, ok. 2–3 GiB; limit pracy 24 GiB).
 
 ## Kandydat rozważany i odłożony: haszowane tablice n-gramów
 Lokalne testy skalowania (Iteracje 16 i 18, enwik8, po 3 seedy) nie uzasadniają większego GPU:

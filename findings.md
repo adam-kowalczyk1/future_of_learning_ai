@@ -2392,6 +2392,35 @@ Werdykt: ODRZUCONE  (Decyzja pętli: KEEP wniosku — potrzebne jest JAWNE opó�
 Następne pytanie: czy efekt utrzymuje się przy 5× większym modelu (d = 240) — Iteracja 64.
 ```
 
+```text
+Iteracja: 64 | Domena: LLM / dynamika uczenia (cel v4, tor A) | Sprzęt: M1 Max MPS; równa liczba kroków
+  (scripts/run_iter64.sh + dwa biegi domykające siatkę → logs/h64_*)
+Oś przełomu & Mechanizm: skalowanie pułapki gotowej podpowiedzi — te same dwa warianty co w Iteracji 59 (priorytet zliczeń
+  na wyjściu od kroku 0 wobec włączanego w krokach 600–1000) na modelu 5× większym: 4 warstwy, d = 240.
+Kotwica problemu & Odrzucone ukryte założenie: że efekt jest artefaktem bardzo małego modelu (d = 96, 0,44 M wag w blokach).
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, metryka okien 128, AdamW, wsad 64, 2000 kroków [VERIFIED]:
+                                              val bpb (seedy 0/1/2)       średnia   sam pień    strojenie lr (seed 0)
+      P0: priorytet od kroku 0 (lr 0,002)     2,0331 / 2,0359 / 2,0371    2,0354    7,83–8,00   0,001 → 2,0422; 0,002 → 2,0331; 0,004 → 2,0722
+      PA: włączany w krokach 600–1000 (lr 0,004)   1,8513 / 1,8663 / 1,8582   1,8586  4,55–4,57   0,002 → 1,9171; 0,004 → 1,8513; 0,008 → 2,0207
+  Różnica P0 − PA = 0,177 (przy d = 96 i tej samej liczbie kroków: 0,081). Optimum lr wewnątrz siatki w obu ramionach.
+  Odniesienia przy d = 240 i 2000 krokach: sama sieć bez tablic 1,9018 (Iteracja 26); tablice uczone z osobnym lr ok. 1,827
+  (Iteracja 32). P0 jest o 0,13 GORSZY od samej sieci; PA o 0,04 lepszy i 0,03 od tablic uczonych.
+  Czas biegu 276–295 s; pamięć modelu 5,8 MB (16 bitów) + tablice zliczeń (dane, nie parametry).
+Artefakty Inżynieryjne & Testy (Full Dev): bez zmian w kodzie; 73 testy szybkie.
+Dowód / Literatura / Kod [etykiety]: prerejestracja 04caca3 [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H64 (P0 − PA ≥ 0,05 z pełną separacją; odrzucenie przy < 0,015): 0,177; najgorszy seed PA 1,8663 < najlepszy seed P0 2,0331 → TAK.
+  Zgodne z kierunkiem przewidywania (utrzyma się), ale wielkość przekroczyła mój zakres 0,05–0,10.
+  Audyt: (1) siatki lr domknięte z obu stron dodatkowymi biegami; (2) okno 600–1000 nie strojone dla tego modelu; (3) 2000 kroków —
+  trwałość przy d = 240 nie była mierzona (przy d = 96 różnica rosła z długością treningu); (4) nadal mały model w skali bezwzględnej
+  i jeden korpus; (5) to nie rekord: tablice uczone gradientem są o 0,03 lepsze od PA.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP; pakiet eskalacji przygotowany w deploy/prior_order/)
+  Pułapka gotowej podpowiedzi nie jest artefaktem małego modelu: przy 5× większym modelu strata z podania jej od pierwszego kroku
+  jest ponad dwukrotnie większa (0,177 bpb), a model z podpowiedzią od początku wypada gorzej niż model bez żadnej podpowiedzi.
+Następne pytanie: czy to samo dzieje się przy modelach i korpusach, na których naprawdę używa się priorytetów n-gramowych
+  (dziesiątki milionów parametrów, tokeny zamiast bajtów) — poza zasięgiem laptopa; lokalnie: okno włączenia i uczone tablice na wyjściu.
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
@@ -2623,6 +2652,31 @@ Nie CONCLUDE; eskalacja niepotrzebna.
 - Zaparkowane: pamięć posortowana (54–57), wagi jednobitowe bez ukrytej kopii (58).
 
 **Czego nie twierdzę.** Po siedmiu iteracjach pod celem v4 nie ma wyniku, który zasługiwałby na słowo „przełom”. Jest jeden nowy punkt na zmierzonej granicy jakość–czas (55) i jedna zasada treningu z kontrolami i znaną granicą (59, 60).
+
+## 1o. Pętla Zewnętrzna nr 14 (po Iteracjach 61–64; cel v4) — 2026-12-03 00:05
+
+**Co doszło**
+
+| Iteracja | Wynik | Werdykt |
+|---|---|---|
+| 61 | robotyka (symulacja): kolejność podpowiedzi w sterowaniu bez znaczenia; sama podpowiedź pogarsza błąd w ruchu o 9–10% | ODRZUCONE |
+| 62 | pułapka gotowej podpowiedzi jest trwała i rośnie: 0,068 → 0,122 → 0,140 po 2000 / 4000 / 6000 kroków | POTWIERDZONE |
+| 63 | start wag mieszania od zera nie chroni: model sam włącza podpowiedź w 250–500 kroków | ODRZUCONE |
+| 64 | przy 5× większym modelu efekt ponad dwukrotnie większy: 0,177 | POTWIERDZONE |
+
+**Wzorzec `[INFERRED]`.**
+1. Jeden wynik z toru „dynamika uczenia” przeszedł pięć kolejnych prób obalenia: kontrole kolejności (59), dłuższy trening (62), miękki start (63), większy model (64), a jego granice są wyznaczone (60: nie dotyczy pamięci wejściowej; 61: nie dotyczy sterowania). Efekt rośnie w obu kierunkach skalowania, które umiem tu zmierzyć — z długością treningu i z rozmiarem modelu.
+2. Mechanizm, który zgadza się ze wszystkimi pomiarami: gotowa odpowiedź od pierwszego kroku natychmiast obniża stratę, więc gradient uczy pień tylko reszty po podpowiedzi; pień nigdy nie buduje cech, które powstają przy uczeniu się łatwych przewidywań, i nie nadrabia tego później (wynik „samego pnia” ok. 8 bpb, czyli nic). Model zostawiony sam sobie wybiera tę drogę zachłannie (63).
+3. To pierwszy wynik pod celem v4, który ma kierunek przeciwny do opublikowanej tezy o uczeniu reszty względem modelu n-gramowego (2022, `[REPORTED]`, znam tylko z opisu) i który rośnie ze skalą zamiast maleć. Nadal jest zgodny ze starą praktyką „najpierw sieć, potem interpolacja”, więc nie nazywam go odkryciem — ale jest rozstrzygalny w większej skali i ma tam praktyczne znaczenie (hybrydy sieci ze statystykami, priorytety na wyjściu, pamięci dołączane do logitów).
+4. Robotyka pod celem v4: jeden test, odrzucony; baza Alien nie dała tu testowalnej hipotezy.
+
+**Operator: GitHub & arXiv Mining — ustawić wynik względem prac, których dotyka, zanim pójdzie dalej.** Do zrobienia w następnej iteracji: przeczytać pełny tekst pracy o uczeniu reszty względem n-gramu (2022) i pracy COUNT (2026) pod kątem tego, KIEDY priorytet jest włączany i czy raportują wspólny trening od zera; sprawdzić, czy ktoś opisał „pułapkę” wprost.
+
+**Decyzja: DEEPEN (tor A) + eskalacja.**
+- Pakiet eskalacji: `deploy/prior_order/` (skrypt, wymagania, komenda, koszt), notatka w `to_human/SCALING_ESCALATION.md`. Nie uruchamiam niczego poza laptopem.
+- Lokalnie dalej: (1) przegląd literatury jak wyżej; (2) czy pułapka dotyczy też uczonych tablic na wyjściu; (3) okno włączenia; (4) trwałość przy d = 240.
+
+**Czego nie twierdzę.** Efekt zmierzony na jednym korpusie bajtowym, modelach do 3 M parametrów i oknach 128 bajtów. Nie wiem, czy utrzymuje się przy modelach, na których priorytety n-gramowe są faktycznie używane.
 
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
