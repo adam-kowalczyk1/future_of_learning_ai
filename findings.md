@@ -1765,6 +1765,45 @@ Następne pytanie: mała sieć albo dodatkowe człony regresji (sprężystość 
   czy „struktura + reszta” odzyskuje stratę bez utraty oszczędności danych?
 ```
 
+```text
+Iteracja: 49 | Domena: Robotyka (wyłącznie symulacja MuJoCo, SO-ARM100, 6 stawów, moment) | Sprzęt: M1 Max CPU
+  (src/learning/sysid6.py: identify6(com=True, resid=True); src/sim/so100.py: zaczep siły biernej; scripts/arm6_sysid.py)
+Oś przełomu & Mechanizm: „struktura + reszta o postaci ogólnej” — do identyfikacji bryłowej (42 parametry) dochodzi
+  ogólna reszta momentu zależna od położenia: na staw stała, q, sin q, cos q (24 parametry; razem 66 + opóźnienie),
+  nadal jedno rozwiązanie najmniejszych kwadratów; reszta wchodzi do zidentyfikowanego symulatora i do kompensacji.
+Kotwica problemu & Odrzucone ukryte założenie: że każdy efekt spoza równań trzeba dopisywać do modelu z osobna.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): seedy 70–74, 30 zadań testowych
+  [VERIFIED, logs/iter49_{A,B,C,D}.json; kolumna „Iteracja 48” z logs/iter48_sysid6com_*.json]:
+                                        identyfikacja 5 ep.      identyfikacja 10 ep.     Iteracja 48    odniesienie*   PD bez kompensacji
+      A: nominalny                      0,1068                   0,1067                   0,1067         0,1067         0,1155
+      B: ładunek ×2,5, +3 cm            0,1094                   0,1092                   0,1092         0,1092         0,1246
+      C: sprężystość na staw            0,1051                   0,1049 (5 × 0,1049)      0,1113         0,1049         0,1131
+      D: sprężystość sprzęgająca stawy  0,1133 (0,1070–0,1206)   0,1117 (0,1076–0,1189)   —              0,1047         0,1137
+      * PD + prawdziwy moment statyczny, wzmocnienia z siatki na obiekcie.
+  Błąd momentu statycznego (10 epizodów): A, B, C ≤ 0,0013; D 0,018–0,056. Błąd końcowy: C 0,0032 (= odniesienie),
+  D 0,008–0,021 wobec 0,0033 odniesienia. Opóźnienie 5 we wszystkich 40 biegach.
+  Koszt: identyfikacja 0,2–0,5 s; strojenie w modelu 8–13 s (zaczep siły biernej w Pythonie spowalnia symulator
+  ~3×); bieg 115–126 s na obiekt. Czas do regulatora: 15–30 s pracy obiektu + ~12 s liczenia.
+Artefakty Inżynieryjne & Testy (Full Dev): baza resztowa i static_ff w identify6; zaczep `passive` w So100.rollout
+  (domyślnie wyłączony, testy So100 bez zmian); test jednostkowy ze sprężystością (błąd < 0,005 i ≥ 3× mniejszy
+  niż bez reszty); obiekt D (--couple) w skrypcie; 62 testy szybkie przechodzą.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 8a05555 [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  Y1 (obiekt C, k = 10: J ≤ 1,02 · 0,1049 = 0,1070): 0,1049 → TAK (w Iteracji 48: 0,1113).
+  Y2 (obiekty A i B, k = 10: J ≤ 1,01 · odniesienie): 0,1067 i 0,1092 → TAK.
+  Audyt: (1) obiekt C trafił w klasę modeli z chwilą dodania bazy — test granicy to obiekt D, i tam wzorzec się
+  powtarza: +6,7% względem odniesienia, zysk nad PD bez kompensacji tylko 1,8%, duży rozrzut między seedami;
+  (2) to już trzecie rozszerzenie klasy modeli po obejrzeniu porażki (środki mas, reszta na staw) — każde przywraca
+  wynik, ale pokazuje też, że granica przesuwa się tylko tak daleko, jak sięga postać założona z góry;
+  (3) 66 parametrów z 5 epizodów stoi na karze grzbietowej; przy 5 epizodach wyniki są minimalnie gorsze (0,1068 /
+  0,1094 / 0,1051) niż przy 10; (4) tylko symulacja, sterowanie momentem.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP; granica metody = efekty sprzęgające stawy lub o innej postaci)
+  Ogólna reszta „na staw” usuwa stratę od sprężystości (0,1113 → 0,1049) bez szkody dla przypadków już rozwiązanych;
+  efekt sprzęgający dwa stawy pozostaje poza zasięgiem i kosztuje ~7%.
+Następne pytanie: mała sieć ucząca się reszty (dowolna postać) na obiekcie D — ile epizodów potrzebuje, żeby zejść
+  do odniesienia, i czy „struktura + sieć resztowa” bije samą sieć-model przy tej samej liczbie epizodów?
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

@@ -1,6 +1,6 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: INNER
-ostatni_zapis: "2026-12-02T09:59+01:00"
+ostatni_zapis: "2026-12-02T10:09+01:00"
 iteracje_zakonczone:
   1: "NIEROZSTRZYGNIĘTE — ternary przy równych bitach: 1,7729 vs 2,0366 (równe tokeny, TAK), vs 1,6580 (równe FLOPs treningu, NIE)"
   2: "NIEROZSTRZYGNIĘTE — model świata 0,1026 vs PID-oracle 0,1391; kryterium H2a wadliwe"
@@ -16,6 +16,7 @@ iteracje_zakonczone:
   14: "POTWIERDZONE — PID strojony w modelu świata: 0,1416 vs PID-50 0,2134 i PID-oracle 0,1391; polityka neuronowa 0,1019"
   16: "POTWIERDZONE — enwik8, 5000 kroków: tablice 1,8782 vs fp96 2,1215; zysk 0,2432 = 53,9% zysku z 2000 kroków (maleje z treningiem)"
   17: "ODRZUCONE — SO-ARM100 (pierwsza adaptacja): polityka 0,1390 vs komenda wprost 0,1038; żaden PID na wierzchu serwa też nie bije odruchu"
+  49: "POTWIERDZONE — 6 stawów, identyfikacja bryłowa + reszta na staw (stała, q, sin q, cos q; 66 parametrów): A 0,1067, B 0,1092, C (sprężystość) 0,1049 = odniesienia (C w Iteracji 48: 0,1113); D (sprzężenie stawów, poza bazą) 0,1117 vs odniesienie 0,1047 i PD bez kompensacji 0,1137 — kolejna granica"
   48: "POTWIERDZONE — 6 stawów, identyfikacja z położeniami środków mas (42 parametry): obiekt A 0,1067 (= odniesienie), obiekt B z ładunkiem 0,1092 (= odniesienie; w Iteracji 47: 0,1137); obiekt C ze sprężystością (poza klasą modeli): 0,1113 vs odniesienie 0,1049 i PD bez kompensacji 0,1131 — granica metody"
   47: "POTWIERDZONE — 6 stawów (SO-ARM100, moment): identyfikacja LS z 5 epizodów + PD + kompensacja = 0,1067 (= siatka na obiekcie; sieć po 50 epizodach 0,1132–0,1137); obiekt o innej strukturze: 0,1137 vs odniesienie 0,1092 (+4,1%, na styk); identyfikacja ~0,1 s, strojenie ~3 s"
   46: "NIEROZSTRZYGNIĘTE — robotyka, czas do regulatora (5 epizodów): PD + kompensacja ~3,5 s liczenia → 0,1072 / 0,1200; polityka 300 / 1000 / 3000 kroków → 0,1102 / 0,1038 / 0,1021 (nominalny) i 0,1176 / 0,1109 / 0,1088 (serwo); 1000 vs 3000: +1,7% / +1,9% (próg 1%)"
@@ -68,7 +69,7 @@ legacy: "stary kod przeniesiony do legacy/ (21:05); PREREG.md jest w katalogu g�
 nastepny_krok: "Iteracja 40 (pełna epoka): ramię L (1 warstwa) w toku, potem domknięcie siatki C od dołu (iter40b, lr 0,016) → werdykt. Po zwolnieniu GPU: (a) weryfikacja czasu ramienia L1d96 @ 3300 kroków na nieobciążonej maszynie (Iteracja 45), (b) czyste czasy kroku dla wsadu 128 i 2^14–2^15 wierszy, (c) równy czas z tymi wariantami. CPU: Iteracja 49 (baza resztowa w identyfikacji 6-stawowej; obiekty C i D)."
 najlepszy_wynik: "PO AUDYTACH. LLM (enwik8, fp96, 2000 kroków, lr strojone osobno): baseline AdamW 2,1225; tablice 1,9059; Muon 2,0222; Muon + tablice 1,8186 (zysk 0,304, addytywny w 96%). Robotyka (symulacja): polityka z modelu świata z 50 epizodów J ≈ 0,102 — o 22% lepsza od najlepszego PID (0,131), remis z PD + kompensacją z prawdziwego modelu (0,104); PD + kompensacja z nauczonego modelu 0,108."
 odrzucone_z_rzedu: 0  # 37 potwierdzone
-iteracje_od_petli_zewnetrznej: 0
+iteracje_od_petli_zewnetrznej: 1
 literatura: "raport gotowy i wysłany: reports/Oszczędny trening modeli od zera.md; notatki w research_notes/"
 zasady_lokalne:
   - "CEL v3 (użytkownik, 2026-12-02 07:00: „szybkość i dokładność też mają być naszymi atutami”): szukać przepisów jednocześnie SZYBSZYCH (czas zmierzony zegarem na nieobciążonej maszynie: trening i wnioskowanie) i DOKŁADNIEJSZYCH od dostrojonego punktu odniesienia; raportować oba wymiary w każdym wpisie (PROTOCOL.md, Aktualizacja v3)"
