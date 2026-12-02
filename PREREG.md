@@ -545,3 +545,26 @@ Kryteria:
 - Raportowane: wynik ramienia Z jako miara „ile daje sam model n-gramowy” (bez werdyktu); okna nowe; pamięć FP16 i przy tablicach 4-bitowych (`--ng_ptq_bits 4`) wraz z bpb po kwantyzacji; FLOPs wnioskowania na token.
 
 Znane ograniczenia przed startem: budżet 16,4 M tokenów to wczesna faza, w której głęboki pień baseline'u jest niedouczony — wynik NIE mówi, że płytki model wystarcza przy dłuższym treningu (to mierzy osobno test głębokość × budżet po Iteracji 29); pamięć modelu rośnie względem baseline'u (1 MB); FLOPs to nie dżule; odczyt tablic to dostęp do pamięci nieujęty w FLOPs (4 wiersze × d na token).
+
+## Iteracja 31 — LLM — statystyki krótkich kontekstów przez ZLICZANIE zamiast uczenia gradientem (późna fuzja tablic zliczeń) (enwik8) (2026-12-02)
+
+Skąd: (a) tablice uczone (Iteracje 6–28) potrzebują tysięcy kroków gradientu, żeby zapisać to, co da się policzyć jednym przebiegiem po danych; (b) Iteracje 3 i 4 odrzuciły zliczanie jako ZAMIENNIK sieci; (c) literatura 2026 (`findings.md` 2.6: COUNT, arXiv 2610.20456; uczenie reszty względem n-gramów, EMNLP 2022) podaje zysk ze zliczeń jako DODATKU do sieci `[REPORTED]` — to nowa liczba uzasadniająca powrót do osi zliczania w innej roli.
+
+Mechanizm: dla rzędów 2, 3, 4, 6 i tych samych 2^16 haszowanych wierszy co tablice uczone buduję tablice zliczeń następnego bajtu (jeden przebieg po części treningowej, `src/data/counts.py`). Logity modelu = logity sieci + Σ_k w_k · log p_k(następny bajt | kontekst_k), gdzie p_k to zliczenia wygładzone jedną pseudoobserwacją równomierną, a wagi w = liniowa funkcja log-liczności kontekstów (20 parametrów; start 1/4 na rząd). W treningu z tablic odejmowane jest własne wystąpienie pary (leave-one-out), w ewaluacji nie. Tablice są danymi, nie parametrami: bez gradientu i bez stanu optymalizatora. Zamrożony ewaluator bez zmian (model sam czyta zliczenia po indeksach n-gramów).
+
+Punkty odniesienia (2000 kroków = 16,4 M tokenów, fp96, 4 warstwy, AdamW, lr domknięte, 3 seedy; Iteracja 21): baseline 2,1164 / 2,1268 / 2,1242 (średnia 2,1225); tablice uczone 1,8954 / 1,8974 / 1,9249 (średnia 1,9059).
+
+Ramiona (`scripts/run_iter31.sh`; 2000 kroków; AdamW; `scripts/lr_bracket.py` z domknięciem, potem 3 seedy):
+- K4: fp96, 4 warstwy + tablice zliczeń (bez tablic uczonych), lr od 0,008.
+- K0: 0 warstw + tablice zliczeń (model n-gramowy z poprawką jednobajtową), lr od 0,008 — raportowane, bez werdyktu.
+- KB: fp96, 4 warstwy + tablice zliczeń + tablice uczone, lr od 0,016 — raportowane, bez werdyktu.
+
+Kryteria (werdykt dotyczy K4 względem tablic uczonych przy tym samym optymalizatorze i tych samych tokenach treningu):
+- Z1: każdy z 3 seedów K4 ≤ 1,9249 (najgorszy seed tablic uczonych) i średnia K4 ≤ 1,9059.
+- Werdykt: POTWIERDZONE, jeśli Z1 (zliczanie co najmniej dorównuje uczeniu tablic); ODRZUCONE, jeśli średnia K4 > 2,0142 (mniej niż połowa zysku tablic uczonych względem baseline'u); inaczej NIEROZSTRZYGNIĘTE.
+- Warunek ważności: optimum lr K4 wewnątrz siatki.
+- Raportowane: val bpb w kroku 0 (zero kroków gradientu) dla K0 i K4; K0 i KB po treningu; czas budowy tablic zliczeń; okna nowe; bpb i pamięć po obcięciu tablic do 8 i 4 największych zliczeń w wierszu (`--count_topk 8,4`); FLOPs na token.
+
+Rozliczenie danych i kosztów (ustalone przed pomiarem): tablice zliczeń czytają CAŁĄ część treningową (95 M bajtów) jednym przebiegiem, podczas gdy trening gradientowy widzi 16,4 M tokenów — to NIE jest twierdzenie o oszczędności danych, tylko obliczeń (przebieg zliczający: rząd kilku działań na bajt i rząd; trening: 3,4e6 FLOPs na token). Pamięć: gęste tablice zliczeń w treningu to 268 MB (float32); format do wnioskowania mierzony przez obcięcie top-k.
+
+Znane ograniczenia przed startem: mieszanie ekspertów globalne (tylko liczności kontekstów); 2^16 wierszy przy rzędzie 6 oznacza silne kolizje; jeden rozmiar modelu, wczesna faza uczenia; test kodu przed pomiarem robię na innym korpusie (strony man), żeby nie podglądać wyniku na enwik8.

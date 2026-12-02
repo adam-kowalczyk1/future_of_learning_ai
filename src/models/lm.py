@@ -1,5 +1,7 @@
 """Bajtowy Transformer (pre-norm, RMSNorm) z opcjami: wagi ternarne + aktywacje b-bit (QAT/STE) oraz
-haszowane osadzenia n-gramów dodawane do wejścia (pamięć adresowana kontekstem, start od zer)."""
+haszowane osadzenia n-gramów dodawane do wejścia (pamięć adresowana kontekstem, start od zer) oraz
+tablice ZLICZEŃ n-gramów dodawane do logitów (późna fuzja: sieć uczy się reszty względem statystyk zliczonych
+jednym przebiegiem po danych; wagi mieszania zależą od liczności kontekstów)."""
 from dataclasses import dataclass
 
 import torch
@@ -19,6 +21,7 @@ class LMConfig:
     aq: int = 0  # bity aktywacji na wejściu warstw liniowych; 0 = FP
     n_tables: int = 0  # liczba tablic n-gramów (po jednej na rząd)
     table_rows: int = 0  # wierszy na tablicę (+1 wiersz „brak kontekstu”)
+    n_counts: int = 0  # liczba tablic zliczeń (po jednej na rząd; te same wiersze co tablice uczone)
 
 
 class RMSNorm(nn.Module):
@@ -77,14 +80,29 @@ class ByteLM(nn.Module):
         s.ng = nn.ModuleList(nn.Embedding(c.table_rows + 1, c.d) for _ in range(c.n_tables))
         for e in s.ng:
             nn.init.zeros_(e.weight)  # start identyczny z modelem bez tablic
+        s.cnt = []  # tablice zliczeń [wiersze + 1, 256] z src.data.counts.build_counts (dane, nie parametry)
+        s.mix = nn.Linear(c.n_counts, c.n_counts) if c.n_counts else None
+        if s.mix is not None:  # start: średnia geometryczna ekspertów n-gramowych, bez zależności od liczności
+            nn.init.zeros_(s.mix.weight)
+            nn.init.constant_(s.mix.bias, 1 / c.n_counts)
 
-    def forward(s, x, ng=()):
+    def forward(s, x, ng=(), loo=None):
+        """loo = cele (B×T) w treningu: z tablic zliczeń odejmowane jest własne wystąpienie pary (kontekst, cel),
+        żeby cecha w treningu miała ten sam rozkład co na danych spoza zliczeń (leave-one-out)."""
         h = s.emb(x) + s.pos(torch.arange(x.shape[1], device=x.device))
         for e, i in zip(s.ng, ng):
             h = h + e(i)
         for b in s.blocks:
             h = b(h)
-        return s.head(s.nf(h))
+        out = s.head(s.nf(h))
+        if s.mix is not None:
+            cn = torch.stack([t[i] for t, i in zip(s.cnt, ng)], 2)  # B×T×K×256
+            if loo is not None:
+                cn = (cn - F.one_hot(loo, 256)[:, :, None]).clamp_(min=0)
+            n = cn.sum(-1, keepdim=True)
+            lp = torch.log(cn + 1 / 256) - torch.log(n + 1)  # wygładzenie: jedna pseudoobserwacja o rozkładzie równomiernym
+            out = out + (s.mix(torch.log1p(n.squeeze(-1)) / 10).unsqueeze(-1) * lp).sum(2)
+        return out
 
 
 def cost(model: ByteLM) -> dict:
@@ -94,4 +112,6 @@ def cost(model: ByteLM) -> dict:
     n_other = sum(p.numel() for p in model.parameters()) - n_mat
     bits = (2 if c.wq == "ternary" else 16) * n_mat + 16 * n_other
     fwd = c.layers * (24 * c.d * c.d + 4 * c.ctx * c.d) + 2 * 256 * c.d + c.n_tables * c.d
-    return {"n_mat": n_mat, "n_other": n_other, "bits": bits, "mbytes": round(bits / 8e6, 3), "flops_fwd_tok": fwd, "flops_train_tok": 3 * fwd}
+    fwd += c.n_counts * 3 * 256 + 2 * c.n_counts**2  # zliczenia: log, mnożenie i dodawanie na bajt i rząd + mieszanie
+    count_mb = c.n_counts * (c.table_rows + 1) * 256 * 4 / 1e6  # gęste float32 (format treningowy)
+    return {"n_mat": n_mat, "n_other": n_other, "bits": bits, "mbytes": round(bits / 8e6, 3), "count_mbytes": round(count_mb, 3), "flops_fwd_tok": fwd, "flops_train_tok": 3 * fwd}
