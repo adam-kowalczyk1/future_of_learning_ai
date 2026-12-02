@@ -1,6 +1,6 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: INNER
-ostatni_zapis: "2026-12-02T19:55+01:00"
+ostatni_zapis: "2026-12-02T20:55+01:00"
 iteracje_zakonczone:
   1: "NIEROZSTRZYGNIĘTE — ternary przy równych bitach: 1,7729 vs 2,0366 (równe tokeny, TAK), vs 1,6580 (równe FLOPs treningu, NIE)"
   2: "NIEROZSTRZYGNIĘTE — model świata 0,1026 vs PID-oracle 0,1391; kryterium H2a wadliwe"
@@ -65,6 +65,7 @@ iteracje_zakonczone:
   6: "POTWIERDZONE — tablice n-gramów 4×2^16: 1,6663 vs fp96 2,0366 przy równych FLOPs; kontrola przesuniętych indeksów 2,0539; 2^12 wierszy: 1,8025; koszt: pamięć 51,3 MB"
 petla_zewnetrzna_1: "zrobiona 20:10 (findings.md sekcja 1a): operator Problem Reformulation, kierunek DEEPEN na dwóch osiach"
 iteracje_w_toku:
+  60: "LLM, cel v4 (bramka: CZĘŚCIOWO ZNANE): czy zasada z Iteracji 59 („najpierw sam, potem z narzędziem”) dotyczy pamięci na WEJŚCIU — czytnik strumieniowy włączany między 25% a 45% budżetu (--reader_ramp; model.reader_scale) wobec od początku; arena strumieniowa, 103,9 s; bash scripts/run_iter60.sh → logs/iter60_run.log, logs/d60_*; H60: DL ≤ DT − 0,010 z separacją → potwierdzone; ≥ DT − 0,003 → odrzucone; moje przewidywanie z góry: odrzucone"
 petla_zewnetrzna_10: "zrobiona 13:30 (findings.md sekcja 1k): przepis ustalony (1 warstwa + tablice + Muon, wsad 256); słabe ogniwo = pomiar czasu; operator Problem Reformulation — czas jako zmienna pierwszego rzędu (zatrzymanie po czasie, harmonogram od ułamka czasu); kierunek: Iteracje 52 (narzędzie + tabela 104 s) i 53 (588 s)"
 petla_zewnetrzna_11: "zrobiona 16:00 (findings.md sekcja 1l): PIVOT po poleceniu użytkownika (cel v4). Okolica przepisu z tablicami zajęta przez prace z 2026 (COUNT, Direct access attention); brakowało klasycznego punktu odniesienia (PPMd na 3 MB: 1,85 bpb w 1 s CPU); operator Structural Bisociation — sortowanie kontekstów (BWT) × mały czytnik neuronowy → Iteracja 54"
 petla_zewnetrzna_12: "zrobiona 18:15 (findings.md sekcja 1m): o wyniku decyduje pamięć (zamrożenie kosztuje 0,15–0,46 bpb), część uczona jest tania, ale specyficzna dla korpusu (−0,27 przy przeniesieniu); wszystko opiera się na dosłownych dopasowaniach; operator Constraint Manipulation — sortować klasy zamiast bajtów (uogólnienie bez gradientu); decyzja DEEPEN o jeden krok z warunkiem wyjścia (zysk < 0,003 albo klasy losowe = wyliczone → koniec linii, powrót do robotyki i hipotez Alien)"
@@ -78,7 +79,7 @@ petla_zewnetrzna_3: "zrobiona 23:20 (findings.md sekcja 1c): oba mechanizmy dosz
 petla_zewnetrzna_2: "zrobiona 21:35 (findings.md sekcja 1b): operator Structural Bisociation (stronicowanie), kierunek DEEPEN na obu osiach"
 protokol: "v2 od 20:30 (PROTOCOL.md, sekcja Aktualizacja v2): src/ + tests/ + scripts/, .venv z pytest/ruff/mujoco, src/eval zamrożony, format iteracji z polami Sprzęt i Artefakty, commity protokołu jako research(protocol): ..., ≥3 seedy dla kluczowych twierdzeń. Uruchamiać: .venv/bin/python scripts/lm.py | scripts/arm.py; testy: .venv/bin/pytest (szybkie) i .venv/bin/pytest -m slow."
 legacy: "stary kod przeniesiony do legacy/ (21:05); PREREG.md jest w katalogu głównym; nowe biegi tylko przez scripts/"
-nastepny_krok: "W tle Iteracja 59 (scripts/run_iter59.sh, 8 biegów, ok. 25 min; maszyna zarezerwowana). Po niej: liczby NAJPIERW wypisać (final_val_bpb i trunk_only_bpb dla c59_P0_s0..2, c59_PA_lr*_s0..2, c59_PL_s0; kroki/czas), werdykt H59 wg PREREG, wpis, results.tsv. Potem Pętla Zewnętrzna nr 13 (po 57, 58, 59 + jedna) — uczciwy bilans celu v4: 1 potwierdzony przyrostowy wynik (55), reszta NR/odrzucone; rozważyć zmianę ARENY (skala laptopa + enwik8 jest zdominowana przez klasykę) i powrót do robotyki z hipotezą własną po bramce. Trzecia propozycja robotyczna z bazy (5dfcd068da3d3942) nietestowalna tutaj (wymaga dużych modeli językowych i RLBench)."
+nastepny_krok: "W tle Iteracja 60 (scripts/run_iter60.sh, 7 biegów, ok. 25 min; maszyna zarezerwowana i obciążona przez użytkownika). Po niej: liczby NAJPIERW wypisać (by_pos_exact[64-127], kroki, ms/krok dla d60_DT_s0..2, d60_DL_s0..2, d60_DL2_s0), warunek 15% zgodności czasu kroku, werdykt H60. POTEM Pętla Zewnętrzna nr 13 (4 iteracje od nr 12: 57, 58, 59, 60): bilans celu v4 — potwierdzone 55 (pamięć rosnąca) i 59 (kolejność podpowiedzi); NR 54, 57, 58; odrzucone 56; rozważyć zmianę areny i robotykę z hipotezą własną po bramce nowości. SUMMARY aktualne na 20:50."
 najlepszy_wynik: "PO AUDYTACH. LLM (enwik8, fp96, 2000 kroków, lr strojone osobno): baseline AdamW 2,1225; tablice 1,9059; Muon 2,0222; Muon + tablice 1,8186 (zysk 0,304, addytywny w 96%). Robotyka (symulacja): polityka z modelu świata z 50 epizodów J ≈ 0,102 — o 22% lepsza od najlepszego PID (0,131), remis z PD + kompensacją z prawdziwego modelu (0,104); PD + kompensacja z nauczonego modelu 0,108."
 odrzucone_z_rzedu: 0  # 40 potwierdzone
 iteracje_od_petli_zewnetrznej: 3
