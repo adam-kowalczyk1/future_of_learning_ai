@@ -1,0 +1,25 @@
+{
+ "tag": "k31_L4counts",
+ "param": "lr",
+ "points_seed0": {
+  "0.008": 2.0467,
+  "0.016": 2.0705
+ },
+ "best": 0.008,
+ "bracketed": false,
+ "best_seeds": [
+  2.0467,
+  2.0518,
+  2.0553
+ ],
+ "rest": [
+  "--corpus",
+  "data/dl_enwik8/enwik8",
+  "--ngram_orders",
+  "2,3,4,6",
+  "--count_topk",
+  "8,4",
+  "--tables",
+  "counts"
+ ]
+}

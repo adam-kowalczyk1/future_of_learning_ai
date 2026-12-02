@@ -2,11 +2,12 @@
  "tag": "d35_L1combo5000",
  "param": "lr",
  "points_seed0": {
+  "0.016": 1.7842,
   "0.032": 1.7781,
   "0.064": 1.7864
  },
  "best": 0.032,
- "bracketed": false,
+ "bracketed": true,
  "best_seeds": [
   1.7781,
   1.7743,

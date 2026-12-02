@@ -6,3 +6,4 @@ WYNIK {"tag": "t29_base5000", "param": "lr", "points_seed0": {"0.008": 1.9646, "
 t29_combo5000_lr0.032_s0: val_bpb 1.7408
 t29_combo5000_lr0.064_s0: val_bpb 1.7352
 t29_combo5000_lr0.128_s0: val_bpb 1.7464
+t29_combo5000_lr0.064_s1: val_bpb 1.7369
