@@ -1,6 +1,6 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: INNER
-ostatni_zapis: "2026-12-02T05:30+01:00"
+ostatni_zapis: "2026-12-02T05:31+01:00"
 iteracje_zakonczone:
   1: "NIEROZSTRZYGNIĘTE — ternary przy równych bitach: 1,7729 vs 2,0366 (równe tokeny, TAK), vs 1,6580 (równe FLOPs treningu, NIE)"
   2: "NIEROZSTRZYGNIĘTE — model świata 0,1026 vs PID-oracle 0,1391; kryterium H2a wadliwe"
@@ -43,6 +43,7 @@ iteracje_zakonczone:
 petla_zewnetrzna_1: "zrobiona 20:10 (findings.md sekcja 1a): operator Problem Reformulation, kierunek DEEPEN na dwóch osiach"
 iteracje_w_toku:
   32: "LLM, tablice przy d = 240 z rozdzielonym lr (pień 0,004 stałe, lr tablic strojone: lr_bracket --fixed_trunk_lr): bash scripts/run_iter32.sh → logs/iter32_run.log, logs/h32_fp240_ng16_bracket.json; uruchamiane po pojawieniu się logs/k31_L4both_bracket.json. Kryteria jak w 26 (separacja od 1,8969; zysk ≥ 0,10)."
+  39: "LLM, granica FLOPs przy 5000 kroków: 1 warstwa d = 32 + tablice + Muon (werdykt) i 0 warstw + tablice (raport): bash scripts/run_iter39.sh → logs/iter39_run.log, logs/s39_*_bracket.json. Kryterium G39: wszystkie seedy ≤ 1,9646 i średnia ≤ 1,9495 (B5000); ODRZUCONE przy średniej > 1,9646."
   38: "Robotyka (sym.), polityka w zidentyfikowanym symulatorze z 5 i 2 epizodów, świeże seedy 50–54: logs/iter38_run_{nominal,servo}.log → logs/iter38_identpolicy_{nominal,servo}.json (dwa procesy CPU równolegle, ~2 h). Kryteria przy k = 5: Q1 nominalny ≤ 0,1040, Q2 serwo ≤ 0,1145; ODRZUCONE przy > 0,1072 / > 0,1196."
 petla_zewnetrzna_6: "zrobiona 04:45 (findings.md sekcja 1g): operator Constraint Manipulation — miara kosztu = modelowana energia z ruchem bajtów; wąskie gardło = optymalizator tablic; kierunek DEEPEN (Iteracja 37: rzadkie aktualizacje; potem czyste czasy i pełna epoka)"
 petla_zewnetrzna_5: "zrobiona 02:35 (findings.md sekcja 1f): wzorzec — tanio dostarczyć to, czego baseline uczy się gradientem; operator Structural Bisociation (zliczanie w LLM ↔ identyfikacja LS w robotyce); kierunek DEEPEN LLM + BROADEN robotyka (Iteracja 33)"
@@ -51,7 +52,7 @@ petla_zewnetrzna_3: "zrobiona 23:20 (findings.md sekcja 1c): oba mechanizmy dosz
 petla_zewnetrzna_2: "zrobiona 21:35 (findings.md sekcja 1b): operator Structural Bisociation (stronicowanie), kierunek DEEPEN na obu osiach"
 protokol: "v2 od 20:30 (PROTOCOL.md, sekcja Aktualizacja v2): src/ + tests/ + scripts/, .venv z pytest/ruff/mujoco, src/eval zamrożony, format iteracji z polami Sprzęt i Artefakty, commity protokołu jako research(protocol): ..., ≥3 seedy dla kluczowych twierdzeń. Uruchamiać: .venv/bin/python scripts/lm.py | scripts/arm.py; testy: .venv/bin/pytest (szybkie) i .venv/bin/pytest -m slow."
 legacy: "stary kod przeniesiony do legacy/ (21:05); PREREG.md jest w katalogu głównym; nowe biegi tylko przez scripts/"
-nastepny_krok: "Zapisać werdykty 35, 29, 31, 34, 32 po zakończeniu biegów. Potem Pętla Zewnętrzna nr 6 i dwa testy na NIEOBCIĄŻONEJ maszynie: (a) czyste czasy kroków wszystkich wariantów, (b) pełna epoka enwik8 (95 M tokenów, 11 600 kroków): baseline vs 4 warstwy + tablice + Muon vs 1 warstwa + tablice + Muon, lr z 3 punktów. Zliczenia: wczesna fuzja (wektor zliczeń rzutowany macierzą wyjściową na wejście, jak w COUNT) jako warunek powrotu po odrzuceniu późnej fuzji."
+nastepny_krok: "Zapisać werdykty 32, 38, 39 po zakończeniu. Gdy maszyna będzie NIEOBCIĄŻONA: (a) czyste czasy kroków (baseline, tablice gęsto / wierszowo, Muon, połączenie, 1 warstwa), (b) pełna epoka enwik8 (95 M tokenów). Potem kernel po stronie hosta (IDEAS_QUEUE poz. 3) albo redukcja stanu optymalizatora (poz. 4). Pętla Zewnętrzna nr 7 po 4 iteracjach od nr 6 (licznik niżej)."
 najlepszy_wynik: "PO AUDYTACH. LLM (enwik8, fp96, 2000 kroków, lr strojone osobno): baseline AdamW 2,1225; tablice 1,9059; Muon 2,0222; Muon + tablice 1,8186 (zysk 0,304, addytywny w 96%). Robotyka (symulacja): polityka z modelu świata z 50 epizodów J ≈ 0,102 — o 22% lepsza od najlepszego PID (0,131), remis z PD + kompensacją z prawdziwego modelu (0,104); PD + kompensacja z nauczonego modelu 0,108."
 odrzucone_z_rzedu: 0  # 37 potwierdzone
 iteracje_od_petli_zewnetrznej: 3
