@@ -1,0 +1,6 @@
+WYNIK {"name": "e60_DT_s0", "mbytes": 50.682, "steps": 700, "tokens": 22937600, "final_val_bpb": 1.4992, "profile": {"wall_s": 176.2, "peak_rss_gib": 4.03, "mps_driver_gib": 4.89, "within_limit": true
+WYNIK {"name": "e60_DL_s0", "mbytes": 50.682, "steps": 700, "tokens": 22937600, "final_val_bpb": 1.5078, "profile": {"wall_s": 216.1, "peak_rss_gib": 4.03, "mps_driver_gib": 4.89, "within_limit": true
+WYNIK {"name": "e60_DT_s1", "mbytes": 50.682, "steps": 700, "tokens": 22937600, "final_val_bpb": 1.4982, "profile": {"wall_s": 201.8, "peak_rss_gib": 4.03, "mps_driver_gib": 4.89, "within_limit": true
+WYNIK {"name": "e60_DL_s1", "mbytes": 50.682, "steps": 700, "tokens": 22937600, "final_val_bpb": 1.5067, "profile": {"wall_s": 239.3, "peak_rss_gib": 4.03, "mps_driver_gib": 4.89, "within_limit": true
+WYNIK {"name": "e60_DT_s2", "mbytes": 50.682, "steps": 700, "tokens": 22937600, "final_val_bpb": 1.4973, "profile": {"wall_s": 211.0, "peak_rss_gib": 4.03, "mps_driver_gib": 4.89, "within_limit": true
+WYNIK {"name": "e60_DL_s2", "mbytes": 50.682, "steps": 700, "tokens": 22937600, "final_val_bpb": 1.507, "profile": {"wall_s": 168.9, "peak_rss_gib": 4.03, "mps_driver_gib": 4.89, "within_limit": true}

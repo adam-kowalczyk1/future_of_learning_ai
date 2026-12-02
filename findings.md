@@ -2266,6 +2266,36 @@ Następne pytanie: czy ta sama zasada („najpierw sam, potem z narzędziem”) 
   posortowanej pamięci z Iteracji 55 (Iteracja 60).
 ```
 
+```text
+Iteracja: 60 | Domena: LLM (cel v4; bramka nowości: CZĘŚCIOWO ZNANE) | Sprzęt: M1 Max MPS; maszyna obciążona — werdykt z powtórki o równej liczbie kroków
+  (model.reader_scale, --reader_ramp; scripts/run_iter60.sh → logs/d60_*; scripts/run_iter60b.sh → logs/e60_*)
+Oś przełomu & Mechanizm: czy zasada z Iteracji 59 („najpierw sam, potem z narzędziem”) dotyczy pamięci podawanej na WEJŚCIU:
+  wkład czytnika posortowanej pamięci (przepis z Iteracji 55) włączany liniowo między 25% a 45% treningu zamiast od początku.
+Kotwica problemu & Odrzucone ukryte założenie: że efekt kolejności z Iteracji 59 jest ogólną własnością uczenia z pamięcią.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, arena strumieniowa, pozycje 64–127 w ocenie ścisłej [VERIFIED]:
+  POWTÓRKA — równa liczba kroków (700; koszt kroku w obu ramionach identyczny):
+                                              seedy 0/1/2                 średnia   z magazynem zamrożonym
+      DT: czytnik od początku                 1,4834 / 1,4821 / 1,4819    1,4825    1,630–1,636
+      DL: czytnik włączany w 25–45% kroków    1,4892 / 1,4891 / 1,4897    1,4893    1,616–1,623
+  DL jest GORSZY o 0,0069 (pary seedów: +0,0058 / +0,0070 / +0,0078), z pełną separacją.
+  PIERWSZY PRZEBIEG — budżet czasu 103,9 s na obciążonej maszynie (niespełniony warunek pomiaru: czas kroku 172–301 ms,
+  346–605 kroków): DT 1,5265 / 1,5005 / 1,4919 (średnia 1,5063); DL 1,5153 / 1,4959 / 1,5089 (średnia 1,5067);
+  DL2 (okno 10–20%) 1,5101; w każdej parze wygrywał bieg z większą liczbą kroków.
+Artefakty Inżynieryjne & Testy (Full Dev): harmonogram wagi czytnika po ułamku budżetu (czasu albo kroków); 73 testy szybkie.
+Dowód / Literatura / Kod [etykiety]: prerejestracja f434653, uzupełnienie 74bf56f [VERIFIED]. Sąsiedzi [REPORTED]: Training
+  Language Models with Memory Augmentation (2022), To Memorize or to Retrieve (2026).
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H60 (DL ≤ DT − 0,010 z separacją → potwierdzone; DL ≥ DT − 0,003 → odrzucone): DL − DT = +0,0069 → ODRZUCONE.
+  Zgodne z przewidywaniem zapisanym przed pomiarem: wagi czytnika startują od zera, więc sieć i tak włącza go stopniowo.
+  Audyt: (1) pierwszy przebieg nie nadawał się do werdyktu — porównanie przy budżecie czasu na obciążonej maszynie mierzy
+  obciążenie, nie metodę; (2) opóźnienie czyni model mniej zależnym od rosnącej pamięci (z magazynem zamrożonym DL jest lepszy
+  o 0,013), ale w arenie strumieniowej to strata; (3) jedno okno opóźnienia, lr nie strojone osobno.
+Werdykt: ODRZUCONE  (Decyzja pętli: DISCARD harmonogramu; czytnik od początku zostaje)
+  Dla pamięci podawanej na wejściu opóźnienie nie pomaga, tylko lekko szkodzi (+0,007). Zasada kolejności z Iteracji 59 dotyczy
+  podpowiedzi dodawanej do WYJŚCIA, nie pamięci wejściowej o wagach startujących od zera.
+Następne pytanie: ta sama zasada w sterowaniu (Iteracja 61, w toku).
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
