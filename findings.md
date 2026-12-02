@@ -2221,6 +2221,51 @@ Werdykt: NIEROZSTRZYGNIĘTE  (Decyzja pętli: ABANDON w tej skali; H58b ODRZUCON
 Następne pytanie: robotyka pod bramką nowości (trzy nieprzeczytane propozycje z bazy) albo hipoteza o rusztowaniu z łatwych tokenów.
 ```
 
+```text
+Iteracja: 59 | Domena: LLM (cel v4; bramka nowości: CZĘŚCIOWO ZNANE; hipoteza z bazy Alien 65b72f510632b2c8 przeniesiona na Iterację 31) | Sprzęt: M1 Max MPS; maszyna obciążona (biegi o równej liczbie kroków, więc bez wpływu na wynik)
+  (model.prior_scale i harmonogramy w src/learning/train_lm.py, scripts/lm.py --prior_ramp / --prior_drop / --prior_onoff;
+   scripts/run_iter59.sh, run_iter59b.sh → logs/c59_*)
+Oś przełomu & Mechanizm: kolejność uczenia — gotowe statystyki zliczeń n-gramów dodawane do wyjścia sieci dopiero po tym,
+  jak sieć pouczy się sama, zamiast od pierwszego kroku. Waga priorytetu rośnie liniowo od 0 do 1 w zadanym oknie kroków.
+Kotwica problemu & Odrzucone ukryte założenie: że poprawna, darmowa podpowiedź nie może zaszkodzić, jeśli sieć uczy się reszty
+  (Iteracja 31: połączenie wyraźnie podaddytywne — 2,048 przy 2,178 dla samych zliczeń i 2,123 dla samej sieci).
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, metryka okien 128, 4 warstwy d = 96, AdamW, wsad 64,
+  2000 kroków (16,4 M tokenów) we wszystkich ramionach [VERIFIED]:
+                                                             val bpb (seedy)              średnia   sam pień (bez priorytetu)
+      P0: priorytet od kroku 0 (lr 0,004)                    2,0465 / 2,0488 / 2,0494     2,0482    8,04–8,20
+      P0 przy lr 0,008 (seed 0)                              2,0480                       —         7,87
+      PA: priorytet włączany w krokach 600–1000 (lr 0,008)   1,9707 / 1,9675 / 1,9639     1,9674    5,74–5,92
+          PA strojenie (seed 0): lr 0,004 → 2,0065; 0,008 → 1,9707; 0,016 → 1,9802 (optimum wewnątrz siatki)
+      PL: priorytet włączany w krokach 1700–2000 (lr 0,008, 1 seed)   1,9843              —         3,09
+      PD: priorytet wyłączany losowo w połowie kroków (lr 0,008)      2,0695 / 2,1037     2,0866    2,39–2,44
+      PR: odwrotna kolejność — włączony 0–700, wyłączony 700–1600, włączany 1600–2000 (lr 0,008)   2,0599 / 2,0609   2,0604   5,63–5,87
+  Odniesienia z wcześniejszych iteracji przy tych samych 2000 krokach: tablice uczone gradientem 1,9059; sama sieć 2,1225;
+  same zliczenia 2,1777. Opóźnienie priorytetu odrabia 57% różnicy między P0 a tablicami uczonymi, bez żadnych uczonych tablic.
+  Koszt kroku identyczny we wszystkich ramionach; pamięć i obliczenia jak w Iteracji 31.
+Artefakty Inżynieryjne & Testy (Full Dev): waga priorytetu jako atrybut modelu z harmonogramem (liniowy, losowy, włącz–wyłącz–włącz);
+  diagnostyka „sam pień” (ten sam model oceniony bez priorytetu); 73 testy szybkie.
+Dowód / Literatura / Kod [etykiety]: prerejestracja 3f8c90a, uzupełnienie ec12c8d (reguła interpretacji kontroli zapisana przed
+  ich uruchomieniem) [VERIFIED]. Sąsiedzi [REPORTED, z pamięci]: uczenie reszty względem modelu n-gramowego (2022), trening
+  w zespole ze słabym ekspertem jako celowe odbiasowanie (2019); klasyczna praktyka: sieć trenowana osobno i interpolowana
+  z n-gramem po fakcie — zgodna z tym wynikiem.
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H59 (PA ≤ P0 − 0,05 z pełną separacją; odrzucenie przy różnicy < 0,01): różnica średnich 0,081; najgorszy seed PA 1,9707 <
+  najlepszy seed P0 2,0465 → TAK.
+  Audyt 1 (lr): P0 przy tym samym lr co PA daje 2,0480 — różnica lr nie tłumaczy zysku; optimum PA wewnątrz siatki.
+  Audyt 2 (mechanizm; reguła z góry): kontrola bez kolejności (PD) jest gorsza od PA o 0,119, kontrola odwrotnej kolejności (PR)
+  o 0,093 — obie gorsze nawet od P0. Samo to, że sieć część treningu radzi sobie bez priorytetu, nie pomaga; liczy się KOLEJNOŚĆ:
+  najpierw nauka bez podpowiedzi, potem podpowiedź. W PD pień sam nauczył się dobrego modelu (2,39–2,44), a połączenie i tak
+  wypadło gorzej — o wyniku nie decyduje więc „siła samego pnia”.
+  Audyt 3 (zakres): okno 600–1000 nie było strojone; równa liczba kroków, nie równy czas; jeden korpus, mały model; wynik nadal
+  gorszy od tablic uczonych (1,906) — to wyjaśnienie zjawiska i składnik przepisu, nie nowy rekord.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP)
+  Te same statystyki zliczeń dają lepszy model, gdy sieć dostaje je po kilkuset krokach samodzielnej nauki, a nie od początku:
+  1,967 wobec 2,048. Kontrole wskazują, że chodzi o kolejność, co jest zgodne z hipotezą, że łatwe tokeny są rusztowaniem,
+  na którym sieć buduje cechy. Słowo „rusztowanie” to interpretacja; zmierzone jest tylko znaczenie kolejności.
+Następne pytanie: czy ta sama zasada („najpierw sam, potem z narzędziem”) działa dla pamięci podawanej na WEJŚCIU — czytnika
+  posortowanej pamięci z Iteracji 55 (Iteracja 60).
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

@@ -1,4 +1,4 @@
-# Podsumowanie dla człowieka — stan na 2026-12-02 19:45
+# Podsumowanie dla człowieka — stan na 2026-12-02 20:50
 
 **W 30 sekund:** o 15:10 kurs został zmieniony na szukanie rzeczy, których nikt jeszcze nie zrobił. Od tego czasu: (1) mój kolejny pomysł okazał się opublikowany (COUNT, X 2026); (2) klasyczny kompresor PPMd okazał się dokładniejszy i wielokrotnie szybszy od wszystkich moich modeli językowych z ostatnich 50 iteracji; (3) pierwsza nowa hipoteza („uczenie przez sortowanie”) dała remis z dotychczasowym przepisem; (4) jej rozwinięcie — pamięć, która rośnie w trakcie czytania, bez żadnego kroku uczenia — bije strojony PPMd (1,476 wobec 1,562), ale przegrywa z mocniejszym kompresorem zpaq (1,437). To solidny wynik, nie przełom: podobne rzeczy kompresory z mieszaniem kontekstów robią od lat. Wyniki robotyki (symulacja) bez zmian.
 
@@ -30,6 +30,22 @@ Zasady wyrównane z kompresorami: model przewiduje każdy bajt, znając cały wc
 - **Przeniesienie:** bez treningu na nowym korpusie model traci 0,27. Na kodzie sama pamięć rosnąca w trakcie czytania daje aż 0,46.
 - **Klasy:** efekt jest prawdziwy (klasy losowe szkodzą, wyliczone pomagają), ale mały — 0,3–0,7% — i kosztuje 45% dłuższy krok. Pierwszy przebieg tego testu unieważniłem: moja diagnostyka zajęła 27 GiB pamięci karty i spowolniła kolejne biegi.
 - **Decyzja:** linia „pamięć posortowana” jest zaparkowana. Dała jeden potwierdzony wynik (Iteracja 55) i jasne granice; dalsze zyski to inżynieria kompresji, a nie rzeczy nowe.
+
+## Iteracja 59 — kolejność ma znaczenie: podpowiedź dopiero po samodzielnej nauce (potwierdzona)
+
+Gotowe statystyki zliczeń dodawane do wyjścia sieci od pierwszego kroku dawały słaby model (Iteracja 31). Te same statystyki włączone dopiero po kilkuset krokach dają wyraźnie lepszy.
+
+| Kiedy sieć dostaje statystyki (2000 kroków, okna 128 bajtów) | Bity na bajt |
+|---|---|
+| Stopniowo w krokach 600–1000 (3 seedy) | 1,967 |
+| Dopiero w krokach 1700–2000 (1 seed) | 1,984 |
+| Od pierwszego kroku (3 seedy) | 2,048 |
+| Odwrotna kolejność: najpierw z, potem bez, na końcu znów z (2 seedy) | 2,060 |
+| Losowo wyłączane w połowie kroków (2 seedy) | 2,087 |
+
+- Zysk 0,081 z rozdzielonymi seedami; różnica tempa uczenia go nie tłumaczy.
+- Kontrole pokazują, że chodzi o kolejność: samo to, że sieć bywa bez podpowiedzi, nie pomaga — musi najpierw uczyć się sama.
+- To wyjaśnienie zjawiska i składnik przepisu, nie rekord: tablice uczone gradientem nadal są lepsze (1,906); opóźnienie odrabia 57% różnicy, ale bez uczenia tablic.
 
 ## Iteracja 58 — wagi jednobitowe bez ukrytej kopii (oś energii): nierozstrzygnięta, w tej skali porzucona
 
