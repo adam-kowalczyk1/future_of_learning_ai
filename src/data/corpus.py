@@ -35,6 +35,7 @@ class Corpus:
     sorted_k: int = 0  # sąsiadów na stronę
     sorted_m: int = 21  # maksymalna liczona długość dopasowania
     sorted_excl: int = 0  # trening: pomijaj sąsiadów bliżej niż tyle bajtów od zapytania
+    sorted_shift: int = 0  # kontrola negatywna: sąsiedzi dla pozycji przesuniętej o tyle bajtów
 
 
 def load_corpus(path=None, orders=(), rows_log2=16, shift=0, device="cpu", data=None) -> Corpus:
@@ -53,6 +54,6 @@ def windows(c: Corpus, off: int, pos: torch.Tensor, ctx: int):
     j = torch.arange(ctx, device=c.full.device)
     ng = [torch.where(j >= k - 1, t[idx[:, :-1]].long(), c.rows) for k, t in zip(c.orders, c.ng_idx)]
     if c.sorted is not None:  # ostatni element listy: (bajty sąsiadów, długości dopasowania ucięte do kontekstu w oknie, maska)
-        nb, ln, ok = c.sorted.neighbors(c.full, idx[:, 1:], c.sorted_k, c.sorted_m, c.sorted_excl if off == 0 else 0)
+        nb, ln, ok = c.sorted.neighbors(c.full, (idx[:, 1:] + c.sorted_shift).clamp(max=len(c.full) - 1), c.sorted_k, c.sorted_m, c.sorted_excl if off == 0 else 0)
         ng.append((nb, torch.minimum(ln, (j + 1)[None, :, None]), ok))
     return w[:, :-1], w[:, 1:], ng

@@ -4,6 +4,7 @@ Przykład: .venv/bin/python scripts/lm.py --name fp96_s0 --seed 0
 """
 import argparse
 import json
+import math
 import signal
 import sys
 import time
@@ -11,9 +12,10 @@ from dataclasses import asdict
 from pathlib import Path
 
 import torch
+import torch.nn.functional as F
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from src.data.corpus import load_corpus
+from src.data.corpus import VAL_CTX, VAL_WINDOWS, load_corpus, windows
 from src.data.counts import build_counts, topk_counts, topk_mbytes
 from src.eval.lm_eval import val_bpb
 from src.eval.lm_novel import novel_mask, val_bpb_by_novelty
@@ -56,6 +58,7 @@ ap.add_argument("--table_lr_mult", type=float, default=1.0, help="mnożnik lr sa
 ap.add_argument("--time_budget_s", type=float, default=0.0, help="> 0: trening kończy się po tylu sekundach czasu treningu (harmonogram lr od ułamka czasu); --steps ignorowane")
 ap.add_argument("--sorted_k", type=int, default=0, help="> 0: czytnik posortowanych kontekstów, tylu sąsiadów na stronę (Iteracja 54)")
 ap.add_argument("--sorted_m", type=int, default=21, help="maksymalna liczona długość dopasowania")
+ap.add_argument("--sorted_shift", type=int, default=0, help="kontrola negatywna: sąsiedzi pobierani dla pozycji przesuniętej o tyle bajtów")
 ap.add_argument("--sorted_excl", type=int, default=100000, help="trening: pomijaj sąsiadów bliżej niż tyle bajtów od zapytania")
 ap.add_argument("--device", default="mps")
 a = ap.parse_args()
@@ -76,7 +79,7 @@ with Profile() as prof:
         _t0 = _t.perf_counter()
         for c_ in (C, C2):
             if c_ is not None:
-                c_.sorted, c_.sorted_k, c_.sorted_m, c_.sorted_excl = SortedCtx(c_.full.cpu().numpy(), c_.split, a.device), a.sorted_k, a.sorted_m, a.sorted_excl
+                c_.sorted, c_.sorted_k, c_.sorted_m, c_.sorted_excl, c_.sorted_shift = SortedCtx(c_.full.cpu().numpy(), c_.split, a.device), a.sorted_k, a.sorted_m, a.sorted_excl, a.sorted_shift
         sort_s = round(_t.perf_counter() - _t0, 2)
         print(f"sortowanie kontekstów: {sort_s} s", flush=True)
     cfg = LMConfig(a.d, a.layers, a.heads, a.ctx, a.wq, a.aq, n_learned, C.rows if orders else 0, n_counts, a.sorted_k, a.sorted_m)
@@ -124,7 +127,27 @@ with Profile() as prof:
     if by_novelty:
         print(f"{a.name} okna nowe ({by_novelty['n_novel']}): val_bpb {by_novelty['novel']} | wszystkie {by_novelty['all']}", flush=True)
 
-out = {"name": a.name, "cfg": vars(a), "model": asdict(cfg), **c, "ptq": ptq, "count_topk": topk, "count_build_s": count_build_s, "sort_s": sort_s, "table_bytes_per_step": getattr(m, "table_bytes_per_step", n_learned * (C.rows + 1) * a.d * 28), "also": also, "by_novelty": by_novelty, "trunk_unchanged": trunk_unchanged, "steps": curve[-1]["step"], "tokens": curve[-1]["tokens"],
+    # diagnostyka poza zamrożonym ewaluatorem: val bpb wg pozycji w oknie i strata na próbce okien treningowych
+    with torch.no_grad():
+        m.eval()
+        tot = torch.zeros(VAL_CTX, device=a.device)
+        for i in range(0, VAL_WINDOWS, 400):
+            x_, y_, ng_ = windows(C, C.split, C.val_pos[i : i + 400], VAL_CTX)
+            tot += F.cross_entropy(m(x_, ng_).view(-1, 256), y_.reshape(-1), reduction="none").view(-1, VAL_CTX).sum(0)
+        tot = (tot / VAL_WINDOWS / math.log(2)).cpu()
+        by_pos = {"0-15": round(tot[:16].mean().item(), 4), "16-63": round(tot[16:64].mean().item(), 4), "64-127": round(tot[64:].mean().item(), 4)}
+        train_bpb = None
+        if not n_counts:
+            tp = torch.randint(0, C.split - VAL_CTX - 1, (1600,), generator=torch.Generator().manual_seed(4321)).to(a.device)
+            tl = 0.0
+            for i in range(0, 1600, 400):
+                x_, y_, ng_ = windows(C, 0, tp[i : i + 400], VAL_CTX)
+                tl += F.cross_entropy(m(x_, ng_).view(-1, 256), y_.reshape(-1), reduction="sum").item()
+            train_bpb = round(tl / (1600 * VAL_CTX) / math.log(2), 4)
+        m.train()
+    print(f"{a.name} val bpb wg pozycji w oknie {by_pos} | próbka treningowa {train_bpb}", flush=True)
+
+out = {"name": a.name, "by_pos": by_pos, "train_bpb_sample": train_bpb, "cfg": vars(a), "model": asdict(cfg), **c, "ptq": ptq, "count_topk": topk, "count_build_s": count_build_s, "sort_s": sort_s, "table_bytes_per_step": getattr(m, "table_bytes_per_step", n_learned * (C.rows + 1) * a.d * 28), "also": also, "by_novelty": by_novelty, "trunk_unchanged": trunk_unchanged, "steps": curve[-1]["step"], "tokens": curve[-1]["tokens"],
        "final_val_bpb": curve[-1]["val_bpb"], "curve": curve, "profile": prof.report()}
 json.dump(out, open(f"logs/{a.name}.json", "w"))
 print("WYNIK", json.dumps({k: out[k] for k in ("name", "mbytes", "steps", "tokens", "final_val_bpb", "profile")}), flush=True)
