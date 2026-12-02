@@ -805,3 +805,22 @@ Kryteria (średnia z 3 seedów):
 - Raportowane: J i czas dla 300 kroków; tabela „czas do regulatora” (czas pracy obiektu + czas liczenia) dla: PD + kompensacja z identyfikacji, polityka 300 / 1000 / 3000 kroków, polityka z sieci-modelu świata (50 epizodów, z Iteracji 2b i 9).
 
 Znane ograniczenia przed startem: czasy na CPU przy działającym w tle zadaniu GPU (Iteracje 40, 45) — orientacyjne; 3 seedy; 2 stawy; tylko symulacja.
+
+## Iteracja 47 — Robotyka (wyłącznie symulacja) — identyfikacja strukturalna przy 6 stawach (SO-ARM100, moment) zamiast sieci-modelu świata (2026-12-02)
+
+Skąd: główne ograniczenie Iteracji 33, 34, 38 („tylko 2 stawy; działa, gdy znamy postać równań”). Przy 6 stawach ścieżka z siecią (Iteracja 25, 50 epizodów) dała: polityka 0,1137; PD + kompensacja z nauczonej sieci 0,1132; odniesienia z siatki na obiekcie: PD 0,1155, PD + prawdziwa grawitacja 0,1066.
+
+Mechanizm (`src/learning/sysid6.py`): znana kinematyka i kształt brył (model CAD = model menagerie bez parametrów napędu); z k epizodów eksploracji jeden układ najmniejszych kwadratów na 24 parametry — skale mas 6 członów, bezwładność wirnika, tłumienie i tarcie suche 6 stawów — plus opóźnienie z reszty. Kolumny mas z dynamiki odwrotnej MuJoCo na modelu CAD; okna przy ogranicznikach stawów pomijane (uderzeń nie opisują równania ruchu); słaba kara grzbietowa ściąga nieobserwowalne skale mas do 1. Ze zidentyfikowanych parametrów powstaje symulator; w nim stroję siatką PD o wzmocnieniach wspólnych (ta sama siatka co w Iteracji 25) z kompensacją grawitacji ze zidentyfikowanego modelu. Test jednostkowy przed prerejestracją (inne ustawienia: opóźnienie 4, T = 200, seed 0): wirniki 0,100, błąd kompensacji ≤ 0,0014.
+
+Biegi (`scripts/arm6_sysid.py`, świeże seedy 70–74, k ∈ {5, 10}):
+- obiekt A: nominalny SO-ARM100 (`--payload 0`) — model CAD zgodny z prawdą co do geometrii;
+- obiekt B: struktura INNA niż CAD (`--payload 1`): masa końcówki × 2,5 i jej środek masy przesunięty o 3 cm — identyfikator nadal używa nominalnego CAD.
+Odniesienia liczone w tym samym biegu siatką na obiekcie: PD oraz PD + prawdziwa grawitacja (J_ref).
+
+Kryteria (średnia z 5 seedów przy k = 10):
+- I1 (obiekt A): J ≤ 1,05 · J_ref(A).
+- I2 (obiekt B, zła specyfikacja): J ≤ 1,05 · J_ref(B).
+- Werdykt: POTWIERDZONE, jeśli I1 i I2; ODRZUCONE, jeśli I1 niespełnione; inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane: k = 5; porównanie z siecią z Iteracji 25 (0,1137 / 0,1132 po 50 epizodach) na obiekcie A; błąd kompensacji; zidentyfikowane parametry; czas identyfikacji i strojenia.
+
+Znane ograniczenia przed startem: obiekt A leży w założonej klasie modeli; obiekt B łamie ją tylko w jednym członie; polityka neuronowa w zidentyfikowanym symulatorze nie jest tu testowana (MuJoCo nie jest różniczkowalny w tym kodzie); tylko symulacja, sterowanie momentem (nie jest to interfejs prawdziwych serw SO-101), kolizje wyłączone.

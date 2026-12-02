@@ -1,0 +1,70 @@
+"""CLI robotyki (TYLKO symulacja): identyfikacja strukturalna SO-ARM100 (6 stawów, sterowanie momentem) z k epizodów,
+PD o wzmocnieniach wspólnych strojony siatką W ZIDENTYFIKOWANYM modelu + kompensacja grawitacji z tego modelu.
+--payload 1: obiekt o strukturze INNEJ niż model CAD identyfikatora (cięższa końcówka z przesuniętym środkiem masy).
+Przykład: .venv/bin/python scripts/arm6_sysid.py --payload 1 --seed0 70 --seeds 5 --out logs/x.json
+"""
+import argparse
+import json
+import statistics as st
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.eval.controls_nd import N_TEST, pid_nd, test_J_nd
+from src.learning.sysid6 import WithFF, identify6
+from src.learning.world_model import grid_tune_pd_shared
+from src.profile.profiler import Profile
+from src.sim.so100 import So100Params, So100Torque
+
+torch.set_num_threads(4)
+ap = argparse.ArgumentParser()
+ap.add_argument("--seeds", type=int, default=5)
+ap.add_argument("--seed0", type=int, default=70)
+ap.add_argument("--ks", default="5,10")
+ap.add_argument("--payload", type=int, default=0)
+ap.add_argument("--out", required=True)
+a = ap.parse_args()
+arm = So100Torque(So100Params())
+if a.payload:  # prawda różni się od CAD identyfikatora: masa końcówki × 2,5 i środek masy przesunięty o 3 cm
+    b = arm.m.body("Fixed_Jaw").id
+    arm.m.body_mass[b] *= 2.5
+    arm.m.body_ipos[b] += np.array([0.03, 0.0, 0.0])
+rep = lambda K: K[None].repeat(N_TEST, 1, 1)
+g777 = lambda: torch.Generator().manual_seed(777)
+q_t = arm.tasks(N_TEST, torch.Generator().manual_seed(9999))[1]
+
+with Profile() as prof:
+    t0 = time.perf_counter()
+    Kp, _, e1 = grid_tune_pd_shared(arm, g777())
+    true_ff = WithFF(arm, arm.gravity_ff)
+    Kg, _, e2 = grid_tune_pd_shared(true_ff, g777())
+    out = {"params": vars(a), "odniesienie_pd": test_J_nd(arm, lambda: pid_nd(rep(Kp), arm)), "odniesienie_pd_grawitacja": test_J_nd(true_ff, lambda: pid_nd(rep(Kg), arm)),
+           "odniesienie_krawedz": [e1, e2], "odniesienie_K": [[round(K[0, 0].item(), 2), round(K[2, 0].item(), 2)] for K in (Kp, Kg)], "sysid": []}
+    print("ODNIESIENIA (siatka na obiekcie)", out["odniesienie_pd"], out["odniesienie_pd_grawitacja"], out["odniesienie_K"], f"({time.perf_counter()-t0:.0f}s)", flush=True)
+    for s in range(a.seed0, a.seed0 + a.seeds):
+        for k in (int(x) for x in a.ks.split(",")):
+            gen = torch.Generator().manual_seed(s)
+            q0, qt = arm.tasks(k, gen)
+            rec = arm.rollout(arm.explore_ctrl(k, gen), q0, qt, gen, noise=0.15)[2]
+            t1 = time.perf_counter()
+            ident, info = identify6(rec, So100Params())  # szablon: znane dt, T, limit akcji; opóźnienie i parametry zidentyfikowane
+            t_ls = time.perf_counter() - t1
+            t1 = time.perf_counter()
+            Ki, jm, edge = grid_tune_pd_shared(WithFF(ident, ident.gravity_ff), g777())
+            t_tune = time.perf_counter() - t1
+            r = {"seed": s, "epizody": k, "J": test_J_nd(WithFF(arm, ident.gravity_ff), lambda: pid_nd(rep(Ki), arm)), "J_w_modelu": round(jm, 4), "krawedz": edge,
+                 "K": [round(Ki[0, 0].item(), 2), round(Ki[2, 0].item(), 2)], "blad_ff": round((ident.gravity_ff(q_t) - arm.gravity_ff(q_t)).abs().mean().item(), 4),
+                 "t_ls_s": round(t_ls, 2), "t_strojenie_s": round(t_tune, 1), **info}
+            out["sysid"].append(r)
+            print("SYSID6", json.dumps(r), flush=True)
+            json.dump(out, open(a.out, "w"), indent=1, ensure_ascii=False)  # zapis po każdym biegu (lekcja z Iteracji 34)
+    for k in (int(x) for x in a.ks.split(",")):
+        js = [r["J"][0] for r in out["sysid"] if r["epizody"] == k]
+        if js:
+            print(f"ŚREDNIA k={k}: J {st.mean(js):.4f} (min {min(js)}, max {max(js)})", flush=True)
+out["profile"] = prof.report()
+json.dump(out, open(a.out, "w"), indent=1, ensure_ascii=False)
