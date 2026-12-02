@@ -1503,6 +1503,111 @@ Następne pytanie: 6 stawów (regresor z kinematyki) albo obiekt o strukturze in
   pozostaje „działa, gdy znamy postać równań”.
 ```
 
+```text
+Iteracja: 42 | Domena: LLM (pomiar czasu) | Sprzęt: M1 Max MPS, maszyna NIEOBCIĄŻONA (scripts/run_timing.sh → logs/timing_clean.json)
+Oś przełomu & Mechanizm: bez mechanizmu — pierwszy czysty pomiar czasu kroku treningu (1000 kroków na wariant, czas
+  kroku = (t(1000) − t(250)) / 750 z synchronizacją MPS, bez ewaluacji i wczytywania).
+Kotwica problemu & Odrzucone ukryte założenie: że czasy z biegów równoległych nadają się do twierdzeń o szybkości.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość) [VERIFIED, jeden przebieg na wariant]:
+      wariant (enwik8, wsad 64 × 128)             ms/krok   tokeny/s   względem baseline'u   FLOPs/token względem baseline'u   RSS + MPS [GiB]
+      baseline fp96, 4 warstwy, AdamW              50,7     161,7 tys.   1,00×               1,00×                             0,5 + 1,4
+      tablice (gęsty AdamW)                        65,5     125,1 tys.   1,29× wolniej       1,00×                             4,0 + 3,4
+      Muon                                         66,5     123,1 tys.   1,31× wolniej       1,00×                             0,5 + 1,4
+      Muon + tablice (gęsto)                       77,7     105,4 tys.   1,53× wolniej       1,00×                             4,0 + 3,4
+      Muon + tablice (optymalizator wierszowy)    104,5      78,4 tys.   2,06× wolniej       1,00×                             4,6 + 7,3
+      1 warstwa d = 96, Muon + tablice             31,3     261,4 tys.   1,62× szybciej      3,53× mniej                       4,0 + 3,4
+      1 warstwa d = 32, Muon + tablice             20,0     409,6 tys.   2,53× szybciej      19,7× mniej                       4,0 + 3,4
+      0 warstw d = 96, tablice                     17,1     480,0 tys.   2,97× szybciej      22,8× mniej                       4,0 + 3,1
+      baseline fp240, 4 warstwy                   113,2      72,4 tys.   2,23× wolniej       5,43× więcej                      0,5 + 2,4
+  Zegar i FLOPs rozjeżdżają się mocno: 19,7× mniej FLOPs to 2,5× krótszy krok; stały narzut kroku z tablicami
+  to ~15–17 ms (odczyt i aktualizacja tablic, głowica, strata), niezależnie od pnia.
+Artefakty Inżynieryjne & Testy (Full Dev): scripts/run_timing.sh (sam czeka, aż nie działa żaden inny bieg).
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 3e2c947 [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  W1 (wierszowo ≥ 1,2 × gęsto): 104,5 / 77,7 = 1,345 → TAK (hipoteza „kernel na MPS spowalnia” potwierdzona).
+  Korekty wcześniejszych zdań o czasie: „krok z tablicami ~1,4–1,5× dłuższy” → czysto 1,29× (same tablice) i 1,53×
+  (z Muonem); „optymalizator wierszowy ~2,5× wolniejszy” (Iteracja 37, maszyna obciążona) → czysto 1,35×;
+  pamięć MPS wariantu wierszowego 7,3 GiB (nie 8,0).
+  Audyt: jeden przebieg na wariant, rozdzielczość t_train 0,1 s (≤ 1% przy 750 krokach); RSS 4 GiB w wariantach
+  z tablicami to głównie indeksy n-gramów całego korpusu trzymane na urządzeniu, nie model.
+Werdykt: POTWIERDZONE  (Decyzja pętli: optymalizator wierszowy na MPS nie nadaje się jako przyspieszenie; gęsta aktualizacja zostaje domyślna)
+Następne pytanie: szybkość wnioskowania i czas do progu jakości (Iteracje 43, 44).
+```
+
+```text
+Iteracja: 43 | Domena: LLM (szybkość × dokładność) | Sprzęt: M1 Max MPS i CPU, maszyna NIEOBCIĄŻONA
+  (scripts/bench_infer.py → logs/infer_speed.json; czasy kroku z Iteracji 42)
+Oś przełomu & Mechanizm: cel v3 (polecenie użytkownika: szybkość i dokładność jako atuty) — czy model z jedną warstwą,
+  tablicami n-gramów i Muonem jest JEDNOCZEŚNIE dokładniejszy i szybszy (zegar) od dostrojonego baseline'u.
+Kotwica problemu & Odrzucone ukryte założenie: że mniej FLOPs oznacza szybciej; mierzę zegarem trening i wnioskowanie.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość) [VERIFIED: szybkość z tej iteracji i z 42; bpb po 2000
+  krokach z Iteracji 21, 24, 26, 28, 30; wagi w pomiarze wnioskowania losowe, mediana z 5 bloków]:
+                                        val bpb   trening    wnioskowanie wsadowe [tok/s]   generacja wsad 1 [ms/token]   model
+      wariant                           2000 kr.  ms/krok    MPS          CPU               MPS       CPU                 (tablice 4 bit)
+      baseline 4 warstwy d = 96         2,1225    50,7       707 tys.     263 tys.          2,38      2,44                1,0 MB
+      4 warstwy d = 96 + tablice + Muon 1,8186    77,7       685 tys.     274 tys.          2,71      2,60                13,7 MB
+      1 warstwa d = 96 + tablice + Muon 1,8580    31,3       2,14 mln     789 tys.          1,06      0,54                13,5 MB
+      1 warstwa d = 64 + tablice + Muon 1,8834    —          2,96 mln     875 tys.          1,05      0,52                9,1 MB
+      1 warstwa d = 32 + tablice + Muon 1,9498    20,0       3,06 mln     1,32 mln          1,02      0,41                4,8 MB
+      0 warstw d = 96 + tablice         2,0804    17,1       7,58 mln     2,04 mln          0,52      0,20                13,2 MB
+      baseline 4 warstwy d = 240        1,9018    113,2      336 tys.     110 tys.          3,33      4,98                5,8 MB
+  Kandydat (1 warstwa d = 96) wobec baseline'u: dokładniejszy o 0,26 bpb; trening 1,62× szybszy na krok; wnioskowanie
+  wsadowe 3,0× szybsze (MPS i CPU); generacja token po tokenie 2,2× (MPS) i 4,5× (CPU) szybsza.
+  Wobec 5× większego baseline'u (d = 240): dokładniejszy o 0,04 bpb, trening 3,6× szybszy, generacja na CPU 9,2× szybsza.
+  Zdominowane w (czas kroku, ms/token na CPU, bpb): oba baseline'y. Niezdominowane: wszystkie cztery warianty z tablicami
+  mierzone w treningu (4 warstwy — najdokładniejszy; 0 warstw — najszybszy).
+  Koszt: model 5–14× większy (4,8–13,7 MB wobec 1,0 MB); trening wymaga 4,0 GiB RSS + 3,4 GiB MPS wobec 0,5 + 1,4.
+Artefakty Inżynieryjne & Testy (Full Dev): scripts/bench_infer.py.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie b5fb32e, przed obejrzeniem czasów z Iteracji 42 [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  V1 (czas kroku treningu ≤ baseline): 31,3 ≤ 50,7 ms → TAK.
+  V2 (tokeny/s wsadowo na MPS ≥ baseline): 2,14 mln ≥ 707 tys. → TAK.
+  V3 (ms/token generacji na CPU ≤ baseline): 0,54 ≤ 2,44 → TAK.
+  Audyt: (1) dokładność mierzona po 16,4 M tokenów (i 41 M: 1,778 vs 1,950, Iteracja 35) — przewaga maleje z budżetem,
+  pełna epoka w Iteracji 40; (2) pomiar wnioskowania na losowych indeksach tablic (najgorszy przypadek dla pamięci
+  podręcznej) i losowych wagach; (3) generacja przelicza całe okno 128 dla każdego tokenu — cecha obecnego kodu,
+  ta sama dla wszystkich; przy pamięci podręcznej kluczy przewaga płytkiego modelu w generacji byłaby inna;
+  (4) mała skala: baseline ma 0,5 M parametrów; (5) pamięć jest kosztem, nie atutem.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP — przepis „1 warstwa + tablice + Muon” jako główny kandydat)
+  W tej skali model z jedną warstwą i tablicami jest jednocześnie dokładniejszy i szybszy od baseline'u w treningu
+  i wnioskowaniu — zmierzone zegarem; płaci za to pamięcią.
+Następne pytanie: czas całego treningu do progu jakości (Iteracja 44) i trwałość przewagi dokładności (Iteracja 40).
+```
+
+```text
+Iteracja: 44 | Domena: LLM (bieg na czas) | Sprzęt: M1 Max MPS, maszyna NIEOBCIĄŻONA (scripts/run_iter44.sh → logs/sr44_*.json)
+Oś przełomu & Mechanizm: zmierzony zegarem czas treningu do jakości dostrojonego baseline'u — ramiona z Iteracji 41
+  (1 warstwa + tablice + Muon, 400 kroków) i baseline (2000 kroków), biegi sekwencyjne.
+Kotwica problemu & Odrzucone ukryte założenie: że mnożniki FLOPs (18–98×) albo czasy z obciążonej maszyny mówią,
+  ile naprawdę trwa trening.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość) [VERIFIED]:
+                                       val bpb (seedy 0/1/2)        czas treningu   × szybciej   czas całkowity*   × szybciej   × mniej FLOPs
+      baseline, 2000 kroków (seed 0)   2,1138 (Iter. 21: 2,1225)    103,9 s         1,0          114,6 s           1,0          1,0
+      4 warstwy + tablice + Muon, 400  2,0194 / 2,0219 / 2,0363     30,2 s          3,4          43,8 s            2,6          5,0
+      1 warstwa d = 96, 400            2,0429 / 2,0438 / 2,0651     12,4 s          8,4          22,3 s            5,1          17,7
+      1 warstwa d = 64, 400            2,0607 / 2,0606 / 2,0784      9,9 s          10,5         19,0 s            6,0          34,4
+      1 warstwa d = 32, 400            2,1029 / 2,1050 / 2,1222      8,2 s          12,7         17,1 s            6,7          98,4
+      * czas całkowity procesu: wczytanie korpusu, budowa indeksów n-gramów dla 100 MB, trening, 5 ewaluacji.
+  Wyniki bpb odtwarzają Iteracje 41 i 27 co do czwartej cyfry. Rozrzut czasu między seedami ≤ 0,1 s.
+  Mnożnik zegarowy jest 2–8× mniejszy niż mnożnik FLOPs (98× mniej FLOPs = 12,7× krótszy trening).
+  Energia: pomiaru mocy nie ma. Model analityczny z ruchem bajtów daje 1,05–3,3× (Iteracja 41); czas daje 8–13×.
+  Obie liczby są [INFERRED] co do energii; zmierzony jest tylko czas.
+  Pamięć pracy 4,0 GiB RSS + 3,4 GiB MPS wobec 0,5 + 1,4 baseline'u.
+Artefakty Inżynieryjne & Testy (Full Dev): scripts/run_iter44.sh.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 399a0e1 [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  S1 (d = 96: czas treningu ≤ 1/5 baseline'u, wszystkie seedy ≤ 2,1268, średnia ≤ 2,1225): 12,4 s ≤ 20,8 s;
+  2,0506, najgorszy seed 2,0651 → TAK.
+  Audyt: (1) jeden seed baseline'u dla czasu (jakość 2,1138 mieści się w rozrzucie Iteracji 21); (2) próg jakości
+  to niedouczony baseline — przy wyższym progu (1,95 po 41 M tokenów) przewaga będzie mniejsza (Iteracje 29, 39);
+  (3) czas całkowity zawiera stały koszt ~9 s wczytania i indeksowania, który przy tak krótkich treningach waży
+  połowę; (4) d = 32 przechodzi próg jakości na styk (2,1222).
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP)
+  Trening do jakości baseline'u trwa 12,4 s zamiast 103,9 s (8,4× krócej, zmierzone), a wynik jest przy tym
+  dokładniejszy o 0,07 bpb; licząc cały proces: 22 s zamiast 115 s (5,1×).
+Następne pytanie: ten sam bieg na czas do wyższego progu (1,9495, baseline po 41 M tokenów) — po Iteracji 40.
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
