@@ -1,6 +1,22 @@
-# Podsumowanie dla człowieka — stan na 2026-12-02 06:55
+# Podsumowanie dla człowieka — stan na 2026-12-02 07:15
 
 **W 30 sekund:** po ok. 12 h zakończonych jest 40 iteracji i siedem Pętli Zewnętrznych. W modelach językowych mały model z tablicami n-gramów i optymalizatorem Muon dochodzi do jakości zwykłego modelu przy 5× mniejszej liczbie tokenów i 18–98× mniejszych obliczeniach treningu — ale to skrót, który słabnie z długością treningu i rozmiarem modelu, a w energii daje dużo mniej niż w obliczeniach. W robotyce (tylko symulacja) rozwiązanie jednego układu równań z 2–5 epizodów zastępuje sieć uczoną z 50. Trwa pomiar czystych czasów i test na pełnej epoce danych.
+
+## Szybkość i dokładność naraz — zmierzone zegarem na nieobciążonej maszynie (07:15)
+
+Po poleceniu „szybkość i dokładność też mają być naszymi atutami” zmierzyłem czas zegarem zamiast liczyć go z obliczeń.
+
+| Model (enwik8) | Bity na bajt po 2000 krokach | Krok treningu | Wnioskowanie wsadowe | Generacja token po tokenie (CPU) |
+|---|---|---|---|---|
+| Punkt odniesienia: 4 warstwy | 2,123 | 50,7 ms | 707 tys. tok./s | 2,44 ms |
+| 1 warstwa + tablice + Muon | 1,858 | 31,3 ms | 2,14 mln tok./s | 0,54 ms |
+| 5× większy punkt odniesienia | 1,902 | 113,2 ms | 336 tys. tok./s | 4,98 ms |
+
+- **Model z jedną warstwą i tablicami jest jednocześnie dokładniejszy i szybszy:** o 0,26 bitu/bajt lepszy, trenuje 1,6× szybciej na krok, wnioskuje 3× szybciej wsadowo i 4,5× szybciej token po tokenie. Wygrywa też z 5× większym zwykłym modelem w obu wymiarach.
+- **Czas treningu do jakości punktu odniesienia:** 12,4 s zamiast 103,9 s (8,4× krócej), przy wyniku lepszym o 0,07 bitu/bajt. Licząc cały proces z wczytaniem danych: 22 s zamiast 115 s (5,1×).
+- **Cena:** pamięć. Model ma 13,5 MB zamiast 1 MB, a trening potrzebuje ok. 7 GiB zamiast 2 GiB.
+- **Zegar a obliczenia:** przyspieszenie zegarowe jest 2–8× mniejsze niż wynikałoby z obliczeń (98× mniej obliczeń to 12,7× krótszy trening).
+- **Granica:** to mała skala i krótki trening; przewaga dokładności maleje z długością treningu (niżej). Test na pełnej epoce danych trwa.
 
 ## Modele językowe (enwik8, mały model, 3 seedy, każda strona strojona osobno)
 
