@@ -504,3 +504,23 @@ Kryteria:
 - Raportowane: okna nowe; FLOPs wnioskowania na token; pamięć (FP16 i tablice 4-bitowe po treningu, `--ng_ptq_bits 4`, wraz z bpb po kwantyzacji); czas kroku (z zaznaczeniem, czy mierzony przy obciążonej maszynie).
 
 Znane ograniczenia przed startem: lr Muona nie jest strojone osobno dla mniejszych pni (działa na niekorzyść metody); pamięć modelu rośnie (tablice 25–51 MB w FP16 wobec 1 MB baseline'u) — to wymiana obliczeń na pamięć, nie zysk na wszystkich osiach; wczesna faza uczenia; FLOPs to nie dżule (brak pomiaru energii).
+
+## Iteracja 29 — LLM — zysk Muon + tablice w funkcji budżetu treningu, obie strony strojone przy każdym budżecie (enwik8) (2026-12-02)
+
+Skąd: (a) Iteracja 16 pokazała zanik zysku tablic przy 2,5× dłuższym treningu (0,45 → 0,24), ale przy niedostrojonym lr — status hipotezy; (b) Iteracja 27 porównała metodę przy 1/5 budżetu z baseline'em przy pełnym, nie obie strony przy tym samym małym budżecie. Od trendu zależy decyzja o eskalacji.
+
+Znany punkt (Iteracje 21, 24; obie strony strojone, 3 seedy): 2000 kroków (16,4 M tokenów): baseline 2,1225, Muon + tablice 1,8186, zysk 0,3039.
+
+Biegi (`scripts/run_iter29.sh`, fp96, 4 warstwy; strojenie `scripts/lr_bracket.py` z domknięciem, potem 3 seedy):
+- 5000 kroków (41,0 M tokenów): baseline AdamW (lr od 0,008) oraz Muon lr 0,04 + tablice (lr AdamW od 0,032).
+- 400 kroków (3,28 M tokenów): baseline AdamW (lr od 0,016) oraz Muon lr 0,04 + tablice (lr AdamW od 0,032).
+Jeśli najlepszy jest punkt startowy siatki, dokładam niższe lr do domknięcia od dołu.
+
+Kryteria (werdykt dotyczy 5000 kroków):
+- T1: każdy z 3 seedów połączenia lepszy od każdego z 3 seedów baseline'u przy 5000 kroków.
+- T2: zysk przy 5000 kroków ≥ 0,15 bpb (połowa zysku z 2000 kroków).
+- Werdykt: POTWIERDZONE, jeśli T1 i T2 (zysk utrzymuje się przy 2,5× dłuższym treningu); ODRZUCONE, jeśli brak separacji albo zysk < 0,076 (ćwierć); inaczej NIEROZSTRZYGNIĘTE.
+- Warunek ważności: optima lr wewnątrz siatek po obu stronach przy 5000 kroków.
+- Raportowane (bez werdyktu): zysk przy 400 krokach z obu stron strojonych; krzywa zysk(budżet) z trzech punktów; krok, w którym połączenie osiąga końcowy poziom baseline'u przy 5000 kroków (interpolacja, `[INFERRED]`); okna nowe.
+
+Znane ograniczenia przed startem: trzy punkty budżetu w obrębie 1,1 dekady (3,3–41 M tokenów) nie rozstrzygają o skali 10^9+ tokenów; lr Muona stałe (0,04); jeden rozmiar modelu; czasy biegów zanieczyszczone równoległymi zadaniami (nie raportuję ich jako pomiaru).

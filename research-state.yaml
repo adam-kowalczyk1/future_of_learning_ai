@@ -1,6 +1,6 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: INNER
-ostatni_zapis: "2026-12-02T01:25+01:00"
+ostatni_zapis: "2026-12-02T01:15+01:00"
 iteracje_zakonczone:
   1: "NIEROZSTRZYGNIĘTE — ternary przy równych bitach: 1,7729 vs 2,0366 (równe tokeny, TAK), vs 1,6580 (równe FLOPs treningu, NIE)"
   2: "NIEROZSTRZYGNIĘTE — model świata 0,1026 vs PID-oracle 0,1391; kryterium H2a wadliwe"
@@ -34,6 +34,7 @@ iteracje_w_toku:
   25: "Robotyka, PD + kompensacja z nauczonego modelu przy 6 stawach: logs/iter25_run.log → logs/iter25_so100_pdff.json. Seedy 30, 31: PD + nauczona kompensacja 0,1123 / 0,1128; PD z modelu 0,1155. Kryteria S1 (≤ 0,1119), S2 (< polityka)."
   26: "LLM, tablice przy d = 240 z dostrojonym lr: logs/iter26_run.log → logs/a26_*_bracket.json. Kryteria H26a, H26b (zysk ≥ 0,10)."
   28: "LLM, mniejszy pień + tablice + Muon przy równych tokenach (bash scripts/run_iter28.sh → logs/iter28_run.log, logs/f28_*_bracket.json). Kryterium F1: ramię o ≥ 3× mniejszych FLOPs/token z 3 seedami ≤ 2,1268 i średnią ≤ 2,1225; warunek: optimum lr wewnątrz siatki (start 0,032; jeśli najlepszy jest start, dołożyć 0,016)."
+  29: "LLM, zysk Muon + tablice w funkcji budżetu (5000 i 400 kroków, obie strony strojone): bash scripts/run_iter29.sh → logs/iter29_run.log, logs/t29_*_bracket.json; uruchamiane po zakończeniu Iteracji 28 (maks. 2 zadania GPU naraz). Kryteria T1 (separacja), T2 (zysk ≥ 0,15 przy 5000 kroków)."
 petla_zewnetrzna_4: "zrobiona 01:10 (findings.md sekcja 1e): po audytach zostają zyski kilkudziesięciu procent do kilku razy, addytywne; operator Constraint Manipulation na własnym protokole; kierunek DEEPEN przepisu łączonego LLM"
 petla_zewnetrzna_3: "zrobiona 23:20 (findings.md sekcja 1c): oba mechanizmy doszły do granic; operator GitHub & arXiv Mining (Muon); kierunek BROADEN"
 petla_zewnetrzna_2: "zrobiona 21:35 (findings.md sekcja 1b): operator Structural Bisociation (stronicowanie), kierunek DEEPEN na obu osiach"

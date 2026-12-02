@@ -1,4 +1,4 @@
-# Podsumowanie dla człowieka — stan na 2026-12-02 01:25
+# Podsumowanie dla człowieka — stan na 2026-12-02 01:15
 
 **W 30 sekund:** po ok. 6 h zakończonych jest 25 iteracji i cztery Pętle Zewnętrzne. Najmocniejszy wynik: mały model językowy trenowany od zera z optymalizatorem Muon i tablicami n-gramów osiąga po 5× krótszym treningu jakość lepszą niż starannie dostrojony zwykły model po pełnym treningu (każdy z 3 seedów). W robotyce (tylko symulacja) uczenie z 50 epizodów dorównuje dobrze nastrojonej klasyce, ale jej nie przewyższa. Wszystkie liczby poniżej są po dwóch audytach, w których poprawiłem własne, zbyt słabe punkty odniesienia.
 
