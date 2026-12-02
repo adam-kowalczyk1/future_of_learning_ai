@@ -20,3 +20,4 @@ WYNIK {"tag": "g30_L1d48", "param": "lr", "points_seed0": {"0.032": 1.9079, "0.0
 g30_L1d64_lr0.032_s0: val_bpb 1.8853
 g30_L1d64_lr0.064_s0: val_bpb 1.8818
 g30_L1d64_lr0.128_s0: val_bpb 1.8864
+g30_L1d64_lr0.064_s1: val_bpb 1.8803

@@ -2,11 +2,12 @@
  "tag": "t29_base5000",
  "param": "lr",
  "points_seed0": {
+  "0.004": 2.0196,
   "0.008": 1.9646,
   "0.016": 1.9704
  },
  "best": 0.008,
- "bracketed": false,
+ "bracketed": true,
  "best_seeds": [
   1.9646,
   1.9486,
