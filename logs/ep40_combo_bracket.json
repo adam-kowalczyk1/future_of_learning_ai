@@ -2,11 +2,12 @@
  "tag": "ep40_combo",
  "param": "lr",
  "points_seed0": {
+  "0.016": 1.6936,
   "0.032": 1.6817,
   "0.064": 1.6838
  },
  "best": 0.032,
- "bracketed": false,
+ "bracketed": true,
  "best_seeds": [
   1.6817,
   1.6811,

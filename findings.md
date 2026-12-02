@@ -1804,6 +1804,47 @@ Następne pytanie: mała sieć ucząca się reszty (dowolna postać) na obiekcie
   do odniesienia, i czy „struktura + sieć resztowa” bije samą sieć-model przy tej samej liczbie epizodów?
 ```
 
+```text
+Iteracja: 40 | Domena: LLM | Sprzęt: M1 Max MPS (scripts/lr_bracket.py, scripts/run_iter40.sh; jawny długi test: biegi po 10–33 min)
+Oś przełomu & Mechanizm: bez nowego mechanizmu — pełna epoka: 11 600 kroków = 95,0 M tokenów (2,3× więcej niż dotąd);
+  czy zysk tablic n-gramów + Muona i przewaga płytkiego modelu utrzymują się?
+Kotwica problemu & Odrzucone ukryte założenie: że trend z budżetów ≤ 41 M tokenów (zysk ~ tokeny^-0,40) da się
+  przedłużyć; prognoza z trendu: 0,15 bpb.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, 3 seedy, wszystkie trzy siatki lr domknięte
+  (dwie po dołożeniu niższego punktu) [VERIFIED, logs/ep40_*_bracket.json]:
+                                        FLOPs tren./token   val bpb (seedy 0/1/2)       średnia  okna nowe    siatka lr (seed 0)
+      B: baseline fp96, 4 warstwy       3,391e6 (1×)        1,8540 / 1,8462 / 1,8390    1,8464   1,918–1,934  0,004 → 1,9168 | 0,008 | 0,016 → 1,8657
+      C: 4 warstwy + tablice + Muon     3,393e6 (1×)        1,6817 / 1,6811 / 1,6831    1,6820   1,764–1,766  0,016 → 1,6936 | 0,032 | 0,064 → 1,6838
+      L: 1 warstwa + tablice + Muon     9,596e5 (3,53×)     1,7319 / 1,7337 / 1,7320    1,7325   1,817–1,819  0,008 → 1,7529 | 0,016 | 0,032 → 1,7362
+  Zysk C nad B: 0,164 bpb (prognoza 0,15). Krzywa zysku z budżetem: 0,813 → 0,304 → 0,211 → 0,164 przy 3,3 / 16,4 /
+  41,0 / 95,0 M tokenów; wykładnik między dwoma ostatnimi punktami −0,30 (wcześniej −0,40) — zanik zwalnia.
+  L nad B: 0,114 bpb przy 3,53× mniejszych FLOPs na token. Strata głębokości (L vs C): 0,039 → 0,040 → 0,051
+  przy 16 / 41 / 95 M tokenów — zaczyna rosnąć.
+  Tablice 4-bitowe: +0,003 do +0,008 bpb.
+  Z krzywych (interpolacja) [INFERRED]: C osiąga końcowy poziom B w kroku ~2410 (4,8× mniej tokenów),
+  L w kroku ~3200 (3,6× mniej tokenów, 12,8× mniej FLOPs).
+  Czas z czystych czasów kroku (Iteracja 42) [INFERRED jako iloczyn]: B 588 s; L do poziomu B ~100 s (5,9× krócej),
+  C do poziomu B ~188 s (3,1× krócej). Energia z modelu z ruchem bajtów do poziomu B: C 1,14×, L 1,31× energii
+  baseline'u (brak oszczędności przy gęstej aktualizacji tablic) [INFERRED].
+  Pamięć pracy: B 3,5 GiB RSS + 1,4 GiB MPS; C, L 4,3–4,4 + 3,4.
+Artefakty Inżynieryjne & Testy (Full Dev): scripts/run_iter40.sh (start po pliku-fladze, żeby nie zakłócić pomiarów
+  czasu); domknięcia siatek osobnymi wywołaniami lr_bracket (logs/iter40b_run.log, logs/iter40c_run.log).
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 3e2c947 [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  E1 (każdy seed C lepszy od każdego seeda B): 1,6831 < 1,8390 → TAK.
+  E2 (zysk ≥ 0,10 bpb): 0,164 → TAK.
+  Audyt: (1) „epoka” to 95 M losowanych tokenów, nie jedno przejście po danych; (2) cztery punkty budżetu w obrębie
+  1,5 dekady — zanik zysku zwalnia, ale przy 10^9+ tokenów pozostaje ekstrapolacją; literatura podaje dla dużej skali
+  1,5–1,9× obliczeń; (3) strata płytkiego modelu do głębokiego zaczyna rosnąć (0,040 → 0,051) — przy dłuższym treningu
+  głębokość będzie ważniejsza; (4) jeden rozmiar modelu, jeden korpus; (5) biegi szły częściowo równolegle z innymi —
+  czasy własne zanieczyszczone, podane czasy to iloczyny czystych czasów kroku.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP / PROCEED)
+  Po pełnej epoce przepis z tablicami i Muonem jest lepszy od dostrojonego baseline'u o 0,164 bpb, a jego wersja
+  z jedną warstwą — o 0,114 bpb przy 3,5× mniejszych FLOPs na token i 1,6× krótszym kroku.
+Następne pytanie: przy równym CZASIE po pełnej epoce (588 s) — ile kroków i jaka jakość dla płytkiego modelu?
+  (Iteracja 45 mierzyła 104 s.) Oraz narzut kroku: większy wsad, mniej wierszy tablic.
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

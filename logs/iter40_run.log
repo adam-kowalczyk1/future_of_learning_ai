@@ -11,3 +11,6 @@ ep40_combo_lr0.032_s2: val_bpb 1.6831
 WYNIK {"tag": "ep40_combo", "param": "lr", "points_seed0": {"0.032": 1.6817, "0.064": 1.6838}, "best": 0.032, "bracketed": false, "best_seeds": [1.6817, 1.6811, 1.6831], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--steps", "11600", "--eval_every", "1160", "--timeout_s", "3600", "--opt", "muon", "--muon_lr", "0.04", "--ngram_orders", "2,3,4,6", "--ng_ptq_bits", "4"]}
 ep40_L1combo_lr0.016_s0: val_bpb 1.7319
 ep40_L1combo_lr0.032_s0: val_bpb 1.7362
+ep40_L1combo_lr0.016_s1: val_bpb 1.7337
+ep40_L1combo_lr0.016_s2: val_bpb 1.732
+WYNIK {"tag": "ep40_L1combo", "param": "lr", "points_seed0": {"0.016": 1.7319, "0.032": 1.7362}, "best": 0.016, "bracketed": false, "best_seeds": [1.7319, 1.7337, 1.732], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--steps", "11600", "--eval_every", "1160", "--timeout_s", "3600", "--opt", "muon", "--muon_lr", "0.04", "--ngram_orders", "2,3,4,6", "--ng_ptq_bits", "4", "--layers", "1"]}
