@@ -1,6 +1,6 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: INNER
-ostatni_zapis: "2026-12-02T04:36+01:00"
+ostatni_zapis: "2026-12-02T04:43+01:00"
 iteracje_zakonczone:
   1: "NIEROZSTRZYGNIĘTE — ternary przy równych bitach: 1,7729 vs 2,0366 (równe tokeny, TAK), vs 1,6580 (równe FLOPs treningu, NIE)"
   2: "NIEROZSTRZYGNIĘTE — model świata 0,1026 vs PID-oracle 0,1391; kryterium H2a wadliwe"
@@ -42,7 +42,8 @@ iteracje_w_toku:
   29: "LLM, zysk Muon + tablice w funkcji budżetu. Część 5000 kroków GOTOWA: B5000 1,9495 (1,9646/1,9486/1,9354), C5000 1,7385 (1,7352/1,7369/1,7435), obie siatki domknięte → zysk 0,2110 (T1 i T2 spełnione; przy 2000 kroków 0,3039). Część 400 kroków (raportowana, bez werdyktu) W TOKU: logs/t29_base400_bracket.json, logs/t29_combo400_bracket.json. Wpis po zakończeniu skryptu."
   31: "LLM, tablice ZLICZEŃ n-gramów (późna fuzja, src/data/counts.py, --tables counts|both) zamiast tablic uczonych: bash scripts/run_iter31.sh → logs/iter31_run.log, logs/k31_*_bracket.json; uruchamiane po pojawieniu się logs/g30_L1d64_bracket.json. Kryterium Z1: K4 (4 warstwy + zliczenia) wszystkie seedy ≤ 1,9249 i średnia ≤ 1,9059; ODRZUCONE przy średniej > 2,0142."
   32: "LLM, tablice przy d = 240 z rozdzielonym lr (pień 0,004 stałe, lr tablic strojone: lr_bracket --fixed_trunk_lr): bash scripts/run_iter32.sh → logs/iter32_run.log, logs/h32_fp240_ng16_bracket.json; uruchamiane po pojawieniu się logs/k31_L4both_bracket.json. Kryteria jak w 26 (separacja od 1,8969; zysk ≥ 0,10)."
-  31b: "K4 (4 warstwy + zliczenia, późna fuzja): lr 0,004 → 2,0465; 0,008 → 2,0467 / 2,0518 / 2,0553; 0,016 → 2,0705; optimum znów na krawędzi → punkt 0,002 w kolejce (logs/iter31c_run.log, po zakończeniu seedów przy 0,004). Wszystkie wartości > progu odrzucenia 2,0142. Krzywa: krok 0 → 2,56; 250 → 2,15; 500 → 2,11; potem prawie płasko. K0 (0 warstw + zliczenia) ~2,178; KB w kolejce skryptu."
+  31b: "K4 (4 warstwy + zliczenia, późna fuzja) — siatka DOMKNIĘTA: 0,002 → 2,0586; 0,004 → 2,0465 / 2,0489 / 2,0497 (średnia 2,0484); 0,008 → 2,0467; 0,016 → 2,0705 → powyżej progu odrzucenia 2,0142 (werdykt ODRZUCONE do zapisania po zakończeniu ramienia KB). K0: 2,1777 / 2,1796 / 2,1818. KB (zliczenia + tablice uczone) w toku: lr 0,016 → 1,9104."
+  37: "LLM, kernel: optymalizator wierszowy LazyRowAdam (src/kernels/sparse_rows.py, --table_opt rows, --table_lr_mult): bash scripts/run_iter37.sh → logs/iter37_run.log, logs/e37_rows_bracket.json. Kryteria K1 (średnia ≤ 1,8286, każdy seed ≤ 1,8311), K2 (ruch bajtów ≤ 141 MB/krok); ODRZUCONE przy średniej > 1,8486."
   29b: "ZROBIONE — baseline przy 5000 kroków: lr 0,004 → 2,0196; 0,008 → 1,9646; 0,016 → 1,9704 (optimum 0,008 wewnątrz siatki); B5000 = 1,9646 / 1,9486 / 1,9354 (średnia 1,9495). Do wpisu Iteracji 29."
 petla_zewnetrzna_6: "zrobiona 04:45 (findings.md sekcja 1g): operator Constraint Manipulation — miara kosztu = modelowana energia z ruchem bajtów; wąskie gardło = optymalizator tablic; kierunek DEEPEN (Iteracja 37: rzadkie aktualizacje; potem czyste czasy i pełna epoka)"
 petla_zewnetrzna_5: "zrobiona 02:35 (findings.md sekcja 1f): wzorzec — tanio dostarczyć to, czego baseline uczy się gradientem; operator Structural Bisociation (zliczanie w LLM ↔ identyfikacja LS w robotyce); kierunek DEEPEN LLM + BROADEN robotyka (Iteracja 33)"
