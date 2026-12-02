@@ -1103,3 +1103,7 @@ Kryteria:
 Moje przewidywanie zapisane z góry: ODRZUCONE — wagi czytnika startują od zera, więc sieć i tak włącza go stopniowo, a opóźnienie zabiera czytnikowi czas treningu.
 
 Znane ograniczenia przed startem: okno opóźnienia niestrojone; budżet krótki (ok. 600–850 kroków zależnie od obciążenia maszyny); lr nie strojone osobno dla DL.
+
+Uzupełnienie do Iteracji 60 przed powtórką (2026-12-02 21:05):
+- Pierwszy przebieg (budżet czasu 103,9 s) nie spełnia warunku pomiaru: czas kroku tego samego ramienia wahał się o 40–70% (172–301 ms; 346–605 kroków w budżecie), bo maszyna była obciążona. Liczby, które widziałem (pozycje 64–127, ściśle): DT 1,5265 / 1,5005 / 1,4919 (średnia 1,5063); DL 1,5153 / 1,4959 / 1,5089 (średnia 1,5067); DL2 1,5101; w każdej parze wygrywa bieg z większą liczbą kroków. Zgodnie z kryteriami: NIEROZSTRZYGNIĘTE z powodu warunków.
+- Powtórka przy RÓWNEJ LICZBIE KROKÓW (700 kroków, harmonogram lr po krokach; koszt kroku w obu ramionach identyczny, więc równe kroki = równa praca): `scripts/run_iter60b.sh`, DT i DL (czytnik włączany między 25% a 45% kroków) na przemian, 3 seedy. Progi bez zmian: DL ≤ DT − 0,010 z separacją → POTWIERDZONE; DL ≥ DT − 0,003 → ODRZUCONE; inaczej NIEROZSTRZYGNIĘTE. Werdykt iteracji z powtórki.
