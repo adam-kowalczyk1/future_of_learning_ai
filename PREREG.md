@@ -670,3 +670,21 @@ Kryteria (średnia z 5 seedów przy k = 5; progi z Iteracji 34):
 - Raportowane: k = 2 (średnia, min, max — spodziewany większy rozrzut); zidentyfikowane opóźnienia; błąd końcowy.
 
 Znane ograniczenia przed startem: jak w Iteracjach 33–34 (obiekt nominalny w założonej klasie modeli; 2 stawy; tylko symulacja); przy k = 2 starty wyobraźni pochodzą z zaledwie 600 stanów.
+
+## Iteracja 39 — LLM — granica ~20× mniejszych FLOPs przy 2,5× dłuższym treningu (enwik8, 5000 kroków) (2026-12-02)
+
+Skąd: Iteracja 30 — przy 16,4 M tokenów ramię „1 warstwa d = 32 + tablice + Muon” (19,7× mniej FLOPs na token) daje 1,9498 wobec 2,1225 baseline'u, a „0 warstw + tablice” (22,8×) 2,0804. Iteracja 29: baseline poprawia się z budżetem szybciej niż warianty z tablicami (zysk 4 warstw: 0,304 → 0,211). Pytanie: czy ramiona z granicy nadal dorównują baseline'owi przy 41 M tokenów, czy to jest budżet, przy którym głęboki pień je wyprzedza?
+
+Biegi (`scripts/run_iter39.sh`, 5000 kroków, tablice 4×2^16, `scripts/lr_bracket.py` z domknięciem, 3 seedy):
+- S32: 1 warstwa, d = 32, Muon lr 0,04; lr AdamW od 0,064 (optimum przy 2000 kroków: 0,128).
+- Z: 0 warstw, d = 96, AdamW; lr od 0,032 (optimum przy 2000 kroków: 0,064) — raportowane, bez werdyktu.
+
+Punkt odniesienia (Iteracja 29, lr domknięte): B5000 = 1,9646 / 1,9486 / 1,9354 (średnia 1,9495).
+
+Kryteria (ramię S32):
+- G39: wszystkie 3 seedy ≤ 1,9646 (najgorszy seed B5000) i średnia ≤ 1,9495.
+- Werdykt: POTWIERDZONE, jeśli G39 (jakość baseline'u przy ~20× mniejszych FLOPs na token także przy 41 M tokenów); ODRZUCONE, jeśli średnia S32 > 1,9646; inaczej NIEROZSTRZYGNIĘTE.
+- Warunek ważności: optimum lr S32 wewnątrz siatki.
+- Raportowane: ramię Z; okna nowe; tablice 4-bitowe; energia treningu z modelu z ruchem bajtów (gęsto i wierszowo), zgodnie z zasadą z Iteracji 36.
+
+Znane ograniczenia przed startem: FLOPs to nie energia (przy gęstej aktualizacji tablic ramię S32 ma w modelu 1,5× WIĘKSZĄ energię treningu na token niż baseline); 41 M tokenów to mniej niż jedna epoka; jeden korpus.
