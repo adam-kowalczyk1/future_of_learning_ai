@@ -976,6 +976,43 @@ Następne pytanie: oś „regulacja do punktu ramieniem” jest wyczerpana — k
   zadania (adaptacja po zmianie ładunku, kontakt), inaczej nie wnosi informacji.
 ```
 
+```text
+Iteracja: 28 | Domena: LLM | Sprzęt: M1 Max MPS (src/, scripts/lr_bracket.py, scripts/run_iter28.sh)
+Oś przełomu & Mechanizm: obliczenia na token (trening i wnioskowanie) — zapas jakości z tablic n-gramów + Muona
+  wymieniony na mniejszy pień: mniej warstw albo mniejsza szerokość, przy tych samych tokenach treningu.
+Kotwica problemu & Odrzucone ukryte założenie: że przy stałym budżecie danych jakość małego LM wymaga głębokości
+  baseline'u (4 warstwy); przy 16,4 M tokenów większość jakości pochodzi z krótkich kontekstów.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, 2000 kroków (16,4 M tokenów), tablice 4×2^16,
+  Muon lr 0,04, lr AdamW strojone w każdym ramieniu (optimum 0,064 wewnątrz siatki 0,032–0,128 we wszystkich trzech)
+  [VERIFIED, logs/f28_*_bracket.json]:
+                                  FLOPs tren./token   val bpb (seedy 0/1/2)       średnia  okna nowe   model (tablice 4 bit)
+      baseline fp96, 4 warstwy    3,391e6 (1×)        2,1164 / 2,1268 / 2,1242    2,1225   2,200–2,210  1,0 MB
+      A: d = 96, 1 warstwa        9,596e5 (3,53×)     1,8558 / 1,8553 / 1,8629    1,8580   1,939–1,947  13,5 MB
+      B: d = 48, 4 warstwy        1,033e6 (3,28×)     1,8717 / 1,8734 / 1,8771    1,8741   1,954–1,959   7,1 MB
+      C: d = 96, 2 warstwy        1,771e6 (1,92×)     1,8361 / 1,8392 / 1,8441    1,8398   1,919–1,927  13,7 MB
+      (odniesienie: d = 96, 4 warstwy + tablice + Muon, Iteracja 24: 1,8186)
+  Kwantyzacja tablic do 4 bitów po treningu przy nowym lr: +0,002 do +0,003 bpb we wszystkich 9 biegach.
+  FLOPs wnioskowania na token: A 3,20e5, B 3,44e5 wobec 1,130e6 baseline'u (3,5× i 3,3× mniej).
+  Głębokość przy tablicach + Muonie: 1 → 2 → 4 warstwy daje 1,858 → 1,840 → 1,819 (po ~0,02 bpb na podwojenie).
+  Pamięć pracy 4,0 GiB RSS + 3,4 GiB MPS. Czasy kroków zanieczyszczone (2 zadania GPU naraz) — nie raportuję.
+  Energia: brak pomiaru; wg modelu analitycznego proporcjonalna do FLOPs, ale odczyt 4 wierszy tablic na token
+  to ruch pamięci nieujęty w FLOPs [INFERRED].
+Artefakty Inżynieryjne & Testy (Full Dev): scripts/run_iter28.sh; bez zmian w src/ dla tego pomiaru.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 8c40a30 [VERIFIED]. Zgodne z „szeroko, nie głęboko”
+  dla osadzeń n-gramów w arXiv 2601.21204 [REPORTED, streszczenie].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  F1 (ramię o ≥ 3× mniejszych FLOPs: wszystkie seedy ≤ 2,1268 i średnia ≤ 2,1225): A i B → TAK, zapas 0,25–0,26 bpb.
+  Audyt: (1) próg 3× nie dotknął granicy — właściwy pomiar granicy to Iteracja 30; (2) wynik mówi tyle samo
+  o słabości baseline'u przy 16,4 M tokenów (głęboki pień jest niedouczony), co o sile metody — nie wynika z niego,
+  że płytki model wystarcza przy dłuższym treningu; (3) to wymiana obliczeń na pamięć: model rośnie z 1 MB do
+  7–14 MB; (4) lr Muona niestrojone dla mniejszych pni (na niekorzyść metody).
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP / PROCEED)
+  Przy równych tokenach model z jedną warstwą + tablice + Muon ma 3,5× mniej FLOPs na token (trening i wnioskowanie)
+  i wynik lepszy od dostrojonego baseline'u o 0,26 bpb.
+Następne pytanie: gdzie jest granica (Iteracja 30: 7–23× mniej FLOPs, w tym 0 warstw) i czy płytki model trzyma się
+  przy dłuższym treningu (test głębokość × budżet po Iteracji 29)?
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
