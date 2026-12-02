@@ -1182,3 +1182,20 @@ Kryteria (val bpb po 2000 krokach, średnia z 3 seedów):
 Moje przewidywanie zapisane z góry: efekt się utrzyma (P0 − PA w okolicy 0,05–0,10) — większy pień więcej zyskuje na samodzielnej nauce, ale też więcej traci, gdy jej nie ma.
 
 Znane ograniczenia przed startem: lr na dwóch wartościach na ramię; jedno okno; 2000 kroków; nadal mały model w skali bezwzględnej.
+
+## Iteracja 65 — LLM / dynamika uczenia — trwałość pułapki przy d = 240: 6000 kroków (enwik8, metryka okien) (2026-12-03, cel v4, tor A)
+
+Skąd: Iteracja 62 (d = 96: różnica rośnie z długością treningu) i Iteracja 64 (d = 240, 2000 kroków: różnica 0,177). Brakuje czwartego rogu tabeli: większy model i dłuższy trening naraz.
+
+Biegi (`scripts/run_iter65.sh`; 4 warstwy d = 240, AdamW, wsad 64, 6000 kroków, ocena co 2000; lr z domkniętych siatek Iteracji 64, bez ponownego strojenia; na przemian):
+- P0: priorytet od kroku 0, lr 0,002, 3 seedy;
+- PA: priorytet włączany w krokach 600–1000, lr 0,004, 3 seedy;
+- PAp: okno 1800–3000, lr 0,004, 1 seed — informacyjnie.
+
+Kryteria (val bpb po 6000 krokach, średnia z 3 seedów):
+- H65 (różnica nie maleje z długością treningu także przy większym modelu): P0 − PA ≥ 0,147 (różnica z 2000 kroków minus 0,03) i pełna separacja → POTWIERDZONE; P0 − PA < 0,09 → ODRZUCONE (maleje co najmniej o połowę); inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane: różnica po 2000 / 4000 / 6000 krokach; odniesienie — sama sieć d = 240 po 5000 kroków (Iteracja 18/26, jeśli jest w logach; inaczej bez odniesienia).
+
+Moje przewidywanie zapisane z góry: różnica wzrośnie (≥ 0,18), jak przy d = 96.
+
+Znane ograniczenia przed startem: lr strojone przy 2000 krokach; jeden korpus; biegi po ok. 14 min.
