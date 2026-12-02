@@ -2328,6 +2328,40 @@ Werdykt: ODRZUCONE  (Decyzja pętli: DISCARD — zasada kolejności nie jest „
 Następne pytanie: trwałość efektu kolejności w modelu językowym przy dłuższym treningu (Iteracja 62, w toku).
 ```
 
+```text
+Iteracja: 62 | Domena: LLM / dynamika uczenia (cel v4, tor A z Pętli Zewnętrznej nr 13) | Sprzęt: M1 Max MPS; równa liczba kroków (obciążenie maszyny bez wpływu na wynik)
+  (scripts/run_iter62.sh → logs/f62_*)
+Oś przełomu & Mechanizm: trwałość efektu kolejności z Iteracji 59 — te same dwa warianty (priorytet zliczeń na wyjściu od kroku 0
+  wobec włączanego w krokach 600–1000) przy treningu 3× dłuższym: 6000 kroków, 49 M tokenów.
+Kotwica problemu & Odrzucone ukryte założenie: że wariant „od początku” jest tylko wolniejszy i przy dłuższym treningu dogoni
+  (moje przewidywanie zapisane przed pomiarem: różnica zmaleje do 0,03–0,05).
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, metryka okien 128, 4 warstwy d = 96, AdamW, wsad 64 [VERIFIED]:
+                                              po 2000 krokach   po 4000   po 6000 (seedy 0/1/2)          średnia   sam pień
+      P0: priorytet od kroku 0 (lr 0,004)     2,0508            2,0095    1,9879 / 1,9974 / 1,9947        1,9933    7,31–7,46
+      PA: włączany w krokach 600–1000 (lr 0,008)   1,9825       1,8871    1,8536 / 1,8632 / 1,8419        1,8529    5,62–5,94
+      różnica P0 − PA                         0,068             0,122     —                               0,140
+      PAp: okno 1800–3000 (lr 0,008, seed 0)  —                 1,8742    1,8334                          —         4,19
+      strojenie (seed 0, po 6000): P0 lr 0,008 → 1,9978; PA lr 0,004 → 1,8864
+  Pełna separacja seedów na każdym punkcie krzywej. Różnica ROŚNIE z długością treningu: 0,068 → 0,122 → 0,140.
+  Odniesienia z wcześniejszych iteracji: sama sieć (bez tablic) 1,950 po 41 M tokenów i 1,846 po 95 M; tablice uczone + Muon
+  1,739 po 41 M. PA po 49 M tokenów (1,853) dorównuje samej sieci po 95 M — bez żadnych uczonych tablic; P0 (1,993) jest od samej
+  sieci GORSZY.
+Artefakty Inżynieryjne & Testy (Full Dev): bez zmian w kodzie (harmonogram z Iteracji 59); 73 testy szybkie.
+Dowód / Literatura / Kod [etykiety]: prerejestracja 71b20d4 [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H62 (P0 − PA ≥ 0,04 z pełną separacją → efekt trwały; < 0,015 → przejściowy): 0,140; najgorszy seed PA 1,8632 < najlepszy
+  seed P0 1,9879 → TAK. Moje przewidywanie (0,03–0,05) było błędne co do kierunku zmiany.
+  Audyt: (1) lr nie tłumaczy: P0 przy lr 0,008 daje 1,9978, PA przy lr 0,004 daje 1,8864 — każda kombinacja zachowuje przewagę
+  ≥ 0,10; (2) lr sprawdzone tylko na dwóch wartościach na ramię; (3) okno 600–1000 nie jest optymalne — późniejsze, proporcjonalne
+  okno 1800–3000 dało 1,8334 (jeden seed); (4) wynik „od początku” po 49 M tokenów jest gorszy niż sama sieć bez priorytetu po
+  41 M (1,993 wobec 1,950): poprawna podpowiedź podana od pierwszego kroku trwale SZKODZI; (5) jeden korpus, jeden rozmiar modelu.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP; tor A kontynuowany)
+  Model uczony od pierwszego kroku z gotową podpowiedzią statystyczną nie jest wolniejszy, tylko utyka: po 6000 kroków przegrywa
+  o 0,14 bpb z modelem, który dostał tę samą podpowiedź po 600–1000 kroków samodzielnej nauki, i różnica rośnie z czasem treningu.
+Następne pytanie: co dokładnie tworzy pułapkę — obecność gotowej treści od kroku 0, czy to, że jest od razu w pełni włączona?
+  (wagi mieszania startujące od zera; Iteracja 63).
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
