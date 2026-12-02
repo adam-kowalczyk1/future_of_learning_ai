@@ -1401,6 +1401,42 @@ Następne pytanie: czy przy d = 240 Muon + tablice daje więcej (Muon sam rozdzi
   literatura podaje już zysk tablic w dużej skali.
 ```
 
+```text
+Iteracja: 41 | Domena: LLM | Sprzęt: M1 Max MPS (scripts/lr_bracket.py, scripts/run_iter41.sh)
+Oś przełomu & Mechanizm: łączne obliczenia treningu do jakości baseline'u — oba cięcia naraz: krótki trening
+  (400 kroków, harmonogram na 400) × płytki model (1 warstwa) z tablicami n-gramów i Muonem; pomiar bezpośredni
+  zamiast iloczynu z interpolacji (Iteracje 27, 28, 30, 35).
+Kotwica problemu & Odrzucone ukryte założenie: że oszczędności w tokenach i w FLOPs na token nie mnożą się
+  (że płytki model potrzebuje więcej kroków).
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, 3 seedy, lr AdamW 0,128 w każdym ramieniu
+  (optimum wewnątrz siatki 0,064–0,256) [VERIFIED, logs/p41_*_bracket.json; baseline: Iteracja 21]:
+                                      kroki  łączne FLOPs treningu   val bpb (seedy 0/1/2)       średnia  okna nowe
+      baseline fp96, 4 warstwy        2000   5,557e13 (1×)           2,1164 / 2,1268 / 2,1242    2,1225   2,200–2,210
+      P96: 1 warstwa d = 96           400    3,144e12 (17,7× mniej)  2,0429 / 2,0438 / 2,0651    2,0506   2,124–2,147
+      P64: 1 warstwa d = 64           400    1,613e12 (34,4× mniej)  2,0607 / 2,0606 / 2,0784    2,0666   2,141–2,160
+      P32: 1 warstwa d = 32           400    5,650e11 (98,4× mniej)  2,1029 / 2,1050 / 2,1222    2,1100   2,180–2,200
+  Tablice 4-bitowe: +0,001 do +0,002 bpb; model 13,5 / 9,1 / 4,8 MB wobec 1,0 MB baseline'u.
+  Ruch pamięci optymalizatora na krok (gęsty AdamW): 709 / 472 / 236 MB wobec 14 MB baseline'u.
+  Energia treningu do tej jakości z modelu z ruchem bajtów [INFERRED]: baseline 51,5 J;
+      gęsta aktualizacja tablic:  P96 48,9 J (1,05× mniej) | P64 32,1 J (1,6×) | P32 15,8 J (3,3×);
+      aktualizacja wierszowa (górne ograniczenie ruchu; jakość w tych ramionach NIEZMIERZONA): 8,8 / 5,4 / 2,4 J.
+  Pamięć pracy ~4,0 GiB RSS + 3,4 GiB MPS. Czasy zanieczyszczone — czysty pomiar w Iteracji 42.
+Artefakty Inżynieryjne & Testy (Full Dev): scripts/run_iter41.sh; bez zmian w src/.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 5ba5964 [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  C41 (ramię o ≥ 15× mniejszych łącznych FLOPs: wszystkie seedy ≤ 2,1268 i średnia ≤ 2,1225): P96, P64 i P32 → TAK.
+  Audyt: (1) P32 przechodzi na styk (najgorszy seed 2,1222 wobec progu 2,1268) — „98×” jest wartością graniczną,
+  nie zapasem; (2) mnożnik dotyczy FLOPs, nie energii: z ruchem bajtów jest to 1,05–3,3× (gęsto), a wariant wierszowy
+  w tych ramionach nie był trenowany; (3) baseline po 2000 krokach jest niedouczony (Iteracja 30), a poziom ~2,1 bpb
+  to jakość modelu n-gramowego z jedną warstwą uwagi — mnożniki maleją z budżetem (Iteracje 29, 39); (4) pamięć
+  modelu 5–13× większa; (5) lr Muona niestrojone dla tych ramion.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP / PROCEED)
+  Jakość dostrojonego 4-warstwowego baseline'u po 16,4 M tokenów jest osiągalna przy 18–98× mniejszych łącznych FLOPs
+  treningu (zmierzone wprost); w modelu energii z ruchem bajtów odpowiada to 1,05–3,3× przy obecnej aktualizacji tablic.
+Następne pytanie: czy optymalizator wierszowy zachowuje jakość w ramieniu P32 (wtedy model energii daje ~21×)?
+  I czysty czas ścienny tych ramion (Iteracja 42).
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

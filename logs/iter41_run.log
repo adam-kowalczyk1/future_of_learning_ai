@@ -11,3 +11,8 @@ p41_L1d64_400_lr0.128_s1: val_bpb 2.0606
 p41_L1d64_400_lr0.128_s2: val_bpb 2.0784
 WYNIK {"tag": "p41_L1d64_400", "param": "lr", "points_seed0": {"0.064": 2.0676, "0.128": 2.0607, "0.256": 2.0612}, "best": 0.128, "bracketed": true, "best_seeds": [2.0607, 2.0606, 2.0784], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--opt", "muon", "--muon_lr", "0.04", "--ngram_orders", "2,3,4,6", "--ng_ptq_bits", "4", "--layers", "1", "--steps", "400", "--eval_every", "100", "--d", "64"]}
 p41_L1d32_400_lr0.064_s0: val_bpb 2.117
+p41_L1d32_400_lr0.128_s0: val_bpb 2.1029
+p41_L1d32_400_lr0.256_s0: val_bpb 2.1095
+p41_L1d32_400_lr0.128_s1: val_bpb 2.105
+p41_L1d32_400_lr0.128_s2: val_bpb 2.1222
+WYNIK {"tag": "p41_L1d32_400", "param": "lr", "points_seed0": {"0.064": 2.117, "0.128": 2.1029, "0.256": 2.1095}, "best": 0.128, "bracketed": true, "best_seeds": [2.1029, 2.105, 2.1222], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--opt", "muon", "--muon_lr", "0.04", "--ngram_orders", "2,3,4,6", "--ng_ptq_bits", "4", "--layers", "1", "--steps", "400", "--eval_every", "100", "--d", "32"]}

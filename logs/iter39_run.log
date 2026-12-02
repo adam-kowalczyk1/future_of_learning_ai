@@ -8,3 +8,6 @@ s39_L0d96_5000_lr0.032_s0: val_bpb 2.0472
 s39_L0d96_5000_lr0.064_s0: val_bpb 2.0446
 s39_L0d96_5000_lr0.128_s0: val_bpb 2.0445
 s39_L0d96_5000_lr0.256_s0: val_bpb 2.0536
+s39_L0d96_5000_lr0.128_s1: val_bpb 2.0452
+s39_L0d96_5000_lr0.128_s2: val_bpb 2.0516
+WYNIK {"tag": "s39_L0d96_5000", "param": "lr", "points_seed0": {"0.032": 2.0472, "0.064": 2.0446, "0.128": 2.0445, "0.256": 2.0536}, "best": 0.128, "bracketed": true, "best_seeds": [2.0445, 2.0452, 2.0516], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--ngram_orders", "2,3,4,6", "--ng_ptq_bits", "4", "--steps", "5000", "--eval_every", "500", "--timeout_s", "1800", "--layers", "0"]}
