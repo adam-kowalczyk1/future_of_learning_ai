@@ -48,11 +48,13 @@ with Profile() as prof:
             t0 = time.perf_counter()
             ident, info = identify(rec, ArmParams())  # szablon: znane dt, limit momentu, szum czujników; reszta zidentyfikowana
             t_ls = time.perf_counter() - t0
+            t1 = time.perf_counter()
             Kf, jm, edge = grid_tune_pd(ident, g777(), ff=ident.gravity)
+            t_tune = time.perf_counter() - t1
             Kn, jmn, edgen = grid_tune_pd(ident, g777())
             r = {"seed": s, "epizody": k, "J_pd_ff": test_J(arm, lambda: pid(rep(Kf), arm, ident.gravity)), "J_pd": test_J(arm, lambda: pid(rep(Kn), arm)),
                  "J_w_modelu": round(jm, 4), "krawedz": [edge, edgen], "K": [round(x, 3) for x in Kf.tolist()],
-                 "blad_ff_Nm": round((ident.gravity(qtt) - arm.gravity(qtt)).abs().mean().item(), 4), "t_ls_ms": round(1e3 * t_ls, 1), **info}
+                 "blad_ff_Nm": round((ident.gravity(qtt) - arm.gravity(qtt)).abs().mean().item(), 4), "t_ls_ms": round(1e3 * t_ls, 1), "t_strojenie_s": round(t_tune, 2), **info}
             out["sysid"].append(r)
             print("SYSID", json.dumps(r), flush=True)
     if a.policy:  # polityka w zidentyfikowanym symulatorze: te same prawdziwe epizody co identyfikacja, zero dodatkowych

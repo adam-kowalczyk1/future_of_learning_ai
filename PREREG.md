@@ -770,3 +770,38 @@ Kryteria (ramię d = 96):
 - Raportowane: to samo dla d = 64, d = 32 i 4 warstw; przyspieszenie liczone czasem CAŁKOWITYM (z budową indeksów n-gramów — kosztem, którego baseline nie ponosi); mnożnik zegarowy obok mnożnika FLOPs.
 
 Znane ograniczenia przed startem: budowa indeksów n-gramów dla całego korpusu (4 przebiegi po 100 MB w numpy) jest niezoptymalizowana i może zdominować czas całkowity; jeden seed baseline'u dla czasu; czas to nie energia; obcy proces użytkownika na maszynie poza moją kontrolą.
+
+## Iteracja 45 — LLM — dokładność przy RÓWNYM czasie treningu: czy płytki model z tablicami bije głęboki i baseline? (enwik8) (2026-12-02)
+
+Skąd: Pętla Zewnętrzna nr 8 i cel v3 (szybkość i dokładność). Szybszy krok pozwala zrobić więcej kroków w tym samym czasie; pytanie, który przepis daje najlepszą jakość przy ustalonym czasie zegarowym.
+
+Budżet: czas treningu baseline'u z Iteracji 44 — 103,9 s (2000 kroków, 50,7 ms na krok, maszyna nieobciążona). Liczba kroków każdego ramienia = największa, przy której (czysty czas kroku × kroki) ≤ 103,9 s; czasy kroku z Iteracji 42 i 44:
+- L1d96: 1 warstwa d = 96, 31,33 ms → 3300 kroków (103,4 s).
+- L1d64: 1 warstwa d = 64, 24,75 ms → 4150 kroków (102,7 s).
+- L1d32: 1 warstwa d = 32, 20,5 ms → 5050 kroków (103,5 s).
+- L4: 4 warstwy d = 96, 77,73 ms → 1330 kroków (103,4 s).
+Wszystkie: tablice 4×2^16, Muon lr 0,04, harmonogram na własną liczbę kroków, lr AdamW strojone `scripts/lr_bracket.py` z domknięciem, 3 seedy (`scripts/run_iter45.sh`). Biegi idą równolegle z Iteracją 40, więc ich własne czasy są zanieczyszczone — równość czasu wynika z czystych czasów kroku; czas całego treningu najlepszego ramienia zostanie zweryfikowany osobnym biegiem na nieobciążonej maszynie.
+
+Punkty odniesienia: baseline 2000 kroków 2,1164 / 2,1268 / 2,1242 (średnia 2,1225, Iteracja 21).
+
+Kryteria:
+- A1: najlepsze ramię 1-warstwowe ma każdy seed lepszy od każdego seeda ramienia L4 (płytki bije głęboki przy równym czasie).
+- A2: to samo ramię ma średnią lepszą od baseline'u o ≥ 0,25 bpb.
+- Werdykt: POTWIERDZONE, jeśli A1 i A2; ODRZUCONE, jeśli L4 ma każdy seed lepszy od każdego seeda najlepszego ramienia 1-warstwowego; inaczej NIEROZSTRZYGNIĘTE.
+- Warunek ważności: optima lr wewnątrz siatek w ramionach rozstrzygających.
+- Raportowane: wszystkie cztery ramiona; okna nowe; tablice 4-bitowe; szybkość wnioskowania z Iteracji 43 obok.
+
+Znane ograniczenia przed startem: budżet 104 s to krótki trening (≤ 41 M tokenów); równość czasu oparta na iloczynie czystego czasu kroku i liczby kroków; pamięć 4 GiB RSS + 3,4 GiB MPS wobec 0,5 + 1,4 baseline'u.
+
+## Iteracja 46 — Robotyka (wyłącznie symulacja) — czas do gotowego regulatora: jakość w funkcji liczby kroków uczenia polityki (2026-12-02)
+
+Skąd: cel v3. W Iteracjach 34 i 38 uczenie polityki w zidentyfikowanym symulatorze trwało 460–970 s CPU na seed (3000 kroków) — więcej niż cała ścieżka z siecią-modelem (258–391 s). Dane są tanie (5 epizodów = 15 s), drogie jest liczenie. Pytanie: ile z tych 3000 kroków jest potrzebne.
+
+Biegi (`scripts/run_iter46.sh`, sekwencyjnie na CPU): 5 epizodów eksploracji, świeże seedy 60–62, obiekt nominalny i z nieidealnościami serwa, uczenie polityki przez 300, 1000 i 3000 kroków; dodatkowo ścieżka „identyfikacja + PD + kompensacja” ze zmierzonym czasem identyfikacji i strojenia siatką.
+
+Kryteria (średnia z 3 seedów):
+- R46: polityka po 1000 kroków ma J nie gorsze niż o 1% od polityki po 3000 kroków na OBU obiektach.
+- Werdykt: POTWIERDZONE, jeśli R46 (3× krótsze liczenie bez straty jakości); ODRZUCONE, jeśli na którymś obiekcie strata > 3%; inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane: J i czas dla 300 kroków; tabela „czas do regulatora” (czas pracy obiektu + czas liczenia) dla: PD + kompensacja z identyfikacji, polityka 300 / 1000 / 3000 kroków, polityka z sieci-modelu świata (50 epizodów, z Iteracji 2b i 9).
+
+Znane ograniczenia przed startem: czasy na CPU przy działającym w tle zadaniu GPU (Iteracje 40, 45) — orientacyjne; 3 seedy; 2 stawy; tylko symulacja.

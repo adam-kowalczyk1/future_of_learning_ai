@@ -50,6 +50,7 @@ iteracje_zakonczone:
 petla_zewnetrzna_1: "zrobiona 20:10 (findings.md sekcja 1a): operator Problem Reformulation, kierunek DEEPEN na dwóch osiach"
 iteracje_w_toku:
   40: "LLM, pełna epoka enwik8 (11 600 kroków): baseline / 4 warstwy + tablice + Muon / 1 warstwa + tablice + Muon: URUCHOMIONA 07:12 (flaga logs/GO_iter40 utworzona) → logs/iter40_run.log, logs/ep40_*_bracket.json; ~3 h. Kryteria E1 (separacja), E2 (zysk ≥ 0,10)."
+petla_zewnetrzna_8: "zrobiona 07:50 (findings.md sekcja 1i): cel v3; wąskie gardło szybkości = stały narzut kroku ~15–17 ms, nie pień; operator Constraint Manipulation — budżetem jest CZAS; kierunek: Iteracje 45 (dokładność przy równym czasie) i 46 (robotyka: czas do regulatora)"
 petla_zewnetrzna_7: "zrobiona 06:30 (findings.md sekcja 1h): zysk tablic = skrót, maleje z tokenami, szerokością i budżetem; każda miara kosztu daje inną liczbę; operator Problem Reformulation — cel = ZMIERZONY czas ścienny do progu jakości (bieg na czas); kierunek DEEPEN + domknięcie robotyki"
 petla_zewnetrzna_6: "zrobiona 04:45 (findings.md sekcja 1g): operator Constraint Manipulation — miara kosztu = modelowana energia z ruchem bajtów; wąskie gardło = optymalizator tablic; kierunek DEEPEN (Iteracja 37: rzadkie aktualizacje; potem czyste czasy i pełna epoka)"
 petla_zewnetrzna_5: "zrobiona 02:35 (findings.md sekcja 1f): wzorzec — tanio dostarczyć to, czego baseline uczy się gradientem; operator Structural Bisociation (zliczanie w LLM ↔ identyfikacja LS w robotyce); kierunek DEEPEN LLM + BROADEN robotyka (Iteracja 33)"
@@ -61,7 +62,7 @@ legacy: "stary kod przeniesiony do legacy/ (21:05); PREREG.md jest w katalogu g�
 nastepny_krok: "Iteracja 40 (pełna epoka) liczy się ~3 h na GPU — zapisać werdykt po zakończeniu. Cel v3: szybkość (zegar) i dokładność. Następne: bieg na czas do wyższego progu (1,9495) po Iteracji 40; czasy uczenia i wnioskowania d = 64 (brak czasu kroku treningu z 42); robotyka: czas kroku regulatora (polityka vs PD) jako miara szybkości. Pętla Zewnętrzna nr 8 po 4 iteracjach od nr 7 (licznik = 4 → należna teraz)."
 najlepszy_wynik: "PO AUDYTACH. LLM (enwik8, fp96, 2000 kroków, lr strojone osobno): baseline AdamW 2,1225; tablice 1,9059; Muon 2,0222; Muon + tablice 1,8186 (zysk 0,304, addytywny w 96%). Robotyka (symulacja): polityka z modelu świata z 50 epizodów J ≈ 0,102 — o 22% lepsza od najlepszego PID (0,131), remis z PD + kompensacją z prawdziwego modelu (0,104); PD + kompensacja z nauczonego modelu 0,108."
 odrzucone_z_rzedu: 0  # 37 potwierdzone
-iteracje_od_petli_zewnetrznej: 4
+iteracje_od_petli_zewnetrznej: 0
 literatura: "raport gotowy i wysłany: reports/Oszczędny trening modeli od zera.md; notatki w research_notes/"
 zasady_lokalne:
   - "CEL v3 (użytkownik, 2026-12-02 07:00: „szybkość i dokładność też mają być naszymi atutami”): szukać przepisów jednocześnie SZYBSZYCH (czas zmierzony zegarem na nieobciążonej maszynie: trening i wnioskowanie) i DOKŁADNIEJSZYCH od dostrojonego punktu odniesienia; raportować oba wymiary w każdym wpisie (PROTOCOL.md, Aktualizacja v3)"

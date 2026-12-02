@@ -1717,6 +1717,21 @@ Drugi wzorzec: każda miara kosztu dała inną liczbę dla tego samego przepisu.
 3. Robotyka: Iteracja 38 (5 i 2 epizody) w toku; potem identyfikacja przy 6 stawach albo zamknięcie osi wnioskiem „działa przy znanej strukturze”.
 Eskalacja: nadal nie — literatura odpowiada na pytanie o skalę, a lokalnie brakuje pomiaru czasu, nie mocy obliczeniowej. Nie CONCLUDE.
 
+## 1i. Pętla Zewnętrzna nr 8 (po Iteracjach 38, 42, 43, 44; cel v3: szybkość i dokładność) — 2026-12-02 07:50
+
+**Co doszło.** Polecenie użytkownika: szybkość i dokładność mają być atutami (PROTOCOL.md, Aktualizacja v3). Pierwsze pomiary zegarem na nieobciążonej maszynie: (42) czyste czasy kroku; (43) 1 warstwa + tablice + Muon jest jednocześnie dokładniejsza (1,858 vs 2,123) i szybsza od baseline'u — trening 1,6×, wnioskowanie 3–4,5×; (44) trening do jakości baseline'u 12,4 s zamiast 103,9 s (8,4×). Robotyka (38): polityka o jakości tej z 50 epizodów z 5, a nawet 2 epizodów.
+
+**Wzorzec `[INFERRED]`: wąskie gardło szybkości przeniosło się poza pień.** Mnożniki zegarowe (1,6–12,7×) są kilka razy mniejsze od mnożników FLOPs (3,5–98×), bo krok ma stały narzut ~15–17 ms niezależny od pnia (odczyt i gęsta aktualizacja tablic, głowica, strata, narzut wywołań) — model bez żadnej warstwy nadal potrzebuje 17,1 ms na krok. Dalsze odchudzanie pnia nic nie da w czasie; zysk szybkości jest teraz w narzucie na krok, a zysk dokładności — w tym, co zrobić z zaoszczędzonym czasem.
+
+**Operator: Constraint Manipulation — budżetem jest CZAS, nie kroki ani tokeny.** Dotąd porównywałem przy równych tokenach albo do równej jakości. Przy równym czasie treningu szybszy model robi więcej kroków, więc szybkość zamienia się w dokładność. To daje jedną liczbę łączącą oba atuty: jakość przy ustalonym czasie zegarowym.
+
+**Kierunek: DEEPEN pod celem v3.**
+1. Iteracja 45 (LLM): dokładność przy RÓWNYM czasie treningu (103,9 s = 2000 kroków baseline'u): 1 warstwa d = 96 / 64 / 32 i 4 warstwy z tablicami, każda z tyloma krokami, ile mieści się w tym czasie.
+2. Iteracja 46 (robotyka, symulacja): czas do gotowego regulatora — jakość w funkcji liczby kroków uczenia polityki oraz ścieżka „identyfikacja + PD” ze zmierzonym czasem.
+3. Iteracja 40 (pełna epoka) — w toku; po niej bieg na czas do wyższego progu jakości.
+4. Potem: narzut kroku (większy wsad amortyzuje gęstą aktualizację tablic; mniej tablic) — tylko jeśli Iteracja 45 pokaże, że czas jest nadal ograniczeniem.
+Nie CONCLUDE; eskalacja niepotrzebna (pomiary mieszczą się w minutach).
+
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
 ### 2.1 LLM od zera: algorytmika i dane — `llm_algorytmika_dane.md`
