@@ -1724,6 +1724,45 @@ Następne pytanie: kompensacja wprost z regresji (bez obcinania do parametrów f
   reszty — czy odzyskuje stratę na obiekcie B?
 ```
 
+```text
+Iteracja: 48 | Domena: Robotyka (wyłącznie symulacja MuJoCo, SO-ARM100, 6 stawów, moment) | Sprzęt: M1 Max CPU
+  (src/learning/sysid6.py: identify6(com=True); scripts/arm6_sysid.py --com 1)
+Oś przełomu & Mechanizm: dokładność przy złej specyfikacji — klasa modeli rozszerzona o pierwsze momenty (położenia
+  środków mas 6 członów, 18 parametrów więcej; razem 42 + opóźnienie), bo moment grawitacji jest liniowy także w nich.
+Kotwica problemu & Odrzucone ukryte założenie: że nieznany ładunek jest „inną strukturą” (Iteracja 47, obiekt B: +4,1%).
+  Nie jest — to parametry, których klasa modeli nie miała.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): seedy 70–74, 30 zadań testowych
+  [VERIFIED, logs/iter48_sysid6com_{A,B,C}.json; kolumna „Iteracja 47” z logs/iter47_sysid6_{A,B}.json]:
+                                    identyfikacja, 5 ep.    identyfikacja, 10 ep.    Iteracja 47 (bez środków mas)   PD + prawdziwy moment statyczny   PD bez kompensacji
+      A: nominalny                  0,1067                  0,1067                   0,1067                          0,1067                            0,1155
+      B: ładunek ×2,5, +3 cm        0,1092                  0,1092                   0,1137                          0,1092                            0,1246
+      C: sprężystość w 2 stawach    0,1124 (0,1091–0,1215)  0,1113 (0,1099–0,1137)   —                               0,1049                            0,1131
+  Obiekt B: błąd kompensacji spada z 0,021–0,028 do ≤ 0,001; zidentyfikowana skala masy końcówki i przesunięcie środka
+  masy odtwarzają moment grawitacji (pojedyncze wartości pozostają słabo określone).
+  Obiekt C (efekt spoza klasy modeli): 6,1% gorzej od odniesienia i tylko 1,6% lepiej niż PD bez kompensacji;
+  rozrzut między seedami rośnie (do 0,1215 przy 5 epizodach).
+  Koszt: identyfikacja 0,2–0,4 s (25 modeli wariantowych zamiast 7); strojenie w modelu ~3 s; bieg ~45 s na obiekt.
+Artefakty Inżynieryjne & Testy (Full Dev): identify6(com=True), test z nieznanym ładunkiem (błąd kompensacji < 0,005
+  i ≥ 3× mniejszy niż bez środków mas); obiekt ze sprężystością (--spring) i prawdziwy moment statyczny jako odniesienie
+  w scripts/arm6_sysid.py; 61 testów szybkich przechodzi. Incydent: pierwsze uruchomienie trzech biegów jedną pętlą
+  powłoki nie rozdzieliło argumentów (znana pułapka zsh) — biegi nie wystartowały, powtórzone jawnymi poleceniami.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 85edb27 [VERIFIED]. Liniowość dynamiki w masach
+  i pierwszych momentach (parametry bazowe) to wiedza podręcznikowa [INFERRED, bez cytatu].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  X1 (obiekt B, k = 10: J ≤ 1,02 · 0,1092 = 0,1114): 0,1092 → TAK.
+  X2 (obiekt A, k = 10: J ≤ 1,01 · 0,1067 = 0,1078): 0,1067 → TAK.
+  Audyt: (1) obiekt B przestał być testem złej specyfikacji w chwili rozszerzenia klasy — dlatego doszedł obiekt C,
+  i tam metoda prawie traci przewagę: to jest prawdziwa granica podejścia („działa, gdy efekt jest w równaniach”);
+  (2) rozszerzenie zaprojektowane po obejrzeniu porażki na B (kryteria zapisane przed biegiem, ale kierunek poprawki
+  wynikał z danych); (3) 42 parametry z 5 epizodów stoją na karze grzbietowej — pojedyncze wartości nie są fizycznie
+  wiarygodne, wiarygodna jest ich kombinacja w momencie grawitacji; (4) tylko symulacja.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP; granica metody zmierzona na obiekcie C)
+  Z położeniami środków mas nieznany ładunek jest identyfikowany z 5 epizodów bez straty (0,1092 = odniesienie);
+  efekt, którego w równaniach nie ma (sprężystość stawów), kosztuje 6% i zjada prawie cały zysk z kompensacji.
+Następne pytanie: mała sieć albo dodatkowe człony regresji (sprężystość liniowa w q) uczące się RESZTY na obiekcie C —
+  czy „struktura + reszta” odzyskuje stratę bez utraty oszczędności danych?
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
