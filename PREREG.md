@@ -1082,3 +1082,24 @@ Uzupełnienie do Iteracji 59 — audyt mechanizmu, zapisany przed biegami kontro
 - PD: priorytet wyłączany losowo w połowie kroków przez cały trening (lr 0,008, seedy 0–1) — bez żadnej kolejności;
 - PR: odwrotna kolejność — priorytet włączony w krokach 0–700, wyłączony 700–1600, włączany 1600–2000 (lr 0,008, seedy 0–1).
 Reguła interpretacji (z góry): jeśli PD albo PR dorównuje PA (różnica średnich < 0,015), to o zysku decyduje nie KOLEJNOŚĆ („najpierw łatwe tokeny bez podpowiedzi”), tylko samo to, że sieć część treningu radzi sobie bez priorytetu — i tak to zapiszę: zysk potwierdzony, mechanizm „rusztowania” niepotwierdzony. Jeśli oba są wyraźnie gorsze od PA (≥ 0,03), kolejność ma znaczenie.
+
+## Iteracja 60 — LLM — czy zasada „najpierw sam, potem z narzędziem” dotyczy też pamięci podawanej na WEJŚCIU? (enwik8, arena strumieniowa) (2026-12-02, cel v4)
+
+Skąd: Iteracja 59 — priorytet zliczeń na wyjściu działa lepiej, gdy sieć dostaje go po okresie samodzielnej nauki (1,967 wobec 2,048), i liczy się kolejność. W Iteracji 55 pamięć (czytnik posortowanych kontekstów) jest podawana na wejściu od pierwszego kroku. Pytanie: czy opóźnienie pomaga także tam.
+
+Bramka nowości: `CZĘŚCIOWO ZNANE`. Sąsiedzi (Lacuna, 1 zapytanie): Training Language Models with Memory Augmentation (2022), Training Dynamics of Parametric and In-Context Knowledge Utilization (2025), To Memorize or to Retrieve (2026). `NIE ZNALAZŁEM` testu opóźnionego włączenia pamięci wejściowej w treningu od zera.
+
+Mechanizm: `model.reader_scale` — wkład czytnika na wejściu rośnie liniowo od 0 do 1 między ułamkami a i b budżetu czasu (`--reader_ramp a,b`); przy ocenie 1.
+
+Biegi (`scripts/run_iter60.sh`; przepis z Iteracji 55: 1 warstwa + tablice + czytnik strumieniowy, 103,9 s, lr 0,032; na przemian, bo maszyna jest obciążona; miara: pozycje 64–127 w ocenie ścisłej):
+- DT: czytnik od początku, 3 seedy;
+- DL: czytnik włączany między 25% a 45% budżetu, 3 seedy;
+- DL2: czytnik włączany między 10% a 20% budżetu, 1 seed — informacyjnie.
+
+Kryteria:
+- H60: średnia DL ≤ średnia DT − 0,010 i każdy seed DL lepszy od każdego seeda DT → POTWIERDZONE (zasada ogólna); średnia DL ≥ średnia DT − 0,003 → ODRZUCONE (dla pamięci wejściowej opóźnienie nie pomaga); inaczej NIEROZSTRZYGNIĘTE.
+- Warunek pomiaru jak w Iteracji 57: jeśli czas kroku tego samego ramienia różni się między seedami o więcej niż 15%, zapisuję NIEROZSTRZYGNIĘTE z powodu warunków.
+
+Moje przewidywanie zapisane z góry: ODRZUCONE — wagi czytnika startują od zera, więc sieć i tak włącza go stopniowo, a opóźnienie zabiera czytnikowi czas treningu.
+
+Znane ograniczenia przed startem: okno opóźnienia niestrojone; budżet krótki (ok. 600–850 kroków zależnie od obciążenia maszyny); lr nie strojone osobno dla DL.

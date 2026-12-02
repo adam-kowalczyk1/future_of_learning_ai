@@ -38,6 +38,7 @@ ap.add_argument("--lr", type=float, default=2e-3)
 ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--wq", choices=["fp", "ternary", "bin", "binste"], default="fp")
 ap.add_argument("--prior_ramp", default="", help="a,b: waga priorytetu ze zliczeń rośnie liniowo od 0 do 1 między krokami a i b (Iteracja 59)")
+ap.add_argument("--reader_ramp", default="", help="a,b: wkład czytników pamięci rośnie liniowo od 0 do 1 między ułamkami a i b budżetu treningu (Iteracja 60)")
 ap.add_argument("--prior_drop", type=float, default=0.0, help="kontrola: w każdym kroku priorytet wyłączony z tym prawdopodobieństwem (bez kolejności)")
 ap.add_argument("--prior_onoff", default="", help="kontrola odwrotnej kolejności a,b,c: priorytet włączony do kroku a, wyłączony do b, włączany liniowo do c")
 ap.add_argument("--flip_frac", type=float, default=1e-3, help="opt bop/bopc: ułamek bitów przerzucanych na krok (na szczycie harmonogramu)")
@@ -124,7 +125,7 @@ with Profile() as prof:
     if a.prior_onoff:
         _a, _b, _c = (int(v) for v in a.prior_onoff.split(","))
         prior_sched = lambda step: 1.0 if step < _a else min(1.0, max(0.0, (step - _b) / max(_c - _b, 1)))
-    curve = train_lm(m, C, a.steps, a.lr, a.bs, a.eval_every, a.trunk_lr_mult, a.name, lambda s: print(s, flush=True), a.opt, a.muon_lr, a.table_opt, a.table_lr_mult, a.time_budget_s or None, a.flip_frac, a.flip_gamma, prior_sched)
+    curve = train_lm(m, C, a.steps, a.lr, a.bs, a.eval_every, a.trunk_lr_mult, a.name, lambda s: print(s, flush=True), a.opt, a.muon_lr, a.table_opt, a.table_lr_mult, a.time_budget_s or None, a.flip_frac, a.flip_gamma, prior_sched, tuple(float(v) for v in a.reader_ramp.split(",")) if a.reader_ramp else None)
     c, ptq = cost(m), {}
     trunk_unchanged = all(torch.equal(p, trunk0[n]) for n, p in m.named_parameters() if n in trunk0) if trunk0 else None
     if n_learned and a.ng_ptq_bits:

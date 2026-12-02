@@ -106,6 +106,7 @@ class ByteLM(nn.Module):
         s.cnt = []  # tablice zliczeń [wiersze + 1, 256] z src.data.counts.build_counts (dane, nie parametry)
         s.row_grads = None  # lista = tryb optymalizatora wierszowego: forward dopisuje (indeksy, odczytane wiersze)
         s.mix = nn.Linear(c.n_counts, c.n_counts) if c.n_counts else None
+        s.reader_scale = 1.0  # waga wkładu czytników pamięci na wejściu; harmonogram w treningu (Iteracja 60), przy ocenie 1
         s.prior_scale = 1.0  # waga priorytetu ze zliczeń na wyjściu; harmonogram w treningu (Iteracja 59), przy ocenie zawsze 1
         if s.mix is not None:  # start: średnia geometryczna ekspertów n-gramowych, bez zależności od liczności
             nn.init.zeros_(s.mix.weight)
@@ -124,7 +125,7 @@ class ByteLM(nn.Module):
             nb, ln, ok = ng[-2]
             g = ((F.one_hot(ln, s.cfg.sorted2_m + 1).to(h.dtype) @ s.sw2.weight) * ok[..., None]).transpose(-1, -2)
             votes = torch.zeros(*g.shape[:-1], 256, device=g.device, dtype=g.dtype).scatter_add_(-1, nb[:, :, None, :].expand_as(g), g)
-            h = h + ((votes @ s.head.weight) * (s.sa2 * s.cfg.d**0.5)).sum(-2) + s.sl2(ln.max(-1).values)
+            h = h + s.reader_scale * (((votes @ s.head.weight) * (s.sa2 * s.cfg.d**0.5)).sum(-2) + s.sl2(ln.max(-1).values))
         if s.cfg.sorted_k:
             nb, ln, ok = ng[-1]
             # wagi wg długości dopasowania przez one-hot × macierz: wsteczne przejście nn.Embedding przy milionie indeksów
@@ -133,9 +134,9 @@ class ByteLM(nn.Module):
             if s.cfg.sorted_c:  # głosy sąsiadów rozrzucone na 256 bajtów (na kanał), potem jedno mnożenie przez macierz wyjściową
                 g = (gain * ok[..., None]).transpose(-1, -2)  # B×T×C×S
                 votes = torch.zeros(*g.shape[:-1], 256, device=g.device, dtype=g.dtype).scatter_add_(-1, nb[:, :, None, :].expand_as(g), g)
-                h = h + ((votes @ s.head.weight) * (s.sa * s.cfg.d**0.5)).sum(-2) + s.sl(ln.max(-1).values)
+                h = h + s.reader_scale * (((votes @ s.head.weight) * (s.sa * s.cfg.d**0.5)).sum(-2) + s.sl(ln.max(-1).values))
             else:
-                h = h + (gain * s.head.weight[nb] * (ok[..., None] * s.cfg.d**0.5)).sum(-2) + s.sl(ln.max(-1).values)
+                h = h + s.reader_scale * ((gain * s.head.weight[nb] * (ok[..., None] * s.cfg.d**0.5)).sum(-2) + s.sl(ln.max(-1).values))
         for b in s.blocks:
             h = b(h)
         out = s.head(s.nf(h))
