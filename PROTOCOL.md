@@ -85,3 +85,14 @@ Test Zabójczy (Killer Test) & Audyt Red-Team:
 Werdykt: POTWIERDZONE | ODRZUCONE | NIEROZSTRZYGNIĘTE  (Decyzja pętli: KEEP/DISCARD lub PROCEED/CAUTION/ABANDON)
 Następne pytanie:
 ```
+
+
+## Aktualizacja v3 (2026-12-02 ok. 07:00) — szybkość i dokładność jako atuty
+
+Polecenie użytkownika (dosłownie): „szybkość i dokładność też mają być naszymi atutami”.
+
+Jak to stosuję (moja interpretacja, do skorygowania przez użytkownika):
+- **Szybkość = czas zmierzony zegarem** na nieobciążonej maszynie: czas kroku i czas treningu do ustalonej jakości, przepustowość i opóźnienie wnioskowania (tokeny/s, ms na token); w robotyce czas jednego kroku regulatora. FLOPs, tokeny i modelowana energia zostają jako miary pomocnicze — nie zastępują zegara (Iteracje 36, 37: każda z tych miar daje inną liczbę).
+- **Dokładność = jakość lepsza od dostrojonego punktu odniesienia** (val bpb; w robotyce J i błąd końcowy), nie tylko „ta sama jakość taniej”.
+- **Cel: dominacja w obu naraz.** Przepis jest atutem, jeśli jest jednocześnie szybszy (zegar) i dokładniejszy od punktu odniesienia; koszty (pamięć, modelowana energia) podawać obok.
+- Każdy wpis iteracji LLM od Iteracji 43 podaje: zmierzony czas treningu, zmierzoną szybkość wnioskowania i jakość — albo wprost zaznacza, czego nie zmierzono.
