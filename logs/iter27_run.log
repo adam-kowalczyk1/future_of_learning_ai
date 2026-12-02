@@ -1,1 +1,15 @@
 d27_combo400_s0 step 0 tok 0.0M t 0s val_bpb 8.2317
+d27_combo400_s0 step 100 tok 0.8M t 20s val_bpb 2.3913
+d27_combo400_s0 step 200 tok 1.6M t 40s val_bpb 2.1871
+d27_combo400_s0 step 300 tok 2.5M t 59s val_bpb 2.0683
+d27_combo400_s0 step 400 tok 3.3M t 79s val_bpb 2.0214
+d27_combo400_s0 okna nowe (5507): val_bpb 2.1017 | wszystkie 2.0214
+WYNIK {"name": "d27_combo400_s0", "mbytes": 51.342, "steps": 400, "tokens": 3276800, "final_val_bpb": 2.0214, "profile": {"wall_s": 151.8, "peak_rss_gib": 3.77, "mps_driver_gib": 3.39, "within_limit": true}}
+d27_combo400_s1 step 0 tok 0.0M t 0s val_bpb 8.1766
+d27_combo400_s1 step 100 tok 0.8M t 22s val_bpb 2.4151
+d27_combo400_s1 step 200 tok 1.6M t 43s val_bpb 2.1743
+d27_combo400_s1 step 300 tok 2.5M t 64s val_bpb 2.0789
+d27_combo400_s1 step 400 tok 3.3M t 86s val_bpb 2.0265
+d27_combo400_s1 okna nowe (5507): val_bpb 2.1073 | wszystkie 2.0265
+WYNIK {"name": "d27_combo400_s1", "mbytes": 51.342, "steps": 400, "tokens": 3276800, "final_val_bpb": 2.0265, "profile": {"wall_s": 160.3, "peak_rss_gib": 4.02, "mps_driver_gib": 3.39, "within_limit": true}}
+d27_combo400_s2 step 0 tok 0.0M t 0s val_bpb 8.2122

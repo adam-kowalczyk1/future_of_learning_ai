@@ -482,3 +482,25 @@ Kryteria:
 - Raportowane: wynik na oknach nowych; czas ścienny treningu obu stron (bez wczytywania korpusu); FLOPs treningu.
 
 Znane ograniczenia przed startem: baseline nie był strojony pod 400 kroków (porównanie jest „metoda przy 1/5 budżetu vs baseline przy pełnym”, a nie „obie strony przy 1/5”); model 0,5 M parametrów; pamięć +14 MB.
+
+## Iteracja 28 — LLM — ta sama jakość przy ≥ 3× mniejszym koszcie obliczeń na token: mniejszy pień + tablice + Muon (enwik8) (2026-12-02)
+
+Skąd: dotychczasowe zyski (Iteracje 21, 24, 27) są liczone w tokenach albo w bpb przy równych FLOPs. Oś „obliczenia i energia na token” (trening i wnioskowanie) nie ma jeszcze pomiaru. Połączenie Muon + tablice ma 0,30 bpb zapasu względem dostrojonego baseline'u — pytanie, ile pnia można za ten zapas usunąć.
+
+Mechanizm `[HYPOTHESIS]`: tablice przejmują statystyki krótkich kontekstów (≤ 6 bajtów), więc pień potrzebuje mniej warstw / mniejszej szerokości na resztę; koszt tablic to odczyt 4 wierszy na token (pamięć, nie mnożenia).
+
+Punkt odniesienia (Iteracja 21, lr domknięte): fp96, 4 warstwy, AdamW lr 0,016, 2000 kroków: 2,1164 / 2,1268 / 2,1242 (średnia 2,1225); 3,391e6 FLOPs treningu na token, 1,130e6 FLOPs wnioskowania na token.
+
+Ramiona (wszystkie: tablice 4×2^16, Muon lr 0,04 dla bloków, 2000 kroków = 16,4 M tokenów, te same dane; koszt z `cost()`):
+- A: d = 96, 1 warstwa — 9,596e5 FLOPs treningu/token (3,53× mniej).
+- B: d = 48, 4 warstwy — 1,033e6 (3,28× mniej).
+- C: d = 96, 2 warstwy — 1,771e6 (1,92× mniej).
+Strojenie: `scripts/lr_bracket.py` po lr AdamW (tablice, osadzenia, głowica) od 0,032 z podwajaniem do domknięcia; jeśli najlepszy jest punkt startowy, dołożyć 0,016 (i niżej) do domknięcia od dołu; potem 3 seedy. `scripts/run_iter28.sh`.
+
+Kryteria:
+- F1: istnieje ramię o ≥ 3× mniejszych FLOPs treningu na token (A lub B), w którym przy najlepszym lr wszystkie 3 seedy mają val bpb ≤ 2,1268 (najgorszy seed baseline'u) i średnia ≤ 2,1225.
+- Werdykt: POTWIERDZONE, jeśli F1; ODRZUCONE, jeśli tego samego warunku nie spełnia nawet ramię C (1,92×); inaczej NIEROZSTRZYGNIĘTE (zmierzony współczynnik 1,92×).
+- Warunek ważności: optimum lr wewnątrz siatki w ramieniu, na którym opiera się werdykt.
+- Raportowane: okna nowe; FLOPs wnioskowania na token; pamięć (FP16 i tablice 4-bitowe po treningu, `--ng_ptq_bits 4`, wraz z bpb po kwantyzacji); czas kroku (z zaznaczeniem, czy mierzony przy obciążonej maszynie).
+
+Znane ograniczenia przed startem: lr Muona nie jest strojone osobno dla mniejszych pni (działa na niekorzyść metody); pamięć modelu rośnie (tablice 25–51 MB w FP16 wobec 1 MB baseline'u) — to wymiana obliczeń na pamięć, nie zysk na wszystkich osiach; wczesna faza uczenia; FLOPs to nie dżule (brak pomiaru energii).

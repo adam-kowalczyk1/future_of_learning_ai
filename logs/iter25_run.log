@@ -8,3 +8,7 @@ PD+FF-W-MODELU {"seed": 30, "J_pd": [0.1155, 0.015], "J": [0.1123, 0.0136], "K_p
   WM seed 31 po 10 epizodach: J=0.1915 J_konc=0.0635 model_mse=0.0226
   WM seed 31 po 20 epizodach: J=0.1279 J_konc=0.0253 model_mse=0.0193
   WM seed 31 po 30 epizodach: J=0.1172 J_konc=0.0144 model_mse=0.0257
+  WM seed 31 po 40 epizodach: J=0.1144 J_konc=0.0127 model_mse=0.0223
+  WM seed 31 po 50 epizodach: J=0.1181 J_konc=0.018 model_mse=0.0240
+PD+FF-W-MODELU {"seed": 31, "J_pd": [0.1155, 0.015], "J": [0.1128, 0.0149], "K_pd": [2.8, 0.6], "K_pdff": [2.0, 0.4], "krawedz": [false, false], "blad_ff": 0.0259}
+  WM seed 32 po 10 epizodach: J=0.4286 J_konc=0.3435 model_mse=0.0320
