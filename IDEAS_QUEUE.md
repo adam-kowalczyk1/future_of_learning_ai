@@ -1,32 +1,31 @@
 # Kolejka hipotez (min. 5; poniżej 3 → uzupełnić)
 
 Kolejność = priorytet (potencjał falsyfikacji / koszt). Po użyciu przenieść do `findings.md` albo `DEAD_ENDS.md`.
-Ostatnia aktualizacja: 2026-12-02 02:40, po Pętli Zewnętrznej nr 5 (zakończone: 1–28).
+Ostatnia aktualizacja: 2026-12-02 05:25, po Pętli Zewnętrznej nr 6 (zakończone: 1–31, 33–36).
 
-Warunek stały od Iteracji 21: każda strona porównania ma strojenie z optimum wewnątrz siatki; bez tego nie ma `POTWIERDZONE`. Od Iteracji 26: tablice i pień mogą wymagać różnych lr — przy porównaniach z tablicami sprawdzać rozdzielone lr.
+Warunki stałe: (a) każda strona porównania strojona z optimum wewnątrz siatki; (b) tablice i pień mogą wymagać różnych lr; (c) ENERGIA ≠ FLOPs — przy każdym twierdzeniu o koszcie treningu podawać ruch bajtów optymalizatora i energię z `lm_train_uj_per_token`; (d) czasy tylko z nieobciążonej maszyny.
 
 ## W toku / prerejestrowane (kryteria w `PREREG.md`)
-- **Iteracja 29 [LLM]** zysk Muon + tablice w funkcji budżetu (400 / 2000 / 5000 kroków), obie strony strojone.
-- **Iteracja 30 [LLM]** granica: ≥ 10× mniej FLOPs na token przy jakości baseline'u (0 warstw; 1 wąska warstwa).
-- **Iteracja 31 [LLM]** tablice ZLICZEŃ n-gramów (późna fuzja) zamiast tablic uczonych.
 - **Iteracja 32 [LLM]** tablice przy d = 240 z rozdzielonym lr pnia i tablic.
-- **Iteracja 33 [Robotyka, sym.]** identyfikacja strukturalna najmniejszymi kwadratami z ≤ 10 epizodów zamiast sieci-modelu świata.
+- **Iteracja 37 [LLM | kernel]** optymalizator wierszowy (tylko użyte wiersze): jakość ±0,01 bpb przy ≥ 5× mniejszym ruchu bajtów.
+- **Iteracja 38 [Robotyka, sym.]** polityka w zidentyfikowanym symulatorze z 5 i 2 epizodów.
 
 ## Następne
-1. **[LLM | głębokość × budżet]** 1 warstwa + tablice + Muon przy 5000 kroków wobec 4 warstw z Iteracji 29: czy płytki model traci, gdy trening się wydłuża? Warunek obalenia tezy „płytki wystarcza”: strata względem 4 warstw rośnie z 0,04 (2000 kroków) do > 0,08 bpb.
-2. **[LLM | zliczenia + reszta przepisu]** Jeśli Iteracja 31 potwierdzona: zliczenia + Muon + mały pień przy 400 krokach — ile kroków gradientu potrzeba do jakości baseline'u, gdy statystyki krótkich kontekstów są dane z góry? Rozliczenie: dane (zliczenia czytają cały korpus) osobno od obliczeń.
-3. **[LLM | zliczenia: więcej wierszy w formacie top-k]** Zliczenia nie mają stanu optymalizatora, więc 2^20 wierszy w formacie top-8 kosztuje ~28 MB na rząd; czy rzadsze kolizje przy rzędach 4 i 6 dają zysk? Literatura: 2 bity + 4× więcej wierszy = 122–126% zysku `[REPORTED]`.
-4. **[LLM | czyste pomiary czasu]** Czas kroku 4 wariantów (baseline, tablice, Muon, połączenie) i wariantów z 1 warstwą na NIEOBCIĄŻONEJ maszynie; dopiero potem rzadkie aktualizacje tablic jako kernel (tylko dotknięte wiersze), jeśli tablice są zmierzonym wąskim gardłem.
-5. **[LLM | ternarne po strojeniu]** Powtórka Iteracji 1 (wagi ternarne przy równych bitach) z lr domkniętym po obu stronach i Muonem.
-6. **[Robotyka | identyfikacja + reszta]** Jeśli Iteracja 33 potwierdzona tylko dla dokładnej specyfikacji: model strukturalny z LS + mała sieć ucząca się RESZTY (strefa martwa, Stribeck) z tych samych epizodów; kryterium: dorównać polityce z 50 epizodów przy ≤ 10.
-7. **[Robotyka | adaptacja po zmianie ładunku]** Ile epizodów do odzyskania jakości po podwojeniu masy końcówki: ponowna identyfikacja LS vs dotrenowanie sieci-modelu vs PID z całkowaniem bez strojenia.
-8. **[Wspólna | pamięć treningu]** Backprop blokowy (lokalne straty co K bloków): szczyt pamięci aktywacji vs bpb; sens dopiero przy d ≥ 240, ctx ≥ 512.
-9. **[LLM | Amdahl uwagi]** Pamięć stałego rozmiaru z regułą delta zamiast uwagi. Źródło: https://lacuna.tiptreesystems.com/hypothesis/bounded-delta-rule-memory-without-tanh-bbbbdd84853f357f
-10. **[Robotyka | zero treningu wag]** Polityka przez wyszukiwanie najbliższych demonstracji + reguły korekty. Źródło: https://lacuna.tiptreesystems.com/hypothesis/correction-rules-for-cheap-robot-arms-learned-by-comparing-against-remembered-064738a9ab5dea0b
+1. **[LLM | czyste pomiary czasu — na NIEOBCIĄŻONEJ maszynie]** Czas kroku: baseline, tablice gęsto, tablice wierszowo (MPS), Muon, połączenie, 1 warstwa. Mikrobenchmark przy obciążeniu: krok optymalizatora wierszowego 53–110 ms wobec 12 ms gęstego — mniej bajtów, więcej czasu. Bez tego pomiaru żadne twierdzenie o czasie ściennym nie jest ważne.
+2. **[LLM | pełna epoka]** 95 M tokenów (11 600 kroków): baseline vs 4 warstwy + tablice + Muon vs 1 warstwa + tablice + Muon, lr z 3 punktów. Sprawdza trend zysk ~ tokeny^-0,40 (prognoza ~0,15 bpb) i czy płytki model nadal trzyma stratę 0,04. Biegi po 13–18 min — jako jawny długi test, sekwencyjnie.
+3. **[LLM | kernel po stronie hosta]** Jeśli Iteracja 37 przejdzie K1, a czas kroku na MPS zostanie gorszy: tablice, momenty i aktualizacja w pamięci hosta (CPU), do GPU idą tylko odczytane wiersze (jak w COUNT). Kryterium: czas kroku ≤ gęstej aktualizacji przy tym samym bpb.
+4. **[LLM | rozmiar stanu optymalizatora]** Momenty tablic to 2/3 pamięci treningu tablic. Wariant bez pierwszego momentu (β1 = 0) albo ze współdzielonym drugim momentem na wiersz (1 liczba na wiersz zamiast d): ruch 28 → 12–16 B na parametr. Kryterium: bpb ±0,01.
+5. **[LLM | granica przy dłuższym budżecie]** 1 warstwa d = 32 i 0 warstw przy 5000 kroków: czy ramiona o ~20× mniejszych FLOPs nadal biją baseline przy 41 M tokenów (baseline 1,950)?
+6. **[LLM | ternarne po strojeniu]** Powtórka Iteracji 1 (wagi ternarne przy równych bitach) z lr domkniętym i Muonem — pień ternarny + tablice 4-bitowe = model w całości niskobitowy.
+7. **[Robotyka | 6 stawów]** Identyfikacja LS dla SO-ARM100 (moment): regresor grawitacji i bezwładności z kinematyki modelu MuJoCo (liniowy w masach i momentach statycznych), PD + kompensacja strojone w zidentyfikowanym modelu; odniesienia z Iteracji 25 (0,1132 / 0,1066). Tylko symulacja.
+8. **[Robotyka | identyfikacja + reszta]** Model strukturalny + mała sieć ucząca się reszty (strefa martwa, Stribeck) na obiekcie serwa: czy schodzi poniżej 0,1090 z tych samych 10 epizodów?
+9. **[Robotyka | adaptacja po zmianie ładunku]** Ile epizodów do odzyskania jakości po podwojeniu masy końcówki: ponowna identyfikacja LS (2 epizody?) vs dotrenowanie sieci-modelu vs PID z całkowaniem.
+10. **[LLM | zliczenia, wczesna fuzja]** Warunek powrotu po Iteracji 31; niski priorytet (koszt +18% FLOPs, 268 MB danych, spodziewany wynik ≤ tablic uczonych).
+11. **[Wspólna | pamięć treningu]** Backprop blokowy; sens dopiero przy d ≥ 240, ctx ≥ 512.
 
 ## Zasady
 - Pełny przegląd literatury (deep-research, kilka wątków) tylko w Pętli Zewnętrznej albo gdy kolejka spadnie poniżej 3 pozycji.
 - Każdy wynik LLM podawać też na oknach „nowych” (bez dosłownych powtórzeń 32 B z treningu).
 - Kluczowe twierdzenia: ≥ 3 seedy; kryteria commitowane jako `research(protocol): ...` przed pomiarem.
-- Czasy kroków podawać tylko z biegów na nieobciążonej maszynie; inaczej oznaczyć jako zanieczyszczone.
 - Testy z założoną strukturą (zliczenia, identyfikacja) zawsze mają warunek na danych spoza założonej klasy.
+- Skrypty z długą pętlą: zapis wyniku pośredniego po każdym seedzie albo próba końcówki skryptu przed długim biegiem (lekcja z Iteracji 34).
