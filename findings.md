@@ -1737,11 +1737,13 @@ Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): seedy 70–74, 3
       A: nominalny                  0,1067                  0,1067                   0,1067                          0,1067                            0,1155
       B: ładunek ×2,5, +3 cm        0,1092                  0,1092                   0,1137                          0,1092                            0,1246
       C: sprężystość w 2 stawach    0,1124 (0,1091–0,1215)  0,1113 (0,1099–0,1137)   —                               0,1049                            0,1131
-  Obiekt B: błąd kompensacji spada z 0,021–0,028 do ≤ 0,001; zidentyfikowana skala masy końcówki i przesunięcie środka
-  masy odtwarzają moment grawitacji (pojedyncze wartości pozostają słabo określone).
+  Obiekt B: błąd kompensacji spada z 0,021–0,028 do ≤ 0,001 przy 10 epizodach (≤ 0,003 przy 5); zidentyfikowane
+  dla końcówki: skala masy 2,77 (prawdziwa 2,5) i przesunięcie środka masy +2,45 cm w osi x (prawdziwe +3 cm) —
+  pojedyncze wartości są przybliżone, ich kombinacja w momencie grawitacji dokładna.
   Obiekt C (efekt spoza klasy modeli): 6,1% gorzej od odniesienia i tylko 1,6% lepiej niż PD bez kompensacji;
   rozrzut między seedami rośnie (do 0,1215 przy 5 epizodach).
-  Koszt: identyfikacja 0,2–0,4 s (25 modeli wariantowych zamiast 7); strojenie w modelu ~3 s; bieg ~45 s na obiekt.
+  Koszt: identyfikacja 0,19–0,47 s (25 modeli wariantowych zamiast 7); strojenie w modelu 2,2–3,9 s; bieg 45–53 s na obiekt.
+  Obiekt C: błąd kompensacji 0,017–0,062 (5 epizodów) i 0,020–0,034 (10 epizodów); błąd końcowy 0,009–0,014 wobec 0,003 odniesienia.
 Artefakty Inżynieryjne & Testy (Full Dev): identify6(com=True), test z nieznanym ładunkiem (błąd kompensacji < 0,005
   i ≥ 3× mniejszy niż bez środków mas); obiekt ze sprężystością (--spring) i prawdziwy moment statyczny jako odniesienie
   w scripts/arm6_sysid.py; 61 testów szybkich przechodzi. Incydent: pierwsze uruchomienie trzech biegów jedną pętlą
