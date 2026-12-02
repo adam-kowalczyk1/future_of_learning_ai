@@ -585,3 +585,21 @@ Kryteria (te same co w Iteracji 26):
 - Raportowane: okna nowe; stosunek zysku do d = 96 (0,2166); profil pamięci.
 
 Znane ograniczenia przed startem: powtórka zaprojektowana po obejrzeniu wyniku Iteracji 26 (ryzyko dopasowania testu do oczekiwań — dlatego kryteria i punkt odniesienia zostają bez zmian, a zmienia się tylko rozdzielenie lr); wczesna faza uczenia; AdamW (bez Muona).
+
+## Iteracja 33 — Robotyka (wyłącznie symulacja) — identyfikacja strukturalna najmniejszymi kwadratami z ≤ 10 epizodów zamiast sieci-modelu świata z 50 (2026-12-02)
+
+Skąd: Pętla Zewnętrzna nr 5 (bisocjacja z tablicami zliczeń). W Iteracjach 23 i 25 cała wartość nauczonego modelu świata zmieściła się w kompensacji grawitacji + strojeniu PD w modelu. Równania ruchu ramienia są liniowe w 8 parametrach (bezwładności, grawitacja, tarcie), więc te same dwie rzeczy można dostać z identyfikacji w postaci zamkniętej.
+
+Mechanizm (`src/learning/sysid.py`): z k epizodów eksploracji (ten sam rozkład co runda 0 modelu świata: PD o losowych wzmocnieniach + szum akcji) rozwiązuję jeden układ najmniejszych kwadratów na 8 parametrów; opóźnienie aktuacji wybierane po najmniejszej reszcie (0–10 kroków); równanie uśredniane po oknach 5 kroków zamiast różniczkowania zaszumionej prędkości. Ze zidentyfikowanych parametrów buduję symulator, stroję w nim PD siatką domkniętą (ta sama siatka co w audycie Iteracji 22) i dodaję kompensację grawitacji ze zidentyfikowanego modelu. Żadnego epizodu na obiekcie poza k eksploracyjnymi.
+
+Biegi (`scripts/arm_sysid.py`, świeże seedy 40–44, k ∈ {2, 5, 10}): obiekt nominalny (`--servo 0`, dokładnie w założonej klasie modeli) i obiekt z nieidealnościami serwa (`--servo 1`: strefa martwa momentu, tarcie Stribecka, enkoder 12-bit, prędkość z różnic — klasa modeli ŹLE wyspecyfikowana).
+
+Odniesienia: nominalny — PD + kompensacja z prawdziwego modelu strojony siatką na obiekcie 0,1037, polityka z modelu świata z 50 epizodów ~0,102, PD + kompensacja z nauczonej sieci 0,1082 (Iteracje 22, 23). Serwo — odniesienie „PD + prawdziwa grawitacja, siatka na obiekcie” liczone w tym samym biegu (J_ref_serwo); polityka z modelu świata z 50 epizodów 0,1112–0,1137 (Iteracja 9).
+
+Kryteria (średnia z 5 seedów przy k = 10):
+- R1 (nominalny): J ≤ 1,05 · 0,1037 = 0,1089.
+- R2 (serwo, zła specyfikacja): J ≤ 1,05 · J_ref_serwo.
+- Werdykt: POTWIERDZONE, jeśli R1 i R2; ODRZUCONE, jeśli R1 niespełnione (metoda zawodzi nawet we własnej klasie modeli); inaczej NIEROZSTRZYGNIĘTE (działa tylko przy dokładnej specyfikacji).
+- Raportowane: J dla k = 2 i 5; porównanie z polityką z modelu świata (50 epizodów) na obu obiektach; błędy parametrów i zidentyfikowane opóźnienie; czas rozwiązania LS wobec czasu uczenia modelu świata; czy optimum siatki leży na krawędzi.
+
+Znane ograniczenia przed startem: obiekt nominalny jest dokładnie w założonej klasie modeli („zbrodnia odwrotna”) — dlatego R1 sam nie wystarcza do potwierdzenia; metoda zakłada znajomość struktury równań (ramię płaskie, 2 stawy), kroku sterowania, limitu momentu i poziomu szumu czujników; tylko symulacja, tylko 2 stawy; nic nie jest uruchamiane na fizycznym sprzęcie.

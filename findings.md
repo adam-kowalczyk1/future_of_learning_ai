@@ -1085,6 +1085,28 @@ Następne pytanie: ile wynosi zysk przy d = 240, gdy tablice mają własne lr? �
 
 **Kierunek: DEEPEN przepisu łączonego dla LLM, z uczciwymi punktami odniesienia.** Kolejność: (27) bezpośredni test „5× mniej tokenów”; (26) czy zysk tablic zostaje przy modelu 6× większym po strojeniu; potem dłuższy trening po strojeniu i tablice 4-bitowe przy nowych lr. Dopiero po tych trzech wynikach wraca pytanie o eskalację. Robotyka: (25) regulator pośredni przy 6 stawach; potem oś jest wyczerpana w tej klasie zadań. Nie CONCLUDE.
 
+## 1f. Pętla Zewnętrzna nr 5 (po Iteracjach 25–28 i przeglądzie literatury 2026) — 2026-12-02 02:35
+
+**Co doszło od Pętli nr 4**
+
+| Iteracja | Wynik | Werdykt |
+|---|---|---|
+| 27 | Muon + tablice po 5× krótszym treningu: 2,029 wobec 2,123 baseline'u po pełnym | POTWIERDZONE |
+| 28 | 1 warstwa + tablice + Muon: 1,858 przy 3,5× mniejszych FLOPs na token (równe tokeny) | POTWIERDZONE |
+| 26 | d = 240, wspólne lr: tablice dają 0,017 bpb (test obciążony rozjazdem optimów lr) | ODRZUCONE w tej postaci |
+| 25 | 6 stawów: PD + nauczony wektor momentów 0,1132 ≈ sieć-polityka 0,1137 | NIEROZSTRZYGNIĘTE |
+| literatura | tablice n-gramów znane i wdrożone w dużej skali; zysk ~1,5–1,9× obliczeń; zliczanie offline jako dodatek do sieci | `[REPORTED]` (sekcja 2.6) |
+
+**Wzorzec `[INFERRED]`.** Wszystkie potwierdzone zyski mają tę samą budowę: część wiedzy, którą baseline wydobywa tysiącami kroków gradientu, da się dostarczyć taniej. Tablice n-gramów skracają drogę do statystyk krótkich kontekstów; w robotyce cała wartość nauczonego modelu świata zmieściła się w jednym wektorze momentów na cel (Iteracje 23, 25). W obu domenach kosztowna, ogólna maszyneria (głęboki pień, sieć-polityka) uczyła się rzeczy o znanej, prostej strukturze. Zyski są duże tam, gdzie baseline jest daleko od zbieżności (mały model, krótki trening), i według literatury maleją do ~1,5–1,9× w dużej skali.
+
+**Operator: Structural Bisociation (LLM ↔ robotyka).** Wspólna zasada: *czego da się nauczyć jednym przebiegiem w postaci zamkniętej, tego nie uczyć gradientem; sieć uczy się tylko reszty.*
+- LLM: tablice ZLICZEŃ n-gramów (jeden przebieg po danych) jako prior logitów, sieć uczy się reszty → Iteracja 31 (w kolejce). To powrót do osi z Iteracji 3–4 w roli wskazanej tam jako warunek powrotu („jako składnik, nie zamiennik”).
+- Robotyka: równania ruchu ramienia są LINIOWE w parametrach (bezwładności, grawitacja, tarcie) — identyfikacja najmniejszymi kwadratami z kilku epizodów zamiast sieci-modelu świata z 50 epizodów; regulator strojony w zidentyfikowanym modelu → Iteracja 33.
+
+**Kierunek: DEEPEN (LLM) + BROADEN (robotyka przez bisocjację).** LLM: dokończyć 29 (zysk w funkcji budżetu), 30 (granica FLOPs), 31 (zliczanie), 32 (d = 240 z rozdzielonym lr); potem połączenie zliczeń z Muonem i małym pniem oraz test głębokość × budżet. Eskalacja: nie teraz — pytanie o skalę tablic ma odpowiedź w literaturze, a lokalnie wciąż są nierozstrzygnięte pytania tanie do zmierzenia. Nie CONCLUDE.
+
+**Ryzyko, które trzeba trzymać w polu widzenia.** Im więcej struktury zakładam z góry (rzędy n-gramów, postać równań ruchu), tym większe ryzyko „zbrodni odwrotnej”: test na danych z dokładnie tej klasy modeli, którą założyłem. Dlatego Iteracja 33 ma warunek na obiekcie źle wyspecyfikowanym (nieidealności serwa), a Iteracja 31 raportuje okna nowe.
+
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
 ### 2.1 LLM od zera: algorytmika i dane — `llm_algorytmika_dane.md`
