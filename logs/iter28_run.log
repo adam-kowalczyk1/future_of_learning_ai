@@ -6,3 +6,4 @@ f28_d96L1_lr0.064_s2: val_bpb 1.8629
 WYNIK {"tag": "f28_d96L1", "param": "lr", "points_seed0": {"0.032": 1.8569, "0.064": 1.8558, "0.128": 1.8643}, "best": 0.064, "bracketed": true, "best_seeds": [1.8558, 1.8553, 1.8629], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--opt", "muon", "--muon_lr", "0.04", "--ngram_orders", "2,3,4,6", "--ng_ptq_bits", "4", "--layers", "1"]}
 f28_d48L4_lr0.032_s0: val_bpb 1.8848
 f28_d48L4_lr0.064_s0: val_bpb 1.8717
+f28_d48L4_lr0.128_s0: val_bpb 1.8806
