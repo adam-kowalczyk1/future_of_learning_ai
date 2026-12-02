@@ -9,12 +9,13 @@ import torch.nn.functional as F
 from src.data.corpus import Corpus, windows
 from src.eval.lm_eval import val_bpb
 from src.kernels.sparse_rows import LazyRowAdam
+from src.learning.bop import BitFlip
 from src.learning.muon import Muon
 from src.models.lm import ByteLM, cost
 
 
 def train_lm(model: ByteLM, corpus: Corpus, steps=2000, lr=2e-3, bs=64, eval_every=250, trunk_lr_mult=1.0, name="", log=print, opt_name="adamw", muon_lr=0.02,
-             table_opt="dense", table_lr_mult=1.0, time_budget_s=None):
+             table_opt="dense", table_lr_mult=1.0, time_budget_s=None, flip_frac=1e-3, flip_gamma=0.1):
     """table_opt="rows": tablice n-gramów aktualizuje LazyRowAdam (tylko użyte wiersze) zamiast gęstego AdamW.
     table_lr_mult: mnożnik lr samych tablic (domyślnie 1 = to samo lr co pozostałe parametry AdamW).
     time_budget_s: budżetem jest CZAS treningu (suma czasów kroków z synchronizacją, bez ewaluacji) — trening kończy się,
@@ -37,6 +38,13 @@ def train_lm(model: ByteLM, corpus: Corpus, steps=2000, lr=2e-3, bs=64, eval_eve
         opts = [torch.optim.AdamW(groups, lr=lr, betas=(0.9, 0.95), weight_decay=0.0), Muon(hidden, lr=muon_lr)]
         for gp in opts[1].param_groups:
             gp["mult"], gp["base"] = trunk_lr_mult, muon_lr
+    binopt = None
+    if opt_name in ("bop", "bopc"):  # macierze bloków to bity bez wag ukrytych; reszta parametrów zostaje przy AdamW
+        hidden = [p for n, p in model.named_parameters() if n.startswith("blocks.") and p.ndim == 2]
+        rest = [p for p in trunk if all(p is not h for h in hidden)]
+        opts = [torch.optim.AdamW([{"params": rest, "mult": trunk_lr_mult}, *ng_group], lr=lr, betas=(0.9, 0.95), weight_decay=0.0)]
+        binopt = BitFlip(hidden, flip_gamma)
+        model.bitflip = binopt
     flops_tok = cost(model)["flops_train_tok"]
     t_train, step, curve = 0.0, 0, []
     while True:
@@ -67,6 +75,18 @@ def train_lm(model: ByteLM, corpus: Corpus, steps=2000, lr=2e-3, bs=64, eval_eve
         for o in opts:
             o.zero_grad(set_to_none=True)
         loss.backward()
+        if binopt is not None:
+            def again():  # ten sam wsad, wagi z przerzuconymi kandydatami; gradienty parametrów FP zostają z pierwszego przejścia
+                keep = [(p, p.grad.clone()) for o in opts for g_ in o.param_groups for p in g_["params"] if p.grad is not None]
+                for p in binopt.params:
+                    p.grad = None
+                l2 = F.cross_entropy(model(x, ng).view(-1, 256), y.reshape(-1))
+                l2.backward()
+                for p, g_ in keep:
+                    p.grad = g_
+                return l2
+
+            binopt.step(flip_frac * cur / lr, loss, again if opt_name == "bopc" else None)
         for o in opts:
             o.step()
         if row_opt is not None:

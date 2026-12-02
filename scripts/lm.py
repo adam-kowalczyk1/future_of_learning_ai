@@ -36,7 +36,9 @@ ap.add_argument("--eval_every", type=int, default=250)
 ap.add_argument("--timeout_s", type=int, default=900, help="twardy limit czasu ściennego; przekroczenie zabija proces")
 ap.add_argument("--lr", type=float, default=2e-3)
 ap.add_argument("--seed", type=int, default=0)
-ap.add_argument("--wq", choices=["fp", "ternary"], default="fp")
+ap.add_argument("--wq", choices=["fp", "ternary", "bin", "binste"], default="fp")
+ap.add_argument("--flip_frac", type=float, default=1e-3, help="opt bop/bopc: ułamek bitów przerzucanych na krok (na szczycie harmonogramu)")
+ap.add_argument("--flip_gamma", type=float, default=0.1, help="opt bop/bopc: współczynnik średniej kroczącej gradientu")
 ap.add_argument("--aq", type=int, default=0)
 ap.add_argument("--ngram_orders", default="", help="np. 2,3,4,6")
 ap.add_argument("--ngram_rows_log2", type=int, default=16)
@@ -51,7 +53,7 @@ ap.add_argument("--save", default="")
 ap.add_argument("--trunk_lr_mult", type=float, default=1.0)
 ap.add_argument("--reset_tables", type=int, default=0, help="1 = po wczytaniu wag wyzeruj tablice n-gramów (świeża strona pamięci dla nowej domeny)")
 ap.add_argument("--novel", type=int, default=1, help="1 = podaj też val bpb na oknach bez dosłownych powtórzeń z treningu")
-ap.add_argument("--opt", choices=["adamw", "muon"], default="adamw")
+ap.add_argument("--opt", choices=["adamw", "muon", "bop", "bopc"], default="adamw", help="bop = przerzucanie bitów bez wag ukrytych (wymaga --wq bin); bopc = z poprawką krzywizną")
 ap.add_argument("--muon_lr", type=float, default=0.02)
 ap.add_argument("--table_opt", choices=["dense", "rows"], default="dense", help="rows = tablice n-gramów aktualizuje optymalizator wierszowy (tylko użyte wiersze)")
 ap.add_argument("--table_lr_mult", type=float, default=1.0, help="mnożnik lr samych tablic n-gramów")
@@ -112,7 +114,7 @@ with Profile() as prof:
                 torch.nn.init.zeros_(e.weight)
     trunk0 = {n: p.detach().clone() for n, p in m.named_parameters() if not n.startswith("ng.")} if a.trunk_lr_mult == 0 else None
     also = {"start": round(val_bpb(m, C2), 4)} if C2 else {}
-    curve = train_lm(m, C, a.steps, a.lr, a.bs, a.eval_every, a.trunk_lr_mult, a.name, lambda s: print(s, flush=True), a.opt, a.muon_lr, a.table_opt, a.table_lr_mult, a.time_budget_s or None)
+    curve = train_lm(m, C, a.steps, a.lr, a.bs, a.eval_every, a.trunk_lr_mult, a.name, lambda s: print(s, flush=True), a.opt, a.muon_lr, a.table_opt, a.table_lr_mult, a.time_budget_s or None, a.flip_frac, a.flip_gamma)
     c, ptq = cost(m), {}
     trunk_unchanged = all(torch.equal(p, trunk0[n]) for n, p in m.named_parameters() if n in trunk0) if trunk0 else None
     if n_learned and a.ng_ptq_bits:
@@ -172,7 +174,12 @@ with Profile() as prof:
         m.train()
     print(f"{a.name} val bpb wg pozycji w oknie {by_pos} | magazyn zamrożony {by_pos_static} | tylko przeszłość (512 kandydatów) {by_pos_exact} | próbka treningowa {train_bpb}", flush=True)
 
-out = {"name": a.name, "by_pos": by_pos, "by_pos_static": by_pos_static, "by_pos_exact": by_pos_exact, "train_bpb_sample": train_bpb, "cfg": vars(a), "model": asdict(cfg), **c, "ptq": ptq, "count_topk": topk, "count_build_s": count_build_s, "sort_s": sort_s, "table_bytes_per_step": getattr(m, "table_bytes_per_step", n_learned * (C.rows + 1) * a.d * 28), "also": also, "by_novelty": by_novelty, "trunk_unchanged": trunk_unchanged, "steps": curve[-1]["step"], "tokens": curve[-1]["tokens"],
+bf = getattr(m, "bitflip", None)
+flip = None
+if bf is not None:
+    nbits = sum(p.numel() for p in bf.params)
+    flip = {"flips_per_step_frac": round(bf.flips / max(curve[-1]["step"], 1) / nbits, 6), "n_bits": nbits, "pred": bf.log}
+out = {"name": a.name, "bitflip": flip, "by_pos": by_pos, "by_pos_static": by_pos_static, "by_pos_exact": by_pos_exact, "train_bpb_sample": train_bpb, "cfg": vars(a), "model": asdict(cfg), **c, "ptq": ptq, "count_topk": topk, "count_build_s": count_build_s, "sort_s": sort_s, "table_bytes_per_step": getattr(m, "table_bytes_per_step", n_learned * (C.rows + 1) * a.d * 28), "also": also, "by_novelty": by_novelty, "trunk_unchanged": trunk_unchanged, "steps": curve[-1]["step"], "tokens": curve[-1]["tokens"],
        "final_val_bpb": curve[-1]["val_bpb"], "curve": curve, "profile": prof.report()}
 json.dump(out, open(f"logs/{a.name}.json", "w"))
 print("WYNIK", json.dumps({k: out[k] for k in ("name", "mbytes", "steps", "tokens", "final_val_bpb", "profile")}), flush=True)

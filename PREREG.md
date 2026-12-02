@@ -1030,3 +1030,29 @@ Uzupełnienie do Iteracji 57 przed powtórnym pomiarem (2026-12-02 18:35):
 - Maszyna jest teraz obciążona przez inne procesy (bieg odniesienia 15 s: 107 kroków wobec 126 o 17:10), więc odniesienie DT z 17:30 nie jest już porównywalne. Zmiana: DT mierzę ponownie, NA PRZEMIAN z ramionami (kolejność: DT, DT+K, DT+H, DT+R dla seeda 0, potem DT, DT+K dla seedów 1 i 2).
 - Kryteria bez zmiany progów zysku, ale względem DT z tego samego przebiegu: H57 POTWIERDZONE, gdy średnia DT+K ≤ średnia DT − 0,010 i każdy seed DT+K lepszy od każdego seeda DT; ODRZUCONE, gdy zysk < 0,003; inaczej NIEROZSTRZYGNIĘTE. Reguła interpretacji (klasy losowe) bez zmian, na seedzie 0.
 - Raportuję kroki i czas kroku każdego biegu; jeśli czas kroku tego samego ramienia różni się między seedami o więcej niż 15%, zapisuję wynik jako NIEROZSTRZYGNIĘTE z powodu warunków pomiaru.
+
+## Iteracja 58 — LLM / energia — wagi jednobitowe BEZ wag ukrytych: czy poprawka krzywizną naprawia przerzucanie bitów? (enwik8, metryka okien) (2026-12-02, cel v4)
+
+Skąd: Iteracja 36 — w modelu analitycznym energię treningu zdominował ruch pamięci optymalizatora (28 B na parametr na krok). Trening wag jednobitowych bez ukrytej kopii pełnej precyzji trzyma na wagę jeden bit i jedną średnią gradientu. Hipoteza z bazy Alien (def3488f45a89eab, nietestowana): klasyczne przerzucanie bitów (Bop) ocenia każdy bit osobno, choć przerzucane naraz bity na siebie oddziałują; jedno dodatkowe przejście gradientu w sieci z przerzuconymi kandydatami mierzy to oddziaływanie i pozwala cofnąć szkodliwe przerzucenia.
+
+Bramka nowości: `CZĘŚCIOWO ZNANE`. Znane: Bop (2019), Bop2ndOrder (bufor wariancji), trening binarnych modeli językowych na kilku bitach stanu (Error Diffusion Replaces Latent Weights, arXiv 2610.34566, X 2026), BitNet i trening ternarny z wagami ukrytymi. `NIE ZNALAZŁEM`: filtra przerzuceń opartego na różnicy gradientów w dwóch poprawnych sieciach binarnych (model kwadratowy na hipersześcianie).
+
+Mechanizm (`src/learning/bop.py`): macierze bloków Transformera to bity ±1 ze stałą skalą; reszta parametrów (osadzenia, normy, głowica) pełnej precyzji z AdamW. Kandydaci: w każdym tensorze ułamek `frac` bitów o największym zgodnym |m| (m — średnia krocząca gradientu, γ = 0,1); `frac` idzie tym samym harmonogramem co lr. Wariant z poprawką: a_i = d_i·m_i + ½·d_i·(g'_i − g_i), zostają przerzucenia z a_i < 0 (bez adaptacyjnej kary — uproszczenie względem hipotezy).
+
+Biegi (`scripts/run_iter58.sh`; 4 warstwy d = 96, wsad 64, 103,9 s czasu treningu — poprawka kosztuje drugie przejście, więc robi mniej kroków; metryka zamrożona: okna 128):
+- FP: punkt odniesienia pełnej precyzji (lr 0,008), 1 seed (Iteracja 52: 2,1129);
+- STE: bity przez wagi ukryte + AdamW (lr strojone od 0,004 z domknięciem), 3 seedy — górne odniesienie dla bitów;
+- BOP: przerzucanie bez wag ukrytych, `frac` strojone od 0,003 podwajaniem, 3 seedy;
+- BOPC: z poprawką krzywizną, `frac` strojone od 0,006 podwajaniem, 3 seedy.
+
+Kryteria:
+- H58a (poprawka pomaga przy równym czasie): średnia BOPC ≤ średnia BOP − 0,02 i pełna separacja seedów → POTWIERDZONE; średnia BOPC ≥ średnia BOP − 0,005 → ODRZUCONE; inaczej NIEROZSTRZYGNIĘTE.
+- H58b (trening bez wag ukrytych jest użyteczny): lepszy z BOP / BOPC ≤ średnia STE + 0,05 → POTWIERDZONE; > średnia STE + 0,15 → ODRZUCONE; inaczej NIEROZSTRZYGNIĘTE.
+- D1 (diagnostyka mechanizmu, na najlepszym biegu BOPC): korelacja między rzeczywistą zmianą straty po przerzuceniu kandydatów a przewidywaniem kwadratowym jest wyższa od korelacji z przewidywaniem liniowym o ≥ 0,10.
+- Werdykt iteracji = H58a.
+
+Raportowane: stan optymalizatora na wagę jednobitową (STE: 32 bity wagi ukrytej + 64 bity momentów; BOP/BOPC: 32 bity średniej gradientu), ułamek bitów przerzucanych na krok, kroki w budżecie, energia z modelu analitycznego `[INFERRED]`.
+
+Dane pilotażowe widziane przed zapisem kryteriów (biegi 20 s, 1 seed): FP 3,08; STE 3,59; BOP 4,14 / 4,01 (frac 0,001 / 0,01); BOPC 4,20 / 3,95 (frac 0,002 / 0,02); korelacja z rzeczywistą zmianą straty: liniowa −0,19 / 0,15, kwadratowa 0,47 / 0,41.
+
+Znane ograniczenia przed startem: uproszczona wersja hipotezy (bez adaptacyjnej kary, bez drugiego przejścia poprawiającego); γ nie strojone; sieci binarne bez wag ukrytych mogą w ogóle nie dogonić STE przy tym budżecie; jeden korpus, mały model.

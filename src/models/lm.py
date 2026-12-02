@@ -17,7 +17,7 @@ class LMConfig:
     layers: int = 4
     heads: int = 4
     ctx: int = 128
-    wq: str = "fp"  # "fp" albo "ternary"
+    wq: str = "fp"  # "fp" | "ternary" | "bin" (bity ±1 bez wag ukrytych, optymalizator BitFlip) | "binste" (bity przez STE z wag ukrytych)
     aq: int = 0  # bity aktywacji na wejściu warstw liniowych; 0 = FP
     n_tables: int = 0  # liczba tablic n-gramów (po jednej na rząd)
     table_rows: int = 0  # wierszy na tablicę (+1 wiersz „brak kontekstu”)
@@ -46,6 +46,9 @@ class QLinear(nn.Linear):
         super().__init__(i, o, bias=False)
         s.wq, s.aq = wq, aq
         s.norm = RMSNorm(i) if (wq != "fp" or aq) else nn.Identity()
+        s.sc = i**-0.5  # stała skala wag jednobitowych
+        if wq == "bin":  # same znaki; zero nie występuje
+            s.weight.data = torch.where(s.weight.data >= 0, 1.0, -1.0)
 
     def forward(s, x):
         w = s.weight
@@ -54,6 +57,10 @@ class QLinear(nn.Linear):
             q = 2 ** (s.aq - 1) - 1
             sc = q / x.abs().amax(-1, keepdim=True).clamp(min=1e-5)
             x = x + ((x * sc).round().clamp(-q - 1, q) / sc - x).detach()
+        if s.wq == "bin":
+            w = w * s.sc
+        elif s.wq == "binste":
+            w = (w + (torch.where(w >= 0, 1.0, -1.0) * s.sc - w).detach())
         if s.wq == "ternary":
             sc = 1.0 / w.abs().mean().clamp(min=1e-5)
             w = w + ((w * sc).round().clamp(-1, 1) / sc - w).detach()
@@ -146,7 +153,7 @@ def cost(model: ByteLM) -> dict:
     c = model.cfg
     n_mat = c.layers * 12 * c.d * c.d
     n_other = sum(p.numel() for p in model.parameters()) - n_mat
-    bits = (2 if c.wq == "ternary" else 16) * n_mat + 16 * n_other
+    bits = {"ternary": 2, "bin": 1, "binste": 1}.get(c.wq, 16) * n_mat + 16 * n_other
     fwd = c.layers * (24 * c.d * c.d + 4 * c.ctx * c.d) + 2 * 256 * c.d + c.n_tables * c.d
     fwd += 2 * c.sorted2_c * 256 * c.d + 2 * c.sorted2_c * c.d
     fwd += (2 * c.sorted_c * 256 * c.d + 2 * c.sorted_c * c.d) if c.sorted_c else 4 * c.sorted_k * c.d  # czytnik: głosy × macierz wyjściowa albo 2K sąsiadów × d
