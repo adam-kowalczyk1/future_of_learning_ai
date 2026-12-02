@@ -2296,6 +2296,38 @@ Werdykt: ODRZUCONE  (Decyzja pętli: DISCARD harmonogramu; czytnik od początku 
 Następne pytanie: ta sama zasada w sterowaniu (Iteracja 61, w toku).
 ```
 
+```text
+Iteracja: 61 | Domena: Robotyka (WYŁĄCZNIE symulacja) / wspólna zasada (cel v4; bramka nowości słabsza: CZĘŚCIOWO ZNANE) | Sprzęt: M1 Max CPU (4 wątki), maszyna obciążona; równa liczba kroków
+  (train_policy z podpowiedzią na wyjściu w src/learning/world_model.py; scripts/arm_order.py → logs/o61_600.json; budżet 2000 kroków w toku)
+Oś przełomu & Mechanizm: czy zasada kolejności z Iteracji 59 przenosi się na sterowanie. Polityka neuronowa uczona w symulatorze
+  zidentyfikowanym z 5 epizodów (ramię 2-członowe, sterowanie momentem); podpowiedź = kompensacja grawitacji z tego modelu dodawana
+  do wyjścia polityki: wcale / od pierwszego kroku / włączana liniowo między 30% a 50% kroków.
+Kotwica problemu & Odrzucone ukryte założenie: że „najpierw sam, potem z podpowiedzią” jest ogólną zasadą uczenia.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): 600 kroków uczenia polityki, 5 seedów (40–44), ocena na obiekcie
+  zamrożonym ewaluatorem; J = średni błąd położenia w trakcie ruchu, niżej = lepiej [VERIFIED]:
+                              J (seedy)                                      średnia   błąd końcowy (średnia)
+      bez podpowiedzi         0,1078 / 0,1065 / 0,1068 / 0,1068 / 0,1059     0,1068    0,0060
+      podpowiedź od początku  0,1179 / 0,1159 / 0,1160 / 0,1163 / 0,1158     0,1164    0,0052
+      podpowiedź później      0,1178 / 0,1159 / 0,1160 / 0,1160 / 0,1156     0,1163    0,0049
+  Czas uczenia jednej polityki 114–152 s (maszyna obciążona; w Iteracji 34 kilkukrotnie krócej).
+Artefakty Inżynieryjne & Testy (Full Dev): parametry ff i ff_ramp w train_policy i policy_ctrl (domyślna ścieżka bez zmian);
+  73 testy szybkie.
+Dowód / Literatura / Kod [etykiety]: prerejestracja 0f62364 [VERIFIED]. Sąsiedzi [REPORTED, z pamięci]: uczenie polityki resztowej
+  na wierzchu regulatora (2018–2019).
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H61 (J(później) ≤ 0,98 · J(od początku) w ≥ 4/5 seedów → potwierdzone; ≥ 0,995 · J → odrzucone): stosunek 0,9991 → ODRZUCONE,
+  zgodnie z przewidywaniem zapisanym przed pomiarem.
+  Dodatkowo: podpowiedź w ogóle POGARSZA koszt w trakcie ruchu o 9% (0,1164 wobec 0,1068), choć zmniejsza błąd końcowy o 13–18%.
+  Kompensacja liczona dla pozycji docelowej jest w trakcie ruchu błędna (ramię jest gdzie indziej), a polityka w 600 krokach
+  nie nauczyła się jej korygować; w stanie ustalonym pomaga.
+  Audyt: (1) jedno ramię, jedno okno, lr polityki nie strojone; (2) werdykt z krótszego budżetu, zgodnie z prerejestracją —
+  budżet 2000 kroków jeszcze się liczy i zostanie dopisany; (3) wyłącznie symulacja.
+Werdykt: ODRZUCONE  (Decyzja pętli: DISCARD — zasada kolejności nie jest „wspólną zasadą”)
+  W sterowaniu kolejność podania podpowiedzi nie ma znaczenia (różnica 0,1%), a sama podpowiedź w tej postaci szkodzi w trakcie
+  ruchu. Zasada z Iteracji 59 pozostaje własnością podpowiedzi statystycznej na wyjściu modelu językowego.
+Następne pytanie: trwałość efektu kolejności w modelu językowym przy dłuższym treningu (Iteracja 62, w toku).
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
