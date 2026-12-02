@@ -1,6 +1,6 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: INNER
-ostatni_zapis: "2026-12-02T10:45+01:00"
+ostatni_zapis: "2026-12-02T11:56+01:00"
 iteracje_zakonczone:
   1: "NIEROZSTRZYGNIĘTE — ternary przy równych bitach: 1,7729 vs 2,0366 (równe tokeny, TAK), vs 1,6580 (równe FLOPs treningu, NIE)"
   2: "NIEROZSTRZYGNIĘTE — model świata 0,1026 vs PID-oracle 0,1391; kryterium H2a wadliwe"
@@ -16,6 +16,7 @@ iteracje_zakonczone:
   14: "POTWIERDZONE — PID strojony w modelu świata: 0,1416 vs PID-50 0,2134 i PID-oracle 0,1391; polityka neuronowa 0,1019"
   16: "POTWIERDZONE — enwik8, 5000 kroków: tablice 1,8782 vs fp96 2,1215; zysk 0,2432 = 53,9% zysku z 2000 kroków (maleje z treningiem)"
   17: "ODRZUCONE — SO-ARM100 (pierwsza adaptacja): polityka 0,1390 vs komenda wprost 0,1038; żaden PID na wierzchu serwa też nie bije odruchu"
+  50: "POTWIERDZONE — równy czas 104 s (zmierzony w biegu), 1 warstwa + tablice + Muon: wsad 64 → 1,8126 (100,5 s); wsad 128 → 1,7820 (104,0 s); wsad 256 → 1,7740 (94,4 s); mniej wierszy tablic nie pomaga (2^15: 1,8181; 2^14: 1,8434). Weryfikacja czasu Iteracji 45: OK. Do sprawdzenia: wsad 512+, i czy baseline też zyskuje na większym wsadzie."
   40: "POTWIERDZONE — pełna epoka (95,0 M tokenów), siatki domknięte: baseline 1,8464; 4 warstwy + tablice + Muon 1,6820 (zysk 0,164; krzywa 0,813 → 0,304 → 0,211 → 0,164); 1 warstwa + tablice + Muon 1,7325 (zysk 0,114; strata do 4 warstw 0,051, rośnie)"
   49: "POTWIERDZONE — 6 stawów, identyfikacja bryłowa + reszta na staw (stała, q, sin q, cos q; 66 parametrów): A 0,1067, B 0,1092, C (sprężystość) 0,1049 = odniesienia (C w Iteracji 48: 0,1113); D (sprzężenie stawów, poza bazą) 0,1117 vs odniesienie 0,1047 i PD bez kompensacji 0,1137 — kolejna granica"
   48: "POTWIERDZONE — 6 stawów, identyfikacja z położeniami środków mas (42 parametry): obiekt A 0,1067 (= odniesienie), obiekt B z ładunkiem 0,1092 (= odniesienie; w Iteracji 47: 0,1137); obiekt C ze sprężystością (poza klasą modeli): 0,1113 vs odniesienie 0,1049 i PD bez kompensacji 0,1131 — granica metody"
@@ -55,7 +56,6 @@ iteracje_zakonczone:
   6: "POTWIERDZONE — tablice n-gramów 4×2^16: 1,6663 vs fp96 2,0366 przy równych FLOPs; kontrola przesuniętych indeksów 2,0539; 2^12 wierszy: 1,8025; koszt: pamięć 51,3 MB"
 petla_zewnetrzna_1: "zrobiona 20:10 (findings.md sekcja 1a): operator Problem Reformulation, kierunek DEEPEN na dwóch osiach"
 iteracje_w_toku:
-  50: "LLM, narzut kroku przy RÓWNYM czasie (103,9 s): 1 warstwa d = 96 + tablice + Muon z wsadem 128 / 256, 2^15 / 2^14 wierszy, wsad 128 + 2^15; scripts/equal_time.py → logs/iter50_run.log, logs/iter50_plan.json, logs/n50_*_bracket.json. Biegi SEKWENCYJNE na nieobciążonej maszynie (nie uruchamiać nic na GPU ani ciężkiego na CPU do końca, ~1,5 h). Zawiera weryfikację czasu Iteracji 45 (n50_check_L1d96_3300: t_train ≤ 105 s). Kryterium N1: wariant ze średnią ≤ 1,8026 i każdym seedem < 1,8080."
 petla_zewnetrzna_9: "zrobiona 10:05 (findings.md sekcja 1j): struktura daje szybkość i dokładność w obu domenach, płaci założeniem; operator Problem Reformulation — struktura + reszta o postaci ogólnej; kierunek: Iteracja 49 (baza resztowa, obiekty C i D), potem narzut kroku w LLM przy równym czasie"
 petla_zewnetrzna_8: "zrobiona 07:50 (findings.md sekcja 1i): cel v3; wąskie gardło szybkości = stały narzut kroku ~15–17 ms, nie pień; operator Constraint Manipulation — budżetem jest CZAS; kierunek: Iteracje 45 (dokładność przy równym czasie) i 46 (robotyka: czas do regulatora)"
 petla_zewnetrzna_7: "zrobiona 06:30 (findings.md sekcja 1h): zysk tablic = skrót, maleje z tokenami, szerokością i budżetem; każda miara kosztu daje inną liczbę; operator Problem Reformulation — cel = ZMIERZONY czas ścienny do progu jakości (bieg na czas); kierunek DEEPEN + domknięcie robotyki"
@@ -69,7 +69,7 @@ legacy: "stary kod przeniesiony do legacy/ (21:05); PREREG.md jest w katalogu g�
 nastepny_krok: "Iteracja 50 liczy się na nieobciążonej maszynie (~1,5 h) — w tym czasie NIC ciężkiego nie uruchamiać; tylko edycja tekstu. Po niej: werdykt 50 + dopisanie wyniku weryfikacji czasu do wpisu 45; odświeżyć IDEAS_QUEUE i SUMMARY; kolejne: równy czas po pełnej epoce (588 s), robotyka — sieć resztowa na obiekcie D albo zamknięcie osi."
 najlepszy_wynik: "PO AUDYTACH. LLM (enwik8, fp96, 2000 kroków, lr strojone osobno): baseline AdamW 2,1225; tablice 1,9059; Muon 2,0222; Muon + tablice 1,8186 (zysk 0,304, addytywny w 96%). Robotyka (symulacja): polityka z modelu świata z 50 epizodów J ≈ 0,102 — o 22% lepsza od najlepszego PID (0,131), remis z PD + kompensacją z prawdziwego modelu (0,104); PD + kompensacja z nauczonego modelu 0,108."
 odrzucone_z_rzedu: 0  # 37 potwierdzone
-iteracje_od_petli_zewnetrznej: 2
+iteracje_od_petli_zewnetrznej: 3
 literatura: "raport gotowy i wysłany: reports/Oszczędny trening modeli od zera.md; notatki w research_notes/"
 zasady_lokalne:
   - "CEL v3 (użytkownik, 2026-12-02 07:00: „szybkość i dokładność też mają być naszymi atutami”): szukać przepisów jednocześnie SZYBSZYCH (czas zmierzony zegarem na nieobciążonej maszynie: trening i wnioskowanie) i DOKŁADNIEJSZYCH od dostrojonego punktu odniesienia; raportować oba wymiary w każdym wpisie (PROTOCOL.md, Aktualizacja v3)"

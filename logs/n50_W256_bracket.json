@@ -1,0 +1,38 @@
+{
+ "tag": "n50_W256",
+ "param": "lr",
+ "points_seed0": {
+  "0.032": 1.769,
+  "0.064": 1.763,
+  "0.128": 1.7706
+ },
+ "best": 0.064,
+ "bracketed": true,
+ "best_seeds": [
+  1.763,
+  1.7657,
+  1.77
+ ],
+ "rest": [
+  "--corpus",
+  "data/dl_enwik8/enwik8",
+  "--opt",
+  "muon",
+  "--muon_lr",
+  "0.04",
+  "--ngram_orders",
+  "2,3,4,6",
+  "--layers",
+  "1",
+  "--bs",
+  "256",
+  "--steps",
+  "1450",
+  "--eval_every",
+  "290",
+  "--ng_ptq_bits",
+  "4",
+  "--timeout_s",
+  "1800"
+ ]
+}

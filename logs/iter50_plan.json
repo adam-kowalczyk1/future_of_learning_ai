@@ -1,0 +1,43 @@
+{
+ "weryfikacja_iter45": {
+  "t_train_s": 100.5,
+  "val_bpb": 1.8118
+ },
+ "warianty": {
+  "W128": {
+   "ms_na_krok": 43.11,
+   "tokeny_na_s": 380041,
+   "kroki": 2410,
+   "rss_gib": 4.03,
+   "mps_gib": 3.42
+  },
+  "W256": {
+   "ms_na_krok": 71.56,
+   "tokeny_na_s": 457938,
+   "kroki": 1450,
+   "rss_gib": 4.03,
+   "mps_gib": 3.46
+  },
+  "R15": {
+   "ms_na_krok": 27.11,
+   "tokeny_na_s": 302164,
+   "kroki": 3830,
+   "rss_gib": 4.03,
+   "mps_gib": 3.39
+  },
+  "R14": {
+   "ms_na_krok": 27.11,
+   "tokeny_na_s": 302164,
+   "kroki": 3830,
+   "rss_gib": 4.02,
+   "mps_gib": 3.39
+  },
+  "W128R15": {
+   "ms_na_krok": 41.56,
+   "tokeny_na_s": 394267,
+   "kroki": 2500,
+   "rss_gib": 4.03,
+   "mps_gib": 3.41
+  }
+ }
+}

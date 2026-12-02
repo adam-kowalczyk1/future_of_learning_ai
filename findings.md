@@ -1634,7 +1634,8 @@ Test Zabójczy (Killer Test) & Audyt Red-Team:
   A1 (najlepsze ramię 1-warstwowe: każdy seed lepszy od każdego seeda 4 warstw): 1,8180 < 1,8583 → TAK.
   A2 (przewaga nad baseline'em ≥ 0,25 bpb): 0,310 → TAK.
   Audyt: (1) równość czasu wynika z iloczynu czystego czasu kroku i liczby kroków; biegi szły równolegle z Iteracją 40,
-  więc czas całego treningu najlepszego ramienia wymaga jeszcze weryfikacji na nieobciążonej maszynie; (2) więcej
+  więc czas całego treningu najlepszego ramienia wymagał weryfikacji na nieobciążonej maszynie — ZROBIONE w Iteracji 50:
+  100,5 s i bpb 1,8118 (odtworzone); (2) więcej
   tokenów w tym samym czasie to cecha szybkiego modelu, ale przy ograniczonych danych przewaga będzie mniejsza;
   (3) budżet 104 s to krótki trening — przy dłuższym głębszy model może odzyskać przewagę (Iteracja 40 w toku);
   (4) energia według modelu analitycznego rośnie — sprzeczność z zegarem nierozstrzygalna bez pomiaru mocy.
@@ -1843,6 +1844,46 @@ Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP / PROCEED)
   z jedną warstwą — o 0,114 bpb przy 3,5× mniejszych FLOPs na token i 1,6× krótszym kroku.
 Następne pytanie: przy równym CZASIE po pełnej epoce (588 s) — ile kroków i jaka jakość dla płytkiego modelu?
   (Iteracja 45 mierzyła 104 s.) Oraz narzut kroku: większy wsad, mniej wierszy tablic.
+```
+
+```text
+Iteracja: 50 | Domena: LLM (szybkość × dokładność) | Sprzęt: M1 Max MPS, maszyna NIEOBCIĄŻONA, biegi sekwencyjne
+  (scripts/equal_time.py → logs/iter50_plan.json, logs/n50_*; przebiegi korygujące logs/n50_W128fix_s*, logs/n50_W256fix_s*)
+Oś przełomu & Mechanizm: narzut kroku — przy stałym czasie treningu większy wsad rozkłada stały koszt kroku (gęsta
+  aktualizacja tablic, ~15–17 ms) na więcej tokenów; alternatywa: mniej wierszy tablic zmniejsza ten koszt wprost.
+Kotwica problemu & Odrzucone ukryte założenie: że wsad 64 × 128 odziedziczony po baseline'ie jest właściwy dla modelu,
+  w którym połowę czasu kroku zajmuje narzut niezależny od liczby tokenów.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, 1 warstwa d = 96, tablice, Muon lr 0,04;
+  budżet 103,9 s (czas 2000 kroków baseline'u); t_train zmierzony w każdym biegu [VERIFIED]:
+                               ms/krok   kroki   tokeny    val bpb (seedy 0/1/2)       średnia  zmierzony czas   siatka lr
+      punkt wyjścia: wsad 64    31,3     3300    27,0 M    1,8118 / 1,8080 / 1,8180    1,8126   100,5 s          domknięta
+      wsad 128                  43,1     2370    38,8 M    1,7786 / 1,7815 / 1,7859    1,7820   103,5–104,0 s    przy 2410 kr.
+      wsad 256                  71,6*    1330    43,6 M    1,7719 / 1,7728 / 1,7773    1,7740   93,2–94,4 s      przy 1450 kr.
+      wsad 128, 2^15 wierszy    41,6     2500    41,0 M    1,7916 / 1,7983 / 1,8019    1,7973   101,9–104,0 s    domknięta
+      2^15 wierszy              27,1     3830    31,4 M    1,8184 / 1,8145 / 1,8215    1,8181   104,0–105,1 s    na krawędzi
+      2^14 wierszy              27,1     3830    31,4 M    1,8428 / 1,8382 / 1,8493    1,8434   103,5–103,7 s    na krawędzi
+      (baseline, wsad 64: 2000 kroków, 16,4 M tokenów, 2,1225, 103,9 s)
+      * sonda zaniżyła czas kroku przy dużym wsadzie (rzeczywiście ~77–79 ms).
+  Pierwsze przebiegi dużych wsadów (2410 i 1450 kroków) przekroczyły budżet: 105,1–105,6 s (1,7810) i 112–114 s (1,7662);
+  nie są liczone do werdyktu. Przebiegi korygujące mają mniej kroków i lr z siatki domkniętej przy pierwszej liczbie kroków.
+  Weryfikacja Iteracji 45: punkt wyjścia zmierzony na nieobciążonej maszynie — 100,5 s, bpb 1,8118 (odtworzone).
+  Tablice 4-bitowe: +0,002 do +0,005 bpb; model 13,5 MB (6,9 MB przy 2^15 wierszy). Pamięć pracy 4,2 GiB + 3,4–3,5 GiB MPS.
+  Mniej wierszy: krok krótszy tylko o 13% (31,3 → 27,1 ms), a jakość gorsza — narzut nie leży głównie w rozmiarze tablic.
+Artefakty Inżynieryjne & Testy (Full Dev): scripts/equal_time.py (sonda → liczba kroków → strojenie → pomiar czasu).
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 76fa32f [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  N1 (wariant ze średnią ≤ 1,8026, każdy seed < 1,8080, zmierzony t_train ≤ 105 s): wsad 128 (1,7820; 104,0 s),
+  wsad 256 (1,7740; 94,4 s) oraz wsad 128 + 2^15 wierszy (1,7973; 104,0 s) → TAK.
+  Audyt: (1) sonda czasu z 450 kroków była niedokładna dla dużych wsadów — dlatego obowiązuje czas zmierzony w biegu,
+  a dwa pierwsze zestawy zostały odrzucone i powtórzone; (2) lr przebiegów korygujących nie było strojone ponownie
+  (działa na niekorzyść wariantu); (3) wsad 256 zużył tylko 94 s z 104 s — wynik jest zaniżony względem pełnego
+  budżetu; (4) większy wsad = 1,4–1,6× więcej tokenów w tym samym czasie — przy ograniczonych danych zysk byłby
+  mniejszy; (5) trend nie jest wysycony (128 → 256 nadal poprawia), wsadu 512 nie testowałem.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP — wsad 256 jako nowy domyślny dla przepisu pod cel v3)
+  W tym samym czasie treningu wsad 256 daje 1,774 zamiast 1,813 (−0,039 bpb), czyli 0,349 bpb lepiej niż baseline
+  w 104 s; zmniejszanie tablic nie pomaga.
+Następne pytanie: wsad 512 i 1024 przy równym czasie; czy to samo działa dla baseline'u (uczciwość: baseline też
+  może zyskać na większym wsadzie)?
 ```
 
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
