@@ -1,0 +1,36 @@
+{
+ "tag": "p41_L1d64_400",
+ "param": "lr",
+ "points_seed0": {
+  "0.064": 2.0676,
+  "0.128": 2.0607,
+  "0.256": 2.0612
+ },
+ "best": 0.128,
+ "bracketed": true,
+ "best_seeds": [
+  2.0607,
+  2.0606,
+  2.0784
+ ],
+ "rest": [
+  "--corpus",
+  "data/dl_enwik8/enwik8",
+  "--opt",
+  "muon",
+  "--muon_lr",
+  "0.04",
+  "--ngram_orders",
+  "2,3,4,6",
+  "--ng_ptq_bits",
+  "4",
+  "--layers",
+  "1",
+  "--steps",
+  "400",
+  "--eval_every",
+  "100",
+  "--d",
+  "64"
+ ]
+}

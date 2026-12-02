@@ -1370,6 +1370,37 @@ Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP jako dowód, że jakość nie wymag
 Następne pytanie: czy ta sama aktualizacja po stronie CPU w pamięci hosta jest szybsza od gęstej (czysty pomiar)?
 ```
 
+```text
+Iteracja: 32 | Domena: LLM | Sprzęt: M1 Max MPS (scripts/lr_bracket.py --fixed_trunk_lr, scripts/run_iter32.sh)
+Oś przełomu & Mechanizm: bez nowego mechanizmu — uczciwa powtórka Iteracji 26: tablice n-gramów przy modelu szerszym
+  (d = 240, 5,4× więcej FLOPs niż fp96), tym razem z lr pnia stałym na jego optimum (0,004) i lr tablic strojonym osobno.
+Kotwica problemu & Odrzucone ukryte założenie: że jedno lr dla pnia i tablic jest „dostrojeniem” wariantu z tablicami.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, 2000 kroków (16,4 M tokenów), AdamW, 3 seedy
+  [VERIFIED, logs/h32_fp240_ng16_bracket.json; baseline: logs/a26_fp240_bracket.json]:
+      lr tablic (seed 0; pień 0,004):  0,004 → 1,8832 | 0,008 → 1,8634 | 0,016 → 1,8443 | 0,032 → 1,8291 |
+                                       0,064 → 1,8242 | 0,128 → 1,8346      (optimum wewnątrz siatki)
+      fp240 (lr 0,004)                 1,8969 / 1,9008 / 1,9078 → 1,9018
+      fp240 + tablice (lr tablic 0,064) 1,8242 / 1,8266 / 1,8309 → 1,8272     okna nowe 1,907–1,914
+      zysk 0,0746 bpb = 34% zysku przy d = 96 (0,2166); przy wspólnym lr (Iteracja 26) było 0,0170.
+  Koszt: 1,843e7 FLOPs treningu na token w obu; model 5,8 MB → 131,7 MB (FP16); 4,1 GiB RSS + 5,5 GiB MPS.
+  Ruch pamięci optymalizatora (zasada z Iteracji 36): tablice d = 240 to 62,9 M parametrów × 28 B = 1,76 GB na krok
+  wobec 77 MB dla samego pnia; energia treningu na token z modelu: 50,7 µJ wobec 15,8 µJ bez tablic (3,2× więcej) [INFERRED].
+  Dla porównania przy tym samym budżecie tokenów: fp96, 4 warstwy + tablice + Muon daje 1,8186 przy 5,4× mniejszych FLOPs.
+Artefakty Inżynieryjne & Testy (Full Dev): opcja --fixed_trunk_lr w scripts/lr_bracket.py.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 2dce501 [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H32a (każdy seed z tablicami lepszy od każdego seeda fp240): 1,8309 < 1,8969 → TAK.
+  H32b (zysk ≥ 0,10): 0,0746 → NIE (ale powyżej progu odrzucenia 0,05).
+  Audyt: (1) powtórka zaprojektowana po obejrzeniu wyniku Iteracji 26 — kryteria i punkt odniesienia zostały bez zmian,
+  zmieniono tylko rozdzielenie lr; (2) rozdzielenie lr zwiększyło zysk 4,4× (0,017 → 0,075), co potwierdza diagnozę
+  wady testu 26; (3) zysk maleje z szerokością modelu (0,217 przy d = 96 → 0,075 przy d = 240) przy stałym budżecie
+  tokenów — zgodnie z obrazem „tablice zastępują pojemność na krótkie konteksty”; (4) pień z AdamW, nie z Muonem.
+Werdykt: NIEROZSTRZYGNIĘTE  (Decyzja pętli: KEEP z mniejszym zyskiem; zasada rozdzielonego lr obowiązuje)
+  Przy d = 240 tablice dają 0,075 bpb z pełną separacją seedów — efekt istnieje, ale jest 3× mniejszy niż przy d = 96.
+Następne pytanie: czy przy d = 240 Muon + tablice daje więcej (Muon sam rozdziela lr bloków)? Niski priorytet —
+  literatura podaje już zysk tablic w dużej skali.
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

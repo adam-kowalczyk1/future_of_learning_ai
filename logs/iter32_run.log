@@ -3,3 +3,6 @@ h32_fp240_ng16_lr0.016_s0: val_bpb 1.8443
 h32_fp240_ng16_lr0.032_s0: val_bpb 1.8291
 h32_fp240_ng16_lr0.064_s0: val_bpb 1.8242
 h32_fp240_ng16_lr0.128_s0: val_bpb 1.8346
+h32_fp240_ng16_lr0.064_s1: val_bpb 1.8266
+h32_fp240_ng16_lr0.064_s2: val_bpb 1.8309
+WYNIK {"tag": "h32_fp240_ng16", "param": "lr", "points_seed0": {"0.004": 1.8832, "0.008": 1.8634, "0.016": 1.8443, "0.032": 1.8291, "0.064": 1.8242, "0.128": 1.8346}, "best": 0.064, "bracketed": true, "best_seeds": [1.8242, 1.8266, 1.8309], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--d", "240", "--ngram_orders", "2,3,4,6", "--timeout_s", "1500"]}
