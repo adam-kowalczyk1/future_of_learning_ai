@@ -856,3 +856,22 @@ Kryteria (średnia z 5 seedów przy k = 10):
 - Raportowane (bez werdyktu): obiekt D — J względem jego odniesienia i względem PD bez kompensacji (kolejna granica); k = 5; czasy.
 
 Znane ograniczenia przed startem: 66 parametrów z 5–10 epizodów opiera się na karze grzbietowej, a baza resztowa jest częściowo współliniowa z grawitacją; obiekt C trafia teraz W klasę modeli — uczciwym testem granicy jest obiekt D; tylko symulacja.
+
+## Iteracja 50 — LLM — narzut kroku: czy większy wsad albo mniej wierszy tablic daje lepszą dokładność przy RÓWNYM czasie treningu? (enwik8) (2026-12-02)
+
+Skąd: Pętla Zewnętrzna nr 8 — krok treningu z tablicami ma stały narzut ~15–17 ms niezależny od pnia (gęsta aktualizacja 25 M parametrów tablic w każdym kroku); przy wsadzie 64 × 128 to połowa czasu kroku modelu 1-warstwowego (31,3 ms). Większy wsad rozkłada ten narzut na więcej tokenów, mniej wierszy zmniejsza go wprost.
+
+Punkt wyjścia (Iteracja 45, najlepsze ramię przy równym czasie 103,9 s): 1 warstwa d = 96, tablice 4×2^16, Muon lr 0,04, wsad 64, 3300 kroków, lr 0,032: 1,8118 / 1,8080 / 1,8180 (średnia 1,8126). Najpierw weryfikacja jego czasu: jeden bieg (seed 0) na nieobciążonej maszynie — t_train ma wynosić ≤ 105 s, a bpb odtworzyć 1,8118.
+
+Warianty (ten sam model i optymalizatory; zmienia się tylko wsad albo liczba wierszy tablic):
+- W128: wsad 128; W256: wsad 256;
+- R15: 2^15 wierszy; R14: 2^14 wierszy;
+- W128R15: wsad 128 i 2^15 wierszy.
+Procedura (maszyna nieobciążona, biegi sekwencyjne, `scripts/equal_time.py`): (1) sonda czasu — 600 kroków, czas kroku = (t(600) − t(150)) / 450; (2) liczba kroków = podłoga(103,9 s / czas kroku), zaokrąglona w dół do 10; (3) lr AdamW strojone `scripts/lr_bracket.py` od 0,032 z domknięciem, 3 seedy; (4) dla każdego biegu rozstrzygającego sprawdzenie, że zmierzony t_train ≤ 105 s.
+
+Kryteria:
+- N1: istnieje wariant o średniej ≤ 1,8026 (o ≥ 0,010 lepszej od punktu wyjścia), którego każdy seed jest lepszy od każdego seeda punktu wyjścia (< 1,8080), przy zmierzonym t_train ≤ 105 s.
+- Werdykt: POTWIERDZONE, jeśli N1; ODRZUCONE, jeśli żaden wariant nie ma średniej poniżej 1,8126; inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane: czas kroku i tokeny/s każdego wariantu; liczba kroków; pamięć; tablice 4-bitowe.
+
+Znane ograniczenia przed startem: większy wsad = więcej tokenów w tym samym czasie (dane nie są równe); krótki budżet (104 s); jeden model.
