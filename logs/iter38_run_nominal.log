@@ -6,3 +6,8 @@ POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 53, "epizody": 5, "J": [0.102, 0.0017], "de
 POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 54, "epizody": 5, "J": [0.102, 0.0018], "delay": 5, "t_polityka_s": 858.5}
 ŚREDNIA polityka k=5: J 0.1022 (min 0.102, max 0.1027)
 POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 50, "epizody": 2, "J": [0.1026, 0.0021], "delay": 5, "t_polityka_s": 972.6}
+POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 51, "epizody": 2, "J": [0.1037, 0.003], "delay": 5, "t_polityka_s": 521.0}
+POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 52, "epizody": 2, "J": [0.1039, 0.0034], "delay": 5, "t_polityka_s": 459.3}
+POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 53, "epizody": 2, "J": [0.1024, 0.0022], "delay": 5, "t_polityka_s": 459.3}
+POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 54, "epizody": 2, "J": [0.1025, 0.0021], "delay": 5, "t_polityka_s": 459.0}
+ŚREDNIA polityka k=2: J 0.1030 (min 0.1024, max 0.1039)

@@ -1468,6 +1468,41 @@ Następne pytanie: przy jakim budżecie baseline wyprzedza S32 — i czy szersza
   po pełnej epoce (Iteracja 40)?
 ```
 
+```text
+Iteracja: 38 | Domena: Robotyka (wyłącznie symulacja, ramię 2-członowe) | Sprzęt: M1 Max CPU (scripts/arm_sysid.py --policy 1 --ks 5,2)
+Oś przełomu & Mechanizm: dane — dolna granica liczby prawdziwych epizodów dla polityki uczonej w symulatorze
+  zidentyfikowanym najmniejszymi kwadratami (mechanizm z Iteracji 34 bez zmian), świeże seedy 50–54.
+Kotwica problemu & Odrzucone ukryte założenie: że 10 epizodów z Iteracji 34 to minimum; identyfikacja 8 parametrów
+  potrzebuje danych rzędu sekund, nie minut.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): 30 zadań testowych, 5 seedów na komórkę
+  [VERIFIED, logs/iter38_identpolicy_nominal.json, logs/iter38_identpolicy_servo.json; wiersz 10 epizodów z Iteracji 34]:
+      prawdziwe epizody (czas pracy obiektu)   OBIEKT NOMINALNY               OBIEKT Z NIEIDEALNOŚCIAMI SERWA
+      2  (6 s)                                 0,1030 (0,1024–0,1039)         0,1112 (0,1095–0,1124)
+      5  (15 s)                                0,1022 (0,1020–0,1027)         0,1098 (0,1093–0,1102)
+      10 (30 s), seedy 40–44                   0,1019 (0,1017–0,1021)         0,1090 (0,1086–0,1096)
+      polityka z sieci-modelu świata, 50 (150 s)  ~0,1020 (0,1017–0,1025)     0,1123 (0,1112–0,1137)
+  Błąd końcowy: nominalny 0,002–0,003 rad; serwo 0,005–0,007 (k = 5) i 0,006–0,009 (k = 2).
+  Zidentyfikowane opóźnienie: 5 (nominalny) i 6 (serwo) we wszystkich 20 biegach.
+  Koszt: uczenie polityki 460–970 s CPU na seed (dwa procesy równolegle); identyfikacja ~15 ms. Obliczenia jak
+  w Iteracji 34 — nie mniejsze niż w ścieżce z siecią-modelem; oszczędność dotyczy prawdziwych epizodów.
+Artefakty Inżynieryjne & Testy (Full Dev): scripts/arm_sysid.py — tryb --policy dla każdego k z --ks; próba końcówki
+  skryptu przed długim biegiem (lekcja z Iteracji 34).
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 6884eec [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  Q1 (nominalny, k = 5: ≤ 0,1040): 0,1022 → TAK.   Q2 (serwo, k = 5: ≤ 0,1145): 0,1098 → TAK.
+  Raportowane k = 2: oba progi też spełnione (0,1030; 0,1112), rozrzut większy (serwo do 0,1124).
+  Audyt: (1) jakość pogarsza się monotonicznie, ale mało: 10 → 5 → 2 epizody to +0,3% i +1,1% (nominalny) oraz
+  +0,7% i +2,0% (serwo); (2) obiekt nominalny leży w założonej klasie modeli, serwo różni się tarciem, strefą martwą
+  i czujnikami — struktura bryłowa ta sama; wynik NIE mówi nic o obiekcie o nieznanej strukturze; (3) eksploracja
+  to PD z szumem akcji na losowych zadaniach — 2 epizody pokrywają przestrzeń stanów słabo, a mimo to wystarczają,
+  bo model ma 8 parametrów; (4) tylko 2 stawy, tylko symulacja.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP; oś robotyki 2-stawowej domknięta)
+  Polityka o jakości tej z 50 epizodów powstaje z 5 prawdziwych epizodów (10× mniej), a w tej symulacji nawet z 2,
+  jeśli model obiektu pochodzi z identyfikacji strukturalnej; na obiekcie źle wyspecyfikowanym jest przy tym lepsza.
+Następne pytanie: 6 stawów (regresor z kinematyki) albo obiekt o strukturze innej niż założona — bez tego wynik
+  pozostaje „działa, gdy znamy postać równań”.
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
