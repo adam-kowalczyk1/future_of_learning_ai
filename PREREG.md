@@ -1164,3 +1164,21 @@ Kryteria (val bpb po 2000 krokach, średnia z 3 seedów):
 Moje przewidywanie zapisane z góry: ODRZUCONE — wagi mieszania to kilkadziesiąt parametrów z silnym gradientem, więc włączą podpowiedź w pierwszych dziesiątkach kroków, zanim pień zbuduje cechy.
 
 Znane ograniczenia przed startem: jedna parametryzacja mieszania; 2000 kroków; odniesienia z biegów sprzed kilku godzin (równa liczba kroków, więc porównywalne).
+
+## Iteracja 64 — LLM / dynamika uczenia — czy pułapka gotowej podpowiedzi utrzymuje się przy 5× większym modelu (d = 240)? (enwik8, metryka okien) (2026-12-02, cel v4, tor A)
+
+Skąd: Iteracje 59, 62, 63 — przy d = 96 priorytet zliczeń podany od kroku 0 trwale szkodzi (różnica do wariantu opóźnionego 0,081 po 2000 kroków, 0,140 po 6000). Żeby wynik miał znaczenie poza tą skalą, efekt nie może być artefaktem bardzo małego modelu.
+
+Bramka nowości: test skalowania własnego wyniku (`CZĘŚCIOWO ZNANE` jak Iteracja 59).
+
+Biegi (`scripts/run_iter64.sh`; 4 warstwy d = 240 (ok. 2,8 M parametrów w blokach), AdamW, wsad 64, 2000 kroków, równa liczba kroków, na przemian):
+- P0: priorytet od kroku 0; lr 0,004 i 0,002 na seedzie 0, potem seedy 1–2 przy lepszym;
+- PA: priorytet włączany w krokach 600–1000; lr 0,004 i 0,008 na seedzie 0, potem seedy 1–2 przy lepszym.
+
+Kryteria (val bpb po 2000 krokach, średnia z 3 seedów):
+- H64 (efekt nie jest artefaktem małego modelu): P0 − PA ≥ 0,05 i pełna separacja seedów → POTWIERDZONE; P0 − PA < 0,015 → ODRZUCONE; inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane: stosunek do zysku przy d = 96 (0,081); wynik „samego pnia”; odniesienie: sama sieć d = 240 bez tablic po 2000 kroków 1,9018 (Iteracja 26).
+
+Moje przewidywanie zapisane z góry: efekt się utrzyma (P0 − PA w okolicy 0,05–0,10) — większy pień więcej zyskuje na samodzielnej nauce, ale też więcej traci, gdy jej nie ma.
+
+Znane ograniczenia przed startem: lr na dwóch wartościach na ramię; jedno okno; 2000 kroków; nadal mały model w skali bezwzględnej.
