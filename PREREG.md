@@ -737,3 +737,22 @@ Kryteria (werdykt dotyczy C względem B):
 - Raportowane (bez werdyktu): L względem B (czy płytki model o 3,5× mniejszych FLOPs nadal wygrywa po epoce) i względem C (strata głębokości); wykładnik trendu z czterech punktów; krok, w którym C osiąga końcowy poziom B (interpolacja); okna nowe; tablice 4-bitowe; energia z modelu z ruchem bajtów.
 
 Znane ograniczenia przed startem: jeden korpus, jeden rozmiar modelu; „epoka” to 95 M losowanych tokenów, nie jedno przejście po danych; lr Muona stałe.
+
+## Iteracja 43 — LLM — szybkość i dokładność naraz: czy płytki model z tablicami DOMINUJE baseline w czasie zmierzonym zegarem? (2026-12-02)
+
+Skąd: polecenie użytkownika z 2026-12-02 („szybkość i dokładność też mają być naszymi atutami”; PROTOCOL.md, Aktualizacja v3) oraz Pętla Zewnętrzna nr 7 (jedyną mierzalną tu miarą kosztu jest czas ścienny). Dokładność kandydata jest już zmierzona; szybkość — nie.
+
+Kandydat: 1 warstwa d = 96 + tablice n-gramów + Muon. Dokładność po 2000 krokach (Iteracja 28): 1,8580 wobec 2,1225 baseline'u (4 warstwy d = 96, Iteracja 21) — lepiej o 0,26 bpb przy tych samych tokenach.
+
+Pomiary szybkości (wszystkie na nieobciążonej maszynie; kryteria zapisane PRZED obejrzeniem wyników Iteracji 42):
+- trening: czysty czas kroku z Iteracji 42 (`logs/timing_clean.json`: `L1d96` wobec `base`);
+- wnioskowanie (`scripts/bench_infer.py` → `logs/infer_speed.json`): przepustowość wsadowa (64 × 128, MPS) i opóźnienie generacji token po tokenie przy wsadzie 1 z pełnym przeliczeniem okna 128 (CPU i MPS); mediana z 5 bloków.
+
+Kryteria:
+- V1 (trening): czas kroku kandydata ≤ czas kroku baseline'u.
+- V2 (wnioskowanie wsadowe, MPS): tokeny/s kandydata ≥ baseline'u.
+- V3 (wnioskowanie strumieniowe, CPU): ms na token kandydata ≤ baseline'u.
+- Werdykt: POTWIERDZONE, jeśli V1, V2 i V3 (kandydat jest jednocześnie dokładniejszy i szybszy w treningu i wnioskowaniu); ODRZUCONE, jeśli V1 niespełnione (przy równych krokach trenuje wolniej); inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane: pełna tabela szybkość × dokładność dla 7 wariantów; zbiór wariantów niezdominowanych w (czas kroku treningu, ms na token, val bpb); pamięć modelu; mnożniki zegarowe obok mnożników FLOPs.
+
+Znane ograniczenia przed startem: wagi w pomiarze wnioskowania są losowe (szybkość nie zależy od wartości wag, ale tablice wytrenowane mogą mieć inny rozkład dostępu do pamięci — tu indeksy losowe, czyli najgorszy przypadek dla pamięci podręcznej); generacja bez pamięci podręcznej kluczy (cecha obecnego kodu, jednakowa dla wszystkich wariantów); jeden przebieg na wariant w Iteracji 42; pamięć modelu kandydata 13,5 MB (4 bity) wobec 1 MB; czas to nie energia.
