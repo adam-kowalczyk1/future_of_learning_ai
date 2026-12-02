@@ -524,3 +524,24 @@ Kryteria (werdykt dotyczy 5000 kroków):
 - Raportowane (bez werdyktu): zysk przy 400 krokach z obu stron strojonych; krzywa zysk(budżet) z trzech punktów; krok, w którym połączenie osiąga końcowy poziom baseline'u przy 5000 kroków (interpolacja, `[INFERRED]`); okna nowe.
 
 Znane ograniczenia przed startem: trzy punkty budżetu w obrębie 1,1 dekady (3,3–41 M tokenów) nie rozstrzygają o skali 10^9+ tokenów; lr Muona stałe (0,04); jeden rozmiar modelu; czasy biegów zanieczyszczone równoległymi zadaniami (nie raportuję ich jako pomiaru).
+
+## Iteracja 30 — LLM — granica: ≥ 10× mniej FLOPs na token przy jakości dostrojonego baseline'u (enwik8, równe tokeny) (2026-12-02)
+
+Skąd: pierwsze ramię Iteracji 28 (1 warstwa, d = 96, tablice + Muon; 3,53× mniej FLOPs) dało 1,8558 / 1,8553 / 1,8629 wobec progu 2,1268 — zapas 0,26 bpb. Próg 3× nie dotknął granicy. Pytanie Red-Team wynikające z tego wyniku: ile z jakości przy tym budżecie (16,4 M tokenów) pochodzi w ogóle z pnia Transformera?
+
+Punkt odniesienia (Iteracja 21): fp96, 4 warstwy, AdamW lr 0,016, 2000 kroków: 2,1164 / 2,1268 / 2,1242 (średnia 2,1225); 3,391e6 FLOPs treningu na token.
+
+Ramiona (tablice 4×2^16, 2000 kroków = 16,4 M tokenów; koszt z `cost()`):
+- Z: 0 warstw, d = 96 (model log-liniowy: osadzenie bajtu + pozycja + 4 haszowane tablice → norma → głowica), AdamW — 1,486e5 FLOPs treningu/token (22,8× mniej).
+- S32: 1 warstwa, d = 32, Muon lr 0,04 — 1,724e5 (19,7× mniej).
+- S48: 1 warstwa, d = 48, Muon lr 0,04 — 3,139e5 (10,8× mniej).
+- S64: 1 warstwa, d = 64, Muon lr 0,04 — 4,923e5 (6,9× mniej).
+Strojenie: `scripts/lr_bracket.py` po lr AdamW od 0,032 z podwajaniem do domknięcia (jeśli najlepszy jest start — dokładam niższe); potem 3 seedy. `scripts/run_iter30.sh`.
+
+Kryteria:
+- G1: istnieje ramię o ≥ 10× mniejszych FLOPs treningu na token (Z, S32 lub S48), w którym przy najlepszym lr wszystkie 3 seedy ≤ 2,1268 i średnia ≤ 2,1225.
+- Werdykt: POTWIERDZONE, jeśli G1; ODRZUCONE, jeśli warunku nie spełnia nawet S64 (6,9×); inaczej NIEROZSTRZYGNIĘTE.
+- Warunek ważności: optimum lr wewnątrz siatki w ramieniu, na którym opiera się werdykt.
+- Raportowane: wynik ramienia Z jako miara „ile daje sam model n-gramowy” (bez werdyktu); okna nowe; pamięć FP16 i przy tablicach 4-bitowych (`--ng_ptq_bits 4`) wraz z bpb po kwantyzacji; FLOPs wnioskowania na token.
+
+Znane ograniczenia przed startem: budżet 16,4 M tokenów to wczesna faza, w której głęboki pień baseline'u jest niedouczony — wynik NIE mówi, że płytki model wystarcza przy dłuższym treningu (to mierzy osobno test głębokość × budżet po Iteracji 29); pamięć modelu rośnie względem baseline'u (1 MB); FLOPs to nie dżule; odczyt tablic to dostęp do pamięci nieujęty w FLOPs (4 wiersze × d na token).
