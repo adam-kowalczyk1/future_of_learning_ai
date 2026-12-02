@@ -1,57 +1,64 @@
-# Podsumowanie dla człowieka — stan na 2026-12-02 04:45
+# Podsumowanie dla człowieka — stan na 2026-12-02 06:55
 
-**W 30 sekund:** po ok. 8 h zakończonych jest 30 iteracji i pięć Pętli Zewnętrznych. Dwa najmocniejsze wyniki mają tę samą budowę: to, czego zwykły model uczy się tysiącami kroków gradientu, da się dostarczyć dużo taniej. W modelach językowych tablice n-gramów pozwalają trenować 5× krócej albo użyć ok. 20× mniejszego modelu przy tej samej jakości. W robotyce (tylko symulacja) jedno rozwiązanie układu równań z 2–10 epizodów zastępuje sieć uczoną z 50. Oba wyniki dotyczą bardzo małej skali i mają wyraźne granice, opisane niżej.
+**W 30 sekund:** po ok. 12 h zakończonych jest 40 iteracji i siedem Pętli Zewnętrznych. W modelach językowych mały model z tablicami n-gramów i optymalizatorem Muon dochodzi do jakości zwykłego modelu przy 5× mniejszej liczbie tokenów i 18–98× mniejszych obliczeniach treningu — ale to skrót, który słabnie z długością treningu i rozmiarem modelu, a w energii daje dużo mniej niż w obliczeniach. W robotyce (tylko symulacja) rozwiązanie jednego układu równań z 2–5 epizodów zastępuje sieć uczoną z 50. Trwa pomiar czystych czasów i test na pełnej epoce danych.
 
 ## Modele językowe (enwik8, mały model, 3 seedy, każda strona strojona osobno)
 
-| Wariant | Tokeny treningu | Obliczenia na token | Bity na bajt |
+**Ile kosztuje dojście do jakości punktu odniesienia po 16 M tokenów (2,123 bitu/bajt):**
+
+| Model | Tokeny | Łączne obliczenia treningu | Bity na bajt |
 |---|---|---|---|
 | Punkt odniesienia: 4 warstwy, AdamW | 16,4 M | 1× | 2,123 |
-| Muon + tablice n-gramów, 4 warstwy | 16,4 M | 1× | 1,819 |
-| To samo, trening 5× krótszy | 3,3 M | 1× | 2,029 |
-| 1 warstwa + tablice + Muon | 16,4 M | 3,5× mniej | 1,858 |
-| 1 wąska warstwa (szerokość 32) + tablice | 16,4 M | 20× mniej | 1,950 |
-| Bez żadnej warstwy uwagi, same tablice | 16,4 M | 23× mniej | 2,080 |
+| 4 warstwy + tablice + Muon | 3,3 M | 5× mniej | 2,029 |
+| 1 warstwa (szerokość 96) + tablice + Muon | 3,3 M | 18× mniej | 2,051 |
+| 1 warstwa (szerokość 64) + tablice + Muon | 3,3 M | 34× mniej | 2,067 |
+| 1 warstwa (szerokość 32) + tablice + Muon | 3,3 M | 98× mniej | 2,110 (na styk) |
 
-- **KOREKTA z 04:45 — energia to nie obliczenia.** Wcześniej pisałem, że energia spada proporcjonalnie do obliczeń. To było błędne dla treningu: zwykły optymalizator w każdym kroku przepisuje całe tablice (705 MB na krok wobec 14 MB w punkcie odniesienia). W modelu analitycznym projektu trening z tablicami zużywa przez to na token 1,5–5,5× WIĘCEJ energii, a 5× krótszy trening nie daje żadnej oszczędności energii (56,5 J wobec 51,6 J). Oszczędność (ok. 3×) pojawia się dopiero, gdy aktualizowane są tylko użyte wiersze tablic — to sprawdza Iteracja 37. Przy używaniu modelu oszczędność energii jest, ale mniejsza niż obliczeń (np. 11× zamiast 20×). To model, nie pomiar; szczegóły: `findings.md`, sekcja 1g.
-- **Co to znaczy:** tę samą jakość można mieć przy 5× mniejszej liczbie tokenów albo przy ok. 20× mniejszych obliczeniach na token (trening i używanie modelu).
-- **Koszt:** pamięć. Model rośnie z 1 MB do 5–14 MB (tablice skwantowane do 4 bitów tracą 0,003 bitu/bajt).
-- **Najważniejsze zastrzeżenie:** model bez żadnej warstwy uwagi bije punkt odniesienia. To znaczy, że przy tak krótkim treningu zwykły Transformer nie nauczył się jeszcze nawet statystyk kilku sąsiednich bajtów. Wszystkie mnożniki powyżej są liczone względem tak niedouczonego modelu.
-- **Mechanizm nie jest nowy.** Prace z 2026 r. (czytałem streszczenia) opisują tablice n-gramów w dużych modelach i podają tam zysk rzędu 1,5–1,9× obliczeń, nie 5–20×.
-- **Większy model:** przy 5× większym modelu tablice dały tylko 0,017 bitu/bajt (Iteracja 26, ODRZUCONE), ale test miał wadę — wspólne tempo uczenia dla pnia i tablic. Poprawiona wersja czeka w kolejce.
+**Jak zysk zmienia się z długością treningu (4 warstwy + tablice + Muon wobec punktu odniesienia):**
+
+| Tokeny treningu | Punkt odniesienia | Z tablicami i Muonem | Zysk |
+|---|---|---|---|
+| 3,3 M | 2,839 | 2,026 | 0,813 |
+| 16,4 M | 2,123 | 1,819 | 0,304 |
+| 41,0 M | 1,950 | 1,739 | 0,211 |
+
+Cztery zastrzeżenia, bez których te liczby wprowadzają w błąd:
+
+- **To skrót, nie nowa zdolność.** Zysk jest największy tam, gdzie zwykły model jest najmniej nauczony. Maleje z długością treningu (tabela wyżej), z rozmiarem modelu (0,217 → 0,075 przy 5× większym) i z ambicją progu: model z jedną wąską warstwą bije punkt odniesienia przy 41 M tokenów już tylko o 0,05, a model bez warstw uwagi przegrywa.
+- **Energia to nie obliczenia (korekta własnego błędu).** Zwykły optymalizator przepisuje w każdym kroku całe tablice. W modelu analitycznym trening 5× krótszy nie oszczędza przez to energii wcale, a „98× mniej obliczeń” to ok. 3× mniej energii. Napisałem optymalizator aktualizujący tylko użyte wiersze: zachowuje jakość i rusza 17× mniej pamięci, ale na tej karcie graficznej działa ok. 2,5× wolniej. Energii nie da się tu zmierzyć bez `sudo`.
+- **Koszt w pamięci.** Model rośnie z 1 MB do 5–14 MB.
+- **Mechanizm nie jest nowy.** Prace z 2026 r. opisują tablice n-gramów w dużych modelach i podają tam zysk rzędu 1,5–1,9× obliczeń.
+
+**Odrzucone:** statystyki n-gramów zliczone jednym przebiegiem i dodane do wyjścia sieci (2,048 wobec 1,906 dla tablic uczonych); wcześniej — zliczanie zamiast sieci i uczenie ciągłe przez tablice.
 
 ## Robotyka (wyłącznie symulacja, ramię 2-członowe)
 
-| Regulator | Prawdziwe epizody | Obiekt nominalny | Z nieidealnościami serwa |
+| Skąd regulator | Prawdziwe epizody | Obiekt nominalny | Z nieidealnościami serwa |
 |---|---|---|---|
-| Identyfikacja równań ruchu + PD z kompensacją | 2–10 | 0,107 | 0,120 |
-| Strojenie PD bezpośrednio na obiekcie | tysiące | 0,107 | 0,123 |
 | Polityka z sieci-modelu świata | 50 | 0,102 | 0,112 |
+| Polityka uczona w zidentyfikowanym symulatorze | 10 | 0,102 | 0,109 |
+| To samo | 5 | 0,102 | 0,110 |
+| To samo | 2 | 0,103 | 0,111 |
+| PD z kompensacją z tej samej identyfikacji | 2–10 | 0,107 | 0,120 |
 
-- Identyfikacja to jedno rozwiązanie układu równań (ok. 15 ms) zamiast ok. 300 s uczenia sieci.
-- Polityka z sieci pozostaje lepsza o 5–6%. Trwa test, czy tę samą politykę da się wyuczyć w zidentyfikowanym symulatorze z 10 epizodów; pierwsze trzy seedy na obiekcie nominalnym dają 0,102.
-- Ramię o 6 stawach (SO-ARM100): sieć-polityka remisuje z prostym PD z nauczoną kompensacją (Iteracja 25, NIEROZSTRZYGNIĘTE); przy zwykłym interfejsie pozycyjnym serw uczenie jest gorsze niż wysłanie celu wprost (ODRZUCONE).
-- Zastrzeżenie: obiekt nominalny leży dokładnie w założonej klasie modeli; obiektu o innej budowie nie testowałem.
+- Identyfikacja to jedno rozwiązanie układu równań na 8 parametrów ruchu (ok. 15 ms) zamiast uczenia sieci-modelu.
+- Oszczędność dotyczy prawdziwych epizodów (10–25×), nie obliczeń: uczenie polityki trwa tyle samo.
+- **Granica wyniku:** działa, gdy znamy postać równań ruchu. Obiekt testowy różnił się od założeń tylko tarciem, strefą martwą i czujnikami; obiektu o innej budowie ani ramienia o 6 stawach tą metodą nie testowałem. Przy 6 stawach sieć-polityka tylko remisuje z prostym PD (Iteracja 25).
 
-## Odrzucone
-- Uczenie przez samo zliczanie n-gramów zamiast sieci (3, 4); uczenie ciągłe przez tablice (10, 15).
-- Tablice przy większym modelu ze wspólnym tempem uczenia (26) — do powtórzenia w poprawionej postaci.
-
-## Korekty własnych wyników
-Dwukrotnie okazało się, że moje punkty odniesienia były niedostrojone (tempo uczenia; wzmocnienia PID). Po poprawce zysk tablic spadł z 0,45 do 0,217 bitu/bajt, a przewaga uczenia nad klasyką z modelem w robotyce okazała się remisem. Od tego czasu nic nie potwierdzam, dopóki optimum punktu odniesienia nie leży wewnątrz siatki strojenia. Szczegóły: `findings.md`, sekcja 1d.
+## Korekty własnych wyników (trzy)
+1. Punkty odniesienia w modelach językowych miały źle dobrane tempo uczenia; po poprawce zysk tablic spadł z 0,45 do 0,217.
+2. Regulatory PID w robotyce były słabo nastrojone; „przewaga nad klasyką z modelem” okazała się remisem.
+3. Utożsamiałem obliczenia z energią; po doliczeniu ruchu pamięci oszczędność energii treningu w dużej mierze znika.
 
 ## W toku
-- Iteracja 29: jak zysk zmienia się z długością treningu (do 41 M tokenów).
-- Iteracja 31: tablice zliczone jednym przebiegiem po danych zamiast uczonych.
-- Iteracja 32: tablice przy większym modelu z osobnym tempem uczenia.
-- Iteracja 34: polityka uczona w zidentyfikowanym symulatorze.
-- Iteracja 35: czy model z jedną warstwą wygrywa także przy dłuższym treningu.
+- Iteracja 42: czyste czasy kroku na nieobciążonej maszynie (pierwszy prawdziwy pomiar czasu).
+- Iteracja 40: pełna epoka danych (95 M tokenów), ok. 3 h.
+- Potem: najkrótszy zmierzony czas treningu do ustalonej jakości — jedyna miara kosztu, którą da się tu naprawdę zmierzyć.
 
 ## Ograniczenia całości
 - Robotyka: wyłącznie symulacja; nic nie było uruchamiane na fizycznym robocie.
-- LLM: modele do ~3 M parametrów, do 41 M tokenów; liczby na enwik8 nieporównywalne z literaturą (okna 128 bajtów).
-- Energia: wyłącznie model analityczny; żadnego pomiaru dżuli (pomiar wymaga `sudo`, opcje w `to_human/SCALING_ESCALATION.md`).
-- Czasy kroków: biegi szły równolegle, więc czasów nie podaję jako pomiaru.
+- LLM: modele do ~3 M parametrów, do 41 M tokenów, jeden korpus; liczby nieporównywalne z literaturą (okna 128 bajtów).
+- Energia: wyłącznie model analityczny; czasy dotąd z obciążonej maszyny.
 
 ## Gdzie co jest
-`findings.md` (wpisy iteracji; syntezy w sekcjach 1e i 1f; literatura 2026 w 2.6), `results.tsv`, `DEAD_ENDS.md`, `IDEAS_QUEUE.md`, `PREREG.md`, `src/`, `tests/` (54 szybkie + 2 wolne), `scripts/`, `reports/`, `to_human/SCALING_ESCALATION.md`.
+`findings.md` (wpisy iteracji; syntezy 1e–1h; korekta energii 1g; literatura 2026 w 2.6), `results.tsv`, `DEAD_ENDS.md`, `IDEAS_QUEUE.md`, `PREREG.md`, `src/`, `tests/` (59 szybkich + 2 wolne), `scripts/`, `reports/`, `to_human/SCALING_ESCALATION.md`.
