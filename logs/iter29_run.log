@@ -17,3 +17,8 @@ t29_base400_lr0.032_s2: val_bpb 2.8442
 WYNIK {"tag": "t29_base400", "param": "lr", "points_seed0": {"0.016": 2.8735, "0.032": 2.8045, "0.064": 3.0268}, "best": 0.032, "bracketed": true, "best_seeds": [2.8045, 2.8693, 2.8442], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--steps", "400", "--eval_every", "100"]}
 t29_combo400_lr0.032_s0: val_bpb 2.0402
 t29_combo400_lr0.064_s0: val_bpb 2.0214
+t29_combo400_lr0.128_s0: val_bpb 2.0194
+t29_combo400_lr0.256_s0: val_bpb 2.0271
+t29_combo400_lr0.128_s1: val_bpb 2.0219
+t29_combo400_lr0.128_s2: val_bpb 2.0363
+WYNIK {"tag": "t29_combo400", "param": "lr", "points_seed0": {"0.032": 2.0402, "0.064": 2.0214, "0.128": 2.0194, "0.256": 2.0271}, "best": 0.128, "bracketed": true, "best_seeds": [2.0194, 2.0219, 2.0363], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--opt", "muon", "--muon_lr", "0.04", "--ngram_orders", "2,3,4,6", "--steps", "400", "--eval_every", "100"]}

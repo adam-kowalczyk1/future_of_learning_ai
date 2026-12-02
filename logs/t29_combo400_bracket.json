@@ -1,0 +1,31 @@
+{
+ "tag": "t29_combo400",
+ "param": "lr",
+ "points_seed0": {
+  "0.032": 2.0402,
+  "0.064": 2.0214,
+  "0.128": 2.0194,
+  "0.256": 2.0271
+ },
+ "best": 0.128,
+ "bracketed": true,
+ "best_seeds": [
+  2.0194,
+  2.0219,
+  2.0363
+ ],
+ "rest": [
+  "--corpus",
+  "data/dl_enwik8/enwik8",
+  "--opt",
+  "muon",
+  "--muon_lr",
+  "0.04",
+  "--ngram_orders",
+  "2,3,4,6",
+  "--steps",
+  "400",
+  "--eval_every",
+  "100"
+ ]
+}

@@ -1247,6 +1247,46 @@ Werdykt: KOREKTA (audyt po fakcie)  (Decyzja pętli: poprawić wcześniejsze wpi
 Następne pytanie: czy optymalizator aktualizujący tylko dotknięte wiersze zachowuje jakość (±0,01 bpb)? → Iteracja 37.
 ```
 
+```text
+Iteracja: 29 | Domena: LLM | Sprzęt: M1 Max MPS (src/, scripts/lr_bracket.py, scripts/run_iter29.sh)
+Oś przełomu & Mechanizm: bez nowego mechanizmu — jak zysk przepisu „Muon + tablice n-gramów” (4 warstwy) zależy od
+  budżetu treningu, gdy OBIE strony mają lr strojone przy każdym budżecie (3,3 M / 16,4 M / 41,0 M tokenów).
+Kotwica problemu & Odrzucone ukryte założenie: że zysk zmierzony przy 16,4 M tokenów (0,304 bpb) jest stałą cechą
+  przepisu; Iteracja 16 sugerowała zanik, ale przy niedostrojonym lr.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, fp96, 4 warstwy, 3 seedy, wszystkie optima lr
+  wewnątrz siatek (baseline przy 5000 kroków po dołożeniu punktu 0,004) [VERIFIED, logs/t29_*_bracket.json;
+  wiersz 2000 kroków z Iteracji 21 i 24]:
+      budżet                 baseline AdamW (lr)                    Muon + tablice (lr AdamW)                 zysk
+      400 kroków, 3,3 M      2,8045 / 2,8693 / 2,8442 → 2,8393 (0,032)   2,0194 / 2,0219 / 2,0363 → 2,0259 (0,128)   0,813
+      2000 kroków, 16,4 M    2,1164 / 2,1268 / 2,1242 → 2,1225 (0,016)   1,8158 / 1,8190 / 1,8211 → 1,8186 (0,064)   0,304
+      5000 kroków, 41,0 M    1,9646 / 1,9486 / 1,9354 → 1,9495 (0,008)   1,7352 / 1,7369 / 1,7435 → 1,7385 (0,064)   0,211
+  Okna nowe przy 5000 kroków: 2,016–2,045 vs 1,818–1,826 (zysk 0,209).
+  Zysk w bpb maleje z budżetem: ×0,37 przy 5× większym budżecie, potem ×0,69 przy 2,5× większym (między dwoma
+  ostatnimi punktami zysk ~ tokeny^-0,40) [INFERRED z trzech punktów].
+  Oszczędność tokenów do końcowego poziomu baseline'u pozostaje ~5×: przy 5000 kroków połączenie osiąga 1,9495
+  w kroku ~950 (interpolacja krzywej, 5,2×) [INFERRED]; przy 2000 kroków test bezpośredni dał 5× (Iteracja 27).
+  FLOPs treningu na token jak baseline (3,39e6). Ruch pamięci optymalizatora 705 MB na krok wobec 14 MB.
+  Energia (model analityczny z ruchem bajtów, Iteracja 36) [INFERRED]: przy równych tokenach 5,5× WIĘCEJ niż baseline;
+  do jakości baseline'u przy 41 M tokenów: 950 kroków × 17,2 µJ/token vs 5000 × 3,15 µJ/token → 1,04× (brak oszczędności)
+  przy gęstym AdamW na tablicach; ~3,3× mniej przy aktualizacji tylko użytych wierszy (Iteracja 37 w toku).
+  Pamięć pracy 4,0 GiB RSS + 3,4 GiB MPS; model 51 MB FP16. Czasy zanieczyszczone (3–4 zadania GPU naraz).
+Artefakty Inżynieryjne & Testy (Full Dev): scripts/run_iter29.sh; domknięcie siatki baseline'u osobnym wywołaniem
+  lr_bracket (logs/iter29b_run.log), zgodnie z prerejestracją.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 6b937ce [VERIFIED]. Zysk malejący do ~1,5–1,9×
+  obliczeń w dużej skali podaje literatura (arXiv 2610.20456, streszczenie) [REPORTED] — trend lokalny jest z tym zgodny.
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  T1 (5000 kroków: każdy seed połączenia lepszy od każdego seeda baseline'u): 1,7435 < 1,9354 → TAK.
+  T2 (zysk przy 5000 kroków ≥ 0,15): 0,211 → TAK.
+  Audyt: (1) trzy punkty w obrębie 1,1 dekady; ekstrapolacja tokeny^-0,40 dałaby ~0,15 bpb przy pełnej epoce (95 M)
+  i ~0,06 przy 1 mld tokenów — to hipoteza, nie pomiar; (2) baseline przy 400 krokach jest głęboko niedouczony
+  (2,84), więc zysk 0,81 mówi głównie o tym, jak wolno startuje zwykły Transformer; (3) lr Muona stałe (0,04);
+  (4) jeden rozmiar modelu; (5) energia: patrz wyżej — oszczędność tokenów nie jest oszczędnością energii.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP / PROCEED)
+  Zysk utrzymuje się przy 2,5× dłuższym treningu (0,211 bpb, pełna separacja seedów), ale maleje z budżetem;
+  stała pozostaje oszczędność tokenów ~5×.
+Następne pytanie: pełna epoka (95 M tokenów) na nieobciążonej maszynie — czy trend tokeny^-0,40 się utrzymuje?
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

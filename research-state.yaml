@@ -1,6 +1,6 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: INNER
-ostatni_zapis: "2026-12-02T04:43+01:00"
+ostatni_zapis: "2026-12-02T04:51+01:00"
 iteracje_zakonczone:
   1: "NIEROZSTRZYGNIĘTE — ternary przy równych bitach: 1,7729 vs 2,0366 (równe tokeny, TAK), vs 1,6580 (równe FLOPs treningu, NIE)"
   2: "NIEROZSTRZYGNIĘTE — model świata 0,1026 vs PID-oracle 0,1391; kryterium H2a wadliwe"
@@ -16,6 +16,7 @@ iteracje_zakonczone:
   14: "POTWIERDZONE — PID strojony w modelu świata: 0,1416 vs PID-50 0,2134 i PID-oracle 0,1391; polityka neuronowa 0,1019"
   16: "POTWIERDZONE — enwik8, 5000 kroków: tablice 1,8782 vs fp96 2,1215; zysk 0,2432 = 53,9% zysku z 2000 kroków (maleje z treningiem)"
   17: "ODRZUCONE — SO-ARM100 (pierwsza adaptacja): polityka 0,1390 vs komenda wprost 0,1038; żaden PID na wierzchu serwa też nie bije odruchu"
+  29: "POTWIERDZONE — zysk Muon + tablice (4 warstwy) vs dostrojony baseline: 0,813 przy 400 krokach (2,0259 vs 2,8393), 0,304 przy 2000, 0,211 przy 5000 (1,7385 vs 1,9495); maleje ~tokeny^-0,40; oszczędność tokenów ~5× stała; energia przy gęstym AdamW bez oszczędności"
   36: "KOREKTA (audyt po fakcie) — energia ≠ FLOPs: gęsty AdamW na tablicach rusza 705 MB na krok (baseline 14 MB); w modelu analitycznym energia treningu na token jest 1,5–5,5× WIĘKSZA niż baseline'u, a 5× krótszy trening nie oszczędza energii (56,5 J vs 51,6 J); przy rzadkich aktualizacjach 3,1× mniej. Tabela korekt: findings.md sekcja 1g."
   34: "POTWIERDZONE — polityka uczona w zidentyfikowanym symulatorze z 10 epizodów: nominalny 0,1019, serwo 0,1090 (polityka z sieci-modelu po 50 epizodach: 0,1020 / 0,1123); obliczenia uczenia polityki nie mniejsze, mniej prawdziwych epizodów (5×)"
   35: "POTWIERDZONE — 5000 kroków (41 M tokenów): 1 warstwa + tablice + Muon 1,7782 vs baseline 1,9495 (każdy seed lepszy, 3,53× mniej FLOPs/token) i vs 4 warstwy + tablice + Muon 1,7385 (strata 0,040; przy 2000 kroków 0,039)"
@@ -39,12 +40,10 @@ iteracje_zakonczone:
   6: "POTWIERDZONE — tablice n-gramów 4×2^16: 1,6663 vs fp96 2,0366 przy równych FLOPs; kontrola przesuniętych indeksów 2,0539; 2^12 wierszy: 1,8025; koszt: pamięć 51,3 MB"
 petla_zewnetrzna_1: "zrobiona 20:10 (findings.md sekcja 1a): operator Problem Reformulation, kierunek DEEPEN na dwóch osiach"
 iteracje_w_toku:
-  29: "LLM, zysk Muon + tablice w funkcji budżetu. Część 5000 kroków GOTOWA: B5000 1,9495 (1,9646/1,9486/1,9354), C5000 1,7385 (1,7352/1,7369/1,7435), obie siatki domknięte → zysk 0,2110 (T1 i T2 spełnione; przy 2000 kroków 0,3039). Część 400 kroków (raportowana, bez werdyktu) W TOKU: logs/t29_base400_bracket.json, logs/t29_combo400_bracket.json. Wpis po zakończeniu skryptu."
   31: "LLM, tablice ZLICZEŃ n-gramów (późna fuzja, src/data/counts.py, --tables counts|both) zamiast tablic uczonych: bash scripts/run_iter31.sh → logs/iter31_run.log, logs/k31_*_bracket.json; uruchamiane po pojawieniu się logs/g30_L1d64_bracket.json. Kryterium Z1: K4 (4 warstwy + zliczenia) wszystkie seedy ≤ 1,9249 i średnia ≤ 1,9059; ODRZUCONE przy średniej > 2,0142."
   32: "LLM, tablice przy d = 240 z rozdzielonym lr (pień 0,004 stałe, lr tablic strojone: lr_bracket --fixed_trunk_lr): bash scripts/run_iter32.sh → logs/iter32_run.log, logs/h32_fp240_ng16_bracket.json; uruchamiane po pojawieniu się logs/k31_L4both_bracket.json. Kryteria jak w 26 (separacja od 1,8969; zysk ≥ 0,10)."
   31b: "K4 (4 warstwy + zliczenia, późna fuzja) — siatka DOMKNIĘTA: 0,002 → 2,0586; 0,004 → 2,0465 / 2,0489 / 2,0497 (średnia 2,0484); 0,008 → 2,0467; 0,016 → 2,0705 → powyżej progu odrzucenia 2,0142 (werdykt ODRZUCONE do zapisania po zakończeniu ramienia KB). K0: 2,1777 / 2,1796 / 2,1818. KB (zliczenia + tablice uczone) w toku: lr 0,016 → 1,9104."
   37: "LLM, kernel: optymalizator wierszowy LazyRowAdam (src/kernels/sparse_rows.py, --table_opt rows, --table_lr_mult): bash scripts/run_iter37.sh → logs/iter37_run.log, logs/e37_rows_bracket.json. Kryteria K1 (średnia ≤ 1,8286, każdy seed ≤ 1,8311), K2 (ruch bajtów ≤ 141 MB/krok); ODRZUCONE przy średniej > 1,8486."
-  29b: "ZROBIONE — baseline przy 5000 kroków: lr 0,004 → 2,0196; 0,008 → 1,9646; 0,016 → 1,9704 (optimum 0,008 wewnątrz siatki); B5000 = 1,9646 / 1,9486 / 1,9354 (średnia 1,9495). Do wpisu Iteracji 29."
 petla_zewnetrzna_6: "zrobiona 04:45 (findings.md sekcja 1g): operator Constraint Manipulation — miara kosztu = modelowana energia z ruchem bajtów; wąskie gardło = optymalizator tablic; kierunek DEEPEN (Iteracja 37: rzadkie aktualizacje; potem czyste czasy i pełna epoka)"
 petla_zewnetrzna_5: "zrobiona 02:35 (findings.md sekcja 1f): wzorzec — tanio dostarczyć to, czego baseline uczy się gradientem; operator Structural Bisociation (zliczanie w LLM ↔ identyfikacja LS w robotyce); kierunek DEEPEN LLM + BROADEN robotyka (Iteracja 33)"
 petla_zewnetrzna_4: "zrobiona 01:10 (findings.md sekcja 1e): po audytach zostają zyski kilkudziesięciu procent do kilku razy, addytywne; operator Constraint Manipulation na własnym protokole; kierunek DEEPEN przepisu łączonego LLM"
@@ -55,7 +54,7 @@ legacy: "stary kod przeniesiony do legacy/ (21:05); PREREG.md jest w katalogu g�
 nastepny_krok: "Zapisać werdykty 35, 29, 31, 34, 32 po zakończeniu biegów. Potem Pętla Zewnętrzna nr 6 i dwa testy na NIEOBCIĄŻONEJ maszynie: (a) czyste czasy kroków wszystkich wariantów, (b) pełna epoka enwik8 (95 M tokenów, 11 600 kroków): baseline vs 4 warstwy + tablice + Muon vs 1 warstwa + tablice + Muon, lr z 3 punktów. Zliczenia: wczesna fuzja (wektor zliczeń rzutowany macierzą wyjściową na wejście, jak w COUNT) jako warunek powrotu po odrzuceniu późnej fuzji."
 najlepszy_wynik: "PO AUDYTACH. LLM (enwik8, fp96, 2000 kroków, lr strojone osobno): baseline AdamW 2,1225; tablice 1,9059; Muon 2,0222; Muon + tablice 1,8186 (zysk 0,304, addytywny w 96%). Robotyka (symulacja): polityka z modelu świata z 50 epizodów J ≈ 0,102 — o 22% lepsza od najlepszego PID (0,131), remis z PD + kompensacją z prawdziwego modelu (0,104); PD + kompensacja z nauczonego modelu 0,108."
 odrzucone_z_rzedu: 0  # 33 potwierdzone
-iteracje_od_petli_zewnetrznej: 0
+iteracje_od_petli_zewnetrznej: 1
 literatura: "raport gotowy i wysłany: reports/Oszczędny trening modeli od zera.md; notatki w research_notes/"
 zasady_lokalne:
   - "ENERGIA ≠ FLOPs (Iteracja 36): przy każdym twierdzeniu o koszcie treningu podawać też ruch bajtów optymalizatora (28 B na aktualizowany parametr na krok) i energię z lm_train_uj_per_token; nie pisać „energia proporcjonalna do FLOPs”"
