@@ -71,6 +71,7 @@ with Profile() as prof:
         print(f"ŚREDNIA polityka k={k}: J {st.mean(js):.4f} (min {min(js)}, max {max(js)})", flush=True)
     for k in (int(x) for x in a.ks.split(",")):
         js = [r["J_pd_ff"][0] for r in out["sysid"] if r["epizody"] == k]
-        print(f"ŚREDNIA k={k}: J_pd_ff {st.mean(js):.4f} (min {min(js)}, max {max(js)})", flush=True)
+        if js:
+            print(f"ŚREDNIA k={k}: J_pd_ff {st.mean(js):.4f} (min {min(js)}, max {max(js)})", flush=True)
 out["profile"] = prof.report()
 json.dump(out, open(a.out, "w"), indent=1, ensure_ascii=False)

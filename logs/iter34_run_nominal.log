@@ -1,0 +1,14 @@
+ODNIESIENIA (siatka na obiekcie) (0.1355, 0.0331) (0.1073, 0.0003)
+POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 40, "epizody": 10, "J": [0.1019, 0.0017], "delay": 5, "t_polityka_s": 603.4}
+POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 41, "epizody": 10, "J": [0.1021, 0.0019], "delay": 5, "t_polityka_s": 597.2}
+POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 42, "epizody": 10, "J": [0.1017, 0.0014], "delay": 5, "t_polityka_s": 648.6}
+POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 43, "epizody": 10, "J": [0.102, 0.0018], "delay": 5, "t_polityka_s": 708.2}
+POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 44, "epizody": 10, "J": [0.102, 0.0017], "delay": 5, "t_polityka_s": 637.2}
+ŚREDNIA polityka k=10: J 0.1019 (min 0.1017, max 0.1021)
+Traceback (most recent call last):
+  File "/Users/admin/future_of_learning_ai/scripts/arm_sysid.py", line 74, in <module>
+    print(f"ŚREDNIA k={k}: J_pd_ff {st.mean(js):.4f} (min {min(js)}, max {max(js)})", flush=True)
+                                    ~~~~~~~^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/statistics.py", line 177, in mean
+    raise StatisticsError('mean requires at least one data point')
+statistics.StatisticsError: mean requires at least one data point
