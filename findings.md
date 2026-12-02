@@ -910,6 +910,38 @@ Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP / PROCEED)
 Następne pytanie: czy połączenie trenowane 5× krócej (400 kroków) rzeczywiście dorównuje baseline'owi z 2000 kroków?
 ```
 
+```text
+Iteracja: 27 | Domena: LLM | Sprzęt: M1 Max MPS (src/, scripts/lm.py)
+Oś przełomu & Mechanizm: oszczędność danych i obliczeń treningu — Muon (bloki) + haszowane tablice n-gramów (AdamW),
+  harmonogram zaprojektowany na 400 kroków zamiast 2000.
+Kotwica problemu & Odrzucone ukryte założenie: że „5,9× mniej tokenów” z interpolacji krzywej 2000-krokowej
+  (Iteracja 24) przenosi się na bieg o krótkim budżecie — wymagało pomiaru wprost.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, fp96 [VERIFIED, logs/d27_combo400_s*.json;
+  baseline: logs/a21_fp96_lr0.016_s*.json]:
+                                   tokeny     FLOPs treningu   val bpb (seedy 0/1/2)          średnia   okna nowe
+      baseline AdamW, 2000 kroków  16,38 M    5,56e13          2,1164 / 2,1268 / 2,1242       2,1225    2,200–2,210
+      Muon + tablice, 400 kroków    3,28 M    1,11e13          2,0214 / 2,0265 / 2,0379       2,0286    2,102–2,120
+  5,0× mniej tokenów i 5,0× mniej FLOPs treningu; wynik lepszy o 0,094 bpb (na oknach nowych o 0,094).
+  Czas treningu: biegi 400-krokowe szły równolegle z dwoma innymi zadaniami (79–86 s) — pomiar zanieczyszczony.
+  Z czasu kroku biegów 2000-krokowych (baseline 137 s, połączenie 179 s na 2000 kroków): ~36 s wobec 137 s,
+  czyli ~3,8× krócej [INFERRED]. Pamięć: 3,8–4,0 GiB RSS + 3,4 GiB MPS; model 51,3 MB w FP16 (tablice),
+  14 MB przy tablicach 4-bitowych (zmierzone przy starym lr; przy lr 0,064 sprawdzane w Iteracji 28).
+  Energia: brak pomiaru; proporcjonalna do FLOPs wg modelu analitycznego [INFERRED].
+Artefakty Inżynieryjne & Testy (Full Dev): bez zmian w src/; 44 testy szybkie przechodzą.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 7d66edc [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  D1 (każdy seed połączenia po 400 krokach < 2,1164): najgorszy 2,0379 → TAK (zapas 0,079).
+  Audyt: (1) porównanie to „metoda przy 1/5 budżetu vs baseline przy pełnym, dostrojonym budżecie” — nie mówi,
+  ile wynosi zysk, gdy obie strony mają 1/5 budżetu; (2) lr połączenia nie było strojone pod 400 kroków (działa na
+  niekorzyść metody); (3) koszt wyliczenia indeksów n-gramów (4 hasze na bajt) nie jest w FLOPs — rząd 10 działań
+  na token wobec 3,4e6; (4) punkt równej jakości leży poniżej 400 kroków, ale nie był mierzony — „5×” to dolne
+  ograniczenie, nie oszacowanie; (5) model 0,5 M wag, wczesna faza uczenia (do 16 M tokenów).
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP / PROCEED)
+  Mały bajtowy LM z Muonem i tablicami n-gramów osiąga jakość lepszą od dostrojonego baseline'u przy 5× mniejszej
+  liczbie tokenów i FLOPs treningu; koszt: +14 do +50 MB pamięci modelu i krok ok. 1,3× dłuższy.
+Następne pytanie: czy ten sam zapas da się wymienić na mniejszy model (≥ 3× mniej FLOPs na token) przy równych tokenach? → Iteracja 28.
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
