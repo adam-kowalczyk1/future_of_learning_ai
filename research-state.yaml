@@ -1,6 +1,6 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: INNER
-ostatni_zapis: "2026-12-02T03:32+01:00"
+ostatni_zapis: "2026-12-02T03:52+01:00"
 iteracje_zakonczone:
   1: "NIEROZSTRZYGNIĘTE — ternary przy równych bitach: 1,7729 vs 2,0366 (równe tokeny, TAK), vs 1,6580 (równe FLOPs treningu, NIE)"
   2: "NIEROZSTRZYGNIĘTE — model świata 0,1026 vs PID-oracle 0,1391; kryterium H2a wadliwe"
@@ -40,7 +40,8 @@ iteracje_w_toku:
   31: "LLM, tablice ZLICZEŃ n-gramów (późna fuzja, src/data/counts.py, --tables counts|both) zamiast tablic uczonych: bash scripts/run_iter31.sh → logs/iter31_run.log, logs/k31_*_bracket.json; uruchamiane po pojawieniu się logs/g30_L1d64_bracket.json. Kryterium Z1: K4 (4 warstwy + zliczenia) wszystkie seedy ≤ 1,9249 i średnia ≤ 1,9059; ODRZUCONE przy średniej > 2,0142."
   32: "LLM, tablice przy d = 240 z rozdzielonym lr (pień 0,004 stałe, lr tablic strojone: lr_bracket --fixed_trunk_lr): bash scripts/run_iter32.sh → logs/iter32_run.log, logs/h32_fp240_ng16_bracket.json; uruchamiane po pojawieniu się logs/k31_L4both_bracket.json. Kryteria jak w 26 (separacja od 1,8969; zysk ≥ 0,10)."
   34: "Robotyka (sym.), polityka uczona w ZIDENTYFIKOWANYM symulatorze z 10 epizodów. Nominalny GOTOWY: 0,1019 / 0,1021 / 0,1017 / 0,1020 / 0,1020 (średnia 0,1019; P1 ≤ 0,1040 spełnione) — skrypt wywrócił się na końcowym wydruku, JSON odtworzony z logu (logs/iter34_run_nominal.log → logs/iter34_identpolicy_nominal.json); błąd poprawiony. Serwo W TOKU: logs/iter34_run_servo.log → logs/iter34_identpolicy_servo.json (P2 ≤ 0,1145)."
-  35: "LLM, głębokość × budżet: 1 warstwa + tablice + Muon przy 5000 kroków (bash scripts/run_iter35.sh → logs/iter35_run.log, logs/d35_L1combo5000_bracket.json); odniesienia B5000 i C5000 z Iteracji 29. Kryteria D1 (każdy seed lepszy od każdego seeda B5000), D2 (strata do C5000 ≤ 0,08)."
+  35: "LLM, głębokość × budżet: 1 warstwa + tablice + Muon, 5000 kroków: lr 0,032 → 1,7781 / 1,7743 / 1,7821 (średnia 1,7782); 0,064 → 1,7864; optimum na krawędzi → domknięcie od dołu (0,016) w toku: logs/iter35b_run.log (nadpisze logs/d35_L1combo5000_bracket.json). Odniesienia z 29: B5000 1,9495; C5000 w toku (seed 0: 1,7352 przy lr 0,064). Kryteria D1, D2 (strata ≤ 0,08)."
+  31b: "Domknięcie siatki K4 (4 warstwy + zliczenia) od dołu: lr 0,004 (logs/iter31b_run.log) — po 35b. Dotychczas K4: 0,008 → 2,0467 (krok 0: 2,5606; krok 500: 2,1147), 0,016 → 2,0705; próg odrzucenia: średnia > 2,0142."
   29b: "ZROBIONE — baseline przy 5000 kroków: lr 0,004 → 2,0196; 0,008 → 1,9646; 0,016 → 1,9704 (optimum 0,008 wewnątrz siatki); B5000 = 1,9646 / 1,9486 / 1,9354 (średnia 1,9495). Do wpisu Iteracji 29."
 petla_zewnetrzna_5: "zrobiona 02:35 (findings.md sekcja 1f): wzorzec — tanio dostarczyć to, czego baseline uczy się gradientem; operator Structural Bisociation (zliczanie w LLM ↔ identyfikacja LS w robotyce); kierunek DEEPEN LLM + BROADEN robotyka (Iteracja 33)"
 petla_zewnetrzna_4: "zrobiona 01:10 (findings.md sekcja 1e): po audytach zostają zyski kilkudziesięciu procent do kilku razy, addytywne; operator Constraint Manipulation na własnym protokole; kierunek DEEPEN przepisu łączonego LLM"
