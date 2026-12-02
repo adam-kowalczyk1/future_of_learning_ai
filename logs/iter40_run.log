@@ -2,3 +2,5 @@ ep40_base_lr0.004_s0: val_bpb 1.9168
 ep40_base_lr0.008_s0: val_bpb 1.854
 ep40_base_lr0.016_s0: val_bpb 1.8657
 ep40_base_lr0.008_s1: val_bpb 1.8462
+ep40_base_lr0.008_s2: val_bpb 1.839
+WYNIK {"tag": "ep40_base", "param": "lr", "points_seed0": {"0.004": 1.9168, "0.008": 1.854, "0.016": 1.8657}, "best": 0.008, "bracketed": true, "best_seeds": [1.854, 1.8462, 1.839], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--steps", "11600", "--eval_every", "1160", "--timeout_s", "3600"]}

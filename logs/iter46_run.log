@@ -15,3 +15,22 @@ POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 62, "epizody": 5, "J": [0.1042, 0.0037], "d
 ŚREDNIA polityka k=5: J 0.1038 (min 0.1033, max 0.1042)
 ODNIESIENIA (siatka na obiekcie) (0.1355, 0.0331) (0.1073, 0.0003)
 POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 60, "epizody": 5, "J": [0.1021, 0.0019], "delay": 5, "t_polityka_s": 567.0}
+POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 61, "epizody": 5, "J": [0.1021, 0.0018], "delay": 5, "t_polityka_s": 554.9}
+POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 62, "epizody": 5, "J": [0.1022, 0.0018], "delay": 5, "t_polityka_s": 553.0}
+ŚREDNIA polityka k=5: J 0.1021 (min 0.1021, max 0.1022)
+ODNIESIENIA (siatka na obiekcie) (0.1468, 0.0448) (0.123, 0.0169)
+SYSID {"seed": 60, "epizody": 5, "J_pd_ff": [0.1196, 0.0125], "J_pd": [0.1565, 0.0592], "J_w_modelu": 0.0657, "krawedz": [false, false], "K": [4.0, 4.0, 0.0, 0.0, 0.2, 0.2], "blad_ff_Nm": 0.0209, "t_ls_ms": 14.6, "t_strojenie_s": 3.5, "delay": 6, "reszta": 0.01571966527533542, "theta": {"A": 0.01456, "B": 0.00147, "D": 0.0113, "E": 0.00135, "G1": 0.43712, "G2": 0.15194, "bv": 0.22397, "tc": 0.06908}, "probek": 590}
+SYSID {"seed": 61, "epizody": 5, "J_pd_ff": [0.1202, 0.0131], "J_pd": [0.1468, 0.0448], "J_w_modelu": 0.066, "krawedz": [false, false], "K": [4.0, 4.0, 0.0, 0.0, 0.2, 0.2], "blad_ff_Nm": 0.0182, "t_ls_ms": 15.5, "t_strojenie_s": 3.75, "delay": 6, "reszta": 0.014907930950628168, "theta": {"A": 0.01482, "B": 0.00184, "D": 0.01129, "E": 0.00128, "G1": 0.41977, "G2": 0.15655, "bv": 0.21992, "tc": 0.0856}, "probek": 590}
+SYSID {"seed": 62, "epizody": 5, "J_pd_ff": [0.1202, 0.0131], "J_pd": [0.1565, 0.0592], "J_w_modelu": 0.0654, "krawedz": [false, false], "K": [4.0, 4.0, 0.0, 0.0, 0.2, 0.2], "blad_ff_Nm": 0.0181, "t_ls_ms": 15.9, "t_strojenie_s": 3.88, "delay": 6, "reszta": 0.015468700742851883, "theta": {"A": 0.01485, "B": 0.0013, "D": 0.01122, "E": 0.00119, "G1": 0.41987, "G2": 0.15627, "bv": 0.22318, "tc": 0.08358}, "probek": 590}
+ŚREDNIA k=5: J_pd_ff 0.1200 (min 0.1196, max 0.1202)
+ODNIESIENIA (siatka na obiekcie) (0.1468, 0.0448) (0.123, 0.0169)
+POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 60, "epizody": 5, "J": [0.1157, 0.0114], "delay": 6, "t_polityka_s": 60.4}
+POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 61, "epizody": 5, "J": [0.1173, 0.0129], "delay": 6, "t_polityka_s": 59.7}
+POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 62, "epizody": 5, "J": [0.1198, 0.0159], "delay": 6, "t_polityka_s": 67.8}
+ŚREDNIA polityka k=5: J 0.1176 (min 0.1157, max 0.1198)
+ODNIESIENIA (siatka na obiekcie) (0.1468, 0.0448) (0.123, 0.0169)
+POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 60, "epizody": 5, "J": [0.1107, 0.0068], "delay": 6, "t_polityka_s": 242.9}
+POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 61, "epizody": 5, "J": [0.1105, 0.0066], "delay": 6, "t_polityka_s": 245.7}
+POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 62, "epizody": 5, "J": [0.1115, 0.008], "delay": 6, "t_polityka_s": 245.3}
+ŚREDNIA polityka k=5: J 0.1109 (min 0.1105, max 0.1115)
+ODNIESIENIA (siatka na obiekcie) (0.1468, 0.0448) (0.123, 0.0169)

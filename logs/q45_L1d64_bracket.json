@@ -1,0 +1,37 @@
+{
+ "tag": "q45_L1d64",
+ "param": "lr",
+ "points_seed0": {
+  "0.064": 1.8289,
+  "0.128": 1.8363
+ },
+ "best": 0.064,
+ "bracketed": false,
+ "best_seeds": [
+  1.8289,
+  1.8261,
+  1.8359
+ ],
+ "rest": [
+  "--corpus",
+  "data/dl_enwik8/enwik8",
+  "--opt",
+  "muon",
+  "--muon_lr",
+  "0.04",
+  "--ngram_orders",
+  "2,3,4,6",
+  "--ng_ptq_bits",
+  "4",
+  "--timeout_s",
+  "1800",
+  "--layers",
+  "1",
+  "--d",
+  "64",
+  "--steps",
+  "4150",
+  "--eval_every",
+  "830"
+ ]
+}
