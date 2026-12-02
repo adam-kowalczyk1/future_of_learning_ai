@@ -1,6 +1,6 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: INNER
-ostatni_zapis: "2026-12-02T04:56+01:00"
+ostatni_zapis: "2026-12-02T05:30+01:00"
 iteracje_zakonczone:
   1: "NIEROZSTRZYGNIĘTE — ternary przy równych bitach: 1,7729 vs 2,0366 (równe tokeny, TAK), vs 1,6580 (równe FLOPs treningu, NIE)"
   2: "NIEROZSTRZYGNIĘTE — model świata 0,1026 vs PID-oracle 0,1391; kryterium H2a wadliwe"
@@ -16,6 +16,7 @@ iteracje_zakonczone:
   14: "POTWIERDZONE — PID strojony w modelu świata: 0,1416 vs PID-50 0,2134 i PID-oracle 0,1391; polityka neuronowa 0,1019"
   16: "POTWIERDZONE — enwik8, 5000 kroków: tablice 1,8782 vs fp96 2,1215; zysk 0,2432 = 53,9% zysku z 2000 kroków (maleje z treningiem)"
   17: "ODRZUCONE — SO-ARM100 (pierwsza adaptacja): polityka 0,1390 vs komenda wprost 0,1038; żaden PID na wierzchu serwa też nie bije odruchu"
+  37: "POTWIERDZONE (K1, K2) — optymalizator wierszowy: 1,8257 vs gęsto 1,8186 (+0,007); ruch bajtów 42,3 MB/krok vs 705 MB (16,7× mniej). ALE zmierzone koszty gorsze: czas ~2,5× dłuższy (415–475 s vs 175–180 s, maszyna obciążona; krok optymalizatora 53–110 ms vs 12 ms), pamięć MPS 8,0 vs 3,4 GiB. Zysk energetyczny tylko w modelu; implementacja na MPS do wymiany (CPU/host)."
   31: "ODRZUCONE — tablice ZLICZEŃ jako prior logitów: 4 warstwy 2,0484 (tablice uczone 1,9059; próg 2,0142); 0 warstw 2,1797; zliczenia + uczone 1,9113; zero kroków gradientu 2,56; przewaga tylko do ~250 kroków. Warunek powrotu: wczesna fuzja."
   29: "POTWIERDZONE — zysk Muon + tablice (4 warstwy) vs dostrojony baseline: 0,813 przy 400 krokach (2,0259 vs 2,8393), 0,304 przy 2000, 0,211 przy 5000 (1,7385 vs 1,9495); maleje ~tokeny^-0,40; oszczędność tokenów ~5× stała; energia przy gęstym AdamW bez oszczędności"
   36: "KOREKTA (audyt po fakcie) — energia ≠ FLOPs: gęsty AdamW na tablicach rusza 705 MB na krok (baseline 14 MB); w modelu analitycznym energia treningu na token jest 1,5–5,5× WIĘKSZA niż baseline'u, a 5× krótszy trening nie oszczędza energii (56,5 J vs 51,6 J); przy rzadkich aktualizacjach 3,1× mniej. Tabela korekt: findings.md sekcja 1g."
@@ -43,8 +44,6 @@ petla_zewnetrzna_1: "zrobiona 20:10 (findings.md sekcja 1a): operator Problem Re
 iteracje_w_toku:
   32: "LLM, tablice przy d = 240 z rozdzielonym lr (pień 0,004 stałe, lr tablic strojone: lr_bracket --fixed_trunk_lr): bash scripts/run_iter32.sh → logs/iter32_run.log, logs/h32_fp240_ng16_bracket.json; uruchamiane po pojawieniu się logs/k31_L4both_bracket.json. Kryteria jak w 26 (separacja od 1,8969; zysk ≥ 0,10)."
   38: "Robotyka (sym.), polityka w zidentyfikowanym symulatorze z 5 i 2 epizodów, świeże seedy 50–54: logs/iter38_run_{nominal,servo}.log → logs/iter38_identpolicy_{nominal,servo}.json (dwa procesy CPU równolegle, ~2 h). Kryteria przy k = 5: Q1 nominalny ≤ 0,1040, Q2 serwo ≤ 0,1145; ODRZUCONE przy > 0,1072 / > 0,1196."
-  37: "LLM, kernel: optymalizator wierszowy LazyRowAdam (src/kernels/sparse_rows.py, --table_opt rows, --table_lr_mult): bash scripts/run_iter37.sh → logs/iter37_run.log, logs/e37_rows_bracket.json. Kryteria K1 (średnia ≤ 1,8286, każdy seed ≤ 1,8311), K2 (ruch bajtów ≤ 141 MB/krok); ODRZUCONE przy średniej > 1,8486."
-  37_uwaga_czas: "ZMIERZONE przy obciążonej maszynie (mikrobenchmark, 4 tablice 65 537 × 96, MPS): krok LazyRowAdam 53–110 ms wobec 12,4 ms gęstego AdamW — mniej bajtów, ale 4–9× WOLNIEJ (unique + indeksowany odczyt/zapis na MPS). Bieg e37 trwa przez to ~10+ min. Mniej bajtów ≠ mniej czasu; bez pomiaru dżuli model energii tego nie rozstrzyga. Następny kernel (po 37, jeśli K1 przejdzie): tablice i ich aktualizacja po stronie CPU w pamięci hosta (jak w COUNT), do GPU idą tylko odczytane wiersze; pomiar czasu na nieobciążonej maszynie."
 petla_zewnetrzna_6: "zrobiona 04:45 (findings.md sekcja 1g): operator Constraint Manipulation — miara kosztu = modelowana energia z ruchem bajtów; wąskie gardło = optymalizator tablic; kierunek DEEPEN (Iteracja 37: rzadkie aktualizacje; potem czyste czasy i pełna epoka)"
 petla_zewnetrzna_5: "zrobiona 02:35 (findings.md sekcja 1f): wzorzec — tanio dostarczyć to, czego baseline uczy się gradientem; operator Structural Bisociation (zliczanie w LLM ↔ identyfikacja LS w robotyce); kierunek DEEPEN LLM + BROADEN robotyka (Iteracja 33)"
 petla_zewnetrzna_4: "zrobiona 01:10 (findings.md sekcja 1e): po audytach zostają zyski kilkudziesięciu procent do kilku razy, addytywne; operator Constraint Manipulation na własnym protokole; kierunek DEEPEN przepisu łączonego LLM"
@@ -54,8 +53,8 @@ protokol: "v2 od 20:30 (PROTOCOL.md, sekcja Aktualizacja v2): src/ + tests/ + sc
 legacy: "stary kod przeniesiony do legacy/ (21:05); PREREG.md jest w katalogu głównym; nowe biegi tylko przez scripts/"
 nastepny_krok: "Zapisać werdykty 35, 29, 31, 34, 32 po zakończeniu biegów. Potem Pętla Zewnętrzna nr 6 i dwa testy na NIEOBCIĄŻONEJ maszynie: (a) czyste czasy kroków wszystkich wariantów, (b) pełna epoka enwik8 (95 M tokenów, 11 600 kroków): baseline vs 4 warstwy + tablice + Muon vs 1 warstwa + tablice + Muon, lr z 3 punktów. Zliczenia: wczesna fuzja (wektor zliczeń rzutowany macierzą wyjściową na wejście, jak w COUNT) jako warunek powrotu po odrzuceniu późnej fuzji."
 najlepszy_wynik: "PO AUDYTACH. LLM (enwik8, fp96, 2000 kroków, lr strojone osobno): baseline AdamW 2,1225; tablice 1,9059; Muon 2,0222; Muon + tablice 1,8186 (zysk 0,304, addytywny w 96%). Robotyka (symulacja): polityka z modelu świata z 50 epizodów J ≈ 0,102 — o 22% lepsza od najlepszego PID (0,131), remis z PD + kompensacją z prawdziwego modelu (0,104); PD + kompensacja z nauczonego modelu 0,108."
-odrzucone_z_rzedu: 1  # 31 (przed nim 29 potwierdzone)
-iteracje_od_petli_zewnetrznej: 2
+odrzucone_z_rzedu: 0  # 37 potwierdzone
+iteracje_od_petli_zewnetrznej: 3
 literatura: "raport gotowy i wysłany: reports/Oszczędny trening modeli od zera.md; notatki w research_notes/"
 zasady_lokalne:
   - "ENERGIA ≠ FLOPs (Iteracja 36): przy każdym twierdzeniu o koszcie treningu podawać też ruch bajtów optymalizatora (28 B na aktualizowany parametr na krok) i energię z lm_train_uj_per_token; nie pisać „energia proporcjonalna do FLOPs”"

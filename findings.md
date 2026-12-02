@@ -1331,6 +1331,45 @@ Werdykt: ODRZUCONE  (Decyzja pętli: DISCARD późnej fuzji zliczeń; zachować 
 Następne pytanie: (otwarte, niski priorytet) wczesna fuzja zliczeń — warunek powrotu w DEAD_ENDS.
 ```
 
+```text
+Iteracja: 37 | Domena: LLM (kernel) | Sprzęt: M1 Max MPS (src/kernels/sparse_rows.py, src/learning/train_lm.py, scripts/run_iter37.sh)
+Oś przełomu & Mechanizm: ruch pamięci treningu — LazyRowAdam: gradient liczony względem odczytanych wierszy tablic
+  (gęsty gradient tablicy nie powstaje), sumowany po powtórzeniach, stosowany do wierszy unikalnych; własny zegar
+  Adama na wiersz. Reszta przepisu bez zmian (4 warstwy, Muon lr 0,04, AdamW lr 0,064 dla osadzeń/głowicy/norm).
+Kotwica problemu & Odrzucone ukryte założenie: że tablice trzeba aktualizować w całości (Iteracja 36: 705 MB na krok).
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, 2000 kroków, 3 seedy
+  [VERIFIED, logs/e37_rows_bracket.json; odniesienie gęste: Iteracja 24]:
+      mnożnik lr tablic (seed 0):  1 → 1,8304 | 2 → 1,8214 | 4 → 1,8280   (optimum wewnątrz siatki; lr tablic 0,128)
+      aktualizacja wierszowa   1,8214 / 1,8271 / 1,8285 → 1,8257    okna nowe 1,903–1,911    tablice 4 bit: +0,002–0,004
+      aktualizacja gęsta       1,8158 / 1,8190 / 1,8211 → 1,8186    (różnica +0,0071 bpb)
+  Ruch pamięci optymalizatora tablic: 42,3 MB na krok (15 695 unikalnych wierszy z 262 148) wobec 705 MB — 16,7× mniej
+  [VERIFIED jako zliczenie wierszy × 28 B na parametr].
+  CZAS (maszyna obciążona 2–3 zadaniami, więc tylko orientacyjnie): trening 415–475 s wobec 175–180 s przy aktualizacji
+  gęstej — ok. 2,5× WOLNIEJ. Mikrobenchmark samego kroku optymalizatora: 53–110 ms wobec 12 ms.
+  PAMIĘĆ GPU: 8,0 GiB sterownika MPS wobec 3,4 GiB — więcej, nie mniej (bufory operacji indeksowanych).
+  Energia z modelu analitycznego [INFERRED]: 4,09 µJ/token (arytmetyka 2,97 + pamięć 1,12) wobec 17,23 gęsto i 3,15
+  baseline'u, czyli 1,30× baseline'u zamiast 5,48×. Przy założeniu, że wariant wierszowy też osiąga jakość baseline'u
+  w 400 krokach (zmierzone tylko dla gęstego, Iteracja 27): 13,4 J wobec 51,5 J baseline'u (3,8× mniej).
+Artefakty Inżynieryjne & Testy (Full Dev): LazyRowAdam + 4 testy (zgodność z gęstym Adamem dla wierszy używanych
+  w każdym kroku; nietknięte wiersze nietknięte; gradient wierszowy = gęsty gradient tablicy; trening kończy blisko
+  gęstego), opcje --table_opt rows i --table_lr_mult; 59 testów szybkich + 2 wolne przechodzą.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 88ec068 [VERIFIED]. „Leniwy Adam” dla osadzeń rzadkich
+  to znana technika (odpowiednik SparseAdam) [INFERRED, bez cytatu]; własny zegar na wiersz to wariant lokalny.
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  K1 (średnia ≤ 1,8286 i każdy seed ≤ 1,8311): 1,8257, najgorszy 1,8285 → TAK.
+  K2 (ruch bajtów ≤ 141 MB na krok): 42,3 MB → TAK.
+  Audyt — najważniejszy: kryteria dotyczyły jakości i zliczonych bajtów, a oba ZMIERZONE koszty poszły w złą stronę
+  (czas ~2,5× dłuższy, pamięć GPU 2,4× większa). Model energii mówi „3,8× mniej”, zegar mówi „2,5× dłużej”; jeśli
+  energia rzeczywista ≈ moc × czas, to na tym sprzęcie i w tej implementacji oszczędności energii NIE MA. Bez pomiaru
+  dżuli (wymaga `sudo`) nie da się tego rozstrzygnąć — twierdzenie o energii pozostaje [INFERRED] i sporne.
+  Poza tym: strata 0,007 bpb jest w progu, ale systematyczna (każdy seed gorszy od swojego odpowiednika gęstego);
+  równoważność „400 kroków = jakość baseline'u” dla wariantu wierszowego nie była mierzona.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP jako dowód, że jakość nie wymaga gęstej aktualizacji; implementacja na MPS do wymiany)
+  Aktualizacja tylko użytych wierszy zachowuje jakość (+0,007 bpb) przy 17× mniejszym ruchu bajtów; na M1/MPS jest
+  jednak wolniejsza i bardziej pamięciożerna, więc zysk energetyczny istnieje tylko w modelu.
+Następne pytanie: czy ta sama aktualizacja po stronie CPU w pamięci hosta jest szybsza od gęstej (czysty pomiar)?
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

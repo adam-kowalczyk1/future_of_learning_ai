@@ -1,0 +1,32 @@
+{
+ "tag": "e37_rows",
+ "param": "table_lr_mult",
+ "points_seed0": {
+  "1": 1.8304,
+  "2": 1.8214,
+  "4": 1.828
+ },
+ "best": 2.0,
+ "bracketed": true,
+ "best_seeds": [
+  1.8214,
+  1.8271,
+  1.8285
+ ],
+ "rest": [
+  "--corpus",
+  "data/dl_enwik8/enwik8",
+  "--opt",
+  "muon",
+  "--muon_lr",
+  "0.04",
+  "--lr",
+  "0.064",
+  "--ngram_orders",
+  "2,3,4,6",
+  "--ng_ptq_bits",
+  "4",
+  "--table_opt",
+  "rows"
+ ]
+}
