@@ -1,6 +1,6 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: INNER
-ostatni_zapis: "2026-12-02T17:15+01:00"
+ostatni_zapis: "2026-12-02T18:25+01:00"
 iteracje_zakonczone:
   1: "NIEROZSTRZYGNIĘTE — ternary przy równych bitach: 1,7729 vs 2,0366 (równe tokeny, TAK), vs 1,6580 (równe FLOPs treningu, NIE)"
   2: "NIEROZSTRZYGNIĘTE — model świata 0,1026 vs PID-oracle 0,1391; kryterium H2a wadliwe"
@@ -62,6 +62,7 @@ iteracje_zakonczone:
   6: "POTWIERDZONE — tablice n-gramów 4×2^16: 1,6663 vs fp96 2,0366 przy równych FLOPs; kontrola przesuniętych indeksów 2,0539; 2^12 wierszy: 1,8025; koszt: pamięć 51,3 MB"
 petla_zewnetrzna_1: "zrobiona 20:10 (findings.md sekcja 1a): operator Problem Reformulation, kierunek DEEPEN na dwóch osiach"
 iteracje_w_toku:
+  57: "LLM, cel v4 (bramka słabsza: CZĘŚCIOWO ZNANE, sąsiedzi z pamięci): drugi SortedAll po KLASACH bajtów (src/data/classes.py: kmeans z bigramów / hand / random), drugi czytnik (--sorted2 kmeans|hand|random), arena strumieniowa, 103,9 s, lr 0,032; bash scripts/run_iter57.sh → logs/iter57_run.log, logs/s57_*; odniesienie DT 1,4758 (pozycje 64–127, ściśle); H57: ≤ 1,4658 potwierdzone, ≥ 1,4728 odrzucone; reguła interpretacji: zysk klas losowych ≥ połowa zysku wyliczonych → tylko „zgrubny hasz”; warunek wyjścia z PZ 12"
 petla_zewnetrzna_10: "zrobiona 13:30 (findings.md sekcja 1k): przepis ustalony (1 warstwa + tablice + Muon, wsad 256); słabe ogniwo = pomiar czasu; operator Problem Reformulation — czas jako zmienna pierwszego rzędu (zatrzymanie po czasie, harmonogram od ułamka czasu); kierunek: Iteracje 52 (narzędzie + tabela 104 s) i 53 (588 s)"
 petla_zewnetrzna_11: "zrobiona 16:00 (findings.md sekcja 1l): PIVOT po poleceniu użytkownika (cel v4). Okolica przepisu z tablicami zajęta przez prace z 2026 (COUNT, Direct access attention); brakowało klasycznego punktu odniesienia (PPMd na 3 MB: 1,85 bpb w 1 s CPU); operator Structural Bisociation — sortowanie kontekstów (BWT) × mały czytnik neuronowy → Iteracja 54"
 petla_zewnetrzna_12: "zrobiona 18:15 (findings.md sekcja 1m): o wyniku decyduje pamięć (zamrożenie kosztuje 0,15–0,46 bpb), część uczona jest tania, ale specyficzna dla korpusu (−0,27 przy przeniesieniu); wszystko opiera się na dosłownych dopasowaniach; operator Constraint Manipulation — sortować klasy zamiast bajtów (uogólnienie bez gradientu); decyzja DEEPEN o jeden krok z warunkiem wyjścia (zysk < 0,003 albo klasy losowe = wyliczone → koniec linii, powrót do robotyki i hipotez Alien)"
@@ -75,7 +76,7 @@ petla_zewnetrzna_3: "zrobiona 23:20 (findings.md sekcja 1c): oba mechanizmy dosz
 petla_zewnetrzna_2: "zrobiona 21:35 (findings.md sekcja 1b): operator Structural Bisociation (stronicowanie), kierunek DEEPEN na obu osiach"
 protokol: "v2 od 20:30 (PROTOCOL.md, sekcja Aktualizacja v2): src/ + tests/ + scripts/, .venv z pytest/ruff/mujoco, src/eval zamrożony, format iteracji z polami Sprzęt i Artefakty, commity protokołu jako research(protocol): ..., ≥3 seedy dla kluczowych twierdzeń. Uruchamiać: .venv/bin/python scripts/lm.py | scripts/arm.py; testy: .venv/bin/pytest (szybkie) i .venv/bin/pytest -m slow."
 legacy: "stary kod przeniesiony do legacy/ (21:05); PREREG.md jest w katalogu głównym; nowe biegi tylko przez scripts/"
-nastepny_krok: "W tle (kolejka za zpaq -m48): Iteracja 56 scripts/run_iter56.sh, ok. 20 min — maszyna zarezerwowana. Po niej: liczby NAJPIERW wypisać (also.end dla s56_XD_s0..2 i s56_XDT_s0; logs/s56_CD_bracket.json), werdykt H56a/H56b wg PREREG, wpis, results.tsv. Dopisać do wpisu Iteracji 55/56 punkt zpaq -m48 (logs/classic_zpaq.txt). POTEM Pętla Zewnętrzna nr 12 (4 iteracje od nr 11: 53–56) i wybór: czytnik bez tożsamości bajtu (IDEAS_QUEUE 1) albo sortowanie na poziomie abstrakcyjnych stanów (nowa pozycja kolejki). SUMMARY aktualne na 17:50."
+nastepny_krok: "W tle Iteracja 57 (scripts/run_iter57.sh, ok. 16 min; maszyna zarezerwowana). Po niej: liczby NAJPIERW wypisać (by_pos_exact[64-127] dla s57_DTK_s0..2, s57_DTH_s0, s57_DTR_s0; kroki; pamięć MPS — limit 24 GiB), werdykt H57 i reguła interpretacji wg PREREG. Przy ODRZUCONE lub efekcie „zgrubnego hasza”: linia pamięci posortowanej ZAKOŃCZONA → następne z IDEAS_QUEUE: robotyka (bramka nowości do zrobienia) i hipotezy Alien (pozycje 4–8). Przy POTWIERDZONE: klasy na poziomie przewidywań czytnika (stany przyczynowe). SUMMARY aktualne na 17:50 — po Iteracji 57 dopisać 56 i 57."
 najlepszy_wynik: "PO AUDYTACH. LLM (enwik8, fp96, 2000 kroków, lr strojone osobno): baseline AdamW 2,1225; tablice 1,9059; Muon 2,0222; Muon + tablice 1,8186 (zysk 0,304, addytywny w 96%). Robotyka (symulacja): polityka z modelu świata z 50 epizodów J ≈ 0,102 — o 22% lepsza od najlepszego PID (0,131), remis z PD + kompensacją z prawdziwego modelu (0,104); PD + kompensacja z nauczonego modelu 0,108."
 odrzucone_z_rzedu: 1  # 39 potwierdzone
 iteracje_od_petli_zewnetrznej: 0
