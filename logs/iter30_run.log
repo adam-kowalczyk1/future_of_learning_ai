@@ -4,3 +4,4 @@ g30_L0d96_lr0.128_s0: val_bpb 2.0784
 g30_L0d96_lr0.064_s1: val_bpb 2.0799
 g30_L0d96_lr0.064_s2: val_bpb 2.0847
 WYNIK {"tag": "g30_L0d96", "param": "lr", "points_seed0": {"0.032": 2.081, "0.064": 2.0765, "0.128": 2.0784}, "best": 0.064, "bracketed": true, "best_seeds": [2.0765, 2.0799, 2.0847], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--ngram_orders", "2,3,4,6", "--ng_ptq_bits", "4", "--layers", "0"]}
+g30_L1d32_lr0.032_s0: val_bpb 1.9517

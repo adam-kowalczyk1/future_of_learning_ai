@@ -8,6 +8,7 @@ prędkość krok po kroku, równanie jest uśredniane po oknie W kroków (zmiana
 from dataclasses import replace
 
 import torch
+from torch import nn
 
 from src.eval.controls import pid
 from src.sim.arm import Arm, ArmParams, tasks
@@ -15,11 +16,31 @@ from src.sim.arm import Arm, ArmParams, tasks
 NAMES = ("A", "B", "D", "E", "G1", "G2", "bv", "tc")
 
 
-def explore(arm: Arm, n: int, gen, noise=0.15):
+def explore(arm: Arm, n: int, gen, noise=0.15, hist=None):
     """Te same dane co runda 0 modelu świata (train_wm): n epizodów PD o losowych wzmocnieniach + szum akcji."""
     q0, qt = tasks(n, gen)
     K = torch.cat([1 + 7 * torch.rand(n, 2, generator=gen), torch.zeros(n, 2), 0.05 + 0.25 * torch.rand(n, 2, generator=gen)], 1)
-    return arm.rollout(pid(K, arm), q0, qt, gen, noise=noise)[2]
+    return arm.rollout(pid(K, arm), q0, qt, gen, hist=hist, noise=noise)[2]
+
+
+class IdentModel(nn.Module):
+    """Zidentyfikowany symulator w interfejsie sieci-modelu świata (wejście feat_m, wyjście [Δq, Δdq] na krok sterowania),
+    żeby politykę dało się uczyć w wyobraźni tym samym `train_policy`. Bez parametrów uczonych; różniczkowalny."""
+
+    def __init__(s, arm: Arm, hist: int):
+        super().__init__()
+        assert hist >= arm.p.delay
+        s.arm, s.hist = arm, hist
+
+    def forward(s, f):
+        p = s.arm.p
+        q, dq, acts = torch.atan2(f[:, :2], f[:, 2:4]), 5 * f[:, 4:6], f[:, 6:] * p.umax  # acts = historia (hist akcji) + bieżąca akcja
+        i = (s.hist - p.delay) * 2
+        applied, q1, dq1 = acts[:, i : i + 2], q, dq  # akcja sprzed `delay` kroków (delay = 0 → bieżąca)
+        for _ in range(p.sub):
+            dq1 = (dq1 + p.dt / p.sub * s.arm.accel(q1, dq1, applied)).clamp(-100, 100)
+            q1 = q1 + p.dt / p.sub * dq1
+        return torch.cat([q1 - q, dq1 - dq], 1)
 
 
 def _rows(q, dq, dv, W):

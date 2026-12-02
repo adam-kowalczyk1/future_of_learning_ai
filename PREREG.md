@@ -603,3 +603,21 @@ Kryteria (średnia z 5 seedów przy k = 10):
 - Raportowane: J dla k = 2 i 5; porównanie z polityką z modelu świata (50 epizodów) na obu obiektach; błędy parametrów i zidentyfikowane opóźnienie; czas rozwiązania LS wobec czasu uczenia modelu świata; czy optimum siatki leży na krawędzi.
 
 Znane ograniczenia przed startem: obiekt nominalny jest dokładnie w założonej klasie modeli („zbrodnia odwrotna”) — dlatego R1 sam nie wystarcza do potwierdzenia; metoda zakłada znajomość struktury równań (ramię płaskie, 2 stawy), kroku sterowania, limitu momentu i poziomu szumu czujników; tylko symulacja, tylko 2 stawy; nic nie jest uruchamiane na fizycznym sprzęcie.
+
+## Iteracja 34 — Robotyka (wyłącznie symulacja) — polityka neuronowa uczona w ZIDENTYFIKOWANYM symulatorze z 10 epizodów (2026-12-02)
+
+Skąd: Iteracja 33 — identyfikacja LS z 10 epizodów daje PD + kompensację równą strojeniu na obiekcie, ale polityka z sieci-modelu świata po 50 epizodach jest lepsza o 5–6% (nominalny ~0,102 wobec 0,1072; serwo 0,1123 wobec 0,1196). Pytanie: czy przewaga polityki bierze się z postaci regulatora (wtedy da się ją uzyskać w zidentyfikowanym symulatorze bez dodatkowych danych), czy z dokładniejszego modelu obiektu uczonego z 50 epizodów?
+
+Mechanizm: te same 10 epizodów eksploracji → identyfikacja LS (`identify`) → zidentyfikowany symulator opakowany w interfejs modelu świata (`IdentModel`, test zgodności krok po kroku z obiektem) → ta sama procedura `train_policy` (wyobraźnia, horyzont 60, starty ze stanów z eksploracji), 3000 kroków gradientu (= 5 rund × 600 z procedury z siecią-modelem), ta sama sieć polityki (64 jednostki, okno historii 10). Zero dodatkowych epizodów na obiekcie.
+
+Biegi: `scripts/arm_sysid.py --policy 1 --ks 10`, seedy 40–44, obiekt nominalny i z nieidealnościami serwa.
+
+Odniesienia (polityka z sieci-modelu świata po 50 epizodach): nominalny 0,1017–0,1025 (średnia ~0,1020; Iteracje 2b, 23); serwo 0,1112–0,1137 (średnia 0,1123; Iteracja 9).
+
+Kryteria (średnia z 5 seedów):
+- P1 (nominalny): J ≤ 1,02 · 0,1020 = 0,1040.
+- P2 (serwo): J ≤ 1,02 · 0,1123 = 0,1145.
+- Werdykt: POTWIERDZONE, jeśli P1 i P2 (jakość polityki z 50 epizodów przy 5× mniejszej liczbie prawdziwych epizodów, także przy złej specyfikacji); ODRZUCONE, jeśli na obiekcie nominalnym średnia > 0,1072 (sieć nie daje nic ponad PD + kompensację z tej samej identyfikacji); inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane: błąd końcowy; wyniki na seed; czas uczenia polityki; porównanie przy równych danych (polityka z sieci-modelu po 10 epizodach: 0,107–0,109 / 0,120–0,125).
+
+Znane ograniczenia przed startem: obiekt nominalny w założonej klasie modeli; starty wyobraźni tylko ze stanów eksploracji (bez rund na polityce); tylko symulacja, 2 stawy.

@@ -1,7 +1,8 @@
 import torch
 
 from src.eval.controls import pid
-from src.learning.sysid import explore, identify, true_theta
+from src.learning.sysid import IdentModel, explore, identify, true_theta
+from src.learning.world_model import feat_m, to_data
 from src.sim.arm import Arm, ArmParams, tasks
 
 
@@ -29,3 +30,11 @@ def test_identified_arm_is_a_working_simulator():
     Ja = arm.rollout(pid(K, arm, arm.gravity), q0, qt, torch.Generator().manual_seed(6))[0]
     Ji = ident.rollout(pid(K, ident, ident.gravity), q0, qt, torch.Generator().manual_seed(6))[0]
     assert torch.isfinite(Ji).all() and (Ja - Ji).abs().max() < 0.03  # ten sam regulator daje zbliżony błąd w obu
+
+
+def test_ident_model_reproduces_the_plant_step_for_step():
+    """Opakowanie prawdziwego ramienia w interfejs modelu świata daje dokładnie te same przejścia co Arm.rollout (bez szumu)."""
+    arm = Arm(ArmParams(delay=5, noise=0.0))
+    D = to_data(explore(arm, 3, torch.Generator().manual_seed(2), hist=10))
+    pred = IdentModel(arm, 10)(feat_m(D["q"], D["dq"], D["buf"], D["u"], arm.p.umax))
+    assert torch.allclose(pred, D["y"], atol=2e-4)
