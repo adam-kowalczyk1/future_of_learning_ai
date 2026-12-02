@@ -96,3 +96,17 @@ Jak to stosuję (moja interpretacja, do skorygowania przez użytkownika):
 - **Dokładność = jakość lepsza od dostrojonego punktu odniesienia** (val bpb; w robotyce J i błąd końcowy), nie tylko „ta sama jakość taniej”.
 - **Cel: dominacja w obu naraz.** Przepis jest atutem, jeśli jest jednocześnie szybszy (zegar) i dokładniejszy od punktu odniesienia; koszty (pamięć, modelowana energia) podawać obok.
 - Każdy wpis iteracji LLM od Iteracji 43 podaje: zmierzony czas treningu, zmierzoną szybkość wnioskowania i jakość — albo wprost zaznacza, czego nie zmierzono.
+
+
+## Aktualizacja v4 (2026-12-02 ok. 15:10) — priorytet: rzeczy, których nikt jeszcze nie zrobił
+
+Polecenie użytkownika (dosłownie): „Masz szukać rewolucji czegoś do czego jeszcze nikt nie doszedł”. Kontekst: po ok. 50 iteracjach streściłem wyniki jako dokładne pomiary mechanizmów już znanych (tablice n-gramów, Muon, identyfikacja metodą najmniejszych kwadratów).
+
+Jak to stosuję (moja interpretacja, do skorygowania przez użytkownika):
+- **Bramka nowości przed każdą hipotezą.** Zanim cokolwiek prerejestruję, sprawdzam w literaturze (Lacuna: prace i hipotezy; w razie wątpliwości sieć), czy mechanizm jest opisany. Wynik bramki trafia do wpisu: `ZNANE` (jest praca robiąca to samo), `CZĘŚCIOWO ZNANE` (jest sąsiedni mechanizm — podaję, czym się różnię), `NIE ZNALAZŁEM` (brak w przeszukanych źródłach; to nie dowód, że nikt tego nie zrobił).
+- `ZNANE` → nie wydaję na to obliczeń, chyba że jako kontrolę dla czegoś nowego.
+- **Źródła pomysłów:** (1) baza hipotez „Alien” — połączenia spójne, ale mało dostępne dla badaczy; (2) własne wyprowadzenia z pierwszych zasad i z wyników tej pętli; (3) celowe łączenie odległych dziedzin.
+- **Ryzyko.** Większość takich hipotez padnie; porażki zapisuję tak samo jak dotąd. Pierwszy test każdej hipotezy ma być tani (≤ 10 min) i zabójczy.
+- **Uczciwy punkt odniesienia.** Nowa rzecz musi wygrać nie tylko z dostrojoną siecią, ale też z najlepszą znaną tanią metodą klasyczną w tym samym budżecie (dla enwik8: kompresory PPM / z mieszaniem kontekstów) — inaczej „nowość” jest gorszą wersją czegoś starego.
+- **Słowa.** „Rewolucja” i „przełom” pozostają zakazane w twierdzeniach bez dowodu; raportuję „nowe i potwierdzone”, „nowe i odrzucone” albo „znane”.
+- Strojenie i replikacje znanych przepisów: wyłącznie jako kontrole.

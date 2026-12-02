@@ -54,6 +54,9 @@ ap.add_argument("--muon_lr", type=float, default=0.02)
 ap.add_argument("--table_opt", choices=["dense", "rows"], default="dense", help="rows = tablice n-gramów aktualizuje optymalizator wierszowy (tylko użyte wiersze)")
 ap.add_argument("--table_lr_mult", type=float, default=1.0, help="mnożnik lr samych tablic n-gramów")
 ap.add_argument("--time_budget_s", type=float, default=0.0, help="> 0: trening kończy się po tylu sekundach czasu treningu (harmonogram lr od ułamka czasu); --steps ignorowane")
+ap.add_argument("--sorted_k", type=int, default=0, help="> 0: czytnik posortowanych kontekstów, tylu sąsiadów na stronę (Iteracja 54)")
+ap.add_argument("--sorted_m", type=int, default=21, help="maksymalna liczona długość dopasowania")
+ap.add_argument("--sorted_excl", type=int, default=100000, help="trening: pomijaj sąsiadów bliżej niż tyle bajtów od zapytania")
 ap.add_argument("--device", default="mps")
 a = ap.parse_args()
 signal.alarm(a.timeout_s)
@@ -64,7 +67,19 @@ with Profile() as prof:
     C = load_corpus(a.corpus, orders, a.ngram_rows_log2, a.ngram_shift, a.device)
     C2 = load_corpus(a.eval_also, orders, a.ngram_rows_log2, a.ngram_shift, a.device) if a.eval_also else None
     n_learned, n_counts = (len(orders) if a.tables != "counts" else 0), (len(orders) if a.tables != "learned" else 0)
-    cfg = LMConfig(a.d, a.layers, a.heads, a.ctx, a.wq, a.aq, n_learned, C.rows if orders else 0, n_counts)
+    sort_s = 0.0
+    if a.sorted_k:  # magazyn posortowanych kontekstów: jedno sortowanie korpusu, zero uczonych tablic
+        import time as _t
+
+        from src.data.sorted_ctx import SortedCtx
+
+        _t0 = _t.perf_counter()
+        for c_ in (C, C2):
+            if c_ is not None:
+                c_.sorted, c_.sorted_k, c_.sorted_m, c_.sorted_excl = SortedCtx(c_.full.cpu().numpy(), c_.split, a.device), a.sorted_k, a.sorted_m, a.sorted_excl
+        sort_s = round(_t.perf_counter() - _t0, 2)
+        print(f"sortowanie kontekstów: {sort_s} s", flush=True)
+    cfg = LMConfig(a.d, a.layers, a.heads, a.ctx, a.wq, a.aq, n_learned, C.rows if orders else 0, n_counts, a.sorted_k, a.sorted_m)
     m = ByteLM(cfg).to(a.device)
     count_build_s = 0.0
     if n_counts:
@@ -109,7 +124,7 @@ with Profile() as prof:
     if by_novelty:
         print(f"{a.name} okna nowe ({by_novelty['n_novel']}): val_bpb {by_novelty['novel']} | wszystkie {by_novelty['all']}", flush=True)
 
-out = {"name": a.name, "cfg": vars(a), "model": asdict(cfg), **c, "ptq": ptq, "count_topk": topk, "count_build_s": count_build_s, "table_bytes_per_step": getattr(m, "table_bytes_per_step", n_learned * (C.rows + 1) * a.d * 28), "also": also, "by_novelty": by_novelty, "trunk_unchanged": trunk_unchanged, "steps": curve[-1]["step"], "tokens": curve[-1]["tokens"],
+out = {"name": a.name, "cfg": vars(a), "model": asdict(cfg), **c, "ptq": ptq, "count_topk": topk, "count_build_s": count_build_s, "sort_s": sort_s, "table_bytes_per_step": getattr(m, "table_bytes_per_step", n_learned * (C.rows + 1) * a.d * 28), "also": also, "by_novelty": by_novelty, "trunk_unchanged": trunk_unchanged, "steps": curve[-1]["step"], "tokens": curve[-1]["tokens"],
        "final_val_bpb": curve[-1]["val_bpb"], "curve": curve, "profile": prof.report()}
 json.dump(out, open(f"logs/{a.name}.json", "w"))
 print("WYNIK", json.dumps({k: out[k] for k in ("name", "mbytes", "steps", "tokens", "final_val_bpb", "profile")}), flush=True)

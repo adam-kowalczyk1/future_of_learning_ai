@@ -1,0 +1,69 @@
+"""Posortowane konteksty (Iteracja 54): poprawność sąsiedztwa i brak wycieku."""
+import numpy as np
+import torch
+
+from src.data.corpus import load_corpus, windows
+from src.data.sorted_ctx import SortedCtx
+from src.models.lm import ByteLM, LMConfig
+
+
+def _lcs(d, a, b, M):
+    m = 0
+    while m < M and a - m - 1 >= 0 and b - m - 1 >= 0 and d[a - m - 1] == d[b - m - 1]:
+        m += 1
+    return m
+
+
+def test_neighbors_match_brute_force():
+    d = np.random.default_rng(0).integers(97, 100, 1500, dtype=np.uint8)
+    split = 1200
+    sc, full = SortedCtx(d, split), torch.from_numpy(d)
+    for t in (1, 2, 77, 1199, 1200, 1333, 1499):
+        b, ln, ok = sc.neighbors(full, torch.tensor([t]), K=4, M=21)
+        best = max(_lcs(d, t, u, 21) for u in range(1, split) if u != t)
+        assert ln[0][ok[0]].max().item() == best  # najdłuższe dopasowanie w całym zbiorze treningowym jest wśród sąsiadów
+        lo = sc.lo[t].item()
+        hi = lo + 1 + (1 <= t < split)
+        idx = [j for j in [lo - k for k in range(4)] + [hi + k for k in range(4)] if 0 <= j < sc.n_train]  # kolejność jak w neighbors()
+        pos = sc.tpos[idx].tolist()
+        assert t not in pos and all(1 <= p < split for p in pos)  # nigdy własna pozycja, nigdy walidacja
+        for bb, ll, p in zip(b[0][ok[0]].tolist(), ln[0][ok[0]].tolist(), pos):
+            assert bb == d[p] and ll == _lcs(d, t, p, 21)
+
+
+def test_exclusion_window_and_window_cap():
+    d = np.tile(np.frombuffer(b"abcabdabcabe", dtype=np.uint8), 600)
+    C = load_corpus(data=d)
+    C.sorted, C.sorted_k, C.sorted_m, C.sorted_excl = SortedCtx(d, C.split), 4, 21, 300
+    pos = torch.tensor([500, 900])
+    ng = windows(C, 0, pos, 32)[2]
+    ln = ng[-1][1]
+    assert ln.shape == (2, 32, 16) and (ln <= torch.arange(1, 33)[None, :, None]).all()  # dopasowanie nie sięga poza okno
+    t = pos[:, None] + torch.arange(1, 33)
+    ok2 = C.sorted.neighbors(C.full, t, 4, 21, 300)[2]
+    lo = C.sorted.lo[t].long()
+    assert ok2.sum(-1).max() <= 8  # co najwyżej K ważnych na stronę
+    # każdy ważny sąsiad leży co najmniej 300 bajtów od zapytania: sprawdzenie przez brutalne odtworzenie kandydatów
+    k = torch.arange(8)
+    j = torch.cat([lo[..., None] - k, lo[..., None] + 2 + k], -1).clamp(0, C.sorted.n_train - 1)
+    p = C.sorted.tpos[j].long()
+    assert ((p - t[..., None]).abs()[ok2] >= 300).all()
+
+
+def test_reader_starts_as_identity_and_learns():
+    d = np.tile(np.frombuffer(b"the quick brown fox jumps over the lazy dog. ", dtype=np.uint8), 300)
+    C = load_corpus(data=d)
+    C.sorted, C.sorted_k = SortedCtx(d, C.split), 4
+    torch.manual_seed(0)
+    m = ByteLM(LMConfig(d=32, layers=1, heads=2, ctx=32, sorted_k=4))
+    x, y, ng = windows(C, 0, torch.tensor([10, 500]), 32)
+    with torch.no_grad():
+        out0 = m(x, ng)
+        m.sw.weight.fill_(0.5)
+        out1 = m(x, ng)
+        m.sw.weight.zero_()
+        ref = m(x, [(ng[-1][0], ng[-1][1], torch.zeros_like(ng[-1][2]))])
+    assert torch.allclose(out0, ref) and not torch.allclose(out0, out1)  # zera na starcie = model bez czytnika
+    loss = torch.nn.functional.cross_entropy(m(x, ng).view(-1, 256), y.reshape(-1))
+    loss.backward()
+    assert m.sw.weight.grad.abs().sum() > 0 and m.sl.weight.grad.abs().sum() > 0

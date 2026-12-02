@@ -923,3 +923,33 @@ Kryteria:
 - Raportowane (bez werdyktu): który z L1 / L4 wygrywa przy równym czasie i o ile; kroki i tokeny w budżecie; okna nowe; tablice 4-bitowe.
 
 Znane ograniczenia przed startem: lr baseline'u z siatki o stałej liczbie kroków (11 600), nie strojone pod harmonogram po czasie (budżet ten sam, więc optimum powinno się pokrywać — nie sprawdzam); przy wsadzie 256 przepis zobaczy więcej tokenów niż jedna epoka (losowanie ze zwracaniem); jeden model, jeden korpus.
+
+## Iteracja 54 — LLM — „uczenie przez sortowanie”: czytnik posortowanych kontekstów zamiast uczonych tablic (enwik8; przeniesienie na kod) (2026-12-02, cel v4)
+
+Skąd: korekta kursu użytkownika (PROTOCOL.md, Aktualizacja v4). Dotychczasowy przepis (uczone tablice n-gramów) jest znany; mój kolejny pomysł (zliczenia × macierz wyjściowa jako osadzenie wejściowe) okazał się opublikowany w X 2026 (COUNT, arXiv 2610.20456).
+
+Bramka nowości: `CZĘŚCIOWO ZNANE`. Znane części: COUNT (zliczenia n-gramów rzędu ≤ 6 jako wczesna fuzja w bazie macierzy wyjściowej; nieograniczony rząd i zliczenia dynamiczne wskazane tam jako praca przyszła), infini-gram (tablica sufiksów, interpolacja na wyjściu), kNN-LM, modele zliczeniowe na drzewach sufiksów (Shareghi i in. 2015), PPM i BWT w kompresji. `NIE ZNALAZŁEM` (Lacuna: prace + hipotezy, 6 zapytań): okna transformaty BWT odwróconego korpusu — czyli sąsiadów zapytania w porządku sufiksowym wraz z długościami dopasowań — jako wejścia małego uczonego czytnika; oraz testu, czy taki czytnik przenosi się na nowy korpus przez samo posortowanie tego korpusu.
+
+Mechanizm: jedno sortowanie wszystkich kontekstów treningowych po odwróconym kontekście (`src/data/sorted_ctx.py`, tablica sufiksów). Dla pozycji t czytnik bierze K = 8 sąsiadów z każdej strony w porządku (konteksty o najdłuższym wspólnym sufiksie), ich następne bajty b_k i długości dopasowań l_k (≤ 21, ucięte do kontekstu w oknie) i dodaje do wejścia Σ_k w[l_k] ⊙ U[b_k]·√d + s[max_k l_k], gdzie U to macierz wyjściowa modelu, a w, s — dwie tablice po 22 wiersze (jedyne nowe parametry: 4 224). W treningu sąsiedzi bliżsi niż 100 kB od zapytania są pomijani (własny dokument nie jest w magazynie — jak przy walidacji). Zero uczonych tablic n-gramów.
+
+Biegi (`scripts/run_iter54.sh`; maszyna nieobciążona, sekwencyjnie; budżet 103,9 s czasu treningu jak w Iteracji 52):
+- klasyka (`scripts/classic_baseline.py`): PPMd rząd 6 i 16, xz -9e — bity na bajt ostatnich 5% przy znanych 95%, czas CPU; enwik8 i `data/code.bin`;
+- R: 1 warstwa d = 96 + czytnik (K = 8), Muon lr 0,04, wsad 256, lr AdamW strojone od 0,016 z domknięciem, 3 seedy; z `--eval_also data/code.bin` (magazyn z części treningowej kodu, zero kroków gradientu na kodzie);
+- T: przepis z tablicami (Iteracja 52: 1,7694 / 1,7713 / 1,7803, średnia 1,7737 przy lr 0,064) — jeden bieg z `--eval_also data/code.bin` dla liczby „model z enwik8 na kodzie bez adaptacji”;
+- S: przepis z tablicami trenowany od zera na `data/code.bin` (lr strojone od 0,016 z domknięciem, 3 seedy).
+
+Kryteria:
+- H54a (jakość przy równym czasie treningu): średnia R ≤ 1,7737 − 0,03 = 1,7437 i każdy seed R lepszy od każdego seeda przepisu → POTWIERDZONE; średnia R ≥ 1,8037 → ODRZUCONE; inaczej NIEROZSTRZYGNIĘTE.
+- H54b (nowy korpus przez samo sortowanie): bpb modelu R na kodzie ≤ średnia S + 0,05 → POTWIERDZONE; > średnia S + 0,30 → ODRZUCONE; inaczej NIEROZSTRZYGNIĘTE.
+- Werdykt iteracji = werdykt H54a; H54b raportowane osobno.
+- Status „atutu” (cel v3/v4), niezależnie od H54a: R musi być lepszy od PPMd rzędu 16 na enwik8; jeśli PPMd ≤ R, wpis mówi wprost, że klasyczna metoda jest lepsza i szybsza.
+
+Audyt przed jakimkolwiek POTWIERDZONE (wymagany, bo wybór sąsiadów korzysta z pełnego lewego kontekstu, także sprzed okna 128):
+1. rozbicie val bpb na pozycje w oknie 0–15 / 16–63 / 64–127 dla R i dla przepisu — przewaga ma być obecna w 64–127, gdzie kontekst sprzed okna może pomóc tylko przy powtórzeniach dłuższych niż 64 bajty;
+2. kontrola negatywna: sąsiedzi pobrani dla pozycji przesuniętej o 1000 bajtów → brak zysku względem modelu bez czytnika;
+3. strata treningowa wobec walidacyjnej (różnica ≤ 0,10 bpb), jako test, czy okno wykluczenia 100 kB wystarcza.
+Dopóki audyt nie jest zrobiony, wynik spełniający H54a zapisuję jako NIEROZSTRZYGNIĘTE (obiecujące).
+
+Raportowane: czas sortowania (CPU, jednorazowy), pamięć magazynu (16 B na bajt korpusu: dwie tablice int32 i jedna int64), czas kroku, kroki i tokeny w budżecie.
+
+Znane ograniczenia przed startem: czas sortowania i budowy indeksów nie wchodzi do budżetu 103,9 s (tak samo jak czas haszowania indeksów w przepisie) — podaję go osobno; klasyczne kompresory kodują adaptacyjnie i z nieograniczonym kontekstem, więc ich liczba nie jest tą samą metryką (przewaga po ich stronie); jeden model, mała skala.

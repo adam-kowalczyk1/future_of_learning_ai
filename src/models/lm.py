@@ -22,6 +22,8 @@ class LMConfig:
     n_tables: int = 0  # liczba tablic n-gramów (po jednej na rząd)
     table_rows: int = 0  # wierszy na tablicę (+1 wiersz „brak kontekstu”)
     n_counts: int = 0  # liczba tablic zliczeń (po jednej na rząd; te same wiersze co tablice uczone)
+    sorted_k: int = 0  # > 0: czytnik posortowanych kontekstów (sąsiadów na stronę); wejście = ostatni element listy ng
+    sorted_m: int = 21
 
 
 class RMSNorm(nn.Module):
@@ -80,6 +82,10 @@ class ByteLM(nn.Module):
         s.ng = nn.ModuleList(nn.Embedding(c.table_rows + 1, c.d) for _ in range(c.n_tables))
         for e in s.ng:
             nn.init.zeros_(e.weight)  # start identyczny z modelem bez tablic
+        if c.sorted_k:  # czytnik: wzmocnienie zależne od długości dopasowania × wiersz macierzy wyjściowej dla bajtu sąsiada
+            s.sw, s.sl = nn.Embedding(c.sorted_m + 1, c.d), nn.Embedding(c.sorted_m + 1, c.d)
+            nn.init.zeros_(s.sw.weight)
+            nn.init.zeros_(s.sl.weight)  # start identyczny z modelem bez czytnika
         s.cnt = []  # tablice zliczeń [wiersze + 1, 256] z src.data.counts.build_counts (dane, nie parametry)
         s.row_grads = None  # lista = tryb optymalizatora wierszowego: forward dopisuje (indeksy, odczytane wiersze)
         s.mix = nn.Linear(c.n_counts, c.n_counts) if c.n_counts else None
@@ -96,6 +102,9 @@ class ByteLM(nn.Module):
             if s.row_grads is not None and torch.is_grad_enabled():  # gradient względem odczytanych wierszy zamiast całej tablicy
                 s.row_grads.append((i, r.requires_grad_(True)))
             h = h + r
+        if s.cfg.sorted_k:
+            nb, ln, ok = ng[-1]
+            h = h + (s.sw(ln) * s.head.weight[nb] * (ok[..., None] * s.cfg.d**0.5)).sum(-2) + s.sl(ln.max(-1).values)
         for b in s.blocks:
             h = b(h)
         out = s.head(s.nf(h))
@@ -116,6 +125,7 @@ def cost(model: ByteLM) -> dict:
     n_other = sum(p.numel() for p in model.parameters()) - n_mat
     bits = (2 if c.wq == "ternary" else 16) * n_mat + 16 * n_other
     fwd = c.layers * (24 * c.d * c.d + 4 * c.ctx * c.d) + 2 * 256 * c.d + c.n_tables * c.d
+    fwd += 4 * c.sorted_k * c.d  # czytnik: 2K sąsiadów × (mnożenie + dodawanie) × d
     fwd += c.n_counts * 3 * 256 + 2 * c.n_counts**2  # zliczenia: log, mnożenie i dodawanie na bajt i rząd + mieszanie
     count_mb = c.n_counts * (c.table_rows + 1) * 256 * 4 / 1e6  # gęste float32 (format treningowy)
     return {"n_mat": n_mat, "n_other": n_other, "bits": bits, "mbytes": round(bits / 8e6, 3), "count_mbytes": round(count_mb, 3), "flops_fwd_tok": fwd, "flops_train_tok": 3 * fwd}

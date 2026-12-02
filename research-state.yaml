@@ -76,6 +76,7 @@ odrzucone_z_rzedu: 0  # 37 potwierdzone
 iteracje_od_petli_zewnetrznej: 1
 literatura: "raport gotowy i wysłany: reports/Oszczędny trening modeli od zera.md; notatki w research_notes/"
 zasady_lokalne:
+  - "CEL v4 (użytkownik, 2026-12-02 15:10: „Masz szukać rewolucji czegoś do czego jeszcze nikt nie doszedł”): priorytetem jest NOWOŚĆ. Przed prerejestracją każdej hipotezy bramka nowości w literaturze (Lacuna prace + hipotezy): ZNANE / CZĘŚCIOWO ZNANE / NIE ZNALAZŁEM; ZNANE → tylko jako kontrola. Pierwszy test tani i zabójczy; punkt odniesienia obejmuje też najlepszą tanią metodę klasyczną (PPM / mieszanie kontekstów). Słów „rewolucja”/„przełom” nie używać w twierdzeniach (PROTOCOL.md, Aktualizacja v4)"
   - "Równy czas: liczy się t_train ZMIERZONY w biegu (≤ budżet + 1%), nie iloczyn sondy i kroków — sondy zaniżały czas kroku o 8–15% przy większych wsadach (Iteracje 50, 51); nie raportować wyniku, zanim nie sprawdzę jego czasu"
   - "CEL v3 (użytkownik, 2026-12-02 07:00: „szybkość i dokładność też mają być naszymi atutami”): szukać przepisów jednocześnie SZYBSZYCH (czas zmierzony zegarem na nieobciążonej maszynie: trening i wnioskowanie) i DOKŁADNIEJSZYCH od dostrojonego punktu odniesienia; raportować oba wymiary w każdym wpisie (PROTOCOL.md, Aktualizacja v3)"
   - "Liczby do wpisu najpierw POLICZYĆ, potem wpisać (incydent przy Iteracji 32: energia i MB wpisane z pamięci, różnica 6–7% wykryta sprawdzeniem i poprawiona w następnym commicie)"
