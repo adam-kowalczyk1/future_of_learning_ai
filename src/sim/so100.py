@@ -35,6 +35,7 @@ class So100:
     zero_init_policy = True  # polityka resztkowa startuje z odruchu „komenda = cel”
 
     torque = False  # True w podklasie So100Torque: akcja = znormalizowany moment zamiast komendy pozycji
+    passive = None  # opcjonalnie f(qpos) -> (nj,): dodatkowy moment zależny od położenia, stały w obrębie kroku sterowania
 
     def _load(s, xml):
         return mujoco.MjModel.from_xml_path(xml)
@@ -70,6 +71,8 @@ class So100:
         def step(idx, cmd):
             for i in idx:
                 datas[i].ctrl[:] = cmd[i]
+                if s.passive is not None:
+                    datas[i].qfrc_applied[:] = s.passive(datas[i].qpos)
                 mujoco.mj_step(s.m, datas[i], p.sub)
 
         q, dq, eps = q0.clone(), torch.zeros(n, nj), torch.zeros(n, nj)

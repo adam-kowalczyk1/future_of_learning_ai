@@ -65,17 +65,28 @@ def _regressor(models, datas, q, dq, acc):
     return Y
 
 
-def identify6(rec, p, W=5, max_delay=10, margin=0.03, ridge=1e-3, com=False):
+def _resid_basis(q):
+    """q: (N, 6) → (N, 6, 24): w wierszu stawu j niezerowe są tylko jego 4 kolumny [1, q_j, sin q_j, cos q_j]."""
+    B = np.zeros((q.shape[0], NJ, 4 * NJ))
+    for j in range(NJ):
+        B[:, j, 4 * j : 4 * j + 4] = np.stack([np.ones(q.shape[0]), q[:, j], np.sin(q[:, j]), np.cos(q[:, j])], 1)
+    return B
+
+
+def identify6(rec, p, W=5, max_delay=10, margin=0.03, ridge=1e-3, com=False, resid=False):
     """rec: zapis z So100Torque.rollout; p: So100Params ze znanymi dt, liczbą podkroków, T i limitem akcji.
     com=True: dodatkowo identyfikowane są pierwsze momenty (położenia środków mas) członów — 18 parametrów więcej,
     dzięki czemu ładunek o nieznanej masie i środku masy mieści się w klasie modeli.
-    Zwraca (So100Torque ze zidentyfikowanym modelem, info)."""
+    resid=True: dodatkowo ogólna „reszta” momentu zależna od położenia — na staw: stała, q, sin q, cos q (24 parametry);
+    pochłania efekty spoza równań bryłowych o tej postaci (sprężystość, stałe przesunięcie momentu).
+    Zwraca (So100Torque ze zidentyfikowanym modelem i metodą static_ff, info)."""
     q, dq, u = (torch.stack([r[i] for r in rec]).double().numpy() for i in (0, 1, 3))  # (T, n, 6)
     T, n = q.shape[:2]
     m0, variants, bodies = cad_models(com)
     models = [m0, *variants]
     datas = [mujoco.MjData(m) for m in models]
-    nv, P = len(variants), len(variants) + 3 * NJ
+    nv, nr = len(variants), 4 * NJ * bool(resid)
+    P = nv + nr + 3 * NJ
     starts = list(range(0, T - W, W))
     # Uderzenia w ograniczniki stawów nie są opisane równaniami ruchu: okna, w których którykolwiek staw jest bliżej
     # niż `margin` zakresu od ogranicznika, są pomijane (zakresy stawów znane z CAD).
@@ -87,21 +98,25 @@ def identify6(rec, p, W=5, max_delay=10, margin=0.03, ridge=1e-3, com=False):
         for e in range(n):
             keep[wi, e] = not near[t : t + W + 1, e].any()
             if keep[wi, e]:
-                Y[wi, e] = np.mean([_regressor(models, datas, q[s, e], dq[s, e], dv[e]) for s in range(t, t + W)], 0)
+                Yb = np.mean([_regressor(models, datas, q[s, e], dq[s, e], dv[e]) for s in range(t, t + W)], 0)
+                Y[wi, e, :, :nv], Y[wi, e, :, nv + nr :] = Yb[:, :nv], Yb[:, nv:]
+                if resid:
+                    Y[wi, e, :, nv : nv + nr] = _resid_basis(q[t : t + W, e]).mean(0)
     Yf, best = Y[keep].reshape(-1, P), None
-    prior = np.concatenate([np.ones(NJ), np.zeros(nv - NJ)])  # CAD: skale mas 1, przesunięcia środków mas 0
+    prior = np.concatenate([np.ones(NJ), np.zeros(nv - NJ + nr)])  # CAD: skale mas 1, przesunięcia środków mas 0; reszta 0
     for d in range(max_delay + 1):
         up = np.concatenate([np.zeros((d, n, NJ)), u])  # up[t] = akcja działająca w kroku t (sprzed d kroków)
         tau = So100Torque.TAU_MAX * np.stack([up[t : t + W].mean(0) for t in starts])[keep].reshape(-1)
         # Słabo obserwowalne parametry bryłowe ściąga do wartości z CAD mała kara grzbietowa; kierunki dobrze określone
         # przez dane (grawitacja) pozostają praktycznie nietknięte.
-        Yr = np.concatenate([Yf, np.sqrt(ridge) * np.eye(P)[:nv]])
+        Yr = np.concatenate([Yf, np.sqrt(ridge) * np.eye(P)[: nv + nr]])
         th, *_ = np.linalg.lstsq(Yr, np.concatenate([tau, np.sqrt(ridge) * prior]), rcond=None)
         res = float(np.mean((Yf @ th - tau) ** 2))
         if best is None or res < best[0]:
             best = (res, d, th)
     res, d, th = best
     s_mass, h_com = th[:NJ], th[NJ:nv].reshape(-1, 3)
+    th_r, th = th[nv : nv + nr].reshape(-1, 4), np.concatenate([th[:nv], th[nv + nr :]])
     arm_, damp, fric = th[nv : nv + NJ], th[nv + NJ : nv + 2 * NJ], th[nv + 2 * NJ :]
     ident = So100Torque(replace(p, delay=d))
     m = ident.m
@@ -114,6 +129,13 @@ def identify6(rec, p, W=5, max_delay=10, margin=0.03, ridge=1e-3, com=False):
     m.dof_armature[:], m.dof_damping[:], m.dof_frictionloss[:] = np.clip(arm_, 1e-4, None), np.clip(damp, 0, None), np.clip(fric, 0, None)
     info = {"delay": d, "reszta": res, "skale_mas": [round(float(x), 3) for x in s_mass], "wirnik": [round(float(x), 4) for x in arm_],
             "tlumienie": [round(float(x), 4) for x in damp], "tarcie": [round(float(x), 4) for x in fric], "probek": int(Yf.shape[0]), "okna_uzyte": round(float(keep.mean()), 3)}
+    if resid:  # moment, który napęd musi dołożyć: R(q); w symulatorze działa jako siła bierna -R(q)
+        R = lambda qq: (_resid_basis(np.atleast_2d(qq)) @ th_r.reshape(-1)).reshape(np.shape(qq))
+        ident.passive = lambda qpos: -R(qpos)
+        ident.static_ff = lambda qt: ident.gravity_ff(qt) + torch.tensor(R(qt.double().numpy()), dtype=torch.float32) / So100Torque.TAU_MAX
+        info["reszta_param"] = [[round(float(x), 4) for x in row] for row in th_r]
+    else:
+        ident.static_ff = ident.gravity_ff
     if com:
         info["przesuniecia_cm"] = [[round(float(x) * DELTA / sc * 100, 2) for x in row] for row, sc in zip(h_com, s_clip)]
     return ident, info

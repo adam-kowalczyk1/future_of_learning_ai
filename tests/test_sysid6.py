@@ -40,3 +40,25 @@ def test_identify6_with_com_parameters_absorbs_unknown_payload():
         err[com] = float((ident.gravity_ff(q) - arm.gravity_ff(q)).abs().mean())
         assert info["delay"] == 5
     assert err[True] < 0.005 and err[True] < err[False] / 3
+
+
+def test_identify6_residual_basis_absorbs_joint_springs():
+    """Sprężystość w stawach (efekt spoza równań bryłowych): z bazą resztową moment statyczny jest odtwarzany dokładnie."""
+    import mujoco
+
+    arm = So100Torque(So100Params(delay=5, noise=0.0, T=200))
+    for j in (1, 2):
+        arm.m.jnt_stiffness[j] = 0.3
+        arm.m.qpos_spring[j] = arm.m.jnt_range[j].mean()
+    gen = torch.Generator().manual_seed(0)
+    q0, qt = arm.tasks(8, gen)
+    rec = arm.rollout(arm.explore_ctrl(8, gen), q0, qt, gen, noise=0.15)[2]
+    q = arm.tasks(20, torch.Generator().manual_seed(1))[1]
+    d, true = mujoco.MjData(arm.m), []
+    for x in q.double().numpy():
+        d.qpos[:], d.qvel[:] = x, 0
+        mujoco.mj_forward(arm.m, d)
+        true.append((d.qfrc_bias - d.qfrc_passive) / arm.TAU_MAX)
+    true = torch.tensor(np.stack(true), dtype=torch.float32)
+    err = {r: float((identify6(rec, arm.p, com=True, resid=r)[0].static_ff(q) - true).abs().mean()) for r in (False, True)}
+    assert err[True] < 0.005 and err[True] < err[False] / 3

@@ -840,3 +840,19 @@ Kryteria (średnia z 5 seedów przy k = 10):
 - Raportowane (bez werdyktu): obiekt C — J względem jego odniesienia i względem PD bez kompensacji; k = 5; zidentyfikowane przesunięcia środków mas; czasy.
 
 Znane ograniczenia przed startem: po rozszerzeniu obiekt B leży już W klasie modeli — uczciwym testem złej specyfikacji jest teraz obiekt C; 42 parametry z 5 epizodów opierają się na karze grzbietowej; tylko symulacja, sterowanie momentem.
+
+## Iteracja 49 — Robotyka (wyłącznie symulacja, 6 stawów) — „struktura + reszta o postaci ogólnej”: baza resztowa w identyfikacji (2026-12-02)
+
+Skąd: Pętla Zewnętrzna nr 9. Iteracja 48: efekt spoza równań bryłowych (sprężystość w dwóch stawach, obiekt C) kosztuje 6,1% względem odniesienia (0,1113 vs 0,1049) i zjada prawie cały zysk z kompensacji (PD bez kompensacji 0,1131).
+
+Mechanizm (`identify6(..., com=True, resid=True)`): do regresji dochodzi ogólna reszta momentu zależna od położenia — dla każdego stawu stała, q, sin q, cos q (24 parametry; razem 66 + opóźnienie), z karą grzbietową do zera. Reszta wchodzi do zidentyfikowanego symulatora jako siła bierna i do członu wyprzedzającego. Nadal jedno rozwiązanie najmniejszych kwadratów. Test jednostkowy (inne ustawienia i seed): błąd momentu statycznego przy sprężystości < 0,005.
+
+Biegi (`scripts/arm6_sysid.py --com 1 --resid 1`, seedy 70–74, k ∈ {5, 10}): obiekty A (nominalny), B (ładunek), C (sprężystość na staw — w zasięgu bazy), D (`--couple 1`: sprężystość SPRZĘGAJĄCA stawy 2 i 3, moment zależny od sumy kątów — poza bazą „na staw”). Odniesienia w biegu: PD + prawdziwy moment statyczny, siatka na obiekcie.
+
+Kryteria (średnia z 5 seedów przy k = 10):
+- Y1 (obiekt C): J ≤ 1,02 · J_ref(C) (przy J_ref = 0,1049 próg 0,1070; w Iteracji 48: 0,1113).
+- Y2 (obiekty A i B): J ≤ 1,01 · J_ref (dodatkowe parametry nie psują przypadków już rozwiązanych).
+- Werdykt: POTWIERDZONE, jeśli Y1 i Y2; ODRZUCONE, jeśli obiekt C nie poprawia się względem Iteracji 48 (≥ 0,1113); inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane (bez werdyktu): obiekt D — J względem jego odniesienia i względem PD bez kompensacji (kolejna granica); k = 5; czasy.
+
+Znane ograniczenia przed startem: 66 parametrów z 5–10 epizodów opiera się na karze grzbietowej, a baza resztowa jest częściowo współliniowa z grawitacją; obiekt C trafia teraz W klasę modeli — uczciwym testem granicy jest obiekt D; tylko symulacja.

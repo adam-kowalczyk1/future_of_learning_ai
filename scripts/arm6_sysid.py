@@ -2,7 +2,9 @@
 PD o wzmocnieniach wspólnych strojony siatką W ZIDENTYFIKOWANYM modelu + kompensacja grawitacji z tego modelu.
 --payload 1: obiekt o strukturze INNEJ niż model CAD identyfikatora (cięższa końcówka z przesuniętym środkiem masy).
 --spring 1: obiekt ze sprężystością w stawach 2 i 3 (np. opór przewodów) — efekt, którego model identyfikatora nie zawiera.
+--couple 1: obiekt ze sprężystością SPRZĘGAJĄCĄ stawy 2 i 3 (moment zależny od sumy kątów) — poza bazą resztową na staw.
 --com 1: identyfikowane są także położenia środków mas członów (18 parametrów więcej).
+--resid 1: dodatkowo ogólna reszta momentu zależna od położenia stawu (stała, q, sin q, cos q; 24 parametry).
 Przykład: .venv/bin/python scripts/arm6_sysid.py --payload 1 --seed0 70 --seeds 5 --out logs/x.json
 """
 import argparse
@@ -30,7 +32,9 @@ ap.add_argument("--seed0", type=int, default=70)
 ap.add_argument("--ks", default="5,10")
 ap.add_argument("--payload", type=int, default=0)
 ap.add_argument("--spring", type=int, default=0)
+ap.add_argument("--couple", type=int, default=0)
 ap.add_argument("--com", type=int, default=0)
+ap.add_argument("--resid", type=int, default=0)
 ap.add_argument("--out", required=True)
 a = ap.parse_args()
 arm = So100Torque(So100Params())
@@ -44,13 +48,24 @@ if a.spring:  # sprężyny w stawach 2 i 3 ciągnące do środka zakresu: 0,3 N�
         arm.m.qpos_spring[j] = arm.m.jnt_range[j].mean()
 
 
+if a.couple:  # „przewód” przechodzący przez dwa stawy: moment -0,3·(q2 + q3 - c) na obu, c = suma środków zakresów
+    c_mid = float(arm.m.jnt_range[1].mean() + arm.m.jnt_range[2].mean())
+
+    def _couple(qpos):
+        f = np.zeros(6)
+        f[1] = f[2] = -0.3 * (qpos[1] + qpos[2] - c_mid)
+        return f
+
+    arm.passive = _couple
+
+
 def static_ff(qt):
     """Prawdziwy moment potrzebny do utrzymania celu w spoczynku (grawitacja + siły bierne obiektu), znormalizowany."""
     d, res = mujoco.MjData(arm.m), []
     for x in qt.double().numpy():
         d.qpos[:], d.qvel[:] = x, 0
         mujoco.mj_forward(arm.m, d)
-        res.append(d.qfrc_bias - d.qfrc_passive)
+        res.append(d.qfrc_bias - d.qfrc_passive - (arm.passive(x) if arm.passive is not None else 0))
     return torch.tensor(np.stack(res), dtype=torch.float32) / arm.TAU_MAX
 
 
@@ -72,13 +87,13 @@ with Profile() as prof:
             q0, qt = arm.tasks(k, gen)
             rec = arm.rollout(arm.explore_ctrl(k, gen), q0, qt, gen, noise=0.15)[2]
             t1 = time.perf_counter()
-            ident, info = identify6(rec, So100Params(), com=bool(a.com))  # szablon: znane dt, T, limit akcji; opóźnienie i parametry zidentyfikowane
+            ident, info = identify6(rec, So100Params(), com=bool(a.com), resid=bool(a.resid))  # szablon: znane dt, T, limit akcji; opóźnienie i parametry zidentyfikowane
             t_ls = time.perf_counter() - t1
             t1 = time.perf_counter()
-            Ki, jm, edge = grid_tune_pd_shared(WithFF(ident, ident.gravity_ff), g777())
+            Ki, jm, edge = grid_tune_pd_shared(WithFF(ident, ident.static_ff), g777())
             t_tune = time.perf_counter() - t1
-            r = {"seed": s, "epizody": k, "J": test_J_nd(WithFF(arm, ident.gravity_ff), lambda: pid_nd(rep(Ki), arm)), "J_w_modelu": round(jm, 4), "krawedz": edge,
-                 "K": [round(Ki[0, 0].item(), 2), round(Ki[2, 0].item(), 2)], "blad_ff": round((ident.gravity_ff(q_t) - static_ff(q_t)).abs().mean().item(), 4),
+            r = {"seed": s, "epizody": k, "J": test_J_nd(WithFF(arm, ident.static_ff), lambda: pid_nd(rep(Ki), arm)), "J_w_modelu": round(jm, 4), "krawedz": edge,
+                 "K": [round(Ki[0, 0].item(), 2), round(Ki[2, 0].item(), 2)], "blad_ff": round((ident.static_ff(q_t) - static_ff(q_t)).abs().mean().item(), 4),
                  "t_ls_s": round(t_ls, 2), "t_strojenie_s": round(t_tune, 1), **info}
             out["sysid"].append(r)
             print("SYSID6", json.dumps(r), flush=True)
