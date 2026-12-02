@@ -78,15 +78,23 @@ class SortedAll:
         s.pos, s.rank = torch.from_numpy(t).to(device), torch.from_numpy(rank).to(device)
         s.lcp = torch.from_numpy(np.minimum(lcp, 255).astype(np.uint8)).to(device)
 
-    def neighbors(s, full: torch.Tensor, t: torch.Tensor, K=8, M=21, limit=0):
-        """Zwraca (b, l, keep) o kształcie t.shape + (4K,): po 2K kandydatów z każdej strony, ważnych pierwsze K z przeszłości."""
-        C = 2 * K
+    def neighbors(s, full: torch.Tensor, t: torch.Tensor, K=8, M=21, limit=0, cand=0, past_of=None):
+        """Zwraca (b, l, keep) o kształcie t.shape + (4K,): po 2K kandydatów z każdej strony, ważnych pierwsze K z przeszłości.
+        cand > 2K: tylu kandydatów na stronę, wynik ściśnięty do 2K miejsc. Gdy K przeszłych sąsiadów mieści się w oknie
+        kandydatów, cechy zależą WYŁĄCZNIE od przeszłości; przy małym oknie liczba znalezionych sąsiadów zależy też od tego,
+        ile przyszłych kontekstów leży w porządku pomiędzy (kanał informacji o przyszłości — do audytu używać cand ≥ 128)."""
+        C = max(cand, 2 * K)
         off = torch.arange(1, C + 1, device=t.device)
         r = s.rank[t].long()[..., None]
         j = torch.cat([r - off, r + off], -1)
         p = s.pos[j.clamp(0, s.n - 1)].long()
-        ok = (j >= 0) & (j < s.n) & (p < (t[..., None] if not limit else t[..., None].clamp(max=limit)))
+        bound = (t if past_of is None else past_of)[..., None]  # past_of: kontrola negatywna — sąsiedzi innej pozycji, ale nadal z przeszłości celu
+        ok = (j >= 0) & (j < s.n) & (p < (bound if not limit else bound.clamp(max=limit)))
         lb = s.lcp[(r - off).clamp(0, s.n - 1)].long().cummin(-1).values  # min(L[r−1..r−k])
         la = s.lcp[(r + off - 1).clamp(0, s.n - 1)].long().cummin(-1).values  # min(L[r..r+k−1])
         ok &= torch.cat([ok[..., :C].cumsum(-1), ok[..., C:].cumsum(-1)], -1) <= K
-        return full[p.clamp(max=s.n - 1)].long(), torch.cat([lb, la], -1).clamp(max=M) * ok, ok
+        nb, ln = full[p.clamp(max=s.n - 1)].long(), torch.cat([lb, la], -1).clamp(max=M) * ok
+        if C > 2 * K:  # ściśnięcie: z każdej strony zostaje K miejsc zawierających wszystkich ważnych sąsiadów
+            sel = torch.cat([ok[..., :C].long().topk(K, -1).indices, C + ok[..., C:].long().topk(K, -1).indices], -1)
+            nb, ln, ok = nb.gather(-1, sel), ln.gather(-1, sel), ok.gather(-1, sel)
+        return nb, ln, ok

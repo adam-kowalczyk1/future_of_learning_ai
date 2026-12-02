@@ -1,0 +1,43 @@
+{
+ "tag": "s55_DT",
+ "param": "lr",
+ "points_seed0": {
+  "0.032": 1.4892,
+  "0.064": 1.4962
+ },
+ "best": 0.032,
+ "bracketed": false,
+ "best_seeds": [
+  1.4892,
+  1.4901,
+  1.4909
+ ],
+ "rest": [
+  "--corpus",
+  "data/dl_enwik8/enwik8",
+  "--time_budget_s",
+  "103.9",
+  "--eval_every",
+  "100000000",
+  "--timeout_s",
+  "1800",
+  "--opt",
+  "muon",
+  "--muon_lr",
+  "0.04",
+  "--layers",
+  "1",
+  "--bs",
+  "256",
+  "--sorted_k",
+  "8",
+  "--sorted_c",
+  "4",
+  "--sorted_mode",
+  "stream",
+  "--train_from",
+  "0.5",
+  "--ngram_orders",
+  "2,3,4,6"
+ ]
+}

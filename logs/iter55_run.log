@@ -1,0 +1,6 @@
+s55_DT_lr0.032_s0: val_bpb 1.4892
+s55_DT_lr0.064_s0: val_bpb 1.4962
+s55_DT_lr0.032_s1: val_bpb 1.4901
+s55_DT_lr0.032_s2: val_bpb 1.4909
+WYNIK {"tag": "s55_DT", "param": "lr", "points_seed0": {"0.032": 1.4892, "0.064": 1.4962}, "best": 0.032, "bracketed": false, "best_seeds": [1.4892, 1.4901, 1.4909], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--time_budget_s", "103.9", "--eval_every", "100000000", "--timeout_s", "1800", "--opt", "muon", "--muon_lr", "0.04", "--layers", "1", "--bs", "256", "--sorted_k", "8", "--sorted_c", "4", "--sorted_mode", "stream", "--train_from", "0.5", "--ngram_orders", "2,3,4,6"]}
+WYNIK {"name": "s55_D_s0", "mbytes": 0.35, "steps": 975, "tokens": 31948800, "final_val_bpb": 1.5211, "profile": {"wall_s": 135.3, "peak_rss_gib": 5.42, "mps_driver_gib": 3.52, "within_limit": true}}

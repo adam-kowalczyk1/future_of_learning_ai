@@ -105,3 +105,17 @@ def test_factorized_reader_matches_explicit_sum():
         h0 = m.emb(x) + m.pos(torch.arange(16)) + m.sl(ln.max(-1).values)
         ref = m.head(m.nf(m.blocks[0](h0 + e)))
     assert torch.allclose(out, ref, atol=1e-4) and not torch.allclose(out, base)
+
+
+def test_stream_features_do_not_depend_on_the_future():
+    """Z szerokim oknem kandydatów cechy zapytania t są identyczne, gdy korpus utniemy tuż za t (przyszłość nie istnieje)."""
+    d = np.random.default_rng(2).integers(97, 100, 900, dtype=np.uint8)
+    full_store, full = SortedAll(d), torch.from_numpy(d)
+
+    def feats(store, data, t):
+        b, ln, ok = store.neighbors(data, torch.tensor([t]), K=4, M=21, cand=900)
+        return [sorted(zip(b[0, s][ok[0, s]].tolist(), ln[0, s][ok[0, s]].tolist())) for s in (slice(0, 4), slice(4, 8))]
+
+    for t in (40, 200, 451, 700, 898):
+        cut = d[: t + 1].copy()
+        assert feats(full_store, full, t) == feats(SortedAll(cut), torch.from_numpy(cut), t)

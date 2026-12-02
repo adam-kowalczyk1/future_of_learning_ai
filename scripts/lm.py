@@ -82,7 +82,7 @@ with Profile() as prof:
         _t0 = _t.perf_counter()
         for c_ in (C, C2):
             if c_ is not None and a.sorted_mode == "stream":
-                c_.sorted, c_.sorted_k, c_.sorted_m, c_.sorted_limit = SortedAll(c_.full.cpu().numpy(), a.device), a.sorted_k, a.sorted_m, 0
+                c_.sorted, c_.sorted_k, c_.sorted_m, c_.sorted_limit, c_.sorted_shift = SortedAll(c_.full.cpu().numpy(), a.device), a.sorted_k, a.sorted_m, 0, a.sorted_shift
             elif c_ is not None:
                 c_.sorted, c_.sorted_k, c_.sorted_m, c_.sorted_excl, c_.sorted_shift = SortedCtx(c_.full.cpu().numpy(), c_.split, a.device), a.sorted_k, a.sorted_m, a.sorted_excl, a.sorted_shift
         sort_s = round(_t.perf_counter() - _t0, 2)
@@ -134,21 +134,23 @@ with Profile() as prof:
         print(f"{a.name} okna nowe ({by_novelty['n_novel']}): val_bpb {by_novelty['novel']} | wszystkie {by_novelty['all']}", flush=True)
 
     # diagnostyka poza zamrożonym ewaluatorem: val bpb wg pozycji w oknie i strata na próbce okien treningowych
-    def pos_bpb():
+    def pos_bpb(bsz=400):
         tot = torch.zeros(VAL_CTX, device=a.device)
-        for i in range(0, VAL_WINDOWS, 400):
-            x_, y_, ng_ = windows(C, C.split, C.val_pos[i : i + 400], VAL_CTX)
+        for i in range(0, VAL_WINDOWS, bsz):
+            x_, y_, ng_ = windows(C, C.split, C.val_pos[i : i + bsz], VAL_CTX)
             tot += F.cross_entropy(m(x_, ng_).view(-1, 256), y_.reshape(-1), reduction="none").view(-1, VAL_CTX).sum(0)
         tot = (tot / VAL_WINDOWS / math.log(2)).cpu()
         return {"all": round(tot.mean().item(), 4), "0-15": round(tot[:16].mean().item(), 4), "16-63": round(tot[16:64].mean().item(), 4), "64-127": round(tot[64:].mean().item(), 4)}
 
     with torch.no_grad():
         m.eval()
-        by_pos, by_pos_static, train_bpb = pos_bpb(), None, None
+        by_pos, by_pos_static, by_pos_exact, train_bpb = pos_bpb(), None, None, None
         if a.sorted_k and a.sorted_mode == "stream":  # ten sam model, magazyn zamrożony na końcu części treningowej
             C.sorted_limit = C.split
             by_pos_static = pos_bpb()
-            C.sorted_limit = 0
+            C.sorted_limit, C.sorted_cand = 0, 512  # audyt: szerokie okno kandydatów — cechy zależne tylko od przeszłości
+            by_pos_exact = pos_bpb(100)
+            C.sorted_cand = 0
         if not n_counts:
             tp = torch.randint(C.train_lo, C.split - VAL_CTX - 1, (1600,), generator=torch.Generator().manual_seed(4321)).to(a.device)
             tl = 0.0
@@ -157,9 +159,9 @@ with Profile() as prof:
                 tl += F.cross_entropy(m(x_, ng_).view(-1, 256), y_.reshape(-1), reduction="sum").item()
             train_bpb = round(tl / (1600 * VAL_CTX) / math.log(2), 4)
         m.train()
-    print(f"{a.name} val bpb wg pozycji w oknie {by_pos} | magazyn zamrożony {by_pos_static} | próbka treningowa {train_bpb}", flush=True)
+    print(f"{a.name} val bpb wg pozycji w oknie {by_pos} | magazyn zamrożony {by_pos_static} | tylko przeszłość (512 kandydatów) {by_pos_exact} | próbka treningowa {train_bpb}", flush=True)
 
-out = {"name": a.name, "by_pos": by_pos, "by_pos_static": by_pos_static, "train_bpb_sample": train_bpb, "cfg": vars(a), "model": asdict(cfg), **c, "ptq": ptq, "count_topk": topk, "count_build_s": count_build_s, "sort_s": sort_s, "table_bytes_per_step": getattr(m, "table_bytes_per_step", n_learned * (C.rows + 1) * a.d * 28), "also": also, "by_novelty": by_novelty, "trunk_unchanged": trunk_unchanged, "steps": curve[-1]["step"], "tokens": curve[-1]["tokens"],
+out = {"name": a.name, "by_pos": by_pos, "by_pos_static": by_pos_static, "by_pos_exact": by_pos_exact, "train_bpb_sample": train_bpb, "cfg": vars(a), "model": asdict(cfg), **c, "ptq": ptq, "count_topk": topk, "count_build_s": count_build_s, "sort_s": sort_s, "table_bytes_per_step": getattr(m, "table_bytes_per_step", n_learned * (C.rows + 1) * a.d * 28), "also": also, "by_novelty": by_novelty, "trunk_unchanged": trunk_unchanged, "steps": curve[-1]["step"], "tokens": curve[-1]["tokens"],
        "final_val_bpb": curve[-1]["val_bpb"], "curve": curve, "profile": prof.report()}
 json.dump(out, open(f"logs/{a.name}.json", "w"))
 print("WYNIK", json.dumps({k: out[k] for k in ("name", "mbytes", "steps", "tokens", "final_val_bpb", "profile")}), flush=True)
