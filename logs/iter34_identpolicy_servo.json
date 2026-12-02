@@ -1,0 +1,93 @@
+{
+ "params": {
+  "seeds": 5,
+  "seed0": 40,
+  "servo": 1,
+  "ks": "10",
+  "policy": 1,
+  "policy_steps": 3000,
+  "hist": 10,
+  "out": "logs/iter34_identpolicy_servo.json"
+ },
+ "theta_prawdziwe": {
+  "A": 0.01539,
+  "B": 0.00168,
+  "D": 0.01131,
+  "E": 0.00131,
+  "G1": 0.38259,
+  "G2": 0.13734,
+  "bv": 0.2,
+  "tc": 0.03
+ },
+ "odniesienie_pd": [
+  0.1468,
+  0.0448
+ ],
+ "odniesienie_pd_grawitacja": [
+  0.123,
+  0.0169
+ ],
+ "odniesienie_krawedz": [
+  false,
+  false
+ ],
+ "sysid": [],
+ "polityka": [
+  {
+   "seed": 40,
+   "epizody": 10,
+   "J": [
+    0.1088,
+    0.0049
+   ],
+   "delay": 6,
+   "t_polityka_s": 738.4
+  },
+  {
+   "seed": 41,
+   "epizody": 10,
+   "J": [
+    0.109,
+    0.0054
+   ],
+   "delay": 6,
+   "t_polityka_s": 750.9
+  },
+  {
+   "seed": 42,
+   "epizody": 10,
+   "J": [
+    0.1086,
+    0.0047
+   ],
+   "delay": 6,
+   "t_polityka_s": 723.4
+  },
+  {
+   "seed": 43,
+   "epizody": 10,
+   "J": [
+    0.1088,
+    0.005
+   ],
+   "delay": 6,
+   "t_polityka_s": 706.9
+  },
+  {
+   "seed": 44,
+   "epizody": 10,
+   "J": [
+    0.1096,
+    0.0059
+   ],
+   "delay": 6,
+   "t_polityka_s": 686.3
+  }
+ ],
+ "profile": {
+  "wall_s": 3617.8,
+  "peak_rss_gib": 0.66,
+  "mps_driver_gib": 0.0,
+  "within_limit": true
+ }
+}

@@ -1167,6 +1167,46 @@ Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP / PROCEED)
 Następne pytanie: czy to się utrzyma na pełnej epoce (95 M tokenów)? → test po opróżnieniu kolejki, na nieobciążonej maszynie.
 ```
 
+```text
+Iteracja: 34 | Domena: Robotyka (wyłącznie symulacja, ramię 2-członowe) | Sprzęt: M1 Max CPU (src/learning/sysid.py, scripts/arm_sysid.py)
+Oś przełomu & Mechanizm: dane — polityka neuronowa uczona w wyobraźni nie w sieci-modelu świata (50 epizodów),
+  tylko w symulatorze zbudowanym z identyfikacji LS z 10 epizodów (IdentModel: te same równania ruchu z 8
+  zidentyfikowanymi parametrami + opóźnienie); procedura uczenia polityki bez zmian (train_policy, 3000 kroków).
+Kotwica problemu & Odrzucone ukryte założenie: że przewaga polityki nad PD + kompensacją (5–6% w Iteracji 33) wymaga
+  dokładniejszego, uczonego z większej liczby epizodów modelu obiektu; może wynikać z samej postaci regulatora.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): 30 zadań testowych, seedy 40–44
+  [VERIFIED, logs/iter34_identpolicy_nominal.json (odtworzony z logs/iter34_run_nominal.log), logs/iter34_identpolicy_servo.json]:
+                                                       OBIEKT NOMINALNY                 OBIEKT Z NIEIDEALNOŚCIAMI SERWA
+      polityka w zidentyfikowanym symulatorze, 10 ep.  0,1019 / 0,1021 / 0,1017 /       0,1088 / 0,1090 / 0,1086 /
+                                                       0,1020 / 0,1020 → 0,1019         0,1088 / 0,1096 → 0,1090
+      polityka z sieci-modelu świata, 50 epizodów      0,1017–0,1025 (~0,1020)          0,1112–0,1137 (0,1123)
+      polityka z sieci-modelu świata, 10 epizodów      0,107–0,109                      0,120–0,125
+      PD + kompensacja z tej samej identyfikacji       0,1072                           0,1196
+      PD + prawdziwa grawitacja, siatka na obiekcie    0,1073                           0,1230
+  Błąd końcowy: 0,0017 rad (nominalny), 0,005 rad (serwo; polityka z 50 epizodów 0,004–0,005; PD + komp. 0,012).
+  Koszt: identyfikacja ~15 ms; uczenie polityki 600–750 s CPU na seed (przy obciążonej maszynie) wobec 258–391 s
+  całego uczenia z siecią-modelem — obliczenia NIE są mniejsze; mniejsza jest liczba prawdziwych epizodów (10 vs 50,
+  czyli 30 s wobec 150 s pracy obiektu). Polityka: 6272 MAC na krok, jak wcześniej. Pamięć 0,7 GiB RSS.
+Artefakty Inżynieryjne & Testy (Full Dev): IdentModel (test zgodności krok po kroku z obiektem), tryb --policy
+  w scripts/arm_sysid.py. Incydent: pierwszy bieg wywrócił się na końcowym wydruku przed zapisem JSON (pusta lista
+  w trybie --policy) i nie uruchomił części dla serwa; wyniki nominalne były w całości w logu, plik odtworzony z logu
+  z adnotacją, błąd poprawiony i sprawdzony próbą, część dla serwa policzona osobno. 54 testy szybkie przechodzą.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie bd2bcf3 [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  P1 (nominalny ≤ 0,1040): 0,1019 → TAK.   P2 (serwo ≤ 0,1145): 0,1090 → TAK.
+  Audyt: (1) na serwie wynik jest o 3% LEPSZY niż polityki z sieci-modelu z 50 epizodów — prawdopodobnie dlatego, że
+  sieć-model słabo dopasowuje zaszumione dane serwa (błąd modelu 0,17–0,19 w Iteracji 9), a symulator strukturalny
+  jest gładki [INFERRED, niezmierzone wprost]; (2) odniesienia z siecią-modelem pochodzą z wcześniejszych biegów
+  na innych seedach (rozrzut między seedami ~0,001, więc różnica 0,003 na serwie jest poza nim, ale nie jest to
+  porównanie sparowane); (3) obiekt nominalny leży w założonej klasie modeli; serwo różni się tylko tarciem, strefą
+  martwą i czujnikami — ta sama struktura bryłowa; (4) tylko 2 stawy; przy 6 stawach identyfikacja wymaga regresora
+  z kinematyki i nie była testowana.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP / PROCEED)
+  Jakość polityki uczonej z 50 epizodów jest osiągalna z 10 epizodów, jeśli model obiektu pochodzi z identyfikacji
+  w postaci zamkniętej zamiast z sieci; przewaga polityki nad PD wynika z postaci regulatora, nie z bogatszego modelu.
+Następne pytanie: czy to przenosi się na 6 stawów (regresor z kinematyki modelu MuJoCo) i ile epizodów naprawdę trzeba (2? 5?).
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

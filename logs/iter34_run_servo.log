@@ -3,3 +3,5 @@ POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 40, "epizody": 10, "J": [0.1088, 0.0049], "
 POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 41, "epizody": 10, "J": [0.109, 0.0054], "delay": 6, "t_polityka_s": 750.9}
 POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 42, "epizody": 10, "J": [0.1086, 0.0047], "delay": 6, "t_polityka_s": 723.4}
 POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 43, "epizody": 10, "J": [0.1088, 0.005], "delay": 6, "t_polityka_s": 706.9}
+POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 44, "epizody": 10, "J": [0.1096, 0.0059], "delay": 6, "t_polityka_s": 686.3}
+ŚREDNIA polityka k=10: J 0.1090 (min 0.1086, max 0.1096)
