@@ -19,6 +19,7 @@ ap.add_argument("--start", type=float, required=True)
 ap.add_argument("--known", default="", help="już zmierzone punkty seed 0: lr:bpb,lr:bpb (nie są powtarzane)")
 ap.add_argument("--max_doublings", type=int, default=4)
 ap.add_argument("--seeds", type=int, default=3)
+ap.add_argument("--fixed_trunk_lr", type=float, default=0.0, help="> 0: lr pnia (wszystko poza tablicami) stałe; strojone jest tylko lr tablic (przez --trunk_lr_mult)")
 ap.add_argument("rest", nargs=argparse.REMAINDER, help="po `--`: stałe argumenty scripts/lm.py")
 a = ap.parse_args()
 rest = a.rest[1:] if a.rest[:1] == ["--"] else a.rest
@@ -28,7 +29,8 @@ def run(lr: float, seed: int) -> float:
     name = f"{a.tag}_lr{lr:g}_s{seed}"
     out = ROOT / "logs" / f"{name}.json"
     if not out.exists():
-        r = subprocess.run([sys.executable, "scripts/lm.py", "--name", name, "--seed", str(seed), "--" + a.param, f"{lr:g}", *rest], cwd=ROOT, capture_output=True, text=True)
+        extra = ["--trunk_lr_mult", f"{a.fixed_trunk_lr / lr:g}"] if a.fixed_trunk_lr else []
+        r = subprocess.run([sys.executable, "scripts/lm.py", "--name", name, "--seed", str(seed), "--" + a.param, f"{lr:g}", *extra, *rest], cwd=ROOT, capture_output=True, text=True)
         if r.returncode != 0:  # rozbieżność (strata nieskończona) albo limit czasu: traktuj jako porażkę tego lr
             print(f"{name}: NIEUDANY ({r.stderr.strip().splitlines()[-1][:120] if r.stderr.strip() else 'kod ' + str(r.returncode)})", flush=True)
             return float("inf")

@@ -1,0 +1,30 @@
+{
+ "tag": "f28_d48L4",
+ "param": "lr",
+ "points_seed0": {
+  "0.032": 1.8848,
+  "0.064": 1.8717,
+  "0.128": 1.8806
+ },
+ "best": 0.064,
+ "bracketed": true,
+ "best_seeds": [
+  1.8717,
+  1.8734,
+  1.8771
+ ],
+ "rest": [
+  "--corpus",
+  "data/dl_enwik8/enwik8",
+  "--opt",
+  "muon",
+  "--muon_lr",
+  "0.04",
+  "--ngram_orders",
+  "2,3,4,6",
+  "--ng_ptq_bits",
+  "4",
+  "--d",
+  "48"
+ ]
+}

@@ -568,3 +568,20 @@ Kryteria (werdykt dotyczy K4 względem tablic uczonych przy tym samym optymaliza
 Rozliczenie danych i kosztów (ustalone przed pomiarem): tablice zliczeń czytają CAŁĄ część treningową (95 M bajtów) jednym przebiegiem, podczas gdy trening gradientowy widzi 16,4 M tokenów — to NIE jest twierdzenie o oszczędności danych, tylko obliczeń (przebieg zliczający: rząd kilku działań na bajt i rząd; trening: 3,4e6 FLOPs na token). Pamięć: gęste tablice zliczeń w treningu to 268 MB (float32); format do wnioskowania mierzony przez obcięcie top-k.
 
 Znane ograniczenia przed startem: mieszanie ekspertów globalne (tylko liczności kontekstów); 2^16 wierszy przy rzędzie 6 oznacza silne kolizje; jeden rozmiar modelu, wczesna faza uczenia; test kodu przed pomiarem robię na innym korpusie (strony man), żeby nie podglądać wyniku na enwik8.
+
+## Iteracja 32 — LLM — tablice przy d = 240 z ROZDZIELONYM lr pnia i tablic (uczciwa wersja Iteracji 26) (enwik8) (2026-12-02)
+
+Skąd: w Iteracji 26 obie grupy parametrów miały wspólne lr. Zmierzone optimum pnia fp240 to 0,004 (przy 0,008 model bez tablic degraduje się do 2,164), a tablice przy d = 96 miały optimum przy lr 0,032–0,064. Przy wspólnym lr 0,004 tablice uczą się 8–16× wolniej, niż potrzebują. Nowa liczba uzasadniająca powtórkę: rozjazd optimów 0,004 vs 0,032–0,064. Przy d = 96 rozjazd był 2× (0,016 vs 0,032) i nie miał znaczenia.
+
+Bieg (`scripts/run_iter32.sh`): fp240, 4 warstwy, AdamW, 2000 kroków; lr wszystkich parametrów poza tablicami stałe = 0,004 (optimum baseline'u z Iteracji 26); lr tablic strojone `scripts/lr_bracket.py --fixed_trunk_lr 0.004` od 0,008 z podwajaniem do domknięcia (punkt znany: lr tablic 0,004 → 1,8832 z Iteracji 26); potem 3 seedy.
+
+Punkt odniesienia (Iteracja 26): fp240 AdamW lr 0,004: 1,8969 / 1,9008 / 1,9078 (średnia 1,9018).
+
+Kryteria (te same co w Iteracji 26):
+- H32a: każdy z 3 seedów z tablicami lepszy od każdego z 3 seedów fp240 (< 1,8969).
+- H32b: zysk ≥ 0,10 bpb.
+- Werdykt: POTWIERDZONE, jeśli H32a i H32b; ODRZUCONE, jeśli brak separacji albo zysk < 0,05; inaczej NIEROZSTRZYGNIĘTE.
+- Warunek ważności: optimum lr tablic wewnątrz siatki.
+- Raportowane: okna nowe; stosunek zysku do d = 96 (0,2166); profil pamięci.
+
+Znane ograniczenia przed startem: powtórka zaprojektowana po obejrzeniu wyniku Iteracji 26 (ryzyko dopasowania testu do oczekiwań — dlatego kryteria i punkt odniesienia zostają bez zmian, a zmienia się tylko rozdzielenie lr); wczesna faza uczenia; AdamW (bez Muona).

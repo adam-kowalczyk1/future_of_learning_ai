@@ -3,3 +3,5 @@ a26_fp240_lr0.008_s0: val_bpb 2.164
 a26_fp240_lr0.004_s1: val_bpb 1.9008
 a26_fp240_lr0.004_s2: val_bpb 1.9078
 WYNIK {"tag": "a26_fp240", "param": "lr", "points_seed0": {"0.002": 1.9924, "0.004": 1.8969, "0.008": 2.164}, "best": 0.004, "bracketed": true, "best_seeds": [1.8969, 1.9008, 1.9078], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--d", "240", "--timeout_s", "1200"]}
+a26_fp240_ng16_lr0.004_s0: val_bpb 1.8832
+a26_fp240_ng16_lr0.008_s0: val_bpb 1.8981
