@@ -6,7 +6,7 @@ Ostatnia aktualizacja: 2026-12-02 19:00 (cel v4: priorytet nowości). Zakończon
 Warunki stałe: (a) bramka nowości PRZED prerejestracją — `ZNANE` / `CZĘŚCIOWO ZNANE` / `NIE ZNALAZŁEM`; `ZNANE` tylko jako kontrola; (b) punkt odniesienia obejmuje klasyczne kompresory (PPMd, xz) i dostrojoną sieć; (c) każda strona strojona z optimum wewnątrz siatki; (d) ENERGIA ≠ FLOPs; (e) czas zmierzony zegarem; (f) pierwszy test ≤ 10 min i zabójczy.
 
 ## W toku / prerejestrowane (kryteria w `PREREG.md`)
-- (brak — następna hipoteza w trakcie wyboru: robotyka pod bramką nowości)
+- **Iteracja 58 [LLM / energia | CZĘŚCIOWO ZNANE; hipoteza Alien def3488f45a89eab]** wagi jednobitowe bez wag ukrytych: przerzucanie bitów z poprawką krzywizną wobec zwykłego i wobec wag ukrytych.
 
 ## Następne (po bramce nowości)
 0. **[LLM | bramka do zrobienia; pomysł własny z 2026-12-02 17:30]** Sortowanie na poziomie abstrakcyjnych stanów: drugi posortowany magazyn zbudowany nie na bajtach, tylko na ciągu dyskretnych kodów (np. klasy bajtów albo skupienia przewidywań czytnika — przybliżone „stany przyczynowe”). Sąsiedzi w takim porządku dzielą długą historię stanów mimo różnych bajtów, więc dają uogólnienie, którego dosłowne dopasowania (PPM) nie mają. Sąsiedzi w literaturze: modele klasowe n-gramów (1992), N-Grammer (n-gramy po kodach utajonych), mechanika obliczeniowa. Test zabójczy: zysk w arenie strumieniowej ponad 1,476 przy tym samym budżecie; kontrola: kody losowe.
@@ -20,6 +20,7 @@ Warunki stałe: (a) bramka nowości PRZED prerejestracją — `ZNANE` / `CZĘŚC
 8. **[Optymalizacja | hipoteza z bazy Alien 54b5f1f4efd77957, nietestowana]** Trening od zera w postaci sfaktoryzowanej z równoważeniem czynników i przenoszeniem pędu; przewidywanie: pod Muonem równoważenie prawie darmowe. Sens przy d ≥ 240.
 
 ## Odłożone (znane — tylko jako kontrole)
+- **[Robotyka | 2026-12-02 19:10: nie na temat]** Filtry bezpieczeństwa świadome luzów (Alien 2cfe8cea82133c64): propozycja dotyczy bezpiecznej eksploracji na robotach chirurgicznych, nie taniego treningu; jądro (jawny stan luzu w modelu) to klasyka sterowania.
 - **[Robotyka | bramka 2026-12-02 19:00: ZNANE]** „Kiedy zapominać”: identyfikacja w kontekście przy dryfującej fizyce (hipoteza Alien ce0cb9d5da3ca648). Kierunek gęsto zajęty: Learning Digital Twins under Drift (NeurIPS 2026), Learning to Adapt: In-Context Learning Beyond Stationarity (ICLR 2026), ARCADE (arXiv 2512.14331, zmiany skokowe + bayesowskie uczenie dynamiki), zamknięta postać okna zapominania dla regresji grzbietowej (arXiv 2611.14586), meta-uczenie identyfikacji w układach zmiennych w czasie (2020). Nie wydaję na to obliczeń.
 - Pamięć posortowana (Iteracje 54–57): zaparkowana — potwierdzony wynik strumieniowy (55), przeniesienie odrzucone (56), klasy dają 0,3–0,7% (57).
 - Strojenie przepisu z tablicami (wsad, rozmiar tablic, głębokość, budżet): zamknięte Iteracją 53.
