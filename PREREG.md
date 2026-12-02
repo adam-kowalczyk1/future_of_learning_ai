@@ -688,3 +688,21 @@ Kryteria (ramię S32):
 - Raportowane: ramię Z; okna nowe; tablice 4-bitowe; energia treningu z modelu z ruchem bajtów (gęsto i wierszowo), zgodnie z zasadą z Iteracji 36.
 
 Znane ograniczenia przed startem: FLOPs to nie energia (przy gęstej aktualizacji tablic ramię S32 ma w modelu 1,5× WIĘKSZĄ energię treningu na token niż baseline); 41 M tokenów to mniej niż jedna epoka; jeden korpus.
+
+## Iteracja 41 — LLM — łączne obliczenia treningu do jakości baseline'u: krótki trening × płytki model, pomiar bezpośredni (enwik8) (2026-12-02)
+
+Skąd: Iteracja 27 (5× mniej tokenów, 4 warstwy) i Iteracje 28/30 (3,5–20× mniej FLOPs na token przy równych tokenach) mierzyły każdą oś osobno; iloczyn (np. „~16×” w Iteracji 35) pochodzi z interpolacji krzywych. Brakuje biegu zaprojektowanego na oba cięcia naraz.
+
+Punkt odniesienia (Iteracja 21): baseline fp96, 4 warstwy, AdamW, 2000 kroków: 2,1164 / 2,1268 / 2,1242 (średnia 2,1225); łącznie 5,557e13 FLOPs treningu.
+
+Ramiona (`scripts/run_iter41.sh`; 400 kroków = 3,28 M tokenów, harmonogram na 400 kroków; tablice 4×2^16; Muon lr 0,04; lr AdamW strojone `scripts/lr_bracket.py` od 0,064 z domknięciem; 3 seedy):
+- P96: 1 warstwa, d = 96 — 3,14e12 FLOPs treningu łącznie (17,7× mniej niż baseline).
+- P64: 1 warstwa, d = 64 — 1,61e12 (34,5× mniej).
+- P32: 1 warstwa, d = 32 — 5,65e11 (98× mniej).
+
+Kryteria:
+- C41: istnieje ramię o ≥ 15× mniejszych łącznych FLOPs treningu, w którym wszystkie 3 seedy ≤ 2,1268 i średnia ≤ 2,1225.
+- Werdykt: POTWIERDZONE, jeśli C41; ODRZUCONE, jeśli warunku nie spełnia żadne ramię (czyli nawet P96); inaczej — nie dotyczy (każde ramię ma ≥ 15×), więc werdykt jest dwuwartościowy, a NIEROZSTRZYGNIĘTE tylko przy niedomkniętej siatce w ramieniu rozstrzygającym.
+- Raportowane: największy spełniający mnożnik; okna nowe; tablice 4-bitowe; ruch bajtów optymalizatora i energia z modelu (gęsto i wierszowo) — zgodnie z zasadą z Iteracji 36.
+
+Znane ograniczenia przed startem: FLOPs to nie energia — przy gęstej aktualizacji tablic 400 kroków ramienia P96 kosztuje w modelu ~0,95× energii baseline'u (brak oszczędności); baseline po 2000 krokach jest niedouczony (Iteracja 30); pamięć modelu 5–14 MB wobec 1 MB.

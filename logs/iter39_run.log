@@ -1,0 +1,6 @@
+s39_L1d32_5000_lr0.064_s0: val_bpb 1.9025
+s39_L1d32_5000_lr0.128_s0: val_bpb 1.9008
+s39_L1d32_5000_lr0.256_s0: val_bpb 1.9072
+s39_L1d32_5000_lr0.128_s1: val_bpb 1.8996
+s39_L1d32_5000_lr0.128_s2: val_bpb 1.9034
+WYNIK {"tag": "s39_L1d32_5000", "param": "lr", "points_seed0": {"0.064": 1.9025, "0.128": 1.9008, "0.256": 1.9072}, "best": 0.128, "bracketed": true, "best_seeds": [1.9008, 1.8996, 1.9034], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--ngram_orders", "2,3,4,6", "--ng_ptq_bits", "4", "--steps", "5000", "--eval_every", "500", "--timeout_s", "1800", "--layers", "1", "--d", "32", "--opt", "muon", "--muon_lr", "0.04"]}
