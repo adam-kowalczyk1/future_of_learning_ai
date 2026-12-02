@@ -875,3 +875,19 @@ Kryteria:
 - Raportowane: czas kroku i tokeny/s każdego wariantu; liczba kroków; pamięć; tablice 4-bitowe.
 
 Znane ograniczenia przed startem: większy wsad = więcej tokenów w tym samym czasie (dane nie są równe); krótki budżet (104 s); jeden model.
+
+## Iteracja 51 — LLM — uczciwość odniesienia przy równym czasie: czy baseline też zyskuje na innym wsadzie? + wsad 512 / 1024 dla przepisu (enwik8) (2026-12-02)
+
+Skąd: Iteracja 50 — przepis (1 warstwa + tablice + Muon) zyskuje 0,039 bpb na wsadzie 256 przy równym czasie. Baseline był dotąd strojony tylko po lr przy wsadzie 64. To ta sama klasa ryzyka co niedostrojone lr z Iteracji 20–21: jeśli baseline też zyskuje na innym wsadzie, odniesienie 2,1225 jest zaniżone, a przewaga „0,35 bpb przy równym czasie” zawyżona.
+
+Budżet: 103,9 s czasu treningu (zmierzonego w biegu; warunek t_train ≤ 105 s). Maszyna nieobciążona, biegi sekwencyjne (`scripts/equal_time2.py`): sonda czasu kroku z 750 kroków, liczba kroków = podłoga(0,97 · 103,9 s / czas kroku) zaokrąglona w dół do 10, lr strojone z domknięciem, 3 seedy.
+- Baseline fp96, 4 warstwy, AdamW: wsad 32, 128, 256 (wsad 64 znany: 2,1164 / 2,1268 / 2,1242, średnia 2,1225; lr od 0,008).
+- Przepis: 1 warstwa d = 96 + tablice + Muon lr 0,04: wsad 512, 1024 (wsad 256 z Iteracji 50: 1,7719 / 1,7728 / 1,7773, średnia 1,7740; lr od 0,032).
+
+Kryteria:
+- Odniesienie R* = najlepsza średnia baseline'u po wsadach {32, 64, 128, 256} przy t_train ≤ 105 s.
+- H51: najlepszy wariant przepisu (po wsadach 256, 512, 1024, t_train ≤ 105 s) ma średnią ≤ R* − 0,25 i każdy seed lepszy od każdego seeda najlepszego baseline'u.
+- Werdykt: POTWIERDZONE, jeśli H51; ODRZUCONE, jeśli przewaga nad R* < 0,15 bpb; inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane: R* i jego wsad (korekta odniesienia, jeśli R* < 2,1225 o więcej niż 0,01); wyniki przepisu przy wsadach 512 i 1024; tokeny w budżecie; pamięć.
+
+Znane ograniczenia przed startem: tylko wsad i lr są strojone po stronie baseline'u (bez Muona — Muon dla baseline'u to osobny wariant, zmierzony w Iteracji 21: zysk 0,10 przy równych krokach, ale krok 1,31× dłuższy); krótki budżet; jeden model.
