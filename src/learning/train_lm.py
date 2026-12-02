@@ -8,20 +8,30 @@ import torch.nn.functional as F
 
 from src.data.corpus import Corpus, windows
 from src.eval.lm_eval import val_bpb
+from src.kernels.sparse_rows import LazyRowAdam
 from src.learning.muon import Muon
 from src.models.lm import ByteLM, cost
 
 
-def train_lm(model: ByteLM, corpus: Corpus, steps=2000, lr=2e-3, bs=64, eval_every=250, trunk_lr_mult=1.0, name="", log=print, opt_name="adamw", muon_lr=0.02):
+def train_lm(model: ByteLM, corpus: Corpus, steps=2000, lr=2e-3, bs=64, eval_every=250, trunk_lr_mult=1.0, name="", log=print, opt_name="adamw", muon_lr=0.02,
+             table_opt="dense", table_lr_mult=1.0):
+    """table_opt="rows": tablice n-gramów aktualizuje LazyRowAdam (tylko użyte wiersze) zamiast gęstego AdamW.
+    table_lr_mult: mnożnik lr samych tablic (domyślnie 1 = to samo lr co pozostałe parametry AdamW)."""
     dev, ctx = corpus.full.device, model.cfg.ctx
     ng_params = list(model.ng.parameters())
     trunk = [p for p in model.parameters() if all(p is not q for q in ng_params)]
-    groups = [{"params": trunk, "mult": trunk_lr_mult}] + ([{"params": ng_params, "mult": 1.0}] if ng_params else [])
+    row_opt = None
+    if table_opt == "rows" and ng_params:  # gęsty gradient tablic w ogóle nie powstaje
+        for p in ng_params:
+            p.requires_grad_(False)
+        row_opt = LazyRowAdam([p.data for p in ng_params])
+    ng_group = [{"params": ng_params, "mult": table_lr_mult}] if ng_params and row_opt is None else []
+    groups = [{"params": trunk, "mult": trunk_lr_mult}, *ng_group]
     opts = [torch.optim.AdamW(groups, lr=lr, betas=(0.9, 0.95), weight_decay=0.0)]
     if opt_name == "muon":  # Muon dla macierzy wag w blokach; osadzenia, głowica, normy i tablice zostają przy AdamW
         hidden = [p for n, p in model.named_parameters() if n.startswith("blocks.") and p.ndim == 2]
         rest = [p for p in trunk if all(p is not h for h in hidden)]
-        groups = [{"params": rest, "mult": trunk_lr_mult}] + ([{"params": ng_params, "mult": 1.0}] if ng_params else [])
+        groups = [{"params": rest, "mult": trunk_lr_mult}, *ng_group]
         opts = [torch.optim.AdamW(groups, lr=lr, betas=(0.9, 0.95), weight_decay=0.0), Muon(hidden, lr=muon_lr)]
         for gp in opts[1].param_groups:
             gp["mult"], gp["base"] = trunk_lr_mult, muon_lr
@@ -34,6 +44,10 @@ def train_lm(model: ByteLM, corpus: Corpus, steps=2000, lr=2e-3, bs=64, eval_eve
             curve.append({"step": step, "tokens": tok, "train_flops": tok * flops_tok, "t_train_s": round(t_train, 1), "val_bpb": round(bpb, 4)})
             log(f"{name} step {step} tok {tok/1e6:.1f}M t {t_train:.0f}s val_bpb {bpb:.4f}")
             if step >= steps:
+                if row_opt is not None:
+                    model.row_grads, model.table_bytes_per_step = None, row_opt.bytes_per_step()
+                    for p in ng_params:
+                        p.requires_grad_(True)
                 return curve
         t0 = time.perf_counter()
         cur = lr * min(1.0, (step + 1) / 100) * (0.1 + 0.45 * (1 + math.cos(math.pi * step / steps)))
@@ -41,6 +55,8 @@ def train_lm(model: ByteLM, corpus: Corpus, steps=2000, lr=2e-3, bs=64, eval_eve
             for gp in o.param_groups:
                 gp["lr"] = cur / lr * gp["base"] * gp["mult"] if "base" in gp else cur * gp["mult"]
         x, y, ng = windows(corpus, 0, torch.randint(0, corpus.split - ctx - 1, (bs,), device=dev), ctx)
+        if row_opt is not None:
+            model.row_grads = []
         loss = F.cross_entropy(model(x, ng, y if model.cnt else None).view(-1, 256), y.reshape(-1))
         if not torch.isfinite(loss):
             raise FloatingPointError(f"{name}: strata nieskończona w kroku {step}")
@@ -49,6 +65,9 @@ def train_lm(model: ByteLM, corpus: Corpus, steps=2000, lr=2e-3, bs=64, eval_eve
         loss.backward()
         for o in opts:
             o.step()
+        if row_opt is not None:
+            row_opt.step([(i, r.grad) for i, r in model.row_grads], cur * table_lr_mult)
+            model.row_grads = None  # ewaluacja i kolejne wywołania modelu bez zbierania wierszy
         if dev.type == "mps":
             torch.mps.synchronize()
         step += 1

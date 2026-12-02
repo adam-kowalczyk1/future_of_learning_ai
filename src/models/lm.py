@@ -81,6 +81,7 @@ class ByteLM(nn.Module):
         for e in s.ng:
             nn.init.zeros_(e.weight)  # start identyczny z modelem bez tablic
         s.cnt = []  # tablice zliczeń [wiersze + 1, 256] z src.data.counts.build_counts (dane, nie parametry)
+        s.row_grads = None  # lista = tryb optymalizatora wierszowego: forward dopisuje (indeksy, odczytane wiersze)
         s.mix = nn.Linear(c.n_counts, c.n_counts) if c.n_counts else None
         if s.mix is not None:  # start: średnia geometryczna ekspertów n-gramowych, bez zależności od liczności
             nn.init.zeros_(s.mix.weight)
@@ -91,7 +92,10 @@ class ByteLM(nn.Module):
         żeby cecha w treningu miała ten sam rozkład co na danych spoza zliczeń (leave-one-out)."""
         h = s.emb(x) + s.pos(torch.arange(x.shape[1], device=x.device))
         for e, i in zip(s.ng, ng):
-            h = h + e(i)
+            r = e(i)
+            if s.row_grads is not None and torch.is_grad_enabled():  # gradient względem odczytanych wierszy zamiast całej tablicy
+                s.row_grads.append((i, r.requires_grad_(True)))
+            h = h + r
         for b in s.blocks:
             h = b(h)
         out = s.head(s.nf(h))

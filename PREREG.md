@@ -638,3 +638,22 @@ Kryteria:
 - Raportowane: trend straty głębokości (0,039 przy 2000 kroków → ? przy 5000); okna nowe; tablice 4-bitowe.
 
 Znane ograniczenia przed startem: dwa punkty budżetu nie wyznaczają punktu przecięcia; 41 M tokenów to nadal mniej niż jedna epoka enwik8 (95 M); kryteria zapisane przed poznaniem wyników C5000.
+
+## Iteracja 37 — LLM — kernel: optymalizator wierszowy dla tablic (aktualizacja tylko użytych wierszy) przy zachowanej jakości (enwik8) (2026-12-02)
+
+Skąd: audyt energii (Iteracja 36): gęsty AdamW rusza 705 MB na krok (tablice 4 × 65 537 × 96, 28 B na parametr) wobec 14 MB w baseline'ie; w modelu analitycznym znosi to całą oszczędność energii treningu. Zmierzone wąskie gardło → `src/kernels/sparse_rows.py`.
+
+Mechanizm: `LazyRowAdam` — gradient liczony względem odczytanych wierszy (gęsty gradient tablicy nie powstaje), sumowany po powtórzeniach indeksu, stosowany do wierszy unikalnych; każdy wiersz ma własny zegar Adama przesuwany tylko przy użyciu. Dla wiersza używanego w każdym kroku wynik jest identyczny z gęstym Adamem (test jednostkowy); dla rzadkich wierszy momenty nie wygasają między użyciami, więc lr tablic stroję osobno (`--table_lr_mult`).
+
+Bieg (`scripts/run_iter37.sh`): fp96, 4 warstwy, Muon lr 0,04, lr AdamW 0,064 (osadzenia, głowica, normy — jak w Iteracji 24), tablice 4×2^16 z `--table_opt rows`; `scripts/lr_bracket.py --param table_lr_mult` od 1 z podwajaniem do domknięcia (jeśli najlepszy jest start — dokładam 0,5); potem 3 seedy. 2000 kroków.
+
+Punkt odniesienia (Iteracja 24, gęsty AdamW, te same ustawienia): 1,8158 / 1,8190 / 1,8211 (średnia 1,8186).
+
+Kryteria:
+- K1 (jakość): średnia ≤ 1,8286 i każdy seed ≤ 1,8311 (w granicy 0,010 bpb od gęstej aktualizacji).
+- K2 (ruch bajtów): zliczony ruch pamięci optymalizatora tablic na krok ≤ 141 MB (1/5 z 705 MB).
+- Werdykt: POTWIERDZONE, jeśli K1 i K2; ODRZUCONE, jeśli średnia > 1,8486 (strata > 0,03 bpb, czyli > 10% zysku przepisu); inaczej NIEROZSTRZYGNIĘTE.
+- Warunek ważności: optimum mnożnika lr tablic wewnątrz siatki.
+- Raportowane: modelowana energia treningu na token przy zmierzonej liczbie wierszy na krok (`lm_train_uj_per_token`, `[INFERRED]`); okna nowe; tablice 4-bitowe; czas kroku z zaznaczeniem, że maszyna jest obciążona (czysty pomiar osobno).
+
+Znane ograniczenia przed startem: energia pozostaje modelem, nie pomiarem; `torch.unique` i indeksowany zapis na MPS mogą być wolniejsze od gęstego przebiegu mimo mniejszego ruchu bajtów (czas ≠ energia w obie strony); momenty i zegary nadal zajmują pełną pamięć (zmniejsza się ruch, nie rozmiar stanu).

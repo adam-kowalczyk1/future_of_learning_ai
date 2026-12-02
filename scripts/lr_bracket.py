@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ap = argparse.ArgumentParser()
 ap.add_argument("--tag", required=True)
-ap.add_argument("--param", default="lr", choices=["lr", "muon_lr"], help="strojony parametr scripts/lm.py (bez myślników)")
+ap.add_argument("--param", default="lr", choices=["lr", "muon_lr", "table_lr_mult"], help="strojony parametr scripts/lm.py (bez myślników)")
 ap.add_argument("--start", type=float, required=True)
 ap.add_argument("--known", default="", help="już zmierzone punkty seed 0: lr:bpb,lr:bpb (nie są powtarzane)")
 ap.add_argument("--max_doublings", type=int, default=4)

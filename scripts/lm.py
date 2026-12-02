@@ -51,6 +51,8 @@ ap.add_argument("--reset_tables", type=int, default=0, help="1 = po wczytaniu wa
 ap.add_argument("--novel", type=int, default=1, help="1 = podaj też val bpb na oknach bez dosłownych powtórzeń z treningu")
 ap.add_argument("--opt", choices=["adamw", "muon"], default="adamw")
 ap.add_argument("--muon_lr", type=float, default=0.02)
+ap.add_argument("--table_opt", choices=["dense", "rows"], default="dense", help="rows = tablice n-gramów aktualizuje optymalizator wierszowy (tylko użyte wiersze)")
+ap.add_argument("--table_lr_mult", type=float, default=1.0, help="mnożnik lr samych tablic n-gramów")
 ap.add_argument("--device", default="mps")
 a = ap.parse_args()
 signal.alarm(a.timeout_s)
@@ -76,7 +78,7 @@ with Profile() as prof:
                 torch.nn.init.zeros_(e.weight)
     trunk0 = {n: p.detach().clone() for n, p in m.named_parameters() if not n.startswith("ng.")} if a.trunk_lr_mult == 0 else None
     also = {"start": round(val_bpb(m, C2), 4)} if C2 else {}
-    curve = train_lm(m, C, a.steps, a.lr, a.bs, a.eval_every, a.trunk_lr_mult, a.name, lambda s: print(s, flush=True), a.opt, a.muon_lr)
+    curve = train_lm(m, C, a.steps, a.lr, a.bs, a.eval_every, a.trunk_lr_mult, a.name, lambda s: print(s, flush=True), a.opt, a.muon_lr, a.table_opt, a.table_lr_mult)
     c, ptq = cost(m), {}
     trunk_unchanged = all(torch.equal(p, trunk0[n]) for n, p in m.named_parameters() if n in trunk0) if trunk0 else None
     if n_learned and a.ng_ptq_bits:
@@ -106,7 +108,7 @@ with Profile() as prof:
     if by_novelty:
         print(f"{a.name} okna nowe ({by_novelty['n_novel']}): val_bpb {by_novelty['novel']} | wszystkie {by_novelty['all']}", flush=True)
 
-out = {"name": a.name, "cfg": vars(a), "model": asdict(cfg), **c, "ptq": ptq, "count_topk": topk, "count_build_s": count_build_s, "also": also, "by_novelty": by_novelty, "trunk_unchanged": trunk_unchanged, "steps": a.steps, "tokens": a.steps * a.bs * a.ctx,
+out = {"name": a.name, "cfg": vars(a), "model": asdict(cfg), **c, "ptq": ptq, "count_topk": topk, "count_build_s": count_build_s, "table_bytes_per_step": getattr(m, "table_bytes_per_step", n_learned * (C.rows + 1) * a.d * 28), "also": also, "by_novelty": by_novelty, "trunk_unchanged": trunk_unchanged, "steps": a.steps, "tokens": a.steps * a.bs * a.ctx,
        "final_val_bpb": curve[-1]["val_bpb"], "curve": curve, "profile": prof.report()}
 json.dump(out, open(f"logs/{a.name}.json", "w"))
 print("WYNIK", json.dumps({k: out[k] for k in ("name", "mbytes", "steps", "tokens", "final_val_bpb", "profile")}), flush=True)

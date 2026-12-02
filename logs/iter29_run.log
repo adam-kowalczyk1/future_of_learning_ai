@@ -13,3 +13,7 @@ t29_base400_lr0.016_s0: val_bpb 2.8735
 t29_base400_lr0.032_s0: val_bpb 2.8045
 t29_base400_lr0.064_s0: val_bpb 3.0268
 t29_base400_lr0.032_s1: val_bpb 2.8693
+t29_base400_lr0.032_s2: val_bpb 2.8442
+WYNIK {"tag": "t29_base400", "param": "lr", "points_seed0": {"0.016": 2.8735, "0.032": 2.8045, "0.064": 3.0268}, "best": 0.032, "bracketed": true, "best_seeds": [2.8045, 2.8693, 2.8442], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--steps", "400", "--eval_every", "100"]}
+t29_combo400_lr0.032_s0: val_bpb 2.0402
+t29_combo400_lr0.064_s0: val_bpb 2.0214

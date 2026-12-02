@@ -1,4 +1,4 @@
-# Podsumowanie dla człowieka — stan na 2026-12-02 03:20
+# Podsumowanie dla człowieka — stan na 2026-12-02 04:45
 
 **W 30 sekund:** po ok. 8 h zakończonych jest 30 iteracji i pięć Pętli Zewnętrznych. Dwa najmocniejsze wyniki mają tę samą budowę: to, czego zwykły model uczy się tysiącami kroków gradientu, da się dostarczyć dużo taniej. W modelach językowych tablice n-gramów pozwalają trenować 5× krócej albo użyć ok. 20× mniejszego modelu przy tej samej jakości. W robotyce (tylko symulacja) jedno rozwiązanie układu równań z 2–10 epizodów zastępuje sieć uczoną z 50. Oba wyniki dotyczą bardzo małej skali i mają wyraźne granice, opisane niżej.
 
@@ -13,6 +13,7 @@
 | 1 wąska warstwa (szerokość 32) + tablice | 16,4 M | 20× mniej | 1,950 |
 | Bez żadnej warstwy uwagi, same tablice | 16,4 M | 23× mniej | 2,080 |
 
+- **KOREKTA z 04:45 — energia to nie obliczenia.** Wcześniej pisałem, że energia spada proporcjonalnie do obliczeń. To było błędne dla treningu: zwykły optymalizator w każdym kroku przepisuje całe tablice (705 MB na krok wobec 14 MB w punkcie odniesienia). W modelu analitycznym projektu trening z tablicami zużywa przez to na token 1,5–5,5× WIĘCEJ energii, a 5× krótszy trening nie daje żadnej oszczędności energii (56,5 J wobec 51,6 J). Oszczędność (ok. 3×) pojawia się dopiero, gdy aktualizowane są tylko użyte wiersze tablic — to sprawdza Iteracja 37. Przy używaniu modelu oszczędność energii jest, ale mniejsza niż obliczeń (np. 11× zamiast 20×). To model, nie pomiar; szczegóły: `findings.md`, sekcja 1g.
 - **Co to znaczy:** tę samą jakość można mieć przy 5× mniejszej liczbie tokenów albo przy ok. 20× mniejszych obliczeniach na token (trening i używanie modelu).
 - **Koszt:** pamięć. Model rośnie z 1 MB do 5–14 MB (tablice skwantowane do 4 bitów tracą 0,003 bitu/bajt).
 - **Najważniejsze zastrzeżenie:** model bez żadnej warstwy uwagi bije punkt odniesienia. To znaczy, że przy tak krótkim treningu zwykły Transformer nie nauczył się jeszcze nawet statystyk kilku sąsiednich bajtów. Wszystkie mnożniki powyżej są liczone względem tak niedouczonego modelu.
