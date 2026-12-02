@@ -906,3 +906,20 @@ Kryteria:
 - Raportowane: czy baseline z wsadem 128 bije wsad 64 przy dokładnie równym czasie (interpolacja z Iteracji 51 przewiduje ~2,116 wobec 2,1225); przepis wsad 256 wobec 128; liczba kroków i tokenów uzyskana w budżecie; zgodność z wynikami o stałej liczbie kroków (przepis, wsad 256: 1,7740 w 94 s; baseline, wsad 64: 2,1225 w 103,9 s).
 
 Znane ograniczenia przed startem: harmonogram zależny od czasu to inna procedura niż harmonogram po krokach (ta sama dla obu stron); budżet krótki; jeden model.
+
+## Iteracja 53 — LLM — równy czas przy DŁUGIM budżecie (588 s): czy przewaga dokładności i przewaga płytkiego modelu się utrzymują? (enwik8) (2026-12-02)
+
+Skąd: Iteracja 52 — przy 104 s przepis jest lepszy o 0,34 bpb; Iteracja 40 — przy równych krokach po pełnej epoce zysk maleje (0,164), a strata płytkiego modelu do głębokiego zaczyna rosnąć (0,040 → 0,051). Budżet 588 s = czysty czas 11 600 kroków baseline'u (pełna epoka przy wsadzie 64).
+
+Biegi (`scripts/run_iter53.sh`; maszyna nieobciążona, sekwencyjnie; każdy z `--time_budget_s 588`; 3 seedy):
+- B: baseline fp96, 4 warstwy, AdamW, wsad 64, lr 0,008 (optimum przy tym budżecie znane z domkniętej siatki Iteracji 40; bez ponownego strojenia);
+- L1: 1 warstwa d = 96 + tablice + Muon lr 0,04, wsad 256, lr AdamW strojone od 0,032 z domknięciem;
+- L4: 4 warstwy d = 96 + tablice + Muon lr 0,04, wsad 256, lr AdamW strojone od 0,032 z domknięciem.
+Jawny długi test: biegi po ~10–11 min.
+
+Kryteria:
+- P53: najlepszy z wariantów L1 / L4 ma średnią ≤ średnia B − 0,10 i każdy jego seed jest lepszy od każdego seeda B.
+- Werdykt: POTWIERDZONE, jeśli P53; ODRZUCONE, jeśli przewaga < 0,05 bpb; inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane (bez werdyktu): który z L1 / L4 wygrywa przy równym czasie i o ile; kroki i tokeny w budżecie; okna nowe; tablice 4-bitowe.
+
+Znane ograniczenia przed startem: lr baseline'u z siatki o stałej liczbie kroków (11 600), nie strojone pod harmonogram po czasie (budżet ten sam, więc optimum powinno się pokrywać — nie sprawdzam); przy wsadzie 256 przepis zobaczy więcej tokenów niż jedna epoka (losowanie ze zwracaniem); jeden model, jeden korpus.

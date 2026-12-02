@@ -1929,6 +1929,43 @@ Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP; odniesienie 2,1225 pozostaje, z ad
 Następne pytanie: bieg z zatrzymaniem po czasie (zamiast po liczbie kroków), żeby równość czasu była dokładna.
 ```
 
+```text
+Iteracja: 52 | Domena: LLM (szybkość × dokładność, narzędzie pomiarowe) | Sprzęt: M1 Max MPS, maszyna NIEOBCIĄŻONA, biegi sekwencyjne
+  (src/learning/train_lm.py: time_budget_s; scripts/lm.py --time_budget_s; scripts/run_iter52.sh → logs/z52_*_bracket.json)
+Oś przełomu & Mechanizm: czas jako zmienna pierwszego rzędu — trening kończy się, gdy ZMIERZONY czas treningu osiągnie
+  budżet, a kosinusowy harmonogram lr zależy od ułamka zużytego czasu; równość czasu dokładna z konstrukcji, bez sond.
+Kotwica problemu & Odrzucone ukryte założenie: że liczba kroków dobrana sondą wystarcza do porównań przy równym czasie
+  (sondy myliły się o 8–15%, czas kroku wahał się ±5–7%).
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, budżet 103,9 s, wszystkie biegi 103,9–104,0 s,
+  lr strojone z domknięciem w każdym wariancie, 3 seedy [VERIFIED]:
+                                              kroki w budżecie   tokeny          val bpb (seedy 0/1/2)       średnia  okna nowe
+      baseline fp96, 4 warstwy, wsad 64       2044–2047          16,7–16,8 M     2,1066 / 2,1160 / 2,1161    2,1129   2,190–2,200
+      baseline, wsad 128                      1094–1224          17,9–20,1 M     2,0892 / 2,1175 / 2,1231    2,1099   2,171–2,206
+      przepis (1 warstwa + tablice + Muon), wsad 256   1308–1352   42,9–44,3 M   1,7694 / 1,7713 / 1,7803    1,7737   1,855–1,866
+      przepis, wsad 128                       2264–2306          37,1–37,8 M     1,7827 / 1,7843 / 1,7896    1,7855   1,868–1,875
+  Przewaga przepisu (wsad 256) przy dokładnie równym czasie: 0,336 bpb nad najlepszym baseline'em (wsad 128) i 0,339
+  nad wsadem 64. Baseline: wsad 64 i 128 nierozróżnialne (różnica średnich 0,003 przy rozrzucie seedów do 0,034).
+  Zgodność z biegami o stałej liczbie kroków: przepis wsad 256 — 1,7740 (Iteracja 50) wobec 1,7737; baseline wsad 64 —
+  2,1225 (2000 kroków) wobec 2,1129 (2044–2047 kroków i harmonogram po czasie).
+  Liczba kroków wykonanych w tym samym czasie różni się między biegami do 12% (baseline wsad 128: 1224 vs 1094) —
+  zegar jest dokładny, ale ilość pracy w budżecie zależy od stanu maszyny; to wchodzi w rozrzut wyników.
+  Tablice 4-bitowe: +0,002 do +0,004 bpb. Pamięć pracy: baseline 3,3 GiB RSS + 1,4–2,4 GiB MPS; przepis 4,2 + 3,4–3,5.
+Artefakty Inżynieryjne & Testy (Full Dev): time_budget_s w train_lm + test jednostkowy (zatrzymanie w granicy jednego
+  kroku); liczba kroków i tokenów w pliku wyniku brana z krzywej; 63 testy szybkie + 2 wolne przechodzą (ścieżka
+  domyślna bez zmian).
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 8352eaf [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H52 (najlepszy przepis ≤ najlepszy baseline − 0,25; każdy seed lepszy od każdego seeda najlepszego baseline'u):
+  1,7737 ≤ 1,8599; 1,7803 < 2,0892 → TAK.
+  Audyt: (1) harmonogram po czasie to inna procedura niż dotąd — ta sama dla obu stron; (2) przy dokładnie równym
+  czasie baseline jest o 0,01 lepszy niż w dotychczasowym odniesieniu (2,113 zamiast 2,123), więc przewaga to 0,34,
+  nie 0,35; (3) przepis przerabia w tym czasie 2,6× więcej tokenów niż baseline; (4) budżet krótki (104 s).
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP — od teraz porównania przy równym czasie tylko z zatrzymaniem po czasie)
+  Przy dokładnie równym czasie treningu przepis (1 warstwa + tablice + Muon, wsad 256) daje 1,774 wobec 2,110 najlepszego
+  baseline'u: 0,34 bpb przewagi.
+Następne pytanie: to samo przy budżecie 588 s (czas pełnej epoki baseline'u) — Iteracja 53.
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

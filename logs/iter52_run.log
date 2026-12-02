@@ -1,0 +1,24 @@
+z52_base_bs64_lr0.008_s0: val_bpb 2.1234
+z52_base_bs64_lr0.016_s0: val_bpb 2.1066
+z52_base_bs64_lr0.032_s0: val_bpb 2.1708
+z52_base_bs64_lr0.016_s1: val_bpb 2.116
+z52_base_bs64_lr0.016_s2: val_bpb 2.1161
+WYNIK {"tag": "z52_base_bs64", "param": "lr", "points_seed0": {"0.008": 2.1234, "0.016": 2.1066, "0.032": 2.1708}, "best": 0.016, "bracketed": true, "best_seeds": [2.1066, 2.116, 2.1161], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--time_budget_s", "103.9", "--eval_every", "100000000", "--timeout_s", "1800"]}
+z52_base_bs128_lr0.008_s0: val_bpb 2.1515
+z52_base_bs128_lr0.016_s0: val_bpb 2.0892
+z52_base_bs128_lr0.032_s0: val_bpb 2.1561
+z52_base_bs128_lr0.016_s1: val_bpb 2.1175
+z52_base_bs128_lr0.016_s2: val_bpb 2.1231
+WYNIK {"tag": "z52_base_bs128", "param": "lr", "points_seed0": {"0.008": 2.1515, "0.016": 2.0892, "0.032": 2.1561}, "best": 0.016, "bracketed": true, "best_seeds": [2.0892, 2.1175, 2.1231], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--time_budget_s", "103.9", "--eval_every", "100000000", "--timeout_s", "1800", "--bs", "128"]}
+z52_rec_bs256_lr0.032_s0: val_bpb 1.7721
+z52_rec_bs256_lr0.064_s0: val_bpb 1.7694
+z52_rec_bs256_lr0.128_s0: val_bpb 1.775
+z52_rec_bs256_lr0.064_s1: val_bpb 1.7713
+z52_rec_bs256_lr0.064_s2: val_bpb 1.7803
+WYNIK {"tag": "z52_rec_bs256", "param": "lr", "points_seed0": {"0.032": 1.7721, "0.064": 1.7694, "0.128": 1.775}, "best": 0.064, "bracketed": true, "best_seeds": [1.7694, 1.7713, 1.7803], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--time_budget_s", "103.9", "--eval_every", "100000000", "--timeout_s", "1800", "--opt", "muon", "--muon_lr", "0.04", "--ngram_orders", "2,3,4,6", "--layers", "1", "--ng_ptq_bits", "4", "--bs", "256"]}
+z52_rec_bs128_lr0.032_s0: val_bpb 1.783
+z52_rec_bs128_lr0.064_s0: val_bpb 1.7827
+z52_rec_bs128_lr0.128_s0: val_bpb 1.791
+z52_rec_bs128_lr0.064_s1: val_bpb 1.7843
+z52_rec_bs128_lr0.064_s2: val_bpb 1.7896
+WYNIK {"tag": "z52_rec_bs128", "param": "lr", "points_seed0": {"0.032": 1.783, "0.064": 1.7827, "0.128": 1.791}, "best": 0.064, "bracketed": true, "best_seeds": [1.7827, 1.7843, 1.7896], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--time_budget_s", "103.9", "--eval_every", "100000000", "--timeout_s", "1800", "--opt", "muon", "--muon_lr", "0.04", "--ngram_orders", "2,3,4,6", "--layers", "1", "--ng_ptq_bits", "4", "--bs", "128"]}

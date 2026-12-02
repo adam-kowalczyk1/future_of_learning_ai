@@ -1,0 +1,28 @@
+{
+ "tag": "z52_base_bs128",
+ "param": "lr",
+ "points_seed0": {
+  "0.008": 2.1515,
+  "0.016": 2.0892,
+  "0.032": 2.1561
+ },
+ "best": 0.016,
+ "bracketed": true,
+ "best_seeds": [
+  2.0892,
+  2.1175,
+  2.1231
+ ],
+ "rest": [
+  "--corpus",
+  "data/dl_enwik8/enwik8",
+  "--time_budget_s",
+  "103.9",
+  "--eval_every",
+  "100000000",
+  "--timeout_s",
+  "1800",
+  "--bs",
+  "128"
+ ]
+}

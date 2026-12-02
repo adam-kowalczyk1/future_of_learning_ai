@@ -1,0 +1,38 @@
+{
+ "tag": "z52_rec_bs256",
+ "param": "lr",
+ "points_seed0": {
+  "0.032": 1.7721,
+  "0.064": 1.7694,
+  "0.128": 1.775
+ },
+ "best": 0.064,
+ "bracketed": true,
+ "best_seeds": [
+  1.7694,
+  1.7713,
+  1.7803
+ ],
+ "rest": [
+  "--corpus",
+  "data/dl_enwik8/enwik8",
+  "--time_budget_s",
+  "103.9",
+  "--eval_every",
+  "100000000",
+  "--timeout_s",
+  "1800",
+  "--opt",
+  "muon",
+  "--muon_lr",
+  "0.04",
+  "--ngram_orders",
+  "2,3,4,6",
+  "--layers",
+  "1",
+  "--ng_ptq_bits",
+  "4",
+  "--bs",
+  "256"
+ ]
+}
