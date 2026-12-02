@@ -1437,6 +1437,37 @@ Następne pytanie: czy optymalizator wierszowy zachowuje jakość w ramieniu P32
   I czysty czas ścienny tych ramion (Iteracja 42).
 ```
 
+```text
+Iteracja: 39 | Domena: LLM | Sprzęt: M1 Max MPS (scripts/lr_bracket.py, scripts/run_iter39.sh)
+Oś przełomu & Mechanizm: bez nowego mechanizmu — ramiona z granicy FLOPs (Iteracja 30) przy 2,5× dłuższym treningu:
+  czy model o ~20× mniejszych FLOPs na token nadal dorównuje dostrojonemu baseline'owi przy 41 M tokenów?
+Kotwica problemu & Odrzucone ukryte założenie: że granica zmierzona przy 16,4 M tokenów jest stała w budżecie.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, 5000 kroków, tablice 4×2^16, 3 seedy, optima lr
+  wewnątrz siatek [VERIFIED, logs/s39_*_bracket.json; B5000 z Iteracji 29]:
+                                   FLOPs tren./token   val bpb (seedy 0/1/2)       średnia  okna nowe    przewaga nad baseline'em
+      B5000: baseline, 4 warstwy   3,391e6 (1×)        1,9646 / 1,9486 / 1,9354    1,9495   2,016–2,045  —
+      S32: 1 warstwa d = 32        1,724e5 (19,7×)     1,9008 / 1,8996 / 1,9034    1,9013   1,984–1,987  +0,048 (przy 2000 kroków: +0,173)
+      Z: 0 warstw d = 96           1,486e5 (22,8×)     2,0445 / 2,0452 / 2,0516    2,0471   2,117–2,124  −0,098 (przy 2000 kroków: +0,042)
+  Tablice 4-bitowe: +0,004 do +0,006 bpb.
+  Energia treningu na token z modelu z ruchem bajtów [INFERRED]: S32 gęsto 4,82 µJ (1,53× baseline'u), wierszowo
+  0,75 µJ (0,24×); Z gęsto 14,14 µJ (4,5×), wierszowo 1,91 µJ (0,61×). Ruch pamięci optymalizatora 236 / 705 MB na krok.
+  Czasy zanieczyszczone; pamięć pracy ~4 GiB RSS + 3,4 GiB MPS.
+Artefakty Inżynieryjne & Testy (Full Dev): scripts/run_iter39.sh; bez zmian w src/.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie e8184a2 [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  G39 (S32: wszystkie seedy ≤ 1,9646 i średnia ≤ 1,9495): 1,9013, najgorszy 1,9034 → TAK.
+  Audyt: (1) przewaga S32 topnieje szybko: z 0,173 do 0,048 bpb przy 2,5× większym budżecie; jeśli tempo się utrzyma,
+  baseline wyprzedzi S32 jeszcze przed końcem jednej epoki [INFERRED z dwóch punktów] — rozstrzygnie to Iteracja 40
+  tylko pośrednio (tam ramię ma d = 96); (2) model bez warstw uwagi JUŻ przegrywa z baseline'em przy 41 M tokenów
+  (2,047 vs 1,950), choć wygrywał przy 16 M — granica „ile pnia można usunąć” przesuwa się z budżetem zgodnie
+  z zastrzeżeniem z Iteracji 30; (3) energia: przy gęstej aktualizacji tablic S32 nie oszczędza energii treningu.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP z zastrzeżeniem o trendzie)
+  Przy 41 M tokenów model z jedną wąską warstwą (19,7× mniej FLOPs na token) wciąż jest lepszy od dostrojonego
+  baseline'u, ale już tylko o 0,048 bpb; model bez warstw uwagi przegrywa.
+Następne pytanie: przy jakim budżecie baseline wyprzedza S32 — i czy szersza pojedyncza warstwa (d = 96) trzyma się
+  po pełnej epoce (Iteracja 40)?
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
