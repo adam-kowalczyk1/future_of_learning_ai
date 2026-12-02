@@ -984,3 +984,22 @@ Uzupełnienie przed pomiarem (2026-12-02 17:15), kryteria bez zmian:
 - Czytnik w ramionach DT i D ma postać sfaktoryzowaną (`--sorted_c 4`): 4 kanały skalarnych wag zależnych od długości dopasowania, głosy sąsiadów rozrzucane na 256 bajtów i mnożone raz przez macierz wyjściową. Powód: szybszy krok i mniej pamięci.
 - Poprawka wydajności (bez zmiany funkcji modelu): wsteczne przejście `nn.Embedding` przy milionie indeksów w 22 wiersze zajmowało na MPS ok. 210 ms na krok; zastąpione przez one-hot × macierz (ok. 11 ms). Czytnik z Iteracji 54 był przez to ok. 3× wolniejszy, niż musiał — tamte liczby „5× wolniejszy krok” są w dużej części artefaktem implementacji.
 - Dane pilotażowe, które widziałem po zapisaniu kryteriów (biegi 15 s, 1 seed, lr 0,064, poza prerejestracją): DT strumieniowo 1,6587 (pozycje 64–127: 1,6562), ten sam model z magazynem zamrożonym 1,8347; 126 kroków, 119 ms na krok.
+
+## Iteracja 56 — LLM — przeniesienie w arenie strumieniowej: czy model z enwik8 działa na kodzie po samym sortowaniu? (2026-12-02, cel v4)
+
+Skąd: H54b odrzucone o włos w metryce okien (2,057 wobec progu 2,045), ale tam magazyn był zamrożony, a czytnik wolniejszy i słabiej wytrenowany. W arenie strumieniowej (Iteracja 55) model uczy się z czytanego tekstu bez gradientu. Pytanie: ile zostaje z tezy „nowy korpus = sortowanie”, gdy model może się też uczyć w trakcie czytania nowego korpusu.
+
+Bramka nowości: `CZĘŚCIOWO ZNANE` (jak Iteracja 54/55; adaptacja bez treningu przez podmianę zliczeń — COUNT; kNN-LM z magazynem z innej domeny). Tej konfiguracji (posortowany magazyn rosnący + czytnik, zero kroków gradientu na nowym korpusie, wobec kompresora na tym samym korpusie) nie znalazłem.
+
+Biegi (`scripts/run_iter56.sh`; 103,9 s; arena strumieniowa; liczby na kodzie = zamrożony ewaluator na oknach walidacyjnych `data/code.bin` z magazynem kodu rosnącym w trakcie czytania):
+- X-D: sam czytnik (bez tablic), trenowany na enwik8 (lr 0,064), oceniony na kodzie (`--eval_also`), 3 seedy;
+- X-DT: czytnik + tablice, trenowany na enwik8 (lr 0,032), oceniony na kodzie, 1 seed — informacyjnie (tablice niosą treść enwik8);
+- C-D: sam czytnik trenowany od zera na kodzie (lr od 0,032 z domknięciem, 3 seedy) — ile da się osiągnąć na kodzie tą metodą.
+Odniesienia na kodzie (zmierzone): PPMd rząd 16 → 1,2537; PPMd rząd 6 → 1,4243; xz → 1,4106; przepis z tablicami od zera, metryka okien → 1,7450.
+
+Kryteria (średnia z 3 seedów, wszystkie pozycje okna — dla drugiego korpusu skrypt nie liczy rozbicia po pozycji):
+- H56a (przeniesienie bez gradientu dorównuje klasyce): X-D na kodzie ≤ 1,2537 → POTWIERDZONE; ≥ 1,4243 (PPMd rzędu 6) → ODRZUCONE; inaczej NIEROZSTRZYGNIĘTE.
+- H56b (metoda trenowana na kodzie bije PPMd na kodzie): C-D ≤ 1,2537 → POTWIERDZONE; ≥ 1,4243 → ODRZUCONE; inaczej NIEROZSTRZYGNIĘTE.
+- Werdykt iteracji = H56a. Raportowane: luka X-D − C-D (cena braku treningu na nowym korpusie).
+
+Znane ograniczenia przed startem: liczba dla kodu obejmuje pozycje 0–127 okna (pień ma mało kontekstu na początku okna — utrudnienie po stronie modelu); ocena domyślna (16 kandydatów; w Iteracji 55 różniła się od ścisłej o 0,003 na niekorzyść modelu); korpus kodu mały (12,7 MB), walidacja 0,64 MB; zpaq na kodzie niezmierzony.

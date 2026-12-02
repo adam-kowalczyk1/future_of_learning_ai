@@ -1,0 +1,5 @@
+WYNIK {"name": "s55b_DT_lr0.016_s0", "mbytes": 50.682, "steps": 882, "tokens": 28901376, "final_val_bpb": 1.4907, "profile": {"wall_s": 150.5, "peak_rss_gib": 5.55, "mps_driver_gib": 15.74, "within_li
+WYNIK {"name": "s55b_DT_lr0.032_s0", "mbytes": 50.682, "steps": 816, "tokens": 26738688, "final_val_bpb": 1.4921, "profile": {"wall_s": 151.4, "peak_rss_gib": 5.54, "mps_driver_gib": 15.74, "within_li
+WYNIK {"name": "s55b_DT_lr0.032_s1", "mbytes": 50.682, "steps": 792, "tokens": 25952256, "final_val_bpb": 1.4928, "profile": {"wall_s": 151.1, "peak_rss_gib": 5.54, "mps_driver_gib": 15.74, "within_li
+WYNIK {"name": "s55b_DT_lr0.032_s2", "mbytes": 50.682, "steps": 837, "tokens": 27426816, "final_val_bpb": 1.4917, "profile": {"wall_s": 151.0, "peak_rss_gib": 5.54, "mps_driver_gib": 15.74, "within_li
+WYNIK {"name": "s55b_DTshift_s0", "mbytes": 50.682, "steps": 834, "tokens": 27328512, "final_val_bpb": 1.853, "profile": {"wall_s": 149.7, "peak_rss_gib": 5.54, "mps_driver_gib": 15.74, "within_limit"

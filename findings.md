@@ -2051,6 +2051,60 @@ Werdykt: NIEROZSTRZYGNIĘTE  (Decyzja pętli: CAUTION — kod zostaje jako narz�
 Następne pytanie: porównanie z PPMd na równych zasadach — arena strumieniowa, w której magazyn rośnie w trakcie czytania (Iteracja 55).
 ```
 
+```text
+Iteracja: 55 | Domena: LLM (cel v4; bramka nowości: CZĘŚCIOWO ZNANE) | Sprzęt: M1 Max MPS + 1 rdzeń CPU (sortowanie, kompresory), maszyna nieobciążona
+  (SortedAll w src/data/sorted_ctx.py; scripts/run_iter55.sh, run_iter55b.sh, classic_sweep.py, classic_zpaq.sh → logs/s55_*, s55b_*, classic_*)
+Oś przełomu & Mechanizm: uczenie w trakcie czytania bez gradientu — w posortowanym magazynie są wszystkie konteksty korpusu,
+  a sąsiad pozycji t jest ważny tylko, gdy leży w przeszłości (p < t). Ta sama reguła w treningu i w ocenie: model przewiduje
+  bajt, znając część treningową i wcześniejszą część walidacji. Czytnik sfaktoryzowany (4 kanały wag × głosy sąsiadów × macierz
+  wyjściowa) + tablice n-gramów + 1 warstwa d = 96.
+Kotwica problemu & Odrzucone ukryte założenie: że model po treningu jest zamrożony, a porównanie z kompresorem adaptacyjnym
+  trzeba robić na nierównych zasadach.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, ARENA STRUMIENIOWA (kontekst sprzed okna dozwolony —
+  inna metryka niż okna 128 z Iteracji 1–53), 103,9 s czasu treningu, Muon, wsad 256, okna treningowe z drugiej połowy części
+  treningowej; miara główna: bpb w pozycjach 64–127 okna (409 600 pozycji) [VERIFIED]:
+                                                 seedy 0/1/2                 średnia   wszystkie pozycje   kroki      ms/krok
+      DT, ocena ścisła (512 kandydatów)          1,4760 / 1,4758 / 1,4757    1,4758    1,4894              792–837    124–131
+      DT, ocena domyślna (16 kandydatów), bieg główny   1,4760 / 1,4760 / 1,4777   1,4766   1,4901          817–883    118–127
+      DT, ten sam model, magazyn zamrożony       1,6275 / 1,6255 / 1,6217    1,6249    1,6423              —          —
+      D: sam czytnik, bez tablic (1 seed)        1,5112                      —         1,5211              975        107
+      kontrola: sąsiedzi innej pozycji (1 seed)  1,7929                      —         1,8530              834        125
+  lr (seed 0, ocena domyślna 64–127): 0,016 → 1,4773; 0,032 → 1,4760–1,4793; 0,064 → 1,4839 (0,016 i 0,032 nierozróżnialne;
+  siatka niedomknięta od dołu — zachowawczo dla metody).
+  KLASYKA po strojeniu (ostatnie 5% przy znanych 95%, adaptacyjnie, 1 rdzeń CPU, czas jednego kodowania):
+      PPMd wariant I: rząd 8 → 1,6216; 12 → 1,5691; 16 → 1,5618 (rzędy 24 i 32 dają to samo: wariant ma maksimum 16); ok. 26 s
+      PPMd wariant H: rząd 16 → 1,5666; 32 → 1,6721
+      zpaq 7.15, metoda 5, jeden blok (-m58): 1,4372; 274 s
+      xz -9e: 1,8451; ok. 65 s
+  Koszt modelu: sortowanie + tablica LCP 8,4 s (1 rdzeń) + 103,9 s treningu (GPU) ≈ 112 s; magazyn 9 B na bajt korpusu (0,9 GB);
+  pamięć pracy 5,5 GiB RSS + 5,6 GiB MPS (ocena ścisła chwilowo 15,7 GiB MPS); uczone parametry: D 0,35 MB, DT 50,7 MB (16 bitów).
+  Energia: brak pomiaru.
+Artefakty Inżynieryjne & Testy (Full Dev): SortedAll (porządek wszystkich kontekstów, reguła p < t, długości dopasowań z tablicy
+  LCP przez minimum na odcinku), parametr cand (szerokie okno kandydatów), ocena by_pos_exact i by_pos_static w scripts/lm.py,
+  --train_from, kontrola negatywna strumieniowa; poprawka wydajności czytnika (one-hot × macierz zamiast nn.Embedding:
+  krok 119 ms zamiast 312); 69 testów szybkich, w tym test, że cechy nie zmieniają się po ucięciu korpusu tuż za zapytaniem.
+Dowód / Literatura / Kod [etykiety]: prerejestracja 81390c4 [VERIFIED]. Sąsiedzi [REPORTED]: pamięć podręczna neuronowa (2017),
+  ewaluacja dynamiczna (2018), kNN-LM, COUNT (zliczenia dynamiczne jako praca przyszła), kompresory z mieszaniem kontekstów
+  (paq, cmix, zpaq) — te ostatnie robią uczenie w trakcie czytania od lat.
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H55a (DT w pozycjach 64–127 ≤ PPMd rzędu 16 = 1,5618; odrzucenie przy ≥ 1,6746): 1,4758 w ocenie ścisłej → TAK, przewaga 0,086.
+  H55b (strumieniowo ≤ zamrożony − 0,02 w każdym seedzie): różnice 0,150–0,152 → TAK.
+  Audyt 1 (informacja o przyszłości): przy domyślnych 16 kandydatach cechy różnią się od ścisłych w 3,2% pozycji walidacji
+  (648/20 000), przy 128 kandydatach w 0,2%; na 765 pozycjach przed trzema punktami cięcia cechy przy 128 kandydatach są
+  identyczne jak z magazynu uciętego tuż za zapytaniem. Ocena ścisła jest o 0,003 LEPSZA od domyślnej — kanał przyszłości
+  nie pomagał, tylko zabierał sąsiadów.
+  Audyt 2 (kontrola negatywna): z sąsiadami innej pozycji 1,793 — gorzej niż przepis bez czytnika (1,695).
+  Audyt 3 (strojenie klasyki): PPMd nie daje się poprawić ponad 1,5618; zpaq metoda 5 daje 1,4372 — LEPIEJ od modelu o 0,039,
+  przy 2,4× dłuższym czasie i bez karty graficznej.
+  Audyt 4 (zasady): PPMd i zpaq liczone po wszystkich bajtach walidacji z pełnym kontekstem; model po próbce pozycji z kontekstem
+  pnia 64–127 bajtów i dopasowaniami do 21 bajtów. Sprzęt różny (GPU wobec jednego rdzenia) — czasy nie są wprost porównywalne.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP; H55b POTWIERDZONE osobno)
+  Model z pamięcią rosnącą w trakcie czytania bije strojony PPMd o 0,086 bpb, a samo dopisywanie przeczytanego tekstu do pamięci
+  (bez kroku gradientu) daje 0,15 bpb. Nie bije najmocniejszego zmierzonego kompresora klasycznego (zpaq: 1,437). Przy równym
+  czasie z PPMd (ok. 26 s) model przegrywa: pilot po 15 s treningu dał 1,66.
+Następne pytanie: czy czytnik wytrenowany na jednym korpusie działa na innym po samym sortowaniu, w tej samej arenie (Iteracja 56).
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

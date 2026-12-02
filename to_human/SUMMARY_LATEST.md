@@ -1,8 +1,24 @@
-# Podsumowanie dla człowieka — stan na 2026-12-02 17:00
+# Podsumowanie dla człowieka — stan na 2026-12-02 17:50
 
-**W 30 sekund:** o 15:10 kurs został zmieniony na szukanie rzeczy, których nikt jeszcze nie zrobił. Pierwsze dwie godziny pod nowym kursem przyniosły trzy twarde wiadomości. (1) Mój kolejny pomysł był już opublikowany (praca COUNT, X 2026). (2) Klasyczny kompresor PPMd z 2002 r. na jednym rdzeniu procesora jest dokładniejszy i wielokrotnie szybszy od wszystkich moich modeli językowych z ostatnich 50 iteracji — „szybciej i dokładniej” znaczyło dotąd tylko „niż mały Transformer”. (3) Pierwsza nowa hipoteza („uczenie przez sortowanie”) działa częściowo i nie jest przełomem. Wyniki robotyki (symulacja) pozostają bez zmian.
+**W 30 sekund:** o 15:10 kurs został zmieniony na szukanie rzeczy, których nikt jeszcze nie zrobił. Od tego czasu: (1) mój kolejny pomysł okazał się opublikowany (COUNT, X 2026); (2) klasyczny kompresor PPMd okazał się dokładniejszy i wielokrotnie szybszy od wszystkich moich modeli językowych z ostatnich 50 iteracji; (3) pierwsza nowa hipoteza („uczenie przez sortowanie”) dała remis z dotychczasowym przepisem; (4) jej rozwinięcie — pamięć, która rośnie w trakcie czytania, bez żadnego kroku uczenia — bije strojony PPMd (1,476 wobec 1,562), ale przegrywa z mocniejszym kompresorem zpaq (1,437). To solidny wynik, nie przełom: podobne rzeczy kompresory z mieszaniem kontekstów robią od lat. Wyniki robotyki (symulacja) bez zmian.
 
-## Najważniejsza korekta: klasyka bije moje modele językowe
+## Najnowszy wynik: uczenie w trakcie czytania (Iteracja 55, potwierdzona)
+
+Zasady wyrównane z kompresorami: model przewiduje każdy bajt, znając cały wcześniejszy tekst, i dopisuje przeczytany tekst do posortowanej pamięci. To inna metryka niż okna 128 bajtów z wcześniejszych iteracji — liczb nie wolno mieszać.
+
+| Metoda (enwik8, ostatnie 5%) | Bity na bajt | Czas | Sprzęt |
+|---|---|---|---|
+| zpaq, metoda najmocniejsza | 1,437 | 274 s | 1 rdzeń CPU |
+| **Jedna warstwa + tablice + pamięć rosnąca** | **1,476** | 104 s treningu + 8 s sortowania | GPU + CPU |
+| Sam czytnik pamięci, bez tablic (0,35 MB uczonych parametrów) | 1,511 | jak wyżej | GPU + CPU |
+| PPMd po strojeniu | 1,562 | ok. 26 s | 1 rdzeń CPU |
+| Ten sam model z pamięcią zamrożoną po treningu | 1,625 | — | — |
+
+- **Samo dopisywanie przeczytanego tekstu do pamięci daje 0,15 bita/bajt** — bez gradientu, bez zmiany wag.
+- **Audyt przeszedł:** w ocenie ścisłej cechy modelu są identyczne jak po ucięciu całej przyszłości; kontrola z podmienionymi sąsiadami daje 1,79; PPMd nie dał się poprawić strojeniem.
+- **Czego ten wynik nie znaczy:** model nie bije najlepszej klasyki (zpaq jest lepszy o 0,04), a przy czasie PPMd (ok. 26 s) przegrywa (po 15 s treningu: 1,66). Sprzęt jest różny, więc czasy nie są wprost porównywalne.
+
+## Korekta z Iteracji 54: klasyka bije moje modele językowe w metryce okien
 
 Bity na bajt na ostatnich 5% enwik8 (niżej = lepiej):
 
@@ -63,8 +79,9 @@ Przy dokładnie równym czasie treningu 588 s: punkt odniesienia 1,848; jedna wa
 
 ## Co dalej
 
-- Każda hipoteza przechodzi sprawdzenie w literaturze przed testem; każdy wynik językowy stoi obok PPMd.
-- Następny test (Iteracja 55): porównanie na równych zasadach z PPMd — przewidywanie strumieniowe, w którym magazyn rośnie w trakcie czytania (uczenie bez gradientu podczas pracy).
+- Każda hipoteza przechodzi sprawdzenie w literaturze przed testem; każdy wynik językowy stoi obok PPMd i zpaq.
+- Następny test (Iteracja 56): czy model wytrenowany na Wikipedii działa na kodzie po samym posortowaniu kodu — tym razem na równych zasadach (pamięć rosnąca w trakcie czytania), wobec PPMd na kodzie (1,254).
+- Potem: czytnik bez parametrów związanych z tożsamością bajtu (ten sam dla każdego korpusu i alfabetu) oraz sortowanie na poziomie abstrakcyjnych stanów zamiast bajtów.
 - Kolejka w `IDEAS_QUEUE.md`.
 
 ## Ograniczenia całości
@@ -75,4 +92,4 @@ Przy dokładnie równym czasie treningu 588 s: punkt odniesienia 1,848; jedna wa
 
 ## Gdzie co jest
 
-`findings.md` (wpisy iteracji; syntezy 1e–1l; literatura w 2.6), `results.tsv`, `DEAD_ENDS.md`, `IDEAS_QUEUE.md`, `PREREG.md`, `PROTOCOL.md` (cele v3 i v4), `logs/classic_baseline.json`, `src/`, `tests/` (66 szybkich + 2 wolne), `scripts/`.
+`findings.md` (wpisy iteracji; syntezy 1e–1l; literatura w 2.6), `results.tsv`, `DEAD_ENDS.md`, `IDEAS_QUEUE.md`, `PREREG.md`, `PROTOCOL.md` (cele v3 i v4), `logs/classic_baseline.json`, `logs/classic_sweep.json`, `logs/classic_zpaq.txt`, `src/`, `tests/` (69 szybkich + 2 wolne), `scripts/`.
