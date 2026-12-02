@@ -15,7 +15,7 @@ from src.models.lm import ByteLM, cost
 
 
 def train_lm(model: ByteLM, corpus: Corpus, steps=2000, lr=2e-3, bs=64, eval_every=250, trunk_lr_mult=1.0, name="", log=print, opt_name="adamw", muon_lr=0.02,
-             table_opt="dense", table_lr_mult=1.0, time_budget_s=None, flip_frac=1e-3, flip_gamma=0.1):
+             table_opt="dense", table_lr_mult=1.0, time_budget_s=None, flip_frac=1e-3, flip_gamma=0.1, prior_ramp=None):
     """table_opt="rows": tablice n-gramów aktualizuje LazyRowAdam (tylko użyte wiersze) zamiast gęstego AdamW.
     table_lr_mult: mnożnik lr samych tablic (domyślnie 1 = to samo lr co pozostałe parametry AdamW).
     time_budget_s: budżetem jest CZAS treningu (suma czasów kroków z synchronizacją, bez ewaluacji) — trening kończy się,
@@ -50,6 +50,7 @@ def train_lm(model: ByteLM, corpus: Corpus, steps=2000, lr=2e-3, bs=64, eval_eve
     while True:
         done = step >= steps if time_budget_s is None else t_train >= time_budget_s
         if step % eval_every == 0 or done:
+            model.prior_scale = 1.0  # ocena zawsze z pełnym priorytetem
             bpb = val_bpb(model, corpus)
             tok = step * bs * ctx
             curve.append({"step": step, "tokens": tok, "train_flops": tok * flops_tok, "t_train_s": round(t_train, 1), "val_bpb": round(bpb, 4)})
@@ -60,6 +61,8 @@ def train_lm(model: ByteLM, corpus: Corpus, steps=2000, lr=2e-3, bs=64, eval_eve
                     for p in ng_params:
                         p.requires_grad_(True)
                 return curve
+        if prior_ramp is not None:  # priorytet ze zliczeń włączany liniowo między krokami a i b
+            model.prior_scale = min(1.0, max(0.0, (step - prior_ramp[0]) / max(prior_ramp[1] - prior_ramp[0], 1)))
         t0 = time.perf_counter()
         prog = step / steps if time_budget_s is None else min(t_train / time_budget_s, 1.0)
         cur = lr * min(1.0, (step + 1) / 100) * (0.1 + 0.45 * (1 + math.cos(math.pi * prog)))

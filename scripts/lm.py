@@ -37,6 +37,7 @@ ap.add_argument("--timeout_s", type=int, default=900, help="twardy limit czasu �
 ap.add_argument("--lr", type=float, default=2e-3)
 ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--wq", choices=["fp", "ternary", "bin", "binste"], default="fp")
+ap.add_argument("--prior_ramp", default="", help="a,b: waga priorytetu ze zliczeń rośnie liniowo od 0 do 1 między krokami a i b (Iteracja 59)")
 ap.add_argument("--flip_frac", type=float, default=1e-3, help="opt bop/bopc: ułamek bitów przerzucanych na krok (na szczycie harmonogramu)")
 ap.add_argument("--flip_gamma", type=float, default=0.1, help="opt bop/bopc: współczynnik średniej kroczącej gradientu")
 ap.add_argument("--aq", type=int, default=0)
@@ -114,7 +115,7 @@ with Profile() as prof:
                 torch.nn.init.zeros_(e.weight)
     trunk0 = {n: p.detach().clone() for n, p in m.named_parameters() if not n.startswith("ng.")} if a.trunk_lr_mult == 0 else None
     also = {"start": round(val_bpb(m, C2), 4)} if C2 else {}
-    curve = train_lm(m, C, a.steps, a.lr, a.bs, a.eval_every, a.trunk_lr_mult, a.name, lambda s: print(s, flush=True), a.opt, a.muon_lr, a.table_opt, a.table_lr_mult, a.time_budget_s or None, a.flip_frac, a.flip_gamma)
+    curve = train_lm(m, C, a.steps, a.lr, a.bs, a.eval_every, a.trunk_lr_mult, a.name, lambda s: print(s, flush=True), a.opt, a.muon_lr, a.table_opt, a.table_lr_mult, a.time_budget_s or None, a.flip_frac, a.flip_gamma, tuple(int(v) for v in a.prior_ramp.split(",")) if a.prior_ramp else None)
     c, ptq = cost(m), {}
     trunk_unchanged = all(torch.equal(p, trunk0[n]) for n, p in m.named_parameters() if n in trunk0) if trunk0 else None
     if n_learned and a.ng_ptq_bits:
@@ -174,12 +175,18 @@ with Profile() as prof:
         m.train()
     print(f"{a.name} val bpb wg pozycji w oknie {by_pos} | magazyn zamrożony {by_pos_static} | tylko przeszłość (512 kandydatów) {by_pos_exact} | próbka treningowa {train_bpb}", flush=True)
 
+trunk_only = None
+if n_counts:  # diagnostyka: ile umie sam pień, gdy priorytet ze zliczeń zostanie wyłączony przy ocenie
+    m.prior_scale = 0.0
+    trunk_only = round(val_bpb(m, C), 4)
+    m.prior_scale = 1.0
+    print(f"{a.name} sam pień (bez priorytetu): val_bpb {trunk_only}", flush=True)
 bf = getattr(m, "bitflip", None)
 flip = None
 if bf is not None:
     nbits = sum(p.numel() for p in bf.params)
     flip = {"flips_per_step_frac": round(bf.flips / max(curve[-1]["step"], 1) / nbits, 6), "n_bits": nbits, "pred": bf.log}
-out = {"name": a.name, "bitflip": flip, "by_pos": by_pos, "by_pos_static": by_pos_static, "by_pos_exact": by_pos_exact, "train_bpb_sample": train_bpb, "cfg": vars(a), "model": asdict(cfg), **c, "ptq": ptq, "count_topk": topk, "count_build_s": count_build_s, "sort_s": sort_s, "table_bytes_per_step": getattr(m, "table_bytes_per_step", n_learned * (C.rows + 1) * a.d * 28), "also": also, "by_novelty": by_novelty, "trunk_unchanged": trunk_unchanged, "steps": curve[-1]["step"], "tokens": curve[-1]["tokens"],
+out = {"name": a.name, "trunk_only_bpb": trunk_only, "bitflip": flip, "by_pos": by_pos, "by_pos_static": by_pos_static, "by_pos_exact": by_pos_exact, "train_bpb_sample": train_bpb, "cfg": vars(a), "model": asdict(cfg), **c, "ptq": ptq, "count_topk": topk, "count_build_s": count_build_s, "sort_s": sort_s, "table_bytes_per_step": getattr(m, "table_bytes_per_step", n_learned * (C.rows + 1) * a.d * 28), "also": also, "by_novelty": by_novelty, "trunk_unchanged": trunk_unchanged, "steps": curve[-1]["step"], "tokens": curve[-1]["tokens"],
        "final_val_bpb": curve[-1]["val_bpb"], "curve": curve, "profile": prof.report()}
 json.dump(out, open(f"logs/{a.name}.json", "w"))
 print("WYNIK", json.dumps({k: out[k] for k in ("name", "mbytes", "steps", "tokens", "final_val_bpb", "profile")}), flush=True)

@@ -1056,3 +1056,22 @@ Raportowane: stan optymalizatora na wagę jednobitową (STE: 32 bity wagi ukryte
 Dane pilotażowe widziane przed zapisem kryteriów (biegi 20 s, 1 seed): FP 3,08; STE 3,59; BOP 4,14 / 4,01 (frac 0,001 / 0,01); BOPC 4,20 / 3,95 (frac 0,002 / 0,02); korelacja z rzeczywistą zmianą straty: liniowa −0,19 / 0,15, kwadratowa 0,47 / 0,41.
 
 Znane ograniczenia przed startem: uproszczona wersja hipotezy (bez adaptacyjnej kary, bez drugiego przejścia poprawiającego); γ nie strojone; sieci binarne bez wag ukrytych mogą w ogóle nie dogonić STE przy tym budżecie; jeden korpus, mały model.
+
+## Iteracja 59 — LLM — czy łatwe tokeny są rusztowaniem uczenia? Statystyki zliczeń włączane PÓŹNIEJ zamiast od pierwszego kroku (enwik8, metryka okien) (2026-12-02, cel v4)
+
+Skąd: Iteracja 31 (odrzucona) — tablice zliczeń n-gramów dodane do wyjścia sieci od pierwszego kroku dały 2,0484 bpb; gorzej niż tablice uczone (1,9059), choć same zliczenia bez sieci dają 2,1777, a sama sieć 2,1225. Połączenie jest wyraźnie podaddytywne. Hipoteza z bazy Alien (65b72f510632b2c8, sformułowana dla innego zadania): program nauczania dostarcza łatwy SYGNAŁ w celach; tu — gotowa odpowiedź statystyczna zabiera sieci sygnał z łatwych tokenów, na którym buduje cechy.
+
+Bramka nowości: `CZĘŚCIOWO ZNANE`. Znane: uczenie reszty względem modelu n-gramowego (2022), celowe „odbiasowanie” przez trening w zespole ze słabym ekspertem (2019) — tam brak uczenia łatwych cech jest zamierzony; kolejność uczenia statystyk od prostych do złożonych (2024). `NIE ZNALAZŁEM`: testu, w którym ten sam priorytet zliczeń włączany później daje lepszy model końcowy niż włączany od początku.
+
+Mechanizm: `model.prior_scale` — waga priorytetu ze zliczeń na wyjściu rośnie liniowo od 0 do 1 między krokami a i b (`--prior_ramp a,b`); przy ocenie zawsze 1. Wagi mieszania uczą się dopiero, gdy priorytet jest włączony.
+
+Biegi (`scripts/run_iter59.sh`; 4 warstwy d = 96, AdamW, wsad 64, 2000 kroków jak w Iteracji 31; na przemian, bo maszyna bywa obciążona):
+- P0: priorytet od kroku 0, lr 0,004 (odtworzenie Iteracji 31), 3 seedy;
+- PA: priorytet włączany w krokach 600–1000, lr 0,004 i 0,008 na seedzie 0, potem 3 seedy przy lepszym;
+- PL: priorytet włączany w krokach 1700–2000 (sieć uczy się prawie cały czas bez niego), lr 0,008, 1 seed — informacyjnie.
+
+Kryteria (val bpb, średnia z 3 seedów):
+- H59: PA ≤ P0 − 0,05 i każdy seed PA lepszy od każdego seeda P0 → POTWIERDZONE (opóźnienie priorytetu pomaga — efekt rusztowania); PA ≥ P0 − 0,01 → ODRZUCONE; inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane: wynik „samego pnia” (ten sam model oceniony bez priorytetu) dla P0, PA, PL — czy pień uczony od początku z priorytetem umie mniej; odniesienia: tablice uczone 1,9059; sama sieć 2,1225; same zliczenia 2,1777.
+
+Znane ograniczenia przed startem: równe kroki, nie równy czas (koszt kroku ten sam we wszystkich ramionach); P0 strojone w Iteracji 31, PA tylko na dwóch wartościach lr; jeden korpus, mały model; wynik „samego pnia” nie jest miarą jakości reprezentacji, tylko tego, ile statystyk pień wziął na siebie.

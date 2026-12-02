@@ -106,6 +106,7 @@ class ByteLM(nn.Module):
         s.cnt = []  # tablice zliczeń [wiersze + 1, 256] z src.data.counts.build_counts (dane, nie parametry)
         s.row_grads = None  # lista = tryb optymalizatora wierszowego: forward dopisuje (indeksy, odczytane wiersze)
         s.mix = nn.Linear(c.n_counts, c.n_counts) if c.n_counts else None
+        s.prior_scale = 1.0  # waga priorytetu ze zliczeń na wyjściu; harmonogram w treningu (Iteracja 59), przy ocenie zawsze 1
         if s.mix is not None:  # start: średnia geometryczna ekspertów n-gramowych, bez zależności od liczności
             nn.init.zeros_(s.mix.weight)
             nn.init.constant_(s.mix.bias, 1 / c.n_counts)
@@ -144,7 +145,7 @@ class ByteLM(nn.Module):
                 cn = (cn - F.one_hot(loo, 256)[:, :, None]).clamp_(min=0)
             n = cn.sum(-1, keepdim=True)
             lp = torch.log(cn + 1 / 256) - torch.log(n + 1)  # wygładzenie: jedna pseudoobserwacja o rozkładzie równomiernym
-            out = out + (s.mix(torch.log1p(n.squeeze(-1)) / 10).unsqueeze(-1) * lp).sum(2)
+            out = out + s.prior_scale * (s.mix(torch.log1p(n.squeeze(-1)) / 10).unsqueeze(-1) * lp).sum(2)
         return out
 
 
