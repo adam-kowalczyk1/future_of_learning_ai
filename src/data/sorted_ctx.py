@@ -12,7 +12,7 @@ Długość dopasowania liczona wprost porównaniem spakowanych bajtów (bloki po
 """
 import numpy as np
 import torch
-from pydivsufsort import divsufsort
+from pydivsufsort import divsufsort, kasai
 
 
 class SortedCtx:
@@ -58,3 +58,35 @@ class SortedCtx:
             run &= e == 7
         l = torch.minimum(torch.minimum(l, tt), p).clamp(max=M)  # początek korpusu: nie więcej bajtów, niż istnieje
         return full[p].long(), l, ok
+
+
+class SortedAll:
+    """Magazyn strumieniowy (Iteracja 55): w porządku są WSZYSTKIE konteksty korpusu, a sąsiad jest ważny tylko wtedy,
+    gdy leży w przeszłości zapytania (p < t, opcjonalnie p < limit). Ta sama reguła w treningu i w ocenie: model
+    przewiduje bajt t, znając wszystko przed t — także wcześniejszą część walidacji (uczenie w trakcie czytania, bez gradientu).
+    Sąsiedzi rangi r to wycinek porządku wokół r; długość wspólnego sufiksu z k-tym sąsiadem = minimum tablicy LCP na odcinku."""
+
+    def __init__(s, data: np.ndarray, device="cpu"):
+        n = len(data)
+        rev = np.ascontiguousarray(data[::-1]).copy()
+        sa = divsufsort(rev)
+        lcp = kasai(rev, sa)  # lcp[i] = wspólny prefiks sufiksów sa[i], sa[i+1] = wspólny sufiks kontekstów rang i, i+1
+        t = (n - sa).astype(np.int32)  # ranga → pozycja kontekstu (1..n)
+        rank = np.zeros(n + 1, dtype=np.int32)
+        rank[t] = np.arange(n, dtype=np.int32)
+        s.n = n
+        s.pos, s.rank = torch.from_numpy(t).to(device), torch.from_numpy(rank).to(device)
+        s.lcp = torch.from_numpy(np.minimum(lcp, 255).astype(np.uint8)).to(device)
+
+    def neighbors(s, full: torch.Tensor, t: torch.Tensor, K=8, M=21, limit=0):
+        """Zwraca (b, l, keep) o kształcie t.shape + (4K,): po 2K kandydatów z każdej strony, ważnych pierwsze K z przeszłości."""
+        C = 2 * K
+        off = torch.arange(1, C + 1, device=t.device)
+        r = s.rank[t].long()[..., None]
+        j = torch.cat([r - off, r + off], -1)
+        p = s.pos[j.clamp(0, s.n - 1)].long()
+        ok = (j >= 0) & (j < s.n) & (p < (t[..., None] if not limit else t[..., None].clamp(max=limit)))
+        lb = s.lcp[(r - off).clamp(0, s.n - 1)].long().cummin(-1).values  # min(L[r−1..r−k])
+        la = s.lcp[(r + off - 1).clamp(0, s.n - 1)].long().cummin(-1).values  # min(L[r..r+k−1])
+        ok &= torch.cat([ok[..., :C].cumsum(-1), ok[..., C:].cumsum(-1)], -1) <= K
+        return full[p.clamp(max=s.n - 1)].long(), torch.cat([lb, la], -1).clamp(max=M) * ok, ok

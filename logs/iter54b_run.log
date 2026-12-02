@@ -1,0 +1,2 @@
+WYNIK {"name": "s54_Rshift_s0", "mbytes": 0.353, "steps": 301, "tokens": 9863168, "final_val_bpb": 2.7063, "profile": {"wall_s": 134.2, "peak_rss_gib": 5.41, "mps_driver_gib": 7.97, "within_limit": tr
+WYNIK {"name": "s54_RT_s0", "mbytes": 50.686, "steps": 282, "tokens": 9240576, "final_val_bpb": 1.6721, "profile": {"wall_s": 142.5, "peak_rss_gib": 5.41, "mps_driver_gib": 9.41, "within_limit": true}

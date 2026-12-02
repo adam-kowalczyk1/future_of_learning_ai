@@ -3,7 +3,7 @@ import numpy as np
 import torch
 
 from src.data.corpus import load_corpus, windows
-from src.data.sorted_ctx import SortedCtx
+from src.data.sorted_ctx import SortedAll, SortedCtx
 from src.models.lm import ByteLM, LMConfig
 
 
@@ -67,3 +67,41 @@ def test_reader_starts_as_identity_and_learns():
     loss = torch.nn.functional.cross_entropy(m(x, ng).view(-1, 256), y.reshape(-1))
     loss.backward()
     assert m.sw.weight.grad.abs().sum() > 0 and m.sl.weight.grad.abs().sum() > 0
+
+
+def test_stream_store_uses_only_the_past_and_exact_match_lengths():
+    d = np.random.default_rng(1).integers(97, 100, 1200, dtype=np.uint8)
+    sa, full = SortedAll(d), torch.from_numpy(d)
+    for t in (5, 300, 777, 1199):
+        b, ln, ok = sa.neighbors(full, torch.tensor([t]), K=4, M=21)
+        r = sa.rank[t].item()
+        cand = [r - k for k in range(1, 9)] + [r + k for k in range(1, 9)]
+        for slot, j in enumerate(cand):
+            if ok[0, slot]:
+                p = sa.pos[j].item()
+                assert p < t and b[0, slot].item() == d[p] and ln[0, slot].item() == _lcs(d, t, p, 21)
+        if t == 1199:  # pod koniec korpusu prawie wszystkie rangi leżą w przeszłości: najlepsze dopasowanie musi być wśród sąsiadów
+            assert ln[0].max().item() == max(_lcs(d, t, u, 21) for u in range(1, t))
+        assert ok[0, :8].sum() <= 4 and ok[0, 8:].sum() <= 4
+    lim = sa.neighbors(full, torch.tensor([1199]), K=4, M=21, limit=600)
+    r = sa.rank[1199].item()
+    for slot, j in enumerate([r - k for k in range(1, 9)] + [r + k for k in range(1, 9)]):
+        if lim[2][0, slot]:
+            assert sa.pos[j].item() < 600
+
+
+def test_factorized_reader_matches_explicit_sum():
+    torch.manual_seed(0)
+    m = ByteLM(LMConfig(d=32, layers=1, heads=2, ctx=16, sorted_k=2, sorted_c=3))
+    with torch.no_grad():
+        m.sw.weight.normal_()
+    x = torch.randint(0, 256, (2, 16))
+    nb, ln, ok = torch.randint(0, 256, (2, 16, 8)), torch.randint(0, 22, (2, 16, 8)), torch.rand(2, 16, 8) > 0.3
+    ln = ln * ok
+    with torch.no_grad():
+        out = m(x, [(nb, ln, ok)])
+        base = m(x, [(nb, ln, torch.zeros_like(ok))])  # bez głosów zostaje tylko składnik zależny od najdłuższego dopasowania
+        e = torch.einsum("btsc,btsd,cd->btd", m.sw(ln) * ok[..., None], m.head.weight[nb], m.sa) * 32**0.5
+        h0 = m.emb(x) + m.pos(torch.arange(16)) + m.sl(ln.max(-1).values)
+        ref = m.head(m.nf(m.blocks[0](h0 + e)))
+    assert torch.allclose(out, ref, atol=1e-4) and not torch.allclose(out, base)

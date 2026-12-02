@@ -1,0 +1,35 @@
+{
+ "tag": "s54_S",
+ "param": "lr",
+ "points_seed0": {
+  "0.016": 1.7398,
+  "0.032": 1.7599
+ },
+ "best": 0.016,
+ "bracketed": false,
+ "best_seeds": [
+  1.7398,
+  1.751,
+  1.7441
+ ],
+ "rest": [
+  "--corpus",
+  "data/code.bin",
+  "--time_budget_s",
+  "103.9",
+  "--eval_every",
+  "100000000",
+  "--timeout_s",
+  "1800",
+  "--opt",
+  "muon",
+  "--muon_lr",
+  "0.04",
+  "--layers",
+  "1",
+  "--bs",
+  "256",
+  "--ngram_orders",
+  "2,3,4,6"
+ ]
+}

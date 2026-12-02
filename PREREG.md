@@ -953,3 +953,34 @@ Dopóki audyt nie jest zrobiony, wynik spełniający H54a zapisuję jako NIEROZS
 Raportowane: czas sortowania (CPU, jednorazowy), pamięć magazynu (16 B na bajt korpusu: dwie tablice int32 i jedna int64), czas kroku, kroki i tokeny w budżecie.
 
 Znane ograniczenia przed startem: czas sortowania i budowy indeksów nie wchodzi do budżetu 103,9 s (tak samo jak czas haszowania indeksów w przepisie) — podaję go osobno; klasyczne kompresory kodują adaptacyjnie i z nieograniczonym kontekstem, więc ich liczba nie jest tą samą metryką (przewaga po ich stronie); jeden model, mała skala.
+
+## Iteracja 55 — LLM — arena strumieniowa: magazyn rosnący w trakcie czytania (uczenie bez gradientu podczas pracy) wobec PPMd (enwik8) (2026-12-02, cel v4)
+
+Skąd: Iteracja 54 — PPMd rzędu 16 (1,5618) bije wszystkie moje modele, ale gra na innych zasadach: koduje adaptacyjnie (uczy się z walidacji w trakcie czytania) i widzi cały lewy kontekst. Moje modele są zamrożone i widzą okna 128 bajtów. Ta iteracja wyrównuje zasady po stronie modelu.
+
+Bramka nowości: `CZĘŚCIOWO ZNANE`. Znane: PPM jest adaptacyjny z natury; pamięć podręczna neuronowa (2017), ewaluacja dynamiczna (2018), kNN-LM z dopisywaniem do magazynu; COUNT (X 2026) wskazuje zliczenia dynamiczne jako pracę przyszłą. `NIE ZNALAZŁEM`: posortowanego magazynu z jedną regułą „sąsiad tylko z przeszłości” w treningu i w ocenie, połączonego z uczonym czytnikiem.
+
+Mechanizm (`SortedAll` w `src/data/sorted_ctx.py`): w porządku są wszystkie konteksty korpusu; sąsiad pozycji t jest ważny tylko, gdy p < t. Model przewiduje bajt t, znając wszystko przed t: część treningową i wcześniejszą część walidacji — bez żadnego kroku gradientu po treningu. Trening: okna losowane z drugiej połowy części treningowej (`--train_from 0.5`), żeby przeszłość nie była pusta.
+
+Metryka: te same 6400 okien walidacyjnych, ale kontekst sprzed okna jest dozwolony dla magazynu — to arena strumieniowa, INNA metryka niż zamrożone okna 128; jej liczb nie wolno mieszać z wynikami Iteracji 1–53. Miara główna: bpb w pozycjach 64–127 okna (pień ma wtedy ≥ 64 bajty kontekstu), średnia z 3 seedów.
+
+Odniesienia już zmierzone (Iteracja 54): PPMd rząd 16 → 1,5618; PPMd rząd 6 → 1,7159; przepis z tablicami (104 s) w pozycjach 64–127 → 1,6946; czytnik statyczny + tablice (eksploracyjnie) → 1,6561.
+
+Biegi (`scripts/run_iter55.sh`; maszyna nieobciążona, sekwencyjnie; 103,9 s czasu treningu):
+- DT: 1 warstwa d = 96 + tablice (2,3,4,6) + czytnik strumieniowy (K = 8), Muon lr 0,04, wsad 256, lr AdamW strojone od 0,032 z domknięciem, 3 seedy;
+- D: sam czytnik strumieniowy (lr 0,064, seed 0) — informacyjnie.
+Każdy bieg podaje wynik strumieniowy i wynik tego samego modelu z magazynem zamrożonym na końcu części treningowej.
+
+Kryteria (ramię DT, pozycje 64–127, średnia z 3 seedów):
+- H55a (model z magazynem rosnącym bije PPMd rzędu 16): ≤ 1,5618 → POTWIERDZONE (po audycie); ≥ 1,6746 (przepis − 0,02) → ODRZUCONE; inaczej NIEROZSTRZYGNIĘTE.
+- H55b (uczenie w trakcie czytania pomaga): wynik strumieniowy ≤ wynik z magazynem zamrożonym − 0,02 w każdym seedzie → POTWIERDZONE; różnica średnich < 0,005 → ODRZUCONE; inaczej NIEROZSTRZYGNIĘTE.
+- Werdykt iteracji = H55a; H55b raportowane osobno.
+
+Audyt wymagany przed POTWIERDZONE: (1) liczba ważnych sąsiadów zależy od tego, ile przyszłych kontekstów leży w porządku między zapytaniem a jego przeszłymi sąsiadami — to kanał informacji o przyszłości (nie o następnym bajcie); dla walidacji przyszłość to < 5% korpusu; kontrola: ocena z odciętą przyszłością (korpus ucięty za oknem) na próbce okien; (2) kontrola negatywna z przesunięciem.
+
+Znane ograniczenia przed startem: PPMd liczony po wszystkich bajtach walidacji z pełnym kontekstem, model — po próbce 409 600 pozycji z kontekstem pnia 64–127 bajtów (utrudnienie po stronie modelu); czas sortowania i budowy tablicy LCP poza budżetem treningu, podawany osobno; trening widzi magazyny 47–95 MB, ocena 95–100 MB.
+
+Uzupełnienie przed pomiarem (2026-12-02 17:15), kryteria bez zmian:
+- Czytnik w ramionach DT i D ma postać sfaktoryzowaną (`--sorted_c 4`): 4 kanały skalarnych wag zależnych od długości dopasowania, głosy sąsiadów rozrzucane na 256 bajtów i mnożone raz przez macierz wyjściową. Powód: szybszy krok i mniej pamięci.
+- Poprawka wydajności (bez zmiany funkcji modelu): wsteczne przejście `nn.Embedding` przy milionie indeksów w 22 wiersze zajmowało na MPS ok. 210 ms na krok; zastąpione przez one-hot × macierz (ok. 11 ms). Czytnik z Iteracji 54 był przez to ok. 3× wolniejszy, niż musiał — tamte liczby „5× wolniejszy krok” są w dużej części artefaktem implementacji.
+- Dane pilotażowe, które widziałem po zapisaniu kryteriów (biegi 15 s, 1 seed, lr 0,064, poza prerejestracją): DT strumieniowo 1,6587 (pozycje 64–127: 1,6562), ten sam model z magazynem zamrożonym 1,8347; 126 kroków, 119 ms na krok.

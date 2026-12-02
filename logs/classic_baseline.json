@@ -1,0 +1,36 @@
+{
+ "data/dl_enwik8/enwik8": {
+  "ppmd_o6_1g": {
+   "bpb_val_given_train": 1.7159,
+   "bpb_whole": 1.7932,
+   "cpu_s_both": 24.3
+  },
+  "ppmd_o16_2g": {
+   "bpb_val_given_train": 1.5618,
+   "bpb_whole": 1.6674,
+   "cpu_s_both": 51.6
+  },
+  "xz_9e_128m": {
+   "bpb_val_given_train": 1.8451,
+   "bpb_whole": 1.9813,
+   "cpu_s_both": 129.5
+  }
+ },
+ "data/code.bin": {
+  "ppmd_o6_1g": {
+   "bpb_val_given_train": 1.4243,
+   "bpb_whole": 1.3748,
+   "cpu_s_both": 1.7
+  },
+  "ppmd_o16_2g": {
+   "bpb_val_given_train": 1.2537,
+   "bpb_whole": 1.1978,
+   "cpu_s_both": 3.0
+  },
+  "xz_9e_128m": {
+   "bpb_val_given_train": 1.4106,
+   "bpb_whole": 1.334,
+   "cpu_s_both": 7.5
+  }
+ }
+}

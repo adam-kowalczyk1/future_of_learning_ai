@@ -24,6 +24,7 @@ class LMConfig:
     n_counts: int = 0  # liczba tablic zliczeń (po jednej na rząd; te same wiersze co tablice uczone)
     sorted_k: int = 0  # > 0: czytnik posortowanych kontekstów (sąsiadów na stronę); wejście = ostatni element listy ng
     sorted_m: int = 21
+    sorted_c: int = 0  # > 0: czytnik sfaktoryzowany — c kanałów skalarnych wag zależnych od długości dopasowania (Iteracja 55)
 
 
 class RMSNorm(nn.Module):
@@ -83,8 +84,10 @@ class ByteLM(nn.Module):
         for e in s.ng:
             nn.init.zeros_(e.weight)  # start identyczny z modelem bez tablic
         if c.sorted_k:  # czytnik: wzmocnienie zależne od długości dopasowania × wiersz macierzy wyjściowej dla bajtu sąsiada
-            s.sw, s.sl = nn.Embedding(c.sorted_m + 1, c.d), nn.Embedding(c.sorted_m + 1, c.d)
+            s.sw, s.sl = nn.Embedding(c.sorted_m + 1, c.sorted_c or c.d), nn.Embedding(c.sorted_m + 1, c.d)
             nn.init.zeros_(s.sw.weight)
+            if c.sorted_c:  # losowe wzmocnienia kanałów łamią symetrię między kanałami
+                s.sa = nn.Parameter(torch.randn(c.sorted_c, c.d))
             nn.init.zeros_(s.sl.weight)  # start identyczny z modelem bez czytnika
         s.cnt = []  # tablice zliczeń [wiersze + 1, 256] z src.data.counts.build_counts (dane, nie parametry)
         s.row_grads = None  # lista = tryb optymalizatora wierszowego: forward dopisuje (indeksy, odczytane wiersze)
@@ -104,7 +107,15 @@ class ByteLM(nn.Module):
             h = h + r
         if s.cfg.sorted_k:
             nb, ln, ok = ng[-1]
-            h = h + (s.sw(ln) * s.head.weight[nb] * (ok[..., None] * s.cfg.d**0.5)).sum(-2) + s.sl(ln.max(-1).values)
+            # wagi wg długości dopasowania przez one-hot × macierz: wsteczne przejście nn.Embedding przy milionie indeksów
+            # w 22 wiersze zajmowało na MPS ok. 210 ms na krok (pomiar 2026-12-02), ta postać ok. 11 ms; funkcja ta sama
+            gain = F.one_hot(ln, s.cfg.sorted_m + 1).to(h.dtype) @ s.sw.weight
+            if s.cfg.sorted_c:  # głosy sąsiadów rozrzucone na 256 bajtów (na kanał), potem jedno mnożenie przez macierz wyjściową
+                g = (gain * ok[..., None]).transpose(-1, -2)  # B×T×C×S
+                votes = torch.zeros(*g.shape[:-1], 256, device=g.device, dtype=g.dtype).scatter_add_(-1, nb[:, :, None, :].expand_as(g), g)
+                h = h + ((votes @ s.head.weight) * (s.sa * s.cfg.d**0.5)).sum(-2) + s.sl(ln.max(-1).values)
+            else:
+                h = h + (gain * s.head.weight[nb] * (ok[..., None] * s.cfg.d**0.5)).sum(-2) + s.sl(ln.max(-1).values)
         for b in s.blocks:
             h = b(h)
         out = s.head(s.nf(h))
@@ -125,7 +136,7 @@ def cost(model: ByteLM) -> dict:
     n_other = sum(p.numel() for p in model.parameters()) - n_mat
     bits = (2 if c.wq == "ternary" else 16) * n_mat + 16 * n_other
     fwd = c.layers * (24 * c.d * c.d + 4 * c.ctx * c.d) + 2 * 256 * c.d + c.n_tables * c.d
-    fwd += 4 * c.sorted_k * c.d  # czytnik: 2K sąsiadów × (mnożenie + dodawanie) × d
+    fwd += (2 * c.sorted_c * 256 * c.d + 2 * c.sorted_c * c.d) if c.sorted_c else 4 * c.sorted_k * c.d  # czytnik: głosy × macierz wyjściowa albo 2K sąsiadów × d
     fwd += c.n_counts * 3 * 256 + 2 * c.n_counts**2  # zliczenia: log, mnożenie i dodawanie na bajt i rząd + mieszanie
     count_mb = c.n_counts * (c.table_rows + 1) * 256 * 4 / 1e6  # gęste float32 (format treningowy)
     return {"n_mat": n_mat, "n_other": n_other, "bits": bits, "mbytes": round(bits / 8e6, 3), "count_mbytes": round(count_mb, 3), "flops_fwd_tok": fwd, "flops_train_tok": 3 * fwd}

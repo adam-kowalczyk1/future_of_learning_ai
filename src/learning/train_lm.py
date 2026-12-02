@@ -58,7 +58,7 @@ def train_lm(model: ByteLM, corpus: Corpus, steps=2000, lr=2e-3, bs=64, eval_eve
         for o in opts:
             for gp in o.param_groups:
                 gp["lr"] = cur / lr * gp["base"] * gp["mult"] if "base" in gp else cur * gp["mult"]
-        x, y, ng = windows(corpus, 0, torch.randint(0, corpus.split - ctx - 1, (bs,), device=dev), ctx)
+        x, y, ng = windows(corpus, 0, torch.randint(corpus.train_lo, corpus.split - ctx - 1, (bs,), device=dev), ctx)
         if row_opt is not None:
             model.row_grads = []
         loss = F.cross_entropy(model(x, ng, y if model.cnt else None).view(-1, 256), y.reshape(-1))

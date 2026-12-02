@@ -2003,6 +2003,54 @@ Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP jako odniesienie; linia strojenia p
 Następne pytanie: czy cokolwiek z tego bije klasyczny kompresor PPMd przy porównywalnym czasie (Iteracja 54).
 ```
 
+```text
+Iteracja: 54 | Domena: LLM (cel v4 — pierwsza hipoteza po bramce nowości: CZĘŚCIOWO ZNANE) | Sprzęt: M1 Max MPS + 1 rdzeń CPU (sortowanie, kompresory), maszyna nieobciążona
+  (src/data/sorted_ctx.py, scripts/classic_baseline.py, scripts/run_iter54.sh, scripts/run_iter54b.sh → logs/s54_*, logs/classic_baseline.json)
+Oś przełomu & Mechanizm: „uczenie przez sortowanie” — jedno sortowanie wszystkich kontekstów treningowych (tablica sufiksów
+  odwróconego korpusu); mały czytnik dostaje następne bajty 8 + 8 sąsiadów w tym porządku i długości dopasowań (≤ 21) i dodaje
+  do wejścia Σ w[l_k] ⊙ U[b_k] (U = macierz wyjściowa). Zero uczonych tablic; nowe parametry: 4 224.
+Kotwica problemu & Odrzucone ukryte założenie: że treść pamięci kontekstowej trzeba uczyć gradientem (tablice haszowane)
+  oraz że mały Transformer jest właściwym punktem odniesienia dla tej skali.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, budżet 103,9 s czasu treningu, 1 warstwa d = 96, Muon, wsad 256 [VERIFIED]:
+  KLASYKA (bity na bajt ostatnich 5% przy znanych 95%; kodowanie adaptacyjne, kontekst nieograniczony; czas CPU na oba kodowania):
+      enwik8:  PPMd rząd 16 → 1,5618 (51,6 s) | PPMd rząd 6 → 1,7159 (24,3 s) | xz -9e → 1,8451 (129,5 s)
+      kod (data/code.bin, 12,7 MB): PPMd rząd 16 → 1,2537 (3,0 s) | PPMd rząd 6 → 1,4243 (1,7 s) | xz -9e → 1,4106 (7,5 s)
+  CZYTNIK R (lr: 0,016 → 1,7342; 0,032 → 1,7203; 0,064 → 1,7168; 0,128 → 1,7270 — optimum wewnątrz siatki):
+                                   val bpb (seedy)              średnia  kroki      tokeny       ms/krok  poz. 0–15 / 16–63 / 64–127   próbka tren.
+      R: czytnik (lr 0,064)        1,7168 / 1,7120 / 1,7224     1,7171   283–309    9,3–10,1 M   337–368  1,800 / 1,706 / 1,705        1,701–1,711
+      T: przepis z tablicami       1,7601 (dziś, 1 seed); Iteracja 52: 1,7737   1481   48,5 M     70       2,155 / 1,716 / 1,695        1,678
+      kontrola: sąsiedzi przesunięci o 1000 B   2,7063           —        301        9,9 M        346      2,906 / 2,681 / 2,675        2,731
+      eksploracyjnie R + T (1 seed, bez prerejestracji; w tle działały krótkie testy CPU)   1,6721   —   282   9,2 M   368   1,773 / 1,660 / 1,656   1,637
+  Koszty: sortowanie 8,8 s (1 rdzeń); magazyn 16 B na bajt korpusu (1,6 GB); pamięć pracy R 5,4 GiB RSS + 8,0 GiB MPS
+  (T: 4,6 + 3,5); uczone parametry R 0,353 MB wobec 50,7 MB (T, 16 bitów). Krok R jest 5× wolniejszy niż T (losowe odczyty
+  z dużych tablic na MPS), więc R widzi 5× mniej tokenów. Energia: brak pomiaru; R nie ma tablic przepisywanych przez optymalizator.
+  PRZENIESIENIE na kod (model z enwik8, magazyn z części treningowej kodu, zero kroków gradientu na kodzie):
+      R: 2,0453 / 2,0667 / 2,0589 (średnia 2,0570) | T bez adaptacji: 3,3956 | S: przepis od zera na kodzie, 103,9 s:
+      1,7398 / 1,7510 / 1,7441 (średnia 1,7450; lr 0,016 najlepsze na dolnym brzegu siatki; próbka treningowa 1,10 — silne przeuczenie)
+Artefakty Inżynieryjne & Testy (Full Dev): SortedCtx (tablica sufiksów przez pydivsufsort, dopasowania liczone blokami po 7 bajtów),
+  okno wykluczenia 100 kB w treningu, diagnostyka by_pos i train_bpb_sample w scripts/lm.py, --sorted_shift; 4 nowe testy;
+  67 testów szybkich przechodzi; src/data/ trafiło pod kontrolę wersji (reguła ignorowania łapała kod).
+Dowód / Literatura / Kod [etykiety]: prerejestracja 88f5916 [VERIFIED]. Sąsiednie prace [REPORTED]: COUNT (arXiv 2610.20456),
+  infini-gram, kNN-LM (większy magazyn zamiast dłuższego treningu — 2019), PPM/BWT. Tego połączenia nie znalazłem; brak trafień
+  nie dowodzi, że go nie ma.
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H54a (średnia R ≤ 1,7437 i pełna separacja od przepisu): 1,7171; najgorszy seed R 1,7224 < najlepszy seed przepisu 1,7601 → próg SPEŁNIONY.
+  Audyt 1 (rozbicie po pozycji w oknie): cała przewaga pochodzi z pozycji 0–15 (1,800 wobec 2,155), gdzie wybór sąsiadów korzysta
+  z tekstu sprzed okna — czego zamrożona metryka nie dopuszcza. W 16–63 R lepszy o 0,010, w 64–127 GORSZY o 0,010. Bilans:
+  (16·0,355 + 48·0,010 − 64·0,010)/128 = 0,043 = cała różnica średnich. Liczba 1,7171 nie jest więc ważnym wynikiem w metryce okien.
+  Audyt 2 (kontrola negatywna): z przesuniętymi sąsiadami 2,706 — informacja czytnika jest prawdziwa.
+  Audyt 3 (wyciek przez własny dokument): strata treningowa 1,701–1,711 wobec walidacyjnej 1,712–1,722 — okno wykluczenia działa.
+  H54b (R na kodzie ≤ S + 0,05 = 1,795 → potwierdzone; > S + 0,30 = 2,045 → odrzucone): 2,0570, wszystkie trzy seedy powyżej progu
+  (najniższy o 0,0003) → ODRZUCONE, o włos. Samo sortowanie kodu odrabia 81% różnicy między modelem bez adaptacji a treningiem od zera.
+  Status atutu: PPMd rzędu 16 daje 1,5618 na enwik8 i 1,2537 na kodzie w sekundach jednego rdzenia — lepiej od R, od R + T (1,672)
+  i od wszystkich modeli z Iteracji 43–53 (najlepszy: 1,673 po 588 s). Klasyka jest tu lepsza i szybsza. Zastrzeżenie: PPMd koduje
+  adaptacyjnie i widzi cały lewy kontekst, czyli gra na łatwiejszych zasadach niż metryka okien.
+Werdykt: NIEROZSTRZYGNIĘTE  (Decyzja pętli: CAUTION — kod zostaje jako narzędzie; H54b ODRZUCONE osobno)
+  W porównywalnej części okna czytnik remisuje z uczonymi tablicami (±0,01), widząc 5× mniej tokenów i mając 143× mniej uczonych
+  parametrów; połączenie obu jest lepsze od każdego z osobna (1,656 w pozycjach 64–127 wobec 1,695 i 1,705). Nic z tego nie bije PPMd.
+Następne pytanie: porównanie z PPMd na równych zasadach — arena strumieniowa, w której magazyn rośnie w trakcie czytania (Iteracja 55).
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

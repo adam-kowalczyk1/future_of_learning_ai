@@ -1,0 +1,19 @@
+data/dl_enwik8/enwik8 ppmd_o6_1g {'bpb_val_given_train': 1.7159, 'bpb_whole': 1.7932, 'cpu_s_both': 24.3}
+data/dl_enwik8/enwik8 ppmd_o16_2g {'bpb_val_given_train': 1.5618, 'bpb_whole': 1.6674, 'cpu_s_both': 51.6}
+data/dl_enwik8/enwik8 xz_9e_128m {'bpb_val_given_train': 1.8451, 'bpb_whole': 1.9813, 'cpu_s_both': 129.5}
+data/code.bin ppmd_o6_1g {'bpb_val_given_train': 1.4243, 'bpb_whole': 1.3748, 'cpu_s_both': 1.7}
+data/code.bin ppmd_o16_2g {'bpb_val_given_train': 1.2537, 'bpb_whole': 1.1978, 'cpu_s_both': 3.0}
+data/code.bin xz_9e_128m {'bpb_val_given_train': 1.4106, 'bpb_whole': 1.334, 'cpu_s_both': 7.5}
+s54_R_lr0.016_s0: val_bpb 1.7342
+s54_R_lr0.032_s0: val_bpb 1.7203
+s54_R_lr0.064_s0: val_bpb 1.7168
+s54_R_lr0.128_s0: val_bpb 1.727
+s54_R_lr0.064_s1: val_bpb 1.712
+s54_R_lr0.064_s2: val_bpb 1.7224
+WYNIK {"tag": "s54_R", "param": "lr", "points_seed0": {"0.016": 1.7342, "0.032": 1.7203, "0.064": 1.7168, "0.128": 1.727}, "best": 0.064, "bracketed": true, "best_seeds": [1.7168, 1.712, 1.7224], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--time_budget_s", "103.9", "--eval_every", "100000000", "--timeout_s", "1800", "--opt", "muon", "--muon_lr", "0.04", "--layers", "1", "--bs", "256", "--sorted_k", "8", "--eval_also", "data/code.bin"]}
+WYNIK {"name": "s54_T_s0", "mbytes": 50.677, "steps": 1481, "tokens": 48529408, "final_val_bpb": 1.7601, "profile": {"wall_s": 131.2, "peak_rss_gib": 4.59, "mps_driver_gib": 3.46, "within_limit": true
+s54_S_lr0.016_s0: val_bpb 1.7398
+s54_S_lr0.032_s0: val_bpb 1.7599
+s54_S_lr0.016_s1: val_bpb 1.751
+s54_S_lr0.016_s2: val_bpb 1.7441
+WYNIK {"tag": "s54_S", "param": "lr", "points_seed0": {"0.016": 1.7398, "0.032": 1.7599}, "best": 0.016, "bracketed": false, "best_seeds": [1.7398, 1.751, 1.7441], "rest": ["--corpus", "data/code.bin", "--time_budget_s", "103.9", "--eval_every", "100000000", "--timeout_s", "1800", "--opt", "muon", "--muon_lr", "0.04", "--layers", "1", "--bs", "256", "--ngram_orders", "2,3,4,6"]}

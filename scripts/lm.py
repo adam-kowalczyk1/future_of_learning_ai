@@ -57,7 +57,10 @@ ap.add_argument("--table_opt", choices=["dense", "rows"], default="dense", help=
 ap.add_argument("--table_lr_mult", type=float, default=1.0, help="mnożnik lr samych tablic n-gramów")
 ap.add_argument("--time_budget_s", type=float, default=0.0, help="> 0: trening kończy się po tylu sekundach czasu treningu (harmonogram lr od ułamka czasu); --steps ignorowane")
 ap.add_argument("--sorted_k", type=int, default=0, help="> 0: czytnik posortowanych kontekstów, tylu sąsiadów na stronę (Iteracja 54)")
+ap.add_argument("--sorted_c", type=int, default=0, help="> 0: czytnik sfaktoryzowany o tylu kanałach (szybszy krok)")
 ap.add_argument("--sorted_m", type=int, default=21, help="maksymalna liczona długość dopasowania")
+ap.add_argument("--sorted_mode", choices=["static", "stream"], default="static", help="stream = magazyn ze wszystkich kontekstów, sąsiedzi tylko z przeszłości zapytania (arena strumieniowa, Iteracja 55)")
+ap.add_argument("--train_from", type=float, default=0.0, help="okna treningowe losowane od tego ułamka części treningowej (tryb stream: żeby magazyn przeszłości nie był pusty)")
 ap.add_argument("--sorted_shift", type=int, default=0, help="kontrola negatywna: sąsiedzi pobierani dla pozycji przesuniętej o tyle bajtów")
 ap.add_argument("--sorted_excl", type=int, default=100000, help="trening: pomijaj sąsiadów bliżej niż tyle bajtów od zapytania")
 ap.add_argument("--device", default="mps")
@@ -74,15 +77,18 @@ with Profile() as prof:
     if a.sorted_k:  # magazyn posortowanych kontekstów: jedno sortowanie korpusu, zero uczonych tablic
         import time as _t
 
-        from src.data.sorted_ctx import SortedCtx
+        from src.data.sorted_ctx import SortedAll, SortedCtx
 
         _t0 = _t.perf_counter()
         for c_ in (C, C2):
-            if c_ is not None:
+            if c_ is not None and a.sorted_mode == "stream":
+                c_.sorted, c_.sorted_k, c_.sorted_m, c_.sorted_limit = SortedAll(c_.full.cpu().numpy(), a.device), a.sorted_k, a.sorted_m, 0
+            elif c_ is not None:
                 c_.sorted, c_.sorted_k, c_.sorted_m, c_.sorted_excl, c_.sorted_shift = SortedCtx(c_.full.cpu().numpy(), c_.split, a.device), a.sorted_k, a.sorted_m, a.sorted_excl, a.sorted_shift
         sort_s = round(_t.perf_counter() - _t0, 2)
         print(f"sortowanie kontekstów: {sort_s} s", flush=True)
-    cfg = LMConfig(a.d, a.layers, a.heads, a.ctx, a.wq, a.aq, n_learned, C.rows if orders else 0, n_counts, a.sorted_k, a.sorted_m)
+    cfg = LMConfig(a.d, a.layers, a.heads, a.ctx, a.wq, a.aq, n_learned, C.rows if orders else 0, n_counts, a.sorted_k, a.sorted_m, a.sorted_c)
+    C.train_lo = int(a.train_from * C.split)
     m = ByteLM(cfg).to(a.device)
     count_build_s = 0.0
     if n_counts:
@@ -128,26 +134,32 @@ with Profile() as prof:
         print(f"{a.name} okna nowe ({by_novelty['n_novel']}): val_bpb {by_novelty['novel']} | wszystkie {by_novelty['all']}", flush=True)
 
     # diagnostyka poza zamrożonym ewaluatorem: val bpb wg pozycji w oknie i strata na próbce okien treningowych
-    with torch.no_grad():
-        m.eval()
+    def pos_bpb():
         tot = torch.zeros(VAL_CTX, device=a.device)
         for i in range(0, VAL_WINDOWS, 400):
             x_, y_, ng_ = windows(C, C.split, C.val_pos[i : i + 400], VAL_CTX)
             tot += F.cross_entropy(m(x_, ng_).view(-1, 256), y_.reshape(-1), reduction="none").view(-1, VAL_CTX).sum(0)
         tot = (tot / VAL_WINDOWS / math.log(2)).cpu()
-        by_pos = {"0-15": round(tot[:16].mean().item(), 4), "16-63": round(tot[16:64].mean().item(), 4), "64-127": round(tot[64:].mean().item(), 4)}
-        train_bpb = None
+        return {"all": round(tot.mean().item(), 4), "0-15": round(tot[:16].mean().item(), 4), "16-63": round(tot[16:64].mean().item(), 4), "64-127": round(tot[64:].mean().item(), 4)}
+
+    with torch.no_grad():
+        m.eval()
+        by_pos, by_pos_static, train_bpb = pos_bpb(), None, None
+        if a.sorted_k and a.sorted_mode == "stream":  # ten sam model, magazyn zamrożony na końcu części treningowej
+            C.sorted_limit = C.split
+            by_pos_static = pos_bpb()
+            C.sorted_limit = 0
         if not n_counts:
-            tp = torch.randint(0, C.split - VAL_CTX - 1, (1600,), generator=torch.Generator().manual_seed(4321)).to(a.device)
+            tp = torch.randint(C.train_lo, C.split - VAL_CTX - 1, (1600,), generator=torch.Generator().manual_seed(4321)).to(a.device)
             tl = 0.0
             for i in range(0, 1600, 400):
                 x_, y_, ng_ = windows(C, 0, tp[i : i + 400], VAL_CTX)
                 tl += F.cross_entropy(m(x_, ng_).view(-1, 256), y_.reshape(-1), reduction="sum").item()
             train_bpb = round(tl / (1600 * VAL_CTX) / math.log(2), 4)
         m.train()
-    print(f"{a.name} val bpb wg pozycji w oknie {by_pos} | próbka treningowa {train_bpb}", flush=True)
+    print(f"{a.name} val bpb wg pozycji w oknie {by_pos} | magazyn zamrożony {by_pos_static} | próbka treningowa {train_bpb}", flush=True)
 
-out = {"name": a.name, "by_pos": by_pos, "train_bpb_sample": train_bpb, "cfg": vars(a), "model": asdict(cfg), **c, "ptq": ptq, "count_topk": topk, "count_build_s": count_build_s, "sort_s": sort_s, "table_bytes_per_step": getattr(m, "table_bytes_per_step", n_learned * (C.rows + 1) * a.d * 28), "also": also, "by_novelty": by_novelty, "trunk_unchanged": trunk_unchanged, "steps": curve[-1]["step"], "tokens": curve[-1]["tokens"],
+out = {"name": a.name, "by_pos": by_pos, "by_pos_static": by_pos_static, "train_bpb_sample": train_bpb, "cfg": vars(a), "model": asdict(cfg), **c, "ptq": ptq, "count_topk": topk, "count_build_s": count_build_s, "sort_s": sort_s, "table_bytes_per_step": getattr(m, "table_bytes_per_step", n_learned * (C.rows + 1) * a.d * 28), "also": also, "by_novelty": by_novelty, "trunk_unchanged": trunk_unchanged, "steps": curve[-1]["step"], "tokens": curve[-1]["tokens"],
        "final_val_bpb": curve[-1]["val_bpb"], "curve": curve, "profile": prof.report()}
 json.dump(out, open(f"logs/{a.name}.json", "w"))
 print("WYNIK", json.dumps({k: out[k] for k in ("name", "mbytes", "steps", "tokens", "final_val_bpb", "profile")}), flush=True)
