@@ -1,0 +1,27 @@
+{
+ "tag": "k31_L4both",
+ "param": "lr",
+ "points_seed0": {
+  "0.016": 1.9104,
+  "0.032": 2.143
+ },
+ "best": 0.016,
+ "bracketed": false,
+ "best_seeds": [
+  1.9104,
+  1.91,
+  1.9136
+ ],
+ "rest": [
+  "--corpus",
+  "data/dl_enwik8/enwik8",
+  "--ngram_orders",
+  "2,3,4,6",
+  "--count_topk",
+  "8,4",
+  "--tables",
+  "both",
+  "--ng_ptq_bits",
+  "4"
+ ]
+}

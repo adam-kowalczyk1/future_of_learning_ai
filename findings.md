@@ -1287,6 +1287,50 @@ Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP / PROCEED)
 Następne pytanie: pełna epoka (95 M tokenów) na nieobciążonej maszynie — czy trend tokeny^-0,40 się utrzymuje?
 ```
 
+```text
+Iteracja: 31 | Domena: LLM | Sprzęt: M1 Max MPS (src/data/counts.py, src/models/lm.py, scripts/run_iter31.sh)
+Oś przełomu & Mechanizm: obliczenia treningu — statystyki krótkich kontekstów ZLICZONE jednym przebiegiem po danych
+  (3–5 s) zamiast uczonych gradientem; późna fuzja: logity = sieć + Σ_k w_k · log p_k(następny bajt | kontekst_k),
+  wagi w zależne od liczności kontekstów (20 parametrów), w treningu leave-one-out.
+Kotwica problemu & Odrzucone ukryte założenie: że tablice n-gramów trzeba uczyć; odrzucone w Iteracjach 3–4 zliczanie
+  wraca jako składnik (prior logitów), zgodnie z warunkiem powrotu zapisanym w DEAD_ENDS.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, 2000 kroków (16,4 M tokenów treningu; zliczenia
+  czytają całą część treningową, 95 M bajtów), AdamW, 3 seedy [VERIFIED, logs/k31_*_bracket.json]:
+                                               val bpb (seedy 0/1/2)       średnia  okna nowe    siatka lr
+      baseline fp96, 4 warstwy (Iteracja 21)   2,1164 / 2,1268 / 2,1242    2,1225   2,200–2,210  domknięta
+      tablice UCZONE, 4 warstwy (Iteracja 21)  1,8954 / 1,8974 / 1,9249    1,9059                domknięta
+      K4: zliczenia, 4 warstwy                 2,0465 / 2,0489 / 2,0497    2,0484   2,136–2,140  domknięta (0,002–0,016)
+      K0: zliczenia, 0 warstw                  2,1777 / 2,1796 / 2,1818    2,1797   2,259–2,263  domknięta (0,008–0,128)
+      KB: zliczenia + tablice uczone           1,9104 / 1,9100 / 1,9136    1,9113   1,998–2,002  NIEDOMKNIĘTA (0,016 najlepsze, 0,032 → 2,143)
+  Krzywe (seed 0), val bpb w kroku:      0        250      500      1000     2000
+      baseline                           8,23     3,17     2,65     2,33     2,12
+      tablice uczone                     8,23     2,26     2,11     1,99     1,90
+      K4 zliczenia                       2,56     2,15     2,11     2,08     2,05
+      KB zliczenia + uczone              2,56     2,11     2,05     1,97     1,91
+  Zero kroków gradientu: 2,55–2,57 bpb (sam model zliczeń z wagami startowymi). Po 250 krokach zliczenia prowadzą
+  (2,15 vs 2,26), po 500 remis, potem tablice uczone odjeżdżają; dodanie zliczeń do tablic uczonych nic nie daje
+  na końcu (1,911 vs 1,906), a podnosi niestabilność przy większym lr.
+  Koszt: FLOPs treningu na token 3,401e6 (+0,3%); gęste tablice zliczeń 268 MB (float32, dane — bez stanu
+  optymalizatora i bez ruchu bajtów optymalizatora); obcięcie do 8 największych zliczeń w wierszu (7,3 MB):
+  2,405 dla K4 — strata 0,36 bpb, czyli prosty format oszczędny nie działa. Biegi 500–590 s (obciążona maszyna).
+Artefakty Inżynieryjne & Testy (Full Dev): src/data/counts.py (build_counts, topk_counts), fuzja i leave-one-out
+  w ByteLM.forward, 7 testów w tests/test_counts.py (brak wycieku walidacji, zgodność z przeliczeniem wprost,
+  LOO, obojętność przy braku kontekstu); zamrożony ewaluator bez zmian.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie f7546b5 [VERIFIED]. Literatura podaje zysk ze zliczeń
+  przy WCZESNEJ fuzji (wektor zliczeń rzutowany macierzą wyjściową na wejście; arXiv 2610.20456) [REPORTED, streszczenie].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  Z1 (każdy seed K4 ≤ 1,9249 i średnia ≤ 1,9059): 2,0484 → NIE; powyżej progu odrzucenia 2,0142.
+  Audyt: (1) testowana była tylko późna fuzja z globalnym mieszaniem — sieć dostaje gotową prognozę na wyjściu,
+  więc traci sygnał uczenia na łatwych wzorcach i nie może użyć zliczeń jako cech (hipoteza wyjaśniająca płaską
+  krzywą po 500 krokach, niezmierzona wprost); (2) zliczenia czytają 5,8× więcej danych niż widzi trening, a mimo to
+  przegrywają — to wzmacnia odrzucenie; (3) kolizje 2^16 wierszy przy rzędzie 6 obciążają obie metody jednakowo;
+  (4) ramię KB ma optimum na krawędzi siatki (raportowane, bez werdyktu).
+Werdykt: ODRZUCONE  (Decyzja pętli: DISCARD późnej fuzji zliczeń; zachować obserwację o szybkim starcie)
+  Zliczenia jako prior logitów dają 0,074 bpb nad baseline'em wobec 0,217 dla tablic uczonych; wygrywają tylko
+  w pierwszych ~250 krokach (2 M tokenów).
+Następne pytanie: (otwarte, niski priorytet) wczesna fuzja zliczeń — warunek powrotu w DEAD_ENDS.
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
