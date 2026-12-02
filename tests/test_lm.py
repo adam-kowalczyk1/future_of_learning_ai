@@ -57,3 +57,14 @@ def test_quant_rows_error_decreases_with_bits():
     assert all(a > b for a, b in zip(errs, errs[1:])) and errs[-1] < 1e-3
     assert quant_rows(torch.zeros(3, 8), 4).abs().max() < 1e-9
     assert table_mbytes(4, 65536, 96, 4) == pytest.approx(4 * 65537 * (96 * 4 + 16) / 8e6)
+
+
+def test_train_energy_model_counts_dense_table_traffic():
+    """Model energii treningu: gęsta aktualizacja tablic kosztuje dokładnie 28 B ruchu pamięci na parametr na krok."""
+    from src.profile.energy import MAC_FP32, PJ, lm_train_uj_per_token
+
+    e = lm_train_uj_per_token(2e6, dense_params=8192 * 100, tokens_per_step=8192)
+    assert abs(e["arith"] - 1e6 * MAC_FP32 / 1e6) < 1e-9
+    assert abs(e["mem"] - 100 * 28 * PJ["ddr_64b"] / 8 / 1e6) < 1e-9
+    s = lm_train_uj_per_token(2e6, touched_params_per_token=100)
+    assert abs(s["mem"] - e["mem"]) < 1e-9  # ta sama liczba parametrów na token → ten sam koszt

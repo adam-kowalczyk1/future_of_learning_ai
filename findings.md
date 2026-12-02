@@ -1207,6 +1207,46 @@ Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP / PROCEED)
 Następne pytanie: czy to przenosi się na 6 stawów (regresor z kinematyki modelu MuJoCo) i ile epizodów naprawdę trzeba (2? 5?).
 ```
 
+```text
+Iteracja: 36 | Domena: LLM (audyt Red-Team własnych twierdzeń o energii) | Sprzęt: bez biegów — rachunek analityczny
+  (src/profile/energy.py::lm_train_uj_per_token, scripts/energy_audit.py → logs/energy_audit.json)
+Oś przełomu & Mechanizm: bez nowego mechanizmu. Wcześniejsze wpisy (24, 27, 28, 30, 35) podawały „energia proporcjonalna
+  do FLOPs wg modelu analitycznego”. To pomijało ruch pamięci optymalizatora: gęsty AdamW w każdym kroku czyta i
+  zapisuje CAŁE tablice n-gramów (waga + dwa momenty + gradient = 28 B na parametr), choć gradient jest niezerowy
+  tylko w dotkniętych wierszach.
+Kotwica problemu & Odrzucone ukryte założenie: FLOPs = energia (zakazane w protokole: parametry ≠ FLOPs ≠ energia).
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): bajty zliczone z liczby parametrów [VERIFIED jako rachunek];
+  dżule z modelu analitycznego (Jouppi 2021, 7 nm: MAC FP32 1,69 pJ; DRAM 1300 pJ na 64 bity) [INFERRED, nie pomiar]:
+    Ruch pamięci optymalizatora na krok: baseline 14 MB; tablice d = 96 (25,2 M parametrów) 705 MB — 50× więcej.
+    Energia treningu na token [µJ]:                 arytmetyka   pamięć   razem    względem baseline'u
+      baseline fp96, 4 warstwy                       2,87         0,28     3,15     1,00×
+      4 warstwy + tablice + Muon, gęsty AdamW        2,97        14,26    17,23     5,48×
+      1 warstwa d = 96 + tablice + Muon, gęsty       0,84        14,07    14,91     4,74×
+      1 warstwa d = 32 + tablice + Muon, gęsty       0,15         4,68     4,82     1,53×
+      0 warstw d = 96 + tablice, gęsty               0,13        14,01    14,14     4,49×
+    To samo przy aktualizacji tylko dotkniętych wierszy (górne ograniczenie: 4 wiersze na token):
+      4 warstwy 5,00 (1,59×) | 1 warstwa d = 96: 2,68 (0,85×) | 1 warstwa d = 32: 0,75 (0,24×) | 0 warstw: 1,91 (0,61×)
+    Energia do jakości baseline'u (Iteracja 27: 400 kroków połączenia vs 2000 kroków baseline'u):
+      baseline 51,6 J | połączenie, gęsty AdamW 56,5 J (0,91× — BRAK oszczędności) | połączenie, rzadko 16,4 J (3,1× mniej)
+    Czułość na stałą pamięci (350 pJ/64 b, jak HBM2): gęsto 22,3 J (2,2× mniej), rzadko 11,5 J (4,2× mniej).
+    Wnioskowanie na token (arytmetyka FP16 + odczyt 4 wierszy tablic 4-bitowych z DRAM): baseline 0,283 µJ;
+      1 warstwa d = 96: 0,111 (2,5× mniej, nie 3,5×); 1 warstwa d = 32: 0,025 (11× mniej, nie 20×);
+      0 warstw d = 96: 0,044 (6,5× mniej, nie 23×).
+Artefakty Inżynieryjne & Testy (Full Dev): lm_train_uj_per_token + test jednostkowy rachunku; scripts/energy_audit.py.
+Dowód / Literatura / Kod [etykiety]: stałe energii [REPORTED] (Jouppi i in. 2021, tabela 7 nm, z notatek projektu);
+  koszt stanu optymalizatora tablic jako wąskie gardło — zgodne z pracą Chorus (arXiv 2611.23386) [REPORTED, streszczenie].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  Audyt bez prerejestracji (rachunek zrobiony przed zapisaniem kryteriów — dlatego wpis ma status korekty, nie werdyktu
+  hipotezy). Słabe punkty samego audytu: (1) stała 1300 pJ/64 b dotyczy dostępu do DRAM przez I/O; strumieniowy
+  ruch po pamięci zunifikowanej M1 może kosztować kilka razy mniej — kierunek wniosku się nie zmienia (50× więcej
+  bajtów), wielkość tak; (2) ruch aktywacji pominięty we wszystkich wariantach; (3) zmierzony czas kroku z tablicami
+  był tylko ~1,3–1,4× dłuższy, ale czas to nie energia; (4) żadnego pomiaru dżuli nie ma i bez `sudo` nie będzie.
+Werdykt: KOREKTA (audyt po fakcie)  (Decyzja pętli: poprawić wcześniejsze wpisy; kernel rzadkich aktualizacji = warunek twierdzenia o energii)
+  W modelu analitycznym projektu oszczędności FLOPs i tokenów z Iteracji 24–35 NIE są oszczędnościami energii treningu
+  przy obecnej implementacji (gęsty AdamW na tablicach); stają się nimi dopiero przy aktualizacji dotkniętych wierszy.
+Następne pytanie: czy optymalizator aktualizujący tylko dotknięte wiersze zachowuje jakość (±0,01 bpb)? → Iteracja 37.
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
@@ -1267,6 +1307,29 @@ Następne pytanie: czy to przenosi się na 6 stawów (regresor z kinematyki mode
 **Kierunek: DEEPEN (LLM) + BROADEN (robotyka przez bisocjację).** LLM: dokończyć 29 (zysk w funkcji budżetu), 30 (granica FLOPs), 31 (zliczanie), 32 (d = 240 z rozdzielonym lr); potem połączenie zliczeń z Muonem i małym pniem oraz test głębokość × budżet. Eskalacja: nie teraz — pytanie o skalę tablic ma odpowiedź w literaturze, a lokalnie wciąż są nierozstrzygnięte pytania tanie do zmierzenia. Nie CONCLUDE.
 
 **Ryzyko, które trzeba trzymać w polu widzenia.** Im więcej struktury zakładam z góry (rzędy n-gramów, postać równań ruchu), tym większe ryzyko „zbrodni odwrotnej”: test na danych z dokładnie tej klasy modeli, którą założyłem. Dlatego Iteracja 33 ma warunek na obiekcie źle wyspecyfikowanym (nieidealności serwa), a Iteracja 31 raportuje okna nowe.
+
+## 1g. Korekta twierdzeń o energii (Iteracja 36) i Pętla Zewnętrzna nr 6 — 2026-12-02 04:45
+
+**Korekta.** We wpisach Iteracji 24, 27, 28, 30 i 35 zdanie „energia proporcjonalna do FLOPs wg modelu analitycznego” jest NIEWAŻNE dla treningu. Po doliczeniu ruchu pamięci optymalizatora (gęsty AdamW przepisuje całe tablice w każdym kroku) model analityczny daje:
+
+| Twierdzenie we wpisie | Po korekcie (model analityczny, `[INFERRED]`) |
+|---|---|
+| 27: 5× mniej tokenów i FLOPs treningu → proporcjonalnie mniej energii | energia do jakości baseline'u: 56,5 J wobec 51,6 J — brak oszczędności; 3,1× mniej dopiero przy rzadkich aktualizacjach |
+| 28: 3,5× mniej FLOPs na token (1 warstwa) | energia treningu na token 4,7× WIĘKSZA niż baseline'u (gęsto); 0,85× przy rzadkich aktualizacjach; wnioskowanie 2,5× mniej |
+| 30: ~20× mniej FLOPs na token (1 warstwa d = 32) | energia treningu na token 1,5× większa (gęsto); 4,2× mniejsza przy rzadkich aktualizacjach; wnioskowanie 11× mniej |
+| 24, 35: „FLOPs jak fp96” | energia treningu na token 5,5× większa (gęsto); 1,6× większa nawet przy rzadkich aktualizacjach |
+
+Twierdzenia o tokenach, FLOPs i jakości pozostają ważne (są zmierzone). Nieważne jest tylko utożsamienie FLOPs z energią.
+
+**Pętla Zewnętrzna nr 6 (po Iteracjach 30, 33, 34, 35 i audycie 36).**
+
+Co doszło: (30) jakość baseline'u przy ~20× mniejszych FLOPs na token, model bez warstwy uwagi też bije baseline; (35) płytki model trzyma przewagę przy 41 M tokenów; (33, 34) w robotyce identyfikacja w postaci zamkniętej z 2–10 epizodów zastępuje sieć-model świata, a polityka uczona w zidentyfikowanym symulatorze dorównuje polityce z 50 epizodów; (31, wstępnie) zliczenia jako prior logitów przegrywają z tablicami uczonymi (2,05 vs 1,91).
+
+Wzorzec `[INFERRED]`: zasada „co ma postać zamkniętą, tego nie ucz gradientem” sprawdziła się tam, gdzie założona klasa modeli jest trafna (dynamika bryłowa ramienia), i nie sprawdziła tam, gdzie zamknięta postać jest gorszą reprezentacją niż uczona (rozkład następnego bajtu zamiast wektora kontekstu). W LLM wszystkie potwierdzone zyski to wymiana obliczeń na pamięć — a rachunek kosztu tej pamięci był dotąd niepełny.
+
+**Operator: Constraint Manipulation — zmiana miary kosztu.** Zamiast FLOPs: modelowana energia z ruchem bajtów. Pod tą miarą wąskim gardłem przepisu nie jest pień, tylko optymalizator tablic (50× więcej bajtów na krok niż cały baseline). To pierwszy przypadek w tej pętli, w którym kernel (`src/kernels/`) jest warunkiem twierdzenia, a nie optymalizacją czasu.
+
+**Kierunek: DEEPEN z nową miarą.** (37) optymalizator aktualizujący tylko dotknięte wiersze: ta sama jakość przy ≥ 5× mniejszym ruchu bajtów; potem na nieobciążonej maszynie czyste czasy kroków i pełna epoka enwik8 (95 M tokenów). Robotyka: oś identyfikacji potwierdzona na 2 stawach; następny krok (6 stawów, regresor z kinematyki) po opróżnieniu kolejki LLM. Nie CONCLUDE; eskalacja nadal niepotrzebna.
 
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 

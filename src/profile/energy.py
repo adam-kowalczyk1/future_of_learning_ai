@@ -36,3 +36,17 @@ def table_lookup_uj_per_token(n_tables, d, bits=16, in_dram=True) -> float:
 def lm_train_joules(train_flops: float) -> float:
     """Sama arytmetyka FP32 treningu: FLOPs/2 mnożeń z dodawaniem."""
     return train_flops / 2 * MAC_FP32 / 1e12
+
+
+ADAM_BYTES_PER_PARAM = 28  # FP32: odczyt wagi, obu momentów i gradientu (4 × 4 B) + zapis wagi i obu momentów (3 × 4 B)
+
+
+def lm_train_uj_per_token(flops_train_tok: float, dense_params: int = 0, touched_params_per_token: float = 0.0, tokens_per_step: int = 8192,
+                          extra_flops_per_step: float = 0.0, mem_pj_per_64b: float = PJ["ddr_64b"]) -> dict:
+    """µJ na token treningu: arytmetyka FP32 + ruch pamięci optymalizatora (MODEL, [INFERRED]).
+    dense_params: parametry aktualizowane w każdym kroku w całości (np. tablice n-gramów pod gęstym AdamW).
+    touched_params_per_token: parametry aktualizowane tylko dla dotkniętych wierszy (aktualizacja rzadka).
+    Ruch aktywacji pominięty we wszystkich wariantach (zaniża koszt większych pni)."""
+    arith = (flops_train_tok + extra_flops_per_step / tokens_per_step) / 2 * MAC_FP32
+    mem = (dense_params / tokens_per_step + touched_params_per_token) * ADAM_BYTES_PER_PARAM * mem_pj_per_64b / 8
+    return {"arith": arith / 1e6, "mem": mem / 1e6, "total": (arith + mem) / 1e6}

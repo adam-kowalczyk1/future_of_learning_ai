@@ -11,3 +11,4 @@ k31_L0counts_lr0.128_s0: val_bpb 2.1784
 k31_L0counts_lr0.064_s1: val_bpb 2.1796
 k31_L0counts_lr0.064_s2: val_bpb 2.1818
 WYNIK {"tag": "k31_L0counts", "param": "lr", "points_seed0": {"0.008": 2.1795, "0.016": 2.1791, "0.032": 2.1778, "0.064": 2.1777, "0.128": 2.1784}, "best": 0.064, "bracketed": true, "best_seeds": [2.1777, 2.1796, 2.1818], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--ngram_orders", "2,3,4,6", "--count_topk", "8,4", "--tables", "counts", "--layers", "0"]}
+k31_L4both_lr0.016_s0: val_bpb 1.9104

@@ -1,0 +1,222 @@
+{
+ "stale_pJ": {
+  "add_i8": 0.007,
+  "add_i32": 0.03,
+  "mul_i8": 0.07,
+  "add_fp16": 0.16,
+  "mul_fp16": 0.34,
+  "add_fp32": 0.38,
+  "mul_fp32": 1.31,
+  "sram_1mb_64b": 14.0,
+  "hbm2_64b": 350.0,
+  "ddr_64b": 1300.0
+ },
+ "tokeny_na_krok": 8192,
+ "ramiona": [
+  {
+   "nazwa": "baseline fp96 4 warstwy",
+   "val_bpb_2000": 2.1225,
+   "flops_train_tok": 3391488,
+   "flops_fwd_tok": 1130496,
+   "trening_uJ_tok_geste_ddr": {
+    "arith": 2.86580736,
+    "mem": 0.2803048828125,
+    "total": 3.1461122428125
+   },
+   "trening_uJ_tok_rzadkie_ddr": {
+    "arith": 2.86580736,
+    "mem": 0.2803048828125,
+    "total": 3.1461122428125
+   },
+   "trening_uJ_tok_geste_hbm2": {
+    "arith": 2.86580736,
+    "mem": 0.07546669921875,
+    "total": 2.94127405921875
+   },
+   "trening_uJ_tok_rzadkie_hbm2": {
+    "arith": 2.86580736,
+    "mem": 0.07546669921875,
+    "total": 2.94127405921875
+   },
+   "wnioskowanie_uJ_tok": {
+    "arytmetyka": 0.282624,
+    "odczyt_tablic_4bit": 0.0
+   },
+   "kroki_do_jakosci_baseline": 2000,
+   "stosunek_do_baseline_ddr": {
+    "geste": 1.0,
+    "rzadkie": 1.0
+   },
+   "stosunek_do_baseline_hbm2": {
+    "geste": 1.0,
+    "rzadkie": 1.0
+   }
+  },
+  {
+   "nazwa": "4 warstwy + tablice + Muon",
+   "val_bpb_2000": 1.8186,
+   "flops_train_tok": 3392640,
+   "flops_fwd_tok": 1130880,
+   "trening_uJ_tok_geste_ddr": {
+    "arith": 2.968992,
+    "mem": 14.2581181640625,
+    "total": 17.2271101640625
+   },
+   "trening_uJ_tok_rzadkie_ddr": {
+    "arith": 2.968992,
+    "mem": 2.0275048828125,
+    "total": 4.9964968828125
+   },
+   "trening_uJ_tok_geste_hbm2": {
+    "arith": 2.968992,
+    "mem": 3.83872412109375,
+    "total": 6.80771612109375
+   },
+   "trening_uJ_tok_rzadkie_hbm2": {
+    "arith": 2.968992,
+    "mem": 0.54586669921875,
+    "total": 3.51485869921875
+   },
+   "wnioskowanie_uJ_tok": {
+    "arytmetyka": 0.282624,
+    "odczyt_tablic_4bit": 0.0312
+   },
+   "kroki_do_jakosci_baseline": 400,
+   "stosunek_do_baseline_ddr": {
+    "geste": 5.475681995586446,
+    "rzadkie": 1.5881495945439725
+   },
+   "stosunek_do_baseline_hbm2": {
+    "geste": 2.314546684201876,
+    "rzadkie": 1.1950123070654468
+   }
+  },
+  {
+   "nazwa": "1 warstwa d=96 + tablice + Muon",
+   "val_bpb_2000": 1.858,
+   "flops_train_tok": 959616,
+   "flops_fwd_tok": 319872,
+   "trening_uJ_tok_geste_ddr": {
+    "arith": 0.83642832,
+    "mem": 14.0735232421875,
+    "total": 14.9099515621875
+   },
+   "trening_uJ_tok_rzadkie_ddr": {
+    "arith": 0.83642832,
+    "mem": 1.8429099609375,
+    "total": 2.6793382809375
+   },
+   "trening_uJ_tok_geste_hbm2": {
+    "arith": 0.83642832,
+    "mem": 3.78902548828125,
+    "total": 4.62545380828125
+   },
+   "trening_uJ_tok_rzadkie_hbm2": {
+    "arith": 0.83642832,
+    "mem": 0.49616806640625,
+    "total": 1.3325963864062498
+   },
+   "wnioskowanie_uJ_tok": {
+    "arytmetyka": 0.079872,
+    "odczyt_tablic_4bit": 0.0312
+   },
+   "kroki_do_jakosci_baseline": null,
+   "stosunek_do_baseline_ddr": {
+    "geste": 4.739167077160157,
+    "rzadkie": 0.8516346761176827
+   },
+   "stosunek_do_baseline_hbm2": {
+    "geste": 1.572602115666109,
+    "rzadkie": 0.4530677385296796
+   }
+  },
+  {
+   "nazwa": "1 warstwa d=32 + tablice + Muon",
+   "val_bpb_2000": 1.9498,
+   "flops_train_tok": 172416,
+   "flops_fwd_tok": 57472,
+   "trening_uJ_tok_geste_ddr": {
+    "arith": 0.14663791999999998,
+    "mem": 4.6775244140625,
+    "total": 4.8241623340625
+   },
+   "trening_uJ_tok_rzadkie_ddr": {
+    "arith": 0.14663791999999998,
+    "mem": 0.6006533203125,
+    "total": 0.7472912403124999
+   },
+   "trening_uJ_tok_geste_hbm2": {
+    "arith": 0.14663791999999998,
+    "mem": 1.25933349609375,
+    "total": 1.40597141609375
+   },
+   "trening_uJ_tok_rzadkie_hbm2": {
+    "arith": 0.14663791999999998,
+    "mem": 0.16171435546875,
+    "total": 0.30835227546875
+   },
+   "wnioskowanie_uJ_tok": {
+    "arytmetyka": 0.014336,
+    "odczyt_tablic_4bit": 0.0104
+   },
+   "kroki_do_jakosci_baseline": null,
+   "stosunek_do_baseline_ddr": {
+    "geste": 1.5333726077585488,
+    "rzadkie": 0.2375284740777243
+   },
+   "stosunek_do_baseline_hbm2": {
+    "geste": 0.47801442088915674,
+    "rzadkie": 0.10483629517701365
+   }
+  },
+  {
+   "nazwa": "0 warstw d=96 + tablice",
+   "val_bpb_2000": 2.0804,
+   "flops_train_tok": 148608,
+   "flops_fwd_tok": 49536,
+   "trening_uJ_tok_geste_ddr": {
+    "arith": 0.12557376,
+    "mem": 14.0119916015625,
+    "total": 14.1375653615625
+   },
+   "trening_uJ_tok_rzadkie_ddr": {
+    "arith": 0.12557376,
+    "mem": 1.7813783203125,
+    "total": 1.9069520803125
+   },
+   "trening_uJ_tok_geste_hbm2": {
+    "arith": 0.12557376,
+    "mem": 3.77245927734375,
+    "total": 3.8980330373437497
+   },
+   "trening_uJ_tok_rzadkie_hbm2": {
+    "arith": 0.12557376,
+    "mem": 0.47960185546875,
+    "total": 0.60517561546875
+   },
+   "wnioskowanie_uJ_tok": {
+    "arytmetyka": 0.012288,
+    "odczyt_tablic_4bit": 0.0312
+   },
+   "kroki_do_jakosci_baseline": null,
+   "stosunek_do_baseline_ddr": {
+    "geste": 4.493662104351393,
+    "rzadkie": 0.6061297033089196
+   },
+   "stosunek_do_baseline_hbm2": {
+    "geste": 1.3252872594875198,
+    "rzadkie": 0.20575288235109054
+   }
+  }
+ ],
+ "energia_do_jakosci_baseline_J_ddr": {
+  "baseline_2000_krokow": 51.54590298624,
+  "polaczenie_400_krokow_geste": 56.449794585599996,
+  "polaczenie_400_krokow_rzadkie": 16.3725209856
+ },
+ "energia_do_jakosci_baseline_J_hbm2": {
+  "baseline_2000_krokow": 48.18983418623999,
+  "polaczenie_400_krokow_geste": 22.307524185600002,
+  "polaczenie_400_krokow_rzadkie": 11.5174889856
+ }
+}
