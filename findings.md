@@ -942,6 +942,40 @@ Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP / PROCEED)
 Następne pytanie: czy ten sam zapas da się wymienić na mniejszy model (≥ 3× mniej FLOPs na token) przy równych tokenach? → Iteracja 28.
 ```
 
+```text
+Iteracja: 25 | Domena: Robotyka (wyłącznie symulacja MuJoCo) | Sprzęt: M1 Max CPU (src/sim/so100.py, scripts/so100.py)
+Oś przełomu & Mechanizm: kryterium prostoty przy 6 stawach — z nauczonego modelu świata (50 epizodów) wyciągam tylko
+  kompensację grawitacji w celu (learned_gravity_ff) i stroję w tym modelu PD o wzmocnieniach wspólnych dla stawów
+  (siatka domknięta 7×7), zamiast uczyć sieć-politykę.
+Kotwica problemu & Odrzucone ukryte założenie: że do wykorzystania nauczonego modelu potrzebna jest polityka neuronowa
+  (29 440 MAC na krok); być może cała wartość modelu to jeden wektor momentów na cel.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): SO-ARM100 (menagerie), sterowanie momentem, opóźnienie
+  50 ms, 30 zadań testowych, seedy 30–34 [VERIFIED, logs/iter25_so100_pdff.json]:
+                                                   J na seed                                   średnia
+      PD strojony w modelu, bez kompensacji        0,1155 / 0,1155 / 0,1155 / 0,1206 / 0,1155   0,1165
+      PD + kompensacja z NAUCZONEGO modelu         0,1123 / 0,1128 / 0,1147 / 0,1120 / 0,1141   0,1132
+      polityka neuronowa z tego samego modelu      0,1111 / 0,1181 / 0,1155 / 0,1117 / 0,1122   0,1137
+      odniesienia (audyt Iteracji 19, siatka na obiekcie): PD 0,1155; PD + kompensacja z PRAWDZIWEGO modelu 0,1066
+  Błąd nauczonej kompensacji: 0,022–0,028 znormalizowanego momentu (0,08–0,10 N·m z 3,5 N·m). Optima siatek wewnątrz.
+  Koszt na krok sterowania: PD + stały wektor ≈ 18 działań wobec 29 440 MAC polityki (model świata 90 112 MAC jest
+  używany tylko przy strojeniu i raz na cel). Dane: 50 epizodów w obu wariantach. Bieg 3183 s CPU, 3,6 GiB RSS.
+Artefakty Inżynieryjne & Testy (Full Dev): grid_tune_pd_shared i learned_gravity_ff w src/learning/world_model.py,
+  tryb --pdff w scripts/so100.py; test nauczonej kompensacji na modelu afinicznym w tests/test_world_model.py.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 3cad825 [VERIFIED]; PD + kompensacja grawitacji to
+  podręcznikowy regulator (tu grawitacja pochodzi z modelu nauczonego, nie z równań) [INFERRED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  S1 (średnia ≤ 1,05 · 0,1066 = 0,1119): 0,1132 → NIE (6,2% ponad odniesienie z prawdziwym modelem).
+  S2 (średnia < polityka neuronowa): 0,1132 < 0,1137 → TAK, ale to remis: lepiej w 2 z 5 seedów, różnica 0,5%.
+  Audyt: nauczona kompensacja poprawia PD bez modelu o 2,8% (0,1165 → 0,1132) — efekt mały, bo przy tym ramieniu
+  i zadaniu sama grawitacja jest małą częścią błędu (z prawdziwym modelem zysk to 7,7%); wynik dotyczy symulacji,
+  sterowania momentem (nie jest to interfejs prawdziwych serw SO-101) i wyłączonych kolizji.
+Werdykt: NIEROZSTRZYGNIĘTE  (Decyzja pętli: KEEP jako wynik o prostocie / zamknięcie osi)
+  Przy 6 stawach sieć-polityka nie daje nic ponad PD z jednym nauczonym wektorem momentów (remis przy ~1600×
+  mniejszym koszcie na krok), a oba są o 6–7% gorsze od PD z kompensacją z prawdziwego modelu.
+Następne pytanie: oś „regulacja do punktu ramieniem” jest wyczerpana — kolejny test robotyczny musi zmienić klasę
+  zadania (adaptacja po zmianie ładunku, kontakt), inaczej nie wnosi informacji.
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

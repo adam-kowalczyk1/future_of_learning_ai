@@ -27,3 +27,6 @@ PD+FF-W-MODELU {"seed": 33, "J_pd": [0.1206, 0.0237], "J": [0.112, 0.0135], "K_p
   WM seed 34 po 20 epizodach: J=0.1406 J_konc=0.0339 model_mse=0.0241
   WM seed 34 po 30 epizodach: J=0.1195 J_konc=0.0169 model_mse=0.0214
   WM seed 34 po 40 epizodach: J=0.115 J_konc=0.0129 model_mse=0.0203
+  WM seed 34 po 50 epizodach: J=0.1122 J_konc=0.0114 model_mse=0.0240
+PD+FF-W-MODELU {"seed": 34, "J_pd": [0.1155, 0.015], "J": [0.1141, 0.0163], "K_pd": [2.8, 0.6], "K_pdff": [2.0, 0.4], "krawedz": [false, false], "blad_ff": 0.0282}
+WYNIK {"direct": [1.1191, 1.1299], "pid50": [0.5874, 0.6777, 0.5691, 0.6243, 0.6225], "pid_search_13k": [0.2683, 0.1651], "pid_imagined": [0.1123, 0.1128, 0.1147, 0.112, 0.1141], "wm_50ep": [0.1111, 0.1181, 0.1155, 0.1117, 0.1122], "profile": {"wall_s": 3183.1, "peak_rss_gib": 3.57, "mps_driver_gib": 0.0, "within_limit": true}}
