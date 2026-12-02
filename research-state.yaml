@@ -61,6 +61,7 @@ odrzucone_z_rzedu: 0  # 37 potwierdzone
 iteracje_od_petli_zewnetrznej: 4
 literatura: "raport gotowy i wysłany: reports/Oszczędny trening modeli od zera.md; notatki w research_notes/"
 zasady_lokalne:
+  - "Liczby do wpisu najpierw POLICZYĆ, potem wpisać (incydent przy Iteracji 32: energia i MB wpisane z pamięci, różnica 6–7% wykryta sprawdzeniem i poprawiona w następnym commicie)"
   - "ENERGIA ≠ FLOPs (Iteracja 36): przy każdym twierdzeniu o koszcie treningu podawać też ruch bajtów optymalizatora (28 B na aktualizowany parametr na krok) i energię z lm_train_uj_per_token; nie pisać „energia proporcjonalna do FLOPs”"
   - "Kolejka biegów w tle uruchamia scripts/lm.py na nowo przy każdym biegu: zmiany w src/ i scripts/ w trakcie kolejki muszą zostawić domyślną ścieżkę bez zmian; po każdej edycji od razu pytest (szybkie + -m slow)"
   - "Czekanie na inny proces: po PID (kill -0) albo po pliku wynikowym; NIE pgrep -f z nazwą, która występuje we własnym poleceniu"

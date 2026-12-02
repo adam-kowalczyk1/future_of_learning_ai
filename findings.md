@@ -1384,7 +1384,7 @@ Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, 2000 kro
       zysk 0,0746 bpb = 34% zysku przy d = 96 (0,2166); przy wspólnym lr (Iteracja 26) było 0,0170.
   Koszt: 1,843e7 FLOPs treningu na token w obu; model 5,8 MB → 131,7 MB (FP16); 4,1 GiB RSS + 5,5 GiB MPS.
   Ruch pamięci optymalizatora (zasada z Iteracji 36): tablice d = 240 to 62,9 M parametrów × 28 B = 1,76 GB na krok
-  wobec 77 MB dla samego pnia; energia treningu na token z modelu: 50,7 µJ wobec 15,8 µJ bez tablic (3,2× więcej) [INFERRED].
+  wobec 82 MB dla samego pnia; energia treningu na token z modelu: 52,1 µJ wobec 17,2 µJ bez tablic (3,0× więcej) [INFERRED].
   Dla porównania przy tym samym budżecie tokenów: fp96, 4 warstwy + tablice + Muon daje 1,8186 przy 5,4× mniejszych FLOPs.
 Artefakty Inżynieryjne & Testy (Full Dev): opcja --fixed_trunk_lr w scripts/lr_bracket.py.
 Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 2dce501 [VERIFIED].
