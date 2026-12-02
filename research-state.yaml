@@ -1,6 +1,6 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: INNER
-ostatni_zapis: "2026-12-02T05:31+01:00"
+ostatni_zapis: "2026-12-02T05:59+01:00"
 iteracje_zakonczone:
   1: "NIEROZSTRZYGNIĘTE — ternary przy równych bitach: 1,7729 vs 2,0366 (równe tokeny, TAK), vs 1,6580 (równe FLOPs treningu, NIE)"
   2: "NIEROZSTRZYGNIĘTE — model świata 0,1026 vs PID-oracle 0,1391; kryterium H2a wadliwe"
@@ -43,6 +43,9 @@ iteracje_zakonczone:
 petla_zewnetrzna_1: "zrobiona 20:10 (findings.md sekcja 1a): operator Problem Reformulation, kierunek DEEPEN na dwóch osiach"
 iteracje_w_toku:
   32: "LLM, tablice przy d = 240 z rozdzielonym lr (pień 0,004 stałe, lr tablic strojone: lr_bracket --fixed_trunk_lr): bash scripts/run_iter32.sh → logs/iter32_run.log, logs/h32_fp240_ng16_bracket.json; uruchamiane po pojawieniu się logs/k31_L4both_bracket.json. Kryteria jak w 26 (separacja od 1,8969; zysk ≥ 0,10)."
+  41: "LLM, łączne FLOPs treningu do jakości baseline'u: 1 warstwa (d = 96/64/32) + tablice + Muon przez 400 kroków: bash scripts/run_iter41.sh → logs/iter41_run.log, logs/p41_*_bracket.json. Kryterium C41: ramię o ≥ 15× mniejszych łącznych FLOPs z seedami ≤ 2,1268 i średnią ≤ 2,1225."
+  42: "LLM, czyste czasy kroku (9 wariantów, 1000 kroków każdy): bash scripts/run_timing.sh → logs/iter42_run.log, logs/timing_clean.json, logs/tm_*.json. Skrypt SAM CZEKA, aż nie będzie żadnego mojego biegu (32, 38, 39, 41), więc ruszy ok. 07:05. Kryterium W1: wierszowo ≥ 1,2 × gęsto."
+  40: "LLM, pełna epoka enwik8 (11 600 kroków): baseline / 4 warstwy + tablice + Muon / 1 warstwa + tablice + Muon: bash scripts/run_iter40.sh → logs/iter40_run.log, logs/ep40_*_bracket.json; rusza automatycznie po pomiarze czasów (ten sam łańcuch w tle), ~3 h. Kryteria E1 (separacja), E2 (zysk ≥ 0,10). NIE uruchamiać innych biegów GPU przed końcem pomiaru czasów."
   39: "LLM, granica FLOPs przy 5000 kroków: 1 warstwa d = 32 + tablice + Muon (werdykt) i 0 warstw + tablice (raport): bash scripts/run_iter39.sh → logs/iter39_run.log, logs/s39_*_bracket.json. Kryterium G39: wszystkie seedy ≤ 1,9646 i średnia ≤ 1,9495 (B5000); ODRZUCONE przy średniej > 1,9646."
   38: "Robotyka (sym.), polityka w zidentyfikowanym symulatorze z 5 i 2 epizodów, świeże seedy 50–54: logs/iter38_run_{nominal,servo}.log → logs/iter38_identpolicy_{nominal,servo}.json (dwa procesy CPU równolegle, ~2 h). Kryteria przy k = 5: Q1 nominalny ≤ 0,1040, Q2 serwo ≤ 0,1145; ODRZUCONE przy > 0,1072 / > 0,1196."
 petla_zewnetrzna_6: "zrobiona 04:45 (findings.md sekcja 1g): operator Constraint Manipulation — miara kosztu = modelowana energia z ruchem bajtów; wąskie gardło = optymalizator tablic; kierunek DEEPEN (Iteracja 37: rzadkie aktualizacje; potem czyste czasy i pełna epoka)"
