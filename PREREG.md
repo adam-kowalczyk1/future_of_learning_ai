@@ -1075,3 +1075,10 @@ Kryteria (val bpb, średnia z 3 seedów):
 - Raportowane: wynik „samego pnia” (ten sam model oceniony bez priorytetu) dla P0, PA, PL — czy pień uczony od początku z priorytetem umie mniej; odniesienia: tablice uczone 1,9059; sama sieć 2,1225; same zliczenia 2,1777.
 
 Znane ograniczenia przed startem: równe kroki, nie równy czas (koszt kroku ten sam we wszystkich ramionach); P0 strojone w Iteracji 31, PA tylko na dwóch wartościach lr; jeden korpus, mały model; wynik „samego pnia” nie jest miarą jakości reprezentacji, tylko tego, ile statystyk pień wziął na siebie.
+
+Uzupełnienie do Iteracji 59 — audyt mechanizmu, zapisany przed biegami kontrolnymi (2026-12-02 20:10). Wynik główny już znam: P0 2,0465 / 2,0488 / 2,0494 (średnia 2,0482); PA (lr 0,008) 1,9707 / 1,9675 / 1,9639 (średnia 1,9674); PA lr 0,004: 2,0065; PL: 1,9843; próg H59 spełniony. Kontrole (`scripts/run_iter59b.sh`, 2000 kroków):
+- domknięcie lr dla PA: lr 0,016 (seed 0);
+- P0 przy lr 0,008 (seed 0) — ta sama wartość lr co PA (Iteracja 31: 2,0467);
+- PD: priorytet wyłączany losowo w połowie kroków przez cały trening (lr 0,008, seedy 0–1) — bez żadnej kolejności;
+- PR: odwrotna kolejność — priorytet włączony w krokach 0–700, wyłączony 700–1600, włączany 1600–2000 (lr 0,008, seedy 0–1).
+Reguła interpretacji (z góry): jeśli PD albo PR dorównuje PA (różnica średnich < 0,015), to o zysku decyduje nie KOLEJNOŚĆ („najpierw łatwe tokeny bez podpowiedzi”), tylko samo to, że sieć część treningu radzi sobie bez priorytetu — i tak to zapiszę: zysk potwierdzony, mechanizm „rusztowania” niepotwierdzony. Jeśli oba są wyraźnie gorsze od PA (≥ 0,03), kolejność ma znaczenie.
