@@ -6,3 +6,5 @@ WYNIK {"tag": "a26_fp240", "param": "lr", "points_seed0": {"0.002": 1.9924, "0.0
 a26_fp240_ng16_lr0.004_s0: val_bpb 1.8832
 a26_fp240_ng16_lr0.008_s0: val_bpb 1.8981
 a26_fp240_ng16_lr0.004_s1: val_bpb 1.886
+a26_fp240_ng16_lr0.004_s2: val_bpb 1.8852
+WYNIK {"tag": "a26_fp240_ng16", "param": "lr", "points_seed0": {"0.002": 1.902, "0.004": 1.8832, "0.008": 1.8981}, "best": 0.004, "bracketed": true, "best_seeds": [1.8832, 1.886, 1.8852], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--d", "240", "--timeout_s", "1200", "--ngram_orders", "2,3,4,6"]}

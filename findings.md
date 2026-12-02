@@ -1013,6 +1013,39 @@ Następne pytanie: gdzie jest granica (Iteracja 30: 7–23× mniej FLOPs, w tym 
   przy dłuższym treningu (test głębokość × budżet po Iteracji 29)?
 ```
 
+```text
+Iteracja: 26 | Domena: LLM | Sprzęt: M1 Max MPS (src/, scripts/lr_bracket.py, scripts/run_iter26.sh)
+Oś przełomu & Mechanizm: bez nowego mechanizmu — powtórka Iteracji 18 (tablice n-gramów przy modelu 5,4× większym
+  w FLOPs, d = 240) z lr strojonym osobno dla obu stron.
+Kotwica problemu & Odrzucone ukryte założenie: że zysk tablic zmierzony przy d = 96 (0,217 bpb) przenosi się na
+  szerszy model, dla którego szerokość sama „kupuje” pojemność na krótkie konteksty.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, 2000 kroków (16,4 M tokenów), AdamW, jedno
+  wspólne lr dla wszystkich parametrów [VERIFIED, logs/a26_*_bracket.json]:
+      siatka lr (seed 0)      0,002     0,004     0,008
+      fp240                   1,9924    1,8969    2,1640    (optimum wewnątrz)
+      fp240 + tablice         1,9020    1,8832    1,8981    (optimum wewnątrz)
+      przy lr 0,004:  fp240 1,8969 / 1,9008 / 1,9078 → 1,9018;  + tablice 1,8832 / 1,8860 / 1,8852 → 1,8848
+      zysk 0,0170 bpb (okna nowe: 0,016) = 8% zysku przy d = 96; pełna separacja seedów.
+  Koszt: 1,843e7 FLOPs treningu na token w obu; model 5,8 MB → 131,7 MB (FP16); 4,0 GiB RSS + 5,5 GiB MPS.
+  Po strojeniu fp240 poprawił się z 1,9924 (lr 2e-3, Iteracja 18) do 1,9018, a wariant z tablicami z 1,902 do 1,8848.
+Artefakty Inżynieryjne & Testy (Full Dev): scripts/run_iter26.sh; bez zmian w src/.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 1bfcd14 [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H26a (każdy seed z tablicami lepszy od każdego seeda fp240): 1,8860 < 1,8969 → TAK.
+  H26b (zysk ≥ 0,10): 0,0170 → NIE; poniżej progu odrzucenia 0,05.
+  Audyt — wada testu wykryta po pomiarze: wspólne lr. Optimum pnia fp240 to 0,004 (przy 0,008 pień się degraduje:
+  2,164), a tablice przy d = 96 miały optimum przy 0,032–0,064. Przy lr 0,004 tablice uczą się 8–16× wolniej,
+  niż potrzebują; widać to w siatce: przy lr 0,008 wariant z tablicami traci tylko 0,015, a bez tablic 0,267.
+  Kryteria spełniają warunek ważności z prerejestracji (optima wewnątrz siatek), więc werdykt jest formalnie
+  ważny, ale wniosek „mechanizm działa tylko dla bardzo małych modeli” z niego NIE wynika.
+  Poza tym: fp96 + tablice + Muon (1,8186, Iteracja 24) i nawet 1 warstwa d = 96 + tablice + Muon (1,858) są lepsze
+  od fp240 + tablice (1,8848) przy 5,4× i 19× mniejszych FLOPs.
+Werdykt: ODRZUCONE  (Decyzja pętli: w testowanej postaci — wspólne lr — tablice przy d = 240 dają 0,017 bpb)
+  Powrót uzasadniony nową liczbą (rozjazd optimów lr 0,004 vs 0,032–0,064): Iteracja 32, lr pnia stałe 0,004,
+  lr tablic strojone osobno, te same kryteria i ten sam punkt odniesienia.
+Następne pytanie: ile wynosi zysk przy d = 240, gdy tablice mają własne lr? → Iteracja 32.
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
