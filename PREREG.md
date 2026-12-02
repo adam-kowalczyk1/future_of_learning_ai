@@ -756,3 +756,17 @@ Kryteria:
 - Raportowane: pełna tabela szybkość × dokładność dla 7 wariantów; zbiór wariantów niezdominowanych w (czas kroku treningu, ms na token, val bpb); pamięć modelu; mnożniki zegarowe obok mnożników FLOPs.
 
 Znane ograniczenia przed startem: wagi w pomiarze wnioskowania są losowe (szybkość nie zależy od wartości wag, ale tablice wytrenowane mogą mieć inny rozkład dostępu do pamięci — tu indeksy losowe, czyli najgorszy przypadek dla pamięci podręcznej); generacja bez pamięci podręcznej kluczy (cecha obecnego kodu, jednakowa dla wszystkich wariantów); jeden przebieg na wariant w Iteracji 42; pamięć modelu kandydata 13,5 MB (4 bity) wobec 1 MB; czas to nie energia.
+
+## Iteracja 44 — LLM — bieg na czas: zmierzony zegarem czas treningu do jakości baseline'u (enwik8, maszyna nieobciążona) (2026-12-02)
+
+Skąd: Pętla Zewnętrzna nr 7 i polecenie użytkownika (szybkość mierzona zegarem). Iteracja 41 dała 18–98× mniej FLOPs do jakości baseline'u, ale czasy pochodziły z obciążonej maszyny; Iteracja 42 zmierzyła czysty czas KROKU (baseline 50,7 ms; 1 warstwa d = 96: 31,3 ms; d = 32: 20,0 ms), nie czas całego treningu do progu.
+
+Biegi (sekwencyjnie, żaden inny mój proces nie działa; `scripts/run_iter44.sh`): baseline fp96, 4 warstwy, AdamW lr 0,016, 2000 kroków (seed 0 — pomiar czasu; jakość ma odtworzyć 2,1164); ramiona z Iteracji 41 przy tych samych ustawieniach (1 warstwa, tablice 4×2^16, Muon lr 0,04, lr AdamW 0,128, 400 kroków): d = 96, 64, 32, po 3 seedy; dodatkowo 4 warstwy + tablice + Muon (lr 0,128), 400 kroków, 3 seedy.
+Miary: (a) czas treningu = `t_train_s` (suma czasów kroków z synchronizacją MPS, bez ewaluacji); (b) czas całkowity = `wall_s` procesu (wczytanie korpusu, budowa indeksów n-gramów, trening, 5 ewaluacji).
+
+Kryteria (ramię d = 96):
+- S1: czas treningu ≤ 1/5 czasu treningu baseline'u ORAZ wszystkie 3 seedy ≤ 2,1268 i średnia ≤ 2,1225.
+- Werdykt: POTWIERDZONE, jeśli S1 (≥ 5× krótszy zmierzony trening do jakości baseline'u); ODRZUCONE, jeśli przyspieszenie < 3× albo jakość nie odtwarza Iteracji 41; inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane: to samo dla d = 64, d = 32 i 4 warstw; przyspieszenie liczone czasem CAŁKOWITYM (z budową indeksów n-gramów — kosztem, którego baseline nie ponosi); mnożnik zegarowy obok mnożnika FLOPs.
+
+Znane ograniczenia przed startem: budowa indeksów n-gramów dla całego korpusu (4 przebiegi po 100 MB w numpy) jest niezoptymalizowana i może zdominować czas całkowity; jeden seed baseline'u dla czasu; czas to nie energia; obcy proces użytkownika na maszynie poza moją kontrolą.
