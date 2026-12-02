@@ -1,4 +1,4 @@
-# Podsumowanie dla człowieka — stan na 2026-12-02 10:55
+# Podsumowanie dla człowieka — stan na 2026-12-02 14:15
 
 **W 30 sekund:** po ok. 16 h zakończonych jest 49 iteracji i dziewięć Pętli Zewnętrznych. Od 07:00 celem są też szybkość i dokładność, mierzone zegarem. W modelach językowych model z jedną warstwą, tablicami n-gramów i optymalizatorem Muon jest jednocześnie dokładniejszy i szybszy od zwykłego — w treningu i we wnioskowaniu — i ta przewaga utrzymuje się po pełnej epoce danych, choć maleje. W robotyce (tylko symulacja) jedno rozwiązanie układu równań z 5 epizodów daje regulator równy strojonemu na obiekcie, także przy 6 stawach. Oba wyniki płacą tym samym: założeniem o strukturze i (w modelach językowych) pamięcią.
 
@@ -11,7 +11,7 @@
 | 5× większy punkt odniesienia | 1,902 | 113,2 ms | 336 tys. tok./s | 4,98 ms |
 
 - **Dokładniejszy i szybszy naraz:** o 0,26 bitu/bajt lepszy, trening 1,6× szybszy na krok, wnioskowanie 3× (wsadowo) i 4,5× (token po tokenie) szybsze. Wygrywa też z 5× większym zwykłym modelem w obu wymiarach.
-- **Ten sam czas treningu (104 s):** 1,813 wobec 2,123 punktu odniesienia i 1,862 dla wersji czterowarstwowej z tablicami. Szybszy krok zamienia się w więcej kroków, czyli w dokładność.
+- **Ten sam czas treningu (dokładnie 104 s, trening zatrzymywany po czasie):** 1,774 wobec 2,110 najlepszego punktu odniesienia — 0,34 bitu/bajt przewagi. Szybszy krok i większy wsad (256) zamieniają się w 2,6× więcej przerobionych tokenów, czyli w dokładność. Strojenie wsadu punktu odniesienia niczego nie zmienia (2,113 i 2,110 dla wsadu 64 i 128).
 - **Czas do jakości punktu odniesienia:** 12,4 s zamiast 103,9 s (8,4× krócej), przy wyniku lepszym o 0,07 bitu/bajt.
 - **Cena:** pamięć. Model ma 13,5 MB zamiast 1 MB, trening potrzebuje ok. 7 GiB zamiast 2 GiB.
 - **Zegar a obliczenia:** przyspieszenie zegarowe jest kilka razy mniejsze niż rachunkowe (98× mniej obliczeń to 12,7× krótszy trening), bo krok ma stały narzut ok. 15–17 ms niezależny od rozmiaru modelu.
@@ -59,7 +59,7 @@
 3. Utożsamiałem obliczenia z energią; po doliczeniu ruchu pamięci oszczędność energii treningu w modelu analitycznym w dużej mierze znika.
 
 ## W toku
-- Iteracja 50: czy większy wsad albo mniejsze tablice dają lepszą dokładność w tym samym czasie (liczy się na wolnej maszynie, ok. 1,5 h).
+- Iteracja 53: ten sam test równego czasu przy budżecie 5,7× dłuższym (588 s): punkt odniesienia wobec modelu z jedną warstwą i z czterema warstwami z tablicami (ok. 2,5 h na wolnej maszynie).
 
 ## Ograniczenia całości
 - Robotyka: wyłącznie symulacja; nic nie było uruchamiane na fizycznym robocie.
