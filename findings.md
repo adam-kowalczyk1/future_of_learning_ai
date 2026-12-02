@@ -1677,6 +1677,53 @@ Następne pytanie: harmonogram lr (rozgrzewka + kosinus) dla uczenia polityki �
   dorównuje 3000 bez niego? (niski koszt, CPU)
 ```
 
+```text
+Iteracja: 47 | Domena: Robotyka (wyłącznie symulacja MuJoCo, SO-ARM100, 6 stawów, sterowanie momentem) | Sprzęt: M1 Max CPU
+  (src/learning/sysid6.py, scripts/arm6_sysid.py)
+Oś przełomu & Mechanizm: dane i szybkość przy 6 stawach — zamiast sieci-modelu świata (50 epizodów) identyfikacja
+  strukturalna: znana kinematyka i kształt brył (CAD), 24 nieznane parametry (skale mas 6 członów; bezwładność wirnika,
+  tłumienie i tarcie suche 6 stawów) z jednego układu najmniejszych kwadratów + opóźnienie z reszty; kolumny mas
+  z dynamiki odwrotnej MuJoCo; okna przy ogranicznikach stawów pominięte; PD strojony siatką w zidentyfikowanym modelu
+  + kompensacja grawitacji z tego modelu.
+Kotwica problemu & Odrzucone ukryte założenie: że wynik Iteracji 33–38 jest własnością zabawkowego ramienia 2-stawowego.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): 30 zadań testowych, seedy 70–74
+  [VERIFIED, logs/iter47_sysid6_A.json, logs/iter47_sysid6_B.json; wiersze „sieć” z Iteracji 25]:
+                                                       OBIEKT A (nominalny)        OBIEKT B (końcówka × 2,5 masy, środek masy +3 cm)
+      identyfikacja, 5 epizodów → PD + kompensacja     0,1067 (5 × 0,1067)         0,1135 (0,1117–0,1149)
+      identyfikacja, 10 epizodów                       0,1067 (5 × 0,1067)         0,1137 (0,1129–0,1150)
+      PD + prawdziwa grawitacja, siatka NA OBIEKCIE    0,1067                      0,1092
+      PD bez kompensacji, siatka na obiekcie           0,1155                      0,1246
+      polityka z sieci-modelu świata, 50 epizodów      0,1137                      (nie liczone)
+      PD + kompensacja z nauczonej sieci, 50 epizodów  0,1132                      (nie liczone)
+  Obiekt A: zidentyfikowane opóźnienie 5 (prawdziwe 5), wirniki 0,100–0,101 (prawdziwe 0,1), tarcie 0,095–0,107 (0,1);
+  błąd kompensacji 0,0001–0,0006 znormalizowanego momentu (sieć: 0,022–0,028). Skale mas pojedynczych członów są słabo
+  określone (0,4–1,5 przy prawdziwej 1,0), ale ich kombinacja dająca moment grawitacji — bardzo dokładnie.
+  Obiekt B: błąd kompensacji 0,021–0,028; skale mas wychodzą niefizyczne (ujemne, obcinane przy budowie modelu).
+  Koszt: identyfikacja 0,06–0,14 s; strojenie siatką w zidentyfikowanym modelu 2,4–3,8 s; cały bieg 39 s na obiekt.
+  Czas do regulatora: 15 s pracy obiektu (5 epizodów) + ~3 s liczenia, wobec 150 s + ~600 s w ścieżce z siecią.
+  Koszt na krok sterowania: PD + stały wektor (~18 działań) wobec 29 440 MAC polityki.
+Artefakty Inżynieryjne & Testy (Full Dev): src/learning/sysid6.py (cad_models, identify6, WithFF), tests/test_sysid6.py
+  (opóźnienie, wirniki, kompensacja, zidentyfikowany model jako symulator); zapis wyniku po każdym biegu.
+  Przebieg prac: pierwsza wersja zaniżała wirniki o 30–45% — diagnoza pomiarem: w 25% kroków eksploracji któryś staw
+  uderza w ogranicznik (reszta prawdziwego modelu 12–31 N·m wobec 0,02 N·m poza ogranicznikami) → filtr okien; nieobser-
+  wowalna skala masy członu obrotowego → słaba kara grzbietowa. Obie poprawki przed prerejestracją, na innym seedzie.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie ddd8154 [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  I1 (obiekt A, k = 10: J ≤ 1,05 · 0,1067 = 0,1120): 0,1067 → TAK (równo z odniesieniem).
+  I2 (obiekt B, k = 10: J ≤ 1,05 · 0,1092 = 0,1147): 0,1137 → TAK, na styk (4,1% ponad odniesienie; jeden seed 0,1150).
+  Audyt: (1) obiekt A leży w założonej klasie modeli — wynik „równo z odniesieniem” jest tu spodziewany; (2) na obiekcie B
+  metoda nadal poprawia PD bez kompensacji o 8,7%, ale błąd kompensacji rośnie do poziomu sieci, a parametry tracą sens
+  fizyczny — przy silniejszym naruszeniu struktury próg by nie przeszedł; (3) na obiekcie B nie ma porównania z siecią;
+  (4) filtr ograniczników i kara grzbietowa to decyzje podjęte po obejrzeniu danych diagnostycznych (inny seed
+  i ustawienia niż w teście); (5) polityka neuronowa w zidentyfikowanym symulatorze nie była tu uczona; (6) tylko
+  symulacja, sterowanie momentem, kolizje wyłączone.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP — oś identyfikacji strukturalnej potwierdzona na 2 i 6 stawach)
+  Przy 6 stawach 5 epizodów i ~3 s liczenia dają regulator równy strojonemu na obiekcie (0,1067) i o 6% lepszy
+  od obu wariantów z siecią uczoną z 50 epizodów; przy błędnej strukturze modelu wynik pogarsza się o 4%.
+Następne pytanie: kompensacja wprost z regresji (bez obcinania do parametrów fizycznych) albo mała sieć ucząca się
+  reszty — czy odzyskuje stratę na obiekcie B?
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
