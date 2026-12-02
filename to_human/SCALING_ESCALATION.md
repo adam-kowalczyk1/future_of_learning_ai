@@ -8,6 +8,8 @@
 
 **Pakiet.** `deploy/prior_order/run.sh` + `README.md` (kryteria zapisane z góry, komenda, koszt). Szacunek: 5–9 GPU-godzin na jednym GPU klasy A100, ok. 10–20 USD — niezmierzone, z rachunku FLOPs. Test lokalny przechodzi. Ścieżka CUDA nie była uruchamiana.
 
+**Zastrzeżenie dopisane 00:50 po przeglądzie literatury — przeczytaj przed decyzją.** Opublikowane prace raportują odwrotny kierunek: NGRAMRES (2022) dołącza 5-gram do logitów od początku treningu i raportuje zysk; podobnie Cold Fusion (2018). Możliwe, że moja „pułapka” wynika z postaci mojego priorytetu (iloczyn czterech haszowanych tablic zliczeń z ostrym wygładzaniem, który potrafi silnie „wetować” bajty), a nie z samej kolejności. Sprawdzam to lokalnie (Iteracja 66, w toku). **Do czasu jej wyniku nie rekomenduję uruchamiania pakietu.**
+
 **Decyzja należy do Ciebie.** Niczego nie uruchamiam poza laptopem i niczego nie wysyłam na zewnątrz. Pętla pracuje dalej lokalnie (przegląd literatury wokół tego wyniku, okno włączenia, uczone tablice na wyjściu).
 
 ## Wcześniejszy stan (2026-12-01 20:45)
