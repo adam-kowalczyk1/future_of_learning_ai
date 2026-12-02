@@ -11,12 +11,14 @@ Zasady wyrównane z kompresorami: model przewiduje każdy bajt, znając cały wc
 | zpaq, metoda najmocniejsza | 1,437 | 274 s | 1 rdzeń CPU |
 | **Jedna warstwa + tablice + pamięć rosnąca** | **1,476** | 104 s treningu + 8 s sortowania | GPU + CPU |
 | Sam czytnik pamięci, bez tablic (0,35 MB uczonych parametrów) | 1,511 | jak wyżej | GPU + CPU |
+| zpaq, metoda pośrednia | 1,539 | 93 s | 1 rdzeń CPU |
 | PPMd po strojeniu | 1,562 | ok. 26 s | 1 rdzeń CPU |
 | Ten sam model z pamięcią zamrożoną po treningu | 1,625 | — | — |
 
 - **Samo dopisywanie przeczytanego tekstu do pamięci daje 0,15 bita/bajt** — bez gradientu, bez zmiany wag.
 - **Audyt przeszedł:** w ocenie ścisłej cechy modelu są identyczne jak po ucięciu całej przyszłości; kontrola z podmienionymi sąsiadami daje 1,79; PPMd nie dał się poprawić strojeniem.
-- **Czego ten wynik nie znaczy:** model nie bije najlepszej klasyki (zpaq jest lepszy o 0,04), a przy czasie PPMd (ok. 26 s) przegrywa (po 15 s treningu: 1,66). Sprzęt jest różny, więc czasy nie są wprost porównywalne.
+- **Położenie względem klasyki:** przy zbliżonym czasie (ok. 100 s) model jest lepszy od zpaq w metodzie pośredniej o 0,064; wśród zmierzonych punktów leży na granicy jakość–czas.
+- **Czego ten wynik nie znaczy:** model nie bije najlepszej klasyki (zpaq w najmocniejszej metodzie jest lepszy o 0,04), a przy czasie PPMd (ok. 26 s) przegrywa (po 15 s treningu: 1,66). Sprzęt jest różny, więc czasy nie są wprost porównywalne; innych kompresorów (paq8, cmix) nie mierzyłem.
 
 ## Korekta z Iteracji 54: klasyka bije moje modele językowe w metryce okien
 

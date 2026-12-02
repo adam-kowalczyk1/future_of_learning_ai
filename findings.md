@@ -2075,6 +2075,7 @@ Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, ARENA ST
       PPMd wariant I: rząd 8 → 1,6216; 12 → 1,5691; 16 → 1,5618 (rzędy 24 i 32 dają to samo: wariant ma maksimum 16); ok. 26 s
       PPMd wariant H: rząd 16 → 1,5666; 32 → 1,6721
       zpaq 7.15, metoda 5, jeden blok (-m58): 1,4372; 274 s
+      zpaq 7.15, metoda 4, jeden blok (-m48): 1,5394; 93 s (zmierzone po werdykcie, 17:46)
       xz -9e: 1,8451; ok. 65 s
   Koszt modelu: sortowanie + tablica LCP 8,4 s (1 rdzeń) + 103,9 s treningu (GPU) ≈ 112 s; magazyn 9 B na bajt korpusu (0,9 GB);
   pamięć pracy 5,5 GiB RSS + 5,6 GiB MPS (ocena ścisła chwilowo 15,7 GiB MPS); uczone parametry: D 0,35 MB, DT 50,7 MB (16 bitów).
@@ -2096,6 +2097,9 @@ Test Zabójczy (Killer Test) & Audyt Red-Team:
   Audyt 2 (kontrola negatywna): z sąsiadami innej pozycji 1,793 — gorzej niż przepis bez czytnika (1,695).
   Audyt 3 (strojenie klasyki): PPMd nie daje się poprawić ponad 1,5618; zpaq metoda 5 daje 1,4372 — LEPIEJ od modelu o 0,039,
   przy 2,4× dłuższym czasie i bez karty graficznej.
+  Położenie względem klasyki (dopisane 17:46): przy zbliżonym czasie (93 s zpaq metoda 4 wobec ok. 112 s modelu) model jest
+  lepszy o 0,064; wśród zmierzonych punktów (PPMd 26 s → 1,562; zpaq-4 93 s → 1,539; model 112 s → 1,476; zpaq-5 274 s → 1,437)
+  leży na granicy jakość–czas, z zastrzeżeniem różnego sprzętu i tego, że nie mierzyłem innych kompresorów (paq8, cmix, lpaq).
   Audyt 4 (zasady): PPMd i zpaq liczone po wszystkich bajtach walidacji z pełnym kontekstem; model po próbce pozycji z kontekstem
   pnia 64–127 bajtów i dopasowaniami do 21 bajtów. Sprzęt różny (GPU wobec jednego rdzenia) — czasy nie są wprost porównywalne.
 Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP; H55b POTWIERDZONE osobno)
