@@ -1127,3 +1127,22 @@ Kryteria (J = średni błąd położenia na obiekcie, niżej = lepiej; średnia 
 Moje przewidywanie zapisane z góry: ODRZUCONE — w sterowaniu kompensacja usuwa stały błąd, którego polityka i tak musiałaby się nauczyć; nie ma odpowiednika „łatwych tokenów”, z których sieć buduje cechy.
 
 Znane ograniczenia przed startem: jedno ramię, jedno okno włączania, bez strojenia lr polityki; wyłącznie symulacja.
+
+## Iteracja 62 — LLM / dynamika uczenia — czy efekt kolejności z Iteracji 59 jest trwały, czy przejściowy? Trening 3× dłuższy (enwik8, metryka okien) (2026-12-02, cel v4, tor A z Pętli Zewnętrznej nr 13)
+
+Skąd: Iteracja 59 — priorytet zliczeń włączony w krokach 600–1000 daje 1,9674 wobec 2,0482 przy włączeniu od kroku 0 (2000 kroków). Dwa możliwe odczytania: (a) wariant „od początku” utyka trwale w gorszym rozwiązaniu; (b) jest tylko wolniejszy i przy dłuższym treningu dogania. Od tego zależy, czy zasada ma znaczenie poza krótkimi budżetami.
+
+Bramka nowości: jak w Iteracji 59 (`CZĘŚCIOWO ZNANE`); to test skalowania własnego wyniku.
+
+Biegi (`scripts/run_iter62.sh`; 4 warstwy d = 96, AdamW, wsad 64, 6000 kroków = 49 M tokenów, równa liczba kroków; ocena co 2000 kroków; na przemian):
+- P0: priorytet od kroku 0; lr 0,004 i 0,008 na seedzie 0, potem seedy 1–2 przy lepszym;
+- PA: priorytet włączany w krokach 600–1000; lr 0,008 i 0,004 na seedzie 0, potem seedy 1–2 przy lepszym;
+- PAp: okno proporcjonalne 1800–3000, lr jak najlepsze PA, 1 seed — informacyjnie.
+
+Kryteria (val bpb po 6000 krokach, średnia z 3 seedów):
+- H62 (efekt trwały): P0 − PA ≥ 0,04 i pełna separacja seedów → POTWIERDZONE; P0 − PA < 0,015 → ODRZUCONE (efekt przejściowy); inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane: różnica po 2000, 4000 i 6000 krokach w tych samych biegach; wynik „samego pnia”.
+
+Moje przewidywanie zapisane z góry: efekt maleje, ale nie znika — NIEROZSTRZYGNIĘTE albo POTWIERDZONE blisko progu (P0 − PA w okolicy 0,03–0,05).
+
+Znane ograniczenia przed startem: lr sprawdzane tylko na dwóch wartościach na ramię; jeden rozmiar modelu (szerszy model osobno, jeśli efekt się utrzyma); biegi po 6–10 min.
