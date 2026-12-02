@@ -2179,6 +2179,48 @@ Werdykt: NIEROZSTRZYGNIĘTE  (Decyzja pętli: CAUTION — linia „pamięć poso
 Następne pytanie: robotyka pod bramką nowości — adaptacja w trakcie pracy, gdy fizyka robota się zmienia (hipoteza z bazy Alien).
 ```
 
+```text
+Iteracja: 58 | Domena: LLM / energia (cel v4; bramka nowości: CZĘŚCIOWO ZNANE; hipoteza z bazy Alien def3488f45a89eab) | Sprzęt: M1 Max MPS; maszyna chwilami obciążona innymi procesami
+  (src/learning/bop.py, tryby wq = bin / binste w src/models/lm.py; scripts/run_iter58.sh → logs/b58_*)
+Oś przełomu & Mechanizm: wagi jednobitowe BEZ ukrytej kopii pełnej precyzji — stan to bit i średnia krocząca gradientu;
+  bit przerzucany, gdy gradient konsekwentnie pcha przeciw jego znakowi (Bop). Nowy element: jedno dodatkowe przejście gradientu
+  w sieci z przerzuconymi kandydatami daje poprawkę krzywizną a_i = d_i·m_i + ½·d_i·(g'_i − g_i); zostają przerzucenia z a_i < 0.
+Kotwica problemu & Odrzucone ukryte założenie: że sieć jednobitową trzeba trenować przez ukryte wagi pełnej precyzji
+  (96 bitów stanu optymalizatora na wagę), co niweczy oszczędność pamięci i ruchu bajtów w treningu.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, metryka okien 128, 4 warstwy d = 96, wsad 64, 103,9 s treningu [VERIFIED]:
+                                                    val bpb (seedy 0/1/2)       średnia   kroki          ms/krok    strojenie (seed 0)
+      FP: pełna precyzja (1 seed)                   2,1291                      —         2008           52         —
+      STE: bity przez wagi ukryte + AdamW           2,7695 / 2,8557 / 2,8369    2,8207    1152/957/896   90–116     lr 0,004 → 2,865; 0,008 → 2,770; 0,016 → 2,969
+      BOP: przerzucanie bez wag ukrytych            3,5297 / 3,5583 / 3,6164    3,5681    802/824/711    126–146    frac 0,003 → 3,617; 0,006 → 3,530; 0,012 → 3,565
+      BOPC: z poprawką krzywizną                    3,5449 / 3,4976 / 3,4454    3,4960    386/413/520    200–269    frac 0,006 → 3,545; 0,012 → 3,556 (dół siatki niedomknięty)
+  Przerzucenia na krok: BOP 0,20% bitów; BOPC 0,08% (filtr cofa ok. 60% kandydatów).
+  Diagnostyka mechanizmu (BOPC, 3 seedy): rzeczywista zmiana straty po przerzuceniu WSZYSTKICH kandydatów jest dodatnia
+  (+0,026 do +0,051), a oba modele przewidują spadek (liniowy −0,23 do −0,31; kwadratowy −0,07 do −0,09). Korelacja z rzeczywistością:
+  liniowa −0,37 / −0,67 / −0,68; kwadratowa −0,12 / −0,40 / −0,40. W pilocie 20 s było odwrotnie (kwadratowa +0,41 do +0,47).
+  Stan optymalizatora na wagę jednobitową: STE 96 bitów (waga ukryta + dwa momenty) wobec 32 bitów średniej gradientu w BOP/BOPC;
+  ruch pamięci optymalizatora ok. 3× mniejszy [INFERRED z modelu analitycznego — przy jakości gorszej o 0,68 bpb nic z tego nie wynika].
+Artefakty Inżynieryjne & Testy (Full Dev): BitFlip (ułamek przerzuceń zamiast progu bezwzględnego — bezskalowo; tryb z domknięciem
+  liczącym gradient w sieci z przerzuconymi kandydatami), QLinear bin / binste, --opt bop | bopc, --flip_frac; 3 nowe testy
+  (m.in. zadanie, w którym przerzucenie wszystkich bitów naraz szkodzi, a filtr to wykrywa); 73 testy szybkie.
+Dowód / Literatura / Kod [etykiety]: prerejestracja b02742c [VERIFIED]. Sąsiedzi [REPORTED]: Bop (2019), Bop2ndOrder,
+  Error Diffusion Replaces Latent Weights (arXiv 2610.34566 — binarne modele językowe na kilku bitach stanu; nie czytałem pełnego tekstu).
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H58a (BOPC ≤ BOP − 0,02 z pełną separacją; odrzucenie przy przewadze < 0,005): przewaga średnich 0,072, ale separacji brak
+  (BOPC seed 0: 3,5449 > BOP seed 0: 3,5297) → NIEROZSTRZYGNIĘTE.
+  H58b (najlepszy wariant bez wag ukrytych ≤ STE + 0,05; odrzucenie przy > STE + 0,15): 3,4960 wobec 2,8207 → ODRZUCONE (0,68 gorzej).
+  D1 (korelacja kwadratowa − liniowa ≥ 0,10): różnica 0,26–0,29, czyli warunek liczbowo spełniony — ale obie korelacje są UJEMNE,
+  więc żaden z modeli nie przewiduje nawet znaku zmiany straty. Mechanizmu nie uznaję za potwierdzony.
+  Audyt: (1) czas kroku tego samego ramienia waha się do 35% (BOPC: 200–269 ms) — maszyna była obciążona; najlepszy seed BOPC to ten
+  z największą liczbą kroków; (2) wersja uproszczona względem hipotezy (bez adaptacyjnej kary na liczbę przerzuceń, γ nie strojone);
+  (3) siatka BOPC niedomknięta od dołu; (4) nawet wagi jednobitowe z ukrytą kopią są tu o 0,69 bpb gorsze od pełnej precyzji —
+  przy 104 s i 0,44 M wag sieć jednobitowa jest po prostu za słaba, niezależnie od optymalizatora.
+Werdykt: NIEROZSTRZYGNIĘTE  (Decyzja pętli: ABANDON w tej skali; H58b ODRZUCONE)
+  Poprawka krzywizną poprawia zwykłe przerzucanie bitów o 0,07 bpb mimo połowy kroków, ale trening bez wag ukrytych zostaje
+  0,68 bpb za wagami ukrytymi, a te 0,69 za pełną precyzją. Diagnostyka pokazuje, że kandydaci do przerzucenia są źle wybierani:
+  ich łączne przerzucenie średnio PODNOSI stratę na tym samym wsadzie.
+Następne pytanie: robotyka pod bramką nowości (trzy nieprzeczytane propozycje z bazy) albo hipoteza o rusztowaniu z łatwych tokenów.
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

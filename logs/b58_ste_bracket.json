@@ -1,0 +1,30 @@
+{
+ "tag": "b58_ste",
+ "param": "lr",
+ "points_seed0": {
+  "0.004": 2.8652,
+  "0.008": 2.7695,
+  "0.016": 2.9689
+ },
+ "best": 0.008,
+ "bracketed": true,
+ "best_seeds": [
+  2.7695,
+  2.8557,
+  2.8369
+ ],
+ "rest": [
+  "--corpus",
+  "data/dl_enwik8/enwik8",
+  "--time_budget_s",
+  "103.9",
+  "--eval_every",
+  "100000000",
+  "--timeout_s",
+  "1800",
+  "--novel",
+  "0",
+  "--wq",
+  "binste"
+ ]
+}

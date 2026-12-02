@@ -1,0 +1,33 @@
+{
+ "tag": "b58_bopc",
+ "param": "flip_frac",
+ "points_seed0": {
+  "0.006": 3.5449,
+  "0.012": 3.5559
+ },
+ "best": 0.006,
+ "bracketed": false,
+ "best_seeds": [
+  3.5449,
+  3.4976,
+  3.4454
+ ],
+ "rest": [
+  "--corpus",
+  "data/dl_enwik8/enwik8",
+  "--time_budget_s",
+  "103.9",
+  "--eval_every",
+  "100000000",
+  "--timeout_s",
+  "1800",
+  "--novel",
+  "0",
+  "--lr",
+  "0.008",
+  "--wq",
+  "bin",
+  "--opt",
+  "bopc"
+ ]
+}

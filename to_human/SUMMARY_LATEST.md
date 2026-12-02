@@ -1,4 +1,4 @@
-# Podsumowanie dla człowieka — stan na 2026-12-02 18:55
+# Podsumowanie dla człowieka — stan na 2026-12-02 19:45
 
 **W 30 sekund:** o 15:10 kurs został zmieniony na szukanie rzeczy, których nikt jeszcze nie zrobił. Od tego czasu: (1) mój kolejny pomysł okazał się opublikowany (COUNT, X 2026); (2) klasyczny kompresor PPMd okazał się dokładniejszy i wielokrotnie szybszy od wszystkich moich modeli językowych z ostatnich 50 iteracji; (3) pierwsza nowa hipoteza („uczenie przez sortowanie”) dała remis z dotychczasowym przepisem; (4) jej rozwinięcie — pamięć, która rośnie w trakcie czytania, bez żadnego kroku uczenia — bije strojony PPMd (1,476 wobec 1,562), ale przegrywa z mocniejszym kompresorem zpaq (1,437). To solidny wynik, nie przełom: podobne rzeczy kompresory z mieszaniem kontekstów robią od lat. Wyniki robotyki (symulacja) bez zmian.
 
@@ -30,6 +30,21 @@ Zasady wyrównane z kompresorami: model przewiduje każdy bajt, znając cały wc
 - **Przeniesienie:** bez treningu na nowym korpusie model traci 0,27. Na kodzie sama pamięć rosnąca w trakcie czytania daje aż 0,46.
 - **Klasy:** efekt jest prawdziwy (klasy losowe szkodzą, wyliczone pomagają), ale mały — 0,3–0,7% — i kosztuje 45% dłuższy krok. Pierwszy przebieg tego testu unieważniłem: moja diagnostyka zajęła 27 GiB pamięci karty i spowolniła kolejne biegi.
 - **Decyzja:** linia „pamięć posortowana” jest zaparkowana. Dała jeden potwierdzony wynik (Iteracja 55) i jasne granice; dalsze zyski to inżynieria kompresji, a nie rzeczy nowe.
+
+## Iteracja 58 — wagi jednobitowe bez ukrytej kopii (oś energii): nierozstrzygnięta, w tej skali porzucona
+
+Nietestowana hipoteza z bazy: trenować wagi jednobitowe, trzymając na wagę tylko bit i średnią gradientu, a szkodliwe przerzucenia bitów wykrywać jednym dodatkowym przejściem gradientu.
+
+| Wariant (104 s, okna 128 bajtów) | Bity na bajt |
+|---|---|
+| Pełna precyzja | 2,129 |
+| Wagi jednobitowe z ukrytą kopią | 2,821 |
+| Przerzucanie bitów bez ukrytej kopii, z poprawką | 3,496 |
+| Przerzucanie bitów bez ukrytej kopii, zwykłe | 3,568 |
+
+- Poprawka pomaga zwykłemu przerzucaniu o 0,07 mimo połowy kroków, ale bez pełnego rozdzielenia seedów.
+- Trening bez ukrytej kopii zostaje 0,68 za wariantem z kopią — odrzucone. Diagnostyka: wytypowane przerzucenia średnio podnoszą stratę, czyli wybór kandydatów jest zły.
+- Oszczędność pamięci optymalizatora (ok. 3×) przy takiej jakości nic nie daje.
 
 ## Korekta z Iteracji 54: klasyka bije moje modele językowe w metryce okien
 
@@ -104,4 +119,4 @@ Przy dokładnie równym czasie treningu 588 s: punkt odniesienia 1,848; jedna wa
 
 ## Gdzie co jest
 
-`findings.md` (wpisy iteracji; syntezy 1e–1l; literatura w 2.6), `results.tsv`, `DEAD_ENDS.md`, `IDEAS_QUEUE.md`, `PREREG.md`, `PROTOCOL.md` (cele v3 i v4), `logs/classic_baseline.json`, `logs/classic_sweep.json`, `logs/classic_zpaq.txt`, `src/`, `tests/` (70 szybkich + 2 wolne), `scripts/`.
+`findings.md` (wpisy iteracji; syntezy 1e–1l; literatura w 2.6), `results.tsv`, `DEAD_ENDS.md`, `IDEAS_QUEUE.md`, `PREREG.md`, `PROTOCOL.md` (cele v3 i v4), `logs/classic_baseline.json`, `logs/classic_sweep.json`, `logs/classic_zpaq.txt`, `src/`, `tests/` (73 szybkie + 2 wolne), `scripts/`.
