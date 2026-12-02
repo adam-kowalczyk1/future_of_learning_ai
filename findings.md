@@ -1608,6 +1608,75 @@ Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP)
 Następne pytanie: ten sam bieg na czas do wyższego progu (1,9495, baseline po 41 M tokenów) — po Iteracji 40.
 ```
 
+```text
+Iteracja: 45 | Domena: LLM (szybkość × dokładność) | Sprzęt: M1 Max MPS (scripts/lr_bracket.py, scripts/run_iter45.sh)
+Oś przełomu & Mechanizm: budżetem jest CZAS treningu, nie kroki — każdy wariant dostaje tyle kroków, ile mieści się
+  w 103,9 s czystego czasu (czas 2000 kroków baseline'u); szybszy krok zamienia się w więcej kroków, czyli w dokładność.
+Kotwica problemu & Odrzucone ukryte założenie: że przy równym czasie głębszy model z tablicami (najdokładniejszy przy
+  równych krokach) pozostaje najdokładniejszy.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, tablice 4×2^16, Muon lr 0,04, lr AdamW strojone
+  (wszystkie cztery siatki domknięte, dwie po dołożeniu niższego punktu), 3 seedy [VERIFIED, logs/q45_*_bracket.json]:
+                                    kroki   tokeny    łączne FLOPs   val bpb (seedy 0/1/2)       średnia  okna nowe
+      baseline, 4 warstwy (Iter. 21) 2000   16,4 M    5,56e13        2,1164 / 2,1268 / 2,1242    2,1225   2,200–2,210
+      4 warstwy d = 96               1330   10,9 M    3,70e13        1,8583 / 1,8634 / 1,8646    1,8621   1,941–1,947
+      1 warstwa d = 96               3300   27,0 M    2,59e13        1,8118 / 1,8080 / 1,8180    1,8126   1,891–1,902
+      1 warstwa d = 64               4150   34,0 M    1,67e13        1,8289 / 1,8261 / 1,8359    1,8303   1,911–1,921
+      1 warstwa d = 32               5050   41,4 M    7,13e12        1,9005 / 1,9016 / 1,9020    1,9014   1,984–1,986
+  Przy równym czasie: 1 warstwa d = 96 jest lepsza od baseline'u o 0,310 bpb i od 4 warstw z tablicami o 0,050 bpb.
+  Tablice 4-bitowe: +0,001 do +0,005 bpb. Szybkość wnioskowania tych wariantów: Iteracja 43 (1 warstwa d = 96:
+  3,0× szybciej wsadowo i 4,5× w generacji na CPU niż baseline).
+  Dane nie są równe: w tym samym czasie płytki model zużywa 1,65× więcej tokenów niż baseline (27,0 M vs 16,4 M).
+  Ruch pamięci optymalizatora 709 MB na krok; energia z modelu z ruchem bajtów [INFERRED]: 3300 kroków × 14,9 µJ/token
+  = 403 J wobec 51,5 J baseline'u (7,8× więcej) — model analityczny i zegar wskazują tu w przeciwne strony.
+Artefakty Inżynieryjne & Testy (Full Dev): scripts/run_iter45.sh; domknięcia siatek osobnymi wywołaniami lr_bracket.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 32fa382 [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  A1 (najlepsze ramię 1-warstwowe: każdy seed lepszy od każdego seeda 4 warstw): 1,8180 < 1,8583 → TAK.
+  A2 (przewaga nad baseline'em ≥ 0,25 bpb): 0,310 → TAK.
+  Audyt: (1) równość czasu wynika z iloczynu czystego czasu kroku i liczby kroków; biegi szły równolegle z Iteracją 40,
+  więc czas całego treningu najlepszego ramienia wymaga jeszcze weryfikacji na nieobciążonej maszynie; (2) więcej
+  tokenów w tym samym czasie to cecha szybkiego modelu, ale przy ograniczonych danych przewaga będzie mniejsza;
+  (3) budżet 104 s to krótki trening — przy dłuższym głębszy model może odzyskać przewagę (Iteracja 40 w toku);
+  (4) energia według modelu analitycznego rośnie — sprzeczność z zegarem nierozstrzygalna bez pomiaru mocy.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP — główny przepis pod cel v3)
+  W tym samym czasie treningu (104 s) model z jedną warstwą, tablicami i Muonem jest o 0,31 bpb dokładniejszy od
+  baseline'u i o 0,05 od wersji 4-warstwowej; szybkość została zamieniona na dokładność.
+Następne pytanie: weryfikacja czasu na nieobciążonej maszynie; to samo przy 5× dłuższym budżecie czasu.
+```
+
+```text
+Iteracja: 46 | Domena: Robotyka (wyłącznie symulacja, ramię 2-członowe) | Sprzęt: M1 Max CPU (scripts/run_iter46.sh)
+Oś przełomu & Mechanizm: szybkość — czas do gotowego regulatora = czas pracy obiektu (5 epizodów = 15 s) + czas liczenia;
+  jakość w funkcji liczby kroków uczenia polityki w zidentyfikowanym symulatorze (300 / 1000 / 3000) oraz ścieżka
+  bez sieci (identyfikacja LS + PD strojony siatką w zidentyfikowanym modelu + kompensacja).
+Kotwica problemu & Odrzucone ukryte założenie: że 3000 kroków uczenia polityki (8–16 min) jest potrzebne.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): seedy 60–62, 30 zadań testowych
+  [VERIFIED, logs/iter46_*.json; ostatni wiersz z Iteracji 2b i 9]:
+      droga do regulatora                       czas liczenia      OBIEKT NOMINALNY (J; błąd końcowy)   SERWO (J; błąd końcowy)
+      identyfikacja + PD + kompensacja          0,015 s + 3,5 s    0,1072; 0,0003                       0,1200; 0,013
+      polityka, 300 kroków                      54–68 s            0,1102; 0,007–0,010                  0,1176; 0,011–0,016
+      polityka, 1000 kroków                     187–246 s          0,1038; 0,003–0,004                  0,1109; 0,007–0,008
+      polityka, 3000 kroków                     553–632 s          0,1021; 0,002                        0,1088; 0,005
+      sieć-model świata + polityka, 50 epizodów 258–391 s (+150 s pracy obiektu)  ~0,1020                0,1123
+  1000 wobec 3000 kroków: +1,7% (nominalny) i +1,9% (serwo). 300 kroków: na obiekcie nominalnym gorzej niż PD
+  z tej samej identyfikacji (0,1102 vs 0,1072), na serwie lepiej (0,1176 vs 0,1200).
+  Czas całkowity do regulatora (obiekt + liczenie): PD ~19 s; polityka 1000 kroków ~3,5–4,5 min; polityka 3000 kroków
+  ~9,5–11 min; ścieżka z siecią-modelem ~7–9 min.
+Artefakty Inżynieryjne & Testy (Full Dev): pomiar czasu strojenia siatką w scripts/arm_sysid.py; scripts/run_iter46.sh.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 32fa382 [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  R46 (1000 kroków nie gorzej niż o 1% od 3000 na obu obiektach): +1,7% i +1,9% → NIE; poniżej progu odrzucenia 3%.
+  Audyt: (1) czasy na CPU przy działających w tle zadaniach GPU — orientacyjne; (2) uczenie polityki ma stałe lr
+  i brak harmonogramu — krótszy bieg nie jest „dostrojonym krótkim biegiem”, więc 1000 kroków może być niedoszacowane;
+  (3) 3 seedy; (4) tylko 2 stawy, tylko symulacja.
+Werdykt: NIEROZSTRZYGNIĘTE  (Decyzja pętli: KEEP jako tabela kompromisu szybkość–dokładność)
+  Nie ma darmowego skrótu: 3× krótsze liczenie kosztuje ~2% jakości. Najszybsza droga (19 s) daje regulator o 5%
+  (nominalny) i 10% (serwo) gorszy od najlepszej polityki; na serwie polityka po 1000 kroków (~4 min łącznie) jest już
+  lepsza niż polityka z sieci-modelu świata po 50 epizodach.
+Następne pytanie: harmonogram lr (rozgrzewka + kosinus) dla uczenia polityki — czy 1000 kroków z harmonogramem
+  dorównuje 3000 bez niego? (niski koszt, CPU)
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

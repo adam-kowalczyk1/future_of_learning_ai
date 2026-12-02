@@ -1,0 +1,4 @@
+q45_L1d96_lr0.016_s0: val_bpb 1.8242
+q45_L1d96_lr0.032_s1: val_bpb 1.808
+q45_L1d96_lr0.032_s2: val_bpb 1.818
+WYNIK {"tag": "q45_L1d96", "param": "lr", "points_seed0": {"0.016": 1.8242, "0.032": 1.8118, "0.064": 1.8164}, "best": 0.032, "bracketed": true, "best_seeds": [1.8118, 1.808, 1.818], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--opt", "muon", "--muon_lr", "0.04", "--ngram_orders", "2,3,4,6", "--ng_ptq_bits", "4", "--timeout_s", "1800", "--layers", "1", "--steps", "3300", "--eval_every", "550"]}

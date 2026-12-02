@@ -1,0 +1,38 @@
+{
+ "tag": "q45_L1d32",
+ "param": "lr",
+ "points_seed0": {
+  "0.064": 1.903,
+  "0.128": 1.9005,
+  "0.256": 1.9082
+ },
+ "best": 0.128,
+ "bracketed": true,
+ "best_seeds": [
+  1.9005,
+  1.9016,
+  1.902
+ ],
+ "rest": [
+  "--corpus",
+  "data/dl_enwik8/enwik8",
+  "--opt",
+  "muon",
+  "--muon_lr",
+  "0.04",
+  "--ngram_orders",
+  "2,3,4,6",
+  "--ng_ptq_bits",
+  "4",
+  "--timeout_s",
+  "1800",
+  "--layers",
+  "1",
+  "--d",
+  "32",
+  "--steps",
+  "5050",
+  "--eval_every",
+  "1010"
+ ]
+}

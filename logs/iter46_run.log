@@ -34,3 +34,7 @@ POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 61, "epizody": 5, "J": [0.1105, 0.0066], "d
 POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 62, "epizody": 5, "J": [0.1115, 0.008], "delay": 6, "t_polityka_s": 245.3}
 ŚREDNIA polityka k=5: J 0.1109 (min 0.1105, max 0.1115)
 ODNIESIENIA (siatka na obiekcie) (0.1468, 0.0448) (0.123, 0.0169)
+POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 60, "epizody": 5, "J": [0.1088, 0.0048], "delay": 6, "t_polityka_s": 631.7}
+POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 61, "epizody": 5, "J": [0.1088, 0.005], "delay": 6, "t_polityka_s": 627.1}
+POLITYKA-W-ZIDENTYFIKOWANYM {"seed": 62, "epizody": 5, "J": [0.1087, 0.005], "delay": 6, "t_polityka_s": 587.5}
+ŚREDNIA polityka k=5: J 0.1088 (min 0.1087, max 0.1088)

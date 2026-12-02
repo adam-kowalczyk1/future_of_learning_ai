@@ -2,11 +2,12 @@
  "tag": "q45_L1d64",
  "param": "lr",
  "points_seed0": {
+  "0.032": 1.8298,
   "0.064": 1.8289,
   "0.128": 1.8363
  },
  "best": 0.064,
- "bracketed": false,
+ "bracketed": true,
  "best_seeds": [
   1.8289,
   1.8261,

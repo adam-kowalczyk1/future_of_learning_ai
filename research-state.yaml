@@ -1,6 +1,6 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: INNER
-ostatni_zapis: "2026-12-02T08:48+01:00"
+ostatni_zapis: "2026-12-02T09:16+01:00"
 iteracje_zakonczone:
   1: "NIEROZSTRZYGNIĘTE — ternary przy równych bitach: 1,7729 vs 2,0366 (równe tokeny, TAK), vs 1,6580 (równe FLOPs treningu, NIE)"
   2: "NIEROZSTRZYGNIĘTE — model świata 0,1026 vs PID-oracle 0,1391; kryterium H2a wadliwe"
@@ -16,6 +16,8 @@ iteracje_zakonczone:
   14: "POTWIERDZONE — PID strojony w modelu świata: 0,1416 vs PID-50 0,2134 i PID-oracle 0,1391; polityka neuronowa 0,1019"
   16: "POTWIERDZONE — enwik8, 5000 kroków: tablice 1,8782 vs fp96 2,1215; zysk 0,2432 = 53,9% zysku z 2000 kroków (maleje z treningiem)"
   17: "ODRZUCONE — SO-ARM100 (pierwsza adaptacja): polityka 0,1390 vs komenda wprost 0,1038; żaden PID na wierzchu serwa też nie bije odruchu"
+  46: "NIEROZSTRZYGNIĘTE — robotyka, czas do regulatora (5 epizodów): PD + kompensacja ~3,5 s liczenia → 0,1072 / 0,1200; polityka 300 / 1000 / 3000 kroków → 0,1102 / 0,1038 / 0,1021 (nominalny) i 0,1176 / 0,1109 / 0,1088 (serwo); 1000 vs 3000: +1,7% / +1,9% (próg 1%)"
+  45: "POTWIERDZONE — równy czas treningu 104 s: 1 warstwa d = 96 @ 3300 kroków 1,8126 vs 4 warstwy @ 1330: 1,8621 vs baseline 2,1225 (A1, A2); d = 64: 1,8303; d = 32: 1,9014. DO ZROBIENIA: weryfikacja czasu najlepszego ramienia na nieobciążonej maszynie."
   44: "POTWIERDZONE — bieg na czas (maszyna nieobciążona): trening do jakości baseline'u 12,4 s (1 warstwa d = 96, 400 kroków, 2,0506) vs 103,9 s (baseline 2000 kroków, 2,1138) = 8,4×; d = 64: 10,5×; d = 32: 12,7× (na styk); 4 warstwy: 3,4×; cały proces 5,1× / 6,0× / 6,7× / 2,6×"
   43: "POTWIERDZONE — szybkość × dokładność: 1 warstwa d = 96 + tablice + Muon vs baseline: bpb 1,858 vs 2,1225; krok treningu 31,3 vs 50,7 ms; wsadowo 2,14 mln vs 707 tys. tok/s; generacja CPU 0,54 vs 2,44 ms/token; oba baseline'y (d = 96, d = 240) zdominowane; koszt: pamięć 13,5 MB vs 1 MB"
   42: "POTWIERDZONE (W1) — czyste czasy kroku [ms]: baseline 50,7; tablice 65,5; Muon 66,5; Muon + tablice 77,7; wierszowo 104,5 (1,35× wolniej od gęstego); 1 warstwa d = 96: 31,3; d = 32: 20,0; 0 warstw: 17,1; fp240: 113,2"
@@ -49,11 +51,7 @@ iteracje_zakonczone:
   6: "POTWIERDZONE — tablice n-gramów 4×2^16: 1,6663 vs fp96 2,0366 przy równych FLOPs; kontrola przesuniętych indeksów 2,0539; 2^12 wierszy: 1,8025; koszt: pamięć 51,3 MB"
 petla_zewnetrzna_1: "zrobiona 20:10 (findings.md sekcja 1a): operator Problem Reformulation, kierunek DEEPEN na dwóch osiach"
 iteracje_w_toku:
-  45: "LLM, dokładność przy RÓWNYM czasie treningu (103,9 s czystego czasu): 1 warstwa d = 96 @ 3300 kroków, d = 64 @ 4150, d = 32 @ 5050, 4 warstwy @ 1330; lr strojone: bash scripts/run_iter45.sh → logs/iter45_run.log, logs/q45_*_bracket.json. Kryteria A1 (najlepsze ramię 1-warstwowe: każdy seed lepszy od każdego seeda L4), A2 (≥ 0,25 bpb nad baseline 2,1225). Po zakończeniu: zweryfikować czas najlepszego ramienia na nieobciążonej maszynie."
-  45_postep: "08:48: równy czas 104 s: L1d96 @ 3300 → 1,8118 / 1,8080 / 1,8180 (1,8126; lr 0,032 na krawędzi → 0,016 w kolejce: iter45b); L4 @ 1330 → 1,8583 / 1,8634 / 1,8646 (1,8621; siatka domknięta, lr 0,064); L1d64 @ 4150 → 1,8289 / 1,8261 / 1,8359 (1,8303; lr 0,064 na krawędzi → 0,032 w kolejce: iter45c); L1d32 @ 5050: 0,064 → 1,9030, dalej w toku. A1 i A2 wstępnie spełnione."
-  46_postep: "08:48: nominalny — PD + komp. 0,1072; polityka 300 / 1000 / 3000 kroków: 0,1102 / 0,1038 / 0,1021 (~55 / 190 / 570 s). Serwo — PD + komp. 0,1200; 300: 0,1176 (~68 s); 1000: 0,1109 (~245 s); 3000 w toku. 1000 vs 3000 na nominalnym: +1,7% (próg 1% niespełniony, < 3%)."
   40_postep: "08:48: baseline 11 600 kroków, siatka domknięta (0,004 → 1,9168; 0,008; 0,016 → 1,8657): 1,8540 / 1,8462 / 1,8390 (średnia 1,8464). Ramię C (4 warstwy + tablice + Muon) w toku od lr 0,032."
-  46: "Robotyka (sym.), czas do regulatora: polityka po 300 / 1000 / 3000 krokach z 5 epizodów (seedy 60–62) + ścieżka identyfikacja + PD, oba obiekty: bash scripts/run_iter46.sh → logs/iter46_run.log, logs/iter46_*.json. Kryterium R46: 1000 kroków ≤ 1% gorzej niż 3000 na obu obiektach; ODRZUCONE przy > 3%."
   40: "LLM, pełna epoka enwik8 (11 600 kroków): baseline / 4 warstwy + tablice + Muon / 1 warstwa + tablice + Muon: URUCHOMIONA 07:12 (flaga logs/GO_iter40 utworzona) → logs/iter40_run.log, logs/ep40_*_bracket.json; ~3 h. Kryteria E1 (separacja), E2 (zysk ≥ 0,10)."
 petla_zewnetrzna_8: "zrobiona 07:50 (findings.md sekcja 1i): cel v3; wąskie gardło szybkości = stały narzut kroku ~15–17 ms, nie pień; operator Constraint Manipulation — budżetem jest CZAS; kierunek: Iteracje 45 (dokładność przy równym czasie) i 46 (robotyka: czas do regulatora)"
 petla_zewnetrzna_7: "zrobiona 06:30 (findings.md sekcja 1h): zysk tablic = skrót, maleje z tokenami, szerokością i budżetem; każda miara kosztu daje inną liczbę; operator Problem Reformulation — cel = ZMIERZONY czas ścienny do progu jakości (bieg na czas); kierunek DEEPEN + domknięcie robotyki"
@@ -67,7 +65,7 @@ legacy: "stary kod przeniesiony do legacy/ (21:05); PREREG.md jest w katalogu g�
 nastepny_krok: "Zapisać werdykty 40 (pełna epoka, ~10:30), 45 (~09:30), 46 (~08:50). Cel v3: szybkość (zegar) i dokładność. Po 40: bieg na czas do progu 1,9495; weryfikacja czasu najlepszego ramienia 45 na nieobciążonej maszynie. Dalej: narzut kroku (większy wsad, mniej tablic), jeśli 45 pokaże, że czas nadal ogranicza."
 najlepszy_wynik: "PO AUDYTACH. LLM (enwik8, fp96, 2000 kroków, lr strojone osobno): baseline AdamW 2,1225; tablice 1,9059; Muon 2,0222; Muon + tablice 1,8186 (zysk 0,304, addytywny w 96%). Robotyka (symulacja): polityka z modelu świata z 50 epizodów J ≈ 0,102 — o 22% lepsza od najlepszego PID (0,131), remis z PD + kompensacją z prawdziwego modelu (0,104); PD + kompensacja z nauczonego modelu 0,108."
 odrzucone_z_rzedu: 0  # 37 potwierdzone
-iteracje_od_petli_zewnetrznej: 0
+iteracje_od_petli_zewnetrznej: 2
 literatura: "raport gotowy i wysłany: reports/Oszczędny trening modeli od zera.md; notatki w research_notes/"
 zasady_lokalne:
   - "CEL v3 (użytkownik, 2026-12-02 07:00: „szybkość i dokładność też mają być naszymi atutami”): szukać przepisów jednocześnie SZYBSZYCH (czas zmierzony zegarem na nieobciążonej maszynie: trening i wnioskowanie) i DOKŁADNIEJSZYCH od dostrojonego punktu odniesienia; raportować oba wymiary w każdym wpisie (PROTOCOL.md, Aktualizacja v3)"
