@@ -1,6 +1,6 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: INNER
-ostatni_zapis: "2026-12-02T04:51+01:00"
+ostatni_zapis: "2026-12-02T04:52+01:00"
 iteracje_zakonczone:
   1: "NIEROZSTRZYGNIĘTE — ternary przy równych bitach: 1,7729 vs 2,0366 (równe tokeny, TAK), vs 1,6580 (równe FLOPs treningu, NIE)"
   2: "NIEROZSTRZYGNIĘTE — model świata 0,1026 vs PID-oracle 0,1391; kryterium H2a wadliwe"
@@ -44,6 +44,7 @@ iteracje_w_toku:
   32: "LLM, tablice przy d = 240 z rozdzielonym lr (pień 0,004 stałe, lr tablic strojone: lr_bracket --fixed_trunk_lr): bash scripts/run_iter32.sh → logs/iter32_run.log, logs/h32_fp240_ng16_bracket.json; uruchamiane po pojawieniu się logs/k31_L4both_bracket.json. Kryteria jak w 26 (separacja od 1,8969; zysk ≥ 0,10)."
   31b: "K4 (4 warstwy + zliczenia, późna fuzja) — siatka DOMKNIĘTA: 0,002 → 2,0586; 0,004 → 2,0465 / 2,0489 / 2,0497 (średnia 2,0484); 0,008 → 2,0467; 0,016 → 2,0705 → powyżej progu odrzucenia 2,0142 (werdykt ODRZUCONE do zapisania po zakończeniu ramienia KB). K0: 2,1777 / 2,1796 / 2,1818. KB (zliczenia + tablice uczone) w toku: lr 0,016 → 1,9104."
   37: "LLM, kernel: optymalizator wierszowy LazyRowAdam (src/kernels/sparse_rows.py, --table_opt rows, --table_lr_mult): bash scripts/run_iter37.sh → logs/iter37_run.log, logs/e37_rows_bracket.json. Kryteria K1 (średnia ≤ 1,8286, każdy seed ≤ 1,8311), K2 (ruch bajtów ≤ 141 MB/krok); ODRZUCONE przy średniej > 1,8486."
+  37_uwaga_czas: "ZMIERZONE przy obciążonej maszynie (mikrobenchmark, 4 tablice 65 537 × 96, MPS): krok LazyRowAdam 53–110 ms wobec 12,4 ms gęstego AdamW — mniej bajtów, ale 4–9× WOLNIEJ (unique + indeksowany odczyt/zapis na MPS). Bieg e37 trwa przez to ~10+ min. Mniej bajtów ≠ mniej czasu; bez pomiaru dżuli model energii tego nie rozstrzyga. Następny kernel (po 37, jeśli K1 przejdzie): tablice i ich aktualizacja po stronie CPU w pamięci hosta (jak w COUNT), do GPU idą tylko odczytane wiersze; pomiar czasu na nieobciążonej maszynie."
 petla_zewnetrzna_6: "zrobiona 04:45 (findings.md sekcja 1g): operator Constraint Manipulation — miara kosztu = modelowana energia z ruchem bajtów; wąskie gardło = optymalizator tablic; kierunek DEEPEN (Iteracja 37: rzadkie aktualizacje; potem czyste czasy i pełna epoka)"
 petla_zewnetrzna_5: "zrobiona 02:35 (findings.md sekcja 1f): wzorzec — tanio dostarczyć to, czego baseline uczy się gradientem; operator Structural Bisociation (zliczanie w LLM ↔ identyfikacja LS w robotyce); kierunek DEEPEN LLM + BROADEN robotyka (Iteracja 33)"
 petla_zewnetrzna_4: "zrobiona 01:10 (findings.md sekcja 1e): po audytach zostają zyski kilkudziesięciu procent do kilku razy, addytywne; operator Constraint Manipulation na własnym protokole; kierunek DEEPEN przepisu łączonego LLM"
