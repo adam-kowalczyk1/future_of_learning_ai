@@ -25,7 +25,7 @@ ap.add_argument("--seeds", type=int, default=5)
 ap.add_argument("--seed0", type=int, default=40)
 ap.add_argument("--servo", type=int, default=0)
 ap.add_argument("--ks", default="2,5,10", help="liczby epizodów eksploracji")
-ap.add_argument("--policy", type=int, default=0, help="1 = zamiast PD: polityka neuronowa uczona W ZIDENTYFIKOWANYM symulatorze (największe k z --ks)")
+ap.add_argument("--policy", type=int, default=0, help="1 = zamiast PD: polityka neuronowa uczona W ZIDENTYFIKOWANYM symulatorze (dla każdego k z --ks)")
 ap.add_argument("--policy_steps", type=int, default=3000)
 ap.add_argument("--hist", type=int, default=10)
 ap.add_argument("--out", required=True)
@@ -56,19 +56,20 @@ with Profile() as prof:
             out["sysid"].append(r)
             print("SYSID", json.dumps(r), flush=True)
     if a.policy:  # polityka w zidentyfikowanym symulatorze: te same prawdziwe epizody co identyfikacja, zero dodatkowych
-        k, out["polityka"] = max(int(x) for x in a.ks.split(",")), []
-        for sd in range(a.seed0, a.seed0 + a.seeds):
-            gen = torch.Generator().manual_seed(sd)
-            torch.manual_seed(sd)
-            rec = explore(arm, k, gen, hist=a.hist)
-            ident, info = identify(rec, ArmParams())
-            pi, t0 = mlp((6 + a.hist) * 2, 64, 2), time.perf_counter()
-            train_policy(pi, IdentModel(ident, a.hist), torch.ones(4), to_data(rec), gen, arm.p.umax, steps=a.policy_steps)
-            r = {"seed": sd, "epizody": k, "J": test_J(arm, lambda: policy_ctrl(pi, arm.p.umax), a.hist), "delay": info["delay"], "t_polityka_s": round(time.perf_counter() - t0, 1)}
-            out["polityka"].append(r)
-            print("POLITYKA-W-ZIDENTYFIKOWANYM", json.dumps(r), flush=True)
-        js = [r["J"][0] for r in out["polityka"]]
-        print(f"ŚREDNIA polityka k={k}: J {st.mean(js):.4f} (min {min(js)}, max {max(js)})", flush=True)
+        out["polityka"] = []
+        for k in (int(x) for x in a.ks.split(",")):
+            for sd in range(a.seed0, a.seed0 + a.seeds):
+                gen = torch.Generator().manual_seed(sd)
+                torch.manual_seed(sd)
+                rec = explore(arm, k, gen, hist=a.hist)
+                ident, info = identify(rec, ArmParams())
+                pi, t0 = mlp((6 + a.hist) * 2, 64, 2), time.perf_counter()
+                train_policy(pi, IdentModel(ident, a.hist), torch.ones(4), to_data(rec), gen, arm.p.umax, steps=a.policy_steps)
+                r = {"seed": sd, "epizody": k, "J": test_J(arm, lambda: policy_ctrl(pi, arm.p.umax), a.hist), "delay": info["delay"], "t_polityka_s": round(time.perf_counter() - t0, 1)}
+                out["polityka"].append(r)
+                print("POLITYKA-W-ZIDENTYFIKOWANYM", json.dumps(r), flush=True)
+            js = [r["J"][0] for r in out["polityka"] if r["epizody"] == k]
+            print(f"ŚREDNIA polityka k={k}: J {st.mean(js):.4f} (min {min(js)}, max {max(js)})", flush=True)
     for k in (int(x) for x in a.ks.split(",")):
         js = [r["J_pd_ff"][0] for r in out["sysid"] if r["epizody"] == k]
         if js:

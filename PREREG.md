@@ -657,3 +657,16 @@ Kryteria:
 - Raportowane: modelowana energia treningu na token przy zmierzonej liczbie wierszy na krok (`lm_train_uj_per_token`, `[INFERRED]`); okna nowe; tablice 4-bitowe; czas kroku z zaznaczeniem, że maszyna jest obciążona (czysty pomiar osobno).
 
 Znane ograniczenia przed startem: energia pozostaje modelem, nie pomiarem; `torch.unique` i indeksowany zapis na MPS mogą być wolniejsze od gęstego przebiegu mimo mniejszego ruchu bajtów (czas ≠ energia w obie strony); momenty i zegary nadal zajmują pełną pamięć (zmniejsza się ruch, nie rozmiar stanu).
+
+## Iteracja 38 — Robotyka (wyłącznie symulacja) — ile prawdziwych epizodów wystarcza polityce uczonej w zidentyfikowanym symulatorze: 5 i 2 (2026-12-02)
+
+Skąd: Iteracja 34 — z 10 epizodów polityka ze zidentyfikowanego symulatora dorównuje polityce z sieci-modelu świata po 50 epizodach (nominalny 0,1019; serwo 0,1090). Iteracja 33: sama identyfikacja jest stabilna już od 5 epizodów (serwo: 0,1196 przy 5 i 10; przy 2 rozrzut 0,1187–0,1329). Pytanie otwarte z wpisu 34: gdzie jest dolna granica danych.
+
+Biegi: `scripts/arm_sysid.py --policy 1 --ks 5,2`, ŚWIEŻE seedy 50–54, obiekt nominalny i z nieidealnościami serwa; reszta jak w Iteracji 34 (3000 kroków uczenia polityki, okno historii 10).
+
+Kryteria (średnia z 5 seedów przy k = 5; progi z Iteracji 34):
+- Q1 (nominalny): J ≤ 0,1040.   Q2 (serwo): J ≤ 0,1145.
+- Werdykt: POTWIERDZONE, jeśli Q1 i Q2 (jakość polityki z 50 epizodów przy 10× mniejszej liczbie prawdziwych epizodów); ODRZUCONE, jeśli przy k = 5 na którymkolwiek obiekcie średnia jest gorsza niż PD + kompensacja z 10 epizodów (nominalny > 0,1072 albo serwo > 0,1196); inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane: k = 2 (średnia, min, max — spodziewany większy rozrzut); zidentyfikowane opóźnienia; błąd końcowy.
+
+Znane ograniczenia przed startem: jak w Iteracjach 33–34 (obiekt nominalny w założonej klasie modeli; 2 stawy; tylko symulacja); przy k = 2 starty wyobraźni pochodzą z zaledwie 600 stanów.
