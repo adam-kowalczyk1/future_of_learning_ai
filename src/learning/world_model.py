@@ -27,7 +27,7 @@ def feat_p(q, dq, qt, buf, umax):
     return torch.cat([torch.sin(q), torch.cos(q), dq / 5, torch.sin(qt), torch.cos(qt), qt - q, buf / umax], 1)
 
 
-def policy_ctrl(pi, umax, abs_cmd=False):
+def policy_ctrl(pi, umax, abs_cmd=False, ff=None):
     """Regulator dla prawdziwego obiektu; zwraca przesunięcie/moment. abs_cmd: obiekt podaje historię przesunięć
     względem celu, a polityka i model pracują na komendach bezwzględnych (cel + przesunięcie)."""
 
@@ -35,7 +35,8 @@ def policy_ctrl(pi, umax, abs_cmd=False):
         with torch.no_grad():
             if abs_cmd:
                 buf = buf + qt.repeat(1, buf.shape[1] // qt.shape[1])
-            return umax * torch.tanh(pi(feat_p(q, dq, qt, buf, umax)))
+            out = umax * torch.tanh(pi(feat_p(q, dq, qt, buf, umax)))
+            return out if ff is None else (out + ff(qt)).clamp(-umax, umax)  # ff: podpowiedź na wyjściu (kompensacja z modelu)
 
     return ctrl
 
@@ -59,21 +60,27 @@ def fit_model(model, D, gen, umax, steps=1500, B=512):
     return ostd, loss.item()
 
 
-def train_policy(pi, model, ostd, D, gen, umax, steps=600, B=256, H=60, lo=LO, hi=HI, abs_cmd=False):
+def train_policy(pi, model, ostd, D, gen, umax, steps=600, B=256, H=60, lo=LO, hi=HI, abs_cmd=False, ff=None, ff_ramp=None):
+    """ff: podpowiedź dodawana do wyjścia polityki (np. kompensacja grawitacji ze zidentyfikowanego modelu);
+    ff_ramp=(a, b): jej waga rośnie liniowo od 0 do 1 między ułamkami a i b liczby kroków (Iteracja 61), inaczej 1 od początku."""
     nj = D["q"].shape[1]
     opt = torch.optim.Adam(pi.parameters(), 1e-3)
     for p in model.parameters():
         p.requires_grad_(False)
-    for _ in range(steps):
+    for it in range(steps):
+        alpha = 1.0 if ff_ramp is None else min(1.0, max(0.0, (it / steps - ff_ramp[0]) / max(ff_ramp[1] - ff_ramp[0], 1e-9)))
         i = torch.randint(0, len(D["q"]), (B,), generator=gen)
         q, dq, buf = D["q"][i], D["dq"][i], D["buf"][i]
         qt = lo + (hi - lo) * torch.rand(B, nj, generator=gen)
         hold = torch.rand(B, generator=gen) < 0.3  # 30% startów: cel tuż obok, żeby uczyć utrzymywania pozycji
         qt = torch.where(hold[:, None], q + 0.05 * torch.randn(B, nj, generator=gen), qt)
         loss, up = 0.0, buf[:, -nj:]
+        hint = None if ff is None else alpha * ff(qt).detach()
         for _ in range(H):
             a = umax * torch.tanh(pi(feat_p(q, dq, qt, buf, umax)))
             u = qt + a if abs_cmd else a  # komenda bezwzględna = cel + przesunięcie
+            if hint is not None:
+                u = (u + hint).clamp(-umax, umax)
             d = model(feat_m(q, dq, buf, u, umax)) * ostd
             q, dq = q + d[:, :nj], (dq + d[:, nj:]).clamp(-20, 20)
             buf = torch.cat([buf[:, nj:], u], 1)

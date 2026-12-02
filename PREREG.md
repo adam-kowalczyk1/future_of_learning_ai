@@ -1107,3 +1107,23 @@ Znane ograniczenia przed startem: okno opóźnienia niestrojone; budżet krótki
 Uzupełnienie do Iteracji 60 przed powtórką (2026-12-02 21:05):
 - Pierwszy przebieg (budżet czasu 103,9 s) nie spełnia warunku pomiaru: czas kroku tego samego ramienia wahał się o 40–70% (172–301 ms; 346–605 kroków w budżecie), bo maszyna była obciążona. Liczby, które widziałem (pozycje 64–127, ściśle): DT 1,5265 / 1,5005 / 1,4919 (średnia 1,5063); DL 1,5153 / 1,4959 / 1,5089 (średnia 1,5067); DL2 1,5101; w każdej parze wygrywa bieg z większą liczbą kroków. Zgodnie z kryteriami: NIEROZSTRZYGNIĘTE z powodu warunków.
 - Powtórka przy RÓWNEJ LICZBIE KROKÓW (700 kroków, harmonogram lr po krokach; koszt kroku w obu ramionach identyczny, więc równe kroki = równa praca): `scripts/run_iter60b.sh`, DT i DL (czytnik włączany między 25% a 45% kroków) na przemian, 3 seedy. Progi bez zmian: DL ≤ DT − 0,010 z separacją → POTWIERDZONE; DL ≥ DT − 0,003 → ODRZUCONE; inaczej NIEROZSTRZYGNIĘTE. Werdykt iteracji z powtórki.
+
+## Iteracja 61 — Robotyka (wyłącznie symulacja) / wspólna zasada — czy kolejność podania podpowiedzi ma znaczenie także w sterowaniu? (2026-12-02, cel v4)
+
+Skąd: Iteracja 59 — w modelu językowym podpowiedź dodawana do wyjścia sieci działa lepiej, gdy sieć dostaje ją po okresie samodzielnej nauki. Protokół przewiduje kategorię „wspólna zasada”: mechanizm potwierdzony w obu domenach. Odpowiednik w sterowaniu: polityka neuronowa ucząca się w zidentyfikowanym symulatorze (Iteracje 34, 38) z podpowiedzią na wyjściu — kompensacją grawitacji z tego samego zidentyfikowanego modelu.
+
+Bramka nowości: `CZĘŚCIOWO ZNANE` (bez osobnego przeszukania — sąsiedzi z pamięci, bramka słabsza): uczenie polityki resztowej na wierzchu regulatora (2018–2019) zawsze podaje regulator od początku; nie znam testu kolejności. Hipoteza własna, wyprowadzona z Iteracji 59.
+
+Biegi (`scripts/arm_order.py`; ramię 2-członowe sterowane momentem, identyfikacja z 5 epizodów, polityka uczona w zidentyfikowanym symulatorze, ocena na obiekcie zamrożonym ewaluatorem; 5 seedów; ta sama inicjalizacja polityki i te same zadania treningowe w każdym trybie):
+- none: polityka bez podpowiedzi (jak w Iteracji 34);
+- start: kompensacja grawitacji dodawana do wyjścia od pierwszego kroku;
+- late: kompensacja włączana liniowo między 30% a 50% kroków.
+Dwa budżety uczenia polityki: 600 i 2000 kroków.
+
+Kryteria (J = średni błąd położenia na obiekcie, niżej = lepiej; średnia z 5 seedów, osobno dla każdego budżetu; werdykt z budżetu 600 kroków, gdzie podpowiedź powinna mieć największe znaczenie):
+- H61 (zasada kolejności przenosi się na sterowanie): J(late) ≤ 0,98 · J(start) i w co najmniej 4 z 5 seedów late lepsze od start → POTWIERDZONE; J(late) ≥ 0,995 · J(start) → ODRZUCONE; inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane: czy podpowiedź w ogóle pomaga (start wobec none) w obu budżetach.
+
+Moje przewidywanie zapisane z góry: ODRZUCONE — w sterowaniu kompensacja usuwa stały błąd, którego polityka i tak musiałaby się nauczyć; nie ma odpowiednika „łatwych tokenów”, z których sieć buduje cechy.
+
+Znane ograniczenia przed startem: jedno ramię, jedno okno włączania, bez strojenia lr polityki; wyłącznie symulacja.
