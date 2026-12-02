@@ -824,3 +824,19 @@ Kryteria (średnia z 5 seedów przy k = 10):
 - Raportowane: k = 5; porównanie z siecią z Iteracji 25 (0,1137 / 0,1132 po 50 epizodach) na obiekcie A; błąd kompensacji; zidentyfikowane parametry; czas identyfikacji i strojenia.
 
 Znane ograniczenia przed startem: obiekt A leży w założonej klasie modeli; obiekt B łamie ją tylko w jednym członie; polityka neuronowa w zidentyfikowanym symulatorze nie jest tu testowana (MuJoCo nie jest różniczkowalny w tym kodzie); tylko symulacja, sterowanie momentem (nie jest to interfejs prawdziwych serw SO-101), kolizje wyłączone.
+
+## Iteracja 48 — Robotyka (wyłącznie symulacja, 6 stawów) — identyfikacja z położeniami środków mas: czy nieznany ładunek przestaje być „złą specyfikacją”? (2026-12-02)
+
+Skąd: Iteracja 47 — na obiekcie B (końcówka × 2,5 masy, środek masy +3 cm) wynik 0,1137 wobec odniesienia 0,1092 (+4,1%, na styk), błąd kompensacji 0,021–0,028, skale mas niefizyczne. Przyczyna: klasa modeli pozwalała skalować masy, ale nie przesuwać środków mas, a moment grawitacji jest liniowy także w pierwszych momentach (masa × położenie).
+
+Mechanizm (`identify6(..., com=True)`): 18 dodatkowych parametrów — przesunięcie środka masy każdego z 6 członów w 3 osiach; kolumny regresora z dynamiki odwrotnej na modelu CAD z przesuniętym środkiem masy; kara grzbietowa ściąga nieobserwowalne przesunięcia do 0. Test jednostkowy (inne ustawienia i seed): błąd kompensacji przy nieznanym ładunku < 0,005.
+
+Biegi (`scripts/arm6_sysid.py --com 1`, seedy 70–74, k ∈ {5, 10}): obiekt A (nominalny), obiekt B (ładunek jak w Iteracji 47), obiekt C (`--spring 1`: sprężystość 0,3 N·m/rad w stawach 2 i 3 — efekt spoza rozszerzonej klasy modeli). Odniesienia liczone w biegu: PD + prawdziwy moment statyczny (grawitacja + siły bierne), siatka na obiekcie.
+
+Kryteria (średnia z 5 seedów przy k = 10):
+- X1 (obiekt B): J ≤ 1,02 · J_ref(B) (przy J_ref = 0,1092 próg 0,1114; w Iteracji 47 było 0,1137).
+- X2 (obiekt A): J ≤ 1,01 · J_ref(A) (rozszerzenie nie psuje przypadku nominalnego).
+- Werdykt: POTWIERDZONE, jeśli X1 i X2; ODRZUCONE, jeśli na obiekcie B wynik nie jest lepszy niż w Iteracji 47 (≥ 0,1137); inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane (bez werdyktu): obiekt C — J względem jego odniesienia i względem PD bez kompensacji; k = 5; zidentyfikowane przesunięcia środków mas; czasy.
+
+Znane ograniczenia przed startem: po rozszerzeniu obiekt B leży już W klasie modeli — uczciwym testem złej specyfikacji jest teraz obiekt C; 42 parametry z 5 epizodów opierają się na karze grzbietowej; tylko symulacja, sterowanie momentem.

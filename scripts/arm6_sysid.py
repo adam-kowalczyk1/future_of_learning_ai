@@ -1,6 +1,8 @@
 """CLI robotyki (TYLKO symulacja): identyfikacja strukturalna SO-ARM100 (6 stawów, sterowanie momentem) z k epizodów,
 PD o wzmocnieniach wspólnych strojony siatką W ZIDENTYFIKOWANYM modelu + kompensacja grawitacji z tego modelu.
 --payload 1: obiekt o strukturze INNEJ niż model CAD identyfikatora (cięższa końcówka z przesuniętym środkiem masy).
+--spring 1: obiekt ze sprężystością w stawach 2 i 3 (np. opór przewodów) — efekt, którego model identyfikatora nie zawiera.
+--com 1: identyfikowane są także położenia środków mas członów (18 parametrów więcej).
 Przykład: .venv/bin/python scripts/arm6_sysid.py --payload 1 --seed0 70 --seeds 5 --out logs/x.json
 """
 import argparse
@@ -10,6 +12,7 @@ import sys
 import time
 from pathlib import Path
 
+import mujoco
 import numpy as np
 import torch
 
@@ -26,6 +29,8 @@ ap.add_argument("--seeds", type=int, default=5)
 ap.add_argument("--seed0", type=int, default=70)
 ap.add_argument("--ks", default="5,10")
 ap.add_argument("--payload", type=int, default=0)
+ap.add_argument("--spring", type=int, default=0)
+ap.add_argument("--com", type=int, default=0)
 ap.add_argument("--out", required=True)
 a = ap.parse_args()
 arm = So100Torque(So100Params())
@@ -33,6 +38,22 @@ if a.payload:  # prawda różni się od CAD identyfikatora: masa końcówki × 2
     b = arm.m.body("Fixed_Jaw").id
     arm.m.body_mass[b] *= 2.5
     arm.m.body_ipos[b] += np.array([0.03, 0.0, 0.0])
+if a.spring:  # sprężyny w stawach 2 i 3 ciągnące do środka zakresu: 0,3 N·m/rad
+    for j in (1, 2):
+        arm.m.jnt_stiffness[j] = 0.3
+        arm.m.qpos_spring[j] = arm.m.jnt_range[j].mean()
+
+
+def static_ff(qt):
+    """Prawdziwy moment potrzebny do utrzymania celu w spoczynku (grawitacja + siły bierne obiektu), znormalizowany."""
+    d, res = mujoco.MjData(arm.m), []
+    for x in qt.double().numpy():
+        d.qpos[:], d.qvel[:] = x, 0
+        mujoco.mj_forward(arm.m, d)
+        res.append(d.qfrc_bias - d.qfrc_passive)
+    return torch.tensor(np.stack(res), dtype=torch.float32) / arm.TAU_MAX
+
+
 rep = lambda K: K[None].repeat(N_TEST, 1, 1)
 g777 = lambda: torch.Generator().manual_seed(777)
 q_t = arm.tasks(N_TEST, torch.Generator().manual_seed(9999))[1]
@@ -40,7 +61,7 @@ q_t = arm.tasks(N_TEST, torch.Generator().manual_seed(9999))[1]
 with Profile() as prof:
     t0 = time.perf_counter()
     Kp, _, e1 = grid_tune_pd_shared(arm, g777())
-    true_ff = WithFF(arm, arm.gravity_ff)
+    true_ff = WithFF(arm, static_ff)
     Kg, _, e2 = grid_tune_pd_shared(true_ff, g777())
     out = {"params": vars(a), "odniesienie_pd": test_J_nd(arm, lambda: pid_nd(rep(Kp), arm)), "odniesienie_pd_grawitacja": test_J_nd(true_ff, lambda: pid_nd(rep(Kg), arm)),
            "odniesienie_krawedz": [e1, e2], "odniesienie_K": [[round(K[0, 0].item(), 2), round(K[2, 0].item(), 2)] for K in (Kp, Kg)], "sysid": []}
@@ -51,13 +72,13 @@ with Profile() as prof:
             q0, qt = arm.tasks(k, gen)
             rec = arm.rollout(arm.explore_ctrl(k, gen), q0, qt, gen, noise=0.15)[2]
             t1 = time.perf_counter()
-            ident, info = identify6(rec, So100Params())  # szablon: znane dt, T, limit akcji; opóźnienie i parametry zidentyfikowane
+            ident, info = identify6(rec, So100Params(), com=bool(a.com))  # szablon: znane dt, T, limit akcji; opóźnienie i parametry zidentyfikowane
             t_ls = time.perf_counter() - t1
             t1 = time.perf_counter()
             Ki, jm, edge = grid_tune_pd_shared(WithFF(ident, ident.gravity_ff), g777())
             t_tune = time.perf_counter() - t1
             r = {"seed": s, "epizody": k, "J": test_J_nd(WithFF(arm, ident.gravity_ff), lambda: pid_nd(rep(Ki), arm)), "J_w_modelu": round(jm, 4), "krawedz": edge,
-                 "K": [round(Ki[0, 0].item(), 2), round(Ki[2, 0].item(), 2)], "blad_ff": round((ident.gravity_ff(q_t) - arm.gravity_ff(q_t)).abs().mean().item(), 4),
+                 "K": [round(Ki[0, 0].item(), 2), round(Ki[2, 0].item(), 2)], "blad_ff": round((ident.gravity_ff(q_t) - static_ff(q_t)).abs().mean().item(), 4),
                  "t_ls_s": round(t_ls, 2), "t_strojenie_s": round(t_tune, 1), **info}
             out["sysid"].append(r)
             print("SYSID6", json.dumps(r), flush=True)

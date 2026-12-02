@@ -22,3 +22,21 @@ def test_identify6_recovers_drive_parameters_gravity_and_delay_without_noise():
     Ja = WithFF(arm, arm.gravity_ff).rollout(ctrl, a0, at, torch.Generator().manual_seed(3))[0]
     Ji = WithFF(ident, ident.gravity_ff).rollout(ctrl, a0, at, torch.Generator().manual_seed(3))[0]
     assert torch.isfinite(Ji).all() and (Ja - Ji).abs().max() < 0.03 and K.sum() == 0
+
+
+def test_identify6_with_com_parameters_absorbs_unknown_payload():
+    """Ładunek o nieznanej masie i środku masy: bez parametrów środka masy kompensacja jest błędna, z nimi — dokładna."""
+    arm = So100Torque(So100Params(delay=5, noise=0.0, T=200))
+    b = arm.m.body("Fixed_Jaw").id
+    arm.m.body_mass[b] *= 2.5
+    arm.m.body_ipos[b] += np.array([0.03, 0.0, 0.0])
+    gen = torch.Generator().manual_seed(0)
+    q0, qt = arm.tasks(8, gen)
+    rec = arm.rollout(arm.explore_ctrl(8, gen), q0, qt, gen, noise=0.15)[2]
+    q = arm.tasks(20, torch.Generator().manual_seed(1))[1]
+    err = {}
+    for com in (False, True):
+        ident, info = identify6(rec, arm.p, com=com)
+        err[com] = float((ident.gravity_ff(q) - arm.gravity_ff(q)).abs().mean())
+        assert info["delay"] == 5
+    assert err[True] < 0.005 and err[True] < err[False] / 3
