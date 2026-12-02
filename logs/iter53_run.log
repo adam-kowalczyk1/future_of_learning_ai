@@ -1,0 +1,13 @@
+WYNIK {"name": "y53_base_s0", "mbytes": 1.009, "steps": 11577, "tokens": 94838784, "final_val_bpb": 1.8516, "profile": {"wall_s": 606.8, "peak_rss_gib": 3.46, "mps_driver_gib": 1.36, "within_limit": t
+WYNIK {"name": "y53_base_s1", "mbytes": 1.009, "steps": 11119, "tokens": 91086848, "final_val_bpb": 1.8458, "profile": {"wall_s": 607.0, "peak_rss_gib": 3.46, "mps_driver_gib": 1.36, "within_limit": t
+WYNIK {"name": "y53_base_s2", "mbytes": 1.009, "steps": 10874, "tokens": 89079808, "final_val_bpb": 1.8462, "profile": {"wall_s": 607.0, "peak_rss_gib": 3.45, "mps_driver_gib": 1.36, "within_limit": t
+y53_L1_lr0.032_s0: val_bpb 1.6955
+y53_L1_lr0.064_s0: val_bpb 1.7027
+y53_L1_lr0.032_s1: val_bpb 1.6958
+y53_L1_lr0.032_s2: val_bpb 1.6993
+WYNIK {"tag": "y53_L1", "param": "lr", "points_seed0": {"0.032": 1.6955, "0.064": 1.7027}, "best": 0.032, "bracketed": false, "best_seeds": [1.6955, 1.6958, 1.6993], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--time_budget_s", "588", "--eval_every", "100000000", "--timeout_s", "3600", "--opt", "muon", "--muon_lr", "0.04", "--ngram_orders", "2,3,4,6", "--ng_ptq_bits", "4", "--bs", "256", "--layers", "1"]}
+y53_L4_lr0.032_s0: val_bpb 1.6731
+y53_L4_lr0.064_s0: val_bpb 1.6752
+y53_L4_lr0.032_s1: val_bpb 1.6731
+y53_L4_lr0.032_s2: val_bpb 1.6734
+WYNIK {"tag": "y53_L4", "param": "lr", "points_seed0": {"0.032": 1.6731, "0.064": 1.6752}, "best": 0.032, "bracketed": false, "best_seeds": [1.6731, 1.6731, 1.6734], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--time_budget_s", "588", "--eval_every", "100000000", "--timeout_s", "3600", "--opt", "muon", "--muon_lr", "0.04", "--ngram_orders", "2,3,4,6", "--ng_ptq_bits", "4", "--bs", "256"]}

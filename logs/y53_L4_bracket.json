@@ -1,0 +1,35 @@
+{
+ "tag": "y53_L4",
+ "param": "lr",
+ "points_seed0": {
+  "0.032": 1.6731,
+  "0.064": 1.6752
+ },
+ "best": 0.032,
+ "bracketed": false,
+ "best_seeds": [
+  1.6731,
+  1.6731,
+  1.6734
+ ],
+ "rest": [
+  "--corpus",
+  "data/dl_enwik8/enwik8",
+  "--time_budget_s",
+  "588",
+  "--eval_every",
+  "100000000",
+  "--timeout_s",
+  "3600",
+  "--opt",
+  "muon",
+  "--muon_lr",
+  "0.04",
+  "--ngram_orders",
+  "2,3,4,6",
+  "--ng_ptq_bits",
+  "4",
+  "--bs",
+  "256"
+ ]
+}

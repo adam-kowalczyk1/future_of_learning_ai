@@ -1,0 +1,23 @@
+{
+ "tag": "y53_B",
+ "param": "lr",
+ "points_seed0": {
+  "0.008": 1.8516,
+  "0.016": 1.8632
+ },
+ "best": 0.008,
+ "bracketed": false,
+ "best_seeds": [
+  1.8516
+ ],
+ "rest": [
+  "--corpus",
+  "data/dl_enwik8/enwik8",
+  "--time_budget_s",
+  "588",
+  "--eval_every",
+  "100000000",
+  "--timeout_s",
+  "3600"
+ ]
+}

@@ -1966,6 +1966,43 @@ Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP — od teraz porównania przy równ
 Następne pytanie: to samo przy budżecie 588 s (czas pełnej epoki baseline'u) — Iteracja 53.
 ```
 
+```text
+Iteracja: 53 | Domena: LLM (szybkość × dokładność, długi budżet; pomiar kontrolny znanego przepisu) | Sprzęt: M1 Max MPS, maszyna NIEOBCIĄŻONA, biegi sekwencyjne
+  (scripts/run_iter53.sh, scripts/run_iter53b.sh → logs/y53_*; logs/iter53_run.log, logs/iter53b_run.log)
+Oś przełomu & Mechanizm: ten sam test co Iteracja 52 (zatrzymanie po zmierzonym czasie), budżet 5,7× dłuższy: 588 s
+  czasu treningu = czysty czas pełnej epoki baseline'u.
+Kotwica problemu & Odrzucone ukryte założenie: że przewaga przy 104 s (0,34 bpb) i przewaga płytkiego modelu nad
+  głębokim przenoszą się na długi budżet.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, każdy bieg 588,0–588,2 s czasu treningu, 3 seedy [VERIFIED]:
+                                              kroki          tokeny        ms/krok   val bpb (seedy 0/1/2)       średnia  okna nowe      FLOPs treningu
+      B: baseline fp96, 4 warstwy, wsad 64    10 874–11 577  89–95 M       51–54     1,8516 / 1,8458 / 1,8462    1,8479   1,925–1,931    3,1e14
+      L1: 1 warstwa + tablice + Muon, wsad 256  7268–7458    238–244 M     79–81     1,6955 / 1,6958 / 1,6993    1,6969   1,784–1,789    2,3e14
+      L4: 4 warstwy + tablice + Muon, wsad 256  2658–2758    87–90 M       213–221   1,6731 / 1,6731 / 1,6734    1,6732   1,756–1,757    3,0e14
+  Przewaga nad baseline'em: L4 0,175 bpb, L1 0,151 bpb. Przy 104 s (Iteracja 52) było 0,34 — przewaga maleje z budżetem.
+  Głębokość: przy 588 s wygrywa model czterowarstwowy (o 0,024), choć przerabia 2,7× mniej tokenów niż jednowarstwowy;
+  przy 104 s wygrywał jednowarstwowy (1,813 vs 1,862, Iteracja 45). Punkt przecięcia leży między 104 a 588 s.
+  Strojenie lr (seed 0): B 0,004 → 1,9197; 0,008 → 1,8516; 0,016 → 1,8632 (optimum wewnątrz siatki);
+  L1 0,032 → 1,6955; 0,064 → 1,7027; L4 0,032 → 1,6731; 0,064 → 1,6752 (najlepszy jest najniższy sprawdzony punkt —
+  strona metody NIE jest domknięta od dołu, więc jej wynik jest oszacowaniem zachowawczym).
+  Tablice 4-bitowe: L1 1,7011–1,7040 (+0,004 do +0,007); L4 1,6741–1,6767 (+0,001 do +0,003).
+  Pamięć pracy: B 3,5 GiB RSS + 1,4 GiB MPS; L1 4,2 + 3,5; L4 4,2 + 4,5. Model: 1,0 MB (B) wobec 50,7 MB przy 16 bitach
+  (ok. 13,5 MB przy tablicach 4-bitowych). Energia: brak pomiaru; ruch pamięci optymalizatora jak w Iteracji 36.
+Artefakty Inżynieryjne & Testy (Full Dev): bez zmian w modelu; kontrola lr baseline'u dodana po głównym biegu
+  (scripts/run_iter53b.sh); 66 testów szybkich przechodzi.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 46578b1 [VERIFIED]. Mechanizm znany z literatury 2026
+  (sekcja 2.6) — to pomiar kontrolny, nie wynik nowy.
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  P53 (najlepszy z L1/L4 ≤ średnia B − 0,10; każdy seed lepszy od każdego seeda B): 1,6732 ≤ 1,7479; 1,6734 < 1,8458 → TAK.
+  Audyt: (1) lr baseline'u domknięte dodatkowymi biegami (0,004 i 0,016 gorsze od 0,008); (2) L1 przerabia 2,5 epoki
+  (losowanie ze zwracaniem), B i L4 poniżej jednej; (3) brak klasycznego punktu odniesienia: kompresor PPMd na wycinku
+  3 MB daje 1,85 bpb w ok. 1 s CPU — pełny pomiar w Iteracji 54; do tego czasu „dokładniej i szybciej” znaczy tylko
+  „niż mały Transformer”; (4) jeden korpus, modele do 3 M parametrów, okna 128 bajtów.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP jako odniesienie; linia strojenia przepisu ZAMKNIĘTA — cel v4)
+  Przy dokładnie równym czasie 588 s przepis z tablicami jest lepszy od baseline'u o 0,15–0,17 bpb; przewaga jest o połowę
+  mniejsza niż przy 104 s, a przy tym budżecie opłaca się już głębszy model.
+Następne pytanie: czy cokolwiek z tego bije klasyczny kompresor PPMd przy porównywalnym czasie (Iteracja 54).
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

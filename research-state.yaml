@@ -1,6 +1,6 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: INNER
-ostatni_zapis: "2026-12-02T14:09+01:00"
+ostatni_zapis: "2026-12-02T16:30+01:00"
 iteracje_zakonczone:
   1: "NIEROZSTRZYGNIĘTE — ternary przy równych bitach: 1,7729 vs 2,0366 (równe tokeny, TAK), vs 1,6580 (równe FLOPs treningu, NIE)"
   2: "NIEROZSTRZYGNIĘTE — model świata 0,1026 vs PID-oracle 0,1391; kryterium H2a wadliwe"
@@ -17,6 +17,7 @@ iteracje_zakonczone:
   16: "POTWIERDZONE — enwik8, 5000 kroków: tablice 1,8782 vs fp96 2,1215; zysk 0,2432 = 53,9% zysku z 2000 kroków (maleje z treningiem)"
   17: "ODRZUCONE — SO-ARM100 (pierwsza adaptacja): polityka 0,1390 vs komenda wprost 0,1038; żaden PID na wierzchu serwa też nie bije odruchu"
   52: "POTWIERDZONE — dokładnie równy czas 103,9 s (zatrzymanie po czasie): baseline wsad 64 → 2,1129; wsad 128 → 2,1099; przepis (1 warstwa + tablice + Muon) wsad 256 → 1,7737; wsad 128 → 1,7855; przewaga 0,34 bpb. Nowe odniesienie przy 104 s: 2,110–2,113."
+  53: "POTWIERDZONE (pomiar kontrolny znanego przepisu) — równy czas 588 s: baseline 1,8479 (lr 0,008 wewnątrz siatki: 0,004 → 1,9197; 0,016 → 1,8632); 1 warstwa + tablice + Muon wsad 256 → 1,6969; 4 warstwy → 1,6732; przewaga 0,15–0,17 (przy 104 s: 0,34); przy 588 s wygrywa model 4-warstwowy o 0,024; lr metody niedomknięte od dołu (zachowawczo); linia strojenia przepisu zamknięta (cel v4)"
   51: "POTWIERDZONE — uczciwość odniesienia przy równym czasie: baseline wsad 32 → 2,1311; 64 → 2,1225; 128 → 2,1312 w 91–97 s (i 2,0974 w 117 s, poza budżetem; interpolacja na 104 s ≈ 2,116); 256 → 2,1691 (poza budżetem). R* = 2,1225 bez zmiany. Przepis: wsad 256 → 1,7740 (najlepszy), 512 → 1,7845, 1024 → 1,8154. Przewaga 0,32–0,35 bpb. Czas kroku waha się ±5–7% między biegami."
   50: "POTWIERDZONE — równy czas 104 s (zmierzony w biegu), 1 warstwa + tablice + Muon: wsad 64 → 1,8126 (100,5 s); wsad 128 → 1,7820 (104,0 s); wsad 256 → 1,7740 (94,4 s); mniej wierszy tablic nie pomaga (2^15: 1,8181; 2^14: 1,8434). Weryfikacja czasu Iteracji 45: OK. Do sprawdzenia: wsad 512+, i czy baseline też zyskuje na większym wsadzie."
   40: "POTWIERDZONE — pełna epoka (95,0 M tokenów), siatki domknięte: baseline 1,8464; 4 warstwy + tablice + Muon 1,6820 (zysk 0,164; krzywa 0,813 → 0,304 → 0,211 → 0,164); 1 warstwa + tablice + Muon 1,7325 (zysk 0,114; strata do 4 warstw 0,051, rośnie)"
@@ -58,7 +59,6 @@ iteracje_zakonczone:
   6: "POTWIERDZONE — tablice n-gramów 4×2^16: 1,6663 vs fp96 2,0366 przy równych FLOPs; kontrola przesuniętych indeksów 2,0539; 2^12 wierszy: 1,8025; koszt: pamięć 51,3 MB"
 petla_zewnetrzna_1: "zrobiona 20:10 (findings.md sekcja 1a): operator Problem Reformulation, kierunek DEEPEN na dwóch osiach"
 iteracje_w_toku:
-  53: "LLM, równy czas 588 s (--time_budget_s 588): baseline wsad 64 lr 0,008 (3 seedy, bez strojenia); 1 warstwa i 4 warstwy z tablicami + Muon, wsad 256, lr strojone: bash scripts/run_iter53.sh → logs/iter53_run.log, logs/y53_base_s*.json, logs/y53_L1_bracket.json, logs/y53_L4_bracket.json. Biegi SEKWENCYJNE na nieobciążonej maszynie, ~2,5 h (do ok. 16:45) — nic ciężkiego nie uruchamiać. Kryterium P53: najlepszy z L1 / L4 ≤ baseline − 0,10 z separacją seedów."
   54: "LLM, cel v4 (bramka nowości: CZĘŚCIOWO ZNANE): uczenie przez sortowanie — czytnik posortowanych kontekstów (src/data/sorted_ctx.py, --sorted_k 8) zamiast uczonych tablic, budżet 103,9 s; klasyka PPMd/xz (scripts/classic_baseline.py → logs/classic_baseline.json); przeniesienie na data/code.bin przez --eval_also; bash scripts/run_iter54.sh → logs/iter54_run.log, logs/s54_*; kryteria H54a/H54b w PREREG.md; audyt (by_pos, --sorted_shift 1000, train_bpb_sample) wymagany przed POTWIERDZONE"
 petla_zewnetrzna_10: "zrobiona 13:30 (findings.md sekcja 1k): przepis ustalony (1 warstwa + tablice + Muon, wsad 256); słabe ogniwo = pomiar czasu; operator Problem Reformulation — czas jako zmienna pierwszego rzędu (zatrzymanie po czasie, harmonogram od ułamka czasu); kierunek: Iteracje 52 (narzędzie + tabela 104 s) i 53 (588 s)"
 petla_zewnetrzna_11: "zrobiona 16:00 (findings.md sekcja 1l): PIVOT po poleceniu użytkownika (cel v4). Okolica przepisu z tablicami zajęta przez prace z 2026 (COUNT, Direct access attention); brakowało klasycznego punktu odniesienia (PPMd na 3 MB: 1,85 bpb w 1 s CPU); operator Structural Bisociation — sortowanie kontekstów (BWT) × mały czytnik neuronowy → Iteracja 54"
@@ -74,8 +74,8 @@ protokol: "v2 od 20:30 (PROTOCOL.md, sekcja Aktualizacja v2): src/ + tests/ + sc
 legacy: "stary kod przeniesiony do legacy/ (21:05); PREREG.md jest w katalogu głównym; nowe biegi tylko przez scripts/"
 nastepny_krok: "CEL v4 (nowość). W tle kolejno: (1) Iteracja 53 główny bieg (b9uko826k) → (2) kontrola lr punktu odniesienia scripts/run_iter53b.sh (b9lp05q10, logs/iter53b_run.log) → (3) Iteracja 54 scripts/run_iter54.sh (bmu818kqk, logs/iter54_run.log; czeka na plik logs/y53_B_lr0.004_s0.json). Po (2): werdykt Iteracji 53 wg P53 (liczby NAJPIERW wypisać; strona metody niedomknięta od dołu = oszacowanie zachowawcze). Po (3): liczby klasyki (logs/classic_baseline.json), H54a/H54b wg PREREG; jeśli H54a spełnione — NAJPIERW audyt (rozbicie po pozycji w oknie, kontrola negatywna z przesunięciem, strata treningowa vs walidacyjna), dopiero potem werdykt. Następne hipotezy: IDEAS_QUEUE.md (czytnik niezależny od alfabetu; magazyn dynamiczny). SUMMARY do przepisania po Iteracji 54 (dodać zastrzeżenie o PPMd)."
 najlepszy_wynik: "PO AUDYTACH. LLM (enwik8, fp96, 2000 kroków, lr strojone osobno): baseline AdamW 2,1225; tablice 1,9059; Muon 2,0222; Muon + tablice 1,8186 (zysk 0,304, addytywny w 96%). Robotyka (symulacja): polityka z modelu świata z 50 epizodów J ≈ 0,102 — o 22% lepsza od najlepszego PID (0,131), remis z PD + kompensacją z prawdziwego modelu (0,104); PD + kompensacja z nauczonego modelu 0,108."
-odrzucone_z_rzedu: 0  # 37 potwierdzone
-iteracje_od_petli_zewnetrznej: 0
+odrzucone_z_rzedu: 0  # 38 potwierdzone
+iteracje_od_petli_zewnetrznej: 1
 literatura: "raport gotowy i wysłany: reports/Oszczędny trening modeli od zera.md; notatki w research_notes/"
 zasady_lokalne:
   - "CEL v4 (użytkownik, 2026-12-02 15:10: „Masz szukać rewolucji czegoś do czego jeszcze nikt nie doszedł”): priorytetem jest NOWOŚĆ. Przed prerejestracją każdej hipotezy bramka nowości w literaturze (Lacuna prace + hipotezy): ZNANE / CZĘŚCIOWO ZNANE / NIE ZNALAZŁEM; ZNANE → tylko jako kontrola. Pierwszy test tani i zabójczy; punkt odniesienia obejmuje też najlepszą tanią metodę klasyczną (PPM / mieszanie kontekstów). Słów „rewolucja”/„przełom” nie używać w twierdzeniach (PROTOCOL.md, Aktualizacja v4)"
