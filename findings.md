@@ -877,6 +877,39 @@ Następne pytanie: (oś robotyki na ramieniu 2-członowym wyczerpana) czy identy
   równie dobrze przy 6 stawach sterowanych momentem, gdzie polityka tylko dorównała PD?
 ```
 
+```text
+Iteracja: 24 | Domena: LLM | Sprzęt: M1 Max MPS (src/, scripts/lr_bracket.py)
+Oś przełomu & Mechanizm: połączenie dwóch potwierdzonych mechanizmów — Muon dla macierzy wag w blokach + haszowane
+  tablice n-gramów przy AdamW; lr tablic i pozostałych parametrów strojone z domknięciem siatki.
+Kotwica problemu & Odrzucone ukryte założenie: że zyski z lepszego optymalizatora i z dodatkowej pamięci kontekstów
+  nakładają się na ten sam „szybszy start” i nie sumują.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, fp96, 2000 kroków (16,4 M tokenów)
+  [VERIFIED, logs/a24_muon_ng16_bracket.json; odniesienia z Iteracji 21]:
+      siatka lr (seed 0): 0,008 → 1,8772 | 0,016 → 1,8466 | 0,032 → 1,8236 | 0,064 → 1,8158 | 0,128 → 1,8249 (domknięta)
+      baseline AdamW              2,1225
+      Muon                        2,0222   (zysk 0,1003)
+      tablice n-gramów            1,9059   (zysk 0,2166)
+      Muon + tablice              1,8158 / 1,8190 / 1,8211  → 1,8186   (zysk 0,3039 = 96% sumy 0,3169); okna nowe 1,898–1,903
+  Oszczędność tokenów do końcowego poziomu baseline'u (interpolacja krzywych z biegów 2000-krokowych) [INFERRED]:
+      tablice 3,9× (krok ~512), Muon 1,58× (krok ~1269), połączenie 5,9× (krok ~341).
+  Koszt: pamięć tablic 14 MB po kwantyzacji 4-bit (Iteracja 8; przy tym lr niepowtórzone); czas biegu 225 s wobec
+  175 s baseline'u (krok ok. 1,4× dłuższy po odjęciu wczytywania: gęsty AdamW na tablicach + ortogonalizacja);
+  pamięć pracy 4,0 GiB + 3,4 GiB MPS [VERIFIED].
+Artefakty Inżynieryjne & Testy (Full Dev): bez zmian w src/ (opcje --opt muon i --ngram_orders łączą się w train_lm);
+  44 testy szybkie przechodzą.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie 5df60f7 [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H24a (każdy seed lepszy od każdego seeda samych tablic): 1,8211 < 1,8954 → TAK.
+  H24b (zysk ≥ 80% sumy, czyli średnia ≤ 1,8690): 1,8186 → TAK (96%).
+  Audyt: optimum lr wewnątrz siatki; 3 seedy; lr Muona wzięte z Iteracji 21, nie strojone łącznie (wynik może być
+  zaniżony, nie zawyżony). Liczba „5,9× mniej tokenów” pochodzi z interpolacji krzywej o harmonogramie 2000 kroków,
+  nie z biegu zaprojektowanego na krótki budżet — wymaga bezpośredniego testu (Iteracja 27).
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP / PROCEED)
+  Przy dostrojonych punktach odniesienia: −0,304 bpb przy tych samych tokenach i praktycznie tych samych FLOPs
+  treningu, za 14 MB pamięci i ok. 1,4× dłuższy krok w obecnej implementacji.
+Następne pytanie: czy połączenie trenowane 5× krócej (400 kroków) rzeczywiście dorównuje baseline'owi z 2000 kroków?
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

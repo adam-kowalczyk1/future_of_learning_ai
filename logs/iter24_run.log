@@ -1,2 +1,8 @@
 a24_muon_ng16_lr0.008_s0: val_bpb 1.8772
 a24_muon_ng16_lr0.016_s0: val_bpb 1.8466
+a24_muon_ng16_lr0.032_s0: val_bpb 1.8236
+a24_muon_ng16_lr0.064_s0: val_bpb 1.8158
+a24_muon_ng16_lr0.128_s0: val_bpb 1.8249
+a24_muon_ng16_lr0.064_s1: val_bpb 1.819
+a24_muon_ng16_lr0.064_s2: val_bpb 1.8211
+WYNIK {"tag": "a24_muon_ng16", "param": "lr", "points_seed0": {"0.008": 1.8772, "0.016": 1.8466, "0.032": 1.8236, "0.064": 1.8158, "0.128": 1.8249}, "best": 0.064, "bracketed": true, "best_seeds": [1.8158, 1.819, 1.8211], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--opt", "muon", "--muon_lr", "0.04", "--ngram_orders", "2,3,4,6"]}

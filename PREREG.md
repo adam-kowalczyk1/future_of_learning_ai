@@ -467,3 +467,18 @@ Kryteria:
 - Warunek ważności: optima wewnątrz siatek. Raportowane: stosunek zysku do d = 96; okna nowe; profil pamięci.
 
 Znane ograniczenia przed startem: wczesna faza uczenia (16,4 M tokenów); biegi d = 240 trwają ok. 6–8 min (limit 1200 s).
+
+## Iteracja 27 — LLM — bezpośredni test oszczędności danych: Muon + tablice trenowane 5× krócej (enwik8) (2026-12-02)
+
+Skąd: w Iteracji 24 z interpolacji krzywych wyszło, że połączenie osiąga końcowy poziom dostrojonego baseline'u (2,1225 po 2000 kroków) już w kroku ~341. To liczba z biegu o harmonogramie 2000 kroków, nie z biegu zaprojektowanego na krótki budżet.
+
+Bieg: Muon (lr 0,04) + tablice 4×2^16 (AdamW lr 0,064), harmonogram kosinusowy na 400 kroków = 3,28 M tokenów (5,0× mniej niż baseline), seedy 0–2: `scripts/lm.py --steps 400 --eval_every 100 --opt muon --muon_lr 0.04 --lr 0.064 --ngram_orders 2,3,4,6 --corpus data/dl_enwik8/enwik8`. Bez dodatkowego strojenia lr pod krótki budżet (ustawienia z 2000 kroków).
+
+Punkt odniesienia: baseline AdamW lr 0,016, 2000 kroków: 2,1164 / 2,1268 / 2,1242 (Iteracja 21).
+
+Kryteria:
+- D1: każdy z 3 seedów połączenia po 400 krokach ma val bpb niższe niż każdy z 3 seedów baseline'u po 2000 krokach (< 2,1164).
+- Werdykt: POTWIERDZONE, jeśli D1 (5× mniej tokenów i FLOPs treningu przy co najmniej tej samej jakości); ODRZUCONE, jeśli średnia połączenia > 2,1268 (najgorszy seed baseline'u); inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane: wynik na oknach nowych; czas ścienny treningu obu stron (bez wczytywania korpusu); FLOPs treningu.
+
+Znane ograniczenia przed startem: baseline nie był strojony pod 400 kroków (porównanie jest „metoda przy 1/5 budżetu vs baseline przy pełnym”, a nie „obie strony przy 1/5”); model 0,5 M parametrów; pamięć +14 MB.
