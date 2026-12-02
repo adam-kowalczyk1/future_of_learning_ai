@@ -927,6 +927,28 @@ Następne pytanie: czy połączenie trenowane 5× krócej (400 kroków) rzeczywi
 
 **Kierunek: BROADEN.** Dwie osie pogłębiane od Pętli nr 1 dały to, co mogły w tej skali. Dalej: (1) optymalizator (Iteracja 20), (2) rozstrzygnięcie pytania o 6 stopni swobody przy sterowaniu momentem (Iteracja 19), (3) nietknięte dotąd osie z kolejki: pamięć treningu przez backprop blokowy, dotrenowanie tablic niskobitowych, regulator pośredni z nauczonego modelu. Nie CONCLUDE: główne osie z protokołu (reguły lokalne, energia treningu) nie mają jeszcze własnego testu, tylko odrzucenia z literatury.
 
+## 1e. Pętla Zewnętrzna nr 4 (po Iteracjach 19–24) — 2026-12-02 01:10
+
+**Stan dowodów po dwóch audytach (wszystko z punktami odniesienia nastrojonymi do optimum wewnątrz siatki)**
+
+| Mechanizm | Zysk zmierzony | Koszt | Status |
+|---|---|---|---|
+| LLM: haszowane tablice n-gramów (mały model, enwik8) | −0,217 bpb przy równych tokenach i FLOPs | pamięć +14 MB (4 bity) | POTWIERDZONE (21) |
+| LLM: Muon zamiast AdamW | −0,100 bpb; 1,58× mniej tokenów | krok ~7% dłuższy | POTWIERDZONE (21) |
+| LLM: Muon + tablice | −0,304 bpb (96% sumy); z interpolacji ~5,9× mniej tokenów | krok ~1,4× dłuższy, +14 MB | POTWIERDZONE (24); test bezpośredni w toku (27) |
+| Robotyka: model świata z 50 epizodów + polityka (2 stawy, moment) | 22% lepiej niż najlepszy PID; remis z PD + kompensacją z prawdziwego modelu | 6272 MAC na krok | POTWIERDZONE po korekcie (22) |
+| Robotyka: ten sam model + prosty PD z nauczoną kompensacją | w granicy 5% klasycznego optimum; 6% gorzej od polityki | ~12 działań na krok | NIEROZSTRZYGNIĘTE (23) |
+| Robotyka: 6 stawów, moment | polityka ≈ dobrze nastrojony PD | — | NIEROZSTRZYGNIĘTE (19) |
+| Robotyka: 6 stawów, regulator w serwie | uczenie gorsze niż wysłanie celu | — | ODRZUCONE (17, 17b) |
+
+**Co było iluzją:** połowa zysku tablic (0,45 → 0,217) i cała „przewaga nad klasyką z modelem” w robotyce pochodziły z niedostrojonych punktów odniesienia. Oba błędy wyszły dopiero, gdy kolejny test zmusił mnie do strojenia kontroli (lr dla Muona; siatka PD przy 6 stawach).
+
+**Operator: Constraint Manipulation — na własnym protokole.** Usunięte niepisane założenie: „punkt odniesienia w pierwszej konfiguracji jest punktem odniesienia”. Od Iteracji 21 każda strona porównania dostaje strojenie z domknięciem siatki, a `POTWIERDZONE` jest zablokowane bez tego warunku.
+
+**Wzorzec `[INFERRED]`:** po uczciwym strojeniu zostają zyski rzędu kilkudziesięciu procent do kilku razy, nie rzędów wielkości — i te, które zostały, się składają (Muon i tablice działają na różne rzeczy: geometrię aktualizacji i pojemność dla krótkich kontekstów). W robotyce trwałą wartością jest nauczony model obiektu; forma regulatora zmienia wynik o kilka procent.
+
+**Kierunek: DEEPEN przepisu łączonego dla LLM, z uczciwymi punktami odniesienia.** Kolejność: (27) bezpośredni test „5× mniej tokenów”; (26) czy zysk tablic zostaje przy modelu 6× większym po strojeniu; potem dłuższy trening po strojeniu i tablice 4-bitowe przy nowych lr. Dopiero po tych trzech wynikach wraca pytanie o eskalację. Robotyka: (25) regulator pośredni przy 6 stawach; potem oś jest wyczerpana w tej klasie zadań. Nie CONCLUDE.
+
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
 ### 2.1 LLM od zera: algorytmika i dane — `llm_algorytmika_dane.md`
