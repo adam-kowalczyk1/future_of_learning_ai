@@ -1886,6 +1886,49 @@ Następne pytanie: wsad 512 i 1024 przy równym czasie; czy to samo działa dla 
   może zyskać na większym wsadzie)?
 ```
 
+```text
+Iteracja: 51 | Domena: LLM (uczciwość odniesienia przy równym czasie) | Sprzęt: M1 Max MPS, maszyna NIEOBCIĄŻONA, biegi sekwencyjne
+  (scripts/equal_time2.py → logs/iter51_plan.json, logs/m51_*; przebiegi korygujące logs/m51_base_bs128fix_s*)
+Oś przełomu & Mechanizm: bez mechanizmu — kontrola Red-Team: czy baseline, dotąd strojony tylko po lr przy wsadzie 64,
+  zyskuje przy równym czasie na innym wsadzie (wtedy odniesienie 2,1225 byłoby zaniżone); oraz wsad 512 / 1024 dla przepisu.
+Kotwica problemu & Odrzucone ukryte założenie: że wsad baseline'u nie wymaga strojenia, skoro jego krok nie ma stałego narzutu.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, budżet 103,9 s, czas ZMIERZONY w każdym biegu,
+  lr strojone z domknięciem w każdym wariancie, 3 seedy [VERIFIED]:
+      BASELINE (fp96, 4 warstwy, AdamW)   kroki   tokeny    val bpb (seedy 0/1/2)       średnia  zmierzony czas     w budżecie?
+        wsad 32                           3060    12,5 M    2,1355 / 2,1344 / 2,1235    2,1311   100,7–102,2 s      tak
+        wsad 64 (Iteracje 21, 44)         2000    16,4 M    2,1164 / 2,1268 / 2,1242    2,1225   103,9 s            tak
+        wsad 128                          1190    19,5 M    2,0900 / 2,0994 / 2,1028    2,0974   116,6–118,0 s      NIE (+12%)
+        wsad 128, mniej kroków            1050    17,2 M    2,1243 / 2,1313 / 2,1380    2,1312   90,9–96,7 s        tak (−10%)
+        wsad 256                           650    21,3 M    2,1598 / 2,1774 / 2,1700    2,1691   121,9–124,7 s      NIE (+19%)
+      PRZEPIS (1 warstwa + tablice + Muon)
+        wsad 256 (Iteracja 50)            1330    43,6 M    1,7719 / 1,7728 / 1,7773    1,7740   93,2–94,4 s        tak
+        wsad 512                           700    45,9 M    1,7816 / 1,7849 / 1,7871    1,7845   102,8–104,0 s      tak
+        wsad 1024                          340    44,6 M    1,8118 / 1,8155 / 1,8189    1,8154   99,1–99,5 s        tak
+  Odniesienie R* (najlepszy baseline w budżecie): 2,1225 przy wsadzie 64 — bez zmiany. Wsad 128 dał 2,0974 dopiero
+  w biegu o 12% dłuższym od budżetu i 2,1312 w biegu o 10% krótszym; interpolacja liniowa w czasie na 103,9 s daje
+  2.1163 [INFERRED] — czyli co najwyżej ~0,006 lepiej niż wsad 64, w granicy rozrzutu seedów.
+  Przewaga najlepszego wariantu przepisu (wsad 256: 1,7740): 0,349 bpb nad R*; 0,342 nad wartością interpolowaną;
+  0,323 nawet względem biegu baseline'u, który przekroczył budżet.
+  Przepis: wsad 512 (1,7845) i 1024 (1,8154) są gorsze od 256 — przepustowość nasyca się na ~450 tys. tokenów/s
+  od wsadu 256, a liczba kroków dalej maleje.
+  Czas kroku baseline'u przy wsadzie 128 wahał się między biegami od 87 do 99 ms (sonda: 84 ms) — niepewność pomiaru
+  czasu rzędu ±5–7%; stąd dwa zestawy poza i poniżej budżetu.
+Artefakty Inżynieryjne & Testy (Full Dev): scripts/equal_time2.py (sonda 750 kroków, zapas 3% — nadal za mały dla baseline'u).
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie b6f705a [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H51 (najlepszy przepis ≤ R* − 0,25, każdy seed lepszy od każdego seeda najlepszego baseline'u): 1,7740 ≤ 1,8725;
+  najgorszy seed przepisu 1,7773 < najlepszy seed baseline'u w budżecie 2,1164 (i < 2,0900 poza budżetem) → TAK.
+  Audyt: (1) w poprzednim raporcie dla człowieka podałem „odniesienie zaniżone o 0,025” na podstawie biegu, którego
+  czasu jeszcze nie sprawdziłem — to było przedwczesne; po sprawdzeniu czasu korekta wynosi ≤ 0,006; (2) równość czasu
+  przy stałej liczbie kroków jest dokładna tylko do ±5–7% (wahania czasu kroku między biegami); wniosek H51 ma zapas
+  0,07–0,10 bpb ponad próg, więc ta niepewność go nie zmienia; (3) baseline bez Muona — z Muonem krok baseline'u jest
+  1,31× dłuższy, a zysk przy równych krokach 0,10 (Iteracja 21); przy równym czasie niezmierzone.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP; odniesienie 2,1225 pozostaje, z adnotacją o wsadzie 128)
+  Strojenie wsadu baseline'u nie zmienia obrazu: przy równym czasie przepis jest lepszy o 0,32–0,35 bpb.
+  Optymalny wsad przepisu to 256; większy już szkodzi.
+Następne pytanie: bieg z zatrzymaniem po czasie (zamiast po liczbie kroków), żeby równość czasu była dokładna.
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

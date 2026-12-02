@@ -1,0 +1,40 @@
+{
+ "tag": "m51_rec_bs1024",
+ "param": "lr",
+ "points_seed0": {
+  "0.032": 1.8543,
+  "0.064": 1.8275,
+  "0.128": 1.8141,
+  "0.256": 1.8118,
+  "0.512": 1.8174
+ },
+ "best": 0.256,
+ "bracketed": true,
+ "best_seeds": [
+  1.8118,
+  1.8155,
+  1.8189
+ ],
+ "rest": [
+  "--corpus",
+  "data/dl_enwik8/enwik8",
+  "--opt",
+  "muon",
+  "--muon_lr",
+  "0.04",
+  "--ngram_orders",
+  "2,3,4,6",
+  "--layers",
+  "1",
+  "--bs",
+  "1024",
+  "--steps",
+  "340",
+  "--eval_every",
+  "68",
+  "--ng_ptq_bits",
+  "4",
+  "--timeout_s",
+  "1800"
+ ]
+}

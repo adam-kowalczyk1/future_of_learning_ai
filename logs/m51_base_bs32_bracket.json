@@ -1,0 +1,28 @@
+{
+ "tag": "m51_base_bs32",
+ "param": "lr",
+ "points_seed0": {
+  "0.004": 2.1966,
+  "0.008": 2.1355,
+  "0.016": 2.2038
+ },
+ "best": 0.008,
+ "bracketed": true,
+ "best_seeds": [
+  2.1355,
+  2.1344,
+  2.1235
+ ],
+ "rest": [
+  "--corpus",
+  "data/dl_enwik8/enwik8",
+  "--bs",
+  "32",
+  "--steps",
+  "3060",
+  "--eval_every",
+  "612",
+  "--timeout_s",
+  "1800"
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "base_bs32": {
+  "ms_na_krok": 32.93,
+  "tokeny_na_s": 124372,
+  "kroki": 3060,
+  "rss_gib": 0.5,
+  "mps_gib": 1.35
+ },
+ "base_bs128": {
+  "ms_na_krok": 84.27,
+  "tokeny_na_s": 194430,
+  "kroki": 1190,
+  "rss_gib": 0.5,
+  "mps_gib": 2.39
+ },
+ "base_bs256": {
+  "ms_na_krok": 152.93,
+  "tokeny_na_s": 214263,
+  "kroki": 650,
+  "rss_gib": 0.5,
+  "mps_gib": 2.44
+ },
+ "rec_bs512": {
+  "ms_na_krok": 142.8,
+  "tokeny_na_s": 458936,
+  "kroki": 700,
+  "rss_gib": 4.03,
+  "mps_gib": 4.68
+ },
+ "rec_bs1024": {
+  "ms_na_krok": 295.07,
+  "tokeny_na_s": 444211,
+  "kroki": 340,
+  "rss_gib": 4.03,
+  "mps_gib": 6.0
+ }
+}
