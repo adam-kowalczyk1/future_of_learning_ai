@@ -2,6 +2,7 @@
 import numpy as np
 import torch
 
+from src.data.classes import byte_classes
 from src.data.corpus import load_corpus, windows
 from src.data.sorted_ctx import SortedAll, SortedCtx
 from src.models.lm import ByteLM, LMConfig
@@ -119,3 +120,25 @@ def test_stream_features_do_not_depend_on_the_future():
     for t in (40, 200, 451, 700, 898):
         cut = d[: t + 1].copy()
         assert feats(full_store, full, t) == feats(SortedAll(cut), torch.from_numpy(cut), t)
+
+
+def test_class_store_votes_with_real_bytes_and_starts_neutral():
+    d = np.tile(np.frombuffer(b"The Cat sat. the cat SAT! 12 cats; 34 Cats. ", dtype=np.uint8), 200)
+    C = load_corpus(data=d)
+    for kind in ("kmeans", "hand", "random"):
+        cmap = byte_classes(d, C.split, kind, 8, 0)
+        assert cmap.shape == (256,) and (cmap == byte_classes(d, C.split, kind, 8, 0)).all()
+    hand = byte_classes(d, C.split, "hand")
+    assert hand[ord("T")] == hand[ord("t")] and hand[ord("1")] == hand[ord("3")] and hand[ord("a")] != hand[ord("b")]
+    C.sorted, C.sorted_k, C.sorted_limit, C.sorted2 = SortedAll(d), 4, 0, SortedAll(hand[d])
+    torch.manual_seed(0)
+    m = ByteLM(LMConfig(d=32, layers=1, heads=2, ctx=32, sorted_k=4, sorted_c=2, sorted2_c=2))
+    x, y, ng = windows(C, 0, torch.tensor([4000, 6000]), 32)
+    assert len(ng) == 2 and ng[0][0].max() < 256 and ng[0][1].max() <= 40  # głosy to prawdziwe bajty, długości w alfabecie klas
+    # historia klas jest co najmniej tak długa jak historia bajtów (klasy sklejają bajty)
+    assert ng[0][1].max(-1).values.float().mean() >= ng[1][1].max(-1).values.float().mean()
+    with torch.no_grad():
+        out0 = m(x, ng)
+        m.sw2.weight.fill_(0.3)
+        assert not torch.allclose(out0, m(x, ng))
+    assert torch.nn.functional.cross_entropy(m(x, ng).view(-1, 256), y.reshape(-1)).isfinite()

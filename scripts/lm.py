@@ -57,6 +57,8 @@ ap.add_argument("--table_opt", choices=["dense", "rows"], default="dense", help=
 ap.add_argument("--table_lr_mult", type=float, default=1.0, help="mnożnik lr samych tablic n-gramów")
 ap.add_argument("--time_budget_s", type=float, default=0.0, help="> 0: trening kończy się po tylu sekundach czasu treningu (harmonogram lr od ułamka czasu); --steps ignorowane")
 ap.add_argument("--sorted_k", type=int, default=0, help="> 0: czytnik posortowanych kontekstów, tylu sąsiadów na stronę (Iteracja 54)")
+ap.add_argument("--sorted2", choices=["none", "kmeans", "hand", "random"], default="none", help="drugi magazyn strumieniowy posortowany po klasach bajtów (Iteracja 57)")
+ap.add_argument("--sorted2_k", type=int, default=24, help="liczba klas dla kmeans / random")
 ap.add_argument("--sorted_c", type=int, default=0, help="> 0: czytnik sfaktoryzowany o tylu kanałach (szybszy krok)")
 ap.add_argument("--sorted_m", type=int, default=21, help="maksymalna liczona długość dopasowania")
 ap.add_argument("--sorted_mode", choices=["static", "stream"], default="static", help="stream = magazyn ze wszystkich kontekstów, sąsiedzi tylko z przeszłości zapytania (arena strumieniowa, Iteracja 55)")
@@ -85,9 +87,16 @@ with Profile() as prof:
                 c_.sorted, c_.sorted_k, c_.sorted_m, c_.sorted_limit, c_.sorted_shift = SortedAll(c_.full.cpu().numpy(), a.device), a.sorted_k, a.sorted_m, 0, a.sorted_shift
             elif c_ is not None:
                 c_.sorted, c_.sorted_k, c_.sorted_m, c_.sorted_excl, c_.sorted_shift = SortedCtx(c_.full.cpu().numpy(), c_.split, a.device), a.sorted_k, a.sorted_m, a.sorted_excl, a.sorted_shift
+        if a.sorted2 != "none":
+            from src.data.classes import byte_classes
+
+            d_ = C.full.cpu().numpy()
+            cmap = byte_classes(d_, C.split, a.sorted2, a.sorted2_k, a.seed)
+            C.sorted2 = SortedAll(cmap[d_], a.device)
+            print(f"klasy bajtów ({a.sorted2}): {len(set(cmap.tolist()))} klas", flush=True)
         sort_s = round(_t.perf_counter() - _t0, 2)
         print(f"sortowanie kontekstów: {sort_s} s", flush=True)
-    cfg = LMConfig(a.d, a.layers, a.heads, a.ctx, a.wq, a.aq, n_learned, C.rows if orders else 0, n_counts, a.sorted_k, a.sorted_m, a.sorted_c)
+    cfg = LMConfig(a.d, a.layers, a.heads, a.ctx, a.wq, a.aq, n_learned, C.rows if orders else 0, n_counts, a.sorted_k, a.sorted_m, sorted_c=a.sorted_c, sorted2_c=a.sorted_c if a.sorted2 != "none" else 0)
     C.train_lo = int(a.train_from * C.split)
     m = ByteLM(cfg).to(a.device)
     count_build_s = 0.0
@@ -149,7 +158,7 @@ with Profile() as prof:
             C.sorted_limit = C.split
             by_pos_static = pos_bpb()
             C.sorted_limit, C.sorted_cand = 0, 512  # audyt: szerokie okno kandydatów — cechy zależne tylko od przeszłości
-            by_pos_exact = pos_bpb(100)
+            by_pos_exact = pos_bpb(40 if C.sorted2 is not None else 100)  # dwa magazyny: mniejszy wsad, żeby zmieścić się w limicie pamięci
             C.sorted_cand = 0
         if not n_counts:
             tp = torch.randint(C.train_lo, C.split - VAL_CTX - 1, (1600,), generator=torch.Generator().manual_seed(4321)).to(a.device)

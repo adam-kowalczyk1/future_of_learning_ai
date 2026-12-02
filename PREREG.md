@@ -1003,3 +1003,24 @@ Kryteria (średnia z 3 seedów, wszystkie pozycje okna — dla drugiego korpusu 
 - Werdykt iteracji = H56a. Raportowane: luka X-D − C-D (cena braku treningu na nowym korpusie).
 
 Znane ograniczenia przed startem: liczba dla kodu obejmuje pozycje 0–127 okna (pień ma mało kontekstu na początku okna — utrudnienie po stronie modelu); ocena domyślna (16 kandydatów; w Iteracji 55 różniła się od ścisłej o 0,003 na niekorzyść modelu); korpus kodu mały (12,7 MB), walidacja 0,64 MB; zpaq na kodzie niezmierzony.
+
+## Iteracja 57 — LLM — drugi magazyn posortowany po KLASACH bajtów: czy sortowaniem da się uzyskać uogólnienie? (enwik8, arena strumieniowa) (2026-12-02, cel v4)
+
+Skąd: Pętla Zewnętrzna nr 12 — cała dotychczasowa pamięć opiera się na dosłownych dopasowaniach (jak PPM). Operator Constraint Manipulation: sortować ciąg klas zamiast ciągu bajtów; sąsiedzi dzielą wtedy długą historię klas mimo różnych bajtów.
+
+Bramka nowości: `CZĘŚCIOWO ZNANE`. Znane: modele klasowe n-gramów (Brown i in. 1992), konteksty „z lukami” i ręczne normalizacje tekstu w kompresorach paq, n-gramy po kodach utajonych (N-Grammer). `NIE ZNALAZŁEM` (nie robiłem osobnego przeszukania — sąsiedzi z pamięci, oznaczam jako słabszą bramkę): posortowanego magazynu po klasach wyliczonych samym zliczaniem, czytanego przez uczony czytnik obok magazynu dosłownego.
+
+Mechanizm: `src/data/classes.py` — 24 klasy bajtów z k-średnich na rozkładach następnika i poprzednika (bigramy z części treningowej; zero gradientu). Drugi `SortedAll` zbudowany na ciągu klas; jego sąsiedzi głosują prawdziwymi następnymi bajtami przez drugi czytnik (4 kanały, długości dopasowań do 40).
+
+Biegi (`scripts/run_iter57.sh`; 103,9 s; arena strumieniowa; lr 0,032 bez ponownego strojenia; miara: pozycje 64–127 w ocenie ścisłej):
+- DT+K: przepis z Iteracji 55 + drugi magazyn na klasach wyliczonych, 3 seedy;
+- DT+H: klasy ręczne (litery bez wielkości, cyfry, biel, interpunkcja), 1 seed — odniesienie „znany chwyt”;
+- DT+R: klasy losowe (24), 1 seed — kontrola.
+Odniesienie: DT z audytu Iteracji 55 (ta sama maszyna, 17:30–17:42): 1,4760 / 1,4758 / 1,4757, średnia 1,4758.
+
+Kryteria:
+- H57: średnia DT+K ≤ 1,4658 (zysk ≥ 0,010) i każdy seed DT+K < 1,4757 → POTWIERDZONE; średnia ≥ 1,4728 (zysk < 0,003) → ODRZUCONE; inaczej NIEROZSTRZYGNIĘTE.
+- Reguła interpretacji (z góry): jeśli zysk DT+R ≥ połowa zysku DT+K, efekt jest „dowolnym zgrubnym haszem”, a nie abstrakcją wyliczoną z danych — i tak to zapiszę niezależnie od H57.
+- Warunek wyjścia z Pętli Zewnętrznej nr 12: przy ODRZUCONE albo przy spełnionej regule interpretacji linia „pamięć posortowana” jest zakończona.
+
+Znane ograniczenia przed startem: drugi czytnik wydłuża krok (ok. 176 ms wobec 119), więc model zrobi mniej kroków w tym samym czasie — to wchodzi w wynik; lr nie strojone osobno (zachowawczo dla nowej metody); sortowanie drugiego magazynu podwaja czas przygotowania (ok. 19 s) i pamięć magazynu; pilot 15 s (poza kryteriami): 1,759 po 85 krokach.

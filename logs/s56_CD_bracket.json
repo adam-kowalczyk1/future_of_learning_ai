@@ -1,0 +1,42 @@
+{
+ "tag": "s56_CD",
+ "param": "lr",
+ "points_seed0": {
+  "0.032": 1.2728,
+  "0.064": 1.2712,
+  "0.128": 1.2745
+ },
+ "best": 0.064,
+ "bracketed": true,
+ "best_seeds": [
+  1.2712,
+  1.2712,
+  1.2727
+ ],
+ "rest": [
+  "--corpus",
+  "data/code.bin",
+  "--time_budget_s",
+  "103.9",
+  "--eval_every",
+  "100000000",
+  "--timeout_s",
+  "1800",
+  "--opt",
+  "muon",
+  "--muon_lr",
+  "0.04",
+  "--layers",
+  "1",
+  "--bs",
+  "256",
+  "--sorted_k",
+  "8",
+  "--sorted_c",
+  "4",
+  "--sorted_mode",
+  "stream",
+  "--train_from",
+  "0.5"
+ ]
+}

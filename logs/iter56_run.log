@@ -1,0 +1,10 @@
+WYNIK {"name": "s56_XD_s0", "mbytes": 0.35, "steps": 943, "tokens": 30900224, "final_val_bpb": 1.522, "profile": {"wall_s": 144.5, "peak_rss_gib": 5.55, "mps_driver_gib": 13.71, "within_limit": true}}
+WYNIK {"name": "s56_XD_s1", "mbytes": 0.35, "steps": 920, "tokens": 30146560, "final_val_bpb": 1.5251, "profile": {"wall_s": 144.5, "peak_rss_gib": 5.55, "mps_driver_gib": 13.71, "within_limit": true}
+WYNIK {"name": "s56_XD_s2", "mbytes": 0.35, "steps": 954, "tokens": 31260672, "final_val_bpb": 1.5248, "profile": {"wall_s": 142.8, "peak_rss_gib": 5.55, "mps_driver_gib": 13.71, "within_limit": true}
+WYNIK {"name": "s56_XDT_s0", "mbytes": 50.682, "steps": 860, "tokens": 28180480, "final_val_bpb": 1.49, "profile": {"wall_s": 153.2, "peak_rss_gib": 5.77, "mps_driver_gib": 16.74, "within_limit": true
+s56_CD_lr0.032_s0: val_bpb 1.2728
+s56_CD_lr0.064_s0: val_bpb 1.2712
+s56_CD_lr0.128_s0: val_bpb 1.2745
+s56_CD_lr0.064_s1: val_bpb 1.2712
+s56_CD_lr0.064_s2: val_bpb 1.2727
+WYNIK {"tag": "s56_CD", "param": "lr", "points_seed0": {"0.032": 1.2728, "0.064": 1.2712, "0.128": 1.2745}, "best": 0.064, "bracketed": true, "best_seeds": [1.2712, 1.2712, 1.2727], "rest": ["--corpus", "data/code.bin", "--time_budget_s", "103.9", "--eval_every", "100000000", "--timeout_s", "1800", "--opt", "muon", "--muon_lr", "0.04", "--layers", "1", "--bs", "256", "--sorted_k", "8", "--sorted_c", "4", "--sorted_mode", "stream", "--train_from", "0.5"]}

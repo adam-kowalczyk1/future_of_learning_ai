@@ -37,6 +37,8 @@ class Corpus:
     sorted_excl: int = 0  # trening: pomijaj sąsiadów bliżej niż tyle bajtów od zapytania
     sorted_shift: int = 0  # kontrola negatywna: sąsiedzi dla pozycji przesuniętej o tyle bajtów
     train_lo: int = 0  # okna treningowe losowane z [train_lo, split)
+    sorted2: object = None  # drugi magazyn strumieniowy: porządek po KLASACH bajtów (Iteracja 57); wynik jako przedostatni element ng
+    sorted2_m: int = 40
     sorted_cand: int = 0  # tryb strumieniowy: kandydatów na stronę (0 = 2K); do audytu ≥ 128
     sorted_limit: int = -1  # ≥ 0: tryb strumieniowy (SortedAll): sąsiad ważny, gdy p < min(t, limit); 0 = bez limitu
 
@@ -57,6 +59,8 @@ def windows(c: Corpus, off: int, pos: torch.Tensor, ctx: int):
     j = torch.arange(ctx, device=c.full.device)
     ng = [torch.where(j >= k - 1, t[idx[:, :-1]].long(), c.rows) for k, t in zip(c.orders, c.ng_idx)]
     if c.sorted is not None:  # ostatni element listy: (bajty sąsiadów, długości dopasowania ucięte do kontekstu w oknie, maska)
+        if c.sorted2 is not None:  # sąsiedzi o wspólnej historii klas; głosują prawdziwymi następnymi bajtami
+            ng.append(c.sorted2.neighbors(c.full, idx[:, 1:], c.sorted_k, c.sorted2_m, max(c.sorted_limit, 0), c.sorted_cand))
         if c.sorted_limit >= 0:  # arena strumieniowa: cała przeszłość dozwolona, także sprzed okna — INNA metryka niż okna 128
             q = (idx[:, 1:] + c.sorted_shift).clamp(max=len(c.full) - 1) if c.sorted_shift else idx[:, 1:]
             ng.append(c.sorted.neighbors(c.full, q, c.sorted_k, c.sorted_m, c.sorted_limit, c.sorted_cand, idx[:, 1:] if c.sorted_shift else None))

@@ -2109,6 +2109,38 @@ Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP; H55b POTWIERDZONE osobno)
 Następne pytanie: czy czytnik wytrenowany na jednym korpusie działa na innym po samym sortowaniu, w tej samej arenie (Iteracja 56).
 ```
 
+```text
+Iteracja: 56 | Domena: LLM (cel v4; bramka nowości: CZĘŚCIOWO ZNANE) | Sprzęt: M1 Max MPS + 1 rdzeń CPU, maszyna nieobciążona
+  (scripts/run_iter56.sh → logs/s56_*; arena strumieniowa jak w Iteracji 55)
+Oś przełomu & Mechanizm: „nowy korpus = sortowanie” w arenie strumieniowej — model trenowany na enwik8 oceniany na kodzie
+  (data/code.bin, 12,7 MB) z magazynem kodu rosnącym w trakcie czytania, bez żadnego kroku gradientu na kodzie.
+Kotwica problemu & Odrzucone ukryte założenie: że czytnik pamięci uczy się umiejętności niezależnej od korpusu.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): 103,9 s treningu, 1 warstwa d = 96, Muon, wsad 256; liczby dla kodu =
+  wszystkie pozycje okien walidacyjnych kodu, ocena domyślna [VERIFIED]:
+      X-D: sam czytnik z enwik8 → kod, zero gradientu na kodzie     1,5326 / 1,5486 / 1,5456   średnia 1,5423
+      X-DT: czytnik + tablice z enwik8 → kod (1 seed)               1,6134 (tablice niosą treść enwik8 i szkodzą)
+      C-D: sam czytnik trenowany od zera na kodzie (lr: 0,032 → 1,2728; 0,064 → 1,2712; 0,128 → 1,2745; optimum wewnątrz siatki)
+                                                                    1,2712 / 1,2712 / 1,2727   średnia 1,2717
+           C-D w ocenie ścisłej: wszystkie pozycje 1,2686; pozycje 64–127: 1,2599; ten sam model z magazynem zamrożonym: 1,73–1,74
+      odniesienia na kodzie: PPMd rząd 16 → 1,2537 (1,5 s CPU) | xz → 1,4106 | PPMd rząd 6 → 1,4243
+      wcześniej, metryka okien: model z tablicami z enwik8 bez adaptacji 3,396; czytnik statyczny 2,057; przepis od zera 1,745
+  Na enwik8 te same biegi odtwarzają Iterację 55: sam czytnik 1,5076–1,5120, czytnik + tablice 1,4733 (pozycje 64–127, ściśle).
+  Koszt: sortowanie kodu 0,63 s; krok C-D 173 ms (601 kroków), krok X-D 109–113 ms (920–954 kroków).
+Artefakty Inżynieryjne & Testy (Full Dev): bez zmian w kodzie; 69 testów szybkich.
+Dowód / Literatura / Kod [etykiety]: prerejestracja 99c54a9 [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H56a (X-D na kodzie ≤ PPMd rzędu 16 = 1,2537; odrzucenie przy ≥ 1,4243): 1,5423 → ODRZUCONE.
+  H56b (C-D ≤ 1,2537; odrzucenie przy ≥ 1,4243): 1,2717 (ściśle 1,2686) → NIEROZSTRZYGNIĘTE — 0,015–0,018 za PPMd.
+  Cena braku treningu na nowym korpusie: 1,5423 − 1,2717 = 0,271 bpb.
+  Audyt: (1) liczba dla kodu obejmuje początek okna, gdzie pień ma mało kontekstu (w 64–127 C-D ma 1,260 — nadal za PPMd);
+  (2) walidacja kodu to tylko 0,64 MB; (3) na kodzie pamięć rosnąca daje aż 0,46 bpb (1,73 → 1,27) — kod powtarza się lokalnie.
+Werdykt: ODRZUCONE  (Decyzja pętli: DISCARD tezy „nowy korpus = samo sortowanie” dla obecnego czytnika; H56b NIEROZSTRZYGNIĘTE)
+  Bez treningu na nowym korpusie model traci 0,27 bpb i przegrywa z PPMd o 0,29; trenowany na kodzie przez 104 s dochodzi do PPMd
+  na 0,02. Czytnik w obecnej postaci jest specyficzny dla korpusu (osadzenia bajtów, macierz wyjściowa, pień).
+Następne pytanie: czy pamięć posortowana po klasach bajtów zamiast po bajtach daje uogólnienie, którego dosłowne dopasowania
+  nie mają (Iteracja 57).
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
@@ -2289,6 +2321,29 @@ Nie CONCLUDE; eskalacja niepotrzebna.
 **Decyzja: PIVOT.** Od Iteracji 54 każda hipoteza przechodzi bramkę nowości (PROTOCOL.md, Aktualizacja v4), a punkt odniesienia obejmuje klasyczne kompresory. Linia „strojenie przepisu z tablicami” zamknięta (Iteracja 53 kończy ją jako pomiar kontrolny). Kolejka w `IDEAS_QUEUE.md` przepisana pod bramkę nowości.
 
 **Czego nie twierdzę.** Hipoteza z Iteracji 54 składa się ze znanych części (bramka: `CZĘŚCIOWO ZNANE`); nie znalazłem tylko tego konkretnego połączenia i testu przenoszenia. Brak trafień w przeszukanych źródłach nie dowodzi, że nikt tego nie zrobił.
+
+## 1m. Pętla Zewnętrzna nr 12 (po Iteracjach 53–56; cel v4) — 2026-12-02 18:15
+
+**Co doszło**
+
+| Iteracja | Wynik | Werdykt |
+|---|---|---|
+| 53 | równy czas 588 s: przepis z tablicami lepszy od małego Transformera o 0,15–0,17 (pomiar kontrolny, linia zamknięta) | POTWIERDZONE |
+| 54 | czytnik posortowanych kontekstów: remis z tablicami w porównywalnej części okna; PPMd lepszy od wszystkich modeli w metryce okien | NIEROZSTRZYGNIĘTE (przeniesienie: ODRZUCONE) |
+| 55 | pamięć rosnąca w trakcie czytania: 1,476 wobec strojonego PPMd 1,562; samo dopisywanie do pamięci daje 0,15 bpb; zpaq w najmocniejszej metodzie lepszy (1,437) | POTWIERDZONE |
+| 56 | model z enwik8 na kodzie bez gradientu: 1,542 wobec PPMd 1,254; trenowany na kodzie 1,272 | ODRZUCONE |
+
+**Wzorzec `[INFERRED]`.**
+1. W tej skali o wyniku decyduje pamięć, nie sieć: zamrożenie pamięci kosztuje 0,15 bpb na enwik8 i 0,46 na kodzie, a cała sieć (pień + tablice ponad sam czytnik) daje 0,035.
+2. Część uczona gradientem potrzebuje mało danych i czasu (15 s → 1,66; 104 s → 1,48), ale jest specyficzna dla korpusu: bez treningu na nowym korpusie traci 0,27.
+3. Wszystko, co dotąd zbudowałem, opiera się na dosłownych dopasowaniach — tak samo jak PPM. Przewaga zpaq (1,437) bierze się z wielu rodzajów kontekstów naraz (słowa, konteksty z lukami), czyli z ręcznie zaprojektowanego uogólnienia. Uogólnienia uczonego albo wyliczonego z danych w mojej pamięci nie ma.
+4. Bramka nowości działa: trzy pomysły odpadły przed testem jako opublikowane, a potwierdzony wynik (Iteracja 55) opisuję jako połączenie znanych części, nie odkrycie.
+
+**Operator: Constraint Manipulation — zdjąć ograniczenie „sortujemy bajty”.** Porządek sufiksowy można zbudować na dowolnym ciągu symboli wyprowadzonym z tekstu. Jeśli symbole są klasami (kilka bajtów → jedna klasa), sąsiedzi dzielą długą historię klas mimo różnych bajtów — pamięć zaczyna uogólniać. Klasy można wyliczyć samym zliczaniem (skupienia bajtów o podobnych następnikach i poprzednikach), bez gradientu. To najtańsza postać pytania „czy abstrakcję da się zrobić sortowaniem”.
+
+**Decyzja: DEEPEN (jeden krok), z warunkiem wyjścia.** Iteracja 57 sprawdza drugi magazyn na klasach bajtów, z kontrolą na klasach losowych i odniesieniem na klasach ręcznych. Jeśli zysk < 0,003 bpb albo klasy losowe dają to samo co wyliczone — linia „pamięć posortowana” jest zakończona jako inżynieria kompresji i pętla wraca do robotyki oraz do hipotez z bazy Alien (kolejka, pozycje 4–8).
+
+**Czego nie twierdzę.** Wynik z Iteracji 55 nie jest przełomem: kompresory z mieszaniem kontekstów uczą się w trakcie czytania od lat, a najmocniejszy zmierzony (zpaq) jest lepszy. Nie mierzyłem paq8 ani cmix.
 
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
