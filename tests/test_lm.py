@@ -68,3 +68,19 @@ def test_train_energy_model_counts_dense_table_traffic():
     assert abs(e["mem"] - 100 * 28 * PJ["ddr_64b"] / 8 / 1e6) < 1e-9
     s = lm_train_uj_per_token(2e6, touched_params_per_token=100)
     assert abs(s["mem"] - e["mem"]) < 1e-9  # ta sama liczba parametrów na token → ten sam koszt
+
+
+def test_time_budget_stops_on_measured_time_and_anneals_by_time():
+    """Budżet czasu: trening kończy się po przekroczeniu budżetu (o najwyżej jeden krok), niezależnie od `steps`."""
+    import numpy as np
+
+    from src.data.corpus import load_corpus
+    from src.learning.train_lm import train_lm
+    from src.models.lm import ByteLM, LMConfig
+
+    c = load_corpus(data=np.random.default_rng(0).integers(0, 8, 30_000, dtype=np.uint8))
+    torch.manual_seed(0)
+    m = ByteLM(LMConfig(16, 1, 2, 32))
+    curve = train_lm(m, c, steps=10**9, lr=0.01, bs=8, eval_every=10**9, log=lambda s: None, time_budget_s=0.5)
+    assert len(curve) == 2 and 0.5 <= curve[-1]["t_train_s"] < 0.8 and curve[-1]["step"] > 5
+    assert curve[-1]["val_bpb"] < curve[0]["val_bpb"]

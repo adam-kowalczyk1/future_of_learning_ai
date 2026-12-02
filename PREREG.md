@@ -891,3 +891,18 @@ Kryteria:
 - Raportowane: R* i jego wsad (korekta odniesienia, jeśli R* < 2,1225 o więcej niż 0,01); wyniki przepisu przy wsadach 512 i 1024; tokeny w budżecie; pamięć.
 
 Znane ograniczenia przed startem: tylko wsad i lr są strojone po stronie baseline'u (bez Muona — Muon dla baseline'u to osobny wariant, zmierzony w Iteracji 21: zysk 0,10 przy równych krokach, ale krok 1,31× dłuższy); krótki budżet; jeden model.
+
+## Iteracja 52 — LLM — ostateczna tabela przy równym czasie z zatrzymaniem PO CZASIE (103,9 s) (enwik8) (2026-12-02)
+
+Skąd: Pętla Zewnętrzna nr 10. W Iteracjach 45, 50, 51 równość czasu wynikała z liczby kroków dobranej sondą; sondy myliły się o 8–15%, a czas kroku wahał się ±5–7% między biegami. Nowe narzędzie: `train_lm(time_budget_s=...)` / `scripts/lm.py --time_budget_s` — trening kończy się, gdy zmierzony czas treningu osiągnie budżet, harmonogram lr zależy od ułamka zużytego czasu (test jednostkowy: zatrzymanie w granicy jednego kroku).
+
+Biegi (`scripts/run_iter52.sh`; maszyna nieobciążona, sekwencyjnie; każdy z `--time_budget_s 103.9`; lr strojone `scripts/lr_bracket.py` z domknięciem; 3 seedy):
+- baseline fp96, 4 warstwy, AdamW: wsad 64 i wsad 128 (lr od 0,008);
+- przepis: 1 warstwa d = 96 + tablice 4×2^16 + Muon lr 0,04: wsad 256 i wsad 128 (lr od 0,032).
+
+Kryteria:
+- H52: najlepszy wariant przepisu ma średnią ≤ (najlepsza średnia baseline'u) − 0,25 i każdy jego seed jest lepszy od każdego seeda najlepszego wariantu baseline'u.
+- Werdykt: POTWIERDZONE, jeśli H52; ODRZUCONE, jeśli przewaga < 0,15 bpb; inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane: czy baseline z wsadem 128 bije wsad 64 przy dokładnie równym czasie (interpolacja z Iteracji 51 przewiduje ~2,116 wobec 2,1225); przepis wsad 256 wobec 128; liczba kroków i tokenów uzyskana w budżecie; zgodność z wynikami o stałej liczbie kroków (przepis, wsad 256: 1,7740 w 94 s; baseline, wsad 64: 2,1225 w 103,9 s).
+
+Znane ograniczenia przed startem: harmonogram zależny od czasu to inna procedura niż harmonogram po krokach (ta sama dla obu stron); budżet krótki; jeden model.

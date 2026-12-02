@@ -2074,6 +2074,27 @@ Nie CONCLUDE; eskalacja niepotrzebna (pomiary mieszczą się w minutach).
 3. Iteracja 40 (pełna epoka): werdykt po domknięciu siatki ramienia 4-warstwowego.
 Nie CONCLUDE; eskalacja niepotrzebna.
 
+## 1k. Pętla Zewnętrzna nr 10 (po Iteracjach 40, 49, 50, 51; cel v3) — 2026-12-02 13:30
+
+**Co doszło**
+
+| Iteracja | Wynik | Werdykt |
+|---|---|---|
+| 40 | pełna epoka (95 M tokenów): zysk tablic + Muona 0,164 bpb; płytki model lepszy od baseline'u o 0,114 | POTWIERDZONE |
+| 49 | robotyka, 6 stawów: ogólna reszta „na staw” usuwa stratę od sprężystości; sprzężenie stawów pozostaje granicą | POTWIERDZONE |
+| 50 | równy czas: wsad 256 daje 1,774 zamiast 1,813; mniejsze tablice nie pomagają | POTWIERDZONE |
+| 51 | strojenie wsadu baseline'u nie zmienia odniesienia przy równym czasie (R* = 2,1225); przewaga 0,32–0,35 | POTWIERDZONE |
+
+**Wzorzec `[INFERRED]`.** Pod celem v3 główny przepis jest już ustalony (1 warstwa + tablice + Muon, wsad 256) i dalsze zyski nie pochodzą z modelu, tylko z dopasowania procedury do zegara: wsad pod stały narzut kroku (50), liczba kroków pod budżet czasu (45). Jednocześnie sam pomiar okazał się słabym ogniwem: sondy czasu kroku myliły się o 8–15%, czas kroku wahał się ±5–7% między biegami, a ja raz zaraportowałem wynik, zanim sprawdziłem jego czas (51). Przy różnicach rzędu 0,3 bpb to nie zmienia wniosków, ale przy różnicach rzędu 0,01–0,03 (np. który wsad jest lepszy) już tak.
+
+**Operator: Problem Reformulation — czas jako zmienna pierwszego rzędu w pętli treningu.** Zamiast „N kroków, które według sondy zmieszczą się w T sekund”: trening kończy się, gdy zmierzony czas treningu osiągnie T, a harmonogram lr zależy od ułamka zużytego czasu. Równość czasu staje się dokładna z konstrukcji, sondy znikają.
+
+**Kierunek: DEEPEN.**
+1. Iteracja 52: zatrzymanie po czasie w `train_lm` + ostateczna tabela przy 103,9 s (baseline wsad 64 i 128; przepis wsad 256).
+2. Iteracja 53: równy czas po pełnej epoce (588 s) tym samym narzędziem — czy płytki model nadal wygrywa z głębokim, gdy budżet jest 5,7× dłuższy.
+3. Potem: realna szybkość generacji (pamięć podręczna kluczy); robotyka — sieć resztowa na obiekcie D.
+Nie CONCLUDE; eskalacja niepotrzebna.
+
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
 ### 2.1 LLM od zera: algorytmika i dane — `llm_algorytmika_dane.md`

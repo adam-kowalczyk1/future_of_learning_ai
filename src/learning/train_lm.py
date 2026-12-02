@@ -14,9 +14,11 @@ from src.models.lm import ByteLM, cost
 
 
 def train_lm(model: ByteLM, corpus: Corpus, steps=2000, lr=2e-3, bs=64, eval_every=250, trunk_lr_mult=1.0, name="", log=print, opt_name="adamw", muon_lr=0.02,
-             table_opt="dense", table_lr_mult=1.0):
+             table_opt="dense", table_lr_mult=1.0, time_budget_s=None):
     """table_opt="rows": tablice n-gramów aktualizuje LazyRowAdam (tylko użyte wiersze) zamiast gęstego AdamW.
-    table_lr_mult: mnożnik lr samych tablic (domyślnie 1 = to samo lr co pozostałe parametry AdamW)."""
+    table_lr_mult: mnożnik lr samych tablic (domyślnie 1 = to samo lr co pozostałe parametry AdamW).
+    time_budget_s: budżetem jest CZAS treningu (suma czasów kroków z synchronizacją, bez ewaluacji) — trening kończy się,
+    gdy czas osiągnie budżet, a kosinusowy harmonogram lr zależy od ułamka zużytego czasu; `steps` jest wtedy ignorowane."""
     dev, ctx = corpus.full.device, model.cfg.ctx
     ng_params = list(model.ng.parameters())
     trunk = [p for p in model.parameters() if all(p is not q for q in ng_params)]
@@ -38,19 +40,21 @@ def train_lm(model: ByteLM, corpus: Corpus, steps=2000, lr=2e-3, bs=64, eval_eve
     flops_tok = cost(model)["flops_train_tok"]
     t_train, step, curve = 0.0, 0, []
     while True:
-        if step % eval_every == 0 or step >= steps:
+        done = step >= steps if time_budget_s is None else t_train >= time_budget_s
+        if step % eval_every == 0 or done:
             bpb = val_bpb(model, corpus)
             tok = step * bs * ctx
             curve.append({"step": step, "tokens": tok, "train_flops": tok * flops_tok, "t_train_s": round(t_train, 1), "val_bpb": round(bpb, 4)})
             log(f"{name} step {step} tok {tok/1e6:.1f}M t {t_train:.0f}s val_bpb {bpb:.4f}")
-            if step >= steps:
+            if done:
                 if row_opt is not None:
                     model.row_grads, model.table_bytes_per_step = None, row_opt.bytes_per_step()
                     for p in ng_params:
                         p.requires_grad_(True)
                 return curve
         t0 = time.perf_counter()
-        cur = lr * min(1.0, (step + 1) / 100) * (0.1 + 0.45 * (1 + math.cos(math.pi * step / steps)))
+        prog = step / steps if time_budget_s is None else min(t_train / time_budget_s, 1.0)
+        cur = lr * min(1.0, (step + 1) / 100) * (0.1 + 0.45 * (1 + math.cos(math.pi * prog)))
         for o in opts:
             for gp in o.param_groups:
                 gp["lr"] = cur / lr * gp["base"] * gp["mult"] if "base" in gp else cur * gp["mult"]
