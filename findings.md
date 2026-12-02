@@ -2132,6 +2132,21 @@ Nie CONCLUDE; eskalacja niepotrzebna.
 3. Potem: realna szybkość generacji (pamięć podręczna kluczy); robotyka — sieć resztowa na obiekcie D.
 Nie CONCLUDE; eskalacja niepotrzebna.
 
+## 1l. Pętla Zewnętrzna nr 11 — PIVOT po korekcie kursu użytkownika (cel v4) — 2026-12-02 16:00
+
+**Wyzwalacz.** Polecenie użytkownika z 15:10: „Masz szukać rewolucji czegoś do czego jeszcze nikt nie doszedł” — po moim streszczeniu ok. 50 iteracji jako dokładnych pomiarów mechanizmów już znanych.
+
+**Synteza `[INFERRED]`, trzy obserwacje.**
+1. *Okolica mojego przepisu jest zajęta.* Każdy kolejny pomysł w pobliżu tablic n-gramów sprawdzony w literaturze okazywał się opublikowany w ostatnich miesiącach: tablice uczone (Over-Encoding, LongCat — sekcja 2.6), zliczenia × macierz wyjściowa jako osadzenie wejściowe (COUNT, arXiv 2610.20456, X 2026 `[REPORTED]`: zysk równy 46–89% obliczeń, adaptacja bez treningu przez podmianę tablic zliczeń), uwaga adresowana bitami znaków (Direct access attention, arXiv 2611.38402, XI 2026 `[REPORTED]`). Dalsze strojenie przepisu nie da niczego, czego ktoś już nie ma.
+2. *Brakowało mi klasycznego punktu odniesienia.* `[VERIFIED]` na wycinku 3 MB enwik8: kompresor PPMd (rząd 16) koduje ostatnie 5% przy znanych 95% z 1,85 bpb w ok. 1 s jednego rdzenia CPU; xz 2,21. Pełny pomiar na 100 MB jest częścią Iteracji 54. Jeśli PPMd na pełnych danych zejdzie w okolice 1,7 (liczby z literatury kompresji `[REPORTED]`, do potwierdzenia), to moje „dokładniej i szybciej” z Iteracji 43–53 dotyczy wyłącznie porównania z małym Transformerem, a nie z najlepszą tanią metodą. To zastrzeżenie obejmuje wstecz wszystkie wpisy LLM pod celem v3.
+3. *Wspólny wzorzec moich potwierdzonych wyników:* to, co ma znaną strukturę, opłaca się policzyć wprost (zliczenie, rozwiązanie układu równań), a sieć zostawić dla reszty. Tablice haszowane robią to połowicznie: adres jest stały (ostatnie 2–6 bajtów), a treść i tak uczy gradient.
+
+**Operator: Structural Bisociation — algorytmy tekstowe z kompresji × mały model neuronowy.** Sortowanie wszystkich kontekstów korpusu (tablica sufiksów odwróconego tekstu) daje za jednym razem dopasowania dowolnej długości bez haszowania i bez uczonych parametrów; sąsiedzi zapytania w tym porządku to okno transformaty Burrowsa–Wheelera. Hipoteza robocza: uczenie korpusu = sortowanie (CPU, sekundy), a gradient uczy tylko małego czytnika, który może się przenosić między korpusami.
+
+**Decyzja: PIVOT.** Od Iteracji 54 każda hipoteza przechodzi bramkę nowości (PROTOCOL.md, Aktualizacja v4), a punkt odniesienia obejmuje klasyczne kompresory. Linia „strojenie przepisu z tablicami” zamknięta (Iteracja 53 kończy ją jako pomiar kontrolny). Kolejka w `IDEAS_QUEUE.md` przepisana pod bramkę nowości.
+
+**Czego nie twierdzę.** Hipoteza z Iteracji 54 składa się ze znanych części (bramka: `CZĘŚCIOWO ZNANE`); nie znalazłem tylko tego konkretnego połączenia i testu przenoszenia. Brak trafień w przeszukanych źródłach nie dowodzi, że nikt tego nie zrobił.
+
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
 ### 2.1 LLM od zera: algorytmika i dane — `llm_algorytmika_dane.md`
