@@ -1,0 +1,73 @@
+{
+ "params": {
+  "seeds": 3,
+  "seed0": 60,
+  "servo": 0,
+  "ks": "5",
+  "policy": 1,
+  "policy_steps": 300,
+  "hist": 10,
+  "out": "logs/iter46_pol300_servo0.json"
+ },
+ "theta_prawdziwe": {
+  "A": 0.01539,
+  "B": 0.00168,
+  "D": 0.01131,
+  "E": 0.00131,
+  "G1": 0.38259,
+  "G2": 0.13734,
+  "bv": 0.2,
+  "tc": 0.03
+ },
+ "odniesienie_pd": [
+  0.1355,
+  0.0331
+ ],
+ "odniesienie_pd_grawitacja": [
+  0.1073,
+  0.0003
+ ],
+ "odniesienie_krawedz": [
+  false,
+  false
+ ],
+ "sysid": [],
+ "polityka": [
+  {
+   "seed": 60,
+   "epizody": 5,
+   "J": [
+    0.1086,
+    0.0071
+   ],
+   "delay": 5,
+   "t_polityka_s": 56.4
+  },
+  {
+   "seed": 61,
+   "epizody": 5,
+   "J": [
+    0.1104,
+    0.0086
+   ],
+   "delay": 5,
+   "t_polityka_s": 53.8
+  },
+  {
+   "seed": 62,
+   "epizody": 5,
+   "J": [
+    0.1115,
+    0.0101
+   ],
+   "delay": 5,
+   "t_polityka_s": 54.3
+  }
+ ],
+ "profile": {
+  "wall_s": 170.6,
+  "peak_rss_gib": 0.87,
+  "mps_driver_gib": 0.0,
+  "within_limit": true
+ }
+}

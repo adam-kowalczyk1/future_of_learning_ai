@@ -1,3 +1,4 @@
 ep40_base_lr0.004_s0: val_bpb 1.9168
 ep40_base_lr0.008_s0: val_bpb 1.854
 ep40_base_lr0.016_s0: val_bpb 1.8657
+ep40_base_lr0.008_s1: val_bpb 1.8462
