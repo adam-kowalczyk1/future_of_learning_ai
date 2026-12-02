@@ -1092,6 +1092,44 @@ Następne pytanie: czy politykę neuronową da się uczyć w ZIDENTYFIKOWANYM sy
   mała sieć ucząca się tylko reszty (strefa martwa, Stribeck) zamyka lukę 6% na obiekcie serwa?
 ```
 
+```text
+Iteracja: 30 | Domena: LLM | Sprzęt: M1 Max MPS (src/, scripts/lr_bracket.py, scripts/run_iter30.sh)
+Oś przełomu & Mechanizm: granica obliczeń na token przy jakości dostrojonego baseline'u — tablice n-gramów z pniem
+  zredukowanym do jednej wąskiej warstwy albo do zera warstw (model log-liniowy: osadzenia → norma → głowica).
+Kotwica problemu & Odrzucone ukryte założenie: że przy tym budżecie danych Transformer jest w ogóle potrzebny do
+  osiągnięcia jakości baseline'u.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, 2000 kroków (16,4 M tokenów), tablice 4×2^16,
+  lr AdamW strojone w każdym ramieniu (wszystkie optima wewnątrz siatek), 3 seedy
+  [VERIFIED, logs/g30_*_bracket.json; wiersze L1 d = 96 i 4 warstwy z Iteracji 28 i 24]:
+                                   FLOPs tren./token   val bpb (seedy 0/1/2)       średnia  okna nowe    model, tablice 4 bit
+      baseline fp96, 4 warstwy     3,391e6 (1×)        2,1164 / 2,1268 / 2,1242    2,1225   2,200–2,210   1,0 MB
+      Z:   0 warstw, d = 96        1,486e5 (22,8×)     2,0765 / 2,0799 / 2,0847    2,0804   2,148–2,157  13,2 MB
+      S32: 1 warstwa, d = 32       1,724e5 (19,7×)     1,9486 / 1,9486 / 1,9522    1,9498   2,030–2,034   4,8 MB
+      S48: 1 warstwa, d = 48       3,139e5 (10,8×)     1,9019 / 1,9073 / 1,9135    1,9076   1,985–1,997   6,9 MB
+      S64: 1 warstwa, d = 64       4,923e5 (6,9×)      1,8818 / 1,8803 / 1,8881    1,8834   1,963–1,972   9,1 MB
+      (1 warstwa, d = 96           9,596e5 (3,5×)                                  1,8580                13,5 MB)
+      (4 warstwy, d = 96           3,393e6 (1,0×)                                  1,8186                13,7 MB)
+  Ramiona z warstwą: Muon lr 0,04 dla bloku; ramię Z: sam AdamW (brak macierzy ukrytych).
+  Kwantyzacja tablic do 4 bitów: +0,002 do +0,004 bpb we wszystkich 12 biegach.
+  FLOPs wnioskowania na token: Z 4,95e4, S32 5,75e4, S48 1,05e5 wobec 1,130e6 baseline'u.
+  Jedna wąska warstwa uwagi (S32 wobec Z) daje 0,13 bpb przy 16% większych FLOPs i 2,8× mniejszej pamięci.
+  Pamięć pracy 4,0–4,2 GiB RSS + 3,1–3,4 GiB MPS. Czasy kroków zanieczyszczone (2–3 zadania GPU naraz).
+Artefakty Inżynieryjne & Testy (Full Dev): scripts/run_iter30.sh; bez zmian w src/ dla tego pomiaru.
+Dowód / Literatura / Kod [etykiety]: prerejestracja w commicie eaf8a9f [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  G1 (ramię o ≥ 10× mniejszych FLOPs: wszystkie seedy ≤ 2,1268 i średnia ≤ 2,1225): Z, S32 i S48 → TAK.
+  Audyt: (1) model BEZ ŻADNEJ warstwy uwagi (uczony model n-gramowy) bije 4-warstwowy Transformer po 16,4 M tokenów —
+  to znaczy, że w tym budżecie baseline nie nauczył się jeszcze nawet statystyk krótkich kontekstów; wszystkie
+  mnożniki z Iteracji 27, 28 i 30 są mnożnikami względem tak niedouczonego punktu odniesienia; (2) nie wynika z tego
+  nic o budżetach, w których pień zaczyna korzystać z długich kontekstów (Iteracje 29 i 35 mierzą 41 M tokenów);
+  (3) wymiana obliczeń na pamięć: 5–13 MB zamiast 1 MB; (4) odczyt 4 wierszy tablic na token nie jest w FLOPs.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP / PROCEED)
+  Przy 16,4 M tokenów jakość dostrojonego baseline'u jest osiągalna przy ~20× mniejszych FLOPs na token
+  (1 warstwa d = 32 + tablice: 1,950 wobec 2,123), a granica „zero warstw” (23×) nadal jest lepsza od baseline'u.
+Następne pytanie: jak ta granica przesuwa się z budżetem (Iteracje 29, 35) i czy zliczanie zamiast uczenia tablic
+  (Iteracja 31) usuwa także koszt uczenia tablic?
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

@@ -1,6 +1,6 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: INNER
-ostatni_zapis: "2026-12-02T03:14+01:00"
+ostatni_zapis: "2026-12-02T03:17+01:00"
 iteracje_zakonczone:
   1: "NIEROZSTRZYGNIĘTE — ternary przy równych bitach: 1,7729 vs 2,0366 (równe tokeny, TAK), vs 1,6580 (równe FLOPs treningu, NIE)"
   2: "NIEROZSTRZYGNIĘTE — model świata 0,1026 vs PID-oracle 0,1391; kryterium H2a wadliwe"
@@ -16,6 +16,7 @@ iteracje_zakonczone:
   14: "POTWIERDZONE — PID strojony w modelu świata: 0,1416 vs PID-50 0,2134 i PID-oracle 0,1391; polityka neuronowa 0,1019"
   16: "POTWIERDZONE — enwik8, 5000 kroków: tablice 1,8782 vs fp96 2,1215; zysk 0,2432 = 53,9% zysku z 2000 kroków (maleje z treningiem)"
   17: "ODRZUCONE — SO-ARM100 (pierwsza adaptacja): polityka 0,1390 vs komenda wprost 0,1038; żaden PID na wierzchu serwa też nie bije odruchu"
+  30: "POTWIERDZONE — granica FLOPs/token przy 16,4 M tokenów: 0 warstw + tablice 2,0804 (22,8× mniej FLOPs); 1 warstwa d = 32 → 1,9498 (19,7×); d = 48 → 1,9076 (10,8×); d = 64 → 1,8834 (6,9×); baseline 2,1225. Uwaga: baseline jest w tym budżecie słabszy od uczonego modelu n-gramowego."
   33: "POTWIERDZONE — identyfikacja LS (8 parametrów + opóźnienie) z 2–10 epizodów + PD + kompensacja: nominalny 0,1072 (siatka na obiekcie 0,1073), serwo 0,1196 (siatka na obiekcie 0,1230); LS 11–22 ms; polityka z sieci po 50 epizodach lepsza o 5–6%"
   26: "ODRZUCONE — d = 240, wspólne lr 0,004: fp240 1,9018; + tablice 1,8848; zysk 0,017 (próg 0,05). Wada testu: tablice chcą lr 0,032–0,064, pień 0,004 → powtórka z rozdzielonym lr = Iteracja 32"
   28: "POTWIERDZONE — tablice + Muon z mniejszym pniem (równe tokeny): 1 warstwa d = 96 → 1,8580 przy 3,53× mniejszych FLOPs/token; d = 48 → 1,8741 (3,28×); 2 warstwy → 1,8398 (1,92×); baseline 2,1225; tablice 4-bit +0,003 bpb"
@@ -36,7 +37,6 @@ iteracje_zakonczone:
 petla_zewnetrzna_1: "zrobiona 20:10 (findings.md sekcja 1a): operator Problem Reformulation, kierunek DEEPEN na dwóch osiach"
 iteracje_w_toku:
   29: "LLM, zysk Muon + tablice w funkcji budżetu (5000 i 400 kroków, obie strony strojone): bash scripts/run_iter29.sh → logs/iter29_run.log, logs/t29_*_bracket.json; uruchamiane po zakończeniu Iteracji 28 (maks. 2 zadania GPU naraz). Kryteria T1 (separacja), T2 (zysk ≥ 0,15 przy 5000 kroków)."
-  30: "LLM, granica FLOPs/token przy jakości baseline'u (0 warstw; 1 warstwa d = 32/48/64): bash scripts/run_iter30.sh → logs/iter30_run.log, logs/g30_*_bracket.json; uruchamiane po zakończeniu Iteracji 26. Kryterium G1: ramię o ≥ 10× mniejszych FLOPs z 3 seedami ≤ 2,1268 i średnią ≤ 2,1225."
   31: "LLM, tablice ZLICZEŃ n-gramów (późna fuzja, src/data/counts.py, --tables counts|both) zamiast tablic uczonych: bash scripts/run_iter31.sh → logs/iter31_run.log, logs/k31_*_bracket.json; uruchamiane po pojawieniu się logs/g30_L1d64_bracket.json. Kryterium Z1: K4 (4 warstwy + zliczenia) wszystkie seedy ≤ 1,9249 i średnia ≤ 1,9059; ODRZUCONE przy średniej > 2,0142."
   32: "LLM, tablice przy d = 240 z rozdzielonym lr (pień 0,004 stałe, lr tablic strojone: lr_bracket --fixed_trunk_lr): bash scripts/run_iter32.sh → logs/iter32_run.log, logs/h32_fp240_ng16_bracket.json; uruchamiane po pojawieniu się logs/k31_L4both_bracket.json. Kryteria jak w 26 (separacja od 1,8969; zysk ≥ 0,10)."
   34: "Robotyka (sym.), polityka neuronowa uczona w ZIDENTYFIKOWANYM symulatorze z 10 epizodów (IdentModel + train_policy, 3000 kroków): logs/iter34_run.log → logs/iter34_identpolicy_{nominal,servo}.json. Kryteria P1 (nominalny ≤ 0,1040), P2 (serwo ≤ 0,1145); ODRZUCONE przy nominalnym > 0,1072."
@@ -51,7 +51,7 @@ legacy: "stary kod przeniesiony do legacy/ (21:05); PREREG.md jest w katalogu g�
 nastepny_krok: "Zapisać werdykty 26, 28, 29, 30, 31 po zakończeniu biegów (kryteria w PREREG.md). Potem: głębokość × budżet (1 warstwa przy 5000 kroków vs wyniki Iteracji 29), czyste pomiary czasu kroku na nieobciążonej maszynie (4 warianty), a jeśli zliczenia działają — połączenie zliczeń z Muonem i małym pniem. Pętla Zewnętrzna nr 5 po 4 iteracjach od nr 4 (licznik niżej)."
 najlepszy_wynik: "PO AUDYTACH. LLM (enwik8, fp96, 2000 kroków, lr strojone osobno): baseline AdamW 2,1225; tablice 1,9059; Muon 2,0222; Muon + tablice 1,8186 (zysk 0,304, addytywny w 96%). Robotyka (symulacja): polityka z modelu świata z 50 epizodów J ≈ 0,102 — o 22% lepsza od najlepszego PID (0,131), remis z PD + kompensacją z prawdziwego modelu (0,104); PD + kompensacja z nauczonego modelu 0,108."
 odrzucone_z_rzedu: 0  # 33 potwierdzone
-iteracje_od_petli_zewnetrznej: 1
+iteracje_od_petli_zewnetrznej: 2
 literatura: "raport gotowy i wysłany: reports/Oszczędny trening modeli od zera.md; notatki w research_notes/"
 zasady_lokalne:
   - "Kolejka biegów w tle uruchamia scripts/lm.py na nowo przy każdym biegu: zmiany w src/ i scripts/ w trakcie kolejki muszą zostawić domyślną ścieżkę bez zmian; po każdej edycji od razu pytest (szybkie + -m slow)"

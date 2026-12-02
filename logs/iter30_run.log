@@ -21,3 +21,5 @@ g30_L1d64_lr0.032_s0: val_bpb 1.8853
 g30_L1d64_lr0.064_s0: val_bpb 1.8818
 g30_L1d64_lr0.128_s0: val_bpb 1.8864
 g30_L1d64_lr0.064_s1: val_bpb 1.8803
+g30_L1d64_lr0.064_s2: val_bpb 1.8881
+WYNIK {"tag": "g30_L1d64", "param": "lr", "points_seed0": {"0.032": 1.8853, "0.064": 1.8818, "0.128": 1.8864}, "best": 0.064, "bracketed": true, "best_seeds": [1.8818, 1.8803, 1.8881], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--ngram_orders", "2,3,4,6", "--ng_ptq_bits", "4", "--layers", "1", "--d", "64", "--opt", "muon", "--muon_lr", "0.04"]}
