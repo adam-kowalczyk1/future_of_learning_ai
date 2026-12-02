@@ -2421,6 +2421,42 @@ Następne pytanie: czy to samo dzieje się przy modelach i korpusach, na któryc
   (dziesiątki milionów parametrów, tokeny zamiast bajtów) — poza zasięgiem laptopa; lokalnie: okno włączenia i uczone tablice na wyjściu.
 ```
 
+```text
+Iteracja: 66 | Domena: LLM / dynamika uczenia (cel v4, tor A; operator GitHub & arXiv Mining z Pętli Zewnętrznej nr 14) | Sprzęt: M1 Max MPS; równa liczba kroków
+  (--prior_floor, --count_interp; scripts/run_iter66.sh → logs/j66_*)
+Oś przełomu & Mechanizm: kontrola po przeglądzie literatury — czy pułapka gotowej podpowiedzi (Iteracje 59, 62, 64) jest skutkiem
+  postaci mojego priorytetu (iloczyn czterech haszowanych tablic z ostrym wygładzaniem, zdolny do silnego „weta”), a nie kolejności.
+Kotwica problemu & Odrzucone ukryte założenie: że mój wynik przeczy literaturze w ogóle. Prace [REPORTED]: NGRAMRES (2022) — 5-gram
+  Knesera–Neya dodany do logitów od początku treningu, zysk 0,7–0,9 perpleksji na Wikitext-103; Cold Fusion (2018); „A Natural Bias
+  for Language Generation Models” (2023, priorytet unigramowy w obciążeniu wyjścia) — wszystkie raportują korzyść z priorytetu od początku.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, metryka okien 128, 4 warstwy d = 96, 2000 kroków, 3 seedy [VERIFIED]:
+                                                    P0: od kroku 0 (lr 0,004)     PA: kroki 600–1000 (lr 0,008)    różnica   waga mieszania na końcu
+      V1: priorytet tylko z rzędu 2                 2,3579 / 2,3730 / 2,3504      2,1138 / 2,0895 / 2,0808         0,266     0,95–0,96 / 0,91–0,92
+      V2: cztery rzędy, log-prawdop. ≥ −6           2,0239 / 2,0318 / 2,0259      1,9505 / 1,9478 / 1,9431         0,080     0,58 / 0,52–0,53
+      odniesienie: cztery rzędy bez ograniczenia (Iteracja 59)   2,0482            1,9674                           0,081     0,35 / —
+  Sama sieć bez priorytetu: 2,1225. Przy priorytecie z samego rzędu 2 wariant „od początku” jest od niej gorszy o 0,24.
+  Pomiar pomocniczy (same statystyki, bez sieci): średnia geometryczna czterech rzędów 2,387 bpb; sam rząd 6 — 3,750 (kolizje haszy
+  przy 2^16 wierszy); wygładzanie interpolowane 3,54–3,72 — z tych tablic nie da się zbudować pojedynczego dobrze wygładzonego n-gramu.
+Artefakty Inżynieryjne & Testy (Full Dev): --prior_floor; --count_interp (nieudana kontrola, zostaje udokumentowana z testem);
+  74 testy szybkie.
+Dowód / Literatura / Kod [etykiety]: prerejestracja 7662470 [VERIFIED]; streszczenia prac przez Lacuna [REPORTED] — pełnych tekstów
+  nie czytałem.
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H66 (w obu wariantach P0 − PA ≥ 0,04 z separacją → nie zależy od postaci priorytetu; w obu < 0,015 → artefakt): V1 0,266, V2 0,080,
+  separacja w obu → TAK. Moje przewidywanie co do V1 (0,02–0,04) było błędne: przy słabszym, czystszym priorytecie różnica jest
+  największa.
+  Audyt: (1) lr nie strojone osobno dla wariantów (P0 w V1 mógłby zyskać przy innym lr, ale 0,27 to dużo więcej niż typowy zysk
+  ze strojenia); (2) wszystkie warianty to nadal haszowane zliczenia z uczonymi wagami mieszania — nie odtworzyłem modelu
+  Knesera–Neya ze stałą wagą jak w NGRAMRES; (3) rozbieżność z literaturą pozostaje niewyjaśniona: kandydaci to skala (tam tokeny,
+  modele 100 M+, pełne epoki), stała zamiast uczonej wagi priorytetu i jakość wygładzania.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP; rekomendacja eskalacji przywrócona z zastrzeżeniem)
+  Pułapka nie jest skutkiem kolizji haszy ani silnego „weta”: występuje przy priorytecie z samego rzędu 2 (różnica 0,27) i przy
+  priorytecie z ograniczonym wetem (0,08). Dlaczego opublikowane prace widzą korzyść z priorytetu od początku, a ja stratę —
+  tego lokalnie nie rozstrzygnę.
+Następne pytanie: trwałość przy d = 240 (Iteracja 65, w toku); potem stała waga priorytetu zamiast uczonej (najbliższe NGRAMRES,
+  co da się tu odtworzyć).
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

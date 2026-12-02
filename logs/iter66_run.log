@@ -1,0 +1,12 @@
+WYNIK {"name": "j66_V1_P0_s0", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.3579, "profile": {"wall_s": 271.9, "peak_rss_gib": 3.28, "mps_driver_gib": 1.38, "within_limit": t
+WYNIK {"name": "j66_V1_PA_s0", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.1138, "profile": {"wall_s": 273.7, "peak_rss_gib": 3.27, "mps_driver_gib": 1.38, "within_limit": t
+WYNIK {"name": "j66_V2_P0_s0", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.0239, "profile": {"wall_s": 324.9, "peak_rss_gib": 3.88, "mps_driver_gib": 3.38, "within_limit": t
+WYNIK {"name": "j66_V2_PA_s0", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.9505, "profile": {"wall_s": 329.8, "peak_rss_gib": 4.02, "mps_driver_gib": 3.38, "within_limit": t
+WYNIK {"name": "j66_V1_P0_s1", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.373, "profile": {"wall_s": 272.9, "peak_rss_gib": 3.27, "mps_driver_gib": 1.38, "within_limit": tr
+WYNIK {"name": "j66_V1_PA_s1", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.0895, "profile": {"wall_s": 290.7, "peak_rss_gib": 3.28, "mps_driver_gib": 1.38, "within_limit": t
+WYNIK {"name": "j66_V2_P0_s1", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.0318, "profile": {"wall_s": 321.3, "peak_rss_gib": 4.03, "mps_driver_gib": 3.38, "within_limit": t
+WYNIK {"name": "j66_V2_PA_s1", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.9478, "profile": {"wall_s": 329.4, "peak_rss_gib": 4.03, "mps_driver_gib": 3.38, "within_limit": t
+WYNIK {"name": "j66_V1_P0_s2", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.3504, "profile": {"wall_s": 266.3, "peak_rss_gib": 3.28, "mps_driver_gib": 1.38, "within_limit": t
+WYNIK {"name": "j66_V1_PA_s2", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.0808, "profile": {"wall_s": 268.3, "peak_rss_gib": 3.28, "mps_driver_gib": 1.38, "within_limit": t
+WYNIK {"name": "j66_V2_P0_s2", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.0259, "profile": {"wall_s": 356.0, "peak_rss_gib": 4.03, "mps_driver_gib": 3.38, "within_limit": t
+WYNIK {"name": "j66_V2_PA_s2", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.9431, "profile": {"wall_s": 318.0, "peak_rss_gib": 4.02, "mps_driver_gib": 3.38, "within_limit": t
