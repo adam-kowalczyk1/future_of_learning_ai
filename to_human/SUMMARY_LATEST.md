@@ -1,4 +1,4 @@
-# Podsumowanie dla człowieka — stan na 2026-12-02 17:50
+# Podsumowanie dla człowieka — stan na 2026-12-02 18:55
 
 **W 30 sekund:** o 15:10 kurs został zmieniony na szukanie rzeczy, których nikt jeszcze nie zrobił. Od tego czasu: (1) mój kolejny pomysł okazał się opublikowany (COUNT, X 2026); (2) klasyczny kompresor PPMd okazał się dokładniejszy i wielokrotnie szybszy od wszystkich moich modeli językowych z ostatnich 50 iteracji; (3) pierwsza nowa hipoteza („uczenie przez sortowanie”) dała remis z dotychczasowym przepisem; (4) jej rozwinięcie — pamięć, która rośnie w trakcie czytania, bez żadnego kroku uczenia — bije strojony PPMd (1,476 wobec 1,562), ale przegrywa z mocniejszym kompresorem zpaq (1,437). To solidny wynik, nie przełom: podobne rzeczy kompresory z mieszaniem kontekstów robią od lat. Wyniki robotyki (symulacja) bez zmian.
 
@@ -19,6 +19,17 @@ Zasady wyrównane z kompresorami: model przewiduje każdy bajt, znając cały wc
 - **Audyt przeszedł:** w ocenie ścisłej cechy modelu są identyczne jak po ucięciu całej przyszłości; kontrola z podmienionymi sąsiadami daje 1,79; PPMd nie dał się poprawić strojeniem.
 - **Położenie względem klasyki:** przy zbliżonym czasie (ok. 100 s) model jest lepszy od zpaq w metodzie pośredniej o 0,064; wśród zmierzonych punktów leży na granicy jakość–czas.
 - **Czego ten wynik nie znaczy:** model nie bije najlepszej klasyki (zpaq w najmocniejszej metodzie jest lepszy o 0,04), a przy czasie PPMd (ok. 26 s) przegrywa (po 15 s treningu: 1,66). Sprzęt jest różny, więc czasy nie są wprost porównywalne; innych kompresorów (paq8, cmix) nie mierzyłem.
+
+## Dwa testy granic tej metody (Iteracje 56 i 57)
+
+| Pytanie | Wynik | Werdykt |
+|---|---|---|
+| Czy model wytrenowany na Wikipedii działa na kodzie po samym posortowaniu kodu (pamięć rośnie w trakcie czytania, zero uczenia)? | 1,542 wobec 1,254 dla PPMd na kodzie; trenowany na kodzie przez 104 s: 1,272 | ODRZUCONE |
+| Czy druga pamięć, posortowana po klasach bajtów zamiast po bajtach, daje uogólnienie? | zysk 0,004 (klasy wyliczone zliczaniem), 0,010 (klasy ręczne, jeden seed), −0,005 (klasy losowe) | NIEROZSTRZYGNIĘTE |
+
+- **Przeniesienie:** bez treningu na nowym korpusie model traci 0,27. Na kodzie sama pamięć rosnąca w trakcie czytania daje aż 0,46.
+- **Klasy:** efekt jest prawdziwy (klasy losowe szkodzą, wyliczone pomagają), ale mały — 0,3–0,7% — i kosztuje 45% dłuższy krok. Pierwszy przebieg tego testu unieważniłem: moja diagnostyka zajęła 27 GiB pamięci karty i spowolniła kolejne biegi.
+- **Decyzja:** linia „pamięć posortowana” jest zaparkowana. Dała jeden potwierdzony wynik (Iteracja 55) i jasne granice; dalsze zyski to inżynieria kompresji, a nie rzeczy nowe.
 
 ## Korekta z Iteracji 54: klasyka bije moje modele językowe w metryce okien
 
@@ -81,9 +92,8 @@ Przy dokładnie równym czasie treningu 588 s: punkt odniesienia 1,848; jedna wa
 
 ## Co dalej
 
+- Następna jest robotyka (pierwszy raz pod bramką nowości): adaptacja w trakcie pracy, gdy fizyka robota się zmienia — na podstawie nietestowanej hipotezy z bazy. Wyłącznie symulacja.
 - Każda hipoteza przechodzi sprawdzenie w literaturze przed testem; każdy wynik językowy stoi obok PPMd i zpaq.
-- Następny test (Iteracja 56): czy model wytrenowany na Wikipedii działa na kodzie po samym posortowaniu kodu — tym razem na równych zasadach (pamięć rosnąca w trakcie czytania), wobec PPMd na kodzie (1,254).
-- Potem: czytnik bez parametrów związanych z tożsamością bajtu (ten sam dla każdego korpusu i alfabetu) oraz sortowanie na poziomie abstrakcyjnych stanów zamiast bajtów.
 - Kolejka w `IDEAS_QUEUE.md`.
 
 ## Ograniczenia całości
@@ -94,4 +104,4 @@ Przy dokładnie równym czasie treningu 588 s: punkt odniesienia 1,848; jedna wa
 
 ## Gdzie co jest
 
-`findings.md` (wpisy iteracji; syntezy 1e–1l; literatura w 2.6), `results.tsv`, `DEAD_ENDS.md`, `IDEAS_QUEUE.md`, `PREREG.md`, `PROTOCOL.md` (cele v3 i v4), `logs/classic_baseline.json`, `logs/classic_sweep.json`, `logs/classic_zpaq.txt`, `src/`, `tests/` (69 szybkich + 2 wolne), `scripts/`.
+`findings.md` (wpisy iteracji; syntezy 1e–1l; literatura w 2.6), `results.tsv`, `DEAD_ENDS.md`, `IDEAS_QUEUE.md`, `PREREG.md`, `PROTOCOL.md` (cele v3 i v4), `logs/classic_baseline.json`, `logs/classic_sweep.json`, `logs/classic_zpaq.txt`, `src/`, `tests/` (70 szybkich + 2 wolne), `scripts/`.

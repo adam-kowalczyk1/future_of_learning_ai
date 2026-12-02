@@ -2141,6 +2141,44 @@ Następne pytanie: czy pamięć posortowana po klasach bajtów zamiast po bajtac
   nie mają (Iteracja 57).
 ```
 
+```text
+Iteracja: 57 | Domena: LLM (cel v4; bramka nowości słabsza: CZĘŚCIOWO ZNANE, sąsiedzi z pamięci) | Sprzęt: M1 Max MPS + CPU; maszyna UMIARKOWANIE OBCIĄŻONA innymi procesami
+  (src/data/classes.py, drugi SortedAll i drugi czytnik; scripts/run_iter57.sh → logs/s57_*; pierwszy przebieg w logs/invalid/)
+Oś przełomu & Mechanizm: uogólnienie przez sortowanie — drugi magazyn strumieniowy zbudowany na ciągu KLAS bajtów zamiast bajtów;
+  sąsiedzi dzielą długą historię klas mimo różnych bajtów i głosują prawdziwymi następnymi bajtami. Klasy wyliczone samym
+  zliczaniem (24 skupienia k-średnich na rozkładach następnika i poprzednika; wyszły m.in. samogłoski, grupy spółgłosek, cyfry,
+  wielkie litery, interpunkcja), zero gradientu.
+Kotwica problemu & Odrzucone ukryte założenie: że pamięć kontekstowa musi opierać się na dosłownych dopasowaniach.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, arena strumieniowa, 103,9 s treningu, lr 0,032, pozycje 64–127
+  w ocenie ścisłej; odniesienie DT mierzone na przemian z ramionami [VERIFIED]:
+                                         seedy 0/1/2                 średnia   kroki            ms/krok
+      DT (odniesienie, ten przebieg)     1,4776 / 1,4718 / 1,4744    1,4746    800 / 875 / 857  130 / 119 / 121
+      DT+K: + magazyn po klasach wyliczonych   1,4766 / 1,4679 / 1,4679   1,4708   509 / 592 / 599  204 / 176 / 174
+      DT+H: + klasy ręczne (seed 0)      1,4676                      —         569              183
+      DT+R: + klasy losowe (seed 0)      1,4830                      —         588              177
+  Zysk DT+K: 0,0038 na średnich (pary seedów: 0,0010 / 0,0039 / 0,0065); klasy ręczne: 0,0100 względem DT seed 0; klasy losowe:
+  −0,0054 (gorzej niż bez drugiego magazynu). Drugi magazyn wydłuża krok o ok. 45% (30% mniej kroków w budżecie), podwaja czas
+  sortowania (18–19 s wobec 8,4–9,0 s) i pamięć magazynu (1,8 GB); szczyt MPS 5,7–6,7 GiB.
+Artefakty Inżynieryjne & Testy (Full Dev): byte_classes (kmeans / hand / random), drugi czytnik w ByteLM, --sorted2; zwalnianie pamięci
+  podręcznej MPS po każdej porcji oceny; 70 testów szybkich.
+Dowód / Literatura / Kod [etykiety]: prerejestracja a13363e, uzupełnienie 2295d74 [VERIFIED]. Sąsiedzi [REPORTED, z pamięci —
+  NOT VERIFIED przeszukaniem]: modele klasowe n-gramów (1992), konteksty z lukami i normalizacje tekstu w kompresorach paq, N-Grammer.
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H57 (zysk średnich ≥ 0,010 i pełna separacja → potwierdzone; < 0,003 → odrzucone): zysk 0,0038, separacji brak
+  (DT+K seed 0: 1,4766 > DT seed 1: 1,4718) → NIEROZSTRZYGNIĘTE.
+  Warunek pomiaru: czas kroku DT+K różni się między seedami o 18% (204 wobec 174 ms; próg 15%) — seed 0 liczył się na wolniejszej
+  maszynie, co samo wystarcza do NIEROZSTRZYGNIĘTE.
+  Reguła interpretacji: klasy losowe szkodzą (−0,0054), więc mały zysk klas wyliczonych nie jest efektem „dowolnego zgrubnego
+  hasza”; klasy ręczne (znany chwyt z kompresorów) dają więcej niż wyliczone (0,010 wobec 0,004; jeden seed).
+  Pierwszy przebieg UNIEWAŻNIONY (logs/invalid/): pamięć podręczna MPS po ścisłej ocenie rosła do 27 GiB (ponad limit protokołu)
+  i spowalniała kolejne biegi w kolejce (krok 177 → 270 ms) — błąd mojej diagnostyki, naprawiony przed powtórką.
+Werdykt: NIEROZSTRZYGNIĘTE  (Decyzja pętli: CAUTION — linia „pamięć posortowana” ZAPARKOWANA)
+  Sortowanie po klasach daje prawdziwy, ale mały zysk (0,3–0,7% bitów), mniejszy niż koszt, który wnosi. Warunek wyjścia z Pętli
+  Zewnętrznej nr 12 nie jest spełniony co do litery (zysk 0,0038 ≥ 0,003; klasy losowe ≠ wyliczone), ale efekt jest za mały,
+  żeby dalej inwestować: to już inżynieria kompresji, nie szukanie rzeczy nowych.
+Następne pytanie: robotyka pod bramką nowości — adaptacja w trakcie pracy, gdy fizyka robota się zmienia (hipoteza z bazy Alien).
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
