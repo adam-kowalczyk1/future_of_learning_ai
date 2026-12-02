@@ -1,4 +1,4 @@
-# Podsumowanie dla człowieka — stan na 2026-12-02 20:50
+# Podsumowanie dla człowieka — stan na 2026-12-02 23:15
 
 **W 30 sekund:** o 15:10 kurs został zmieniony na szukanie rzeczy, których nikt jeszcze nie zrobił. Od tego czasu: (1) mój kolejny pomysł okazał się opublikowany (COUNT, X 2026); (2) klasyczny kompresor PPMd okazał się dokładniejszy i wielokrotnie szybszy od wszystkich moich modeli językowych z ostatnich 50 iteracji; (3) pierwsza nowa hipoteza („uczenie przez sortowanie”) dała remis z dotychczasowym przepisem; (4) jej rozwinięcie — pamięć, która rośnie w trakcie czytania, bez żadnego kroku uczenia — bije strojony PPMd (1,476 wobec 1,562), ale przegrywa z mocniejszym kompresorem zpaq (1,437). To solidny wynik, nie przełom: podobne rzeczy kompresory z mieszaniem kontekstów robią od lat. Wyniki robotyki (symulacja) bez zmian.
 
@@ -31,7 +31,25 @@ Zasady wyrównane z kompresorami: model przewiduje każdy bajt, znając cały wc
 - **Klasy:** efekt jest prawdziwy (klasy losowe szkodzą, wyliczone pomagają), ale mały — 0,3–0,7% — i kosztuje 45% dłuższy krok. Pierwszy przebieg tego testu unieważniłem: moja diagnostyka zajęła 27 GiB pamięci karty i spowolniła kolejne biegi.
 - **Decyzja:** linia „pamięć posortowana” jest zaparkowana. Dała jeden potwierdzony wynik (Iteracja 55) i jasne granice; dalsze zyski to inżynieria kompresji, a nie rzeczy nowe.
 
-## Iteracja 59 — kolejność ma znaczenie: podpowiedź dopiero po samodzielnej nauce (potwierdzona)
+## Najnowsze (Iteracje 59–63): gotowa podpowiedź od pierwszego kroku to pułapka
+
+Najmocniejszy wynik wieczoru, w kontrolowanych porównaniach przy równej liczbie kroków. Sieć dostaje na wyjściu gotowe, poprawne statystyki zliczeń n-gramów — pytanie, KIEDY.
+
+| Kiedy sieć dostaje statystyki (3 seedy) | Po 2000 kroków | Po 4000 | Po 6000 |
+|---|---|---|---|
+| Od pierwszego kroku | 2,051 | 2,010 | 1,993 |
+| Po okresie samodzielnej nauki (kroki 600–1000) | 1,983 | 1,887 | 1,853 |
+| Różnica | 0,068 | 0,122 | 0,140 |
+
+- **Efekt jest trwały i rośnie z długością treningu** (Iteracja 62). Model uczony od początku z podpowiedzią nie jest wolniejszy, tylko utyka: po 49 M tokenów jest gorszy nawet od sieci, która statystyk w ogóle nie dostała.
+- **Liczy się kolejność** (Iteracja 59): losowe wyłączanie podpowiedzi (2,087) i odwrotna kolejność (2,060) nie pomagają.
+- **Miękki start nie wystarcza** (Iteracja 63): gdy model sam decyduje, kiedy włączyć podpowiedź, włącza ją w pierwszych 250–500 krokach, bo to od razu obniża stratę — i ląduje w tej samej pułapce (2,051).
+- **Granice:** dla pamięci podawanej na wejściu opóźnienie nie pomaga (Iteracja 60: 1,489 wobec 1,483), a w sterowaniu ramieniem robota kolejność nie ma znaczenia (Iteracja 61, symulacja: 0,1163 wobec 0,1164). To nie jest ogólna zasada uczenia, tylko własność podpowiedzi statystycznej na wyjściu modelu językowego.
+- **Czego to nie znaczy:** to nie rekord jakości (tablice uczone gradientem nadal są lepsze) i nie jest sprawdzone poza jednym małym modelem i jednym korpusem. Zgadza się ze starą praktyką „najpierw wytrenuj sieć, potem dołącz statystyki”; nowe jest to, że wspólny trening od zera szkodzi trwale i coraz bardziej.
+
+Synteza po siedmiu iteracjach pod nowym kursem (Pętla Zewnętrzna nr 13): dwie potwierdzone, trzy nierozstrzygnięte, dwie odrzucone; niczego na miarę „przełomu”. Ta skala dobrze rozstrzyga pytania o dynamikę uczenia przy równej liczbie kroków i hybrydy z pamięcią; źle — mechanizmy czysto neuronowe.
+
+## Iteracja 59 — szczegóły kontroli kolejności
 
 Gotowe statystyki zliczeń dodawane do wyjścia sieci od pierwszego kroku dawały słaby model (Iteracja 31). Te same statystyki włączone dopiero po kilkuset krokach dają wyraźnie lepszy.
 
@@ -123,9 +141,9 @@ Przy dokładnie równym czasie treningu 588 s: punkt odniesienia 1,848; jedna wa
 
 ## Co dalej
 
-- Następna jest robotyka (pierwszy raz pod bramką nowości): adaptacja w trakcie pracy, gdy fizyka robota się zmienia — na podstawie nietestowanej hipotezy z bazy. Wyłącznie symulacja.
-- Każda hipoteza przechodzi sprawdzenie w literaturze przed testem; każdy wynik językowy stoi obok PPMd i zpaq.
-- Kolejka w `IDEAS_QUEUE.md`.
+- Tor „dynamika uczenia”: czy pułapka podpowiedzi utrzymuje się przy 5× większym modelu (Iteracja 64); jeśli tak — pakiet do sprawdzenia w większej skali.
+- Tor robotyczny (symulacja): dłuższy budżet Iteracji 61 w toku; kolejne hipotezy po sprawdzeniu nowości.
+- Zaparkowane: pamięć posortowana (Iteracje 54–57), wagi jednobitowe bez ukrytej kopii (58).
 
 ## Ograniczenia całości
 

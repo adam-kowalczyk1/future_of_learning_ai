@@ -2362,6 +2362,34 @@ Następne pytanie: co dokładnie tworzy pułapkę — obecność gotowej treści
   (wagi mieszania startujące od zera; Iteracja 63).
 ```
 
+```text
+Iteracja: 63 | Domena: LLM / dynamika uczenia (cel v4, tor A) | Sprzęt: M1 Max MPS; równa liczba kroków
+  (--mix_zero, zapis mix_bias w krzywej; scripts/run_iter63.sh → logs/g63_*)
+Oś przełomu & Mechanizm: co tworzy pułapkę z Iteracji 59/62 — priorytet zliczeń jest obecny od kroku 0, ale wagi mieszania
+  startują od zera, więc model sam decyduje, kiedy i jak mocno go włączyć.
+Kotwica problemu & Odrzucone ukryte założenie: że wystarczy „miękki start” (jak przy pamięci wejściowej w Iteracji 60), żeby
+  uniknąć pułapki, bez jawnego opóźnienia.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, metryka okien 128, 4 warstwy d = 96, 2000 kroków [VERIFIED]:
+                                                        val bpb (seedy 0/1/2)       średnia   sam pień
+      P0z: priorytet od kroku 0, wagi mieszania od zera (lr 0,004)   2,0476 / 2,0528 / 2,0527    2,0510    7,89–7,91
+          strojenie (seed 0): lr 0,008 → 2,0560
+      odniesienia z Iteracji 59: P0 (wagi mieszania włączone od kroku 0) 2,0482; PA (jawne opóźnienie 600–1000) 1,9674
+  Przebieg średniej wagi mieszania: 0 → 0,15 (krok 250) → 0,30 (krok 500) → 0,35 (koniec); val bpb po 250 krokach już 2,17–2,18.
+  Model włącza podpowiedź w ciągu pierwszych 250–500 kroków, bo natychmiast obniża to stratę.
+Artefakty Inżynieryjne & Testy (Full Dev): opcja --mix_zero; średnia waga mieszania zapisywana w krzywej; 73 testy szybkie.
+Dowód / Literatura / Kod [etykiety]: prerejestracja 718dc64 [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H63 (P0z ≤ 1,9982 z separacją → wystarczy start od zera; ≥ 2,0382 → odrzucone): 2,0510 — nawet minimalnie gorzej niż P0 →
+  ODRZUCONE, zgodnie z przewidywaniem zapisanym przed pomiarem.
+  Audyt: (1) odniesienia P0 i PA z biegów sprzed kilku godzin przy tych samych ustawieniach i równej liczbie kroków;
+  (2) jedna parametryzacja mieszania (liniowa po logarytmie liczności); (3) 2000 kroków.
+Werdykt: ODRZUCONE  (Decyzja pętli: KEEP wniosku — potrzebne jest JAWNE opóźnienie)
+  Start wag mieszania od zera nie chroni: zostawiony sam sobie model zachłannie włącza gotową podpowiedź w pierwszych setkach
+  kroków i ląduje w tej samej pułapce. To odróżnia ten przypadek od pamięci wejściowej z Iteracji 60 i pokazuje, że pułapka
+  jest skutkiem zachłannego spadku straty, a nie inicjalizacji.
+Następne pytanie: czy efekt utrzymuje się przy 5× większym modelu (d = 240) — Iteracja 64.
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

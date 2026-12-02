@@ -1,0 +1,5 @@
+WYNIK {"name": "g63_P0z_lr0.004_s0", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.0476, "profile": {"wall_s": 163.3, "peak_rss_gib": 4.03, "mps_driver_gib": 3.38, "within_lim
+WYNIK {"name": "g63_P0z_lr0.008_s0", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.056, "profile": {"wall_s": 182.8, "peak_rss_gib": 4.03, "mps_driver_gib": 3.38, "within_limi
+P0z najlepsze lr: 0.004
+WYNIK {"name": "g63_P0z_lr0.004_s1", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.0528, "profile": {"wall_s": 198.7, "peak_rss_gib": 4.03, "mps_driver_gib": 3.38, "within_lim
+WYNIK {"name": "g63_P0z_lr0.004_s2", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.0527, "profile": {"wall_s": 197.5, "peak_rss_gib": 4.03, "mps_driver_gib": 3.38, "within_lim
