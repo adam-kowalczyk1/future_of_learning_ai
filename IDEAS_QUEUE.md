@@ -1,14 +1,17 @@
 # Kolejka hipotez (min. 5; poniżej 3 → uzupełnić)
 
 Kolejność = priorytet (nowość × potencjał × koszt testu). Po użyciu przenieść do `findings.md` albo `DEAD_ENDS.md`.
-Ostatnia aktualizacja: 2026-12-02 19:00 (cel v4: priorytet nowości). Zakończone: 1–58 (58: wagi jednobitowe bez wag ukrytych — nierozstrzygnięte, w tej skali porzucone). Pozycja 2 („magazyn dynamiczny”) zrobiona jako Iteracja 55 — potwierdzona.
+Ostatnia aktualizacja: 2026-12-02 19:00 (cel v4: priorytet nowości). Zakończone: 1–60 (59: kolejność podpowiedzi na wyjściu — potwierdzone; 60: to samo dla pamięci wejściowej — odrzucone). Pętla Zewnętrzna nr 13: BROADEN. Pozycja 2 („magazyn dynamiczny”) zrobiona jako Iteracja 55 — potwierdzona.
 
 Warunki stałe: (a) bramka nowości PRZED prerejestracją — `ZNANE` / `CZĘŚCIOWO ZNANE` / `NIE ZNALAZŁEM`; `ZNANE` tylko jako kontrola; (b) punkt odniesienia obejmuje klasyczne kompresory (PPMd, xz) i dostrojoną sieć; (c) każda strona strojona z optimum wewnątrz siatki; (d) ENERGIA ≠ FLOPs; (e) czas zmierzony zegarem; (f) pierwszy test ≤ 10 min i zabójczy.
 
 ## W toku / prerejestrowane (kryteria w `PREREG.md`)
-- (brak — Iteracja 59 w trakcie wyboru; patrz `research-state.yaml`, pole nastepny_krok)
+- **Iteracja 61 [Robotyka, symulacja | wspólna zasada]** kolejność podpowiedzi w sterowaniu: kompensacja grawitacji na wyjściu polityki wcale / od początku / później.
 
 ## Następne (po bramce nowości)
+A1. **[Dynamika uczenia | tor A z Pętli Zewnętrznej nr 13]** Skalowanie efektu kolejności (Iteracja 59): czy zysk z opóźnionego priorytetu zliczeń rośnie czy maleje z długością treningu (6000 kroków) i rozmiarem modelu (d = 240). Równa liczba kroków.
+A2. **[Dynamika uczenia]** Czy efekt kolejności dotyczy każdej gotowej treści na wyjściu: uczone tablice n-gramów dodane do WYJŚCIA (zamiast do wejścia) od początku wobec włączanych później.
+A3. **[Dynamika uczenia]** Optymalne okno włączenia priorytetu (wcześniej / później / dłuższa rampa) i czy da się je wyznaczyć z przebiegu straty.
 0. **[LLM | bramka do zrobienia; pomysł własny z 2026-12-02 17:30]** Sortowanie na poziomie abstrakcyjnych stanów: drugi posortowany magazyn zbudowany nie na bajtach, tylko na ciągu dyskretnych kodów (np. klasy bajtów albo skupienia przewidywań czytnika — przybliżone „stany przyczynowe”). Sąsiedzi w takim porządku dzielą długą historię stanów mimo różnych bajtów, więc dają uogólnienie, którego dosłowne dopasowania (PPM) nie mają. Sąsiedzi w literaturze: modele klasowe n-gramów (1992), N-Grammer (n-gramy po kodach utajonych), mechanika obliczeniowa. Test zabójczy: zysk w arenie strumieniowej ponad 1,476 przy tym samym budżecie; kontrola: kody losowe.
 1. **[LLM | CZĘŚCIOWO ZNANE → sprawdzić głębiej]** Czytnik niezależny od alfabetu: widzi tylko strukturę dopasowań (długości, zgodność następnych bajtów sąsiadów) i rozdziela wagi między sąsiadów (wyjście wskaźnikowe + rezerwa), bez żadnego parametru związanego z tożsamością bajtu. Jeśli działa, ten sam czytnik obsługuje dowolny korpus i alfabet (inny język, kod, tokeny robota) po samym sortowaniu. Sąsiedzi (bramka 2026-12-02 16:05): Learning Universal Predictors (ICML 2024), uczenie łańcuchów Markowa w kontekście (2024–2026), klasyczna predykcja Lempela–Ziva na RLBWT (arXiv 2611.01874), sieci wskaźnikowe; samego połączenia „posortowane sąsiedztwo + czytnik bez tożsamości symboli, uczony raz” nie znalazłem. Test zabójczy: wytrenować na enwik8, ocenić na kodzie i na tekście z przestawionym alfabetem.
 2. **[LLM | CZĘŚCIOWO ZNANE]** Magazyn dynamiczny: konteksty dopisywane w trakcie czytania (uczenie ciągłe bez gradientu). W pracy COUNT wskazane jako przyszłość; sąsiedzi: pamięć podręczna neuronowa, ewaluacja dynamiczna. Test: walidacja strumieniowa z dopisywaniem przeczytanych bajtów wobec magazynu statycznego i wobec PPMd.

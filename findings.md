@@ -2500,6 +2500,34 @@ Nie CONCLUDE; eskalacja niepotrzebna.
 
 **Czego nie twierdzę.** Wynik z Iteracji 55 nie jest przełomem: kompresory z mieszaniem kontekstów uczą się w trakcie czytania od lat, a najmocniejszy zmierzony (zpaq) jest lepszy. Nie mierzyłem paq8 ani cmix.
 
+## 1n. Pętla Zewnętrzna nr 13 (po Iteracjach 57–60; cel v4) — 2026-12-02 21:35
+
+**Co doszło**
+
+| Iteracja | Wynik | Werdykt |
+|---|---|---|
+| 57 | druga pamięć posortowana po klasach bajtów: zysk 0,004 (klasy wyliczone), 0,010 (ręczne), −0,005 (losowe) | NIEROZSTRZYGNIĘTE |
+| 58 | wagi jednobitowe bez ukrytej kopii: poprawka krzywizną +0,07 nad zwykłym przerzucaniem, ale 0,68 za wagami ukrytymi | NIEROZSTRZYGNIĘTE (użyteczność: ODRZUCONE) |
+| 59 | statystyki zliczeń na wyjściu włączone po samodzielnej nauce: 1,967 wobec 2,048; kontrole — liczy się kolejność | POTWIERDZONE |
+| 60 | ta sama zasada dla pamięci na wejściu: opóźnienie szkodzi o 0,007 | ODRZUCONE |
+
+**Bilans celu v4 po siedmiu iteracjach (54–60) `[VERIFIED z results.tsv]`.** Potwierdzone 2 (55: pamięć rosnąca w trakcie czytania; 59: kolejność podpowiedzi na wyjściu), nierozstrzygnięte 3 (54, 57, 58), odrzucone 2 (56, 60) oraz dwie tezy cząstkowe (przeniesienie statyczne, użyteczność treningu bez wag ukrytych). Sześć pomysłów odpadło przed testem: trzy opublikowane (zliczenia jako osadzenie wejściowe; uwaga adresowana bezpośrednio; „kiedy zapominać” w robotyce), jeden nie na temat, dwa rozumowaniem.
+
+**Wzorzec `[INFERRED]`.**
+1. Oba potwierdzone wyniki są przyrostowe i mają znanych sąsiadów. Nic z tego nie jest rzeczą, do której nikt nie doszedł.
+2. Arena „modele do 3 M parametrów na enwik8, minuty na laptopie” rozstrzyga dobrze dwa rodzaje pytań: (a) hybrydy sieci z pamięcią — bo tu klasyka (PPMd, zpaq) jest mocnym, uczciwym odniesieniem; (b) pytania o DYNAMIKĘ UCZENIA przy równej liczbie kroków (jak Iteracja 59) — bo porównują dwie procedury treningu tego samego modelu, więc ani klasyczne odniesienie, ani obciążenie maszyny ich nie psują. Źle rozstrzyga mechanizmy czysto neuronowe, których zaleta ma się ujawnić w skali (Iteracja 58): sieć jest za mała, żeby cokolwiek pokazać.
+3. Jakość pomiaru: trzy z siedmiu iteracji wymagały powtórki z powodu moich błędów (wolna operacja na MPS, pamięć podręczna MPS, porównanie przy budżecie czasu na obciążonej maszynie). Wszystkie wykryte przed werdyktem; koszt ok. 1,5 h.
+4. Baza hipotez Alien: z dziewięciu przeczytanych propozycji dwie dały się przetestować tutaj w wersji pomniejszonej (58, 59); pozostałe wymagają dużych modeli albo innych środowisk. Wyszukiwanie leksykalne w bazie słabo trafia w temat.
+
+**Operator: Problem Reformulation — z „jaki nowy mechanizm” na „jakie pytanie ta arena umie rozstrzygnąć tak, żeby odpowiedź miała znaczenie poza nią”.** Odpowiedź z punktu 2: pytania o dynamikę uczenia w kontrolowanych porównaniach o równej liczbie kroków. Iteracja 59 jest pierwszym takim wynikiem: jasny efekt (0,08 bpb), kontrole rozdzielające mechanizm, granica (Iteracja 60).
+
+**Decyzja: BROADEN, dwa tory.**
+- Tor A (dynamika uczenia): (1) czy efekt kolejności rośnie czy maleje z rozmiarem modelu i długością treningu; (2) czy dotyczy każdej gotowej treści na wyjściu, czy tylko zliczeń (uczone tablice na wyjściu jako kontrola); (3) gdzie leży optymalne okno włączenia. Jeśli efekt rośnie ze skalą — pakiet do eskalacji w `deploy/`.
+- Tor B (robotyka, symulacja): Iteracja 61 w toku; dalsze hipotezy własne po bramce nowości.
+- Zaparkowane: pamięć posortowana (54–57), wagi jednobitowe bez ukrytej kopii (58).
+
+**Czego nie twierdzę.** Po siedmiu iteracjach pod celem v4 nie ma wyniku, który zasługiwałby na słowo „przełom”. Jest jeden nowy punkt na zmierzonej granicy jakość–czas (55) i jedna zasada treningu z kontrolami i znaną granicą (59, 60).
+
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
 ### 2.1 LLM od zera: algorytmika i dane — `llm_algorytmika_dane.md`
