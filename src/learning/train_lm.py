@@ -54,6 +54,8 @@ def train_lm(model: ByteLM, corpus: Corpus, steps=2000, lr=2e-3, bs=64, eval_eve
             bpb = val_bpb(model, corpus)
             tok = step * bs * ctx
             curve.append({"step": step, "tokens": tok, "train_flops": tok * flops_tok, "t_train_s": round(t_train, 1), "val_bpb": round(bpb, 4)})
+            if model.mix is not None:  # średnia waga mieszania priorytetu zliczeń: jak szybko model „włącza” podpowiedź (Iteracja 63)
+                curve[-1]["mix_bias"] = round(model.mix.bias.mean().item(), 4)
             log(f"{name} step {step} tok {tok/1e6:.1f}M t {t_train:.0f}s val_bpb {bpb:.4f}")
             if done:
                 if row_opt is not None:

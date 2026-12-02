@@ -1146,3 +1146,21 @@ Kryteria (val bpb po 6000 krokach, średnia z 3 seedów):
 Moje przewidywanie zapisane z góry: efekt maleje, ale nie znika — NIEROZSTRZYGNIĘTE albo POTWIERDZONE blisko progu (P0 − PA w okolicy 0,03–0,05).
 
 Znane ograniczenia przed startem: lr sprawdzane tylko na dwóch wartościach na ramię; jeden rozmiar modelu (szerszy model osobno, jeśli efekt się utrzyma); biegi po 6–10 min.
+
+## Iteracja 63 — LLM / dynamika uczenia — co tworzy pułapkę z Iteracji 59/62: obecność gotowej podpowiedzi od kroku 0, czy to, że jest od razu w pełni włączona? (enwik8, metryka okien) (2026-12-02, cel v4, tor A)
+
+Skąd: Iteracja 62 — model uczony od kroku 0 z priorytetem zliczeń utyka (różnica do wariantu opóźnionego rośnie do 0,14). Iteracja 60 — pamięć wejściowa obecna od kroku 0, ale z wagami startującymi od zera, nie tworzy pułapki. W Iteracjach 31/59/62 wagi mieszania priorytetu startują jako średnia ekspertów, czyli podpowiedź jest w pełni włączona w kroku 0. Pytanie: czy wystarczy, żeby wagi mieszania startowały od zera (model sam włącza podpowiedź, gdy mu się opłaca), czy potrzebne jest jawne opóźnienie.
+
+Bramka nowości: test mechanizmu własnego wyniku (`CZĘŚCIOWO ZNANE` jak Iteracja 59); sąsiedzi: zerowa inicjalizacja gałęzi resztowych.
+
+Biegi (`scripts/run_iter63.sh`; 4 warstwy d = 96, AdamW, wsad 64, 2000 kroków, ocena co 250 kroków z zapisem średniej wagi mieszania):
+- P0z: priorytet od kroku 0, wagi mieszania od zera (`--mix_zero 1`); lr 0,004 i 0,008 na seedzie 0, potem seedy 1–2 przy lepszym.
+Odniesienia z Iteracji 59 (te same ustawienia, 3 seedy): P0 2,0482; PA 1,9674.
+
+Kryteria (val bpb po 2000 krokach, średnia z 3 seedów):
+- H63 (wystarczy start od zera): P0z ≤ 2,0482 − 0,05 = 1,9982 i każdy seed P0z lepszy od każdego seeda P0 (najlepszy 2,0465) → POTWIERDZONE; P0z ≥ 2,0382 (zysk < 0,01) → ODRZUCONE (model włącza podpowiedź za szybko — potrzebne jawne opóźnienie); inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane: krok, w którym średnia waga mieszania przekracza połowę wartości końcowej; wynik „samego pnia”.
+
+Moje przewidywanie zapisane z góry: ODRZUCONE — wagi mieszania to kilkadziesiąt parametrów z silnym gradientem, więc włączą podpowiedź w pierwszych dziesiątkach kroków, zanim pień zbuduje cechy.
+
+Znane ograniczenia przed startem: jedna parametryzacja mieszania; 2000 kroków; odniesienia z biegów sprzed kilku godzin (równa liczba kroków, więc porównywalne).

@@ -39,6 +39,7 @@ ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--wq", choices=["fp", "ternary", "bin", "binste"], default="fp")
 ap.add_argument("--prior_ramp", default="", help="a,b: waga priorytetu ze zliczeń rośnie liniowo od 0 do 1 między krokami a i b (Iteracja 59)")
 ap.add_argument("--reader_ramp", default="", help="a,b: wkład czytników pamięci rośnie liniowo od 0 do 1 między ułamkami a i b budżetu treningu (Iteracja 60)")
+ap.add_argument("--mix_zero", type=int, default=0, help="1 = wagi mieszania priorytetu zliczeń startują od zera (podpowiedź wyłączona na starcie, model sam ją włącza; Iteracja 63)")
 ap.add_argument("--prior_drop", type=float, default=0.0, help="kontrola: w każdym kroku priorytet wyłączony z tym prawdopodobieństwem (bez kolejności)")
 ap.add_argument("--prior_onoff", default="", help="kontrola odwrotnej kolejności a,b,c: priorytet włączony do kroku a, wyłączony do b, włączany liniowo do c")
 ap.add_argument("--flip_frac", type=float, default=1e-3, help="opt bop/bopc: ułamek bitów przerzucanych na krok (na szczycie harmonogramu)")
@@ -105,6 +106,8 @@ with Profile() as prof:
     cfg = LMConfig(a.d, a.layers, a.heads, a.ctx, a.wq, a.aq, n_learned, C.rows if orders else 0, n_counts, a.sorted_k, a.sorted_m, sorted_c=a.sorted_c, sorted2_c=a.sorted_c if a.sorted2 != "none" else 0)
     C.train_lo = int(a.train_from * C.split)
     m = ByteLM(cfg).to(a.device)
+    if a.mix_zero and m.mix is not None:
+        torch.nn.init.zeros_(m.mix.bias)
     count_build_s = 0.0
     if n_counts:
         t0 = time.perf_counter()
