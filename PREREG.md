@@ -1199,3 +1199,20 @@ Kryteria (val bpb po 6000 krokach, średnia z 3 seedów):
 Moje przewidywanie zapisane z góry: różnica wzrośnie (≥ 0,18), jak przy d = 96.
 
 Znane ograniczenia przed startem: lr strojone przy 2000 krokach; jeden korpus; biegi po ok. 14 min.
+
+## Iteracja 66 — LLM / dynamika uczenia — czy pułapka jest artefaktem postaci mojego priorytetu? (enwik8, metryka okien) (2026-12-03, cel v4, tor A; operator GitHub & arXiv Mining)
+
+Skąd: przegląd literatury po Pętli Zewnętrznej nr 14. Prace `[REPORTED]`: NGRAMRES (2022) dołącza do logitów 5-gram z wygładzaniem Knesera–Neya od początku treningu i raportuje zysk (0,7–0,9 perpleksji na Wikitext-103); Cold Fusion (2018) i „A Natural Bias for Language Generation Models” (2023) też raportują korzyść z priorytetu od początku. U mnie priorytet od kroku 0 szkodzi. Możliwe wyjaśnienie niezwiązane z kolejnością: mój priorytet jest iloczynem czterech haszowanych tablic zliczeń z ostrym wygładzaniem (1/256 pseudoobserwacji), więc potrafi „wetować” bajty z logarytmem prawdopodobieństwa rzędu −12 na rząd; pień musiałby to odkręcać.
+
+Pomiar pomocniczy już wykonany (bez treningu, same statystyki na walidacji): średnia geometryczna czterech rzędów 2,387 bpb; sam rząd 6 — 3,750; wygładzanie interpolowane (cofanie do niższego rzędu) 3,54–3,72. Wniosek: przy 2^16 wierszy tablice wyższych rzędów są zdominowane przez kolizje haszy, więc poprawnie wygładzonego pojedynczego n-gramu w stylu NGRAMRES z tych tablic zbudować się nie da; wariant `--count_interp` zostaje w kodzie jako udokumentowana nieudana kontrola.
+
+Biegi kontrolne (`scripts/run_iter66.sh`; 4 warstwy d = 96, 2000 kroków, lr z Iteracji 59: P0 0,004, PA 0,008 z oknem 600–1000; najpierw seed 0, potem seedy 1–2 dla każdego wariantu):
+- V1: priorytet tylko z rzędu 2 (prawie bez kolizji, słabszy i łagodniejszy);
+- V2: cztery rzędy, ale logarytm prawdopodobieństwa każdego rzędu ograniczony od dołu do −6 (`--prior_floor 6`) — bez silnego weta.
+
+Kryteria (val bpb, średnia z 3 seedów, osobno dla V1 i V2):
+- H66 (pułapka nie zależy od postaci priorytetu): w OBU wariantach P0 − PA ≥ 0,04 z pełną separacją → POTWIERDZONE; w OBU wariantach P0 − PA < 0,015 → ODRZUCONE (artefakt ostrego priorytetu — wycofuję rekomendację eskalacji); inaczej NIEROZSTRZYGNIĘTE z opisem, który wariant zachowuje efekt.
+
+Moje przewidywanie zapisane z góry: V2 zachowa efekt (≥ 0,04), V1 częściowo (słabszy priorytet → mniejsza różnica, 0,02–0,04).
+
+Znane ograniczenia przed startem: lr nie strojone osobno dla wariantów; to nadal priorytet z haszowanych zliczeń, nie model Knesera–Neya; rozbieżność z NGRAMRES może wynikać także ze skali (tokeny, 100 M+ parametrów), czego tu nie sprawdzę.

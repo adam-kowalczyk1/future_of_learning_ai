@@ -92,3 +92,15 @@ def test_default_model_unchanged_by_count_code():
     a = ByteLM(LMConfig(16, 1, 2, 32))
     assert a.mix is None and a.cnt == [] and "mix.weight" not in a.state_dict()
     assert cost(a)["count_mbytes"] == 0 and cost(_model(_corpus()))["flops_fwd_tok"] > cost(a)["flops_fwd_tok"]
+
+
+def test_interpolated_prior_is_a_distribution_and_backs_off():
+    """Wygładzanie interpolowane (Iteracja 66): wynik sumuje się do 1, a kontekst niewidziany w wyższym rzędzie dziedziczy rozkład niższego."""
+    import torch
+
+    cn = torch.zeros(1, 1, 2, 256)
+    cn[0, 0, 0, 65] = 8.0  # rząd niższy: po tym kontekście zawsze bajt 65
+    pr = torch.full((1, 1, 256), 1 / 256)
+    for k in range(2):  # rząd wyższy pusty → cofnięcie do niższego
+        pr = (cn[:, :, k] + 2.0 * pr) / (cn[:, :, k].sum(-1, keepdim=True) + 2.0)
+    assert abs(pr.sum().item() - 1.0) < 1e-5 and pr[0, 0, 65] > 0.75 and pr[0, 0, 66] < 0.002

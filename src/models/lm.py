@@ -106,6 +106,8 @@ class ByteLM(nn.Module):
         s.cnt = []  # tablice zliczeń [wiersze + 1, 256] z src.data.counts.build_counts (dane, nie parametry)
         s.row_grads = None  # lista = tryb optymalizatora wierszowego: forward dopisuje (indeksy, odczytane wiersze)
         s.mix = nn.Linear(c.n_counts, c.n_counts) if c.n_counts else None
+        s.prior_floor = None  # kontrola Iteracji 66: dolne ograniczenie log-prawdopodobieństwa pojedynczego rzędu (łagodzi „weto” priorytetu)
+        s.count_interp, s.count_mu = False, 2.0  # kontrola Iteracji 66: priorytet z wygładzaniem interpolowanym (rząd niższy jako baza)
         s.reader_scale = 1.0  # waga wkładu czytników pamięci na wejściu; harmonogram w treningu (Iteracja 60), przy ocenie 1
         s.prior_scale = 1.0  # waga priorytetu ze zliczeń na wyjściu; harmonogram w treningu (Iteracja 59), przy ocenie zawsze 1
         if s.mix is not None:  # start: średnia geometryczna ekspertów n-gramowych, bez zależności od liczności
@@ -145,8 +147,16 @@ class ByteLM(nn.Module):
             if loo is not None:
                 cn = (cn - F.one_hot(loo, 256)[:, :, None]).clamp_(min=0)
             n = cn.sum(-1, keepdim=True)
-            lp = torch.log(cn + 1 / 256) - torch.log(n + 1)  # wygładzenie: jedna pseudoobserwacja o rozkładzie równomiernym
-            out = out + s.prior_scale * (s.mix(torch.log1p(n.squeeze(-1)) / 10).unsqueeze(-1) * lp).sum(2)
+            if s.count_interp:  # jeden dobrze wygładzony rozkład: każdy rząd cofa się do niższego (mu pseudoobserwacji), skalar alfa uczony
+                pr = torch.full_like(cn[:, :, 0], 1 / 256)
+                for k in range(cn.shape[2]):
+                    pr = (cn[:, :, k] + s.count_mu * pr) / (n[:, :, k] + s.count_mu)
+                out = out + s.prior_scale * s.palpha * torch.log(pr)
+            else:
+                lp = torch.log(cn + 1 / 256) - torch.log(n + 1)  # wygładzenie: jedna pseudoobserwacja o rozkładzie równomiernym
+                if s.prior_floor is not None:
+                    lp = lp.clamp(min=-s.prior_floor)
+                out = out + s.prior_scale * (s.mix(torch.log1p(n.squeeze(-1)) / 10).unsqueeze(-1) * lp).sum(2)
         return out
 
 
