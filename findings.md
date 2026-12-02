@@ -2298,7 +2298,7 @@ Następne pytanie: ta sama zasada w sterowaniu (Iteracja 61, w toku).
 
 ```text
 Iteracja: 61 | Domena: Robotyka (WYŁĄCZNIE symulacja) / wspólna zasada (cel v4; bramka nowości słabsza: CZĘŚCIOWO ZNANE) | Sprzęt: M1 Max CPU (4 wątki), maszyna obciążona; równa liczba kroków
-  (train_policy z podpowiedzią na wyjściu w src/learning/world_model.py; scripts/arm_order.py → logs/o61_600.json; budżet 2000 kroków w toku)
+  (train_policy z podpowiedzią na wyjściu w src/learning/world_model.py; scripts/arm_order.py → logs/o61_600.json, logs/o61_2000.json)
 Oś przełomu & Mechanizm: czy zasada kolejności z Iteracji 59 przenosi się na sterowanie. Polityka neuronowa uczona w symulatorze
   zidentyfikowanym z 5 epizodów (ramię 2-członowe, sterowanie momentem); podpowiedź = kompensacja grawitacji z tego modelu dodawana
   do wyjścia polityki: wcale / od pierwszego kroku / włączana liniowo między 30% a 50% kroków.
@@ -2310,6 +2310,8 @@ Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): 600 kroków ucze
       podpowiedź od początku  0,1179 / 0,1159 / 0,1160 / 0,1163 / 0,1158     0,1164    0,0052
       podpowiedź później      0,1178 / 0,1159 / 0,1160 / 0,1160 / 0,1156     0,1163    0,0049
   Czas uczenia jednej polityki 114–152 s (maszyna obciążona; w Iteracji 34 kilkukrotnie krócej).
+  Budżet 2000 kroków (dopisane 23:00, 5 seedów): bez podpowiedzi 0,1029; od początku 0,1135; później 0,1132 (stosunek 0,9974);
+  błąd końcowy 0,0025 / 0,0028 / 0,0024. Obraz ten sam: kolejność bez znaczenia, podpowiedź pogarsza koszt w ruchu o 10%.
 Artefakty Inżynieryjne & Testy (Full Dev): parametry ff i ff_ramp w train_policy i policy_ctrl (domyślna ścieżka bez zmian);
   73 testy szybkie.
 Dowód / Literatura / Kod [etykiety]: prerejestracja 0f62364 [VERIFIED]. Sąsiedzi [REPORTED, z pamięci]: uczenie polityki resztowej
@@ -2321,7 +2323,7 @@ Test Zabójczy (Killer Test) & Audyt Red-Team:
   Kompensacja liczona dla pozycji docelowej jest w trakcie ruchu błędna (ramię jest gdzie indziej), a polityka w 600 krokach
   nie nauczyła się jej korygować; w stanie ustalonym pomaga.
   Audyt: (1) jedno ramię, jedno okno, lr polityki nie strojone; (2) werdykt z krótszego budżetu, zgodnie z prerejestracją —
-  budżet 2000 kroków jeszcze się liczy i zostanie dopisany; (3) wyłącznie symulacja.
+  dłuższy budżet (2000 kroków) daje ten sam obraz; (3) wyłącznie symulacja.
 Werdykt: ODRZUCONE  (Decyzja pętli: DISCARD — zasada kolejności nie jest „wspólną zasadą”)
   W sterowaniu kolejność podania podpowiedzi nie ma znaczenia (różnica 0,1%), a sama podpowiedź w tej postaci szkodzi w trakcie
   ruchu. Zasada z Iteracji 59 pozostaje własnością podpowiedzi statystycznej na wyjściu modelu językowego.
