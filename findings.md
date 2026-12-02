@@ -1552,6 +1552,31 @@ Wzorzec `[INFERRED]`: zasada „co ma postać zamkniętą, tego nie ucz gradient
 
 **Kierunek: DEEPEN z nową miarą.** (37) optymalizator aktualizujący tylko dotknięte wiersze: ta sama jakość przy ≥ 5× mniejszym ruchu bajtów; potem na nieobciążonej maszynie czyste czasy kroków i pełna epoka enwik8 (95 M tokenów). Robotyka: oś identyfikacji potwierdzona na 2 stawach; następny krok (6 stawów, regresor z kinematyki) po opróżnieniu kolejki LLM. Nie CONCLUDE; eskalacja nadal niepotrzebna.
 
+## 1h. Pętla Zewnętrzna nr 7 (po Iteracjach 29, 31, 32, 37, 39, 41) — 2026-12-02 06:30
+
+**Co doszło od Pętli nr 6**
+
+| Iteracja | Wynik | Werdykt |
+|---|---|---|
+| 29 | zysk Muon + tablice: 0,813 → 0,304 → 0,211 bpb przy 3,3 / 16,4 / 41 M tokenów; oszczędność tokenów ~5× stała | POTWIERDZONE |
+| 39 | ramię o ~20× mniejszych FLOPs bije baseline przy 41 M tokenów już tylko o 0,048 (było 0,173); 0 warstw przegrywa | POTWIERDZONE |
+| 41 | 400 kroków × 1 warstwa: jakość baseline'u przy 18–98× mniejszych łącznych FLOPs treningu | POTWIERDZONE |
+| 32 | d = 240 z rozdzielonym lr: zysk tablic 0,075 (34% zysku przy d = 96) | NIEROZSTRZYGNIĘTE |
+| 37 | aktualizacja tylko użytych wierszy: +0,007 bpb przy 17× mniejszym ruchu bajtów, ale ~2,5× dłuższy czas i 2,4× więcej pamięci GPU | POTWIERDZONE (K1, K2) |
+| 31 | zliczenia jako prior logitów: 2,048 vs 1,906 dla tablic uczonych | ODRZUCONE |
+
+**Wzorzec `[INFERRED]`.** Trzy niezależne osie pokazują to samo: zysk tablic jest największy tam, gdzie baseline jest najmniej nauczony, i maleje, gdy baseline dostaje więcej — tokenów (29, 39), szerokości (32) albo głębokości (30, 35: pień wnosi mało, bo niewiele umie). To obraz skrótu, nie nowej zdolności: tablice podają od razu statystyki krótkich kontekstów, których Transformer i tak się nauczy. Dlatego mnożniki rosną do 98× przy niskiej poprzeczce jakości (2,1 bpb) i według literatury spadają do ~1,5–1,9× w dużej skali.
+
+Drugi wzorzec: każda miara kosztu dała inną liczbę dla tego samego przepisu. Dla ramienia P32 z Iteracji 41: FLOPs 98×, tokeny 5×, modelowana energia 3,3× (gęsto), pamięć modelu 0,2× (pięciokrotnie WIĘKSZA), czas — niezmierzony. Jedyną miarą kosztu, którą mogę tu naprawdę ZMIERZYĆ, jest czas ścienny na nieobciążonej maszynie.
+
+**Operator: Problem Reformulation.** Cel „mniej FLOPs/tokenów do jakości baseline'u” → cel „najkrótszy ZMIERZONY czas ścienny do ustalonej jakości na tym sprzęcie” (bieg na czas do progu, jak w rekordach modded-nanogpt). Pod tą miarą: gęsta aktualizacja tablic może być lepsza od wierszowej (pasmo pamięci M1 jest duże), a optimum szerokości i liczby kroków trzeba znaleźć pomiarem, nie rachunkiem FLOPs.
+
+**Kierunek: DEEPEN pod zmierzoną miarą + domknięcie robotyki.**
+1. Iteracja 42 (czyste czasy kroku) i 40 (pełna epoka) — w kolejce, bez zmian.
+2. Nowe: bieg na czas — najkrótszy zmierzony czas treningu do progów 2,1225 (baseline po 16 M tokenów) i 1,9495 (po 41 M), maszyna nieobciążona, 3 seedy; kandydaci z Iteracji 41 i 39.
+3. Robotyka: Iteracja 38 (5 i 2 epizody) w toku; potem identyfikacja przy 6 stawach albo zamknięcie osi wnioskiem „działa przy znanej strukturze”.
+Eskalacja: nadal nie — literatura odpowiada na pytanie o skalę, a lokalnie brakuje pomiaru czasu, nie mocy obliczeniowej. Nie CONCLUDE.
+
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
 ### 2.1 LLM od zera: algorytmika i dane — `llm_algorytmika_dane.md`
