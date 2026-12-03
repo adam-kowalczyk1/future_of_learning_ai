@@ -1,0 +1,1 @@
+{"struct": 5, "desc": {"akcja": "pd", "pamiec": true, "szerokosc": 64}, "seed": 11, "kp": 1.0, "kd": 0.1, "checkpoints": {"600": {"in_mean": 0.11495, "out_mean": 0.17586, "out_q90": 0.32716, "out_worst_arm": 0.37755, "servo": 0.11842, "nominal": 0.11079, "one_delay": 0.12442, "one_mass": 0.11671, "one_fric": 0.12149, "train_s": 113.2}}}

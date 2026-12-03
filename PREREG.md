@@ -1548,3 +1548,20 @@ Raportowane: C i D (czy efekt rośnie ze sztywnością PD), koszt w zakresie i n
 Moje przewidywanie zapisane z góry: potwierdzenie 55% (w Iteracji 81 różnica wynosiła 9–16%); opóźnienie jako główny czynnik 60%; efekt rośnie ze sztywnością PD 60%.
 
 Znane ograniczenia przed startem: jedno ramię (2 stawy), jedno zadanie, trening gradientem przez symulator; „poza zakresem” to pasmo w tym samym symulatorze, nie sprzęt; sieć w strukturze „PD + sieć” ma ten sam limit momentu co sama sieć (suma jest obcinana), więc może w pełni znieść człon PD — wynik mówi o tym, co wychodzi z treningu, nie o granicy możliwości struktury.
+
+## Iteracja 83 — Robotyka (wyłącznie symulacja) — powtórka z mocą statystyczną: sama sieć wobec „PD dostrojone + sieć” poza zakresem fizyki, 12 seedów na ramię (2026-12-03, cel v4)
+
+Skąd: Iteracja 82 — różnica +5,3% na niekorzyść „PD + sieć” przy 4 seedach, bez separacji (odchylenie seedów 0,012–0,017 wobec różnicy średnich 0,010); Iteracja 81: +9–16% na 2 seedach. Kierunek stały, moc za mała.
+
+Bramka nowości: jak w Iteracji 82 (`CZĘŚCIOWO ZNANE`).
+
+Pomiar (`scripts/run_iter83.sh`; ten sam kod, zakresy i ustawienia co w Iteracji 82; pamięć akcji, szerokość 64; 600 kroków): A = sama sieć, B = PD (4,0; 0,2) + sieć; po 12 ŚWIEŻYCH seedów (20–31), nieużywanych w Iteracjach 81–82. Analiza (`scripts/arm_resid_power.py`): różnica średniego kosztu poza zakresem, test permutacyjny różnicy średnich (dwustronny, 100 000 losowań, stałe ziarno), prawdopodobieństwo, że losowy bieg A jest lepszy od losowego biegu B; to samo dla 90. percentyla, kosztu w zakresie i „serwa”; koszt na każdym z 12 ramion poza zakresem.
+
+Kryteria H83 („rusztowanie PD pogarsza koszt poza zakresem fizyki”):
+- POTWIERDZONE: średni koszt poza zakresem B wyższy od A o ≥ 4% ORAZ p < 0,05 w teście permutacyjnym;
+- ODRZUCONE: różnica w granicach ± 2% albo B lepsze;
+- inaczej NIEROZSTRZYGNIĘTE.
+
+Moje przewidywanie zapisane z góry: różnica +3 do +7%; potwierdzenie 45%, nierozstrzygnięte 40%, odrzucenie 15%.
+
+Znane ograniczenia przed startem: jak w Iteracji 82; jeden zestaw 12 ramion poza zakresem (wynik może zależeć od dwóch–trzech najtrudniejszych ramion — stąd zapis kosztu na każdym ramieniu); test dotyczy tego treningu (gradient przez symulator, 600 kroków), nie struktur w ogóle.

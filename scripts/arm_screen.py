@@ -75,7 +75,7 @@ def snapshot():
     jout = torch.stack([costs(m) for m in val_out])
     return {"in_mean": round(jin.mean().item(), 5), "out_mean": round(jout.mean().item(), 5), "out_q90": round(jout.flatten().quantile(0.9).item(), 5),
             "out_worst_arm": round(jout.mean(1).max().item(), 5), "servo": round(costs(servo).mean().item(), 5), "nominal": round(costs(nominal).mean().item(), 5)} | (
-        {f"one_{k}": round(torch.stack([costs(m) for m in v]).mean().item(), 5) for k, v in ONE.items()} if a.factors else {})
+        {f"one_{k}": round(torch.stack([costs(m) for m in v]).mean().item(), 5) for k, v in ONE.items()} | {"out_per_arm": [round(x, 5) for x in jout.mean(1).tolist()]} if a.factors else {})
 
 
 cps, out, t0 = {int(c) for c in a.checkpoints.split(",")}, {}, time.perf_counter()

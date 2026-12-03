@@ -2,6 +2,7 @@
 faza: INNER
 ostatni_zapis: "2026-12-03T02:55+01:00"
 iteracje_zakonczone:
+  82: "NIEROZSTRZYGNIĘTE — robotyka (symulacja): PD dostrojone + sieć wobec samej sieci poza zakresem fizyki: 0,2000 wobec 0,1900 (+5,3%, 4 seedy, bez separacji); przy pojedynczych czynnikach brak różnicy; w zakresie −1,4%"
   81: "ODRZUCONE — robotyka (symulacja): przesiewanie struktur regulatora po 10% treningu: tau najgorszego przypadku poza zakresem −0,258 wobec −0,275 dla średniej w zakresie (różnica 0,017 < 0,20); po 20%: +0,067 wobec −0,217; po pełnym treningu ranking w zakresie i poza zakresem rozchodzą się (tau −0,167): sama sieć z pamięcią najlepsza poza zakresem"
   80: "ODRZUCONE — zliczanie rozszerzone (mieszanka ziarnistości + cechy nielokalne): część testowa 59,60% (próg 60,1), zestawy trudne 28,5%; arena gramatyczna ZAMKNIĘTA dla metod minutowych (findings 1t)"
   79: "ODRZUCONE — diagnoza: po odjęciu częstości słów zestawy trudne 28,31% → 32,35% (próg 35%); błąd siedzi w częstości lokalnych konstrukcji, nie słów ani długości"
@@ -87,7 +88,7 @@ iteracje_zakonczone:
   6: "POTWIERDZONE — tablice n-gramów 4×2^16: 1,6663 vs fp96 2,0366 przy równych FLOPs; kontrola przesuniętych indeksów 2,0539; 2^12 wierszy: 1,8025; koszt: pamięć 51,3 MB"
 petla_zewnetrzna_1: "zrobiona 20:10 (findings.md sekcja 1a): operator Problem Reformulation, kierunek DEEPEN na dwóch osiach"
 iteracje_w_toku:
-  - "82: Robotyka (symulacja) — sama sieć wobec PD + sieć poza zakresem fizyki (wzmocnienia dostrojone / miękkie / sztywne; 4 świeże seedy; rozbicie na czynniki); scripts/run_iter82.sh; prerejestracja 2026-12-03 10:25"
+  - "83: Robotyka (symulacja) — powtórka z mocą: sama sieć wobec PD dostrojone + sieć, 12 seedów na ramię, test permutacyjny; scripts/run_iter83.sh; prerejestracja 2026-12-03 10:45"
 petla_zewnetrzna_10: "zrobiona 13:30 (findings.md sekcja 1k): przepis ustalony (1 warstwa + tablice + Muon, wsad 256); słabe ogniwo = pomiar czasu; operator Problem Reformulation — czas jako zmienna pierwszego rzędu (zatrzymanie po czasie, harmonogram od ułamka czasu); kierunek: Iteracje 52 (narzędzie + tabela 104 s) i 53 (588 s)"
 petla_zewnetrzna_11: "zrobiona 16:00 (findings.md sekcja 1l): PIVOT po poleceniu użytkownika (cel v4). Okolica przepisu z tablicami zajęta przez prace z 2026 (COUNT, Direct access attention); brakowało klasycznego punktu odniesienia (PPMd na 3 MB: 1,85 bpb w 1 s CPU); operator Structural Bisociation — sortowanie kontekstów (BWT) × mały czytnik neuronowy → Iteracja 54"
 petla_zewnetrzna_12: "zrobiona 18:15 (findings.md sekcja 1m): o wyniku decyduje pamięć (zamrożenie kosztuje 0,15–0,46 bpb), część uczona jest tania, ale specyficzna dla korpusu (−0,27 przy przeniesieniu); wszystko opiera się na dosłownych dopasowaniach; operator Constraint Manipulation — sortować klasy zamiast bajtów (uogólnienie bez gradientu); decyzja DEEPEN o jeden krok z warunkiem wyjścia (zysk < 0,003 albo klasy losowe = wyliczone → koniec linii, powrót do robotyki i hipotez Alien)"
@@ -107,10 +108,10 @@ petla_zewnetrzna_3: "zrobiona 23:20 (findings.md sekcja 1c): oba mechanizmy dosz
 petla_zewnetrzna_2: "zrobiona 21:35 (findings.md sekcja 1b): operator Structural Bisociation (stronicowanie), kierunek DEEPEN na obu osiach"
 protokol: "v2 od 20:30 (PROTOCOL.md, sekcja Aktualizacja v2): src/ + tests/ + scripts/, .venv z pytest/ruff/mujoco, src/eval zamrożony, format iteracji z polami Sprzęt i Artefakty, commity protokołu jako research(protocol): ..., ≥3 seedy dla kluczowych twierdzeń. Uruchamiać: .venv/bin/python scripts/lm.py | scripts/arm.py; testy: .venv/bin/pytest (szybkie) i .venv/bin/pytest -m slow."
 legacy: "stary kod przeniesiony do legacy/ (21:05); PREREG.md jest w katalogu głównym; nowe biegi tylko przez scripts/"
-nastepny_krok: "W tle: Iteracja 82 (scripts/run_iter82.sh → logs/iter82.log; 16 biegów na CPU, 6 naraz, ok. 8 min; analiza → logs/arm_resid.json). Po zakończeniu: liczby NAJPIERW (koszt w zakresie / poza zakresem / serwo / jeden czynnik dla A, B, C, D; separacja seedów); H82: B wyższe od A o ≥ 5% z pełną separacją i opóźnienie jako czynnik ≥ masy i tarcia → potwierdzone; ± 2% → odrzucone. Dwa odrzucenia z rzędu (80, 81) — trzecie uruchamia Pętlę Zewnętrzną nr 19."
+nastepny_krok: "W tle: Iteracja 83 (scripts/run_iter83.sh → logs/iter83.log; 24 biegi na CPU, 6 naraz, ok. 10 min; analiza → logs/arm_resid_power.json). Po zakończeniu: liczby NAJPIERW (średnie, różnica w %, p z testu permutacyjnego, koszt na każdym ramieniu poza zakresem); H83: ≥ 4% i p < 0,05 → potwierdzone; ± 2% → odrzucone. Potem Pętla Zewnętrzna nr 19 (4 iteracje od nr 18: 80 odrz., 81 odrz., 82 NR, 83)."
 najlepszy_wynik: "PO AUDYTACH. LLM (enwik8, fp96, 2000 kroków, lr strojone osobno): baseline AdamW 2,1225; tablice 1,9059; Muon 2,0222; Muon + tablice 1,8186 (zysk 0,304, addytywny w 96%). Robotyka (symulacja): polityka z modelu świata z 50 epizodów J ≈ 0,102 — o 22% lepsza od najlepszego PID (0,131), remis z PD + kompensacją z prawdziwego modelu (0,104); PD + kompensacja z nauczonego modelu 0,108."
-odrzucone_z_rzedu: 2  # 80, 81 odrzucone; trzecie z rzędu = Pętla Zewnętrzna nr 19
-iteracje_od_petli_zewnetrznej: 2
+odrzucone_z_rzedu: 0  # 82 nierozstrzygnięte; 80, 81 odrzucone
+iteracje_od_petli_zewnetrznej: 3  # po Iteracji 83 Pętla Zewnętrzna nr 19
 literatura: "raport gotowy i wysłany: reports/Oszczędny trening modeli od zera.md; notatki w research_notes/"
 zasady_lokalne:
   - "ZAMROŻONE src/eval/ (lekcja z 2026-12-03 05:40): pliku z sumą w FROZEN.sha256 nie zmieniam w ogóle, także „wstecznie zgodnie” — reguła użytkownika to zero nadpisywania; blokada uprawnień zatrzymała moją próbę odświeżenia sumy po dopisaniu parametru do blimp_eval.py. Nowe cechy wejściowe mają być liczone po stronie modelu z bajtów okna (ByteLM.wordkeys), nowa miara = nowy plik. Jedyna zmiana po zapisaniu sumy, jaka zaszła: poprawka typu liczbowego w blimp_eval.py przed pierwszym pomiarem (c48a23c) — zgłoszona użytkownikowi"

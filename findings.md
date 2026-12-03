@@ -2986,6 +2986,36 @@ Werdykt: ODRZUCONE  (Decyzja pętli: DISCARD)
 Następne pytanie: wybór kolejnej pozycji z kolejki (dwa odrzucenia z rzędu: 80, 81).
 ```
 
+```text
+Iteracja: 82 | Domena: Robotyka (WYŁĄCZNIE symulacja; cel v4; anomalia z Iteracji 81) | Sprzęt: M1 Max, CPU, 16 biegów po ok. 2 min
+  (scripts/arm_screen.py z opcjami --kp/--kd/--factors, arm_pd_tune.py, arm_resid_analyze.py; run_iter82.sh → logs/r82*, logs/arm_resid.json)
+Oś przełomu & Mechanizm: jakość / odporność. Czy rusztowanie PD wokół uczonej polityki pogarsza odporność poza zakresem fizyki.
+Kotwica problemu & Odrzucone ukryte założenie: że uczenie reszty na regulatorze klasycznym jest co najmniej tak odporne jak sama sieć.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość) [VERIFIED]: koszt J po 600 krokach, 4 świeże seedy (10–13), średnie:
+                           w zakresie   poza zakresem (seedy)                          90. percentyl   serwo    tylko opóźnienie / masy / tarcia
+  A: sama sieć             0,1131       0,1900 (0,1924 / 0,1938 / 0,2018 / 0,1722)     0,3504          0,1172   0,1340 / 0,1132 / 0,1198
+  B: PD (4,0; 0,2) + sieć  0,1115       0,2000 (0,2128 / 0,1778 / 0,2129 / 0,1963)     0,3892          0,1174   0,1346 / 0,1123 / 0,1186
+  C: PD (1,0; 0,1) + sieć  0,1132       0,2049 (0,2111 / 0,1759 / 0,2303 / 0,2026)     0,4011          0,1201   0,1325 / 0,1146 / 0,1207
+  D: PD (7,0; 0,4) + sieć  0,1103       0,1997 (0,2087 / 0,1876 / 0,2041 / 0,1985)     0,3830          0,1142   0,1412 / 0,1110 / 0,1169
+  B wobec A: poza zakresem +5,3%, 90. percentyl +11,1%, w zakresie −1,4%; przy jednym czynniku: opóźnienie +0,4%, masy −0,8%, tarcia −1,0%.
+  Sam PD dostrojony w zakresie (siatka 5 × 6, optimum wewnątrz): (4,0; 0,2), J = 0,149 — wzmocnienia z Iteracji 81 (4,0; 0,3) były już przy optimum.
+Artefakty Inżynieryjne & Testy (Full Dev): opcje wzmocnień i rozbicia na czynniki w skrypcie przesiewania (zachowanie domyślne bez zmian).
+Dowód / Literatura / Kod [etykiety]: prerejestracja 266f936 [VERIFIED]; bramka: CZĘŚCIOWO ZNANE [REPORTED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H82 (B wyższe od A o ≥ 5% z pełną separacją 4 seedów i opóźnienie jako czynnik ≥ pozostałych → potwierdzone; ± 2% → odrzucone):
+  +5,3% bez separacji (jeden seed B ma 0,1778 — mniej niż trzy z czterech seedów A) → NIEROZSTRZYGNIĘTE.
+  Audyt: (1) rozrzut seedów (odchylenie ok. 0,012–0,017) jest tej wielkości co różnica średnich (0,010) — 4 seedy to za mało;
+  (2) mechanizm „opóźnienie” NIE znajduje potwierdzenia: przy jednym czynniku poza zakresem różnic nie ma, pojawiają się dopiero
+  w paśmie łączonym i w ogonie (90. percentyl +9–15%); (3) kierunek zgodny we wszystkich trzech zestawach wzmocnień (+5,1 do +7,8%)
+  i z Iteracją 81 (+9–16% na 2 seedach), ale nie rośnie ze sztywnością PD (moje przewidywanie nietrafne); (4) w zakresie i na
+  „serwie” różnice są w granicach ±2,6%.
+Werdykt: NIEROZSTRZYGNIĘTE  (Decyzja pętli: ITERATE — powtórka z mocą statystyczną)
+  Rusztowanie PD wygląda na nieco gorsze poza zakresem łączonym (ok. +5%), ale przy 4 seedach nie da się tego odróżnić od szumu,
+  a przypuszczana przyczyna (opóźnienie) nie potwierdza się.
+Następne pytanie: ta sama para (sama sieć wobec PD dostrojone + sieć) na 12 świeżych seedach, z testem istotności i zapisem kosztu
+  na każdym ramieniu poza zakresem (Iteracja 83).
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
