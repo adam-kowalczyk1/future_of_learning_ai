@@ -1505,3 +1505,26 @@ Jeśli ODRZUCONE albo NIEROZSTRZYGNIĘTE bez ruchu zestawów trudnych (< 33%): C
 Moje przewidywania zapisane z góry: mieszanka +0,3 do +1,0 pkt; cechy nielokalne od 0 do +1,5 pkt; razem 60–61,5%; potwierdzenie 15%, odrzucenie 45%.
 
 Znane ograniczenia przed startem: 20 + 9 konfiguracji wybieranych na połowie par; cechy naiwnego Bayesa są skorelowane (stąd wagi λ < 1); definicja zestawów trudnych pochodzi z modelu podstawowego.
+
+## Iteracja 81 — Robotyka (wyłącznie symulacja) — tanie przesiewanie STRUKTUR regulatora: czy najgorszy przypadek poza zakresem fizyki po krótkim treningu przewiduje ranking po pełnym treningu lepiej niż średni wynik w zakresie? (2026-12-03, cel v4, BROADEN po zamknięciu areny gramatycznej)
+
+Skąd: hipoteza z bazy Alien df03531b999b55a0 („Screening Robot Controller Structures by How They Fail Early”): szukanie struktury regulatora pod losowaniem fizyki jest drogie, bo każdą strukturę trzeba wytrenować do końca; twierdzenie — po krótkim treningu ranking według NAJGORSZEGO wyniku na fizyce tuż poza zakresem treningowym odtwarza ranking przeniesienia po pełnym treningu, a ranking według średniego wyniku w zakresie nagradza głównie szybkość uczenia.
+
+Bramka nowości: `CZĘŚCIOWO ZNANE`. Znane (Lacuna, 2 zapytania): ocena przenaszalności polityk uczonych z losowaniem fizyki (CoRL 2018; TPAMI 2021), przewidywanie przeniesienia modelami dynamiki (2020), dobór zakresów losowania (2019), wielopoziomowe przeszukiwanie hiperparametrów. Nie znalazłem: porównania sygnałów przesiewowych po krótkim treningu (średnia w zakresie wobec najgorszego przypadku poza zakresem) jako predyktorów rankingu STRUKTUR po pełnym treningu.
+
+Mechanizm (`scripts/arm_screen.py`, `src/sim/arm_dr.py` z testem; ramię 2-członowe, sterowanie momentem, różniczkowalny symulator; nic poza symulacją): 16 struktur = skład akcji (sieć | PD + sieć | kompensacja grawitacji z modelu nominalnego + sieć | PD + kompensacja + sieć) × pamięć własnych akcji (tak / nie) × szerokość (16 / 64). Trening 600 kroków gradientem przez symulator, co krok inne ramię z 16 wylosowanych z zakresu treningowego (masy × 0,8–1,2; tarcia × 0,7–1,3; opóźnienie 4–6 kroków). Pasmo poza zakresem: masy × 1,2–1,5 albo × 0,6–0,8; tarcia × 1,3–2,0 albo × 0,4–0,7; opóźnienie 2, 3, 7, 8, 9 kroków (12 ramion). Zadania i szum czujników jak w zamrożonym ewaluatorze robotyki (30 zadań; zgodność sprawdzana asercją).
+
+Pomiar (`scripts/run_iter81.sh`, 2 seedy na strukturę, punkty kontrolne po 60, 120 i 600 krokach):
+- prawda: średni koszt J poza zakresem po 600 krokach (drugi wariant prawdy: koszt na ramieniu „serwo” ze strefą martwą, tarciem Stribecka i enkoderem — namiastka innego symulatora);
+- sygnały po 60 krokach (10% budżetu): M = średni J w zakresie treningowym; S = 90. percentyl J po (ramiona poza zakresem × zadania); pomocniczo średnia poza zakresem i najgorsze ramię;
+- zgodność rang (tau Kendalla) liczona MIĘDZY seedami: sygnał z jednego seeda, prawda z drugiego, w obie strony, średnia; dodatkowo trafienie czołowej czwórki.
+
+Kryteria H81 (sygnały po 60 krokach, prawda = średni koszt poza zakresem po 600 krokach):
+- POTWIERDZONE: tau(S) − tau(M) ≥ 0,20 ORAZ tau(S) ≥ 0,50;
+- ODRZUCONE: tau(S) − tau(M) ≤ 0,05;
+- inaczej NIEROZSTRZYGNIĘTE.
+Raportowane: to samo po 120 krokach i dla prawdy „serwo”; zgodność prawdy między seedami (sufit); tabela 16 struktur po pełnym treningu.
+
+Moje przewidywanie zapisane z góry: po 10% treningu oba sygnały są ze sobą silnie skorelowane (struktura ucząca się szybko jest lepsza wszędzie), więc tau(S) ≈ tau(M); ODRZUCONE 55%, NIEROZSTRZYGNIĘTE 30%, POTWIERDZONE 15%.
+
+Znane ograniczenia przed startem: 16 struktur — tau ma błąd rzędu 0,15–0,2; jedno zadanie i jedno ramię (2 stawy); „przeniesienie” to pasmo fizyki tuż poza zakresem w tym samym symulatorze (plus wariant „serwo”), nie sprzęt; polityki uczone gradientem przez symulator, nie uczeniem ze wzmocnieniem jak w hipotezie; stałe wzmocnienia PD (4,0 / 0,3) niestrojone.
