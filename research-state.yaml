@@ -2,6 +2,7 @@
 faza: INNER
 ostatni_zapis: "2026-12-03T02:55+01:00"
 iteracje_zakonczone:
+  74: "NIEROZSTRZYGNIĘTE — gramatyka z samego zliczania: klasowy model n-gramowy (512 klas, przyczynowy) 59,59% na części testowej BLiMP (próg 59,7), 59,57% na całości; słowny 55,87%; przepis sieciowy 57,70%; ocena dwustronna i mieszanki ze słownym nie pomagają"
   73: "ODRZUCONE — tablice kluczowane słowami i klasami dystrybucyjnymi słów przy równym czasie 104 s: BLiMP 58,09 / 57,87 wobec 57,98 / 57,35 odniesienia (świeże seedy; zysk 0,32 pkt < 0,5); klasy wyliczone biją losowe o 1,4–1,7 pkt; koszt: −40% kroków"
   72: "NIEROZSTRZYGNIĘTE — kalibracja areny BabyLM 10 mln słów + BLiMP: klasyka słowna 5-gram 56,0%; model bajtowy 51,45%; + tablice 54,06%; przepis pod zegarem 57,59% (104 s); miara reaguje na trening, rozstęp seedów 1 pkt, ale B < 55%; H72b ODRZUCONE (tablice kupują gramatykę w kursie dłuższego treningu); BLiMP ≈ 91,1 − 19,8·bpb, r = −0,965"
   71: "ODRZUCONE — tymczasowa faza worków bajtów (superpozycja): bez tablic 2,2566–2,3151 wobec 2,1126; z tablicami 1,9072 (worki 4) i 1,9958 (worki 8) wobec 1,8962; lr sprawdzone z obu stron; n-gramy w worku zmniejszają stratę z 0,20 do 0,011"
@@ -79,7 +80,6 @@ iteracje_zakonczone:
   6: "POTWIERDZONE — tablice n-gramów 4×2^16: 1,6663 vs fp96 2,0366 przy równych FLOPs; kontrola przesuniętych indeksów 2,0539; 2^12 wierszy: 1,8025; koszt: pamięć 51,3 MB"
 petla_zewnetrzna_1: "zrobiona 20:10 (findings.md sekcja 1a): operator Problem Reformulation, kierunek DEEPEN na dwóch osiach"
 iteracje_w_toku:
-  - "74: LLM — gramatyka z samego zliczania (klasowe modele n-gramowe, ocena dwustronna) wobec przepisu sieciowego 57,70%; scripts/blimp_count.py; prerejestracja 2026-12-03 06:10; bramka: CZĘŚCIOWO ZNANE"
 petla_zewnetrzna_10: "zrobiona 13:30 (findings.md sekcja 1k): przepis ustalony (1 warstwa + tablice + Muon, wsad 256); słabe ogniwo = pomiar czasu; operator Problem Reformulation — czas jako zmienna pierwszego rzędu (zatrzymanie po czasie, harmonogram od ułamka czasu); kierunek: Iteracje 52 (narzędzie + tabela 104 s) i 53 (588 s)"
 petla_zewnetrzna_11: "zrobiona 16:00 (findings.md sekcja 1l): PIVOT po poleceniu użytkownika (cel v4). Okolica przepisu z tablicami zajęta przez prace z 2026 (COUNT, Direct access attention); brakowało klasycznego punktu odniesienia (PPMd na 3 MB: 1,85 bpb w 1 s CPU); operator Structural Bisociation — sortowanie kontekstów (BWT) × mały czytnik neuronowy → Iteracja 54"
 petla_zewnetrzna_12: "zrobiona 18:15 (findings.md sekcja 1m): o wyniku decyduje pamięć (zamrożenie kosztuje 0,15–0,46 bpb), część uczona jest tania, ale specyficzna dla korpusu (−0,27 przy przeniesieniu); wszystko opiera się na dosłownych dopasowaniach; operator Constraint Manipulation — sortować klasy zamiast bajtów (uogólnienie bez gradientu); decyzja DEEPEN o jeden krok z warunkiem wyjścia (zysk < 0,003 albo klasy losowe = wyliczone → koniec linii, powrót do robotyki i hipotez Alien)"
@@ -99,8 +99,8 @@ protokol: "v2 od 20:30 (PROTOCOL.md, sekcja Aktualizacja v2): src/ + tests/ + sc
 legacy: "stary kod przeniesiony do legacy/ (21:05); PREREG.md jest w katalogu głównym; nowe biegi tylko przez scripts/"
 nastepny_krok: "Iteracja 74 (scripts/blimp_count.py → logs/blimp_count.json; CPU, kilka minut): 18 konfiguracji zliczeniowych; wybór na parzystych parach, wynik na nieparzystych; próg potwierdzenia 59,7% (test), odrzucenia < 57,0%. Po wyniku: wpis, SUMMARY (72–74), potem wybór kolejnej hipotezy — jeśli zliczanie z klasami okaże się mocne, naturalny krok to sieć ucząca się RESZTY po modelu zliczeniowym albo destylacja z niego (uwaga na pułapkę z toru A: podpowiedź na wyjściu od kroku 0 szkodzi)."
 najlepszy_wynik: "PO AUDYTACH. LLM (enwik8, fp96, 2000 kroków, lr strojone osobno): baseline AdamW 2,1225; tablice 1,9059; Muon 2,0222; Muon + tablice 1,8186 (zysk 0,304, addytywny w 96%). Robotyka (symulacja): polityka z modelu świata z 50 epizodów J ≈ 0,102 — o 22% lepsza od najlepszego PID (0,131), remis z PD + kompensacją z prawdziwego modelu (0,104); PD + kompensacja z nauczonego modelu 0,108."
-odrzucone_z_rzedu: 1  # 73 odrzucone; 72 nierozstrzygnięte
-iteracje_od_petli_zewnetrznej: 2
+odrzucone_z_rzedu: 0  # 74 nierozstrzygnięte; 73 odrzucone; 72 nierozstrzygnięte
+iteracje_od_petli_zewnetrznej: 3
 literatura: "raport gotowy i wysłany: reports/Oszczędny trening modeli od zera.md; notatki w research_notes/"
 zasady_lokalne:
   - "ZAMROŻONE src/eval/ (lekcja z 2026-12-03 05:40): pliku z sumą w FROZEN.sha256 nie zmieniam w ogóle, także „wstecznie zgodnie” — reguła użytkownika to zero nadpisywania; blokada uprawnień zatrzymała moją próbę odświeżenia sumy po dopisaniu parametru do blimp_eval.py. Nowe cechy wejściowe mają być liczone po stronie modelu z bajtów okna (ByteLM.wordkeys), nowa miara = nowy plik. Jedyna zmiana po zapisaniu sumy, jaka zaszła: poprawka typu liczbowego w blimp_eval.py przed pierwszym pomiarem (c48a23c) — zgłoszona użytkownikowi"

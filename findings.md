@@ -2735,6 +2735,42 @@ Werdykt: ODRZUCONE  (Decyzja pętli: DISCARD w tej postaci)
 Następne pytanie: ile gramatyki daje SAMO zliczanie z klasami (bez sieci): klasowy model n-gramowy i ocena dwustronna (Iteracja 74).
 ```
 
+```text
+Iteracja: 74 | Domena: LLM (cel v4; arena gramatyczna) | Sprzęt: M1 Max, tylko CPU, zero gradientu
+  (scripts/blimp_count.py → logs/blimp_count.json, logs/iter74.log)
+Oś przełomu & Mechanizm: obliczenia i dane. Gramatyka z samego zliczania: modele n-gramowe na 95% korpusu BabyLM (10 mln słów),
+  z interpolacją Wittena–Bella; słowne i KLASOWE (p(słowo | kontekst) = p(klasa | klasy kontekstu) · p(słowo | klasa), klasy
+  dystrybucyjne z Iteracji 73), przyczynowe (4 słowa wstecz) i dwustronne (2 słowa z każdej strony).
+Kotwica problemu & Odrzucone ukryte założenie: że do gramatyki mierzonej parami minimalnymi potrzebna jest sieć.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość) [VERIFIED]: BLiMP makro %, część do wyboru / testowa / całość:
+  słowny przyczynowy                         55,27 / 56,47 / 55,87
+  słowny dwustronny                          53,61 / 54,70 / 54,16
+  klasowy przyczynowy, 128 klas              59,12 / 59,95 / 59,53
+  klasowy dwustronny, 128 klas               59,36 / 59,67 / 59,51
+  klasowy przyczynowy, 512 klas (WYBRANY)    59,55 / 59,59 / 59,57
+  klasowy dwustronny, 512 klas               59,55 / 59,59 / 59,57   (inny model: 35 592 wobec 35 582 trafionych par; decyzje zgodne w 87%)
+  mieszanki słowny + klasowy (λ = 0,25–0,75) 56,95–59,45 / 57,56–59,80 / 57,25–59,62 — im więcej modelu słownego, tym gorzej
+  Odniesienia na całości: przepis sieciowy pod zegarem 57,70% (104 s, Iteracja 73); zwykły model bajtowy 51,45%.
+  Czas: cała siatka 18 konfiguracji 206 s; jedna konfiguracja klasowa ok. 40–50 s (tokeny + klasy + zliczenia + ocena) [INFERRED z logu].
+  Trafione konteksty w zdaniach testu (512 klas, przyczynowy): poziomy 1–4 słów wstecz: 99,7% / 99,0% / 64,4% / 23,4%.
+Artefakty Inżynieryjne & Testy (Full Dev): skrypt z podziałem par na część do wyboru i testową; kontrola identycznych wyników dwóch
+  łańcuchów przy 512 klasach — przeliczone niezależnie, to zbieg zaokrągleń (liczby trafień różne).
+Dowód / Literatura / Kod [etykiety]: prerejestracja 9620a10 [VERIFIED]; bramka: CZĘŚCIOWO ZNANE [REPORTED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H74 (wybrana na części do wyboru konfiguracja ma na części testowej ≥ 59,7% → potwierdzone; < 57,0% → odrzucone): 59,59% →
+  NIEROZSTRZYGNIĘTE (0,11 pkt poniżej progu potwierdzenia).
+  Audyt: (1) różnica między połowami par dla tej samej metody sięga 1,2 pkt (słowny: 55,27 wobec 56,47), więc 0,11 pkt od progu to
+  szum — wynik uczciwie „na granicy”; (2) moje przewidywania: klasowy 58–60 trafne, dwustronny z klasami 59–63 — dolna granica,
+  słowny dwustronny 57–61 — nietrafne (54,2); (3) ocena dwustronna nic nie daje; (4) 128 i 512 klas dają to samo; (5) czas jednej
+  konfiguracji nie był mierzony osobno; (6) model czysto klasowy nie rozróżnia słów tej samej klasy inaczej niż częstością.
+Werdykt: NIEROZSTRZYGNIĘTE  (Decyzja pętli: ITERATE)
+  Sam model n-gramowy na klasach słów — bez sieci, bez gradientu, w kilkadziesiąt sekund na CPU — ma 59,6% trafności gramatycznej:
+  o 3,7 pkt więcej niż model słowny i o 1,9 pkt więcej niż najlepszy przepis sieciowy w 104 s. Abstrakcja (klasy) jest warta więcej
+  niż tożsamość słów; dokładanie modelu słownego wynik pogarsza.
+Następne pytanie: skoro klasy są właściwym alfabetem dla gramatyki, czy mała sieć ucząca się na CIĄGU KLAS (zamiast bajtów) wykorzysta
+  kontekst całego zdania i przebije zliczanie przy tym samym czasie? (Iteracja 75)
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

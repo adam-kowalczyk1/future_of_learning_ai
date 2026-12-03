@@ -1,0 +1,19 @@
+Wc {'dev': 55.27, 'test': 56.47, 'full': 55.87} 46 s
+Cc128 {'dev': 59.12, 'test': 59.95, 'full': 59.53} 73 s
+Wc+Cc128@0.25 {'dev': 58.46, 'test': 58.87, 'full': 58.66}
+Wc+Cc128@0.5 {'dev': 58.05, 'test': 58.38, 'full': 58.22}
+Wc+Cc128@0.75 {'dev': 57.44, 'test': 57.68, 'full': 57.56}
+Wb {'dev': 53.61, 'test': 54.7, 'full': 54.16} 109 s
+Cb128 {'dev': 59.36, 'test': 59.67, 'full': 59.51} 135 s
+Wb+Cb128@0.25 {'dev': 59.45, 'test': 59.8, 'full': 59.62}
+Wb+Cb128@0.5 {'dev': 59.06, 'test': 59.39, 'full': 59.23}
+Wb+Cb128@0.75 {'dev': 58.04, 'test': 58.4, 'full': 58.22}
+Cc512 {'dev': 59.55, 'test': 59.59, 'full': 59.57} 176 s
+Wc+Cc512@0.25 {'dev': 59.31, 'test': 58.98, 'full': 59.14}
+Wc+Cc512@0.5 {'dev': 58.98, 'test': 58.83, 'full': 58.9}
+Wc+Cc512@0.75 {'dev': 58.3, 'test': 58.3, 'full': 58.3}
+Cb512 {'dev': 59.55, 'test': 59.59, 'full': 59.57} 206 s
+Wb+Cb512@0.25 {'dev': 58.38, 'test': 58.68, 'full': 58.53}
+Wb+Cb512@0.5 {'dev': 57.77, 'test': 58.34, 'full': 58.06}
+Wb+Cb512@0.75 {'dev': 56.95, 'test': 57.56, 'full': 57.25}
+WYNIK {"selected_on_dev": "Cc512", "selected": {"dev": 59.55, "test": 59.59, "full": 59.57}, "total_s": 206.4, "n_pairs": 59875}
