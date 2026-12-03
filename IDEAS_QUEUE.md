@@ -6,7 +6,7 @@ Ostatnia aktualizacja: 2026-12-03 09:35 (cel v4: priorytet nowości). Zakończon
 Warunki stałe: (a) bramka nowości PRZED prerejestracją — `ZNANE` / `CZĘŚCIOWO ZNANE` / `NIE ZNALAZŁEM`, szukać też pod nazwą zjawiska ogólnego; `ZNANE` tylko jako kontrola; (b) punkt odniesienia obejmuje najlepszą tanią metodę klasyczną (kompresory dla bpb; n-gram klasowy 59,6% dla gramatyki); (c) każda strona strojona z optimum wewnątrz siatki; (d) ENERGIA ≠ FLOPs; (e) czas zmierzony zegarem na spokojnej maszynie; (f) pierwszy test tani i zabójczy; (g) src/eval/ nietykalne po zapisaniu sumy.
 
 ## W toku / prerejestrowane (kryteria w `PREREG.md`)
-- **Iteracja 86 [Robotyka, symulacja | test trwałości własnego wyniku]** czy strata odporności rusztowania PD (83–84, 600 kroków) utrzymuje się przy 2400 krokach; Iteracja 85 odrzuciła hipotezę krzywej wymiany (dłuższy trening poprawia oba koszty).
+- **Iteracja 87 [Robotyka, symulacja | CZĘŚCIOWO ZNANE]** kolejność przy długim treningu: rusztowanie PD włączane w 40–60% z 2400 kroków wobec PD od początku (86: strata trwała, +5,7%) i samej sieci.
 
 ## Następne (po bramce nowości)
 0. **[Robotyka, symulacja | kontynuacje wyniku 83–84, niski priorytet nowości]** (a) rusztowanie PD o wzmocnieniu ustawianym przez sieć — czy da się mieć zysk w zakresie bez straty poza nim; (b) powtórka na ramieniu 6-stawowym SO-ARM100 w symulacji (bliżej sprzętu); (c) inne okna włączenia rusztowania.

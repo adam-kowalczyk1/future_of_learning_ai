@@ -1624,3 +1624,21 @@ Raportowane: różnica przy 600 krokach na tych seedach (trzecia powtórka wynik
 Moje przewidywanie zapisane z góry: strata maleje z treningiem; przy 2400 krokach +0 do +4%; ODRZUCONE 45%, NIEROZSTRZYGNIĘTE 35%, POTWIERDZONE 20%.
 
 Znane ograniczenia przed startem: seedy 60–65 samej sieci były już oglądane (Iteracja 85) — kryterium zapisane przed obejrzeniem jakiegokolwiek biegu B i nowych biegów A; jedno ramię, jeden symulator.
+
+## Iteracja 87 — Robotyka (wyłącznie symulacja) — kolejność przy długim treningu: czy rusztowanie PD włączane dopiero po samodzielnej nauce sieci unika trwałej straty odporności? (2026-12-03, cel v4)
+
+Skąd: Iteracja 86 — rusztowanie PD obecne od pierwszego kroku zostawia po 2400 krokach politykę gorszą poza zakresem fizyki o 5,7% (p = 0,034), bez zysku w zakresie. Iteracja 84 (600 kroków): PD włączane w 40–60% treningu odzyskało ok. jednej trzeciej straty (C−B −2,46%, p = 0,084). To samo pytanie co w torze A dla modeli językowych (Iteracje 59–68): czy gotowa pomoc od pierwszego kroku zostawia trwały ślad, którego późne włączenie pomocy unika.
+
+Bramka nowości: jak w Iteracji 84 (`CZĘŚCIOWO ZNANE`).
+
+Pomiar (`scripts/run_iter87.sh`): C = PD (4,0; 0,2) + sieć, waga członu PD rośnie liniowo od 0 do 1 między 40% a 60% z 2400 kroków (ocena z pełnym PD); seedy 60–71. Odniesienia z tych samych seedów i tego samego kodu: A = sama sieć, B = PD od początku (Iteracje 85–86). Analiza (`scripts/arm_late_analyze.py`): testy permutacyjne przy 2400 krokach.
+
+Kryteria H87 („późne rusztowanie unika trwałej straty”), koszt poza zakresem fizyki przy 2400 krokach:
+- POTWIERDZONE: C ≤ A + 2% ORAZ C niższe od B o ≥ 3% z p < 0,05;
+- ODRZUCONE: C w granicach 1,5% od B albo gorsze;
+- inaczej NIEROZSTRZYGNIĘTE.
+Raportowane: koszt w zakresie, komórka „opóźnienie 8 × tarcie × 0,45”, „serwo”.
+
+Moje przewidywanie zapisane z góry: C−B od −2 do −3%; NIEROZSTRZYGNIĘTE 50%, ODRZUCONE 30%, POTWIERDZONE 20%.
+
+Znane ograniczenia przed startem: jedno okno włączenia; odniesienia A i B są już znane (kryterium zapisane przed jakimkolwiek biegiem C); efekt bazowy 5,7% jest mały, więc moc testu ograniczona; jedno ramię, jeden symulator.
