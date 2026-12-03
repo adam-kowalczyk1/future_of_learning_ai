@@ -1,6 +1,6 @@
-# Podsumowanie dla człowieka — stan na 2026-12-03 03:50
+# Podsumowanie dla człowieka — stan na 2026-12-03 04:45
 
-**W 30 sekund:** od 15:10 (2 grudnia) pętla szuka rzeczy nowych i każdą hipotezę najpierw sprawdza w literaturze. Po piętnastu iteracjach pod tym kursem nie ma niczego na miarę „przełomu”. Jest jeden wynik solidnie zmierzony i rosnący ze skalą, którą umiem tu sprawdzić — „pułapka gotowej podpowiedzi” — oraz jeden wcześniejszy, przyrostowy (pamięć rosnąca w trakcie czytania). Pułapka stoi w sprzeczności z kierunkiem raportowanym w literaturze dla dużych modeli; nie wiem, która strona ma rację w skali. Pakiet do sprawdzenia tego poza laptopem czeka na Twoją decyzję.
+**W 30 sekund:** od 15:10 (2 grudnia) pętla szuka rzeczy nowych i każdą hipotezę najpierw sprawdza w literaturze. Po osiemnastu iteracjach pod tym kursem nie ma niczego na miarę „przełomu”. Są dwa potwierdzone wyniki: „pułapka gotowej podpowiedzi” (solidnie zmierzona, ale to instancja znanego zjawiska) i przyrostowy wynik z pamięcią rosnącą w trakcie czytania. Trzy ostatnie iteracje (69–71) zostały odrzucone, więc o 04:30 zmieniłem arenę pomiaru: zamiast kompresji Wikipedii w bajtach mierzę teraz uogólnianie gramatyczne po nauce z 10 mln słów. Kalibracja nowej areny (Iteracja 72) właśnie się liczy — wyników jeszcze nie ma. Pakiet do sprawdzenia „pułapki” poza laptopem nadal czeka na Twoją decyzję.
 
 ## Główny wynik: gotowa podpowiedź od pierwszego kroku to pułapka (Iteracje 59–68)
 
@@ -37,11 +37,31 @@ Różnica rośnie z rozmiarem modelu i z długością treningu. Model „od pocz
 
 **Do Twojej decyzji:** pakiet do sprawdzenia na modelu o rząd wielkości większym — `deploy/prior_order/` (szacunek 5–9 GPU-godzin, ok. 10–20 USD, niezmierzone; ścieżka CUDA nieuruchamiana). Opis i zastrzeżenia w `to_human/SCALING_ESCALATION.md`. Sam niczego poza laptopem nie uruchamiam.
 
-## Bilans kursu „szukać rzeczy nowych” (Iteracje 54–68)
+## Iteracje 69–71 i zmiana areny (03:00–04:45)
+
+Trzy odrzucenia z rzędu:
+
+| Iteracja | Pytanie | Wynik (bity na bajt, mniej = lepiej) |
+|---|---|---|
+| 69 | Czy podpowiedź ze zliczeń włączana późno zastąpi uczone tablice przy równym czasie (104 s)? | Nie: 2,029 wobec 1,774 dla tablic; jako dodatek do tablic pogarsza (1,805) |
+| 70 | Czy pułapka dotyczy też głosów posortowanej pamięci dodanych do wyjścia? | Nie: 1,5834 od początku wobec 1,5804 później; na wejściu te same głosy dają 1,4825 |
+| 71 | Czy tymczasowa faza „worków bajtów” przyspiesza trening (metoda z NeurIPS 2026 dla tokenów)? | Nie: bez tablic 2,26–2,32 wobec 2,11; z tablicami 1,907 wobec 1,896 |
+
+**Iteracja 71 dokładniej.** Opublikowana metoda przez pierwsze 20–40% kroków podaje modelowi średnią kilku sąsiednich tokenów zamiast pojedynczych i raportuje 2–2,5× mniej obliczeń przy modelach 3–10 mld parametrów. Sprawdziłem wersję bajtową, także z własnym wariantem (haszowane n-gramy w worku zachowują kolejność). W mojej skali szkodzi. N-gramy w worku zmniejszają stratę z 0,20 do 0,011, ale zysku nie ma. Tempo uczenia sprawdzone z obu stron. Jeden seed — do odrzucenia wystarczył.
+
+**Wzorzec z Iteracji 59–71.** Każda wczesna „pomoc” (gotowa podpowiedź na wyjściu, cel wielobajtowy, zgrubne wejście) zostawia w tej skali trwałą stratę, a dla dwóch z nich literatura dużych modeli raportuje znak przeciwny. Wniosek: słabym ogniwem jest arena. Bity na bajt na Wikipedii nagradzają pamięć dosłowną (klasyczne kompresory biją każdą moją sieć), a wyniki nie przenoszą się w górę skali.
+
+**Zmiana areny (Pętla Zewnętrzna nr 16).** Nowa miara główna: test BLiMP — 59 875 par zdań „poprawne / niepoprawne” w 67 zestawach; model zalicza parę, gdy zdaniu poprawnemu przypisuje większe prawdopodobieństwo (50% = losowo). Nauka na korpusie BabyLM 2026 Strict-Small (dokładnie 10 mln słów, 54 MB). Dlaczego: to zadeklarowana granica efektywności danych, zliczanie i pamięć dosłowna nie rozwiązują jej z góry, a ocena jest tania. Mały model bajtowy uczony minuty będzie daleko od czołówki konkursu — celem jest granica „trafność gramatyczna za czas na laptopie”.
+
+**Iteracja 72 (w toku, ok. 65 min):** kalibracja areny — słowny model 5-gramowy jako klasyka, zwykły model bajtowy, tablice n-gramów, przepis pod zegarem; przy okazji pytanie, czy tablice n-gramów kupują gramatykę, czy tylko kompresję. Kryteria zapisane przed pomiarem (`PREREG.md`).
+
+Pobrałem dwa publiczne zbiory z Hugging Face (korpus BabyLM, licencja MIT; pary BLiMP w wersji filtrowanej) do `data/` — poza repozytorium.
+
+## Bilans kursu „szukać rzeczy nowych” (Iteracje 54–71)
 
 - Potwierdzone: pamięć rosnąca w trakcie czytania (55) i pułapka gotowej podpowiedzi (59, 62, 64–68).
-- Nierozstrzygnięte: 54, 57, 58. Odrzucone: 56, 60, 61, 63.
-- Sześć pomysłów odpadło przed testem (trzy opublikowane, jeden nie na temat, dwa rozumowaniem).
+- Nierozstrzygnięte: 54, 57, 58. Odrzucone: 56, 60, 61, 63, 69, 70, 71.
+- Osiem pomysłów odpadło przed testem (trzy opublikowane, jeden nie na temat, dwa rozumowaniem; 3 grudnia doszły: ranking regulatorów z symulatora — bliskie prace istnieją; zegar optymalizatora na wiersz tablicy — zmierzone już w Iteracji 37).
 - Trzy iteracje wymagały powtórki z powodu moich błędów pomiarowych — wszystkie wykryte przed werdyktem.
 
 ## Iteracja 59 — szczegóły kontroli kolejności
@@ -136,16 +156,17 @@ Przy dokładnie równym czasie treningu 588 s: punkt odniesienia 1,848; jedna wa
 
 ## Co dalej
 
-- Domknięcie toru „dynamika uczenia” dwiema iteracjami: przepis z podpowiedzią włączaną późno wobec tablic uczonych przy równym czasie; to samo zjawisko dla innej gotowej podpowiedzi na wyjściu (posortowana pamięć).
-- Potem nowe poszukiwanie hipotez (baza nietypowych hipotez, robotyka w symulacji).
-- Zaparkowane: pamięć posortowana (Iteracje 54–57), wagi jednobitowe bez ukrytej kopii (58).
+- Dokończyć kalibrację nowej areny (Iteracja 72) i rozstrzygnąć, czy w tej skali miara gramatyczna w ogóle reaguje na trening.
+- Jeśli tak: pierwsze hipotezy nowości mierzone trafnością gramatyczną — miękkie cele z posortowanych kontekstów (darmowy nauczyciel), pary kontekstów o wspólnej przyszłości jako sygnał abstrakcji.
+- Zaparkowane: pamięć posortowana (54–57), wagi jednobitowe bez ukrytej kopii (58), kolejność podpowiedzi (59–70; pakiet eskalacyjny czeka), faza worków bajtów (71).
 
 ## Ograniczenia całości
 
 - Robotyka: wyłącznie symulacja; nic nie było uruchamiane na fizycznym robocie.
 - Energia: wyłącznie model analityczny.
 - Skala: modele do ok. 3 M parametrów, korpusy 13–100 MB, okna 128 bajtów; wnioski o przewadze klasyki dotyczą tej skali.
+- Nowa arena (od Iteracji 72): model bajtowy widzi zdania testu bez żadnej pamięci zewnętrznej; suma log-prawdopodobieństw po bajtach faworyzuje krótsze zdanie, jak w każdej ocenie tego testu.
 
 ## Gdzie co jest
 
-`findings.md` (wpisy iteracji; syntezy 1e–1l; literatura w 2.6), `results.tsv`, `DEAD_ENDS.md`, `IDEAS_QUEUE.md`, `PREREG.md`, `PROTOCOL.md` (cele v3 i v4), `logs/classic_baseline.json`, `logs/classic_sweep.json`, `logs/classic_zpaq.txt`, `src/`, `tests/` (74 szybkie + 2 wolne), `scripts/`.
+`findings.md` (wpisy iteracji; syntezy 1e–1q; literatura w 2.6–2.8), `results.tsv`, `DEAD_ENDS.md`, `IDEAS_QUEUE.md`, `PREREG.md`, `PROTOCOL.md` (cele v3 i v4), `logs/classic_baseline.json`, `logs/classic_sweep.json`, `logs/classic_zpaq.txt`, `src/`, `tests/` (79 szybkich + 2 wolne), `scripts/`.
