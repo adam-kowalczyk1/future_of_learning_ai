@@ -2832,6 +2832,43 @@ Werdykt: NIEROZSTRZYGNIĘTE  (Decyzja pętli: Pętla Zewnętrzna nr 17)
 Następne pytanie: Pętla Zewnętrzna nr 17 — zmiana sygnału uczącego zamiast alfabetu albo czasu.
 ```
 
+```text
+Iteracja: 77 | Domena: LLM (cel v4; arena gramatyczna; po Pętli Zewnętrznej nr 17) | Sprzęt: M1 Max MPS; czas ŁĄCZNY 104 s i 600 s
+  (scripts/rtd.py, ContextSampler w src/data/words.py; scripts/run_iter77.sh → logs/r77_*)
+Oś przełomu & Mechanizm: dane i obliczenia. Inny sygnał uczący: dyskryminator podmienionych słów. Podróbki generuje model zliczeniowy
+  (słowo, które w treningu stało między takimi samymi klasami sąsiadów); sieć dwustronna na poziomie słów (4 warstwy d = 96) ocenia
+  każdą pozycję: oryginalne czy podmienione. Wynik zdania w BLiMP = suma log p(„oryginalne”).
+Kotwica problemu & Odrzucone ukryte założenie: że podróbki lokalnie wiarygodne wymuszą naukę zależności nielokalnych i dadzą lepszą
+  ocenę gramatyczności niż przewidywanie następnego elementu.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość) [VERIFIED]: BLiMP makro %, całość:
+  104 s, seed 0: p = 0,15 lr 0,016: 55,48;  p = 0,30: 55,66;  lr 0,032: 55,47;  generator bez kontekstu: 55,00
+  wybrana (p = 0,15, lr 0,016), świeże seedy 1 i 2: 52,81 i 54,67 (średnia 53,74);  generator bez kontekstu, seed 1: 53,23
+  600 s, seedy 0 i 1: 54,67 i 51,42 (średnia 53,05) — dłuższy trening nie pomaga
+  odniesienia: zliczanie na klasach 59,57; sieć na klasach 58,89 (104 s) / 60,78 (600 s); przepis bajtowy 57,70 / 60,27.
+  Kroki: ok. 1000 w 87,6 s treningu (przygotowanie 16,4 s); 6100–6300 w 584 s. Strata binarna 0,296 → 0,26 (poziom „zawsze
+  oryginalne” ok. 0,40), czyli zadania treningowego sieć się uczy.
+  Profil po zestawach jest INNY niż u modeli językowych (korelacja ze zliczaniem 0,54 wobec 0,88–0,94 między modelami językowymi):
+    17 zestawów trudnych (zliczanie < 40%): zliczanie 28,3; sieć na klasach 26,8; dyskryminator 45,2 (104 s) i 51,6 (600 s)
+    pozostałe 50 zestawów:                  zliczanie 70,2; sieć na klasach 72,3; dyskryminator 57,4 (104 s) i 53,5 (600 s)
+    przykłady: licencjonowanie „ever” 31–34 → 66–70; „wyspa wh” 49 → 81; ale imiesłowy nieregularne 95 → 35.
+  Lepsza z dwóch (zliczanie, dyskryminator) dobierana osobno dla każdego zestawu: 65,3%.
+Artefakty Inżynieryjne & Testy (Full Dev): test generatora (podróbki pochodzą wyłącznie z tego samego kontekstu klas; kontekst
+  niewidziany → brak podróbki); 84 testy szybkie; skrypt czeka na spokojną maszynę (obciążenie 0,5–1,9 przed biegami).
+Dowód / Literatura / Kod [etykiety]: prerejestracja d97a957 [VERIFIED]; bramka: CZĘŚCIOWO ZNANE (ELECTRA 2020 i warianty) [REPORTED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H77 (oba świeże seedy ≥ 61,6% → potwierdzone; średnia < 59,6% → odrzucone): 52,81 i 54,67, średnia 53,74 → ODRZUCONE.
+  Audyt: (1) generator klasowy nie jest lepszy od generatora bez kontekstu (55,5 wobec 55,0; 52,8 wobec 53,2) — „lokalna wiarygodność”
+  podróbek nie daje mierzalnej korzyści; (2) rozrzut seedów ok. 2 pkt; (3) w zestawach trudnych dyskryminator nie jest systematycznie
+  zły (45–52% zamiast 27–28%), ale to w większości powrót do poziomu losowego, z kilkoma zestawami wyraźnie powyżej (66–81%);
+  (4) w zestawach łatwych traci 13–19 pkt i pogarsza się z czasem; (5) reguła oceny (suma po tokenach) to mój wybór — wariant ze
+  średnią daje to samo (52,3–55,2); (6) moje przewidywanie (55–61%) za wysokie; przewidywanie o zestawach trudnych częściowo trafne.
+Werdykt: ODRZUCONE  (Decyzja pętli: DISCARD jako samodzielna metoda)
+  Dyskryminator podmienionych słów z generatorem zliczeniowym jest w tej skali słabszy od zwykłego zliczania o 5–6 pkt i nie skaluje
+  się z czasem. Jedyna wartość: nie dziedziczy błędu częstości lokalnej, więc myli się w innych miejscach niż modele językowe.
+Następne pytanie: czy ta odmienność daje zysk po połączeniu — wynik zliczeniowy + wynik dyskryminatora na tych samych parach
+  (Iteracja 78).
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
