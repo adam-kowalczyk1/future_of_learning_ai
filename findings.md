@@ -3016,6 +3016,41 @@ Następne pytanie: ta sama para (sama sieć wobec PD dostrojone + sieć) na 12 �
   na każdym ramieniu poza zakresem (Iteracja 83).
 ```
 
+```text
+Iteracja: 83 | Domena: Robotyka (WYŁĄCZNIE symulacja; cel v4; powtórka z mocą) | Sprzęt: M1 Max, CPU, 24 biegi po ok. 2 min
+  (scripts/run_iter83.sh, arm_resid_power.py → logs/r83*, logs/arm_resid_power.json)
+Oś przełomu & Mechanizm: jakość / odporność. Sama sieć wobec „PD dostrojone (4,0; 0,2) + sieć”: ta sama sieć (pamięć akcji, 64 neurony),
+  ten sam trening (600 kroków gradientem przez symulator, fizyka losowana z zakresu treningowego), 12 świeżych seedów na ramię.
+Kotwica problemu & Odrzucone ukryte założenie: że rusztowanie z regulatora klasycznego nie szkodzi odporności uczonej polityki.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość) [VERIFIED]: koszt J (niżej = lepiej), średnia ± odchylenie po 12 seedach:
+                                      sama sieć          PD + sieć          różnica     p (test permutacyjny)   P(sieć lepsza)
+  poza zakresem fizyki (12 ramion)    0,1843 ± 0,0147    0,1960 ± 0,0085    +6,35%      0,026                   0,785
+  90. percentyl poza zakresem         0,3399 ± 0,0352    0,3776 ± 0,0224    +11,1%      0,0055                  0,833
+  w zakresie treningowym              0,1136 ± 0,0018    0,1109 ± 0,0011    −2,44%      0,0001                  0,049
+  ramię „serwo”                       0,1178 ± 0,0027    0,1170 ± 0,0015    −0,68%      0,38                    0,417
+  Koszt na ramionach poza zakresem (średnia z 12 seedów; mnożniki mas, tarcia lepkiego i Coulomba, opóźnienie w krokach):
+    różnica powstaje na czterech ramionach: (0,61; 1,45 | 0,66; 0,44 | 8): 0,229 → 0,261;  (1,22; 0,62 | 0,45; 1,40 | 7): 0,242 → 0,285;
+    (1,41; 1,27 | 0,44; 0,55 | 8): 0,384 → 0,432;  (1,37; 0,68 | 0,41; 1,43 | 7): 0,263 → 0,308 — wszystkie łączą DŁUGIE opóźnienie
+    (7–8 kroków) z MAŁYM tarciem lepkim (× 0,41–0,66). Na ramionach z długim opóźnieniem i dużym tarciem (× 1,6–1,9) różnicy nie ma
+    (0,149 / 0,146; 0,163 / 0,162; 0,185 / 0,180), tak samo na ramionach z krótkim opóźnieniem.
+Artefakty Inżynieryjne & Testy (Full Dev): zapis kosztu na każdym ramieniu; test permutacyjny ze stałym ziarnem; 87 testów szybkich.
+Dowód / Literatura / Kod [etykiety]: prerejestracja 537163f [VERIFIED]; bramka: CZĘŚCIOWO ZNANE [REPORTED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H83 (różnica poza zakresem ≥ 4% i p < 0,05 → potwierdzone): +6,35%, p = 0,026 → POTWIERDZONE.
+  Audyt: (1) efekt jest mały i spoczywa na czterech z 12 ramion — przy innym zestawie ramion wielkość byłaby inna; (2) p = 0,026 przy
+  jednym prerejestrowanym teście; trzy niezależne pomiary (Iteracje 81, 82, 83; seedy rozłączne) dają ten sam kierunek: +9–16%, +5,3%,
+  +6,35%; (3) mechanizm „długie opóźnienie × małe tłumienie” odczytałem PO FAKCIE z rozkładu po ramionach [INFERRED] — wymaga własnego
+  testu; (4) to klasyczna wiedza z teorii sterowania, że stałe wzmocnienie przy opóźnieniu i małym tłumieniu traci zapas stabilności;
+  nowe jest tylko to, że uczona reszta tego nie naprawia, a sama sieć uczona tym samym budżetem jest odporniejsza; (5) w zakresie
+  treningowym rusztowanie PD POMAGA (−2,4%, p = 0,0001) — to wymiana, nie strata bezwarunkowa; (6) jedno ramię, jeden symulator, trening
+  gradientem przez symulator; nic na sprzęcie.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP; następnie test mechanizmu)
+  W tym symulatorze uczona polityka z rusztowaniem PD jest poza zakresem fizyki o ok. 6% gorsza (w ogonie o 11%) od samej sieci,
+  choć w zakresie treningowym jest o 2,4% lepsza. Różnica powstaje tam, gdzie długie opóźnienie spotyka małe tarcie lepkie.
+Następne pytanie: test mechanizmu na zaplanowanej siatce opóźnienie × tarcie lepkie (i czy pomaga rusztowanie o wzmocnieniu
+  ustawianym przez sieć albo szerszy zakres opóźnień w treningu).
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
