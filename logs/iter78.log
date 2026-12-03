@@ -1,0 +1,7 @@
+Cc512 {'dev': 59.55, 'test': 59.59, 'full': 59.57} 45 s
+zapisano logs/blimp_count_lp_Cc512.npy; {'dev': 59.55, 'test': 59.59, 'full': 59.57} 45 s
+WYNIK {"name": "r78_s3", "steps": 996, "t_train_s": 87.5, "prep_s": 16.5, "train_loss_ema": 0.2964, "macro": 0.5028, "macro_dev": 0.5051, "macro_test": 0.5004, "macro_mean_score": 0.4959}
+WYNIK {"name": "r78_s4", "steps": 1000, "t_train_s": 87.6, "prep_s": 16.4, "train_loss_ema": 0.296, "macro": 0.5329, "macro_dev": 0.5325, "macro_test": 0.5334, "macro_mean_score": 0.5264}
+samo zliczanie: {'dev': 59.55, 'test': 59.59, 'full': 59.57}
+logs/r78_s3_scores.npy sam dyskryminator: {'dev': 50.51, 'test': 50.04, 'full': 50.28} | alfa 4.0 → {'dev': 59.75, 'test': 59.74, 'full': 59.74} | siatka (test): {0.25: 59.77, 0.5: 59.74, 1.0: 59.71, 2.0: 59.68, 4.0: 59.74, 8.0: 59.41, 16.0: 58.75}
+logs/r78_s4_scores.npy sam dyskryminator: {'dev': 53.25, 'test': 53.34, 'full': 53.29} | alfa 8.0 → {'dev': 60.28, 'test': 60.14, 'full': 60.21} | siatka (test): {0.25: 59.79, 0.5: 59.79, 1.0: 59.78, 2.0: 59.81, 4.0: 59.94, 8.0: 60.14, 16.0: 59.78}

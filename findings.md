@@ -2869,6 +2869,31 @@ Następne pytanie: czy ta odmienność daje zysk po połączeniu — wynik zlicz
   (Iteracja 78).
 ```
 
+```text
+Iteracja: 78 | Domena: LLM (cel v4; arena gramatyczna; pomiar kontrolny) | Sprzęt: M1 Max (zliczanie na CPU; dyskryminator na MPS, 104 s)
+  (scripts/blimp_combine.py, blimp_count.py dump, rtd.py --dump → logs/blimp_combine.json, logs/iter78.log)
+Oś przełomu & Mechanizm: jakość. Wynik zdania = log-prawdopodobieństwo z modelu zliczeniowego na klasach + α · wynik dyskryminatora
+  podmienionych słów; α wybierana na parach parzystych, wynik na nieparzystych; nowe seedy dyskryminatora (3 i 4).
+Kotwica problemu & Odrzucone ukryte założenie: że odmienny profil błędów po zestawach (Iteracja 77) oznacza zysk na poziomie par.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość) [VERIFIED]: BLiMP makro %, część testowa:
+  samo zliczanie                         59,59
+  sam dyskryminator, seed 3 / seed 4     50,04 / 53,34   (na całości 50,28 / 53,29)
+  połączenie, seed 3 (α = 4)             59,74           siatka α 0,25–16: 59,77 / 59,74 / 59,71 / 59,68 / 59,74 / 59,41 / 58,75
+  połączenie, seed 4 (α = 8)             60,14           siatka α 0,25–16: 59,79 / 59,79 / 59,78 / 59,81 / 59,94 / 60,14 / 59,78
+  Czas łączny: zliczanie 45 s + dyskryminator 104 s.
+Artefakty Inżynieryjne & Testy (Full Dev): zapis wyników zdań obu modeli; skrypt łączenia z wyborem α na połowie par.
+Dowód / Literatura / Kod [etykiety]: prerejestracja c2303f0 [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H78 (część testowa ≥ 61,6% w obu seedach → potwierdzone; średnia < 60,1% → odrzucone): 59,74 i 60,14, średnia 59,94 → ODRZUCONE.
+  Audyt: (1) dyskryminator na nowych seedach jest bliski losowego (50,3% i 53,3%; w Iteracji 77: 52,8–55,7%) — rozrzut seedów
+  ok. 5 pkt, czyli jego „profil” z Iteracji 77 był w dużej części szumem; (2) zysk połączenia 0,15–0,55 pkt mieści się w różnicy
+  między połowami par; (3) moje przewidywanie (60–62%) za wysokie.
+Werdykt: ODRZUCONE  (Decyzja pętli: DISCARD; linia dyskryminatora zamknięta)
+  Połączenie nie daje zysku. Odmienność profilu dyskryminatora nie przenosi się na poziom par, a sam dyskryminator jest niestabilny.
+Następne pytanie: ile jeszcze da się wycisnąć z samego zliczania (alfabet mieszany: częste słowa leksykalnie, reszta klasami) i jak
+  ma się to do oficjalnych punktów odniesienia konkursu na tym samym teście.
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

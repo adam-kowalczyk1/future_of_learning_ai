@@ -2,6 +2,7 @@
 faza: INNER
 ostatni_zapis: "2026-12-03T02:55+01:00"
 iteracje_zakonczone:
+  78: "ODRZUCONE — połączenie ocen (zliczanie + α · dyskryminator): część testowa 59,74 i 60,14 (średnia 59,94 < 60,1; samo zliczanie 59,59); dyskryminator na nowych seedach 50,3% i 53,3% — niestabilny"
   77: "ODRZUCONE — dyskryminator podmienionych słów z generatorem zliczeniowym: 104 s świeże seedy 52,81 / 54,67 (średnia 53,74 < 59,6); 600 s 54,67 / 51,42; generator klasowy ≈ generator bez kontekstu; profil błędów inny niż u modeli językowych (zestawy trudne 45–52% wobec 27–28%, łatwe 53–57% wobec 70–72%)"
   76: "NIEROZSTRZYGNIĘTE — skalowanie z czasem (600 s): sieć na ciągu klas 60,49 / 61,06 (średnia 60,78); przepis bajtowy 59,74 / 60,79; zliczanie 59,57; ×6 czasu = +1,9 / +2,6 pkt; zestawy trudne prawie bez zmian"
   75: "ODRZUCONE — sieć ucząca się na ciągu klas słów przy równym czasie 104 s: świeże seedy 58,32 i 59,45 (średnia 58,89) wobec zliczania na klasach 59,57; ten sam profil błędów we wszystkich tanich metodach (korelacja po zestawach 0,88–0,94)"
@@ -83,7 +84,6 @@ iteracje_zakonczone:
   6: "POTWIERDZONE — tablice n-gramów 4×2^16: 1,6663 vs fp96 2,0366 przy równych FLOPs; kontrola przesuniętych indeksów 2,0539; 2^12 wierszy: 1,8025; koszt: pamięć 51,3 MB"
 petla_zewnetrzna_1: "zrobiona 20:10 (findings.md sekcja 1a): operator Problem Reformulation, kierunek DEEPEN na dwóch osiach"
 iteracje_w_toku:
-  - "78: LLM — połączenie ocen: zliczanie na klasach + α · dyskryminator (seedy 3 i 4); α na parach parzystych, wynik na nieparzystych; próg 61,6%; prerejestracja 2026-12-03 08:40"
 petla_zewnetrzna_10: "zrobiona 13:30 (findings.md sekcja 1k): przepis ustalony (1 warstwa + tablice + Muon, wsad 256); słabe ogniwo = pomiar czasu; operator Problem Reformulation — czas jako zmienna pierwszego rzędu (zatrzymanie po czasie, harmonogram od ułamka czasu); kierunek: Iteracje 52 (narzędzie + tabela 104 s) i 53 (588 s)"
 petla_zewnetrzna_11: "zrobiona 16:00 (findings.md sekcja 1l): PIVOT po poleceniu użytkownika (cel v4). Okolica przepisu z tablicami zajęta przez prace z 2026 (COUNT, Direct access attention); brakowało klasycznego punktu odniesienia (PPMd na 3 MB: 1,85 bpb w 1 s CPU); operator Structural Bisociation — sortowanie kontekstów (BWT) × mały czytnik neuronowy → Iteracja 54"
 petla_zewnetrzna_12: "zrobiona 18:15 (findings.md sekcja 1m): o wyniku decyduje pamięć (zamrożenie kosztuje 0,15–0,46 bpb), część uczona jest tania, ale specyficzna dla korpusu (−0,27 przy przeniesieniu); wszystko opiera się na dosłownych dopasowaniach; operator Constraint Manipulation — sortować klasy zamiast bajtów (uogólnienie bez gradientu); decyzja DEEPEN o jeden krok z warunkiem wyjścia (zysk < 0,003 albo klasy losowe = wyliczone → koniec linii, powrót do robotyki i hipotez Alien)"
@@ -104,8 +104,8 @@ protokol: "v2 od 20:30 (PROTOCOL.md, sekcja Aktualizacja v2): src/ + tests/ + sc
 legacy: "stary kod przeniesiony do legacy/ (21:05); PREREG.md jest w katalogu głównym; nowe biegi tylko przez scripts/"
 nastepny_krok: "Iteracja 78: (1) .venv/bin/python scripts/blimp_count.py dump → logs/blimp_count_lp_Cc512.npy; (2) scripts/rtd.py --name r78_s3 --seed 3 --dump 1 oraz r78_s4 --seed 4 (104 s łącznie, pod zegarem); (3) scripts/blimp_combine.py logs/r78_s3_scores.npy logs/r78_s4_scores.npy → logs/blimp_combine.json. H78: część testowa ≥ 61,6% w obu seedach → potwierdzone; średnia < 60,1% → odrzucone. Potem: alfabet mieszany w modelu zliczeniowym (częste słowa leksykalnie, reszta klasami) i SUMMARY (75–78)."
 najlepszy_wynik: "PO AUDYTACH. LLM (enwik8, fp96, 2000 kroków, lr strojone osobno): baseline AdamW 2,1225; tablice 1,9059; Muon 2,0222; Muon + tablice 1,8186 (zysk 0,304, addytywny w 96%). Robotyka (symulacja): polityka z modelu świata z 50 epizodów J ≈ 0,102 — o 22% lepsza od najlepszego PID (0,131), remis z PD + kompensacją z prawdziwego modelu (0,104); PD + kompensacja z nauczonego modelu 0,108."
-odrzucone_z_rzedu: 1  # 77 odrzucone; 76 nierozstrzygnięte
-iteracje_od_petli_zewnetrznej: 1
+odrzucone_z_rzedu: 2  # 77, 78 odrzucone; trzecie z rzędu = Pętla Zewnętrzna nr 18
+iteracje_od_petli_zewnetrznej: 2
 literatura: "raport gotowy i wysłany: reports/Oszczędny trening modeli od zera.md; notatki w research_notes/"
 zasady_lokalne:
   - "ZAMROŻONE src/eval/ (lekcja z 2026-12-03 05:40): pliku z sumą w FROZEN.sha256 nie zmieniam w ogóle, także „wstecznie zgodnie” — reguła użytkownika to zero nadpisywania; blokada uprawnień zatrzymała moją próbę odświeżenia sumy po dopisaniu parametru do blimp_eval.py. Nowe cechy wejściowe mają być liczone po stronie modelu z bajtów okna (ByteLM.wordkeys), nowa miara = nowy plik. Jedyna zmiana po zapisaniu sumy, jaka zaszła: poprawka typu liczbowego w blimp_eval.py przed pierwszym pomiarem (c48a23c) — zgłoszona użytkownikowi"
