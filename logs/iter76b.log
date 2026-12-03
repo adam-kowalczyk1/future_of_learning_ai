@@ -1,0 +1,6 @@
+obciążenie przed biegiem t76_BJ_s0: { 3.18 5.21 3.96 }
+WYNIK {"name": "t76_BJ_s0", "mbytes": 50.677, "steps": 7468, "tokens": 244711424, "final_val_bpb": 1.6939, "profile": {"wall_s": 606.4, "peak_rss_gib": 2.82, "mps_driver_gib": 3.58, "within_limit": true}, "blimp_macro": 0.5974}
+obciążenie przed biegiem t76_KL_s1: { 1.10 1.82 2.56 }
+WYNIK {"name": "t76_KL_s1", "mbytes": 1.009, "steps": 2791, "tokens": 91455488, "final_val_bpb": 3.7276, "profile": {"wall_s": 596.8, "peak_rss_gib": 0.61, "mps_driver_gib": 2.55, "within_limit": true}, "cls_blimp_macro": 0.6106}
+obciążenie przed biegiem t76_BJ_s1: { 0.59 1.68 2.20 }
+WYNIK {"name": "t76_BJ_s1", "mbytes": 50.677, "steps": 6958, "tokens": 227999744, "final_val_bpb": 1.6869, "profile": {"wall_s": 605.8, "peak_rss_gib": 2.81, "mps_driver_gib": 3.58, "within_limit": true}, "blimp_macro": 0.6079}

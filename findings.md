@@ -2803,6 +2803,35 @@ Następne pytanie: czy cokolwiek z tego skaluje się z czasem — przy 600 s sie
   czasu nie wykorzysta (Iteracja 76).
 ```
 
+```text
+Iteracja: 76 | Domena: LLM (cel v4; arena gramatyczna; pomiar kontrolny skalowania) | Sprzęt: M1 Max MPS; równy czas ŁĄCZNY 600 s
+  (scripts/run_iter76.sh + run_iter76b.sh → logs/t76_*; kolejka przerwana restartem sesji po pierwszym biegu i dokończona)
+Oś przełomu & Mechanizm: obliczenia. Czy sześciokrotnie dłuższy trening odrywa którąkolwiek sieć od poziomu zliczania na klasach.
+Kotwica problemu & Odrzucone ukryte założenie: że tanie sieci „po prostu potrzebują więcej czasu”, żeby wyjść ponad 60%.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość) [VERIFIED]: BLiMP makro %, seedy 0 / 1:
+  KL: sieć 4-warstwowa na ciągu klas słów          60,49 / 61,06  (średnia 60,78; kroki 3059 / 2791; 193–212 ms na krok)
+  BJ: przepis bajtowy (1 warstwa + tablice + Muon)  59,74 / 60,79  (średnia 60,27; val bpb 1,6939 / 1,6869; kroki 7468 / 6958)
+  przy 104 s (Iteracje 73, 75): KL 58,89; BJ 57,70.   Zliczanie na klasach (bez sieci, < 1 min): 59,57.
+  Przyrost za sześciokrotność czasu: KL +1,9 pkt; BJ +2,6 pkt.  KL − BJ: +0,75 i +0,27 pkt.
+  BJ względem prostej z Iteracji 72 (91,07 − 19,78 · bpb): reszta +2,2 i +3,1 pkt — przy dłuższym treningu gramatyka rośnie szybciej,
+  niż przewidywała prosta z krótkich budżetów.
+  Zestawy trudne (poniżej 40% przy 104 s): KL 18 zestawów, średnia 25,0 → 28,0; BJ 17 zestawów, 28,1 → 31,6; nadal poniżej 40% przy
+  600 s: 15 i 13. Liczba zestawów ≥ 80% bez zmian (14 i 11). Najlepsza z trzech metod na zestaw: 65,5%.
+Artefakty Inżynieryjne & Testy (Full Dev): skrypt dokończenia czeka przed każdym biegiem na obciążenie maszyny < 3,5 i zapisuje je
+  (3,18 / 1,10 / 0,59); sumy kontrolne src/eval/ zgodne.
+Dowód / Literatura / Kod [etykiety]: prerejestracja 36de04b [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H76 (KL ≥ 62,6% w obu seedach i KL − BJ ≥ 2,0 → potwierdzone; średnia KL < 60,6% → odrzucone): 60,49 i 61,06, średnia 60,78 →
+  NIEROZSTRZYGNIĘTE (0,18 pkt nad progiem odrzucenia, daleko od progu potwierdzenia).
+  Audyt: (1) pierwszy bieg (KL, seed 0) liczył się tuż przed restartem sesji i ma krok 193 ms wobec 161–179 ms w biegach 95-sekundowych
+  — możliwe spowolnienie; pozostałe trzy startowały przy obciążeniu 0,6–3,2; (2) liczba kroków w tym samym czasie różni się między
+  seedami o 7–9% (obciążenie maszyny); (3) dwa seedy, lr z budżetu 104 s; (4) moje przewidywania (KL 60–63, BJ 59–61) trafne.
+Werdykt: NIEROZSTRZYGNIĘTE  (Decyzja pętli: Pętla Zewnętrzna nr 17)
+  Sześć razy więcej czasu daje obu sieciom ok. 2–2,6 pkt i wynosi je ok. 1 pkt nad zliczanie, które kosztuje niecałą minutę.
+  Zestawy trudne prawie się nie ruszają. Więcej tego samego nie jest drogą do wyraźnie lepszej gramatyki w tej skali.
+Następne pytanie: Pętla Zewnętrzna nr 17 — zmiana sygnału uczącego zamiast alfabetu albo czasu.
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
@@ -3111,6 +3140,30 @@ Nie CONCLUDE; eskalacja niepotrzebna.
 **Decyzja: PIVOT areny dla linii LLM.** Iteracja 72 = kalibracja nowej areny (pomiar kontrolny, nie hipoteza nowości): odniesienie klasyczne, zwykły model bajtowy, tablice, przepis pod zegarem — trafność BLiMP i val bpb obok siebie. Potem pierwsza hipoteza: rozdzielenie „kompresja a gramatyka” dla pamięci n-gramowej. Val bpb na enwik8 zostaje jako miara pomocnicza. Robotyka bez zmian (symulacja; hipoteza o rankingu regulatorów odłożona po bramce).
 
 **Czego nie twierdzę.** Mały model bajtowy uczony minuty będzie daleko od czołówki konkursu (modele ~100 M parametrów, godziny GPU). Celem jest granica „trafność gramatyczna za czas na laptopie”, nie tabela wyników. Zmiana areny nie unieważnia wcześniejszych pomiarów — zmienia pytanie, na które odpowiadają następne.
+
+## 1r. Pętla Zewnętrzna nr 17 (po Iteracjach 72–76; arena gramatyczna; cel v4) — 2026-12-03 07:55
+
+**Co doszło**
+
+| Iteracja | Wynik (trafność BLiMP po nauce z 10 mln słów; 50% = losowo) | Werdykt |
+|---|---|---|
+| 72 | kalibracja: model bajtowy 51,5%; z tablicami 54,1%; przepis pod zegarem 57,6–57,7%; słowny n-gram 55,9–56,0% | NIEROZSTRZYGNIĘTE |
+| 73 | klasy słów jako tablice sieci: +0,3 pkt przy równym czasie; klasy wyliczone biją losowe o 1,4–1,7 pkt | ODRZUCONE |
+| 74 | sam n-gram na klasach słów, bez sieci: 59,6% | NIEROZSTRZYGNIĘTE |
+| 75 | sieć na ciągu klas, 104 s: 58,9% | ODRZUCONE |
+| 76 | 600 s: sieć na klasach 60,8%; przepis bajtowy 60,3% | NIEROZSTRZYGNIĘTE |
+
+**Wzorzec `[INFERRED]`.**
+- Wszystko, co tanie, kończy w paśmie 57,7–61% i myli się w tych samych zestawach (korelacje po zestawach 0,88–0,94; najlepsza metoda dobierana osobno dla każdego zestawu daje 64–65,5%).
+- Zmiana ALFABETU (bajty → klasy słów) przesuwa wynik o 1–2 pkt; zmiana CZASU (×6) o 2–2,6 pkt; ani jedno, ani drugie nie rusza zestawów trudnych (średnio 25–28% → 28–32%).
+- Zestawy trudne wymagają zależności nielokalnych (licencjonowanie „ever/any”, luki, zgoda przez wtrącenie, kwantyfikatory). W nich zdanie niepoprawne jest lokalnie CZĘSTSZE, więc każdy model, który przybliża częstość lokalną — zliczeniowy czy mała sieć przewidująca następny element — systematycznie wybiera źle (wyniki poniżej 50%, miejscami 3–8%).
+- Słabym ogniwem jest więc sygnał uczący: przewidywanie następnego elementu nagradza przede wszystkim częstość lokalną, a w budżecie minut model nie dochodzi dalej.
+
+**Operator: Problem Reformulation — zmiana sygnału uczącego.** Zamiast „przewiduj następny element” — „odróżnij zdanie prawdziwe od lokalnie wiarygodnej podróbki”. Podróbki generuje za darmo model zliczeniowy na klasach: w wybranych pozycjach podstawia słowo, które często stoi między takimi samymi klasami sąsiadów. Ponieważ podróbka jest lokalnie wiarygodna z konstrukcji, dyskryminator nie może wygrać częstością lokalną i musi użyć reszty zdania. Koszt kroku jest mały: wyjściem jest jedna liczba na pozycję (bez warstwy wyjściowej po słowniku), ciąg jest na poziomie słów, uwaga dwustronna. To znany schemat wykrywania podmienionych tokenów (ELECTRA, 2020) z nietypowym, darmowym generatorem; bramka nowości do sprawdzenia przed prerejestracją.
+
+**Decyzja: DEEPEN w arenie gramatycznej, ale innym sygnałem (Iteracja 77).** Kryterium zostaje to samo co w Iteracji 75: przebić zliczanie o 2 pkt przy równym czasie łącznym. Robotyka bez zmian (symulacja; nic nowego w kolejce po bramce).
+
+**Czego nie twierdzę.** Pasmo 58–61% to poziom modeli n-gramowych; opublikowane modele uczone na tych samych 10 mln słów, ale o rzędy wielkości większym nakładem obliczeń, mają wyniki znacznie wyższe (liczb nie weryfikowałem). Żaden wynik z Iteracji 72–76 nie jest rzeczą, do której nikt nie doszedł; najbliżej jest pomiar, że klasowy n-gram bez sieci (59,6%) dorównuje małym sieciom po 10 minutach treningu.
 
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
