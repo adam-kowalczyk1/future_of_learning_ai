@@ -2894,6 +2894,32 @@ Następne pytanie: ile jeszcze da się wycisnąć z samego zliczania (alfabet mi
   ma się to do oficjalnych punktów odniesienia konkursu na tym samym teście.
 ```
 
+```text
+Iteracja: 79 | Domena: LLM (cel v4; arena gramatyczna; diagnoza, zero treningu) | Sprzęt: M1 Max, tylko CPU (45 s)
+  (scripts/blimp_count.py dump → scripts/blimp_diag.py → logs/blimp_diag.json)
+Oś przełomu & Mechanizm: jakość — przyczyna systematycznego błędu w 17 zestawach trudnych (zwykła suma log-prawdopodobieństw < 40%).
+Kotwica problemu & Odrzucone ukryte założenie: że modele wybierają zdanie niepoprawne, bo zawiera częstsze SŁOWA.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość) [VERIFIED]: ten sam model zliczeniowy (przyczynowy, 512 klas),
+  różne sposoby punktowania zdania; trafność makro % / zestawy trudne (17) / pozostałe (50) / liczba zestawów < 40%:
+      pełna suma log-prawdopodobieństw              59,57 / 28,31 / 70,20 / 17
+      sam człon klasowy                             54,20 / 30,27 / 62,33 / 19
+      suma minus częstość słów                      58,55 / 32,35 / 67,45 / 14
+      średnia na token                              58,59 / 28,44 / 68,84 / 17
+      SLOR (bez częstości słów, na token)           58,56 / 32,34 / 67,48 / 14
+  Zdanie niepoprawne ma częstsze słowa w 44,8% par zestawów trudnych (32,2% w pozostałych); jest krótsze w 0,4% par (2,4%).
+Artefakty Inżynieryjne & Testy (Full Dev): zapis składników wyniku zdania (człon klasowy, leksykalny, częstość słów, liczba tokenów).
+Dowód / Literatura / Kod [etykiety]: prerejestracja 579249a [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H79 (po odjęciu częstości słów zestawy trudne ≥ 45% → potwierdzone; < 35% → odrzucone): 32,35% → ODRZUCONE.
+  Audyt: (1) definicja zestawu trudnego pochodzi z tego samego modelu; (2) jeden model (zliczeniowy) — sieci mają ten sam profil
+  (korelacja 0,88–0,94), ale ich składników nie rozdzielałem; (3) moje przewidywanie (35–45%; częstsze słowa w ponad 60% par)
+  nietrafne w obu częściach; (4) żaden wariant punktowania nie jest lepszy od zwykłej sumy na całości — nie ma tu ukrytej „metody”.
+Werdykt: ODRZUCONE  (Decyzja pętli: trzecie odrzucenie z rzędu → Pętla Zewnętrzna nr 18)
+  Systematyczny błąd w zestawach trudnych nie pochodzi z częstości słów ani z długości zdań. Siedzi w statystyce lokalnych układów
+  klas: zdanie niepoprawne ma lokalnie częstszą konstrukcję, a rozstrzyga zależność, której n-gram i małe sieci w tej skali nie widzą.
+Następne pytanie: Pętla Zewnętrzna nr 18.
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
