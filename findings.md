@@ -2602,6 +2602,51 @@ Werdykt: ODRZUCONE  (Decyzja pętli: DISCARD; tor A zamknięty)
 Następne pytanie: nowe hipotezy (BROADEN) — z bramką nowości szukającą także pod nazwami zjawisk ogólnych.
 ```
 
+```text
+Iteracja: 71 | Domena: LLM (cel v4, BROADEN) | Sprzęt: M1 Max MPS; równa liczba kroków
+  (ByteLM.bag, train_lm(bag=...), flaga --bag; scripts/run_iter71.sh, run_iter71b.sh → logs/s71_*)
+Oś przełomu & Mechanizm: obliczenia. Tymczasowa faza „worków bajtów” (superpozycja, za „Token Superposition”, NeurIPS 2026,
+  i „Patch-Level Training”, ICLR 2025 [REPORTED: 2–2,5× mniej obliczeń przy 3–10 mld parametrów]): przez pierwsze 30% kroków
+  wejściem pozycji jest średnia s kolejnych bajtów (okno 129·s bajtów, ciąg w pniu nadal 128), celem każdy bajt następnego worka;
+  potem zwykły trening. Wariant własny: w worku także wiersze tablic n-gramów (zachowują kolejność wewnątrz worka).
+Kotwica problemu & Odrzucone ukryte założenie: że zysk z fazy zgrubnej, zgłoszony dla tokenów i dużych modeli, przenosi się
+  na model bajtowy 1 MB z budżetem minut.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, okna 128, 4 warstwy d = 96, AdamW, wsad 64, 2000 kroków,
+  seed 0 [VERIFIED]; val bpb:
+      rodzina bez tablic (odniesienie: powtórka 2,1126; Iteracja 21: 2,1164 / 2,1268 / 2,1242)
+        worki 4 bajty, wejście i cel (lr 0,016)                     2,3151   (gorzej o 0,20)
+        tylko cel = 4 kolejne bajty; lr 0,004 / 0,008 / 0,016 / 0,032:  2,3761 / 2,2566 / 2,3032 / 2,7955   (najlepsze gorsze o 0,144)
+      rodzina z tablicami n-gramów (odniesienie: powtórka 1,8962; Iteracja 21: 1,8954 / 1,8974 / 1,9249)
+        worki 4 bajty; lr 0,008 / 0,016 / 0,032 / 0,064:            1,9109 / 1,9072 / 1,9099 / 3,80 (rozbieżny)   (najlepsze gorsze o 0,011)
+        worki 8 bajtów (lr 0,032)                                    1,9958   (gorzej o 0,10)
+  Krzywa (z tablicami, worki 4): krok 500 (w fazie worków, ocena zwykła) 4,64; krok 750 (150 zwykłych kroków po przełączeniu)
+  2,2007 — odniesienie ma tyle po ok. 300 krokach; na końcu 1,9099 = poziom odniesienia z kroku 1750. Faza 600 kroków worków
+  była więc warta ok. 350 zwykłych kroków. Bez tablic: wynik końcowy 2,3151 jest gorszy niż odniesienie po ok. 1050 krokach —
+  faza worków nie tylko nie pomogła, ale zostawiła trwałą stratę.
+  Czas kroku: zwykły 51 ms (bez tablic) / 62 ms (z tablicami); w fazie worków 60–64 / 76–77 ms (s = 4) i 97–99 ms (s = 8).
+  Dane: w fazie worków model czyta s razy więcej bajtów na krok (zysk byłby „na obliczenia”, nie „na dane”).
+Artefakty Inżynieryjne & Testy (Full Dev): tests/test_bag.py (worek niezależny od kolejności w środku; bag = 1 to dokładnie zwykły
+  model; trening z fazą worków kończy jako zwykły model bajtowy); 77 testów szybkich.
+Dowód / Literatura / Kod [etykiety]: prerejestracja 47b4897 [VERIFIED]; bramka nowości: CZĘŚCIOWO ZNANE (mechanizm opublikowany
+  dla tokenów; wersji bajtowej z n-gramami w worku nie znalazłem) [REPORTED + INFERRED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H71 (jakiekolwiek ramię lepsze od odniesienia o ≥ 0,02 na 3 seedach → potwierdzone; żadne lepsze o ≥ 0,005 także po lr × 0,5 i × 2
+  → odrzucone): żadne ramię nie jest lepsze; najbliższe (tablice, worki 4) gorsze o 0,011 → ODRZUCONE.
+  Audyt: (1) kontrola dryfu w porządku (powtórki odniesień 2,1126 i 1,8962 wobec 2,1164 i 1,8954 z Iteracji 21);
+  (2) optimum lr najlepszych ramion leży wewnątrz siatki (dodałem po jednym biegu poniżej × 0,5, bo oba optima wypadły na krawędzi);
+  (3) moje przewidywanie dla ramion bez tablic było za łagodne (0,03–0,12; wyszło 0,14–0,20), dla ramienia z tablicami trafne
+  („lekko gorzej”); (4) wariant „tylko cel” w publikacji POMAGA, tu szkodzi o 0,14 — cel wielobajtowy uczy głowicę średniej z czterech
+  rozkładów, której potem trzeba się oduczyć; (5) n-gramy w worku zmniejszają stratę z 0,20 do 0,011 — to potwierdza, że brak
+  kolejności w worku bajtów jest główną przyczyną straty, ale zysku nadal nie ma; (6) harmonogram lr (kosinus po wszystkich krokach)
+  daje fazie powrotu mniejsze lr niż początkowi zwykłego treningu — nie rozdzielałem tego wpływu; (7) jeden seed, jedno r = 0,3,
+  s = 4 i 8; worek 4 bajtów to około jednego tokenu, odpowiednik publikacji (4–8 tokenów) to 16–32 bajty — przy wyniku dla s = 8
+  (−0,10) nie widzę powodu, by to liczyć.
+Werdykt: ODRZUCONE  (Decyzja pętli: DISCARD; trzecie odrzucenie z rzędu → Pętla Zewnętrzna nr 16)
+  W tej skali (model bajtowy 1 MB, 2000 kroków) tymczasowa faza worków pogarsza wynik przy równej liczbie kroków i równym koszcie
+  pnia. Nie przeczy to publikacji (tokeny, modele 270 mln–10 mld) — ogranicza jej zasięg od dołu.
+Następne pytanie: Pętla Zewnętrzna nr 16 — trzeci raz z rzędu wczesna „pomoc” (podpowiedź, cel zgrubny) szkodzi w tej skali.
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
@@ -2886,6 +2931,31 @@ Nie CONCLUDE; eskalacja niepotrzebna.
 
 **Czego nie twierdzę.** To nadal jeden korpus bajtowy, modele do 3 M parametrów, okna 128 bajtów. Wynik jest solidnie zmierzony lokalnie i sprzeczny z kierunkiem raportowanym w literaturze dla dużych modeli — nie wiem, która strona ma rację w skali.
 
+## 1q. Pętla Zewnętrzna nr 16 (po Iteracjach 69–71; trzy odrzucenia z rzędu; cel v4) — 2026-12-03 04:30
+
+**Co doszło**
+
+| Iteracja | Wynik | Werdykt |
+|---|---|---|
+| 69 | priorytet zliczeń włączany późno nie zastępuje tablic uczonych przy równym czasie (2,029 wobec 1,774) | ODRZUCONE |
+| 70 | głosy posortowanej pamięci na wyjściu nie tworzą pułapki (różnica 0,003) | ODRZUCONE |
+| 71 | tymczasowa faza worków bajtów szkodzi (bez tablic −0,14 do −0,20; z tablicami −0,011) | ODRZUCONE |
+
+**Wzorzec `[INFERRED]`.**
+- Trzy różne postaci wczesnej „pomocy” zostawiają w tej skali trwałą stratę: gotowa podpowiedź na wyjściu (59–68), cel wielobajtowy i zgrubne wejście (71). Dla dwóch z nich literatura dużych modeli raportuje znak przeciwny (uczenie reszty po n-gramach; superpozycja tokenów). W mojej arenie (model bajtowy 1–3 M parametrów, do 6000 kroków, okna 128 bajtów) najlepiej wypada za każdym razem zwykły trening zadania końcowego od pierwszego kroku, z pamięcią podaną na wejściu.
+- Słabym ogniwem jest sama arena, nie pojedyncze hipotezy: (a) bity na bajt na enwik8 nagradzają pamięć dosłowną — klasyczne kompresory (PPMd, zpaq) biją każdą sieć, którą tu wytrenowałem; (b) wyniki odwracają się względem literatury skali, więc ani potwierdzenia, ani odrzucenia nie przenoszą się w górę; (c) po 18 iteracjach pod kursem v4 dwa potwierdzone wyniki są: przyrostowy (55) i instancja znanego zjawiska (59–68).
+- Dla celu użytkownika („LLM od zera taniej”) jakość modelu językowego to uogólnianie, nie kompresja bajtów Wikipedii. Dotąd nie mierzyłem uogólniania wcale.
+
+**Operator: Problem Reformulation — zmiana areny.** Z „bity na bajt na enwik8” na „uogólnianie gramatyczne z 10 mln słów”: korpus BabyLM 2026 Strict-Small (10 000 000 słów, 54,4 MB) i test BLiMP w wersji filtrowanej BabyLM (67 zestawów, 59 875 par zdań poprawne/niepoprawne; model zalicza parę, gdy przypisuje zdaniu poprawnemu większe prawdopodobieństwo; 50% = losowo). Powody:
+1. To zadeklarowana granica efektywności danych; podsumowanie trzeciej edycji konkursu (2025) `[REPORTED]`: brak silnej korelacji między FLOPs treningu a wynikiem — decyduje metoda. To arena, w której tani eksperyment może znaleźć coś nowego.
+2. Pamięć dosłowna i zliczenia nie rozwiązują par wymagających zgody między odległymi słowami, więc klasyka nie dominuje z góry (do zmierzenia: słowny model 5-gramowy na tym samym korpusie).
+3. Ocena jest tania (tylko przejście w przód po 120 tys. krótkich zdań).
+4. Moje dotychczasowe dźwignie (tablice n-gramów, Muon, przepis pod zegarem) dostają drugą, niezależną miarę: czy kupują gramatykę, czy tylko kompresję. Listopadowe prace (Chorus, COUNT, „Bigger Model or Bigger Table?”) promują tablice n-gramów jako zamiennik części pnia — pytanie o gramatykę jest przy nich otwarte do sprawdzenia w bramce.
+
+**Decyzja: PIVOT areny dla linii LLM.** Iteracja 72 = kalibracja nowej areny (pomiar kontrolny, nie hipoteza nowości): odniesienie klasyczne, zwykły model bajtowy, tablice, przepis pod zegarem — trafność BLiMP i val bpb obok siebie. Potem pierwsza hipoteza: rozdzielenie „kompresja a gramatyka” dla pamięci n-gramowej. Val bpb na enwik8 zostaje jako miara pomocnicza. Robotyka bez zmian (symulacja; hipoteza o rankingu regulatorów odłożona po bramce).
+
+**Czego nie twierdzę.** Mały model bajtowy uczony minuty będzie daleko od czołówki konkursu (modele ~100 M parametrów, godziny GPU). Celem jest granica „trafność gramatyczna za czas na laptopie”, nie tabela wyników. Zmiana areny nie unieważnia wcześniejszych pomiarów — zmienia pytanie, na które odpowiadają następne.
+
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
 ### 2.1 LLM od zera: algorytmika i dane — `llm_algorytmika_dane.md`
@@ -2947,6 +3017,15 @@ Zjawisko zmierzone w Iteracjach 59–68 jest instancją znanej rodziny wyników,
 Co z mojego wyniku nie jest wprost w tych pracach (według tego, co znalazłem): (a) instancja dla priorytetu n-gramowego na logitach modelu językowego trenowanego od zera, ze skalowaniem po rozmiarze modelu i długości treningu; (b) sprzeczność kierunku z pracami, które taki priorytet dodają od początku i raportują zysk (NGRAMRES 2022, Cold Fusion 2018); (c) kontrola „miękkiego startu” (model sam włącza podpowiedź i wpada w pułapkę) oraz pomiar sondą.
 
 Wniosek dla bramki nowości: zjawisko ogólne — `ZNANE`; moja instancja i pomiary — `CZĘŚCIOWO ZNANE`. Nie jest to „rzecz, do której nikt nie doszedł”.
+
+### 2.8 Świeże prace IX–XI 2026 przejrzane przy BROADEN (2026-12-03) `[REPORTED]`
+
+- **Efficient Pre-Training with Token Superposition** (NeurIPS 2026): faza worków tokenów przez 20–40% kroków, 2–2,5× mniej obliczeń przy 3–10 mld parametrów; ta sama zasada: **Patch-Level Training** (ICLR 2025). U mnie w skali 1 MB — strata (Iteracja 71).
+- **Bi-Phase Training** (arXiv 2610.37934): trening od zera ze skalowaniem diagonalnym i okresowo scalanymi adapterami niskiego rzędu; 66% mniej parametrów trenowanych przy 1,5 mld, luka 0,027 w log-perplexity. Nie testowane.
+- **Chorus** (arXiv 2611.23386) i **Bigger Model or Bigger Table?** (arXiv 2611.34725), obok **COUNT** (arXiv 2610.20456): tablice n-gramów jako moduł zastępujący część pnia — ta sama okolica co moje Iteracje 6–53; nie czytałem treści, tylko tytuły i streszczenia wyszukiwarki.
+- **Retrieval-Centric Deep Learning in Growing Nonparametric Neural Networks** (arXiv 2610.03858): sieci rosnące przez dopisywanie par klucz–wartość; CIFAR, bez modeli językowych.
+- **Findings of the Third BabyLM Challenge** (2025): w reżimie 10–100 mln słów wynik nie koreluje silnie z FLOPs treningu; duży wpływ tokenizacji.
+- Hipotezy z bazy odłożone po bramce: ranking regulatorów z symulatora z luką dynamiki ważoną polityką (bliskie prace 2020–2026); zegar Adama liczony wystąpieniami wiersza (u mnie już zmierzone w Iteracji 37).
 
 ## 3. Otwarte pytania
 (uzupełniane po iteracjach)

@@ -78,6 +78,8 @@ ap.add_argument("--train_from", type=float, default=0.0, help="okna treningowe l
 ap.add_argument("--sorted_shift", type=int, default=0, help="kontrola negatywna: sąsiedzi pobierani dla pozycji przesuniętej o tyle bajtów")
 ap.add_argument("--sorted_excl", type=int, default=100000, help="trening: pomijaj sąsiadów bliżej niż tyle bajtów od zapytania")
 ap.add_argument("--bag", default="", help="s,r,tryb: faza superpozycji przez pierwsze r budżetu, worki po s bajtów; tryb io (wejście i cel) albo o (tylko cel) (Iteracja 71)")
+ap.add_argument("--blimp", default="", help="katalog z parami minimalnymi BLiMP (parquet): po treningu trafność gramatyczna (src/eval/blimp_eval.py; Iteracja 72)")
+ap.add_argument("--blimp_per_set", type=int, default=0, help="> 0: tylko tyle pierwszych par z każdego zestawu")
 ap.add_argument("--device", default="mps")
 a = ap.parse_args()
 signal.alarm(a.timeout_s)
@@ -231,7 +233,14 @@ flip = None
 if bf is not None:
     nbits = sum(p.numel() for p in bf.params)
     flip = {"flips_per_step_frac": round(bf.flips / max(curve[-1]["step"], 1) / nbits, 6), "n_bits": nbits, "pred": bf.log}
-out = {"name": a.name, "trunk_only_bpb": trunk_only, "bitflip": flip, "by_pos": by_pos, "by_pos_static": by_pos_static, "by_pos_exact": by_pos_exact, "train_bpb_sample": train_bpb, "cfg": vars(a), "model": asdict(cfg), **c, "ptq": ptq, "count_topk": topk, "count_build_s": count_build_s, "sort_s": sort_s, "table_bytes_per_step": getattr(m, "table_bytes_per_step", n_learned * (C.rows + 1) * a.d * 28), "also": also, "by_novelty": by_novelty, "trunk_unchanged": trunk_unchanged, "steps": curve[-1]["step"], "tokens": curve[-1]["tokens"],
+blimp = None
+if a.blimp:  # trafność gramatyczna na parach minimalnych (tylko modele bez pamięci zewnętrznych)
+    from src.eval.blimp_eval import blimp_accuracy, load_blimp
+    _t = time.perf_counter()
+    blimp = blimp_accuracy(m, load_blimp(a.blimp, a.blimp_per_set), orders if n_learned else (), a.ngram_rows_log2, a.device)
+    blimp["eval_s"] = round(time.perf_counter() - _t, 1)
+    print(f"{a.name} BLiMP makro {blimp['blimp_macro']} mikro {blimp['blimp_micro']} dziedziny {blimp['by_field']} ({blimp['eval_s']} s)", flush=True)
+out = {"name": a.name, "blimp": blimp, "trunk_only_bpb": trunk_only, "bitflip": flip, "by_pos": by_pos, "by_pos_static": by_pos_static, "by_pos_exact": by_pos_exact, "train_bpb_sample": train_bpb, "cfg": vars(a), "model": asdict(cfg), **c, "ptq": ptq, "count_topk": topk, "count_build_s": count_build_s, "sort_s": sort_s, "table_bytes_per_step": getattr(m, "table_bytes_per_step", n_learned * (C.rows + 1) * a.d * 28), "also": also, "by_novelty": by_novelty, "trunk_unchanged": trunk_unchanged, "steps": curve[-1]["step"], "tokens": curve[-1]["tokens"],
        "final_val_bpb": curve[-1]["val_bpb"], "curve": curve, "profile": prof.report()}
 json.dump(out, open(f"logs/{a.name}.json", "w"))
-print("WYNIK", json.dumps({k: out[k] for k in ("name", "mbytes", "steps", "tokens", "final_val_bpb", "profile")}), flush=True)
+print("WYNIK", json.dumps({k: out[k] for k in ("name", "mbytes", "steps", "tokens", "final_val_bpb", "profile")} | ({"blimp_macro": blimp["blimp_macro"]} if blimp else {})), flush=True)

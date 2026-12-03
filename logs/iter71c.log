@@ -1,0 +1,2 @@
+WYNIK {"name": "s71_T_S4_lr0.008_s0", "mbytes": 51.342, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.9109, "profile": {"wall_s": 158.0, "peak_rss_gib":
+WYNIK {"name": "s71_N_O4_lr0.004_s0", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.3761, "profile": {"wall_s": 121.1, "peak_rss_gib": 

@@ -1,0 +1,4 @@
+WYNIK {"name": "s71_T_S4_lr0.016_s0", "mbytes": 51.342, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.9072, "profile": {"wall_s": 151.9, "peak_rss_gib": 4.03, "mps_driver_gib": 3.42, "within_l
+WYNIK {"name": "s71_T_S4_lr0.064_s0", "mbytes": 51.342, "steps": 2000, "tokens": 16384000, "final_val_bpb": 3.8, "profile": {"wall_s": 151.2, "peak_rss_gib": 4.03, "mps_driver_gib": 3.42, "within_limi
+WYNIK {"name": "s71_N_O4_lr0.008_s0", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.2566, "profile": {"wall_s": 114.5, "peak_rss_gib": 0.52, "mps_driver_gib": 1.37, "within_li
+WYNIK {"name": "s71_N_O4_lr0.032_s0", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.7955, "profile": {"wall_s": 121.0, "peak_rss_gib": 0.52, "mps_driver_gib": 1.37, "within_li

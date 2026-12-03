@@ -1320,3 +1320,27 @@ Raportowane niezależnie od werdyktu: val bpb na końcu fazy worków (krok 750 �
 Moje przewidywanie zapisane z góry: N_S4 gorsze od odniesienia o 0,03–0,12 (worek 4 bajtów bez kolejności niesie mało, a 600 kroków ubywa zwykłemu treningowi); N_O4 w granicach ± 0,02; T_S4 — 35% szans na zysk ≥ 0,02, w pozostałych przypadkach lekko gorzej; T_S8 gorsze od T_S4. Werdykt przewidywany: ODRZUCONE albo NIEROZSTRZYGNIĘTE.
 
 Znane ograniczenia przed startem: model 1 MB i 2000 kroków (17% epoki — reżim ograniczony obliczeniami, w którym metoda powinna działać); jedno r; worek 4 bajtów to około jednego tokenu, więc odpowiednikiem s = 4–8 tokenów z publikacji byłoby s = 16–32 bajty — sprawdzę tylko, jeśli pierwsze przejście da sygnał; liczba przeczytanych bajtów w fazie worków jest s razy większa (zysk „na obliczenia”, nie „na dane”); wynik w metryce okien 128, nie w arenie strumieniowej; odniesienie klasyczne (PPMd 1,5618 z pełnym kontekstem) pozostaje lepsze od wszystkich ramion — test dotyczy mechanizmu uczenia, nie rekordu kompresji.
+
+## Iteracja 72 — LLM — kalibracja nowej areny: uogólnianie gramatyczne z 10 mln słów (BabyLM 2026 Strict-Small + BLiMP) (2026-12-03, cel v4, PIVOT areny z Pętli Zewnętrznej nr 16)
+
+Skąd: Pętla Zewnętrzna nr 16 (findings 1q). To pomiar kontrolny nowej areny plus jedna hipoteza eksploracyjna; kryteria zapisane przed pierwszym biegiem.
+
+Dane (pobrane 2026-12-03 z publicznych zbiorów Hugging Face, poza repo w `data/`): `BabyLM-community/BabyLM-2026-Strict-Small` (6 plików, dokładnie 10 000 000 słów, 54 399 840 bajtów, licencja MIT) → `scripts/build_babylm.py` tnie pliki na bloki ~64 KB na granicach linii, tasuje ziarnem 0 i skleja w `data/babylm10m/train.bin` (pierwsze 95% = trening, ostatnie 5% = val bpb, ten sam skład źródeł); `BabyLM-community/BabyLM-BLIMP-Filtered` (67 zestawów, 59 875 par) → `data/blimp/*.parquet`.
+
+Miara główna (nowy zamrożony ewaluator `src/eval/blimp_eval.py`, suma w `FROZEN.sha256`, testy `tests/test_blimp.py`): trafność BLiMP — para zaliczona, gdy suma log-prawdopodobieństw bajtów zdania poprawnego jest ściśle większa niż niepoprawnego; oba zdania po stałym prefiksie „\n”; wynik = średnia po 67 zestawach (makro), 50% = losowo. Miara pomocnicza: val bpb (okna 128) na `train.bin`. Model widzi tylko bajty zdania — żadnych pamięci zewnętrznych.
+
+Biegi (`scripts/run_iter72.sh`, kolejno; wszystkie z `--blimp data/blimp`):
+- K: klasyka — słowny model n-gramowy rzędów 1–5 z interpolacją Wittena–Bella zliczony na tych samych 95% (`scripts/blimp_ngram.py`); PPMd dla val bpb (`scripts/classic_baseline.py`);
+- B: zwykły model bajtowy (4 warstwy d = 96, AdamW, wsad 64, 2000 kroków), lr ∈ {0,008; 0,016; 0,032} na seedzie 0, potem seedy 1 i 2 przy lr najlepszym WEDŁUG val bpb (nie według BLiMP — nie stroję na mierze testowej);
+- T: to samo + tablice uczone n-gramów (rzędy 2, 3, 4, 6; 2^16 wierszy), lr ∈ {0,016; 0,032; 0,064}, potem seedy 1 i 2 przy najlepszym lr według val bpb;
+- R: przepis pod zegarem (1 warstwa + tablice + Muon, wsad 256, lr 0,064, budżet 103,9 s czasu treningu), 3 seedy;
+- B6000 i T6000: B i T przez 6000 kroków (seed 0, lr jak wyżej) — czułość miary na długość treningu.
+
+Kryteria:
+- H72a („arena jest użyteczna w tej skali”): POTWIERDZONE, gdy (1) każdy z 3 seedów B ma ≥ 55% makro, (2) rozstęp 3 seedów B ≤ 2,0 pkt proc., (3) miara reaguje na trening: B6000 − B (seed 0) ≥ 1,0 pkt proc. ALBO średnia T − średnia B co do modułu ≥ 1,0 pkt proc. z pełną separacją seedów. ODRZUCONE, gdy średnie B, T i R wszystkie < 53% albo rozstęp seedów B > 4 pkt proc. Inaczej NIEROZSTRZYGNIĘTE.
+- H72b (eksploracyjna: „tablice n-gramów kupują kompresję, nie gramatykę”; bramka nowości: `CZĘŚCIOWO ZNANE` — pamięć wyszukiwana a kontrasty składniowe badano dla modeli z wyszukiwaniem (COLM 2026); „Bigger Model or Bigger Table?” (XI 2026) porównuje tablice z pniem przy równej stracie tylko testem faktów; dla uczonych tablic haszowanych w reżimie 10 mln słów nie znalazłem). Kurs wymiany z dłuższego treningu: r = (BLiMP(B6000) − BLiMP(B)) / (bpb(B) − bpb(B6000)) [pkt proc. na bit/bajt, seed 0]; przewidywany zysk tablic = r · (bpb(B) − bpb(T)), średnie z 3 seedów. Test ma moc tylko, gdy przewidywany zysk ≥ 2 pkt proc. Wtedy: rzeczywisty zysk BLiMP(T) − BLiMP(B) < 0,5 × przewidywany → POTWIERDZONE (rozdzielenie); ≥ 0,8 × przewidywany → ODRZUCONE (tablice kupują gramatykę w tym samym kursie co dłuższy trening); inaczej albo bez mocy → NIEROZSTRZYGNIĘTE.
+- Raportowane: K (rzędy 1–5), R, wyniki po dziedzinach BLiMP, czas oceny, val bpb obok PPMd.
+
+Moje przewidywania zapisane z góry: K (5-gram) 62–68%; B 56–62%; T − B od 0 do +2 pkt proc.; R 58–64%; B6000 − B +1,5 do +3 pkt proc.; H72a POTWIERDZONE (70%); H72b NIEROZSTRZYGNIĘTE (55%) albo rozdzielenie potwierdzone (30%).
+
+Znane ograniczenia przed startem: prefiks „\n” to wybór arbitralny (ten sam dla obu zdań pary); model bajtowy musi sam nauczyć się pisowni, więc część par rozstrzyga znajomość słów, nie składnia; lr strojone według val bpb, a nie BLiMP — optimum gramatyczne może leżeć gdzie indziej (raportuję BLiMP przy wszystkich trzech lr); kurs wymiany r z jednego seeda; czołówka konkursu (modele ~100 M parametrów, godziny GPU, często dwukierunkowe) osiąga wyniki, do których ta skala nie aspiruje — liczby czołówki znam tylko z pamięci `[NOT VERIFIED]`.

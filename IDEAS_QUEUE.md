@@ -1,15 +1,15 @@
 # Kolejka hipotez (min. 5; poniżej 3 → uzupełnić)
 
 Kolejność = priorytet (nowość × potencjał × koszt testu). Po użyciu przenieść do `findings.md` albo `DEAD_ENDS.md`.
-Ostatnia aktualizacja: 2026-12-03 04:00 (cel v4: priorytet nowości). Zakończone: 1–70. Tor A („pułapka gotowej podpowiedzi”) zamknięty Iteracją 70; Pętla Zewnętrzna nr 15: BROADEN.
+Ostatnia aktualizacja: 2026-12-03 04:00 (cel v4: priorytet nowości). Zakończone: 1–71 (71: faza worków bajtów — odrzucona). Pętla Zewnętrzna nr 16 (04:30): PIVOT areny LLM na uogólnianie gramatyczne z 10 mln słów. Tor A („pułapka gotowej podpowiedzi”) zamknięty Iteracją 70; Pętla Zewnętrzna nr 15: BROADEN.
 
 Warunki stałe: (a) bramka nowości PRZED prerejestracją — `ZNANE` / `CZĘŚCIOWO ZNANE` / `NIE ZNALAZŁEM`, szukać też pod nazwą zjawiska ogólnego; `ZNANE` tylko jako kontrola; (b) punkt odniesienia obejmuje klasyczne kompresory (PPMd, zpaq) i dostrojoną sieć; (c) każda strona strojona z optimum wewnątrz siatki; (d) ENERGIA ≠ FLOPs; (e) czas zmierzony zegarem; (f) pierwszy test ≤ 10–20 min i zabójczy.
 
 ## W toku / prerejestrowane (kryteria w `PREREG.md`)
-- **Iteracja 71 [LLM | CZĘŚCIOWO ZNANE]** tymczasowa faza worków bajtów (superpozycja, za „Token Superposition” NeurIPS 2026 i „Patch-Level Training” ICLR 2025), także z tablicami n-gramów w worku; 2000 kroków, równa liczba kroków.
+- **Iteracja 72 [LLM | kalibracja + hipoteza eksploracyjna CZĘŚCIOWO ZNANE]** nowa arena z Pętli Zewnętrznej nr 16: uogólnianie gramatyczne z 10 mln słów (BabyLM 2026 Strict-Small + BLiMP filtrowany); klasyka słowna, model bajtowy, tablice, przepis pod zegarem; H72b: czy tablice n-gramów kupują gramatykę, czy tylko kompresję.
 
 ## Następne (po bramce nowości)
-1. **[LLM | zależne od wyniku 71]** Faza worków dalej: worki na granicach słów (zmienna długość), s = 16–32 z tablicami, malejące s w trakcie treningu, przepis pod zegarem (1 warstwa + Muon).
+1. **[LLM | nowa arena]** Wszystkie pozycje 2–5 mierzyć od teraz trafnością BLiMP obok val bpb (Iteracja 71 — faza worków bajtów — odrzucona w metryce bpb; worki na granicach słów mają sens tylko, jeśli arena gramatyczna okaże się czuła).
 2. **[LLM | CZĘŚCIOWO ZNANE; pomysł własny 2026-12-03]** Darmowy nauczyciel z sortowania: miękkie cele z rozkładu następnych bajtów posortowanych sąsiadów, wygaszane w trakcie treningu; zero kosztu przy wnioskowaniu (model zostaje zwykłą siecią 1 MB). Sąsiedzi: wygładzanie n-gramowe jako regularyzator sieci (NAACL 2024, z pamięci `[NOT VERIFIED]`), destylacja z kNN. Nie jest to podpowiedź w torze w przód, więc pułapka z toru A nie musi jej dotyczyć.
 3. **[LLM | CZĘŚCIOWO ZNANE (CPC, JEPA, przewidywanie wielu tokenów); pomysł własny 2026-12-03]** Pary kontekstów o wspólnej długiej PRZYSZŁOŚCI (tablica sufiksów w przód), ale różnej przeszłości, jako darmowy sygnał abstrakcji: dodatkowa strata zbliżająca ich stany ukryte. Ryzyko: przy budżecie minut sieć uczy się jeszcze n-gramów i sygnał abstrakcji nic nie da.
 4. **[LLM | hipoteza z bazy Alien 51d417427d9a1de7, nietestowana]** Pamięć kubełkowa adresowana haszem stanu ukrytego (zliczenia następnych bajtów w kubełkach) wobec adresowania n-gramem i posortowanych kontekstów.
