@@ -1,2 +1,8 @@
 esc_full_P0_s0 tablice zliczeń: 4 rzędy, 2.3 s (jeden przebieg po części treningowej)
 esc_full_P0_s0 step 0 tok 0.0M t 0s val_bpb 2.5472
+esc_full_P0_s0 step 2500 tok 20.5M t 1457s val_bpb 2.0729
+esc_full_P0_s0 step 5000 tok 41.0M t 2975s val_bpb 2.0297
+esc_full_P0_s0 step 7500 tok 61.4M t 4510s val_bpb 1.9707
+esc_full_P0_s0 step 10000 tok 81.9M t 5812s val_bpb 1.8918
+esc_full_P0_s0 step 12500 tok 102.4M t 7152s val_bpb 1.8345
+esc_full_P0_s0 step 15000 tok 122.9M t 9081s val_bpb 1.7924

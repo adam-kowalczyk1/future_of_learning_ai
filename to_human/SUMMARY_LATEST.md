@@ -1,6 +1,14 @@
-# Podsumowanie dla człowieka — stan na 2026-12-03 10:50
+# Podsumowanie dla człowieka — stan na 2026-12-03 17:45
 
 *Uwaga o godzinach: w zapiskach z 3 grudnia od ok. 08:00 godziny w nagłówkach szacowałem zamiast odczytywać z zegara i odjechały do przodu nawet o 3 godziny. Kolejność i treść są poprawne; wiarygodne czasy są w historii commitów.*
+
+## Przeprowadzka na serwer (17:45)
+
+- **Repozytorium:** `https://github.com/adam-kowalczyk1/future_of_learning_ai` (prywatne) — cała historia, kod, surowe logi i wszystkie zapiski; bez katalogu `data/`.
+- **Prompt dla następnego agenta:** `MASTER_PROMPT.md`. **Jak uruchomić na serwerze:** `README.md` (cztery komendy; dane publiczne pobiera `scripts/fetch_data.sh`).
+- **Sprawdzone:** świeży klon + pobranie danych + testy przechodzą na tym laptopie. **Niesprawdzone:** Linux i karta CUDA — kod nigdy nie był na nich uruchamiany.
+- **Iteracja 88 nie ma wyniku.** Test skali „pułapki gotowej podpowiedzi” (25 M parametrów) doszedł do połowy pierwszego z trzech biegów; laptop zasnął ok. 13:20–13:30 i uruchomił się ponownie o 14:17, a bieg tego nie przeżył. Do policzenia na serwerze w mocniejszej wersji (3 seedy zamiast jednego).
+- **Do skopiowania ręcznie, jeśli mają być powtarzane stare iteracje:** `data/corpus.bin`, `data/code.bin`, `data/ckpt68/` (komenda `rsync` w `README.md`).
 
 **W 30 sekund:** od 15:10 (2 grudnia) pętla szuka rzeczy nowych i każdą hipotezę najpierw sprawdza w literaturze; nadal nie ma niczego na miarę „przełomu”. Najnowszy potwierdzony wynik pochodzi z robotyki w symulacji (Iteracje 81–86): stałe rusztowanie z regulatora PD wokół uczonej polityki przyspiesza naukę na początku, ale nie poprawia jakości końcowej, a poza zakresem fizyki z treningu zostawia politykę gorszą o 6–9% (cztery niezależne pomiary po 12 seedów). Arena gramatyczna (72–80) jest zamknięta dla metod liczonych w minutach: wszystko kończy przy 58–61%. Pakiet do sprawdzenia „pułapki gotowej podpowiedzi” poza laptopem nadal czeka na Twoją decyzję.
 
@@ -17,7 +25,7 @@ Ramię o dwóch stawach sterowane momentem, wyłącznie symulacja. Polityka uczo
 
 - **Co potwierdzone (Iteracje 83, 84, 86 — trzy rozłączne zestawy seedów przy 600 krokach: +6,4%, +7,3%, +9,1%; oraz 2400 kroków):** rusztowanie PD daje szybki start, ale po dłuższym treningu w zakresie jest remis, a poza zakresem fizyki rusztowanie pozostaje gorsze.
 - **Gdzie powstaje strata (Iteracja 84, zaplanowana siatka):** tylko przy długim opóźnieniu sterowania połączonym z małym tarciem lepkim (+14% przy 600 krokach, +8,5% przy 2400). W pozostałych kombinacjach rusztowanie jest przy 600 krokach lepsze o 2–5%.
-- **Kolejność:** człon PD włączany dopiero w połowie treningu odzyskał przy 600 krokach około jednej trzeciej straty (na granicy istotności). Przy długim treningu sprawdza to Iteracja 87.
+- **Kolejność:** człon PD włączany dopiero w połowie treningu odzyskał przy 600 krokach około jednej trzeciej straty (na granicy istotności). Przy 2400 krokach (Iteracja 87) późne włączenie odzyskało około połowy straty, ale nieistotnie statystycznie (−2,95%, p = 0,18) — nierozstrzygnięte.
 - **Czego NIE wolno z tego wyprowadzać (Iteracja 85, odrzucona):** między seedami przy 600 krokach biegi lepsze w zakresie są gorsze poza nim (r = −0,85), ale to nie jest wymiana, którą steruje długość treningu — dłuższy trening poprawia jedno i drugie, a przy 2400 krokach ta korelacja znika.
 - **Iteracja 81 (odrzucona):** po 10% treningu nie da się przewidzieć, która struktura regulatora będzie najlepsza po pełnym treningu.
 - **Ograniczenia:** jedno ramię, jeden symulator, efekt kilku procent, strata maleje z treningiem (nie wiem, czy nie zniknie przy jeszcze dłuższym), nic na sprzęcie. Że stałe wzmocnienie źle znosi opóźnienie przy małym tłumieniu, to klasyka sterowania; nowe jest tylko to, że uczona reszta tego nie naprawia, a sama sieć uczona tym samym budżetem kończy lepiej.

@@ -1,5 +1,7 @@
 # Eskalacja na większe GPU — stan na 2026-12-03 00:15
 
+> **Aktualizacja 2026-12-03 17:45:** praca przenosi się na serwer (decyzja użytkownika). Pakiet poniżej ma tam zostać uruchomiony jako Iteracja 88 w pełnej wersji (3 seedy). Próba lokalna na jednym seedzie została przerwana po 15 000 z 30 000 kroków pierwszego ramienia i nie dała wyniku.
+
 ## Kandydat gotowy do sprawdzenia w większej skali: pułapka gotowej podpowiedzi (`deploy/prior_order/`)
 
 **Co wyszło lokalnie.** Poprawny priorytet zliczeń n-gramów dodawany do wyjścia sieci szkodzi trwale, jeśli jest dostępny od pierwszego kroku, a pomaga, jeśli sieć dostaje go po okresie samodzielnej nauki. Różnica rośnie z długością treningu (0,068 → 0,122 → 0,140 bita/bajt po 2000 / 4000 / 6000 kroków) i z rozmiarem modelu (0,081 przy 0,44 M wag → 0,177 przy 2,8 M wag). Kontrole: liczy się kolejność, miękki start nie wystarcza, różnica tempa uczenia tego nie tłumaczy (Iteracje 59, 62, 63, 64).

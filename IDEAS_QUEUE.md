@@ -6,7 +6,7 @@ Ostatnia aktualizacja: 2026-12-03 09:35 (cel v4: priorytet nowości). Zakończon
 Warunki stałe: (a) bramka nowości PRZED prerejestracją — `ZNANE` / `CZĘŚCIOWO ZNANE` / `NIE ZNALAZŁEM`, szukać też pod nazwą zjawiska ogólnego; `ZNANE` tylko jako kontrola; (b) punkt odniesienia obejmuje najlepszą tanią metodę klasyczną (kompresory dla bpb; n-gram klasowy 59,6% dla gramatyki); (c) każda strona strojona z optimum wewnątrz siatki; (d) ENERGIA ≠ FLOPs; (e) czas zmierzony zegarem na spokojnej maszynie; (f) pierwszy test tani i zabójczy; (g) src/eval/ nietykalne po zapisaniu sumy.
 
 ## W toku / prerejestrowane (kryteria w `PREREG.md`)
-- **Iteracja 88 [LLM | test skali własnego wyniku]** pułapka gotowej podpowiedzi przy 25 M parametrów i 30 000 kroków, lokalnie (ok. 10,5 h; ustawienia pakietu eskalacyjnego, seed 0).
+- **Iteracja 88 [LLM | test skali własnego wyniku] — PRZERWANA, do powtórzenia na serwerze.** Pułapka gotowej podpowiedzi przy 25 M parametrów i 30 000 kroków. Lokalnie ramię P0 doszło do 15 000 kroków i zginęło przy uśpieniu / restarcie laptopa (2026-12-03 ok. 13:20–14:17); PA i B nie zaczęte. Na serwerze: `DEVICE=cuda bash deploy/prior_order/run.sh` (3 ramiona × 3 seedy), progi z prerejestracji bez zmian.
 
 ## Następne (po bramce nowości)
 0. **[Robotyka, symulacja | kontynuacje wyniku 83–84, niski priorytet nowości]** (a) rusztowanie PD o wzmocnieniu ustawianym przez sieć — czy da się mieć zysk w zakresie bez straty poza nim; (b) powtórka na ramieniu 6-stawowym SO-ARM100 w symulacji (bliżej sprzętu); (c) inne okna włączenia rusztowania.

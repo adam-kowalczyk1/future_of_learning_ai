@@ -110,3 +110,13 @@ Jak to stosuję (moja interpretacja, do skorygowania przez użytkownika):
 - **Uczciwy punkt odniesienia.** Nowa rzecz musi wygrać nie tylko z dostrojoną siecią, ale też z najlepszą znaną tanią metodą klasyczną w tym samym budżecie (dla enwik8: kompresory PPM / z mieszaniem kontekstów) — inaczej „nowość” jest gorszą wersją czegoś starego.
 - **Słowa.** „Rewolucja” i „przełom” pozostają zakazane w twierdzeniach bez dowodu; raportuję „nowe i potwierdzone”, „nowe i odrzucone” albo „znane”.
 - Strojenie i replikacje znanych przepisów: wyłącznie jako kontrole.
+
+
+## Aktualizacja v5 (2026-12-03 ok. 17:30) — przeprowadzka na serwer
+
+Polecenie użytkownika (dosłownie): „prznosimy sie na serwer z mojego kompa zrób repo na githubioe z tego co n\masz i policzyłeś i odkryłeś i napiws prompta do następnego fable taki sam master prompt full develop”.
+
+- Repozytorium: `https://github.com/adam-kowalczyk1/future_of_learning_ai` (prywatne). Prompt dla agenta kontynuującego pracę: `MASTER_PROMPT.md`. Uruchomienie na nowej maszynie: `README.md`.
+- Zasady v1–v4 obowiązują bez zmian. Zmienia się sprzęt, więc: (a) ścieżka `--device cuda` wymaga weryfikacji przed pierwszym pomiarem; (b) budżety czasu „104 s / 588 s na M1 Max” nie przenoszą się — porównania przy równej liczbie kroków albo z budżetem wyznaczonym od nowa; (c) liczby z laptopa cytować jako `[VERIFIED: M1 Max]`, nie mieszać czasów z dwóch maszyn w jednej tabeli.
+- Powrót do pozycji z `DEAD_ENDS.md` uzasadnia sama zmiana sprzętu tylko wtedy, gdy powodem odrzucenia była skala.
+- **Sprzęt serwera: DO UZUPEŁNIENIA przez agenta na serwerze** (karta i VRAM, liczba rdzeni, RAM, dysk, wersje Pythona i torch, czy maszyna jest współdzielona) oraz nowe liczby odniesienia (`fp96`, 2000 kroków, enwik8, 3 seedy; na laptopie seed 0: 2,0409 bita/bajt).

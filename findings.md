@@ -3611,6 +3611,21 @@ Na 24 biegach samej sieci (seedy 20–31 i 40–51, ten sam kod i trening) koszt
 
 **Czego nie twierdzę.** Jeden dodatkowy punkt skali nie rozstrzyga, co dzieje się przy miliardach parametrów.
 
+## 1x. Iteracja 88 przerwana bez werdyktu; przeprowadzka na serwer — 2026-12-03 17:45 (zegar systemowy)
+
+**Iteracja 88 — stan `[VERIFIED]`.** Bieg `scripts/run_iter88.sh` (start 10:45:52) policzył 15 000 z 30 000 kroków ramienia P0 (priorytet zliczeń od kroku 0, lr 0,001, 8 warstw, d = 512). Val bpb co 2500 kroków: 2,5472 (krok 0) → 2,0729 → 2,0297 → 1,9707 → 1,8918 → 1,8345 → 1,7924 (`logs/esc_full_P0_s0.log`; ostatni zapis 13:20). O 17:34 procesu nie było. Dziennik zasilania (`pmset -g log`) pokazuje wybudzenie w tle o 13:30:22, a `kern.boottime` — uruchomienie systemu o 14:16:58: laptop zasnął po ostatnim zapisie i został uruchomiony ponownie; proces odłączony od sesji tego nie przeżył. Ramiona PA i B nie zostały uruchomione, pliku wyniku P0 nie ma.
+
+**Werdykt: brak.** Kryterium H88 dotyczy różnicy P0 − PA po 30 000 kroków; z połowy jednego ramienia nic nie wynika (w `results.tsv` status `crash`). Jedyna obserwacja z krzywej P0 `[VERIFIED]`: w tej skali model z priorytetem od kroku 0 po 15 000 kroków ma 1,7924 bita/bajt — lepiej niż wszystkie lokalne punkty „od początku” przy d = 96 i d = 240 (1,95–2,05 po 2000–6000 kroków), co bez ramion PA i B niczego nie mówi o pułapce. Moje przewidywanie z prerejestracji (P0 − PA ≥ 0,05 z prawdopodobieństwem 65%) pozostaje niesprawdzone.
+
+**Błąd własny.** W prerejestracji zapisałem „nie ma wznawiania — przerwane ramię trzeba liczyć od nowa” i mimo to uruchomiłem 10,5-godzinny bieg na laptopie bez blokady usypiania i bez punktów kontrolnych. Zasada dopisana do `research-state.yaml` (`zasady_lokalne`, „DŁUGIE BIEGI”).
+
+**Przeprowadzka (polecenie użytkownika, ok. 17:30, dosłownie):** „prznosimy sie na serwer z mojego kompa zrób repo na githubioe z tego co n\masz i policzyłeś i odkryłeś i napiws prompta do następnego fable taki sam master prompt full develop”.
+- Repozytorium: `https://github.com/adam-kowalczyk1/future_of_learning_ai` (prywatne); cała historia commitów, `logs/` z surowymi wynikami, bez `data/`.
+- Nowe pliki: `README.md`, `requirements.txt`, `scripts/fetch_data.sh` (odtwarza publiczne dane i sprawdza sumy kontrolne), `MASTER_PROMPT.md` (prompt dla następnego agenta).
+- Próba generalna `[VERIFIED, 17:40]`: świeży klon w katalogu tymczasowym + `scripts/fetch_data.sh` (69 s, 264 MB) — sumy enwik8, plików BabyLM, `train.bin` i 67 zestawów BLiMP zgodne z laptopem; `cls254.bin` identyczny; `pytest`: 87 testów przeszło. Sprawdzone na tym samym laptopie (macOS, MPS) — **nie na Linuksie i nie na CUDA** `[NOT VERIFIED]`.
+- Poza repozytorium zostają pliki nieodtwarzalne z sieci: `data/corpus.bin`, `data/code.bin`, `data/ckpt68/` (potrzebne tylko do powtórek Iteracji 1–15, 54–56 i 68).
+- Iteracja 88 ma być policzona na serwerze pełnym pakietem `deploy/prior_order/run.sh` (3 ramiona × 3 seedy) — to wersja mocniejsza niż lokalna (1 seed).
+
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
 ### 2.1 LLM od zera: algorytmika i dane — `llm_algorytmika_dane.md`
