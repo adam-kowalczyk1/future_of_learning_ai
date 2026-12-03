@@ -1,12 +1,12 @@
 # Kolejka hipotez (min. 5; poniżej 3 → uzupełnić)
 
 Kolejność = priorytet (nowość × potencjał × koszt testu). Po użyciu przenieść do `findings.md` albo `DEAD_ENDS.md`.
-Ostatnia aktualizacja: 2026-12-03 09:35 (cel v4: priorytet nowości). Zakończone: 1–83 (81: przesiewanie struktur — odrzucone; 82: PD + sieć poza zakresem — nierozstrzygnięte; 83: to samo na 12 seedach — POTWIERDZONE, +6,35%). 84: mechanizm — strata tylko przy długim opóźnieniu × małym tarciu; kolejność tłumaczy ok. 1/3). Pętla Zewnętrzna nr 19 (11:05). Arena gramatyczna (72–80) zamknięta dla metod minutowych — wniosek w findings 1t. Pętla Zewnętrzna nr 18: po Iteracji 80 BROADEN.
+Ostatnia aktualizacja: 2026-12-03 09:35 (cel v4: priorytet nowości). Zakończone: 1–83 (81: przesiewanie struktur — odrzucone; 82: PD + sieć poza zakresem — nierozstrzygnięte; 83: to samo na 12 seedach — POTWIERDZONE, +6,35%). 84: mechanizm zlokalizowany; 85: krzywa wymiany — odrzucone; 86: strata trwa przy 2400 krokach — POTWIERDZONE; 87: kolejność — nierozstrzygnięte). Pętla Zewnętrzna nr 20 (13:40): robotyka zamknięta, test skali pułapki lokalnie. Arena gramatyczna (72–80) zamknięta dla metod minutowych — wniosek w findings 1t. Pętla Zewnętrzna nr 18: po Iteracji 80 BROADEN.
 
 Warunki stałe: (a) bramka nowości PRZED prerejestracją — `ZNANE` / `CZĘŚCIOWO ZNANE` / `NIE ZNALAZŁEM`, szukać też pod nazwą zjawiska ogólnego; `ZNANE` tylko jako kontrola; (b) punkt odniesienia obejmuje najlepszą tanią metodę klasyczną (kompresory dla bpb; n-gram klasowy 59,6% dla gramatyki); (c) każda strona strojona z optimum wewnątrz siatki; (d) ENERGIA ≠ FLOPs; (e) czas zmierzony zegarem na spokojnej maszynie; (f) pierwszy test tani i zabójczy; (g) src/eval/ nietykalne po zapisaniu sumy.
 
 ## W toku / prerejestrowane (kryteria w `PREREG.md`)
-- **Iteracja 87 [Robotyka, symulacja | CZĘŚCIOWO ZNANE]** kolejność przy długim treningu: rusztowanie PD włączane w 40–60% z 2400 kroków wobec PD od początku (86: strata trwała, +5,7%) i samej sieci.
+- **Iteracja 88 [LLM | test skali własnego wyniku]** pułapka gotowej podpowiedzi przy 25 M parametrów i 30 000 kroków, lokalnie (ok. 10,5 h; ustawienia pakietu eskalacyjnego, seed 0).
 
 ## Następne (po bramce nowości)
 0. **[Robotyka, symulacja | kontynuacje wyniku 83–84, niski priorytet nowości]** (a) rusztowanie PD o wzmocnieniu ustawianym przez sieć — czy da się mieć zysk w zakresie bez straty poza nim; (b) powtórka na ramieniu 6-stawowym SO-ARM100 w symulacji (bliżej sprzętu); (c) inne okna włączenia rusztowania.

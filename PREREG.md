@@ -1642,3 +1642,26 @@ Raportowane: koszt w zakresie, komórka „opóźnienie 8 × tarcie × 0,45”, 
 Moje przewidywanie zapisane z góry: C−B od −2 do −3%; NIEROZSTRZYGNIĘTE 50%, ODRZUCONE 30%, POTWIERDZONE 20%.
 
 Znane ograniczenia przed startem: jedno okno włączenia; odniesienia A i B są już znane (kryterium zapisane przed jakimkolwiek biegiem C); efekt bazowy 5,7% jest mały, więc moc testu ograniczona; jedno ramię, jeden symulator.
+
+## Iteracja 88 — LLM / dynamika uczenia — „pułapka gotowej podpowiedzi” w skali pakietu eskalacyjnego, uruchomiona LOKALNIE (8 warstw, d = 512, 30 000 kroków; enwik8, metryka okien) (2026-12-03, cel v4, po Pętli Zewnętrznej nr 20)
+
+Skąd: Pętla Zewnętrzna nr 20 — jedynym wynikiem pętli o potencjalnie dużym znaczeniu jest pułapka (Iteracje 59–68): różnica między priorytetem zliczeń od kroku 0 a włączanym później rosła ze skalą (d = 96: 0,081 → 0,140; d = 240: 0,177 → 0,219 bpb), ale zmierzona była tylko do 3 M parametrów i 6000 kroków, a literatura dużych modeli raportuje kierunek przeciwny. Pomiar czasu kroku (2026-12-03): konfiguracja z pakietu `deploy/prior_order` (25 M parametrów w blokach) robi na tym laptopie krok w 0,42 s, czyli 30 000 kroków w ok. 3,5 h — pakiet da się uruchomić lokalnie. To nie jest eskalacja poza laptop.
+
+Bramka nowości: test skali własnego wyniku; zjawisko ogólne znane (okresy krytyczne, findings 2.7).
+
+Pomiar (`scripts/run_iter88.sh`; ustawienia identyczne z `deploy/prior_order/run.sh`, pełna skala; seed 0; kolejność P0 → PA → B; proces odłączony od sesji, PID w `logs/iter88.pid`):
+- P0: priorytet zliczeń (rzędy 2, 3, 4, 6) na wyjściu od kroku 0, lr 0,001;
+- PA: ten sam priorytet włączany liniowo między 30% a 50% kroków (9000–15 000), lr 0,002;
+- B: sama sieć, lr 0,002.
+Val bpb co 2500 kroków i na końcu (zamrożona metryka okien 128).
+
+Kryteria H88 (progi z pakietu eskalacyjnego, zapisane 2026-12-03 00:15; tu na jednym seedzie):
+- POTWIERDZONE (efekt utrzymuje się w tej skali): P0 − PA ≥ 0,05 bpb po 30 000 kroków;
+- ODRZUCONE (efekt znika): P0 − PA < 0,015;
+- inaczej NIEROZSTRZYGNIĘTE.
+Raportowane: krzywe różnicy w czasie; czy P0 jest gorsze od B; porównanie z punktami d = 96 i d = 240.
+Po wyniku na seedzie 0: seedy 1 i 2 (po ok. 10,5 h) tylko, jeśli różnica wypadnie między 0,015 a 0,10 (blisko progów); przy różnicy ≥ 0,10 albo < 0,015 jeden seed uznaję za wystarczający do werdyktu roboczego (rozrzut seedów przy d = 240: 0,003).
+
+Moje przewidywanie zapisane z góry: P0 − PA ≥ 0,05 z prawdopodobieństwem 65% (≥ 0,15: 45%); < 0,015: 15%.
+
+Znane ograniczenia przed startem: jeden seed; lr nie strojone w tej skali (0,001 / 0,002 — przeniesione z proporcji przy d = 240; przy małej różnicy wynik będzie nieinterpretowalny); okno włączenia 30–50% (w Iteracjach 59–65 było 10–17%; w 65 późniejsze okno dawało wynik lepszy); bieg trwa ok. 10,5 h i nie ma wznawiania — przerwane ramię trzeba liczyć od nowa; nadal bajty, jeden korpus, okna 128.
