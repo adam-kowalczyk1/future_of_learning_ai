@@ -1,6 +1,6 @@
-# Podsumowanie dla człowieka — stan na 2026-12-03 04:45
+# Podsumowanie dla człowieka — stan na 2026-12-03 06:25
 
-**W 30 sekund:** od 15:10 (2 grudnia) pętla szuka rzeczy nowych i każdą hipotezę najpierw sprawdza w literaturze. Po osiemnastu iteracjach pod tym kursem nie ma niczego na miarę „przełomu”. Są dwa potwierdzone wyniki: „pułapka gotowej podpowiedzi” (solidnie zmierzona, ale to instancja znanego zjawiska) i przyrostowy wynik z pamięcią rosnącą w trakcie czytania. Trzy ostatnie iteracje (69–71) zostały odrzucone, więc o 04:30 zmieniłem arenę pomiaru: zamiast kompresji Wikipedii w bajtach mierzę teraz uogólnianie gramatyczne po nauce z 10 mln słów. Kalibracja nowej areny (Iteracja 72) właśnie się liczy — wyników jeszcze nie ma. Pakiet do sprawdzenia „pułapki” poza laptopem nadal czeka na Twoją decyzję.
+**W 30 sekund:** od 15:10 (2 grudnia) pętla szuka rzeczy nowych i każdą hipotezę najpierw sprawdza w literaturze; nadal nie ma niczego na miarę „przełomu”. O 04:30 zmieniłem arenę pomiaru z kompresji Wikipedii na uogólnianie gramatyczne po nauce z 10 mln słów. Najciekawszy wynik nowej areny: zwykły model zliczeniowy na KLASACH słów, bez żadnej sieci i w kilkadziesiąt sekund na procesorze, ma 59,6% trafności — więcej niż mój najlepszy przepis sieciowy w 104 s (57,7%). Właśnie liczy się Iteracja 75: mała sieć ucząca się na ciągu klas zamiast bajtów. Pakiet do sprawdzenia „pułapki gotowej podpowiedzi” poza laptopem nadal czeka na Twoją decyzję.
 
 ## Główny wynik: gotowa podpowiedź od pierwszego kroku to pułapka (Iteracje 59–68)
 
@@ -53,7 +53,27 @@ Trzy odrzucenia z rzędu:
 
 **Zmiana areny (Pętla Zewnętrzna nr 16).** Nowa miara główna: test BLiMP — 59 875 par zdań „poprawne / niepoprawne” w 67 zestawach; model zalicza parę, gdy zdaniu poprawnemu przypisuje większe prawdopodobieństwo (50% = losowo). Nauka na korpusie BabyLM 2026 Strict-Small (dokładnie 10 mln słów, 54 MB). Dlaczego: to zadeklarowana granica efektywności danych, zliczanie i pamięć dosłowna nie rozwiązują jej z góry, a ocena jest tania. Mały model bajtowy uczony minuty będzie daleko od czołówki konkursu — celem jest granica „trafność gramatyczna za czas na laptopie”.
 
-**Iteracja 72 (w toku, ok. 65 min):** kalibracja areny — słowny model 5-gramowy jako klasyka, zwykły model bajtowy, tablice n-gramów, przepis pod zegarem; przy okazji pytanie, czy tablice n-gramów kupują gramatykę, czy tylko kompresję. Kryteria zapisane przed pomiarem (`PREREG.md`).
+## Nowa arena: gramatyka z 10 mln słów (Iteracje 72–74)
+
+Miara: trafność na teście BLiMP (59 875 par zdań poprawne/niepoprawne; 50% = losowo). Wszystko uczone na tych samych 10 mln słów.
+
+| Metoda | Trafność | Koszt |
+|---|---|---|
+| Zwykły model bajtowy, 2000 kroków | 51,5% | ok. 105 s |
+| Słowny model n-gramowy (klasyka) | 55,9% | ok. 30 s zliczania, bez gradientu |
+| Przepis pod zegarem (1 warstwa + tablice n-gramów + Muon) | 57,7% | 104 s |
+| Przepis + tablice kluczowane klasami słów | 58,0% | 104 s |
+| **Model n-gramowy na klasach słów, bez sieci** | **59,6%** | kilkadziesiąt sekund na procesorze |
+
+**Iteracja 72 (kalibracja, nierozstrzygnięta).** Miara reaguje na trening i rozróżnia różnice od ok. 1 punktu procentowego, ale zwykły model bajtowy jest prawie losowy. Wszystkie pięć konfiguracji sieci leży na jednej prostej: ok. 20 punktów trafności na każdy bit na bajt (odchylenia do 0,8 punktu). Gramatyka jest w tej skali produktem ubocznym kompresji, a modele zdobywają zgodę lokalną, nie zależności dalekie. Hipoteza „tablice n-gramów kupują kompresję, nie gramatykę” odrzucona.
+
+**Iteracja 73 (odrzucona).** Klasy słów policzone samym zliczaniem (5 s; „dog/cat/teacher” w jednej klasie, „dogs/cats/teachers” w drugiej) podane sieci jako dodatkowe tablice: +0,1 i +0,5 punktu na świeżych seedach przy równym czasie (próg 2,0). Klasy niosą informację — biją klasy losowe o 1,4–1,7 punktu — ale cztery dodatkowe tablice wydłużają krok o 60% i zjadają zysk.
+
+**Iteracja 74 (nierozstrzygnięta, 0,1 punktu pod progiem).** Te same klasy użyte bez sieci: p(słowo | kontekst) = p(klasa | klasy 4 poprzednich słów) · p(słowo | klasa), same zliczenia. Wynik 59,59% na połowie par nieużytej do wyboru ustawień (próg potwierdzenia 59,7%), 59,57% na całości. Dokładanie modelu słownego wynik pogarsza; ocena dwustronna nic nie daje; 128 i 512 klas dają to samo.
+
+**Co z tego wynika.** Dla gramatyki klasy słów są lepszym alfabetem niż słowa i bajty, a wyznacza się je bez gradientu. Iteracja 75 (w toku) sprawdza, czy mała sieć ucząca się na ciągu klas — która widzi całe zdanie, a nie 4 słowa wstecz — przebije zliczanie przy tym samym czasie. Próg potwierdzenia: 61,6% na dwóch świeżych seedach.
+
+**Czego nie twierdzę.** To nie jest wynik na miarę czołówki konkursu BabyLM (tamte modele mają ok. 100 M parametrów i godziny GPU; ich liczb nie weryfikowałem). Bramka nowości dla Iteracji 73–75: „częściowo znane” — modele klasowe są klasyką z 1992 r., nie znalazłem tylko ich pomiaru na tym teście w tej skali.
 
 Pobrałem dwa publiczne zbiory z Hugging Face (korpus BabyLM, licencja MIT; pary BLiMP w wersji filtrowanej) do `data/` — poza repozytorium.
 
@@ -156,8 +176,8 @@ Przy dokładnie równym czasie treningu 588 s: punkt odniesienia 1,848; jedna wa
 
 ## Co dalej
 
-- Dokończyć kalibrację nowej areny (Iteracja 72) i rozstrzygnąć, czy w tej skali miara gramatyczna w ogóle reaguje na trening.
-- Jeśli tak: pierwsze hipotezy nowości mierzone trafnością gramatyczną — miękkie cele z posortowanych kontekstów (darmowy nauczyciel), pary kontekstów o wspólnej przyszłości jako sygnał abstrakcji.
+- Dokończyć Iterację 75 (sieć na ciągu klas słów).
+- Zależnie od wyniku: lepszy człon leksykalny niż sama częstość słowa w klasie; tańsze podanie klas modelowi bajtowemu (jedna wspólna tablica).
 - Zaparkowane: pamięć posortowana (54–57), wagi jednobitowe bez ukrytej kopii (58), kolejność podpowiedzi (59–70; pakiet eskalacyjny czeka), faza worków bajtów (71).
 
 ## Ograniczenia całości
@@ -169,4 +189,4 @@ Przy dokładnie równym czasie treningu 588 s: punkt odniesienia 1,848; jedna wa
 
 ## Gdzie co jest
 
-`findings.md` (wpisy iteracji; syntezy 1e–1q; literatura w 2.6–2.8), `results.tsv`, `DEAD_ENDS.md`, `IDEAS_QUEUE.md`, `PREREG.md`, `PROTOCOL.md` (cele v3 i v4), `logs/classic_baseline.json`, `logs/classic_sweep.json`, `logs/classic_zpaq.txt`, `src/`, `tests/` (79 szybkich + 2 wolne), `scripts/`.
+`findings.md` (wpisy iteracji; syntezy 1e–1q; literatura w 2.6–2.8), `results.tsv`, `DEAD_ENDS.md`, `IDEAS_QUEUE.md`, `PREREG.md`, `PROTOCOL.md` (cele v3 i v4), `logs/classic_baseline.json`, `logs/classic_sweep.json`, `logs/classic_zpaq.txt`, `src/`, `tests/` (83 szybkie + 2 wolne), `scripts/`.
