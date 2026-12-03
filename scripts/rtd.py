@@ -41,6 +41,7 @@ ap.add_argument("--gen", choices=["cls", "unigram"], default="cls", help="unigra
 ap.add_argument("--max_steps", type=int, default=0, help="> 0: próba dymna")
 ap.add_argument("--blimp", default="data/blimp")
 ap.add_argument("--blimp_per_set", type=int, default=0)
+ap.add_argument("--dump", type=int, default=0, help="1 = zapisz wyniki zdań (poprawne, potem niepoprawne) do logs/<name>_scores.npy (Iteracja 78)")
 ap.add_argument("--device", default="mps")
 a = ap.parse_args()
 torch.manual_seed(a.seed)
@@ -158,6 +159,8 @@ def acc(v, part=None):
     return {u: sum(x) / len(x) for u, x in by.items()}
 
 
+if a.dump:
+    np.save(f"logs/{a.name}_scores.npy", score)
 mac = lambda d: round(sum(d.values()) / len(d), 4)
 full = acc(score)
 out = {"name": a.name, "cfg": vars(a), "steps": step, "t_train_s": round(t_train, 1), "prep_s": round(prep_s, 1), "train_loss_ema": round(ema, 4), "params": sum(p.numel() for p in m.parameters()),

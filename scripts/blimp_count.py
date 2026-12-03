@@ -89,8 +89,9 @@ def accuracy(lp):
     return r
 
 
+DUMP = len(sys.argv) > 1 and sys.argv[1] == "dump"  # tylko wybrany model (klasowy przyczynowy, 512 klas): wyniki zdań do pliku (Iteracja 78)
 res, logp = {}, {}
-for k in (128, 512):
+for k in ((512,) if DUMP else (128, 512)):
     wk = WordKeys(raw, k)
     _, h, _ = tokenize(raw)
     ids = wk.ids(h)
@@ -101,14 +102,19 @@ for k in (128, 512):
     cls, qc = wk.cls[ids], wk.cls[q]
     cw, cc = np.bincount(ids, minlength=V + 1), np.bincount(cls, minlength=k + 1)
     pwc = np.where(q > 0, cw[q] / np.maximum(cc[qc], 1), 1.0 / V)  # p(słowo | klasa); słowo nieznane: stała
-    for ch in ("c", "b"):
-        if ("W" + ch) not in logp:
+    for ch in (("c",) if DUMP else ("c", "b")):
+        if ("W" + ch) not in logp and not DUMP:
             logp["W" + ch] = prob(build(ids, CHAINS[ch]), CHAINS[ch], q, N, V)
             res["W" + ch] = accuracy(np.bincount(sid, weights=np.where(scored, np.log(logp["W" + ch]), 0.0), minlength=len(sents)))
             print("W" + ch, res["W" + ch], f"{time.time() - t0:.0f} s", flush=True)
         pc = prob(build(cls, CHAINS[ch]), CHAINS[ch], qc, N, k + 1) * pwc
-        res[f"C{ch}{k}"] = accuracy(np.bincount(sid, weights=np.where(scored, np.log(pc), 0.0), minlength=len(sents)))
+        lp_c = np.bincount(sid, weights=np.where(scored, np.log(pc), 0.0), minlength=len(sents))
+        res[f"C{ch}{k}"] = accuracy(lp_c)
         print(f"C{ch}{k}", res[f"C{ch}{k}"], f"{time.time() - t0:.0f} s", flush=True)
+        if DUMP:
+            np.save("logs/blimp_count_lp_Cc512.npy", lp_c)
+            print("zapisano logs/blimp_count_lp_Cc512.npy;", res[f"C{ch}{k}"], f"{time.time() - t0:.0f} s")
+            sys.exit(0)
         for lam in (0.25, 0.5, 0.75):
             pm = lam * logp["W" + ch] + (1 - lam) * pc
             res[f"W{ch}+C{ch}{k}@{lam}"] = accuracy(np.bincount(sid, weights=np.where(scored, np.log(pm), 0.0), minlength=len(sents)))

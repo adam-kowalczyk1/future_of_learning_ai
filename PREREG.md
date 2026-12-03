@@ -1452,3 +1452,21 @@ Raportowane: 600 s wobec 60,78% (sieć na klasach) i 60,27% (przepis bajtowy); g
 Moje przewidywania zapisane z góry: przy 104 s 55–61%; potwierdzenie 20%, odrzucenie 50%; zestawy trudne poprawią się wyraźniej niż w modelach językowych z prawdopodobieństwem 40%. Próba dymna (40 kroków, 20 par na zestaw — nie pomiar): 47,3%.
 
 Znane ograniczenia przed startem: wynik zdania jako suma po tokenach karze dłuższe zdanie (jak w modelach językowych); dyskryminator widzi w teście pojedyncze zdanie, a w treningu okna wielu linii; podróbki tej samej klasy co oryginał mogą być poprawnymi zdaniami (szum etykiet); słowa spoza słownika w zdaniach testu (0,27%) mają wspólny wiersz osadzeń; porównanie z modelami językowymi nie jest „ta sama miara na innym modelu”, tylko inna rodzina modeli na tych samych parach.
+
+## Iteracja 78 — LLM — połączenie dwóch ocen o różnych profilach błędów: zliczanie na klasach + dyskryminator podmienionych słów (BabyLM 10 mln słów + BLiMP) (2026-12-03, cel v4)
+
+Skąd: Iteracja 77 — dyskryminator sam jest słaby (53,7%), ale jego profil po zestawach różni się od modeli opartych na częstości (korelacja 0,54; zestawy trudne 45–52% wobec 27–28%); lepsza z dwóch metod dobierana dla każdego zestawu dałaby 65,3%. Pytanie: czy różnica istnieje na poziomie PAR i daje zysk po zwykłym zsumowaniu wyników.
+
+Bramka nowości: łączenie ocen modeli to technika znana; pomiar kontrolny wynikający z obserwacji własnej, nie nowa hipoteza mechanizmu.
+
+Mechanizm (`scripts/blimp_combine.py`): wynik zdania = log-prawdopodobieństwo z modelu zliczeniowego na klasach (przyczynowy, 512 klas; `scripts/blimp_count.py dump`) + α · wynik dyskryminatora (`scripts/rtd.py --dump 1`; konfiguracja z Iteracji 77: p = 0,15, lr 0,016, 104 s łącznie). α z siatki {0,25; 0,5; 1; 2; 4; 8; 16} wybierana na parach PARZYSTYCH, wynik raportowany na NIEPARZYSTYCH. Dwa nowe seedy dyskryminatora (3 i 4) — nieużywane w Iteracji 77.
+
+Kryteria H78 („połączenie przebija samo zliczanie o 2 pkt”), część testowa, osobno dla każdego seeda:
+- POTWIERDZONE: ≥ 61,6% w obu seedach (samo zliczanie na części testowej: 59,59%);
+- ODRZUCONE: średnia < 60,1%;
+- inaczej NIEROZSTRZYGNIĘTE.
+Raportowane: sam dyskryminator na obu połowach, cała siatka α, łączny czas (zliczanie + dyskryminator ≈ 150 s).
+
+Moje przewidywania zapisane z góry: 60–62%; potwierdzenie 30%, odrzucenie 35%.
+
+Znane ograniczenia przed startem: połączony wynik nie jest prawdopodobieństwem zdania; dwie skale (log-prawdopodobieństwo i suma log p „oryginalne”) łączone jedną liczbą α; dwa seedy; górna granica 65,3% dotyczy doboru po zestawach, nie po parach.
