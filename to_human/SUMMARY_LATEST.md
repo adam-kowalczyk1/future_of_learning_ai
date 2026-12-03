@@ -1,6 +1,13 @@
-# Podsumowanie dla człowieka — stan na 2026-12-03 17:45
+# Podsumowanie dla człowieka — stan na 2026-12-03 19:00 UTC
 
 *Uwaga o godzinach: w zapiskach z 3 grudnia od ok. 08:00 godziny w nagłówkach szacowałem zamiast odczytywać z zegara i odjechały do przodu nawet o 3 godziny. Kolejność i treść są poprawne; wiarygodne czasy są w historii commitów.*
+
+## Po przeprowadzce (2026-12-03 19:00 UTC)
+
+- **Maszyna docelowa nie ma karty graficznej.** To kontener chmurowy: 4 rdzenie, 15 GiB RAM, torch 2.15 na CPU; znika po bezczynności, trwałe jest tylko repozytorium.
+- **Iteracja 88 (test skali 25 M parametrów) nadal bez wyniku i tutaj niewykonalna:** ok. 4,8 s na krok, czyli ponad 80 godzin na jeden seed. Potrzebna maszyna z GPU; pakiet `deploy/prior_order/run.sh` i progi czekają bez zmian.
+- **Iteracja 89 — potwierdzone (pomiar kontrolny):** „pułapka gotowej podpowiedzi” z Iteracji 59 odtwarza się na innym procesorze i innej wersji torch. Różnica między podpowiedzią od kroku 0 a włączaną później: 0,0836 bita/bajt (laptop: 0,0808), trzy seedy w pełni rozdzielone; średnie ramion odbiegają od laptopa najwyżej o 0,006.
+- **Środowisko:** dane pobrane i zgodne z sumami kontrolnymi, 87 testów przechodzi. Liczba odniesienia „2,0409” w `MASTER_PROMPT.md` dotyczyła innego korpusu — poprawione.
 
 ## Przeprowadzka na serwer (17:45)
 

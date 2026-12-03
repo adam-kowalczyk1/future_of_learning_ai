@@ -2,7 +2,7 @@
 
 Autonomiczna pętla badawcza: jak trenować **od zera** modele językowe i sterowanie robotów taniej — mniej obliczeń i pamięci, mniej energii, mniej danych, przy lepszej jakości. Każda hipoteza ma kryteria zapisane w gicie przed pomiarem, zamrożony ewaluator, kontrolę negatywną i dokładnie jeden werdykt.
 
-Stan na 2026-12-03: 87 zakończonych iteracji; wiersze werdyktów w `results.tsv`: 46 potwierdzonych, 23 odrzucone, 19 nierozstrzygniętych (iteracje z kilkoma hipotezami mają kilka wierszy; wiele potwierdzeń to pomiary kontrolne rzeczy znanych). Iteracja 88 została przerwana przez uśpienie i restart laptopa, bez werdyktu. Do tej pory wszystko liczone na Apple M1 Max (32 GB); od tego miejsca praca przenosi się na serwer.
+Stan na 2026-12-03: 87 zakończonych iteracji; wiersze werdyktów w `results.tsv`: 46 potwierdzonych, 23 odrzucone, 19 nierozstrzygniętych (iteracje z kilkoma hipotezami mają kilka wierszy; wiele potwierdzeń to pomiary kontrolne rzeczy znanych). Iteracja 88 została przerwana przez uśpienie i restart laptopa, bez werdyktu, i czeka na maszynę z GPU (kontener chmurowy, na którym praca trwa od 2026-12-03, ma tylko 4 rdzenie CPU). Iteracja 89 odtworzyła tam wynik 59 (różnica 0,0836 wobec 0,0808 bita/bajt). Do tej pory wszystko liczone na Apple M1 Max (32 GB); od tego miejsca praca przenosi się na serwer.
 
 **Żaden wynik nie jest rzeczą, do której nikt wcześniej nie doszedł.** Są to dokładne pomiary mechanizmów znanych albo ich nowych przypadków, w małej skali (modele do ok. 3 M parametrów, minuty treningu, robotyka wyłącznie w symulacji).
 

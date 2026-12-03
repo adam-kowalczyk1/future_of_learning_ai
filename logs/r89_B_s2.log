@@ -1,0 +1,11 @@
+r89_B_s2 step 0 tok 0.0M t 0s val_bpb 8.2122
+r89_B_s2 step 250 tok 2.0M t 39s val_bpb 3.0933
+r89_B_s2 step 500 tok 4.1M t 76s val_bpb 2.6292
+r89_B_s2 step 750 tok 6.1M t 114s val_bpb 2.4454
+r89_B_s2 step 1000 tok 8.2M t 150s val_bpb 2.3259
+r89_B_s2 step 1250 tok 10.2M t 188s val_bpb 2.2474
+r89_B_s2 step 1500 tok 12.3M t 224s val_bpb 2.1867
+r89_B_s2 step 1750 tok 14.3M t 262s val_bpb 2.1412
+r89_B_s2 step 2000 tok 16.4M t 300s val_bpb 2.1167
+r89_B_s2 val bpb wg pozycji w oknie {'all': 2.1167, '0-15': 2.4555, '16-63': 2.0757, '64-127': 2.0627} | magazyn zamrożony None | tylko przeszłość (512 kandydatów) None | próbka treningowa 2.1432
+WYNIK {"name": "r89_B_s2", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.1167, "profile": {"wall_s": 364.7, "peak_rss_gib": 0.0, "mps_driver_gib": 0.0, "within_limit": true}}

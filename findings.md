@@ -3626,6 +3626,23 @@ Na 24 biegach samej sieci (seedy 20–31 i 40–51, ten sam kod i trening) koszt
 - Poza repozytorium zostają pliki nieodtwarzalne z sieci: `data/corpus.bin`, `data/code.bin`, `data/ckpt68/` (potrzebne tylko do powtórek Iteracji 1–15, 54–56 i 68).
 - Iteracja 88 ma być policzona na serwerze pełnym pakietem `deploy/prior_order/run.sh` (3 ramiona × 3 seedy) — to wersja mocniejsza niż lokalna (1 seed).
 
+### 1x. Iteracja 89 — powtórka wyniku 59 na innej maszynie (2026-12-03 19:00 UTC) — POTWIERDZONE (pomiar kontrolny)
+
+Pytanie: czy „pułapka gotowej podpowiedzi” (d = 96, 2000 kroków, enwik8) jest własnością modelu i danych, czy urządzenia (wszystkie wcześniejsze liczby: M1 Max, MPS, torch 2.11). Maszyna: kontener x86-64, 4 rdzenie, bez GPU, torch 2.15.0 na CPU. Ustawienia i seedy identyczne z logami laptopa. Kryteria: PREREG.md, commit 27ef037 (przed pierwszym biegiem).
+
+Wynik `[VERIFIED: logs/r89_*.json]`, val bpb po 2000 kroków, seedy 0 / 1 / 2:
+  B  (sama sieć, lr 0,016):                    2,1135 / 2,1197 / 2,1167   średnia 2,1166   (laptop 2,1225; różnica −0,0058)
+  P0 (priorytet od kroku 0, lr 0,004):         2,0524 / 2,0533 / 2,0513   średnia 2,0523   (laptop 2,0482; +0,0041)
+  PA (priorytet od kroków 600–1000, lr 0,008): 1,9689 / 1,9685 / 1,9689   średnia 1,9688   (laptop 1,9674; +0,0014)
+  P0 − PA = 0,0836 (laptop 0,0808); najgorszy PA 1,9689 wobec najlepszego P0 2,0513 — pełna separacja.
+Wszystkie trzy warunki prerejestracji spełnione (różnica w [0,060; 0,100]; separacja; każde ramię ≤ 0,015 od laptopa) → POTWIERDZONE.
+
+Koszt: t_train 300–314 s (B) i 389–413 s (P0, PA) na bieg, czyli 0,15–0,21 s/krok na 4 rdzeniach (laptop MPS ok. 0,06–0,075 s/krok); czas ścienny z ocenami 365–562 s. Szybkości wnioskowania nie mierzyłem.
+
+Czego to NIE mówi: nic o skali 25 M parametrów (Iteracja 88 nadal bez werdyktu — na tej maszynie ok. 4,8 s/krok, niewykonalna); ta sama skala, korpus i metryka co w Iteracji 59; lr nie strojone ponownie. Wyniki bieg po biegu różnią się od laptopa o 0,001–0,0075 (inny generator liczb losowych i arytmetyka urządzenia) — różnic poniżej ok. 0,01 bpb nie wolno porównywać między maszynami.
+
+Następne pytanie: co da się rozstrzygnąć na 4 rdzeniach CPU w biegach ≤ 15 min — IDEAS_QUEUE.md.
+
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
 ### 2.1 LLM od zera: algorytmika i dane — `llm_algorytmika_dane.md`

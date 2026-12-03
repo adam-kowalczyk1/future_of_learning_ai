@@ -1,0 +1,13 @@
+r89_P0_s2 tablice zliczeń: 4 rzędy, 6.9 s (jeden przebieg po części treningowej)
+r89_P0_s2 step 0 tok 0.0M t 0s val_bpb 2.5491
+r89_P0_s2 step 250 tok 2.0M t 51s val_bpb 2.1547
+r89_P0_s2 step 500 tok 4.1M t 103s val_bpb 2.1121
+r89_P0_s2 step 750 tok 6.1M t 153s val_bpb 2.0962
+r89_P0_s2 step 1000 tok 8.2M t 204s val_bpb 2.0821
+r89_P0_s2 step 1250 tok 10.2M t 256s val_bpb 2.0717
+r89_P0_s2 step 1500 tok 12.3M t 306s val_bpb 2.0624
+r89_P0_s2 step 1750 tok 14.3M t 356s val_bpb 2.0548
+r89_P0_s2 step 2000 tok 16.4M t 406s val_bpb 2.0513
+r89_P0_s2 val bpb wg pozycji w oknie {'all': 2.0513, '0-15': 2.3457, '16-63': 2.0156, '64-127': 2.0045} | magazyn zamrożony None | tylko przeszłość (512 kandydatów) None | próbka treningowa None
+r89_P0_s2 sam pień (bez priorytetu): val_bpb 8.0472
+WYNIK {"name": "r89_P0_s2", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.0513, "profile": {"wall_s": 558.9, "peak_rss_gib": 0.0, "mps_driver_gib": 0.0, "within_limit": true}}

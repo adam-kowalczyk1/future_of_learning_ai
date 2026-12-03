@@ -1,0 +1,10 @@
+WYNIK {"name": "r89_B_s0", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.1135, "profile": {"wall_s": 382.5, "peak_rss_gib": 0.0, "mps_driver_gib": 0.0, "within_limit": true}}
+WYNIK {"name": "r89_P0_s0", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.0524, "profile": {"wall_s": 544.7, "peak_rss_gib": 0.0, "mps_driver_gib": 0.0, "within_limit": true}}
+WYNIK {"name": "r89_PA_s0", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.9689, "profile": {"wall_s": 555.9, "peak_rss_gib": 0.0, "mps_driver_gib": 0.0, "within_limit": true}}
+WYNIK {"name": "r89_B_s1", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.1197, "profile": {"wall_s": 377.2, "peak_rss_gib": 0.0, "mps_driver_gib": 0.0, "within_limit": true}}
+WYNIK {"name": "r89_P0_s1", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.0533, "profile": {"wall_s": 547.6, "peak_rss_gib": 0.0, "mps_driver_gib": 0.0, "within_limit": true}}
+WYNIK {"name": "r89_PA_s1", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.9685, "profile": {"wall_s": 523.2, "peak_rss_gib": 0.0, "mps_driver_gib": 0.0, "within_limit": true}}
+WYNIK {"name": "r89_B_s2", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.1167, "profile": {"wall_s": 364.7, "peak_rss_gib": 0.0, "mps_driver_gib": 0.0, "within_limit": true}}
+WYNIK {"name": "r89_P0_s2", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.0513, "profile": {"wall_s": 558.9, "peak_rss_gib": 0.0, "mps_driver_gib": 0.0, "within_limit": true}}
+WYNIK {"name": "r89_PA_s2", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.9689, "profile": {"wall_s": 561.8, "peak_rss_gib": 0.0, "mps_driver_gib": 0.0, "within_limit": true}}
+koniec Thu Dec  3 18:57:48 UTC 2026

@@ -1,0 +1,13 @@
+r89_PA_s1 tablice zliczeń: 4 rzędy, 4.2 s (jeden przebieg po części treningowej)
+r89_PA_s1 step 0 tok 0.0M t 0s val_bpb 2.5689
+r89_PA_s1 step 250 tok 2.0M t 48s val_bpb 2.7913
+r89_PA_s1 step 500 tok 4.1M t 97s val_bpb 2.6485
+r89_PA_s1 step 750 tok 6.1M t 144s val_bpb 3.4425
+r89_PA_s1 step 1000 tok 8.2M t 193s val_bpb 2.0428
+r89_PA_s1 step 1250 tok 10.2M t 241s val_bpb 2.0089
+r89_PA_s1 step 1500 tok 12.3M t 290s val_bpb 1.9893
+r89_PA_s1 step 1750 tok 14.3M t 339s val_bpb 1.9780
+r89_PA_s1 step 2000 tok 16.4M t 389s val_bpb 1.9685
+r89_PA_s1 val bpb wg pozycji w oknie {'all': 1.9685, '0-15': 2.2957, '16-63': 1.9318, '64-127': 1.9142} | magazyn zamrożony None | tylko przeszłość (512 kandydatów) None | próbka treningowa None
+r89_PA_s1 sam pień (bez priorytetu): val_bpb 5.8722
+WYNIK {"name": "r89_PA_s1", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.9685, "profile": {"wall_s": 523.2, "peak_rss_gib": 0.0, "mps_driver_gib": 0.0, "within_limit": true}}
