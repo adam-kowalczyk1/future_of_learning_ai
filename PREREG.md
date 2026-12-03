@@ -1565,3 +1565,24 @@ Kryteria H83 („rusztowanie PD pogarsza koszt poza zakresem fizyki”):
 Moje przewidywanie zapisane z góry: różnica +3 do +7%; potwierdzenie 45%, nierozstrzygnięte 40%, odrzucenie 15%.
 
 Znane ograniczenia przed startem: jak w Iteracji 82; jeden zestaw 12 ramion poza zakresem (wynik może zależeć od dwóch–trzech najtrudniejszych ramion — stąd zapis kosztu na każdym ramieniu); test dotyczy tego treningu (gradient przez symulator, 600 kroków), nie struktur w ogóle.
+
+## Iteracja 84 — Robotyka (wyłącznie symulacja) — mechanizm wyniku 83: gdzie powstaje różnica i czy to kwestia KOLEJNOŚCI (człon PD włączany dopiero po samodzielnej nauce sieci) (2026-12-03, cel v4, po Pętli Zewnętrznej nr 19)
+
+Skąd: Iteracja 83 — „PD + sieć” poza zakresem fizyki +6,35% (p = 0,026) wobec samej sieci, w zakresie −2,4%; różnica na ramionach łączących długie opóźnienie z małym tarciem lepkim (odczytane po fakcie). Dwa wyjaśnienia: (M1) stałe wzmocnienie traci zapas stabilności przy opóźnieniu i małym tłumieniu; (M2) rusztowanie obecne od pierwszego kroku zmienia to, czego uczy się sieć — analog „pułapki gotowej podpowiedzi” z Iteracji 59–68 (tam: statystyki na wyjściu modelu językowego).
+
+Bramka nowości: `CZĘŚCIOWO ZNANE`. Uczenie reszty na regulatorze klasycznym i jego warianty z wygaszaniem albo ważeniem regulatora bazowego są znane (Residual Policy Learning 2018; Bayesian Controller Fusion 2021); okresy krytyczne w uczeniu sieci — znane (findings 2.7). Nie znalazłem porównania „regulator bazowy od początku wobec włączanego późno” pod kątem odporności poza zakresem fizyki. W Iteracji 61 kolejność podpowiedzi w sterowaniu nie miała znaczenia, ale mierzony był tylko koszt w zakresie treningowym.
+
+Pomiar (`scripts/run_iter84.sh`; kod i zakresy jak w Iteracjach 81–83; pamięć akcji, szerokość 64; 600 kroków; 12 ŚWIEŻYCH seedów 40–51 na ramię):
+- A: sama sieć; B: PD (4,0; 0,2) + sieć od początku; C: to samo co B, ale waga członu PD rośnie liniowo od 0 do 1 między 40% a 60% kroków (ocena zawsze z pełnym PD);
+- koszt po pełnym treningu: poza zakresem (12 ramion), 90. percentyl, w zakresie, „serwo”, oraz zaplanowana siatka: opóźnienie ∈ {5, 8} kroków × tarcie lepkie ∈ {× 0,45; × 1,0; × 1,8}, reszta nominalna.
+Analiza (`scripts/arm_order_analyze.py`): średnie, różnice procentowe i testy permutacyjne (dwustronne) dla par B−A, C−A, C−B.
+
+Kryteria:
+- H84b (główna — kolejność; M2): POTWIERDZONE, gdy koszt poza zakresem C ≤ koszt A + 2% ORAZ C jest lepsze od B poza zakresem z p < 0,05 ORAZ koszt C w zakresie ≤ koszt A − 1%; ODRZUCONE, gdy koszt poza zakresem C różni się od B o mniej niż 2% (albo jest gorszy); inaczej NIEROZSTRZYGNIĘTE.
+- H84a (pomocnicza — miejsce powstania; M1): POTWIERDZONE, gdy różnica B−A w komórce (opóźnienie 8; tarcie × 0,45) ≥ 10% i ≥ 3 × średnia różnic w pozostałych pięciu komórkach; ODRZUCONE, gdy w tej komórce < 5%.
+- Powtórka niezależna wyniku 83: różnica B−A poza zakresem i jej p (raportowane; bez nowego progu).
+Werdykt iteracji = H84b.
+
+Moje przewidywania zapisane z góry: H84a potwierdzone 60%; H84b potwierdzone 25%, odrzucone 45%; powtórka B−A w przedziale +3 do +9%.
+
+Znane ograniczenia przed startem: jedno okno włączenia (40–60%); sieć w ramieniu C przez 40% kroków uczy się bez PD, a przez 40% z pełnym PD — to zmienia też rozkład stanów w treningu; jedno ramię, jeden symulator; efekt bazowy jest mały (6%), więc moc testu dla C jest ograniczona (12 seedów).

@@ -3427,6 +3427,27 @@ Nie CONCLUDE; eskalacja niepotrzebna.
 
 **Co zostaje jako pomysł na później (nie testowane):** priorytet uwagi wyliczony ze zliczeń (współwystępowanie klas na odległość) dla modelu oceniającego token w kontekście dwustronnym — celuje wprost w to, co według literatury zmienia się przy opóźnionym uogólnieniu (kilka głowic uwagi zaczyna patrzeć na właściwy kontekst).
 
+## 1u. Pętla Zewnętrzna nr 19 (po Iteracjach 80–83) — 2026-12-03 11:05
+
+**Co doszło**
+
+| Iteracja | Wynik | Werdykt |
+|---|---|---|
+| 80 | zliczanie z cechami nielokalnymi nie rusza zestawów trudnych; arena gramatyczna zamknięta dla metod minutowych | ODRZUCONE |
+| 81 | przesiewanie struktur regulatora po 10% treningu: oba sygnały ujemnie skorelowane z rankingiem końcowym | ODRZUCONE |
+| 82 | „PD + sieć” poza zakresem fizyki +5,3% wobec samej sieci, 4 seedy, bez separacji | NIEROZSTRZYGNIĘTE |
+| 83 | to samo na 12 seedach: +6,35% (p = 0,026), ogon +11,1% (p = 0,0055); w zakresie −2,4% | POTWIERDZONE |
+
+**Wzorzec `[INFERRED]`.** W całej pętli potwierdzenia przychodzą nie z zaplanowanych „dużych pomysłów” (te prawie zawsze padają), tylko z anomalii zauważonych w kontrolowanym pomiarze i powtórzonych z mocą: tak było z pułapką gotowej podpowiedzi (59 → 62–68) i tak jest teraz (81 → 82 → 83). Oba potwierdzone wyniki mają tę samą postać: gotowa pomoc dostępna od pierwszego kroku (statystyki n-gramów na wyjściu modelu językowego; człon PD w regulatorze) daje model lepszy tam, gdzie pomoc pasuje, i gorszy tam, gdzie nie pasuje albo gdzie trzeba było nauczyć się czegoś samemu. W Iteracji 61 sprawdzałem kolejność podpowiedzi w sterowaniu i wyszło zero — ale mierzyłem wtedy tylko koszt w zakresie treningowym, nie poza nim.
+
+**Słabe ogniwo:** mechanizm wyniku 83 jest odczytany po fakcie. Są dwa wyjaśnienia o różnych przewidywaniach: (M1) teoria sterowania — stałe wzmocnienie przy długim opóźnieniu i małym tłumieniu traci zapas stabilności, a reszta tego nie naprawia (wtedy różnica powinna rosnąć ze sztywnością PD; w Iteracji 82 nie rosła); (M2) dynamika uczenia — obecność rusztowania od początku zmienia to, czego uczy się sieć (wtedy włączenie rusztowania dopiero po samodzielnej nauce powinno przywrócić odporność).
+
+**Operator: Constraint Manipulation** — zdjąć założenie, że rusztowanie jest obecne przez cały trening: te same struktury, ale człon PD włączany w 40–60% kroków.
+
+**Decyzja: DEEPEN w robotyce (Iteracja 84)** — zaplanowana siatka opóźnienie × tarcie lepkie (gdzie powstaje różnica) i ramię z późnym rusztowaniem (czy to znów kwestia kolejności). Jeśli M2 się potwierdzi, zasada „najpierw samodzielnie, potem z pomocą” miałaby drugi, niezależny przypadek poza modelami językowymi — i wtedy warto wrócić do pytania o skalę. Jeśli nie, wynik 83 zostaje praktyczną przestrogą o stałych wzmocnieniach.
+
+**Czego nie twierdzę.** Jedno ramię o dwóch stawach w jednym symulatorze; nic na sprzęcie; efekt 6% jest mały.
+
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
 ### 2.1 LLM od zera: algorytmika i dane — `llm_algorytmika_dane.md`

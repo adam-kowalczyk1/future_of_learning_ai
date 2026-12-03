@@ -35,6 +35,8 @@ ap.add_argument("--threads", type=int, default=2)
 ap.add_argument("--kp", type=float, default=KP, help="wzmocnienie proporcjonalne członu PD (Iteracja 82)")
 ap.add_argument("--kd", type=float, default=KD)
 ap.add_argument("--tag", default="s81", help="przedrostek pliku wyniku")
+ap.add_argument("--pd_ramp", default="", help="a,b: waga członu PD rośnie liniowo od 0 do 1 między ułamkami a i b liczby kroków treningu; przy ocenie zawsze 1 (Iteracja 84)")
+ap.add_argument("--grid", type=int, default=0, help="1 = dodatkowo koszt na zaplanowanej siatce opóźnienie × tarcie lepkie (reszta nominalna)")
 ap.add_argument("--factors", type=int, default=0, help="1 = dodatkowo koszt przy JEDNYM czynniku poza zakresem (opóźnienie / masy / tarcia), reszta nominalna")
 a = ap.parse_args()
 torch.set_num_threads(a.threads)
@@ -47,12 +49,16 @@ val_in, val_out, servo = sample_arms(12, 200), sample_arms(12, 300, ood=True), A
 pi = mlp(12 + 2 * HIST, width, 2)
 
 
+ALPHA = [1.0]  # waga członu PD (harmonogram w treningu, 1 przy ocenie)
+RAMP = tuple(float(v) for v in a.pd_ramp.split(",")) if a.pd_ramp else None
+
+
 def act(q, dq, qt, buf):
     """Zwraca (moment po ograniczeniu, wkład sieci)."""
     net = umax * torch.tanh(pi(feat_p(q, dq, qt, buf if mem else torch.zeros_like(buf), umax)))
     u = net
     if "pd" in kind:
-        u = u + a.kp * (qt - q) - a.kd * dq
+        u = u + ALPHA[0] * (a.kp * (qt - q) - a.kd * dq)
     if "ff" in kind:
         u = u + nominal.gravity(qt)
     return u.clamp(-umax, umax), net
@@ -70,18 +76,28 @@ ONE = {"delay": [Arm(ArmParams(delay=d)) for d in (2, 3, 7, 8, 9)],
        "fric": [Arm(ArmParams(bv=P0.bv * x, tc=P0.tc * y)) for x, y in ((0.55, 0.55), (1.65, 1.65), (0.55, 1.65), (1.65, 0.55))]}
 
 
+GRID = {f"grid_d{d}_b{b}": Arm(ArmParams(delay=d, bv=P0.bv * b)) for d in (5, 8) for b in (0.45, 1.0, 1.8)}
+
+
 def snapshot():
+    keep, ALPHA[0] = ALPHA[0], 1.0  # ocena zawsze z pełnym członem PD
     jin = torch.stack([costs(m) for m in val_in])
     jout = torch.stack([costs(m) for m in val_out])
-    return {"in_mean": round(jin.mean().item(), 5), "out_mean": round(jout.mean().item(), 5), "out_q90": round(jout.flatten().quantile(0.9).item(), 5),
+    res = {"in_mean": round(jin.mean().item(), 5), "out_mean": round(jout.mean().item(), 5), "out_q90": round(jout.flatten().quantile(0.9).item(), 5),
             "out_worst_arm": round(jout.mean(1).max().item(), 5), "servo": round(costs(servo).mean().item(), 5), "nominal": round(costs(nominal).mean().item(), 5)} | (
         {f"one_{k}": round(torch.stack([costs(m) for m in v]).mean().item(), 5) for k, v in ONE.items()} | {"out_per_arm": [round(x, 5) for x in jout.mean(1).tolist()]} if a.factors else {})
+    if a.grid:
+        res |= {k: round(costs(m).mean().item(), 5) for k, m in GRID.items()}
+    ALPHA[0] = keep
+    return res
 
 
 cps, out, t0 = {int(c) for c in a.checkpoints.split(",")}, {}, time.perf_counter()
 opt = torch.optim.Adam(pi.parameters(), 1e-3)
 B, H = 256, 60
 for it in range(1, a.steps + 1):
+    if RAMP is not None:
+        ALPHA[0] = min(1.0, max(0.0, ((it - 1) / a.steps - RAMP[0]) / max(RAMP[1] - RAMP[0], 1e-9)))
     model = train_models[torch.randint(0, len(train_models), (), generator=gen).item()]
     q = LO + (HI - LO) * torch.rand(B, 2, generator=gen)
     dq = 0.5 * torch.randn(B, 2, generator=gen)
