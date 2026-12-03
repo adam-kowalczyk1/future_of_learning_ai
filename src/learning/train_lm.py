@@ -15,11 +15,14 @@ from src.models.lm import ByteLM, cost
 
 
 def train_lm(model: ByteLM, corpus: Corpus, steps=2000, lr=2e-3, bs=64, eval_every=250, trunk_lr_mult=1.0, name="", log=print, opt_name="adamw", muon_lr=0.02,
-             table_opt="dense", table_lr_mult=1.0, time_budget_s=None, flip_frac=1e-3, flip_gamma=0.1, prior_ramp=None, reader_ramp=None):
+             table_opt="dense", table_lr_mult=1.0, time_budget_s=None, flip_frac=1e-3, flip_gamma=0.1, prior_ramp=None, reader_ramp=None, bag=None):
     """table_opt="rows": tablice n-gramów aktualizuje LazyRowAdam (tylko użyte wiersze) zamiast gęstego AdamW.
     table_lr_mult: mnożnik lr samych tablic (domyślnie 1 = to samo lr co pozostałe parametry AdamW).
     time_budget_s: budżetem jest CZAS treningu (suma czasów kroków z synchronizacją, bez ewaluacji) — trening kończy się,
-    gdy czas osiągnie budżet, a kosinusowy harmonogram lr zależy od ułamka zużytego czasu; `steps` jest wtedy ignorowane."""
+    gdy czas osiągnie budżet, a kosinusowy harmonogram lr zależy od ułamka zużytego czasu; `steps` jest wtedy ignorowane.
+    bag=(s, r, tryb) — Iteracja 71, faza superpozycji przez pierwsze r budżetu: tryb "io" = wejściem pozycji jest średnia s kolejnych bajtów
+    (okno ctx·s bajtów, ta sama długość ciągu w pniu), celem KAŻDY z s bajtów następnego worka (średnia entropii krzyżowej);
+    tryb "o" = wejście zwykłe, celem s kolejnych bajtów. Potem zwykły trening; ocena zawsze zwykła."""
     dev, ctx = corpus.full.device, model.cfg.ctx
     ng_params = list(model.ng.parameters())
     trunk = [p for p in model.parameters() if all(p is not q for q in ng_params)]
@@ -45,12 +48,14 @@ def train_lm(model: ByteLM, corpus: Corpus, steps=2000, lr=2e-3, bs=64, eval_eve
         opts = [torch.optim.AdamW([{"params": rest, "mult": trunk_lr_mult}, *ng_group], lr=lr, betas=(0.9, 0.95), weight_decay=0.0)]
         binopt = BitFlip(hidden, flip_gamma)
         model.bitflip = binopt
+    assert bag is None or (row_opt is None and binopt is None and not model.cnt and not model.cfg.sorted_k), "faza superpozycji: tylko gęsty optymalizator, bez zliczeń i czytników"
     flops_tok = cost(model)["flops_train_tok"]
     t_train, step, curve = 0.0, 0, []
     while True:
         done = step >= steps if time_budget_s is None else t_train >= time_budget_s
         if step % eval_every == 0 or done:
             model.prior_scale = model.reader_scale = 1.0  # ocena zawsze z pełnym priorytetem i pełnym czytnikiem
+            model.bag = 1
             bpb = val_bpb(model, corpus)
             tok = step * bs * ctx
             curve.append({"step": step, "tokens": tok, "train_flops": tok * flops_tok, "t_train_s": round(t_train, 1), "val_bpb": round(bpb, 4)})
@@ -78,10 +83,21 @@ def train_lm(model: ByteLM, corpus: Corpus, steps=2000, lr=2e-3, bs=64, eval_eve
         for o in opts:
             for gp in o.param_groups:
                 gp["lr"] = cur / lr * gp["base"] * gp["mult"] if "base" in gp else cur * gp["mult"]
-        x, y, ng = windows(corpus, 0, torch.randint(corpus.train_lo, corpus.split - ctx - 1, (bs,), device=dev), ctx)
-        if row_opt is not None:
-            model.row_grads = []
-        loss = F.cross_entropy(model(x, ng, y if model.cnt else None).view(-1, 256), y.reshape(-1))
+        sb = bag[0] if bag is not None and prog < bag[1] else 1
+        if sb > 1:  # faza superpozycji: cele = s bajtów (następnego worka albo kolejnych), jedna głowica, średnia strat
+            io = bag[2] == "io"
+            L = (ctx + 1) * sb if io else ctx + sb - 1
+            x, y, ng = windows(corpus, 0, torch.randint(corpus.train_lo, corpus.split - L - 1, (bs,), device=dev), L)
+            model.bag = sb if io else 1
+            n_in = ctx * sb if io else ctx
+            tgt = x[:, sb:].reshape(bs, ctx, sb) if io else y.unfold(1, sb, 1)
+            loss = -F.log_softmax(model(x[:, :n_in], [i[:, :n_in] for i in ng]), -1).gather(-1, tgt).mean()
+            model.bag = 1
+        else:
+            x, y, ng = windows(corpus, 0, torch.randint(corpus.train_lo, corpus.split - ctx - 1, (bs,), device=dev), ctx)
+            if row_opt is not None:
+                model.row_grads = []
+            loss = F.cross_entropy(model(x, ng, y if model.cnt else None).view(-1, 256), y.reshape(-1))
         if not torch.isfinite(loss):
             raise FloatingPointError(f"{name}: strata nieskończona w kroku {step}")
         for o in opts:

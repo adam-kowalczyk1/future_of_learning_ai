@@ -109,6 +109,7 @@ class ByteLM(nn.Module):
         s.mix = nn.Linear(c.n_counts, c.n_counts) if c.n_counts else None
         s.prior_floor = None  # kontrola Iteracji 66: dolne ograniczenie log-prawdopodobieństwa pojedynczego rzędu (łagodzi „weto” priorytetu)
         s.count_interp, s.count_mu = False, 2.0  # kontrola Iteracji 66: priorytet z wygładzaniem interpolowanym (rząd niższy jako baza)
+        s.bag = 1  # rozmiar worka na wejściu (Iteracja 71); 1 = zwykły model bajtowy
         s.reader_scale = 1.0  # waga wkładu czytników pamięci na wejściu; harmonogram w treningu (Iteracja 60), przy ocenie 1
         s.prior_scale = 1.0  # waga priorytetu ze zliczeń na wyjściu; harmonogram w treningu (Iteracja 59), przy ocenie zawsze 1
         if s.mix is not None:  # start: średnia geometryczna ekspertów n-gramowych, bez zależności od liczności
@@ -118,12 +119,15 @@ class ByteLM(nn.Module):
     def forward(s, x, ng=(), loo=None):
         """loo = cele (B×T) w treningu: z tablic zliczeń odejmowane jest własne wystąpienie pary (kontekst, cel),
         żeby cecha w treningu miała ten sam rozkład co na danych spoza zliczeń (leave-one-out)."""
-        h = s.emb(x) + s.pos(torch.arange(x.shape[1], device=x.device))
+        T = x.shape[1] // s.bag  # bag > 1 (Iteracja 71): faza superpozycji — worek kolejnych bajtów uśredniony w jedną pozycję pnia
+        h = s.emb(x) + s.pos(torch.arange(T, device=x.device)) if s.bag == 1 else s.emb(x)
         for e, i in zip(s.ng, ng):
             r = e(i)
             if s.row_grads is not None and torch.is_grad_enabled():  # gradient względem odczytanych wierszy zamiast całej tablicy
                 s.row_grads.append((i, r.requires_grad_(True)))
             h = h + r
+        if s.bag > 1:  # średnia po worku (bajt + jego n-gramy), potem pozycja worka; czytniki pamięci i zliczenia nieobsługiwane
+            h = h.view(x.shape[0], T, s.bag, -1).mean(2) + s.pos(torch.arange(T, device=x.device))
         if s.cfg.sorted2_c:  # drugi czytnik: te same głosy, ale sąsiedzi z porządku po klasach
             nb, ln, ok = ng[-2]
             g = ((F.one_hot(ln, s.cfg.sorted2_m + 1).to(h.dtype) @ s.sw2.weight) * ok[..., None]).transpose(-1, -2)

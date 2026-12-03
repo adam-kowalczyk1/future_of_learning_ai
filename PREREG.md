@@ -1294,3 +1294,29 @@ Kryteria:
 Moje przewidywanie zapisane z góry: NIEROZSTRZYGNIĘTE albo ODRZUCONE (różnica < 0,02) — pień ma już uczone tablice na wejściu, które niosą łatwe statystyki, a wagi głosów startują od zera.
 
 Znane ograniczenia przed startem: jedno okno, lr nie strojone, 700 kroków; pień z tablicami wejściowymi to inna sytuacja niż goły pień z Iteracji 59 — wynik negatywny nie obala pułapki, tylko ogranicza jej zasięg.
+
+## Iteracja 71 — LLM — tymczasowa faza „worków bajtów” (superpozycja) na początku treningu modelu bajtowego, także z tablicami n-gramów w worku (enwik8, metryka okien) (2026-12-03, cel v4, BROADEN po Pętli Zewnętrznej nr 15)
+
+Skąd: przegląd najświeższych prac (IX–XI 2026) po zamknięciu toru A. „Efficient Pre-Training with Token Superposition” (NeurIPS 2026, Nous Research) `[REPORTED]`: przez pierwsze 20–40% kroków wejściem pozycji jest ŚREDNIA osadzeń s kolejnych tokenów (s = 4–8), celem — każdy token następnego worka (ta sama głowica, średnia entropii krzyżowej); ciąg w pniu jest s razy krótszy, więc przy tym samym koszcie kroku model czyta s razy więcej tekstu; potem zwykły trening. Zgłoszony zysk: 2–2,5× mniej obliczeń do tej samej straty przy 3–10 mld parametrów. Ta sama zasada wcześniej: „Patch-Level Training” (ICLR 2025).
+
+Bramka nowości: `CZĘŚCIOWO ZNANE`. Mechanizm jest opublikowany dla tokenów BPE i modeli 270 mln–10 mld. Nie znalazłem (Lacuna, 3 zapytania, także pod nazwami „coarse-to-fine”, „patch-level training”, „progressive resolution”): (a) wersji bajtowej jako fazy TYMCZASOWEJ zwykłego modelu bajtowego (prace bajtowe — BLT, MrT5, Bolmo, Scratchpad Patching — zmieniają architekturę na stałe); (b) worka złożonego z osadzeń bajtów ORAZ haszowanych n-gramów, które zachowują kolejność wewnątrz worka (worek samych bajtów jej nie ma); (c) skali 1 MB i budżetu minut.
+
+Mechanizm (kod: `ByteLM.bag`, `train_lm(bag=(s, r, tryb))`, flaga `--bag s,r,tryb`; testy `tests/test_bag.py`):
+- tryb `io`: przez pierwsze r kroków okno ma (128 + 1)·s bajtów; wejście pozycji i = średnia po s bajtach worka i z (osadzenie bajtu + wiersze tablic n-gramów tego bajtu) + osadzenie pozycji i; cel = każdy z s bajtów worka i + 1. Długość ciągu w pniu = 128 jak zwykle, więc koszt pnia na krok jest ten sam, a tekstu s razy więcej;
+- tryb `o`: wejście zwykłe, celem pozycji t jest s kolejnych bajtów (bez dodatkowego tekstu);
+- po fazie: zwykły trening; ocena zawsze zwykłą zamrożoną metryką (val bpb, okna 128).
+
+Biegi (`scripts/run_iter71.sh`; 4 warstwy d = 96, AdamW, wsad 64, 2000 kroków, równa liczba kroków, lr z Iteracji 21 dla każdej rodziny; najpierw seed 0):
+- rodzina N (bez tablic, lr 0,016; odniesienie z Iteracji 21: 2,1164 / 2,1268 / 2,1242, średnia 2,1225): N_ref (powtórka seeda 0 — kontrola dryfu), N_S4 (`io`, s = 4, r = 0,3), N_O4 (`o`, s = 4, r = 0,3);
+- rodzina T (tablice uczone rzędów 2, 3, 4, 6 po 2^16 wierszy, lr 0,032; odniesienie: 1,8954 / 1,8974 / 1,9249, średnia 1,9059): T_ref (powtórka seeda 0), T_S4 (`io`, s = 4), T_S8 (`io`, s = 8).
+Dalszy ciąg ustalony z góry: ramię lepsze od średniej odniesienia swojej rodziny o ≥ 0,02 na seedzie 0 → seedy 1 i 2 oraz lr × 0,5 i × 2 (seed 0). Jeśli żadne ramię nie jest lepsze o ≥ 0,005 → najlepsze ramię każdej rodziny jeszcze przy lr × 0,5 i × 2 (seed 0), żeby odrzucenie nie wynikało z lr.
+
+Kryteria H71 („tymczasowa faza worków poprawia końcowe val bpb modelu bajtowego przy równej liczbie kroków i równym koszcie pnia”):
+- POTWIERDZONE: co najmniej jedno ramię ze średnią z 3 seedów lepszą od średniej odniesienia rodziny o ≥ 0,02, pełna separacja seedów, optimum lr wewnątrz {× 0,5; × 1; × 2}; jeśli zmierzony czas kroku w fazie worków przekracza 1,15× czasu zwykłego kroku — dodatkowo potwierdzenie przy równym zmierzonym czasie, inaczej NIEROZSTRZYGNIĘTE;
+- ODRZUCONE: żadne ramię nie jest lepsze od odniesienia swojej rodziny o ≥ 0,005 (seed 0), także po sprawdzeniu lr × 0,5 i × 2 dla najlepszego ramienia każdej rodziny;
+- inaczej NIEROZSTRZYGNIĘTE.
+Raportowane niezależnie od werdyktu: val bpb na końcu fazy worków (krok 750 — pierwszy pomiar po przełączeniu w kroku 600), krzywa powrotu, czas kroku w obu fazach.
+
+Moje przewidywanie zapisane z góry: N_S4 gorsze od odniesienia o 0,03–0,12 (worek 4 bajtów bez kolejności niesie mało, a 600 kroków ubywa zwykłemu treningowi); N_O4 w granicach ± 0,02; T_S4 — 35% szans na zysk ≥ 0,02, w pozostałych przypadkach lekko gorzej; T_S8 gorsze od T_S4. Werdykt przewidywany: ODRZUCONE albo NIEROZSTRZYGNIĘTE.
+
+Znane ograniczenia przed startem: model 1 MB i 2000 kroków (17% epoki — reżim ograniczony obliczeniami, w którym metoda powinna działać); jedno r; worek 4 bajtów to około jednego tokenu, więc odpowiednikiem s = 4–8 tokenów z publikacji byłoby s = 16–32 bajty — sprawdzę tylko, jeśli pierwsze przejście da sygnał; liczba przeczytanych bajtów w fazie worków jest s razy większa (zysk „na obliczenia”, nie „na dane”); wynik w metryce okien 128, nie w arenie strumieniowej; odniesienie klasyczne (PPMd 1,5618 z pełnym kontekstem) pozostaje lepsze od wszystkich ramion — test dotyczy mechanizmu uczenia, nie rekordu kompresji.

@@ -77,6 +77,7 @@ ap.add_argument("--sorted_mode", choices=["static", "stream"], default="static",
 ap.add_argument("--train_from", type=float, default=0.0, help="okna treningowe losowane od tego ułamka części treningowej (tryb stream: żeby magazyn przeszłości nie był pusty)")
 ap.add_argument("--sorted_shift", type=int, default=0, help="kontrola negatywna: sąsiedzi pobierani dla pozycji przesuniętej o tyle bajtów")
 ap.add_argument("--sorted_excl", type=int, default=100000, help="trening: pomijaj sąsiadów bliżej niż tyle bajtów od zapytania")
+ap.add_argument("--bag", default="", help="s,r,tryb: faza superpozycji przez pierwsze r budżetu, worki po s bajtów; tryb io (wejście i cel) albo o (tylko cel) (Iteracja 71)")
 ap.add_argument("--device", default="mps")
 a = ap.parse_args()
 signal.alarm(a.timeout_s)
@@ -159,7 +160,7 @@ with Profile() as prof:
     if a.prior_onoff:
         _a, _b, _c = (int(v) for v in a.prior_onoff.split(","))
         prior_sched = lambda step: 1.0 if step < _a else min(1.0, max(0.0, (step - _b) / max(_c - _b, 1)))
-    curve = train_lm(m, C, a.steps, a.lr, a.bs, a.eval_every, a.trunk_lr_mult, a.name, lambda s: print(s, flush=True), a.opt, a.muon_lr, a.table_opt, a.table_lr_mult, a.time_budget_s or None, a.flip_frac, a.flip_gamma, prior_sched, tuple(float(v) for v in a.reader_ramp.split(",")) if a.reader_ramp else None)
+    curve = train_lm(m, C, a.steps, a.lr, a.bs, a.eval_every, a.trunk_lr_mult, a.name, lambda s: print(s, flush=True), a.opt, a.muon_lr, a.table_opt, a.table_lr_mult, a.time_budget_s or None, a.flip_frac, a.flip_gamma, prior_sched, tuple(float(v) for v in a.reader_ramp.split(",")) if a.reader_ramp else None, (int(a.bag.split(",")[0]), float(a.bag.split(",")[1]), a.bag.split(",")[2]) if a.bag else None)
     c, ptq = cost(m), {}
     trunk_unchanged = all(torch.equal(p, trunk0[n]) for n, p in m.named_parameters() if n in trunk0) if trunk0 else None
     if n_learned and a.ng_ptq_bits:
