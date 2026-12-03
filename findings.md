@@ -3253,6 +3253,28 @@ Nie CONCLUDE; eskalacja niepotrzebna.
 
 **Czego nie twierdzę.** Pasmo 58–61% to poziom modeli n-gramowych; opublikowane modele uczone na tych samych 10 mln słów, ale o rzędy wielkości większym nakładem obliczeń, mają wyniki znacznie wyższe (liczb nie weryfikowałem). Żaden wynik z Iteracji 72–76 nie jest rzeczą, do której nikt nie doszedł; najbliżej jest pomiar, że klasowy n-gram bez sieci (59,6%) dorównuje małym sieciom po 10 minutach treningu.
 
+## 1s. Pętla Zewnętrzna nr 18 (po Iteracjach 77–79; trzy odrzucenia z rzędu; arena gramatyczna) — 2026-12-03 09:10
+
+**Co doszło**
+
+| Iteracja | Wynik | Werdykt |
+|---|---|---|
+| 77 | dyskryminator podmienionych słów z generatorem zliczeniowym: 53,7% (zliczanie 59,6%); nie skaluje się z czasem | ODRZUCONE |
+| 78 | połączenie ocen zliczania i dyskryminatora: 59,9% na części testowej (samo zliczanie 59,6%) | ODRZUCONE |
+| 79 | diagnoza: po odjęciu częstości słów zestawy trudne 28,3% → 32,4% | ODRZUCONE |
+
+**Wzorzec `[INFERRED]`.** Po ośmiu iteracjach w arenie gramatycznej obraz się zamknął: (a) tanie metody kończą w paśmie 58–61%; (b) granicę efektywności do 10 minut wyznacza zliczanie na klasach słów (59,6% w 45 s); (c) systematyczny błąd w 17 zestawach nie pochodzi z częstości słów ani długości zdań, tylko z częstości lokalnych konstrukcji; (d) ani inny alfabet, ani sześciokrotnie dłuższy czas, ani inny sygnał uczący tego nie ruszają.
+
+**Operator: GitHub & arXiv Mining** (Lacuna, 3 zapytania + karty modeli konkursu) `[REPORTED]`:
+- Oficjalne punkty odniesienia na filtrowanym BLiMP: GPT-2 (124 M parametrów, 10 epok) 66,36%; GPT-BERT (31 M, 10 epok) 71,66% (findings 2.9).
+- „A Pre-Training Analogue of Grokking in Language Models” (arXiv 2606.00230): uogólnienie gramatyczne z fraz widzianych dosłownie na niewidziane następuje z opóźnieniem 100–900 kroków w modelach 35–130 M parametrów i wiąże się z przebudową kilku głowic uwagi; „Sudden Drops in the Loss” (ICLR 2024): nabywanie składni to przejście fazowe w treningu.
+- „Specialization, Diversity, and Scaling in Child-Scale Language Models” (arXiv 2610.36679): w skali dziecka model 5-gramowy odtwarza większość zachowania sieci; sieć zaczyna go wyprzedzać dopiero po 0,4–1,6 mln słów. Mój wynik z Iteracji 74 (klasowy n-gram dorównuje małym sieciom po 10 mln słów w teście gramatycznym) leży w tej samej okolicy — nie jest odosobniony.
+- Wniosek z literatury: to, czego brakuje w zestawach trudnych, pojawia się w sieciach jako opóźnione, skokowe uogólnienie przy większych modelach i dłuższym treningu. Nie znalazłem metody, która przyspiesza to o rzędy wielkości.
+
+**Decyzja: ostatni krok DEEPEN wymierzony w zdiagnozowaną przyczynę, potem CONCLUDE areny dla metod „minutowych”.** Iteracja 80: zliczanie rozszerzone o to, czego n-gram nie widzi — mieszanka klas o kilku ziarnistościach (rzadsze klasy = gęstsze długie konteksty) oraz cechy nielokalne (klasa pierwszego słowa zdania, zbiór klas występujących wcześniej w zdaniu). Jeśli zestawy trudne się nie ruszą, zamykam arenę wnioskiem: w budżecie minut na laptopie granicą jest poziom modeli n-gramowych, a brakujące 6–12 punktów do oficjalnych punktów odniesienia kosztuje rzędy wielkości więcej obliczeń.
+
+**Czego nie twierdzę.** Nie pokazałem, że tania droga do zależności nielokalnych nie istnieje — pokazałem, że cztery konkretne próby (alfabet, czas, sygnał, punktowanie) jej nie dają.
+
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
 ### 2.1 LLM od zera: algorytmika i dane — `llm_algorytmika_dane.md`
