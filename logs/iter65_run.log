@@ -4,3 +4,4 @@ WYNIK {"name": "i65_P0_s1", "mbytes": 5.841, "steps": 6000, "tokens": 49152000, 
 WYNIK {"name": "i65_PA_s1", "mbytes": 5.841, "steps": 6000, "tokens": 49152000, "final_val_bpb": 1.7368, "profile": {"wall_s": 1519.5, "peak_rss_gib": 4.03, "mps_driver_gib": 4.41, "within_limit": tru
 WYNIK {"name": "i65_P0_s2", "mbytes": 5.841, "steps": 6000, "tokens": 49152000, "final_val_bpb": 1.9581, "profile": {"wall_s": 1464.6, "peak_rss_gib": 4.03, "mps_driver_gib": 4.41, "within_limit": tru
 WYNIK {"name": "i65_PA_s2", "mbytes": 5.841, "steps": 6000, "tokens": 49152000, "final_val_bpb": 1.7353, "profile": {"wall_s": 1517.9, "peak_rss_gib": 4.03, "mps_driver_gib": 4.43, "within_limit": tru
+WYNIK {"name": "i65_PAp_s0", "mbytes": 5.841, "steps": 6000, "tokens": 49152000, "final_val_bpb": 1.7098, "profile": {"wall_s": 1340.7, "peak_rss_gib": 4.03, "mps_driver_gib": 4.43, "within_limit": tr

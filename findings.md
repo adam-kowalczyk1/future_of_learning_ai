@@ -2499,6 +2499,8 @@ Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, metryka 
       d = 96        0,081 (2,048 / 1,967)    0,140 (1,993 / 1,853)
       d = 240       0,177 (2,035 / 1,859)    0,219 (1,954 / 1,735)
   Czas biegu 20–25 min (dwa zadania naraz na GPU).
+  Bieg informacyjny (1 seed, dopisany po werdykcie): okno 1800–3000 zamiast 600–1000 → 1,7098 po 6000 krokach
+  (okno 600–1000, ten sam seed: 1,7342).
 Artefakty Inżynieryjne & Testy (Full Dev): bez zmian w kodzie; 74 testy szybkie.
 Dowód / Literatura / Kod [etykiety]: prerejestracja 8f12018 [VERIFIED].
 Test Zabójczy (Killer Test) & Audyt Red-Team:
