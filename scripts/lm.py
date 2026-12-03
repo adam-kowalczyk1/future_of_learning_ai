@@ -80,6 +80,10 @@ ap.add_argument("--sorted_excl", type=int, default=100000, help="trening: pomija
 ap.add_argument("--bag", default="", help="s,r,tryb: faza superpozycji przez pierwsze r budżetu, worki po s bajtów; tryb io (wejście i cel) albo o (tylko cel) (Iteracja 71)")
 ap.add_argument("--blimp", default="", help="katalog z parami minimalnymi BLiMP (parquet): po treningu trafność gramatyczna (src/eval/blimp_eval.py; Iteracja 72)")
 ap.add_argument("--blimp_per_set", type=int, default=0, help="> 0: tylko tyle pierwszych par z każdego zestawu")
+ap.add_argument("--word_tables", default="", help="np. w1,c1,c2,c3: dodatkowe tablice kluczowane słowami (wN) i klasami dystrybucyjnymi słów (cN) (src/data/words.py; Iteracja 73)")
+ap.add_argument("--word_k", type=int, default=128, help="liczba klas słów")
+ap.add_argument("--word_kind", choices=["kmeans", "random"], default="kmeans", help="random = kontrola: losowe przypisanie słów do klas")
+ap.add_argument("--charge_prep", type=int, default=0, help="1 = budżet czasu treningu pomniejszony o czas przygotowania kluczy słów")
 ap.add_argument("--device", default="mps")
 a = ap.parse_args()
 signal.alarm(a.timeout_s)
@@ -111,9 +115,25 @@ with Profile() as prof:
             print(f"klasy bajtów ({a.sorted2}): {len(set(cmap.tolist()))} klas", flush=True)
         sort_s = round(_t.perf_counter() - _t0, 2)
         print(f"sortowanie kontekstów: {sort_s} s", flush=True)
-    cfg = LMConfig(a.d, a.layers, a.heads, a.ctx, a.wq, a.aq, n_learned, C.rows if orders else 0, n_counts, a.sorted_k, a.sorted_m, sorted_c=a.sorted_c, sorted2_c=a.sorted_c if a.sorted2 != "none" else 0, sorted_out=bool(a.sorted_out))
+    wspecs, word_prep_s, wk = [w for w in a.word_tables.split(",") if w], 0.0, None
+    if wspecs:  # słownik i klasy z części treningowej; klucze dla całego korpusu (i potem dla zdań BLiMP) tą samą funkcją
+        import time as _t
+
+        from src.data.words import WordKeys
+
+        _t0 = _t.perf_counter()
+        d_ = C.full.cpu().numpy()
+        wk = WordKeys(d_[: C.split], a.word_k, a.word_kind, a.seed)
+        word_prep_s = round(_t.perf_counter() - _t0, 2)
+        print(f"klucze słów {wspecs} ({a.word_kind}, k = {a.word_k}): słownik {len(wk.uh)}, przygotowanie {word_prep_s} s", flush=True)
+        if a.charge_prep and a.time_budget_s:
+            a.time_budget_s = max(a.time_budget_s - word_prep_s, 1.0)
+    cfg = LMConfig(a.d, a.layers, a.heads, a.ctx, a.wq, a.aq, n_learned + len(wspecs), C.rows if (orders or wspecs) else 0, n_counts, a.sorted_k, a.sorted_m, sorted_c=a.sorted_c, sorted2_c=a.sorted_c if a.sorted2 != "none" else 0, sorted_out=bool(a.sorted_out))
     C.train_lo = int(a.train_from * C.split)
     m = ByteLM(cfg).to(a.device)
+    if wspecs:  # klucze słów liczone z bajtów okna po stronie modelu (zamrożone ewaluatory bez zmian)
+        assert not a.sorted_k and not a.bag, "klucze słów: bez czytników pamięci i bez fazy worków"
+        m.wordkeys = lambda x: [torch.from_numpy(k_).to(x.device) for k_ in wk.window_keys(x.cpu().numpy().astype("uint8"), wspecs, a.ngram_rows_log2)]
     if a.mix_zero and m.mix is not None:
         torch.nn.init.zeros_(m.mix.bias)
     if a.prior_floor:
@@ -240,7 +260,7 @@ if a.blimp:  # trafność gramatyczna na parach minimalnych (tylko modele bez pa
     blimp = blimp_accuracy(m, load_blimp(a.blimp, a.blimp_per_set), orders if n_learned else (), a.ngram_rows_log2, a.device)
     blimp["eval_s"] = round(time.perf_counter() - _t, 1)
     print(f"{a.name} BLiMP makro {blimp['blimp_macro']} mikro {blimp['blimp_micro']} dziedziny {blimp['by_field']} ({blimp['eval_s']} s)", flush=True)
-out = {"name": a.name, "blimp": blimp, "trunk_only_bpb": trunk_only, "bitflip": flip, "by_pos": by_pos, "by_pos_static": by_pos_static, "by_pos_exact": by_pos_exact, "train_bpb_sample": train_bpb, "cfg": vars(a), "model": asdict(cfg), **c, "ptq": ptq, "count_topk": topk, "count_build_s": count_build_s, "sort_s": sort_s, "table_bytes_per_step": getattr(m, "table_bytes_per_step", n_learned * (C.rows + 1) * a.d * 28), "also": also, "by_novelty": by_novelty, "trunk_unchanged": trunk_unchanged, "steps": curve[-1]["step"], "tokens": curve[-1]["tokens"],
+out = {"name": a.name, "blimp": blimp, "word_prep_s": word_prep_s, "trunk_only_bpb": trunk_only, "bitflip": flip, "by_pos": by_pos, "by_pos_static": by_pos_static, "by_pos_exact": by_pos_exact, "train_bpb_sample": train_bpb, "cfg": vars(a), "model": asdict(cfg), **c, "ptq": ptq, "count_topk": topk, "count_build_s": count_build_s, "sort_s": sort_s, "table_bytes_per_step": getattr(m, "table_bytes_per_step", n_learned * (C.rows + 1) * a.d * 28), "also": also, "by_novelty": by_novelty, "trunk_unchanged": trunk_unchanged, "steps": curve[-1]["step"], "tokens": curve[-1]["tokens"],
        "final_val_bpb": curve[-1]["val_bpb"], "curve": curve, "profile": prof.report()}
 json.dump(out, open(f"logs/{a.name}.json", "w"))
 print("WYNIK", json.dumps({k: out[k] for k in ("name", "mbytes", "steps", "tokens", "final_val_bpb", "profile")} | ({"blimp_macro": blimp["blimp_macro"]} if blimp else {})), flush=True)

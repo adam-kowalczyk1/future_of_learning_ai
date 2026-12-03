@@ -110,6 +110,7 @@ class ByteLM(nn.Module):
         s.prior_floor = None  # kontrola Iteracji 66: dolne ograniczenie log-prawdopodobieństwa pojedynczego rzędu (łagodzi „weto” priorytetu)
         s.count_interp, s.count_mu = False, 2.0  # kontrola Iteracji 66: priorytet z wygładzaniem interpolowanym (rząd niższy jako baza)
         s.bag = 1  # rozmiar worka na wejściu (Iteracja 71); 1 = zwykły model bajtowy
+        s.wordkeys = None  # funkcja: bajty okna → lista indeksów dla OSTATNICH tablic s.ng (klucze słów i klas słów; Iteracja 73)
         s.reader_scale = 1.0  # waga wkładu czytników pamięci na wejściu; harmonogram w treningu (Iteracja 60), przy ocenie 1
         s.prior_scale = 1.0  # waga priorytetu ze zliczeń na wyjściu; harmonogram w treningu (Iteracja 59), przy ocenie zawsze 1
         if s.mix is not None:  # start: średnia geometryczna ekspertów n-gramowych, bez zależności od liczności
@@ -119,6 +120,9 @@ class ByteLM(nn.Module):
     def forward(s, x, ng=(), loo=None):
         """loo = cele (B×T) w treningu: z tablic zliczeń odejmowane jest własne wystąpienie pary (kontekst, cel),
         żeby cecha w treningu miała ten sam rozkład co na danych spoza zliczeń (leave-one-out)."""
+        if s.wordkeys is not None:  # cechy liczone z samych bajtów okna — te same w treningu i w każdej ocenie
+            wk = s.wordkeys(x)
+            ng = [*ng[: len(s.ng) - len(wk)], *wk]
         T = x.shape[1] // s.bag  # bag > 1 (Iteracja 71): faza superpozycji — worek kolejnych bajtów uśredniony w jedną pozycję pnia
         h = s.emb(x) + s.pos(torch.arange(T, device=x.device)) if s.bag == 1 else s.emb(x)
         for e, i in zip(s.ng, ng):

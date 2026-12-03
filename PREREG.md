@@ -1344,3 +1344,26 @@ Kryteria:
 Moje przewidywania zapisane z góry: K (5-gram) 62–68%; B 56–62%; T − B od 0 do +2 pkt proc.; R 58–64%; B6000 − B +1,5 do +3 pkt proc.; H72a POTWIERDZONE (70%); H72b NIEROZSTRZYGNIĘTE (55%) albo rozdzielenie potwierdzone (30%).
 
 Znane ograniczenia przed startem: prefiks „\n” to wybór arbitralny (ten sam dla obu zdań pary); model bajtowy musi sam nauczyć się pisowni, więc część par rozstrzyga znajomość słów, nie składnia; lr strojone według val bpb, a nie BLiMP — optimum gramatyczne może leżeć gdzie indziej (raportuję BLiMP przy wszystkich trzech lr); kurs wymiany r z jednego seeda; czołówka konkursu (modele ~100 M parametrów, godziny GPU, często dwukierunkowe) osiąga wyniki, do których ta skala nie aspiruje — liczby czołówki znam tylko z pamięci `[NOT VERIFIED]`.
+
+## Iteracja 73 — LLM — abstrakcja przez zliczanie: tablice kluczowane klasami dystrybucyjnymi słów; czy model wychodzi PONAD prostą „gramatyka–kompresja”? (BabyLM 10 mln słów + BLiMP, równy czas) (2026-12-03, cel v4)
+
+Skąd: Iteracja 72 — pięć konfiguracji leży na jednej prostej BLiMP ≈ 91,07 − 19,78 · bpb (reszty od −0,7 do +0,8 pkt proc.); zyski pochodzą ze zgody lokalnej. Pytanie: co daje więcej gramatyki przy tej samej kompresji i tym samym czasie.
+
+Bramka nowości: `CZĘŚCIOWO ZNANE`. Znane: modele klasowe n-gramów (1992), klasy Browna niosą informację morfoskładniową (NAACL 2019), klasy słów w warstwie wyjściowej sieci rekurencyjnych (2013), neuronowe modele czynnikowe. Nie znalazłem: klas dystrybucyjnych policzonych samym zliczaniem jako haszowanych kluczy kontekstu (klasy 1–3 ostatnich słów) dla tablic wejściowych modelu BAJTOWEGO, mierzonych testem BLiMP przy budżecie rzędu 100 s.
+
+Mechanizm (kod: `src/data/words.py`, `ByteLM.wordkeys`, flagi `--word_tables`, `--word_k`, `--word_kind`, `--charge_prep`; testy `tests/test_words.py`): tokeny = słowa [a-z0-9'] bez wielkości liter albo pojedyncze znaki niebiałe; słownik i klasy WYŁĄCZNIE z części treningowej; klasy = 128 skupień sferycznych wektorów sąsiedztwa (lewy i prawy sąsiad wśród 256 najczęstszych tokenów), 5 s przygotowania; klucz „cN” = hasz klas N ostatnich ZAKOŃCZONYCH słów (słowo jest zakończone dopiero, gdy widać bajt po nim — zero informacji z przyszłości), „w1” = tożsamość ostatniego zakończonego słowa; klucze liczone z bajtów okna po stronie modelu (2,3 ms na wsad), ta sama funkcja w treningu, walidacji i teście; zamrożone ewaluatory bez zmian. Sprawdzenie przed pomiarem (nie wynik): klasy rozdzielają liczbę pojedynczą i mnogą rzeczowników (dog/cat/teacher → 70; dogs/cats/teachers → 88), formy czasownika (runs/walks/eats → 62; run/walk → 37), zaimki (he/she → 30; they/we → 28), this → 16 wobec these/those → 41.
+
+Biegi (`scripts/run_iter73.sh`; baza = przepis R z Iteracji 72: 1 warstwa d = 96 + tablice bajtowe 2,3,4,6 + Muon, wsad 256, lr 0,064; budżet 103,9 s czasu treningu, a w ramionach ze słowami pomniejszony o czas przygotowania kluczy — równy czas ŁĄCZNY; wszystkie z `--blimp`):
+- seed 0, na przemian: R_ref; RW (+ w1); RC (+ c1, c2, c3); RWC (+ w1, c1, c2, c3); RCr (+ c1, c2, c3 z klasami LOSOWYMI — kontrola);
+- wybór ramienia A* = lepsze z {RC, RWC} według BLiMP na seedzie 0; potem ŚWIEŻE seedy 1 i 2: R_ref, A*, kontrola A* z klasami losowymi (te same rodzaje kluczy);
+- A* przy lr × 0,5 i × 2 (seed 0).
+
+Kryteria H73 („klasy słów policzone zliczaniem dają gramatykę ponad prostą przy równym czasie”), liczone na seedach 1 i 2 (nieużytych do wyboru):
+- POTWIERDZONE: (i) BLiMP(A*) − BLiMP(R_ref) ≥ 2,0 pkt proc. w obu seedach; (ii) średnia reszta A* od prostej 91,07 − 19,78 · bpb ≥ +2,0 pkt proc.; (iii) A* lepsze od swojej kontroli z klasami losowymi o ≥ 1,0 pkt proc. w obu seedach;
+- ODRZUCONE: średni zysk A* nad R_ref < 0,5 pkt proc. albo na seedzie 0 ani RC, ani RWC nie przewyższa R_ref o ≥ 0,5 pkt proc.;
+- inaczej NIEROZSTRZYGNIĘTE.
+Raportowane: RW (sama tożsamość słowa), val bpb, liczba kroków w budżecie, czas przygotowania, wyniki po dziedzinach i w zestawach zależności dalekich.
+
+Moje przewidywania zapisane z góry: RW +1 do +2 pkt nad R_ref (wzdłuż prostej); RC +1 do +3; RWC +2 do +4; reszta od prostej ≥ 2 pkt z prawdopodobieństwem 35%; kontrola losowa ≈ R_ref − 0,5 (mniej kroków). Werdykt: NIEROZSTRZYGNIĘTE 45%, POTWIERDZONE 30%, ODRZUCONE 25%.
+
+Znane ograniczenia przed startem: prosta dopasowana do 5 punktów z jednej iteracji; czas zegarowy biegów R wahał się o ok. 10% liczby kroków (obciążenie maszyny) — stąd odniesienie na przemian; jedna liczba klas (128) i jedno grupowanie; lr bazy strojone na innym korpusie; 0,27% tokenów w zdaniach testu spoza słownika; więcej tablic = wolniejszy krok, co jest częścią kosztu metody.
