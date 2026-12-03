@@ -2945,6 +2945,47 @@ Werdykt: ODRZUCONE  (Decyzja pętli: CONCLUDE areny gramatycznej dla metod minut
 Następne pytanie: BROADEN — wybór nowego kierunku z bramką nowości.
 ```
 
+```text
+Iteracja: 81 | Domena: Robotyka (WYŁĄCZNIE symulacja; cel v4, BROADEN) | Sprzęt: M1 Max, CPU, 32 biegi po 105–135 s (6 naraz)
+  (scripts/arm_screen.py, arm_screen_analyze.py, src/sim/arm_dr.py; scripts/run_iter81.sh → logs/s81_*, logs/arm_screen.json)
+Oś przełomu & Mechanizm: obliczenia. Tanie przesiewanie STRUKTUR regulatora pod losowaniem fizyki: czy po 10% treningu najgorszy
+  przypadek poza zakresem fizyki (90. percentyl kosztu) przewiduje ranking po pełnym treningu lepiej niż średni koszt w zakresie.
+  Ramię 2-członowe, sterowanie momentem; 16 struktur = skład akcji (sieć | PD + sieć | kompensacja grawitacji + sieć | oba) ×
+  pamięć własnych akcji × szerokość 16 / 64; trening gradientem przez symulator, co krok inne ramię z zakresu treningowego.
+Kotwica problemu & Odrzucone ukryte założenie: że krótki trening oceniany poza zakresem oddziela „szybko się uczy” od „dobrze się przenosi”.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość) [VERIFIED]: zgodność rang (tau Kendalla) sygnału z jednego seeda z prawdą
+  z drugiego (średnia z obu kierunków); w nawiasie trafienie czołowej czwórki:
+                                              po 60 krokach (10%)     po 120 krokach (20%)
+  prawda: średni koszt poza zakresem po 600 krokach (zgodność prawdy między seedami 0,683)
+    średni koszt w zakresie (M)               −0,275 (0,00)            −0,217 (0,00)
+    90. percentyl poza zakresem (S)           −0,258 (0,00)            +0,067 (0,375)
+    średnia poza zakresem                     −0,229 (0,00)            +0,050 (0,375)
+    najgorsze ramię poza zakresem             −0,242 (0,00)            +0,133 (0,50)
+  prawda: koszt na ramieniu „serwo” po 600 krokach (zgodność między seedami 0,817)
+    M: 0,475 (0,50) / 0,517 (0,375);  S: 0,408 (0,25) / 0,417 (0,50)
+  Sygnały M i S z tego samego biegu są ze sobą skorelowane 0,633 po 60 krokach i 0,283 po 120.
+  Po pełnym treningu (średnia z 2 seedów; koszt J w zakresie / poza zakresem): sama sieć 0,117 / 0,193; kompensacja + sieć 0,125 / 0,206;
+  PD + kompensacja + sieć 0,110 / 0,209; PD + sieć 0,112 / 0,211. Pamięć akcji: poza zakresem 0,199 wobec 0,211 bez pamięci.
+  Zgodność rankingów końcowych: w zakresie wobec poza zakresem −0,167; w zakresie wobec „serwo” 0,683; poza zakresem wobec „serwo” 0,083.
+  Po 60 krokach struktury z PD mają już 0,12 w zakresie (sam człon PD), a sama sieć 0,72 — stąd odwrócony ranking wczesny.
+Artefakty Inżynieryjne & Testy (Full Dev): losowanie fizyki z testem (zakres i pasmo poza nim rozłączne, deterministyczne); asercja
+  zgodności z zamrożonym ewaluatorem robotyki; 87 testów szybkich.
+Dowód / Literatura / Kod [etykiety]: prerejestracja ed14911 [VERIFIED]; hipoteza z bazy df03531b999b55a0; bramka: CZĘŚCIOWO ZNANE.
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H81 (po 60 krokach: tau(S) − tau(M) ≥ 0,20 i tau(S) ≥ 0,50 → potwierdzone; różnica ≤ 0,05 → odrzucone): różnica +0,017,
+  tau(S) = −0,258 → ODRZUCONE, zgodnie z przewidywaniem (oba sygnały mierzą po 10% treningu to samo: szybkość uczenia).
+  Audyt: (1) po 20% treningu sygnały poza zakresem są już lepsze od średniej w zakresie o 0,27–0,35 i trafiają 1,5–2 z 4 najlepszych
+  struktur wobec 0 — kierunek zgodny z hipotezą, ale przy tau 0,07–0,13 to za mało na regułę przesiewania i poza prerejestrowanym
+  punktem; (2) 16 struktur — błąd tau rzędu 0,15–0,2; (3) różnice końcowe między strukturami poza zakresem są małe (0,193–0,218);
+  (4) polityki uczone gradientem przez symulator, nie uczeniem ze wzmocnieniem jak w hipotezie; wzmocnienia PD stałe, niestrojone;
+  (5) dla prawdy „serwo” lepszy jest zwykły średni koszt w zakresie — „przeniesienie” zależy od tego, czym jest luka.
+Werdykt: ODRZUCONE  (Decyzja pętli: DISCARD)
+  Po 10% treningu najgorszy przypadek poza zakresem nie przewiduje rankingu struktur lepiej niż średnia w zakresie; oba są ujemnie
+  skorelowane z rankingiem końcowym. Obserwacja poboczna: struktury z wbudowanym PD i kompensacją są najlepsze w zakresie treningowym
+  i na ramieniu „serwo”, ale poza zakresem fizyki najlepsza jest sama sieć z pamięcią własnych akcji (0,180 wobec 0,20–0,22).
+Następne pytanie: wybór kolejnej pozycji z kolejki (dwa odrzucenia z rzędu: 80, 81).
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

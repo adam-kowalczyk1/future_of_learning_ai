@@ -1,12 +1,12 @@
 # Kolejka hipotez (min. 5; poniżej 3 → uzupełnić)
 
 Kolejność = priorytet (nowość × potencjał × koszt testu). Po użyciu przenieść do `findings.md` albo `DEAD_ENDS.md`.
-Ostatnia aktualizacja: 2026-12-03 09:35 (cel v4: priorytet nowości). Zakończone: 1–80. Arena gramatyczna (72–80) zamknięta dla metod minutowych — wniosek w findings 1t. Pętla Zewnętrzna nr 18: po Iteracji 80 BROADEN.
+Ostatnia aktualizacja: 2026-12-03 09:35 (cel v4: priorytet nowości). Zakończone: 1–81 (81: przesiewanie struktur regulatora po krótkim treningu — odrzucone). Arena gramatyczna (72–80) zamknięta dla metod minutowych — wniosek w findings 1t. Pętla Zewnętrzna nr 18: po Iteracji 80 BROADEN.
 
 Warunki stałe: (a) bramka nowości PRZED prerejestracją — `ZNANE` / `CZĘŚCIOWO ZNANE` / `NIE ZNALAZŁEM`, szukać też pod nazwą zjawiska ogólnego; `ZNANE` tylko jako kontrola; (b) punkt odniesienia obejmuje najlepszą tanią metodę klasyczną (kompresory dla bpb; n-gram klasowy 59,6% dla gramatyki); (c) każda strona strojona z optimum wewnątrz siatki; (d) ENERGIA ≠ FLOPs; (e) czas zmierzony zegarem na spokojnej maszynie; (f) pierwszy test tani i zabójczy; (g) src/eval/ nietykalne po zapisaniu sumy.
 
 ## W toku / prerejestrowane (kryteria w `PREREG.md`)
-- **Iteracja 81 [Robotyka, symulacja | CZĘŚCIOWO ZNANE; hipoteza z bazy df03531b999b55a0]** przesiewanie struktur regulatora po 10% treningu: najgorszy przypadek poza zakresem fizyki wobec średniej w zakresie jako predyktor rankingu po pełnym treningu.
+- (nic — wybór Iteracji 82)
 
 ## Następne (po bramce nowości)
 1. **[LLM, gramatyka | pomysł własny 2026-12-03; bramka do zrobienia]** Priorytet uwagi wyliczony ze zliczeń: dodatek do logitów uwagi równy współwystępowaniu (PMI) klasy tokenu i-tego z klasą tokenu j-tego na danej odległości — dla modelu, który ocenia token w kontekście dwustronnym (dyskryminator albo model maskowany). Celuje w mechanizm opisany w literaturze opóźnionego uogólnienia (kilka głowic zaczyna patrzeć na właściwy kontekst). Ryzyko: dyskryminator z Iteracji 77 był niestabilny; kontrola: priorytet z przetasowanymi klasami.

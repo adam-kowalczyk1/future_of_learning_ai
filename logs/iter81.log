@@ -1,0 +1,54 @@
+struktura 0 ('nn', True, 16) seed 0 krok 600: {'in_mean': 0.12167, 'out_mean': 0.18038, 'out_q90': 0.31974, 'out_worst_arm': 0.34883, 'servo': 0.12389, 'train_s': 108.1}
+struktura 2 ('nn', False, 16) seed 0 krok 600: {'in_mean': 0.11883, 'out_mean': 0.19644, 'out_q90': 0.35824, 'out_worst_arm': 0.40068, 'servo': 0.12024, 'train_s': 110.4}
+struktura 3 ('nn', False, 64) seed 0 krok 600: {'in_mean': 0.11392, 'out_mean': 0.20545, 'out_q90': 0.39277, 'out_worst_arm': 0.44325, 'servo': 0.11836, 'train_s': 112.3}
+struktura 5 ('pd', True, 64) seed 0 krok 600: {'in_mean': 0.10984, 'out_mean': 0.20913, 'out_q90': 0.40536, 'out_worst_arm': 0.4644, 'servo': 0.11577, 'train_s': 112.6}
+struktura 4 ('pd', True, 16) seed 0 krok 600: {'in_mean': 0.1122, 'out_mean': 0.20587, 'out_q90': 0.40385, 'out_worst_arm': 0.45021, 'servo': 0.11908, 'train_s': 132.0}
+struktura 1 ('nn', True, 64) seed 0 krok 600: {'in_mean': 0.11906, 'out_mean': 0.17133, 'out_q90': 0.30651, 'out_worst_arm': 0.34048, 'servo': 0.11863, 'train_s': 135.3}
+struktura 6 ('pd', False, 16) seed 0 krok 600: {'in_mean': 0.11388, 'out_mean': 0.21614, 'out_q90': 0.43183, 'out_worst_arm': 0.47278, 'servo': 0.12189, 'train_s': 109.1}
+struktura 9 ('ff', True, 64) seed 0 krok 600: {'in_mean': 0.12252, 'out_mean': 0.20925, 'out_q90': 0.39853, 'out_worst_arm': 0.43418, 'servo': 0.13146, 'train_s': 111.7}
+struktura 7 ('pd', False, 64) seed 0 krok 600: {'in_mean': 0.11202, 'out_mean': 0.21129, 'out_q90': 0.41904, 'out_worst_arm': 0.45869, 'servo': 0.12109, 'train_s': 114.2}
+struktura 10 ('ff', False, 16) seed 0 krok 600: {'in_mean': 0.12658, 'out_mean': 0.20846, 'out_q90': 0.38494, 'out_worst_arm': 0.4148, 'servo': 0.13491, 'train_s': 109.2}
+struktura 8 ('ff', True, 16) seed 0 krok 600: {'in_mean': 0.12578, 'out_mean': 0.19771, 'out_q90': 0.35955, 'out_worst_arm': 0.38929, 'servo': 0.13168, 'train_s': 133.7}
+struktura 11 ('ff', False, 64) seed 0 krok 600: {'in_mean': 0.12542, 'out_mean': 0.21518, 'out_q90': 0.40497, 'out_worst_arm': 0.43842, 'servo': 0.13386, 'train_s': 114.7}
+struktura 12 ('pdff', True, 16) seed 0 krok 600: {'in_mean': 0.11046, 'out_mean': 0.20034, 'out_q90': 0.39202, 'out_worst_arm': 0.4326, 'servo': 0.11971, 'train_s': 110.2}
+struktura 14 ('pdff', False, 16) seed 0 krok 600: {'in_mean': 0.11155, 'out_mean': 0.21717, 'out_q90': 0.43968, 'out_worst_arm': 0.48042, 'servo': 0.12096, 'train_s': 114.1}
+struktura 13 ('pdff', True, 64) seed 0 krok 600: {'in_mean': 0.10903, 'out_mean': 0.20164, 'out_q90': 0.38667, 'out_worst_arm': 0.4391, 'servo': 0.11563, 'train_s': 117.1}
+struktura 0 ('nn', True, 16) seed 1 krok 600: {'in_mean': 0.11747, 'out_mean': 0.20122, 'out_q90': 0.36995, 'out_worst_arm': 0.42815, 'servo': 0.12344, 'train_s': 111.4}
+struktura 15 ('pdff', False, 64) seed 0 krok 600: {'in_mean': 0.11094, 'out_mean': 0.21504, 'out_q90': 0.43161, 'out_worst_arm': 0.47436, 'servo': 0.12072, 'train_s': 118.1}
+struktura 1 ('nn', True, 64) seed 1 krok 600: {'in_mean': 0.11192, 'out_mean': 0.18825, 'out_q90': 0.35262, 'out_worst_arm': 0.4023, 'servo': 0.11746, 'train_s': 111.7}
+struktura 2 ('nn', False, 16) seed 1 krok 600: {'in_mean': 0.11767, 'out_mean': 0.19682, 'out_q90': 0.3591, 'out_worst_arm': 0.39988, 'servo': 0.12128, 'train_s': 110.5}
+struktura 3 ('nn', False, 64) seed 1 krok 600: {'in_mean': 0.11473, 'out_mean': 0.20342, 'out_q90': 0.39101, 'out_worst_arm': 0.43427, 'servo': 0.12003, 'train_s': 113.8}
+struktura 4 ('pd', True, 16) seed 1 krok 600: {'in_mean': 0.11188, 'out_mean': 0.20706, 'out_q90': 0.40237, 'out_worst_arm': 0.4492, 'servo': 0.11715, 'train_s': 111.6}
+struktura 6 ('pd', False, 16) seed 1 krok 600: {'in_mean': 0.11442, 'out_mean': 0.21926, 'out_q90': 0.44203, 'out_worst_arm': 0.48375, 'servo': 0.12406, 'train_s': 113.4}
+struktura 7 ('pd', False, 64) seed 1 krok 600: {'in_mean': 0.11202, 'out_mean': 0.21605, 'out_q90': 0.43444, 'out_worst_arm': 0.47635, 'servo': 0.12126, 'train_s': 114.0}
+struktura 5 ('pd', True, 64) seed 1 krok 600: {'in_mean': 0.1096, 'out_mean': 0.20712, 'out_q90': 0.40133, 'out_worst_arm': 0.4584, 'servo': 0.11593, 'train_s': 119.4}
+struktura 8 ('ff', True, 16) seed 1 krok 600: {'in_mean': 0.12614, 'out_mean': 0.20322, 'out_q90': 0.38466, 'out_worst_arm': 0.40121, 'servo': 0.13598, 'train_s': 111.2}
+struktura 10 ('ff', False, 16) seed 1 krok 600: {'in_mean': 0.12608, 'out_mean': 0.20833, 'out_q90': 0.38071, 'out_worst_arm': 0.41153, 'servo': 0.13442, 'train_s': 114.8}
+struktura 9 ('ff', True, 64) seed 1 krok 600: {'in_mean': 0.1228, 'out_mean': 0.1947, 'out_q90': 0.35603, 'out_worst_arm': 0.39305, 'servo': 0.13013, 'train_s': 118.8}
+struktura 12 ('pdff', True, 16) seed 1 krok 600: {'in_mean': 0.10984, 'out_mean': 0.20127, 'out_q90': 0.3941, 'out_worst_arm': 0.43438, 'servo': 0.11803, 'train_s': 114.2}
+struktura 11 ('ff', False, 64) seed 1 krok 600: {'in_mean': 0.12415, 'out_mean': 0.20918, 'out_q90': 0.39536, 'out_worst_arm': 0.41712, 'servo': 0.13158, 'train_s': 117.9}
+struktura 13 ('pdff', True, 64) seed 1 krok 600: {'in_mean': 0.10904, 'out_mean': 0.2069, 'out_q90': 0.4044, 'out_worst_arm': 0.45362, 'servo': 0.11646, 'train_s': 115.8}
+struktura 14 ('pdff', False, 16) seed 1 krok 600: {'in_mean': 0.11148, 'out_mean': 0.21487, 'out_q90': 0.43006, 'out_worst_arm': 0.47136, 'servo': 0.12096, 'train_s': 107.3}
+struktura 15 ('pdff', False, 64) seed 1 krok 600: {'in_mean': 0.11065, 'out_mean': 0.21573, 'out_q90': 0.43343, 'out_worst_arm': 0.47657, 'servo': 0.12078, 'train_s': 105.2}
+out_mean krok 60 {'in_mean': (-0.275, 0.0), 'out_q90': (-0.258, 0.0), 'out_mean': (-0.229, 0.0), 'out_worst_arm': (-0.242, 0.0)}
+out_mean krok 120 {'in_mean': (-0.217, 0.0), 'out_q90': (0.067, 0.375), 'out_mean': (0.05, 0.375), 'out_worst_arm': (0.133, 0.5)}
+out_mean zgodność prawdy między seedami: 0.683
+servo krok 60 {'in_mean': (0.475, 0.5), 'out_q90': (0.408, 0.25), 'out_mean': (0.446, 0.5), 'out_worst_arm': (0.442, 0.25)}
+servo krok 120 {'in_mean': (0.517, 0.375), 'out_q90': (0.417, 0.5), 'out_mean': (0.483, 0.625), 'out_worst_arm': (0.367, 0.5)}
+servo zgodność prawdy między seedami: 0.817
+{'akcja': 'nn', 'pamiec': True, 'szerokosc': 64} pełny trening: w zakresie / poza zakresem / serwo: [0.1155, 0.1798, 0.118]
+{'akcja': 'nn', 'pamiec': True, 'szerokosc': 16} pełny trening: w zakresie / poza zakresem / serwo: [0.1196, 0.1908, 0.1237]
+{'akcja': 'nn', 'pamiec': False, 'szerokosc': 16} pełny trening: w zakresie / poza zakresem / serwo: [0.1182, 0.1966, 0.1208]
+{'akcja': 'ff', 'pamiec': True, 'szerokosc': 16} pełny trening: w zakresie / poza zakresem / serwo: [0.126, 0.2005, 0.1338]
+{'akcja': 'pdff', 'pamiec': True, 'szerokosc': 16} pełny trening: w zakresie / poza zakresem / serwo: [0.1101, 0.2008, 0.1189]
+{'akcja': 'ff', 'pamiec': True, 'szerokosc': 64} pełny trening: w zakresie / poza zakresem / serwo: [0.1227, 0.202, 0.1308]
+{'akcja': 'pdff', 'pamiec': True, 'szerokosc': 64} pełny trening: w zakresie / poza zakresem / serwo: [0.109, 0.2043, 0.116]
+{'akcja': 'nn', 'pamiec': False, 'szerokosc': 64} pełny trening: w zakresie / poza zakresem / serwo: [0.1143, 0.2044, 0.1192]
+{'akcja': 'pd', 'pamiec': True, 'szerokosc': 16} pełny trening: w zakresie / poza zakresem / serwo: [0.112, 0.2065, 0.1181]
+{'akcja': 'pd', 'pamiec': True, 'szerokosc': 64} pełny trening: w zakresie / poza zakresem / serwo: [0.1097, 0.2081, 0.1159]
+{'akcja': 'ff', 'pamiec': False, 'szerokosc': 16} pełny trening: w zakresie / poza zakresem / serwo: [0.1263, 0.2084, 0.1347]
+{'akcja': 'ff', 'pamiec': False, 'szerokosc': 64} pełny trening: w zakresie / poza zakresem / serwo: [0.1248, 0.2122, 0.1327]
+{'akcja': 'pd', 'pamiec': False, 'szerokosc': 64} pełny trening: w zakresie / poza zakresem / serwo: [0.112, 0.2137, 0.1212]
+{'akcja': 'pdff', 'pamiec': False, 'szerokosc': 64} pełny trening: w zakresie / poza zakresem / serwo: [0.1108, 0.2154, 0.1207]
+{'akcja': 'pdff', 'pamiec': False, 'szerokosc': 16} pełny trening: w zakresie / poza zakresem / serwo: [0.1115, 0.216, 0.121]
+{'akcja': 'pd', 'pamiec': False, 'szerokosc': 16} pełny trening: w zakresie / poza zakresem / serwo: [0.1142, 0.2177, 0.123]
