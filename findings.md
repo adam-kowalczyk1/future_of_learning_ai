@@ -3485,6 +3485,20 @@ Nie CONCLUDE; eskalacja niepotrzebna.
 
 **Czego nie twierdzę.** Jedno ramię o dwóch stawach w jednym symulatorze; nic na sprzęcie; efekt 6% jest mały.
 
+## 1v. Korekta interpretacji wyników 83–84 po analizie między seedami (2026-12-03 11:45) `[VERIFIED liczby; INFERRED interpretacja — analiza po fakcie, bez prerejestracji]`
+
+Na 24 biegach samej sieci (seedy 20–31 i 40–51, ten sam kod i trening) koszt poza zakresem fizyki i koszt w zakresie treningowym są ze sobą silnie UJEMNIE skorelowane:
+
+- koszt poza zakresem ≈ 0,943 − 6,66 · koszt w zakresie; r = −0,85; odchylenie reszt 0,0086;
+- 6 biegów najlepszych w zakresie: w zakresie 0,1116, poza zakresem 0,2007; 6 biegów najgorszych w zakresie: 0,1167 i 0,1666 — czyli 4% różnicy w zakresie odpowiada 20% różnicy poza nim, w przeciwną stronę;
+- koszt poza zakresem jest wyznaczony niemal w całości przez odporność na opóźnienie (korelacja z komórką „opóźnienie 8 × tarcie × 0,45”: +1,00; z samym opóźnieniem: +0,94), a przy zmianie samych mas zależność jest odwrotna (−0,97): biegi „agresywne” lepiej znoszą inne masy i gorzej opóźnienie.
+
+**Co to zmienia.** Biegi „PD + sieć” mają koszt w zakresie 0,1110; prosta samej sieci przewiduje dla takiego kosztu 0,2040 poza zakresem, a rzeczywiście jest 0,1975 (o 3,2% MNIEJ). Rusztowanie PD nie jest więc samo w sobie mniej odporne: przy tym samym wyniku w zakresie jest nawet nieco odporniejsze. Wynik z Iteracji 83–84 („PD + sieć gorsze poza zakresem o 6–7%”) pozostaje prawdziwy jako pomiar, ale jego właściwy opis brzmi: trening z rusztowaniem pewniej ląduje na „agresywnym” końcu wspólnej krzywej wymiany między dopasowaniem do fizyki z treningu a odpornością na opóźnienie. Zjawiskiem jest sama krzywa wymiany, nie rusztowanie.
+
+**Wniosek praktyczny (do sprawdzenia przyczynowo w Iteracji 85):** wybieranie polityki albo punktu zatrzymania treningu według wyniku w symulatorze z fizyką treningową systematycznie wybiera polityki najmniej odporne na opóźnienie.
+
+**Czego nie twierdzę.** To klasyczna wymiana między szybkością regulacji a zapasem stabilności; zależy od tego, jakie odchylenia fizyki uznajemy za „poza zakresem” (dla samych mas znak jest odwrotny). Analiza jest po fakcie; jedno ramię, jeden symulator.
+
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
 ### 2.1 LLM od zera: algorytmika i dane — `llm_algorytmika_dane.md`

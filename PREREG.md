@@ -1586,3 +1586,23 @@ Werdykt iteracji = H84b.
 Moje przewidywania zapisane z góry: H84a potwierdzone 60%; H84b potwierdzone 25%, odrzucone 45%; powtórka B−A w przedziale +3 do +9%.
 
 Znane ograniczenia przed startem: jedno okno włączenia (40–60%); sieć w ramieniu C przez 40% kroków uczy się bez PD, a przez 40% z pełnym PD — to zmienia też rozkład stanów w treningu; jedno ramię, jeden symulator; efekt bazowy jest mały (6%), więc moc testu dla C jest ograniczona (12 seedów).
+
+## Iteracja 85 — Robotyka (wyłącznie symulacja) — test przyczynowy krzywej wymiany: czy dłuższy trening poprawia koszt w zakresie fizyki z treningu, a pogarsza poza nim? (2026-12-03, cel v4; z analizy między seedami, findings 1v)
+
+Skąd: analiza po fakcie na 24 biegach samej sieci (findings 1v): koszt poza zakresem ≈ 0,943 − 6,66 · koszt w zakresie, r = −0,85. To korelacja między seedami; test przyczynowy wymaga pokrętła, które przesuwa politykę wzdłuż tej krzywej w obrębie jednego biegu.
+
+Bramka nowości: `CZĘŚCIOWO ZNANE` — wymiana między szybkością regulacji a zapasem stabilności to klasyka sterowania, a przeuczenie polityki do symulatora jest znanym ryzykiem; nie znalazłem (zapytania z Iteracji 81–82) pomiaru, że w obrębie zwykłego treningu z losowaniem fizyki koszt poza zakresem ma minimum wcześniej niż koszt w zakresie i że wybór według wyniku w zakresie wybiera polityki najmniej odporne na opóźnienie.
+
+Pomiar (`scripts/run_iter85.sh`; sama sieć z pamięcią akcji, 64 neurony; kod i zakresy jak w Iteracjach 81–84; stałe tempo uczenia 0,001, więc punkty kontrolne jednego biegu to czysta „długość treningu”; 6 świeżych seedów 60–65):
+- długi trening: 2400 kroków, punkty kontrolne 150 / 300 / 600 / 1200 / 2400 — koszt w zakresie, poza zakresem, komórka „opóźnienie 8 × tarcie × 0,45”, same masy;
+- drugie pokrętło przy 600 krokach: waga kary za zmianę momentu między krokami 0,001 i 0,1 (dotąd 0,01), te same seedy.
+
+Kryteria H85 („dłuższy trening przesuwa politykę wzdłuż krzywej wymiany”), porównanie 2400 wobec 600 kroków w obrębie tych samych biegów:
+- POTWIERDZONE: koszt w zakresie spada średnio o ≥ 1% i w co najmniej 5 z 6 biegów ORAZ koszt poza zakresem rośnie średnio o ≥ 3% i w co najmniej 5 z 6 biegów;
+- ODRZUCONE: średni koszt poza zakresem przy 2400 krokach jest nie wyższy niż przy 600;
+- inaczej NIEROZSTRZYGNIĘTE.
+Raportowane: krok o najniższym koszcie poza zakresem w każdym biegu; czy większa kara za zmianę momentu obniża koszt poza zakresem kosztem wyniku w zakresie (i odwrotnie).
+
+Moje przewidywanie zapisane z góry: potwierdzenie 55%; kara 0,1 obniży koszt poza zakresem o ≥ 3% z prawdopodobieństwem 60%.
+
+Znane ograniczenia przed startem: „poza zakresem” jest zdominowane przez odporność na opóźnienie — dla innych odchyleń (same masy) znak może być odwrotny i to też raportuję; 6 seedów; jedno ramię, jeden symulator.

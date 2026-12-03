@@ -36,6 +36,7 @@ ap.add_argument("--kp", type=float, default=KP, help="wzmocnienie proporcjonalne
 ap.add_argument("--kd", type=float, default=KD)
 ap.add_argument("--tag", default="s81", help="przedrostek pliku wyniku")
 ap.add_argument("--pd_ramp", default="", help="a,b: waga członu PD rośnie liniowo od 0 do 1 między ułamkami a i b liczby kroków treningu; przy ocenie zawsze 1 (Iteracja 84)")
+ap.add_argument("--rate_pen", type=float, default=1e-2, help="waga kary za zmianę momentu między krokami (Iteracja 85); domyślnie jak dotąd")
 ap.add_argument("--grid", type=int, default=0, help="1 = dodatkowo koszt na zaplanowanej siatce opóźnienie × tarcie lepkie (reszta nominalna)")
 ap.add_argument("--factors", type=int, default=0, help="1 = dodatkowo koszt przy JEDNYM czynniku poza zakresem (opóźnienie / masy / tarcia), reszta nominalna")
 a = ap.parse_args()
@@ -111,7 +112,7 @@ for it in range(1, a.steps + 1):
         d = model(feat_m(q, dq, buf, u, umax))
         q, dq = q + d[:, :2], (dq + d[:, 2:]).clamp(-20, 20)
         buf = torch.cat([buf[:, 2:], u], 1)
-        loss = loss + F.smooth_l1_loss(q, qt, beta=0.05) + 1e-3 * (net / umax).pow(2).mean() + 1e-2 * ((u - up) / umax).pow(2).mean()
+        loss = loss + F.smooth_l1_loss(q, qt, beta=0.05) + 1e-3 * (net / umax).pow(2).mean() + a.rate_pen * ((u - up) / umax).pow(2).mean()
         up = u
     opt.zero_grad()
     (loss / H).backward()
