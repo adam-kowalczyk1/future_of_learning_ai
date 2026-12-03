@@ -1,4 +1,4 @@
-# Podsumowanie dla człowieka — stan na 2026-12-03 08:45
+# Podsumowanie dla człowieka — stan na 2026-12-03 09:40
 
 **W 30 sekund:** od 15:10 (2 grudnia) pętla szuka rzeczy nowych i każdą hipotezę najpierw sprawdza w literaturze; nadal nie ma niczego na miarę „przełomu”. Od 04:30 mierzę uogólnianie gramatyczne po nauce z 10 mln słów (siedem iteracji, 72–78). Obraz jest spójny: wszystko, co tanie, kończy przy 58–61% trafności — zwykłe zliczanie na klasach słów (59,6%, niecała minuta, bez sieci) dorównuje małym sieciom po 10 minutach treningu. Oficjalne punkty odniesienia konkursu, liczone o rzędy wielkości większym nakładem, mają 66,4% i 71,7%. Trzy próby wyjścia ponad to pasmo (inny alfabet, dłuższy czas, inny sygnał uczący) nie powiodły się. Pakiet do sprawdzenia „pułapki gotowej podpowiedzi” poza laptopem nadal czeka na Twoją decyzję.
 
@@ -53,7 +53,7 @@ Trzy odrzucenia z rzędu:
 
 **Zmiana areny (Pętla Zewnętrzna nr 16).** Nowa miara główna: test BLiMP — 59 875 par zdań „poprawne / niepoprawne” w 67 zestawach; model zalicza parę, gdy zdaniu poprawnemu przypisuje większe prawdopodobieństwo (50% = losowo). Nauka na korpusie BabyLM 2026 Strict-Small (dokładnie 10 mln słów, 54 MB). Dlaczego: to zadeklarowana granica efektywności danych, zliczanie i pamięć dosłowna nie rozwiązują jej z góry, a ocena jest tania. Mały model bajtowy uczony minuty będzie daleko od czołówki konkursu — celem jest granica „trafność gramatyczna za czas na laptopie”.
 
-## Nowa arena: gramatyka z 10 mln słów (Iteracje 72–78)
+## Arena gramatyczna: 10 mln słów (Iteracje 72–80) — zamknięta dla metod „minutowych”
 
 Miara: trafność na teście BLiMP (59 875 par zdań poprawne/niepoprawne; 50% = losowo). Wszystko uczone na tych samych 10 mln słów.
 
@@ -74,6 +74,8 @@ Miara: trafność na teście BLiMP (59 875 par zdań poprawne/niepoprawne; 50% =
 - Sieć ucząca się na ciągu klas nie przebija zliczania w 104 s (75), a po 600 s wyprzedza je o ok. 1 punkt (76). Sześć razy więcej czasu daje sieciom 2–2,6 punktu.
 - Wszystkie modele oparte na przewidywaniu następnego elementu mylą się w tych samych zestawach (korelacje 0,88–0,94). W 15–18 z 67 zestawów są poniżej 40% i dłuższy trening tego prawie nie zmienia.
 - Zmiana sygnału uczącego na „odróżnij zdanie prawdziwe od podróbki” (77) daje model słabszy (53,7%) i niestabilny między seedami; połączenie jego oceny ze zliczaniem nic nie wnosi (78).
+- Systematyczny błąd w zestawach trudnych nie pochodzi z częstości słów ani długości zdań, tylko z częstości lokalnych konstrukcji (79); cechy nielokalne dodane do zliczania go nie usuwają (80).
+- Dlatego o 09:35 zamknąłem tę arenę dla metod liczonych w minutach. Otwarte pozostają większe modele i godziny treningu — to decyzja o budżecie, której sam nie podejmuję.
 
 **Czego nie twierdzę.** Żaden z tych wyników nie jest rzeczą, do której nikt nie doszedł: modele klasowe to klasyka z 1992 r., wykrywanie podmienionych tokenów to ELECTRA z 2020 r. Nowy jest tylko pomiar tych metod na tym teście w skali sekund i minut na laptopie. Najbardziej użyteczna obserwacja: ok. 90% wyniku naiwnego oficjalnego punktu odniesienia (59,6 z 66,4) daje zliczanie w niecałą minutę; pozostałe punkty kosztują nieporównanie więcej.
 
@@ -178,8 +180,9 @@ Przy dokładnie równym czasie treningu 588 s: punkt odniesienia 1,848; jedna wa
 
 ## Co dalej
 
-- Sprawdzić, dlaczego modele są systematycznie złe w zestawach trudnych (częstość samych słów czy częstość konstrukcji) — to wskaże, czy da się to naprawić w modelu.
-- Zaparkowane: pamięć posortowana (54–57), wagi jednobitowe (58), kolejność podpowiedzi (59–70; pakiet eskalacyjny czeka), faza worków bajtów (71), dyskryminator podmienionych słów (77–78).
+- Wybór nowego kierunku z bramką nowości. Kandydaci: priorytet uwagi wyliczony ze zliczeń (dla modelu oceniającego słowo w kontekście dwustronnym); robotyka w symulacji (ocena i dobór regulatorów przy małej liczbie prób); granica jakość–czas w kompresji strumieniowej.
+- Do Twojej decyzji: (1) pakiet `deploy/prior_order/` — sprawdzenie „pułapki gotowej podpowiedzi” na modelu o rząd wielkości większym; (2) czy pętla ma przeznaczać godziny laptopa na modele 10–30 M parametrów, żeby zmierzyć, kiedy pojawia się składnia (pomiar kontrolny, nie nowość).
+- Zaparkowane: pamięć posortowana (54–57), wagi jednobitowe (58), kolejność podpowiedzi (59–70), faza worków bajtów (71), arena gramatyczna w skali minut (72–80).
 
 ## Ograniczenia całości
 
@@ -190,4 +193,4 @@ Przy dokładnie równym czasie treningu 588 s: punkt odniesienia 1,848; jedna wa
 
 ## Gdzie co jest
 
-`findings.md` (wpisy iteracji; syntezy 1e–1r; literatura w 2.6–2.9), `results.tsv`, `DEAD_ENDS.md`, `IDEAS_QUEUE.md`, `PREREG.md`, `PROTOCOL.md` (cele v3 i v4), `logs/classic_baseline.json`, `logs/classic_sweep.json`, `logs/classic_zpaq.txt`, `src/`, `tests/` (84 szybkie + 2 wolne), `scripts/`.
+`findings.md` (wpisy iteracji; syntezy 1e–1t; literatura w 2.6–2.9), `results.tsv`, `DEAD_ENDS.md`, `IDEAS_QUEUE.md`, `PREREG.md`, `PROTOCOL.md` (cele v3 i v4), `logs/classic_baseline.json`, `logs/classic_sweep.json`, `logs/classic_zpaq.txt`, `src/`, `tests/` (86 szybkich + 2 wolne), `scripts/`.

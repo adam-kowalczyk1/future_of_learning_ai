@@ -2920,6 +2920,31 @@ Werdykt: ODRZUCONE  (Decyzja pętli: trzecie odrzucenie z rzędu → Pętla Zewn
 Następne pytanie: Pętla Zewnętrzna nr 18.
 ```
 
+```text
+Iteracja: 80 | Domena: LLM (cel v4; arena gramatyczna; ostatni krok w głąb) | Sprzęt: M1 Max, tylko CPU (126 s cała siatka), zero gradientu
+  (scripts/blimp_count2.py, src/data/ngram_count.py → logs/blimp_count2.json, logs/iter80.log)
+Oś przełomu & Mechanizm: jakość. Zliczanie rozszerzone o to, czego n-gram klasowy nie widzi: mieszanka modeli o 32 / 128 / 512 klasach
+  oraz cechy nielokalne w zdaniu (klasa pierwszego tokenu; zbiór klas występujących co najmniej 5 pozycji wcześniej) jako log-ilorazy
+  naiwnego Bayesa z wagami.
+Kotwica problemu & Odrzucone ukryte założenie: że zestawy trudne da się ruszyć tanimi statystykami spoza okna n-gramu.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość) [VERIFIED]: BLiMP makro %: część do wyboru / testowa / całość / zestawy trudne:
+  pojedyncze modele: 32 klasy 52,80 / 53,11 / 52,96 / 30,12;  128 klas 59,12 / 59,95 / 59,53 / 32,46;  512 klas 59,55 / 59,59 / 59,57 / 28,31
+  mieszanka wybrana (128 + 512 klas)              60,05 / 59,69 / 59,87 / 29,16
+  + klasa pierwszego tokenu (wybrane, waga 1,0)   60,15 / 59,60 / 59,87 / 28,47
+  + zbiór klas wcześniej w zdaniu, waga 0,03–0,3: część testowa 59,6 → 58,0; zestawy trudne 29,4 → 31,6
+  + zbiór klas, waga 1,0:                         54,19 / 54,22 / 54,20 / 35,98 (zestawy pozostałe spadają z 70,3 do 60,4)
+Artefakty Inżynieryjne & Testy (Full Dev): moduł zliczeń z testami (rozkład sumuje się do 1; cechy linii widzą tylko wcześniejsze
+  tokeny tej samej linii); 86 testów szybkich.
+Dowód / Literatura / Kod [etykiety]: prerejestracja af8c815 [VERIFIED]; bramka: CZĘŚCIOWO ZNANE [REPORTED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H80 (część testowa ≥ 61,6% i zestawy trudne ≥ 38% → potwierdzone; część testowa < 60,1% → odrzucone): 59,60% i 28,47% → ODRZUCONE.
+  Audyt: (1) zysk mieszanki na części do wyboru (+0,5 pkt) nie przenosi się na testową (+0,1) — szum wyboru; (2) cechy zbioru klas
+  podnoszą zestawy trudne tylko kosztem pozostałych (wymiana, nie zysk); (3) moje przewidywanie (60–61,5%) za wysokie;
+  (4) naiwny Bayes to najprostsza postać cech nielokalnych — model maksymalnej entropii z uczonymi wagami nie był sprawdzany.
+Werdykt: ODRZUCONE  (Decyzja pętli: CONCLUDE areny gramatycznej dla metod minutowych — zgodnie z Pętlą Zewnętrzną nr 18)
+Następne pytanie: BROADEN — wybór nowego kierunku z bramką nowości.
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
@@ -3274,6 +3299,27 @@ Nie CONCLUDE; eskalacja niepotrzebna.
 **Decyzja: ostatni krok DEEPEN wymierzony w zdiagnozowaną przyczynę, potem CONCLUDE areny dla metod „minutowych”.** Iteracja 80: zliczanie rozszerzone o to, czego n-gram nie widzi — mieszanka klas o kilku ziarnistościach (rzadsze klasy = gęstsze długie konteksty) oraz cechy nielokalne (klasa pierwszego słowa zdania, zbiór klas występujących wcześniej w zdaniu). Jeśli zestawy trudne się nie ruszą, zamykam arenę wnioskiem: w budżecie minut na laptopie granicą jest poziom modeli n-gramowych, a brakujące 6–12 punktów do oficjalnych punktów odniesienia kosztuje rzędy wielkości więcej obliczeń.
 
 **Czego nie twierdzę.** Nie pokazałem, że tania droga do zależności nielokalnych nie istnieje — pokazałem, że cztery konkretne próby (alfabet, czas, sygnał, punktowanie) jej nie dają.
+
+## 1t. Zamknięcie areny gramatycznej dla metod „minutowych” (Iteracje 72–80) — 2026-12-03 09:35
+
+**Wniosek `[VERIFIED lokalnie]`.** Po nauce z 10 mln słów (BabyLM 2026 Strict-Small) i ocenie na 59 875 parach BLiMP:
+
+| Metoda | Trafność | Koszt na laptopie |
+|---|---|---|
+| słowny n-gram | 55,9% | ok. 30 s CPU |
+| **n-gram na klasach dystrybucyjnych słów (bez sieci)** | **59,6%** | **ok. 45 s CPU** |
+| małe sieci (bajty z tablicami; ciąg klas) | 57,7–58,9% | 104 s |
+| te same sieci | 60,3–60,8% | 600 s |
+| dyskryminator podmienionych słów | 53,7% | 104 s |
+| oficjalne punkty odniesienia `[REPORTED]` | 66,4% (GPT-2, 124 M) / 71,7% (GPT-BERT, 31 M) | 10 epok, rzędy wielkości więcej obliczeń |
+
+- Do 10 minut granicę efektywności wyznacza zliczanie na klasach słów; sieć potrzebuje ok. 10 minut, żeby wyprzedzić je o 1 punkt.
+- 17 z 67 zestawów jest systematycznie poniżej 40% we wszystkich modelach opartych na częstości. Przyczyną nie jest częstość słów ani długość zdań (79), tylko częstość lokalnych konstrukcji. Nie ruszają ich: inny alfabet (74–75), czas ×6 (76), inny sygnał uczący (77–78), cechy nielokalne ze zliczeń (80).
+- W tej skali trafność gramatyczna sieci rośnie liniowo z kompresją przy krótkich budżetach (72) i nieco szybciej przy dłuższych (76).
+
+**Czego ten wniosek nie obejmuje.** Większych modeli i godzin treningu (tam literatura opisuje opóźnione, skokowe uogólnienie składniowe); modeli maskowanych; uczonych wag cech nielokalnych. Liczby oficjalnych punktów odniesienia pochodzą z kart modeli edycji 2025 i nie były przeze mnie odtwarzane.
+
+**Co zostaje jako pomysł na później (nie testowane):** priorytet uwagi wyliczony ze zliczeń (współwystępowanie klas na odległość) dla modelu oceniającego token w kontekście dwustronnym — celuje wprost w to, co według literatury zmienia się przy opóźnionym uogólnieniu (kilka głowic uwagi zaczyna patrzeć na właściwy kontekst).
 
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
