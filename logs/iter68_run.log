@@ -1,0 +1,18 @@
+WYNIK {"name": "l68_N_s0", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.1318, "profile": {"wall_s": 239.3, "peak_rss_gib": 0.52, "mps_
+WYNIK {"name": "l68_P0_s0", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.0466, "profile": {"wall_s": 318.5, "peak_rss_gib": 4.03, "mps
+WYNIK {"name": "l68_PA_s0", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.9719, "profile": {"wall_s": 310.1, "peak_rss_gib": 4.02, "mps
+SONDA {"name": "l68_probe_N_s0", "own_val_bpb": 2.1318, "probe_bpb": 2.1389, "probe_steps": 500}
+SONDA {"name": "l68_probe_P0_s0", "own_val_bpb": 2.0466, "probe_bpb": 3.7643, "probe_steps": 500}
+SONDA {"name": "l68_probe_PA_s0", "own_val_bpb": 1.9719, "probe_bpb": 2.9023, "probe_steps": 500}
+WYNIK {"name": "l68_N_s1", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.1104, "profile": {"wall_s": 256.5, "peak_rss_gib": 0.51, "mps_
+WYNIK {"name": "l68_P0_s1", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.0496, "profile": {"wall_s": 301.3, "peak_rss_gib": 4.02, "mps
+WYNIK {"name": "l68_PA_s1", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.967, "profile": {"wall_s": 323.2, "peak_rss_gib": 4.03, "mps_
+SONDA {"name": "l68_probe_N_s1", "own_val_bpb": 2.1104, "probe_bpb": 2.1218, "probe_steps": 500}
+SONDA {"name": "l68_probe_P0_s1", "own_val_bpb": 2.0496, "probe_bpb": 3.7783, "probe_steps": 500}
+SONDA {"name": "l68_probe_PA_s1", "own_val_bpb": 1.967, "probe_bpb": 2.8881, "probe_steps": 500}
+WYNIK {"name": "l68_N_s2", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.1059, "profile": {"wall_s": 226.3, "peak_rss_gib": 0.51, "mps_
+WYNIK {"name": "l68_P0_s2", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.0492, "profile": {"wall_s": 325.9, "peak_rss_gib": 4.03, "mps
+WYNIK {"name": "l68_PA_s2", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.9633, "profile": {"wall_s": 334.3, "peak_rss_gib": 4.03, "mps
+SONDA {"name": "l68_probe_N_s2", "own_val_bpb": 2.1059, "probe_bpb": 2.1177, "probe_steps": 500}
+SONDA {"name": "l68_probe_P0_s2", "own_val_bpb": 2.0492, "probe_bpb": 3.786, "probe_steps": 500}
+SONDA {"name": "l68_probe_PA_s2", "own_val_bpb": 1.9633, "probe_bpb": 2.8442, "probe_steps": 500}

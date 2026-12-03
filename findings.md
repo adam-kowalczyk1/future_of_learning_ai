@@ -2484,6 +2484,64 @@ Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP)
 Następne pytanie: trwałość przy d = 240 (Iteracja 65, kończy się liczyć), potem synteza.
 ```
 
+```text
+Iteracja: 65 | Domena: LLM / dynamika uczenia (cel v4, tor A) | Sprzęt: M1 Max MPS; równa liczba kroków (dwa zadania naraz na GPU — bez wpływu na wynik)
+  (scripts/run_iter65.sh → logs/i65_*)
+Oś przełomu & Mechanizm: czwarty róg tabeli skalowania pułapki — większy model (4 warstwy, d = 240) i dłuższy trening (6000 kroków) naraz.
+Kotwica problemu & Odrzucone ukryte założenie: że przy większym modelu dłuższy trening zniweluje różnicę.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, metryka okien 128, AdamW, wsad 64, lr z domkniętych siatek Iteracji 64 [VERIFIED]:
+                                              po 2000 krokach   po 4000   po 6000 (seedy 0/1/2)          średnia   sam pień
+      P0: priorytet od kroku 0 (lr 0,002)     2,0416            1,9837    1,9536 / 1,9510 / 1,9581        1,9542    7,02–7,17
+      PA: włączany w krokach 600–1000 (lr 0,004)   1,8864       1,7782    1,7342 / 1,7368 / 1,7353        1,7354    4,27–4,38
+      różnica P0 − PA                         0,155             0,206     —                               0,219
+  Tabela skalowania (różnica P0 − PA na końcu treningu, po 3 seedy, pełna separacja wszędzie):
+                    2000 kroków              6000 kroków
+      d = 96        0,081 (2,048 / 1,967)    0,140 (1,993 / 1,853)
+      d = 240       0,177 (2,035 / 1,859)    0,219 (1,954 / 1,735)
+  Czas biegu 20–25 min (dwa zadania naraz na GPU).
+Artefakty Inżynieryjne & Testy (Full Dev): bez zmian w kodzie; 74 testy szybkie.
+Dowód / Literatura / Kod [etykiety]: prerejestracja 8f12018 [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H65 (P0 − PA ≥ 0,147 z pełną separacją; odrzucenie przy < 0,09): 0,219; najgorszy seed PA 1,7368 < najlepszy seed P0 1,9510 → TAK,
+  zgodnie z przewidywaniem (≥ 0,18).
+  Audyt: (1) lr strojone przy 2000 krokach, nie przy 6000; (2) przyrost różnicy zwalnia (0,155 → 0,206 → 0,219 w tych biegach) —
+  nie wiem, czy dalej rośnie, czy się wysyca; (3) jeden korpus, okna 128; (4) bieg z oknem 1800–3000 (informacyjny) dopisany osobno.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP)
+  We wszystkich czterech rogach tabeli (model × długość treningu) priorytet podany od kroku 0 przegrywa z podanym później,
+  a różnica rośnie w obu kierunkach: z rozmiarem modelu i z długością treningu.
+Następne pytanie: mechanizm (Iteracja 68).
+```
+
+```text
+Iteracja: 68 | Domena: LLM / dynamika uczenia (cel v4, tor A) | Sprzęt: M1 Max MPS; równa liczba kroków
+  (--probe_steps w scripts/lm.py; scripts/run_iter68.sh → logs/l68_*; modele w data/ckpt68/)
+Oś przełomu & Mechanizm: bezpośredni pomiar tego, co dotąd było interpretacją — ile informacji o następnym bajcie jest liniowo
+  dostępne w stanach pnia. Cały wytrenowany model zamrożony; nowa głowica liniowa uczona od zera przez 500 kroków BEZ priorytetu.
+Kotwica problemu & Odrzucone ukryte założenie: że wynik „samego pnia” (ok. 8 bpb z własną głowicą) dowodzi braku cech —
+  dowodzi tylko, że głowica nauczyła się reszty; informacja mogła być w stanach.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, metryka okien 128, 4 warstwy d = 96, 2000 kroków, 3 seedy [VERIFIED]:
+                                              wynik modelu (seedy)        średnia   sonda na pniu (seedy)       średnia
+      N: sama sieć, bez priorytetu            2,1318 / 2,1104 / 2,1059    2,1160    2,1389 / 2,1218 / 2,1177    2,1261
+      PA: priorytet włączany w krokach 600–1000   1,9719 / 1,9670 / 1,9633   1,9674  2,9023 / 2,8881 / 2,8442    2,8782
+      P0: priorytet od kroku 0                2,0466 / 2,0496 / 2,0492    2,0485    3,7643 / 3,7783 / 3,7860    3,7762
+  Sonda dla samej sieci odtwarza jej własny wynik (2,126 wobec 2,116) — pomiar jest wiarygodny.
+  Różnica sonda(P0) − sonda(PA) = 0,898; sonda(PA) − sonda(N) = 0,752.
+Artefakty Inżynieryjne & Testy (Full Dev): tryb sondy (--load + --probe_steps): zamrożenie, nowa głowica, ocena bez priorytetu;
+  74 testy szybkie.
+Dowód / Literatura / Kod [etykiety]: prerejestracja 70bcb86 [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H68 (sonda(P0) − sonda(PA) ≥ 0,30 z pełną separacją; odrzucenie przy |różnicy| < 0,10): 0,898; separacja pełna → TAK.
+  Przewidywanie co do kierunku trafne; co do wielkości sondy PA nie (spodziewałem się ok. 2,3, wyszło 2,88).
+  Audyt: (1) sonda liniowa z ostatniej warstwy — informacja nieliniowa lub w niższych warstwach nie jest mierzona;
+  (2) 500 kroków sondy dla wszystkich; (3) pień PA też traci dużo informacji względem samej sieci (2,88 wobec 2,13): po włączeniu
+  priorytetu przestawia się na resztę — różnica między PA i P0 jest ilościowa, nie „ma cechy / nie ma cech”.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP)
+  Pień uczony z podpowiedzią od pierwszego kroku niesie o 0,9 bpb mniej liniowo dostępnej informacji o następnym bajcie niż pień,
+  który dostał ją później (3,78 wobec 2,88; sama sieć 2,13). Interpretacja „cechy nie powstają” ma teraz bezpośredni pomiar,
+  z poprawką: także pień wariantu opóźnionego oddaje część informacji, tylko dużo mniej.
+Następne pytanie: synteza (Pętla Zewnętrzna nr 15).
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
@@ -2740,6 +2798,33 @@ Nie CONCLUDE; eskalacja niepotrzebna.
 - Lokalnie dalej: (1) przegląd literatury jak wyżej; (2) czy pułapka dotyczy też uczonych tablic na wyjściu; (3) okno włączenia; (4) trwałość przy d = 240.
 
 **Czego nie twierdzę.** Efekt zmierzony na jednym korpusie bajtowym, modelach do 3 M parametrów i oknach 128 bajtów. Nie wiem, czy utrzymuje się przy modelach, na których priorytety n-gramowe są faktycznie używane.
+
+## 1p. Pętla Zewnętrzna nr 15 (po Iteracjach 65–68; cel v4) — 2026-12-03 02:50
+
+**Co doszło**
+
+| Iteracja | Wynik | Werdykt |
+|---|---|---|
+| 65 | większy model i dłuższy trening naraz: różnica 0,219 (rośnie: 0,155 → 0,206 → 0,219) | POTWIERDZONE |
+| 66 | pułapka nie zależy od postaci statystyk (sam rząd 2: 0,266; ograniczone weto: 0,080) | POTWIERDZONE |
+| 67 | stała waga priorytetu jej nie usuwa, tylko pogłębia (0,153) | POTWIERDZONE |
+| 68 | sonda: pień „od początku” niesie 3,78 bpb informacji, „później” 2,88, sama sieć 2,13 | POTWIERDZONE |
+
+**Stan wyniku „pułapka gotowej podpowiedzi” `[VERIFIED lokalnie]`.**
+- Zjawisko: poprawny priorytet zliczeń n-gramów dodany do wyjścia modelu językowego od pierwszego kroku daje trwale gorszy model niż ten sam priorytet włączony po kilkuset krokach samodzielnej nauki.
+- Skalowanie (różnica w bpb): d = 96 → 0,081 (2000 kroków), 0,140 (6000); d = 240 → 0,177 (2000), 0,219 (6000).
+- Odporność: kolejność, nie przerwa (59); tempo uczenia strojone z obu stron (59, 64); miękki start nie pomaga (63); postać statystyk (66); stała albo uczona waga (67).
+- Granice: nie dotyczy pamięci podawanej na wejściu (60) ani podpowiedzi w sterowaniu (61).
+- Mechanizm: bezpośredni pomiar sondą (68).
+- Otwarte: rozbieżność z opublikowanymi pracami, które raportują korzyść z priorytetu od początku (NGRAMRES, Cold Fusion) — niewyjaśniona lokalnie; zostają skala, tokeny i jakość wygładzania.
+
+**Wzorzec `[INFERRED]`.** Lokalna charakterystyka się wysyca: dziewięć iteracji (59–68) dało spójny obraz i każda następna lokalna odmiana (okno włączenia, kolejny wariant statystyk) zmieni go niewiele. To, co zostało, wymaga albo większej skali (decyzja użytkownika; pakiet gotowy), albo odtworzenia warunków literatury (tokeny, model Knesera–Neya), czego ten kod nie ma.
+
+**Operator: Problem Reformulation — od „czy zjawisko istnieje” do „co z niego wynika dla celu pętli”.** Cel pętli to tańszy trening od zera. Z wyniku wynikają dwie rzeczy do sprawdzenia tanio: (1) przepis — priorytet zliczeń włączany późno jako darmowy (bez uczonych tablic i bez ruchu pamięci optymalizatora) zamiennik uczonych tablic n-gramów: ile brakuje do tablic uczonych przy równym CZASIE, nie tylko przy równych krokach; (2) uogólnienie — czy to samo dotyczy innych gotowych podpowiedzi na wyjściu (czytnik posortowanej pamięci dodany do logitów).
+
+**Decyzja: tor A domknąć dwiema iteracjami (przepis przy równym czasie; czytnik na wyjściu), potem BROADEN — nowe poszukiwanie hipotez.** Eskalacja czeka na decyzję użytkownika.
+
+**Czego nie twierdzę.** To nadal jeden korpus bajtowy, modele do 3 M parametrów, okna 128 bajtów. Wynik jest solidnie zmierzony lokalnie i sprzeczny z kierunkiem raportowanym w literaturze dla dużych modeli — nie wiem, która strona ma rację w skali.
 
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 

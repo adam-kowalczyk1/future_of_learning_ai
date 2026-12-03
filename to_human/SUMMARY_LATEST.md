@@ -1,54 +1,46 @@
-# Podsumowanie dla człowieka — stan na 2026-12-03 00:15
+# Podsumowanie dla człowieka — stan na 2026-12-03 02:55
 
-**W 30 sekund:** o 15:10 kurs został zmieniony na szukanie rzeczy, których nikt jeszcze nie zrobił. Od tego czasu: (1) mój kolejny pomysł okazał się opublikowany (COUNT, X 2026); (2) klasyczny kompresor PPMd okazał się dokładniejszy i wielokrotnie szybszy od wszystkich moich modeli językowych z ostatnich 50 iteracji; (3) pierwsza nowa hipoteza („uczenie przez sortowanie”) dała remis z dotychczasowym przepisem; (4) jej rozwinięcie — pamięć, która rośnie w trakcie czytania, bez żadnego kroku uczenia — bije strojony PPMd (1,476 wobec 1,562), ale przegrywa z mocniejszym kompresorem zpaq (1,437). To solidny wynik, nie przełom: podobne rzeczy kompresory z mieszaniem kontekstów robią od lat. Wyniki robotyki (symulacja) bez zmian.
+**W 30 sekund:** od 15:10 (2 grudnia) pętla szuka rzeczy nowych i każdą hipotezę najpierw sprawdza w literaturze. Po piętnastu iteracjach pod tym kursem nie ma niczego na miarę „przełomu”. Jest jeden wynik solidnie zmierzony i rosnący ze skalą, którą umiem tu sprawdzić — „pułapka gotowej podpowiedzi” — oraz jeden wcześniejszy, przyrostowy (pamięć rosnąca w trakcie czytania). Pułapka stoi w sprzeczności z kierunkiem raportowanym w literaturze dla dużych modeli; nie wiem, która strona ma rację w skali. Pakiet do sprawdzenia tego poza laptopem czeka na Twoją decyzję.
 
-## Najnowszy wynik: uczenie w trakcie czytania (Iteracja 55, potwierdzona)
+## Główny wynik: gotowa podpowiedź od pierwszego kroku to pułapka (Iteracje 59–68)
 
-Zasady wyrównane z kompresorami: model przewiduje każdy bajt, znając cały wcześniejszy tekst, i dopisuje przeczytany tekst do posortowanej pamięci. To inna metryka niż okna 128 bajtów z wcześniejszych iteracji — liczb nie wolno mieszać.
+Sieć dostaje na wyjściu poprawne statystyki zliczeń n-gramów. Jeśli ma je od pierwszego kroku, kończy trwale gorsza niż wtedy, gdy dostaje je po kilkuset krokach samodzielnej nauki. Wszystkie porównania przy równej liczbie kroków, po 3 seedy, seedy rozdzielone.
 
-| Metoda (enwik8, ostatnie 5%) | Bity na bajt | Czas | Sprzęt |
-|---|---|---|---|
-| zpaq, metoda najmocniejsza | 1,437 | 274 s | 1 rdzeń CPU |
-| **Jedna warstwa + tablice + pamięć rosnąca** | **1,476** | 104 s treningu + 8 s sortowania | GPU + CPU |
-| Sam czytnik pamięci, bez tablic (0,35 MB uczonych parametrów) | 1,511 | jak wyżej | GPU + CPU |
-| zpaq, metoda pośrednia | 1,539 | 93 s | 1 rdzeń CPU |
-| PPMd po strojeniu | 1,562 | ok. 26 s | 1 rdzeń CPU |
-| Ten sam model z pamięcią zamrożoną po treningu | 1,625 | — | — |
+**Skalowanie** (bity na bajt; „od początku / później”, w nawiasie różnica):
 
-- **Samo dopisywanie przeczytanego tekstu do pamięci daje 0,15 bita/bajt** — bez gradientu, bez zmiany wag.
-- **Audyt przeszedł:** w ocenie ścisłej cechy modelu są identyczne jak po ucięciu całej przyszłości; kontrola z podmienionymi sąsiadami daje 1,79; PPMd nie dał się poprawić strojeniem.
-- **Położenie względem klasyki:** przy zbliżonym czasie (ok. 100 s) model jest lepszy od zpaq w metodzie pośredniej o 0,064; wśród zmierzonych punktów leży na granicy jakość–czas.
-- **Czego ten wynik nie znaczy:** model nie bije najlepszej klasyki (zpaq w najmocniejszej metodzie jest lepszy o 0,04), a przy czasie PPMd (ok. 26 s) przegrywa (po 15 s treningu: 1,66). Sprzęt jest różny, więc czasy nie są wprost porównywalne; innych kompresorów (paq8, cmix) nie mierzyłem.
-
-## Dwa testy granic tej metody (Iteracje 56 i 57)
-
-| Pytanie | Wynik | Werdykt |
+| Model | 2000 kroków | 6000 kroków |
 |---|---|---|
-| Czy model wytrenowany na Wikipedii działa na kodzie po samym posortowaniu kodu (pamięć rośnie w trakcie czytania, zero uczenia)? | 1,542 wobec 1,254 dla PPMd na kodzie; trenowany na kodzie przez 104 s: 1,272 | ODRZUCONE |
-| Czy druga pamięć, posortowana po klasach bajtów zamiast po bajtach, daje uogólnienie? | zysk 0,004 (klasy wyliczone zliczaniem), 0,010 (klasy ręczne, jeden seed), −0,005 (klasy losowe) | NIEROZSTRZYGNIĘTE |
+| mały (d = 96) | 2,048 / 1,967 (0,081) | 1,993 / 1,853 (0,140) |
+| 5× większy (d = 240) | 2,035 / 1,859 (0,177) | 1,954 / 1,735 (0,219) |
 
-- **Przeniesienie:** bez treningu na nowym korpusie model traci 0,27. Na kodzie sama pamięć rosnąca w trakcie czytania daje aż 0,46.
-- **Klasy:** efekt jest prawdziwy (klasy losowe szkodzą, wyliczone pomagają), ale mały — 0,3–0,7% — i kosztuje 45% dłuższy krok. Pierwszy przebieg tego testu unieważniłem: moja diagnostyka zajęła 27 GiB pamięci karty i spowolniła kolejne biegi.
-- **Decyzja:** linia „pamięć posortowana” jest zaparkowana. Dała jeden potwierdzony wynik (Iteracja 55) i jasne granice; dalsze zyski to inżynieria kompresji, a nie rzeczy nowe.
+Różnica rośnie z rozmiarem modelu i z długością treningu. Model „od początku” bywa gorszy nawet od sieci, która statystyk w ogóle nie dostała (przy d = 240 po 2000 kroków: 2,035 wobec 1,902).
 
-## Najnowsze (Iteracje 59–63): gotowa podpowiedź od pierwszego kroku to pułapka
+**Co sprawdziłem, żeby to obalić:**
 
-Najmocniejszy wynik wieczoru, w kontrolowanych porównaniach przy równej liczbie kroków. Sieć dostaje na wyjściu gotowe, poprawne statystyki zliczeń n-gramów — pytanie, KIEDY.
+| Próba | Wynik |
+|---|---|
+| Czy liczy się kolejność, czy sama przerwa od podpowiedzi? (59) | Kolejność: losowe wyłączanie 2,087 i odwrotna kolejność 2,060 są gorsze nawet od „od początku” |
+| Czy to kwestia tempa uczenia? (59, 64) | Nie: siatki domknięte z obu stron |
+| Czy wystarczy, żeby model sam włączał podpowiedź? (63) | Nie: włącza ją w 250–500 kroków i wpada w to samo (2,051) |
+| Czy to artefakt moich statystyk (kolizje, ostre „weto”)? (66) | Nie: przy samym rzędzie 2 różnica 0,266, przy ograniczonym wecie 0,080 |
+| Czy to dlatego, że model sam stroi wagę podpowiedzi? (67) | Nie: przy stałej wadze różnica 0,153 |
+| Czy pień naprawdę niesie mniej informacji? (68, sonda) | Tak: 3,78 bita/bajt wobec 2,88 („później”) i 2,13 (sama sieć) |
 
-| Kiedy sieć dostaje statystyki (3 seedy) | Po 2000 kroków | Po 4000 | Po 6000 |
-|---|---|---|---|
-| Od pierwszego kroku | 2,051 | 2,010 | 1,993 |
-| Po okresie samodzielnej nauki (kroki 600–1000) | 1,983 | 1,887 | 1,853 |
-| Różnica | 0,068 | 0,122 | 0,140 |
+**Granice:** nie dotyczy pamięci podawanej na wejściu (Iteracja 60) ani podpowiedzi w sterowaniu ramieniem robota (Iteracja 61, symulacja). To własność podpowiedzi statystycznej na wyjściu modelu językowego, nie ogólna zasada uczenia.
 
-- **Efekt rośnie też z rozmiarem modelu** (Iteracja 64): przy modelu 5× większym różnica po 2000 kroków to 0,177 (2,035 wobec 1,859) zamiast 0,081, a wariant „od początku” jest o 0,13 gorszy od sieci bez żadnych statystyk.
-- **Efekt jest trwały i rośnie z długością treningu** (Iteracja 62). Model uczony od początku z podpowiedzią nie jest wolniejszy, tylko utyka: po 49 M tokenów jest gorszy nawet od sieci, która statystyk w ogóle nie dostała.
-- **Liczy się kolejność** (Iteracja 59): losowe wyłączanie podpowiedzi (2,087) i odwrotna kolejność (2,060) nie pomagają.
-- **Miękki start nie wystarcza** (Iteracja 63): gdy model sam decyduje, kiedy włączyć podpowiedź, włącza ją w pierwszych 250–500 krokach, bo to od razu obniża stratę — i ląduje w tej samej pułapce (2,051).
-- **Granice:** dla pamięci podawanej na wejściu opóźnienie nie pomaga (Iteracja 60: 1,489 wobec 1,483), a w sterowaniu ramieniem robota kolejność nie ma znaczenia (Iteracja 61, symulacja: 0,1163 wobec 0,1164). To nie jest ogólna zasada uczenia, tylko własność podpowiedzi statystycznej na wyjściu modelu językowego.
-- **Czego to nie znaczy:** to nie rekord jakości (tablice uczone gradientem nadal są lepsze) i nie jest sprawdzone poza jednym małym modelem i jednym korpusem. Zgadza się ze starą praktyką „najpierw wytrenuj sieć, potem dołącz statystyki”; nowe jest to, że wspólny trening od zera szkodzi trwale i coraz bardziej.
+**Czego to nie znaczy i co jest otwarte:**
+- To nie rekord jakości: tablice uczone gradientem nadal są lepsze od podpowiedzi włączanej później.
+- Opublikowane prace (NGRAMRES 2022, Cold Fusion 2018) raportują korzyść z podpowiedzi od początku — odwrotnie. Trzy lokalne próby wyjaśnienia rozbieżności zawiodły; zostają skala, tokeny zamiast bajtów i lepsze wygładzanie statystyk. Znam te prace ze streszczeń, nie z pełnych tekstów.
+- Jeden korpus bajtowy, modele do 3 M parametrów, okna 128 bajtów.
 
-Synteza po siedmiu iteracjach pod nowym kursem (Pętla Zewnętrzna nr 13): dwie potwierdzone, trzy nierozstrzygnięte, dwie odrzucone; niczego na miarę „przełomu”. Ta skala dobrze rozstrzyga pytania o dynamikę uczenia przy równej liczbie kroków i hybrydy z pamięcią; źle — mechanizmy czysto neuronowe.
+**Do Twojej decyzji:** pakiet do sprawdzenia na modelu o rząd wielkości większym — `deploy/prior_order/` (szacunek 5–9 GPU-godzin, ok. 10–20 USD, niezmierzone; ścieżka CUDA nieuruchamiana). Opis i zastrzeżenia w `to_human/SCALING_ESCALATION.md`. Sam niczego poza laptopem nie uruchamiam.
+
+## Bilans kursu „szukać rzeczy nowych” (Iteracje 54–68)
+
+- Potwierdzone: pamięć rosnąca w trakcie czytania (55) i pułapka gotowej podpowiedzi (59, 62, 64–68).
+- Nierozstrzygnięte: 54, 57, 58. Odrzucone: 56, 60, 61, 63.
+- Sześć pomysłów odpadło przed testem (trzy opublikowane, jeden nie na temat, dwa rozumowaniem).
+- Trzy iteracje wymagały powtórki z powodu moich błędów pomiarowych — wszystkie wykryte przed werdyktem.
 
 ## Iteracja 59 — szczegóły kontroli kolejności
 
@@ -142,9 +134,8 @@ Przy dokładnie równym czasie treningu 588 s: punkt odniesienia 1,848; jedna wa
 
 ## Co dalej
 
-- **Do Twojej decyzji:** pakiet do sprawdzenia pułapki podpowiedzi na modelu o rząd wielkości większym jest gotowy w `deploy/prior_order/` (szacunek: 5–9 GPU-godzin, ok. 10–20 USD, niezmierzone). Opis w `to_human/SCALING_ESCALATION.md`. Sam niczego poza laptopem nie uruchamiam.
-- Tor „dynamika uczenia” lokalnie: przegląd literatury wokół tego wyniku, okno włączenia, uczone tablice na wyjściu.
-- Tor robotyczny (symulacja): dłuższy budżet Iteracji 61 w toku; kolejne hipotezy po sprawdzeniu nowości.
+- Domknięcie toru „dynamika uczenia” dwiema iteracjami: przepis z podpowiedzią włączaną późno wobec tablic uczonych przy równym czasie; to samo zjawisko dla innej gotowej podpowiedzi na wyjściu (posortowana pamięć).
+- Potem nowe poszukiwanie hipotez (baza nietypowych hipotez, robotyka w symulacji).
 - Zaparkowane: pamięć posortowana (Iteracje 54–57), wagi jednobitowe bez ukrytej kopii (58).
 
 ## Ograniczenia całości
@@ -155,4 +146,4 @@ Przy dokładnie równym czasie treningu 588 s: punkt odniesienia 1,848; jedna wa
 
 ## Gdzie co jest
 
-`findings.md` (wpisy iteracji; syntezy 1e–1l; literatura w 2.6), `results.tsv`, `DEAD_ENDS.md`, `IDEAS_QUEUE.md`, `PREREG.md`, `PROTOCOL.md` (cele v3 i v4), `logs/classic_baseline.json`, `logs/classic_sweep.json`, `logs/classic_zpaq.txt`, `src/`, `tests/` (73 szybkie + 2 wolne), `scripts/`.
+`findings.md` (wpisy iteracji; syntezy 1e–1l; literatura w 2.6), `results.tsv`, `DEAD_ENDS.md`, `IDEAS_QUEUE.md`, `PREREG.md`, `PROTOCOL.md` (cele v3 i v4), `logs/classic_baseline.json`, `logs/classic_sweep.json`, `logs/classic_zpaq.txt`, `src/`, `tests/` (74 szybkie + 2 wolne), `scripts/`.
