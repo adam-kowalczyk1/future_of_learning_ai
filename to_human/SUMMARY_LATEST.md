@@ -1,4 +1,6 @@
-# Podsumowanie dla człowieka — stan na 2026-12-03 13:05
+# Podsumowanie dla człowieka — stan na 2026-12-03 10:50
+
+*Uwaga o godzinach: w zapiskach z 3 grudnia od ok. 08:00 godziny w nagłówkach szacowałem zamiast odczytywać z zegara i odjechały do przodu nawet o 3 godziny. Kolejność i treść są poprawne; wiarygodne czasy są w historii commitów.*
 
 **W 30 sekund:** od 15:10 (2 grudnia) pętla szuka rzeczy nowych i każdą hipotezę najpierw sprawdza w literaturze; nadal nie ma niczego na miarę „przełomu”. Najnowszy potwierdzony wynik pochodzi z robotyki w symulacji (Iteracje 81–86): stałe rusztowanie z regulatora PD wokół uczonej polityki przyspiesza naukę na początku, ale nie poprawia jakości końcowej, a poza zakresem fizyki z treningu zostawia politykę gorszą o 6–9% (cztery niezależne pomiary po 12 seedów). Arena gramatyczna (72–80) jest zamknięta dla metod liczonych w minutach: wszystko kończy przy 58–61%. Pakiet do sprawdzenia „pułapki gotowej podpowiedzi” poza laptopem nadal czeka na Twoją decyzję.
 

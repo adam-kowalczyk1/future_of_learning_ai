@@ -1665,3 +1665,5 @@ Po wyniku na seedzie 0: seedy 1 i 2 (po ok. 10,5 h) tylko, jeśli różnica wypa
 Moje przewidywanie zapisane z góry: P0 − PA ≥ 0,05 z prawdopodobieństwem 65% (≥ 0,15: 45%); < 0,015: 15%.
 
 Znane ograniczenia przed startem: jeden seed; lr nie strojone w tej skali (0,001 / 0,002 — przeniesione z proporcji przy d = 240; przy małej różnicy wynik będzie nieinterpretowalny); okno włączenia 30–50% (w Iteracjach 59–65 było 10–17%; w 65 późniejsze okno dawało wynik lepszy); bieg trwa ok. 10,5 h i nie ma wznawiania — przerwane ramię trzeba liczyć od nowa; nadal bajty, jeden korpus, okna 128.
+
+> Uwaga o znacznikach czasu (2026-12-03 10:50, zegar systemowy): godziny w nagłówkach prerejestracji z 3 grudnia od Iteracji 77 były szacowane i są zawyżone nawet o 3 godziny (Iteracja 88 zarejestrowana o 10:45, nie o 13:55). Dowodem kolejności „kryteria przed pomiarem” są commity `research(protocol)` z czasami z repozytorium.
