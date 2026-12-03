@@ -3120,6 +3120,36 @@ Werdykt: ODRZUCONE  (Decyzja pętli: DISCARD hipotezy o krzywej wymiany; sprawdz
 Następne pytanie: czy strata odporności rusztowania PD (Iteracje 83–84, 600 kroków) utrzymuje się przy 2400 krokach (Iteracja 86).
 ```
 
+```text
+Iteracja: 86 | Domena: Robotyka (WYŁĄCZNIE symulacja; cel v4; trwałość wyniku 83) | Sprzęt: M1 Max, CPU, 18 nowych biegów po 2400 kroków
+  (scripts/run_iter86.sh, arm_long_analyze.py → logs/r86*, logs/r85long_* (te same biegi samej sieci dla seedów 60–65), logs/arm_long.json)
+Oś przełomu & Mechanizm: jakość / odporność w funkcji długości treningu. A = sama sieć, B = PD (4,0; 0,2) + sieć; po 12 seedów (60–71).
+Kotwica problemu & Odrzucone ukryte założenie: że strata odporności rusztowania PD to własność krótkiego budżetu (600 kroków).
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość) [VERIFIED]: koszt J, średnie z 12 seedów (sieć / PD + sieć; różnica; p):
+  kroki   w zakresie treningowym               poza zakresem fizyki                   komórka opóźnienie 8 × tarcie × 0,45    ramię „serwo”
+  150     0,1258 / 0,1143                      0,1984 / 0,1988
+  300     0,1170 / 0,1124                      0,1846 / 0,1970
+  600     0,1126 / 0,1105  (−1,90%; < 0,001)   0,1877 / 0,2047  (+9,05%; 0,0001)      0,3832 / 0,4452  (+16,2%; < 0,001)      0,1165 / 0,1170 (+0,5%; 0,41)
+  1200    0,1104 / 0,1094  (−0,95%; < 0,001)   0,1907 / 0,2043  (+7,13%; 0,002)       0,3957 / 0,4417  (+11,6%; < 0,001)      0,1151 / 0,1166 (+1,3%; 0,07)
+  2400    0,1089 / 0,1092  (+0,25%; 0,41)      0,1846 / 0,1951  (+5,72%; 0,034)       0,3816 / 0,4142  (+8,5%; 0,016)         0,1113 / 0,1148 (+3,2%; < 0,001)
+  90. percentyl poza zakresem przy 2400 krokach: +6,13% (p = 0,089).
+Artefakty Inżynieryjne & Testy (Full Dev): analiza w trzech punktach treningu z testem permutacyjnym; 87 testów szybkich.
+Dowód / Literatura / Kod [etykiety]: prerejestracja 8238b9e [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H86 (przy 2400 krokach PD + sieć gorsze poza zakresem o ≥ 4% i p < 0,05 → strata trwała): +5,72%, p = 0,034 → POTWIERDZONE.
+  Przy 600 krokach na tych seedach: +9,05% (p = 0,0001) — trzecia niezależna powtórka wyniku 83.
+  Audyt: (1) strata maleje z treningiem (9,1% → 7,1% → 5,7%), a p przy 2400 krokach jest blisko progu — nie wiem, czy przy jeszcze
+  dłuższym treningu nie zniknie; (2) przewaga rusztowania w zakresie znika całkowicie (−1,9% → +0,25%), a na ramieniu „serwo” sama
+  sieć jest po 2400 krokach lepsza o 3,2% — przy długim treningu rusztowanie nie daje już nic poza mniejszym rozrzutem na początku;
+  (3) moje przewidywanie (odrzucenie 45%, potwierdzenie 20%) nietrafne; (4) seedy 60–65 samej sieci były oglądane przed prerejestracją
+  (Iteracja 85), biegi B i seedy 66–71 nie; (5) jedno ramię, jeden symulator, trening gradientem przez symulator.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP)
+  Stałe rusztowanie PD wokół uczonej polityki kupuje szybkość nauki na początku (po 150 krokach koszt w zakresie 0,114 wobec 0,126),
+  ale nie jakość końcową: po 2400 krokach w zakresie jest remis, a poza zakresem fizyki rusztowanie pozostaje gorsze o ok. 6%
+  (w kombinacji długie opóźnienie × małe tarcie o 8,5%).
+Następne pytanie: czy rusztowanie włączane dopiero po samodzielnej nauce sieci unika tej straty przy długim treningu (kolejność; Iteracja 87).
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

@@ -1,24 +1,24 @@
-# Podsumowanie dla człowieka — stan na 2026-12-03 11:30
+# Podsumowanie dla człowieka — stan na 2026-12-03 13:05
 
-**W 30 sekund:** od 15:10 (2 grudnia) pętla szuka rzeczy nowych i każdą hipotezę najpierw sprawdza w literaturze; nadal nie ma niczego na miarę „przełomu”. Najnowszy potwierdzony wynik pochodzi z robotyki w symulacji (Iteracje 81–84): uczona polityka z rusztowaniem z regulatora PD jest poza zakresem fizyki z treningu o 6–7% gorsza od samej sieci (dwa niezależne pomiary po 12 seedów, p = 0,026 i 0,020), choć w zakresie treningowym jest o 2,5% lepsza; strata powstaje tylko tam, gdzie długie opóźnienie sterowania spotyka małe tarcie. Arena gramatyczna (72–80) jest zamknięta dla metod liczonych w minutach: wszystko kończy przy 58–61%. Pakiet do sprawdzenia „pułapki gotowej podpowiedzi” poza laptopem nadal czeka na Twoją decyzję.
+**W 30 sekund:** od 15:10 (2 grudnia) pętla szuka rzeczy nowych i każdą hipotezę najpierw sprawdza w literaturze; nadal nie ma niczego na miarę „przełomu”. Najnowszy potwierdzony wynik pochodzi z robotyki w symulacji (Iteracje 81–86): stałe rusztowanie z regulatora PD wokół uczonej polityki przyspiesza naukę na początku, ale nie poprawia jakości końcowej, a poza zakresem fizyki z treningu zostawia politykę gorszą o 6–9% (cztery niezależne pomiary po 12 seedów). Arena gramatyczna (72–80) jest zamknięta dla metod liczonych w minutach: wszystko kończy przy 58–61%. Pakiet do sprawdzenia „pułapki gotowej podpowiedzi” poza laptopem nadal czeka na Twoją decyzję.
 
-## Robotyka w symulacji: rusztowanie PD pomaga w zakresie treningowym i szkodzi poza nim (Iteracje 81–84)
+## Robotyka w symulacji: rusztowanie PD przyspiesza naukę, ale kosztuje odporność (Iteracje 81–86)
 
-Ramię o dwóch stawach sterowane momentem, wyłącznie symulacja. Polityka uczona 600 kroków przez różniczkowalny symulator z losowaną fizyką. Porównanie: sama sieć wobec tej samej sieci dodanej do dostrojonego regulatora PD. Koszt: niżej = lepiej.
+Ramię o dwóch stawach sterowane momentem, wyłącznie symulacja. Polityka uczona przez różniczkowalny symulator z losowaną fizyką. Porównanie: sama sieć wobec tej samej sieci dodanej do dostrojonego regulatora PD; po 12 seedów. Koszt: niżej = lepiej.
 
-| Gdzie mierzone | Sama sieć | PD + sieć | Różnica (Iteracja 83; powtórka w 84) |
+| Kroki treningu | W zakresie treningowym (sieć / PD + sieć) | Poza zakresem fizyki (sieć / PD + sieć) | Różnica poza zakresem |
 |---|---|---|---|
-| Poza zakresem fizyki z treningu | 0,184 | 0,196 | +6,4% (p = 0,026); +7,3% (p = 0,020) |
-| Najgorsze przypadki poza zakresem | 0,340 | 0,378 | +11,1% (p = 0,006); +11,5% (p = 0,008) |
-| W zakresie treningowym | 0,1136 | 0,1109 | −2,4%; −2,6% (oba p < 0,001) |
+| 150 | 0,126 / 0,114 | 0,198 / 0,199 | 0% |
+| 600 | 0,1126 / 0,1105 | 0,188 / 0,205 | +9,1% (p = 0,0001) |
+| 1200 | 0,1104 / 0,1094 | 0,191 / 0,204 | +7,1% (p = 0,002) |
+| 2400 | 0,1089 / 0,1092 | 0,185 / 0,195 | +5,7% (p = 0,034) |
 
-- **Gdzie powstaje strata (Iteracja 84, zaplanowana siatka):** tylko przy długim opóźnieniu sterowania (8 kroków) połączonym z małym tarciem lepkim: +14%. W pozostałych pięciu kombinacjach rusztowanie PD jest lepsze o 2–5%.
-- **Czy to kwestia kolejności, jak w modelach językowych?** Tylko częściowo: człon PD włączany dopiero w połowie treningu odzyskuje około jednej trzeciej straty (na granicy istotności) i zachowuje zysk w zakresie.
-- **Druga strona:** sama sieć jest średnio odporniejsza, ale ma 2,5 razy większy rozrzut między seedami.
-- **Iteracja 81 (odrzucona):** po 10% treningu nie da się przewidzieć, która struktura regulatora będzie najlepsza po pełnym treningu — ani średnim wynikiem, ani najgorszym przypadkiem poza zakresem.
-- **Korekta interpretacji (11:45, analiza po fakcie) i jej test (12:25, Iteracja 85):** wśród 24 biegów samej sieci koszt poza zakresem jest ujemnie skorelowany z kosztem w zakresie (r = −0,85 przy 600 krokach), a rusztowanie PD przy tym samym wyniku w zakresie nie jest mniej odporne. Przypuszczałem, że to krzywa wymiany, po której polityka przesuwa się w trakcie treningu — test przyczynowy to OBALIŁ: trening 2400 zamiast 600 kroków poprawia koszt w zakresie o 3,4% i poza zakresem o 5,0%. Nie ma więc podstaw do zalecenia, żeby wybierać polityki „gorsze w symulatorze”.
-- **Co to znaczy dla wyniku 83–84:** porównanie robiłem przy jednym, krótkim budżecie (600 kroków). Czy strata odporności rusztowania PD utrzymuje się przy dłuższym treningu — sprawdza Iteracja 86.
-- **Ograniczenia:** jedno ramię, jeden symulator, efekt kilku procent, nic na sprzęcie. Że stałe wzmocnienie źle znosi opóźnienie przy małym tłumieniu, to klasyka sterowania; nowe jest tylko to, że uczona reszta tego nie naprawia.
+- **Co potwierdzone (Iteracje 83, 84, 86 — trzy rozłączne zestawy seedów przy 600 krokach: +6,4%, +7,3%, +9,1%; oraz 2400 kroków):** rusztowanie PD daje szybki start, ale po dłuższym treningu w zakresie jest remis, a poza zakresem fizyki rusztowanie pozostaje gorsze.
+- **Gdzie powstaje strata (Iteracja 84, zaplanowana siatka):** tylko przy długim opóźnieniu sterowania połączonym z małym tarciem lepkim (+14% przy 600 krokach, +8,5% przy 2400). W pozostałych kombinacjach rusztowanie jest przy 600 krokach lepsze o 2–5%.
+- **Kolejność:** człon PD włączany dopiero w połowie treningu odzyskał przy 600 krokach około jednej trzeciej straty (na granicy istotności). Przy długim treningu sprawdza to Iteracja 87.
+- **Czego NIE wolno z tego wyprowadzać (Iteracja 85, odrzucona):** między seedami przy 600 krokach biegi lepsze w zakresie są gorsze poza nim (r = −0,85), ale to nie jest wymiana, którą steruje długość treningu — dłuższy trening poprawia jedno i drugie, a przy 2400 krokach ta korelacja znika.
+- **Iteracja 81 (odrzucona):** po 10% treningu nie da się przewidzieć, która struktura regulatora będzie najlepsza po pełnym treningu.
+- **Ograniczenia:** jedno ramię, jeden symulator, efekt kilku procent, strata maleje z treningiem (nie wiem, czy nie zniknie przy jeszcze dłuższym), nic na sprzęcie. Że stałe wzmocnienie źle znosi opóźnienie przy małym tłumieniu, to klasyka sterowania; nowe jest tylko to, że uczona reszta tego nie naprawia, a sama sieć uczona tym samym budżetem kończy lepiej.
 
 ## Główny wynik: gotowa podpowiedź od pierwszego kroku to pułapka (Iteracje 59–68)
 
