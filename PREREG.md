@@ -1606,3 +1606,21 @@ Raportowane: krok o najniższym koszcie poza zakresem w każdym biegu; czy więk
 Moje przewidywanie zapisane z góry: potwierdzenie 55%; kara 0,1 obniży koszt poza zakresem o ≥ 3% z prawdopodobieństwem 60%.
 
 Znane ograniczenia przed startem: „poza zakresem” jest zdominowane przez odporność na opóźnienie — dla innych odchyleń (same masy) znak może być odwrotny i to też raportuję; 6 seedów; jedno ramię, jeden symulator.
+
+## Iteracja 86 — Robotyka (wyłącznie symulacja) — czy strata odporności rusztowania PD (Iteracje 83–84, 600 kroków) utrzymuje się przy czterokrotnie dłuższym treningu? (2026-12-03, cel v4)
+
+Skąd: Iteracja 85 — sama sieć przy 2400 krokach jest lepsza niż przy 600 i w zakresie (−3,4%), i poza zakresem (−5,0%); koszt poza zakresem ma garb w okolicy 600–1200 kroków; korelacja między seedami znika przy 2400 krokach (−0,78 → +0,11 na 6 seedach). Wynik 83–84 mógł więc być własnością jednego, krótkiego budżetu.
+
+Bramka nowości: jak w Iteracjach 82–83 (`CZĘŚCIOWO ZNANE`); to test trwałości własnego wyniku.
+
+Pomiar (`scripts/run_iter86.sh`; kod, zakresy i ustawienia jak w Iteracjach 83–85; 2400 kroków, punkty kontrolne 150 / 300 / 600 / 1200 / 2400): A = sama sieć, 12 seedów (60–65 z Iteracji 85 — te same biegi; 66–71 nowe); B = PD (4,0; 0,2) + sieć, 12 seedów (60–71). Analiza (`scripts/arm_long_analyze.py`): różnica średnich i test permutacyjny w punktach 600, 1200, 2400.
+
+Kryteria H86 („strata utrzymuje się przy 2400 krokach”), koszt poza zakresem fizyki:
+- POTWIERDZONE: przy 2400 krokach B wyższe od A o ≥ 4% ORAZ p < 0,05;
+- ODRZUCONE: przy 2400 krokach różnica w granicach ± 2% albo B lepsze;
+- inaczej NIEROZSTRZYGNIĘTE.
+Raportowane: różnica przy 600 krokach na tych seedach (trzecia powtórka wyniku 83), koszt w zakresie, komórka „opóźnienie 8 × tarcie × 0,45”.
+
+Moje przewidywanie zapisane z góry: strata maleje z treningiem; przy 2400 krokach +0 do +4%; ODRZUCONE 45%, NIEROZSTRZYGNIĘTE 35%, POTWIERDZONE 20%.
+
+Znane ograniczenia przed startem: seedy 60–65 samej sieci były już oglądane (Iteracja 85) — kryterium zapisane przed obejrzeniem jakiegokolwiek biegu B i nowych biegów A; jedno ramię, jeden symulator.
