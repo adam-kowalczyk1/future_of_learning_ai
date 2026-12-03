@@ -1,6 +1,22 @@
-# Podsumowanie dla człowieka — stan na 2026-12-03 09:40
+# Podsumowanie dla człowieka — stan na 2026-12-03 11:30
 
-**W 30 sekund:** od 15:10 (2 grudnia) pętla szuka rzeczy nowych i każdą hipotezę najpierw sprawdza w literaturze; nadal nie ma niczego na miarę „przełomu”. Od 04:30 mierzę uogólnianie gramatyczne po nauce z 10 mln słów (siedem iteracji, 72–78). Obraz jest spójny: wszystko, co tanie, kończy przy 58–61% trafności — zwykłe zliczanie na klasach słów (59,6%, niecała minuta, bez sieci) dorównuje małym sieciom po 10 minutach treningu. Oficjalne punkty odniesienia konkursu, liczone o rzędy wielkości większym nakładem, mają 66,4% i 71,7%. Trzy próby wyjścia ponad to pasmo (inny alfabet, dłuższy czas, inny sygnał uczący) nie powiodły się. Pakiet do sprawdzenia „pułapki gotowej podpowiedzi” poza laptopem nadal czeka na Twoją decyzję.
+**W 30 sekund:** od 15:10 (2 grudnia) pętla szuka rzeczy nowych i każdą hipotezę najpierw sprawdza w literaturze; nadal nie ma niczego na miarę „przełomu”. Najnowszy potwierdzony wynik pochodzi z robotyki w symulacji (Iteracje 81–84): uczona polityka z rusztowaniem z regulatora PD jest poza zakresem fizyki z treningu o 6–7% gorsza od samej sieci (dwa niezależne pomiary po 12 seedów, p = 0,026 i 0,020), choć w zakresie treningowym jest o 2,5% lepsza; strata powstaje tylko tam, gdzie długie opóźnienie sterowania spotyka małe tarcie. Arena gramatyczna (72–80) jest zamknięta dla metod liczonych w minutach: wszystko kończy przy 58–61%. Pakiet do sprawdzenia „pułapki gotowej podpowiedzi” poza laptopem nadal czeka na Twoją decyzję.
+
+## Robotyka w symulacji: rusztowanie PD pomaga w zakresie treningowym i szkodzi poza nim (Iteracje 81–84)
+
+Ramię o dwóch stawach sterowane momentem, wyłącznie symulacja. Polityka uczona 600 kroków przez różniczkowalny symulator z losowaną fizyką. Porównanie: sama sieć wobec tej samej sieci dodanej do dostrojonego regulatora PD. Koszt: niżej = lepiej.
+
+| Gdzie mierzone | Sama sieć | PD + sieć | Różnica (Iteracja 83; powtórka w 84) |
+|---|---|---|---|
+| Poza zakresem fizyki z treningu | 0,184 | 0,196 | +6,4% (p = 0,026); +7,3% (p = 0,020) |
+| Najgorsze przypadki poza zakresem | 0,340 | 0,378 | +11,1% (p = 0,006); +11,5% (p = 0,008) |
+| W zakresie treningowym | 0,1136 | 0,1109 | −2,4%; −2,6% (oba p < 0,001) |
+
+- **Gdzie powstaje strata (Iteracja 84, zaplanowana siatka):** tylko przy długim opóźnieniu sterowania (8 kroków) połączonym z małym tarciem lepkim: +14%. W pozostałych pięciu kombinacjach rusztowanie PD jest lepsze o 2–5%.
+- **Czy to kwestia kolejności, jak w modelach językowych?** Tylko częściowo: człon PD włączany dopiero w połowie treningu odzyskuje około jednej trzeciej straty (na granicy istotności) i zachowuje zysk w zakresie.
+- **Druga strona:** sama sieć jest średnio odporniejsza, ale ma 2,5 razy większy rozrzut między seedami.
+- **Iteracja 81 (odrzucona):** po 10% treningu nie da się przewidzieć, która struktura regulatora będzie najlepsza po pełnym treningu — ani średnim wynikiem, ani najgorszym przypadkiem poza zakresem.
+- **Ograniczenia:** jedno ramię, jeden symulator, efekt kilku procent, nic na sprzęcie. Że stałe wzmocnienie źle znosi opóźnienie przy małym tłumieniu, to klasyka sterowania; nowe jest tylko to, że uczona reszta tego nie naprawia.
 
 ## Główny wynik: gotowa podpowiedź od pierwszego kroku to pułapka (Iteracje 59–68)
 
@@ -165,7 +181,7 @@ Przy dokładnie równym czasie treningu 588 s: punkt odniesienia 1,848; jedna wa
 - Pamięć z najbliższymi sąsiadami, w tym „większy magazyn zamiast dłuższego treningu”: znane od 2019 r. (kNN-LM).
 - Wniosek: okolica tablic i pamięci w modelach językowych jest gęsto zajęta; nowości trzeba szukać gdzie indziej.
 
-## Robotyka (wyłącznie symulacja; bez zmian od 14:15)
+## Robotyka — wcześniejsze wyniki (do Iteracji 61; wyłącznie symulacja)
 
 - Ramię o 6 stawach: identyfikacja z 5 epizodów daje regulator równy strojonemu na obiekcie (0,1067) i o 6% lepszy od sieci uczonej z 50 epizodów; granica metody to efekty spoza założonej postaci równań (sprzężenie stawów: +6,7%).
 - Ramię 2-członowe: polityka uczona w zidentyfikowanym symulatorze z 5 epizodów dorównuje polityce z 50 epizodów.
@@ -180,9 +196,9 @@ Przy dokładnie równym czasie treningu 588 s: punkt odniesienia 1,848; jedna wa
 
 ## Co dalej
 
-- Wybór nowego kierunku z bramką nowości. Kandydaci: priorytet uwagi wyliczony ze zliczeń (dla modelu oceniającego słowo w kontekście dwustronnym); robotyka w symulacji (ocena i dobór regulatorów przy małej liczbie prób); granica jakość–czas w kompresji strumieniowej.
-- Do Twojej decyzji: (1) pakiet `deploy/prior_order/` — sprawdzenie „pułapki gotowej podpowiedzi” na modelu o rząd wielkości większym; (2) czy pętla ma przeznaczać godziny laptopa na modele 10–30 M parametrów, żeby zmierzyć, kiedy pojawia się składnia (pomiar kontrolny, nie nowość).
-- Zaparkowane: pamięć posortowana (54–57), wagi jednobitowe (58), kolejność podpowiedzi (59–70), faza worków bajtów (71), arena gramatyczna w skali minut (72–80).
+- Wybór następnej hipotezy z kolejki. Kandydaci: priorytet uwagi wyliczony ze zliczeń (modele językowe), granica jakość–czas w kompresji strumieniowej, kontynuacje wyniku z robotyki (wzmocnienie rusztowania ustawiane przez sieć; ramię 6-stawowe w symulacji).
+- Do Twojej decyzji: (1) pakiet `deploy/prior_order/` — sprawdzenie „pułapki gotowej podpowiedzi” na modelu o rząd wielkości większym; (2) czy pętla ma przeznaczać godziny laptopa na modele 10–30 M parametrów, żeby zmierzyć, kiedy pojawia się składnia.
+- Zaparkowane: pamięć posortowana (54–57), wagi jednobitowe (58), kolejność podpowiedzi (59–70), faza worków bajtów (71), arena gramatyczna w skali minut (72–80), przesiewanie struktur regulatora (81).
 
 ## Ograniczenia całości
 
@@ -193,4 +209,4 @@ Przy dokładnie równym czasie treningu 588 s: punkt odniesienia 1,848; jedna wa
 
 ## Gdzie co jest
 
-`findings.md` (wpisy iteracji; syntezy 1e–1t; literatura w 2.6–2.9), `results.tsv`, `DEAD_ENDS.md`, `IDEAS_QUEUE.md`, `PREREG.md`, `PROTOCOL.md` (cele v3 i v4), `logs/classic_baseline.json`, `logs/classic_sweep.json`, `logs/classic_zpaq.txt`, `src/`, `tests/` (86 szybkich + 2 wolne), `scripts/`.
+`findings.md` (wpisy iteracji; syntezy 1e–1u; literatura w 2.6–2.9), `results.tsv`, `DEAD_ENDS.md`, `IDEAS_QUEUE.md`, `PREREG.md`, `PROTOCOL.md` (cele v3 i v4), `logs/classic_baseline.json`, `logs/classic_sweep.json`, `logs/classic_zpaq.txt`, `src/`, `tests/` (87 szybkich + 2 wolne), `scripts/`.

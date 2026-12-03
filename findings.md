@@ -3051,6 +3051,43 @@ Następne pytanie: test mechanizmu na zaplanowanej siatce opóźnienie × tarcie
   ustawianym przez sieć albo szerszy zakres opóźnień w treningu).
 ```
 
+```text
+Iteracja: 84 | Domena: Robotyka (WYŁĄCZNIE symulacja; cel v4; mechanizm wyniku 83) | Sprzęt: M1 Max, CPU, 36 biegów po ok. 2 min
+  (scripts/arm_screen.py z --pd_ramp i --grid, arm_order_analyze.py; run_iter84.sh → logs/r84*, logs/arm_order.json)
+Oś przełomu & Mechanizm: jakość / odporność. A = sama sieć; B = PD (4,0; 0,2) + sieć od początku; C = człon PD włączany liniowo
+  między 40% a 60% kroków treningu. 12 świeżych seedów (40–51) na ramię. Zaplanowana siatka: opóźnienie {5, 8} × tarcie lepkie
+  {× 0,45; × 1,0; × 1,8}, reszta nominalna.
+Kotwica problemu & Odrzucone ukryte założenie: że strata odporności bierze się z samej obecności stałego wzmocnienia (M1) albo z tego,
+  czego sieć uczy się przy rusztowaniu od pierwszego kroku (M2) — test rozdziela oba.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość) [VERIFIED]: koszt J po 600 krokach, średnie z 12 seedów:
+                               A: sieć     B: PD + sieć   C: PD późno    B−A (p)            C−A (p)            C−B (p)
+  poza zakresem fizyki         0,1854      0,1990         0,1941         +7,34% (0,020)     +4,69% (0,124)     −2,46% (0,084)
+  90. percentyl poza zakresem  0,3443      0,3840         0,3689         +11,53% (0,008)    +7,14% (0,073)     −3,93% (0,044)
+  w zakresie treningowym       0,1140      0,1110         0,1113         −2,63% (< 0,001)   −2,37% (< 0,001)   +0,27% (0,20)
+  ramię „serwo”                0,1177      0,1167         0,1161         −0,85% (0,26)      −1,36% (0,06)      −0,51% (0,35)
+  Odchylenie między seedami poza zakresem: A 0,0177; B 0,0070; C 0,0062 — rusztowanie daje wyniki bardziej powtarzalne.
+  Siatka (koszt A / B / C; różnica B−A):
+    opóźnienie 5: tarcie × 0,45: 0,1056 / 0,1034 / 0,1021 (−2,1%);  × 1,0: 0,1088 / 0,1058 / 0,1057 (−2,8%);  × 1,8: 0,1469 / 0,1443 / 0,1438 (−1,8%)
+    opóźnienie 8: tarcie × 0,45: 0,3741 / 0,4270 / 0,4089 (+14,1%); × 1,0: 0,1454 / 0,1375 / 0,1383 (−5,4%);  × 1,8: 0,1576 / 0,1544 / 0,1541 (−2,0%)
+Artefakty Inżynieryjne & Testy (Full Dev): harmonogram wagi członu PD (ocena zawsze z pełnym PD) i siatka w skrypcie; 87 testów szybkich.
+Dowód / Literatura / Kod [etykiety]: prerejestracja c0c0cbb [VERIFIED]; bramka: CZĘŚCIOWO ZNANE [REPORTED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  Powtórka wyniku 83 na rozłącznych seedach: B−A = +7,34% (p = 0,020); łącznie Iteracje 83 + 84: dwa niezależne potwierdzenia.
+  H84a (różnica B−A w komórce „opóźnienie 8 × tarcie × 0,45” ≥ 10% i skupiona tam): +14,1% wobec −1,8 do −5,4% w pozostałych pięciu
+  komórkach → POTWIERDZONE. Poza tą jedną kombinacją rusztowanie PD jest LEPSZE od samej sieci.
+  H84b (kolejność: C poza zakresem ≤ A + 2%, lepsze od B z p < 0,05, w zakresie ≤ A − 1% → potwierdzone; C w granicach 2% od B →
+  odrzucone): C−A = +4,69%, C−B = −2,46% (p = 0,084; dla 90. percentyla −3,93%, p = 0,044) → NIEROZSTRZYGNIĘTE.
+  Audyt: (1) późne włączenie odzyskuje ok. jednej trzeciej straty (w komórce krytycznej 0,427 → 0,409 przy 0,374 dla samej sieci) i nie
+  kosztuje nic w zakresie — efekt na granicy istotności; (2) większość straty siedzi więc w samym stałym wzmocnieniu przy długim
+  opóźnieniu i małym tłumieniu (klasyczna utrata zapasu stabilności), a nie w tym, czego uczy się sieć; (3) jedno okno włączenia;
+  (4) sama sieć ma 2,5 razy większy rozrzut między seedami — średnio jest odporniejsza, ale mniej przewidywalna; (5) jedno ramię,
+  jeden symulator, nic na sprzęcie.
+Werdykt: NIEROZSTRZYGNIĘTE  (Decyzja pętli: KEEP wyniku 83 z mechanizmem z H84a; wątek kolejności w sterowaniu — niski priorytet)
+  Strata odporności rusztowania PD jest zlokalizowana: powstaje tylko tam, gdzie długie opóźnienie spotyka małe tarcie lepkie (+14%);
+  w pozostałych warunkach rusztowanie pomaga (2–5%). Kolejność (rusztowanie włączane późno) tłumaczy najwyżej jedną trzecią straty.
+Następne pytanie: wybór następnej pozycji z kolejki (robotyka dała, co mogła tanio).
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

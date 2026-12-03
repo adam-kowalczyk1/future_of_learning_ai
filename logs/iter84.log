@@ -1,0 +1,47 @@
+struktura 5 ('pd', True, 64) seed 41 krok 600: {'in_mean': 0.11232, 'out_mean': 0.18307, 'out_q90': 0.3439, 'o
+struktura 1 ('nn', True, 64) seed 40 krok 600: {'in_mean': 0.11778, 'out_mean': 0.16045, 'out_q90': 0.28937, '
+struktura 1 ('nn', True, 64) seed 41 krok 600: {'in_mean': 0.11358, 'out_mean': 0.20321, 'out_q90': 0.39151, '
+struktura 5 ('pd', True, 64) seed 40 krok 600: {'in_mean': 0.11185, 'out_mean': 0.21392, 'out_q90': 0.42612, '
+struktura 5 ('pd', True, 64) seed 41 krok 600: {'in_mean': 0.112, 'out_mean': 0.1886, 'out_q90': 0.35788, 'out
+struktura 5 ('pd', True, 64) seed 40 krok 600: {'in_mean': 0.1115, 'out_mean': 0.20335, 'out_q90': 0.3921, 'ou
+struktura 1 ('nn', True, 64) seed 42 krok 600: {'in_mean': 0.114, 'out_mean': 0.18989, 'out_q90': 0.35155, 'ou
+struktura 5 ('pd', True, 64) seed 42 krok 600: {'in_mean': 0.11039, 'out_mean': 0.20151, 'out_q90': 0.3952, 'o
+struktura 1 ('nn', True, 64) seed 43 krok 600: {'in_mean': 0.11252, 'out_mean': 0.18243, 'out_q90': 0.33631, '
+struktura 5 ('pd', True, 64) seed 43 krok 600: {'in_mean': 0.11046, 'out_mean': 0.20027, 'out_q90': 0.38698, '
+struktura 5 ('pd', True, 64) seed 43 krok 600: {'in_mean': 0.11033, 'out_mean': 0.20523, 'out_q90': 0.39781, '
+struktura 5 ('pd', True, 64) seed 42 krok 600: {'in_mean': 0.11131, 'out_mean': 0.19657, 'out_q90': 0.37608, '
+struktura 1 ('nn', True, 64) seed 44 krok 600: {'in_mean': 0.11189, 'out_mean': 0.19284, 'out_q90': 0.35756, '
+struktura 5 ('pd', True, 64) seed 44 krok 600: {'in_mean': 0.11136, 'out_mean': 0.19778, 'out_q90': 0.38369, '
+struktura 1 ('nn', True, 64) seed 45 krok 600: {'in_mean': 0.11114, 'out_mean': 0.20795, 'out_q90': 0.40738, '
+struktura 5 ('pd', True, 64) seed 44 krok 600: {'in_mean': 0.11143, 'out_mean': 0.18951, 'out_q90': 0.35983, '
+struktura 5 ('pd', True, 64) seed 45 krok 600: {'in_mean': 0.11086, 'out_mean': 0.19142, 'out_q90': 0.36235, '
+struktura 5 ('pd', True, 64) seed 45 krok 600: {'in_mean': 0.11212, 'out_mean': 0.18701, 'out_q90': 0.35063, '
+struktura 1 ('nn', True, 64) seed 46 krok 600: {'in_mean': 0.1172, 'out_mean': 0.15348, 'out_q90': 0.27405, 'o
+struktura 5 ('pd', True, 64) seed 46 krok 600: {'in_mean': 0.11104, 'out_mean': 0.19565, 'out_q90': 0.37532, '
+struktura 5 ('pd', True, 64) seed 46 krok 600: {'in_mean': 0.11129, 'out_mean': 0.19188, 'out_q90': 0.36384, '
+struktura 5 ('pd', True, 64) seed 47 krok 600: {'in_mean': 0.11088, 'out_mean': 0.19908, 'out_q90': 0.38011, '
+struktura 1 ('nn', True, 64) seed 47 krok 600: {'in_mean': 0.11219, 'out_mean': 0.20227, 'out_q90': 0.3898, 'o
+struktura 5 ('pd', True, 64) seed 47 krok 600: {'in_mean': 0.11062, 'out_mean': 0.19243, 'out_q90': 0.36328, '
+struktura 1 ('nn', True, 64) seed 48 krok 600: {'in_mean': 0.11562, 'out_mean': 0.1823, 'out_q90': 0.32479, 'o
+struktura 5 ('pd', True, 64) seed 48 krok 600: {'in_mean': 0.1101, 'out_mean': 0.19822, 'out_q90': 0.38598, 'o
+struktura 1 ('nn', True, 64) seed 49 krok 600: {'in_mean': 0.11162, 'out_mean': 0.20152, 'out_q90': 0.37961, '
+struktura 5 ('pd', True, 64) seed 49 krok 600: {'in_mean': 0.11056, 'out_mean': 0.2026, 'out_q90': 0.39084, 'o
+struktura 5 ('pd', True, 64) seed 48 krok 600: {'in_mean': 0.11083, 'out_mean': 0.1963, 'out_q90': 0.37115, 'o
+struktura 5 ('pd', True, 64) seed 49 krok 600: {'in_mean': 0.1113, 'out_mean': 0.19744, 'out_q90': 0.37295, 'o
+struktura 1 ('nn', True, 64) seed 50 krok 600: {'in_mean': 0.11385, 'out_mean': 0.18048, 'out_q90': 0.3275, 'o
+struktura 5 ('pd', True, 64) seed 50 krok 600: {'in_mean': 0.11191, 'out_mean': 0.19093, 'out_q90': 0.35845, '
+struktura 1 ('nn', True, 64) seed 51 krok 600: {'in_mean': 0.11657, 'out_mean': 0.16756, 'out_q90': 0.30212, '
+struktura 5 ('pd', True, 64) seed 51 krok 600: {'in_mean': 0.11071, 'out_mean': 0.2025, 'out_q90': 0.39417, 'o
+struktura 5 ('pd', True, 64) seed 50 krok 600: {'in_mean': 0.11202, 'out_mean': 0.18957, 'out_q90': 0.35934, '
+struktura 5 ('pd', True, 64) seed 51 krok 600: {'in_mean': 0.11082, 'out_mean': 0.20143, 'out_q90': 0.3871, 'o
+out_mean {'means': {'A': 0.1854, 'B': 0.199, 'C': 0.1941}, 'sd': {'A': 0.0177, 'B': 0.007, 'C': 0.0062}, 'B-A': {'gap_pct': 7.34, 'p': 0.0198}, 'C-A': {'gap_pct': 4.69, 'p': 0.1243}, 'C-B': {'gap_pct': -2.46, 'p': 0.0838}}
+out_q90 {'means': {'A': 0.3443, 'B': 0.384, 'C': 0.3689}, 'sd': {'A': 0.0429, 'B': 0.0194, 'C': 0.015}, 'B-A': {'gap_pct': 11.53, 'p': 0.0078}, 'C-A': {'gap_pct': 7.14, 'p': 0.0734}, 'C-B': {'gap_pct': -3.93, 'p': 0.0439}}
+in_mean {'means': {'A': 0.114, 'B': 0.111, 'C': 0.1113}, 'sd': {'A': 0.0023, 'B': 0.0006, 'C': 0.0006}, 'B-A': {'gap_pct': -2.63, 'p': 0.0}, 'C-A': {'gap_pct': -2.37, 'p': 0.0002}, 'C-B': {'gap_pct': 0.27, 'p': 0.199}}
+servo {'means': {'A': 0.1177, 'B': 0.1167, 'C': 0.1161}, 'sd': {'A': 0.0025, 'B': 0.0018, 'C': 0.0012}, 'B-A': {'gap_pct': -0.85, 'p': 0.2608}, 'C-A': {'gap_pct': -1.36, 'p': 0.0555}, 'C-B': {'gap_pct': -0.51, 'p': 0.3532}}
+nominal {'means': {'A': 0.1088, 'B': 0.1058, 'C': 0.1057}, 'sd': {'A': 0.0032, 'B': 0.0009, 'C': 0.0007}, 'B-A': {'gap_pct': -2.76, 'p': 0.0036}, 'C-A': {'gap_pct': -2.85, 'p': 0.0026}, 'C-B': {'gap_pct': -0.09, 'p': 0.8821}}
+grid_d5_b0.45 {'A': 0.1056, 'B': 0.1034, 'C': 0.1021, 'B-A_pct': np.float64(-2.1), 'C-A_pct': np.float64(-3.3)}
+grid_d5_b1.0 {'A': 0.1088, 'B': 0.1058, 'C': 0.1057, 'B-A_pct': np.float64(-2.8), 'C-A_pct': np.float64(-2.8)}
+grid_d5_b1.8 {'A': 0.1469, 'B': 0.1443, 'C': 0.1438, 'B-A_pct': np.float64(-1.8), 'C-A_pct': np.float64(-2.1)}
+grid_d8_b0.45 {'A': 0.3741, 'B': 0.427, 'C': 0.4089, 'B-A_pct': np.float64(14.1), 'C-A_pct': np.float64(9.3)}
+grid_d8_b1.0 {'A': 0.1454, 'B': 0.1375, 'C': 0.1383, 'B-A_pct': np.float64(-5.4), 'C-A_pct': np.float64(-4.8)}
+grid_d8_b1.8 {'A': 0.1576, 'B': 0.1544, 'C': 0.1541, 'B-A_pct': np.float64(-2.0), 'C-A_pct': np.float64(-2.2)}

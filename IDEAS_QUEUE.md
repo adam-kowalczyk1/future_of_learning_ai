@@ -1,14 +1,15 @@
 # Kolejka hipotez (min. 5; poniżej 3 → uzupełnić)
 
 Kolejność = priorytet (nowość × potencjał × koszt testu). Po użyciu przenieść do `findings.md` albo `DEAD_ENDS.md`.
-Ostatnia aktualizacja: 2026-12-03 09:35 (cel v4: priorytet nowości). Zakończone: 1–83 (81: przesiewanie struktur — odrzucone; 82: PD + sieć poza zakresem — nierozstrzygnięte; 83: to samo na 12 seedach — POTWIERDZONE, +6,35%). Pętla Zewnętrzna nr 19 (11:05): DEEPEN w robotyce. Arena gramatyczna (72–80) zamknięta dla metod minutowych — wniosek w findings 1t. Pętla Zewnętrzna nr 18: po Iteracji 80 BROADEN.
+Ostatnia aktualizacja: 2026-12-03 09:35 (cel v4: priorytet nowości). Zakończone: 1–83 (81: przesiewanie struktur — odrzucone; 82: PD + sieć poza zakresem — nierozstrzygnięte; 83: to samo na 12 seedach — POTWIERDZONE, +6,35%). 84: mechanizm — strata tylko przy długim opóźnieniu × małym tarciu; kolejność tłumaczy ok. 1/3). Pętla Zewnętrzna nr 19 (11:05). Arena gramatyczna (72–80) zamknięta dla metod minutowych — wniosek w findings 1t. Pętla Zewnętrzna nr 18: po Iteracji 80 BROADEN.
 
 Warunki stałe: (a) bramka nowości PRZED prerejestracją — `ZNANE` / `CZĘŚCIOWO ZNANE` / `NIE ZNALAZŁEM`, szukać też pod nazwą zjawiska ogólnego; `ZNANE` tylko jako kontrola; (b) punkt odniesienia obejmuje najlepszą tanią metodę klasyczną (kompresory dla bpb; n-gram klasowy 59,6% dla gramatyki); (c) każda strona strojona z optimum wewnątrz siatki; (d) ENERGIA ≠ FLOPs; (e) czas zmierzony zegarem na spokojnej maszynie; (f) pierwszy test tani i zabójczy; (g) src/eval/ nietykalne po zapisaniu sumy.
 
 ## W toku / prerejestrowane (kryteria w `PREREG.md`)
-- **Iteracja 84 [Robotyka, symulacja | CZĘŚCIOWO ZNANE]** mechanizm potwierdzonego wyniku 83 (rusztowanie PD gorsze poza zakresem fizyki): siatka opóźnienie × tarcie i człon PD włączany późno (kolejność, jak w torze A).
+- (nic — wybór Iteracji 85)
 
 ## Następne (po bramce nowości)
+0. **[Robotyka, symulacja | kontynuacje wyniku 83–84, niski priorytet nowości]** (a) rusztowanie PD o wzmocnieniu ustawianym przez sieć — czy da się mieć zysk w zakresie bez straty poza nim; (b) powtórka na ramieniu 6-stawowym SO-ARM100 w symulacji (bliżej sprzętu); (c) inne okna włączenia rusztowania.
 1. **[LLM, gramatyka | pomysł własny 2026-12-03; bramka do zrobienia]** Priorytet uwagi wyliczony ze zliczeń: dodatek do logitów uwagi równy współwystępowaniu (PMI) klasy tokenu i-tego z klasą tokenu j-tego na danej odległości — dla modelu, który ocenia token w kontekście dwustronnym (dyskryminator albo model maskowany). Celuje w mechanizm opisany w literaturze opóźnionego uogólnienia (kilka głowic zaczyna patrzeć na właściwy kontekst). Ryzyko: dyskryminator z Iteracji 77 był niestabilny; kontrola: priorytet z przetasowanymi klasami.
 2. **[Robotyka, symulacja | hipotezy z bazy, bramka do zrobienia]** „Screening Robot Controller Structures by How They Fail Early” (df03531b999b55a0), „How Many Real Robot Trials Does a Simulator Save?” (d1f37860e36908ae), „Concept-Bottleneck Action Chunking for Low-Cost Robot Arms” (51e559e8767c60c5). Wyłącznie MuJoCo / logi offline.
 3. **[LLM | cel liczbowy]** Arena strumieniowa: pobić zpaq -m58 (1,4372 bpb w 274 s) systemem uczonym przy równym czasie ściennym (obecnie 1,4758).
