@@ -10,6 +10,8 @@
 
 **Zastrzeżenie po przeglądzie literatury (00:50) i kontroli lokalnej (01:05) — przeczytaj przed decyzją.** Opublikowane prace raportują odwrotny kierunek: NGRAMRES (2022) dołącza 5-gram do logitów od początku treningu i raportuje zysk; podobnie Cold Fusion (2018). Sprawdziłem lokalnie, czy moja „pułapka” wynika z postaci moich statystyk (Iteracja 66): nie — występuje także przy statystykach z samego rzędu 2 (różnica 0,27) i przy ograniczonym „wecie” (0,08). Rozbieżność z literaturą pozostaje niewyjaśniona; kandydaci to skala (tam tokeny i modele ponad 100 M parametrów), stała zamiast uczonej wagi priorytetu i lepsze wygładzanie. Pakiet w większej skali byłby właśnie testem pierwszego z tych wyjaśnień. To zwiększa wartość informacyjną testu, ale też ryzyko, że w skali efekt zniknie.
 
+**Dopisane 03:50 — niższa wartość nowości.** Zjawisko ogólne jest znane w literaturze jako „okresy krytyczne” i zachłanna konkurencja ścieżek (prace 2017–2025): źródło dostępne wcześnie wypiera drugie na stałe. Mój wynik to jego instancja dla statystyk n-gramowych na wyjściu modelu językowego. Test w skali rozstrzygnąłby więc głównie sprzeczność z pracami, które dodają takie statystyki od początku i raportują zysk — to pytanie praktyczne, nie odkrycie.
+
 **Decyzja należy do Ciebie.** Niczego nie uruchamiam poza laptopem i niczego nie wysyłam na zewnątrz. Pętla pracuje dalej lokalnie (przegląd literatury wokół tego wyniku, okno włączenia, uczone tablice na wyjściu).
 
 ## Wcześniejszy stan (2026-12-01 20:45)

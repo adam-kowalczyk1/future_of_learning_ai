@@ -1,4 +1,4 @@
-# Podsumowanie dla człowieka — stan na 2026-12-03 02:55
+# Podsumowanie dla człowieka — stan na 2026-12-03 03:50
 
 **W 30 sekund:** od 15:10 (2 grudnia) pętla szuka rzeczy nowych i każdą hipotezę najpierw sprawdza w literaturze. Po piętnastu iteracjach pod tym kursem nie ma niczego na miarę „przełomu”. Jest jeden wynik solidnie zmierzony i rosnący ze skalą, którą umiem tu sprawdzić — „pułapka gotowej podpowiedzi” — oraz jeden wcześniejszy, przyrostowy (pamięć rosnąca w trakcie czytania). Pułapka stoi w sprzeczności z kierunkiem raportowanym w literaturze dla dużych modeli; nie wiem, która strona ma rację w skali. Pakiet do sprawdzenia tego poza laptopem czeka na Twoją decyzję.
 
@@ -27,6 +27,8 @@ Różnica rośnie z rozmiarem modelu i z długością treningu. Model „od pocz
 | Czy pień naprawdę niesie mniej informacji? (68, sonda) | Tak: 3,78 bita/bajt wobec 2,88 („później”) i 2,13 (sama sieć) |
 
 **Granice:** nie dotyczy pamięci podawanej na wejściu (Iteracja 60) ani podpowiedzi w sterowaniu ramieniem robota (Iteracja 61, symulacja). To własność podpowiedzi statystycznej na wyjściu modelu językowego, nie ogólna zasada uczenia.
+
+**Gdzie to leży w literaturze (sprawdzone 03:50):** to instancja znanego zjawiska — „okresów krytycznych” w sieciach głębokich (prace z 2017–2025) i zachłannej konkurencji ścieżek: źródło dostępne wcześnie wypiera drugie na stałe. Mechanizm ogólny jest więc znany; moje są: przypadek statystyk n-gramowych na wyjściu modelu językowego, jego skalowanie i kontrole. To nie jest rzecz, do której nikt nie doszedł.
 
 **Czego to nie znaczy i co jest otwarte:**
 - To nie rekord jakości: tablice uczone gradientem nadal są lepsze od podpowiedzi włączanej później.

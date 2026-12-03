@@ -2910,5 +2910,16 @@ Mechanizm z Iteracji 6–28 (haszowane osadzenia n-gramów dodawane do wejścia)
 
 Wnioski `[INFERRED]`: (1) pytanie eskalacyjne „czy tablice n-gramów działają w większej skali” ma odpowiedź w literaturze: tak, z zyskiem rzędu 1,5–1,9× obliczeń — eskalacja tylko po to, żeby to powtórzyć, nie wnosi informacji; (2) wkład lokalny tej pętli to pomiary, których w streszczeniach nie ma: sumowanie się z Muonem (Iteracja 24), wymiana zapasu jakości na 5× krótszy trening (27) i na płytszy pień (28, 30); (3) najciekawszy nieprzetestowany lokalnie kierunek to zliczanie jako źródło statystyk krótkich kontekstów: jeden przebieg po danych (rząd 10 działań na bajt) zamiast uczenia gradientem (3,4e6 FLOPs na token).
 
+### 2.7 Gdzie w literaturze leży „pułapka gotowej podpowiedzi” (dopisane 2026-12-03 03:50, po przeszukaniu Lacuna)
+
+Zjawisko zmierzone w Iteracjach 59–68 jest instancją znanej rodziny wyników, a nie nowym mechanizmem `[REPORTED — znam ze streszczeń i tytułów, pełnych tekstów nie czytałem]`:
+- **Okresy krytyczne w sieciach głębokich** (Critical Learning Periods in Deep Neural Networks, 2017/2019): deficyt we wczesnej fazie treningu trwale pogarsza model końcowy, mimo późniejszego usunięcia deficytu. Nowsze: Critical Learning Periods Emerge Even in Deep Linear Networks (ICLR 2024) — okresy krytyczne powstają m.in. przy konkurencji dwóch ścieżek/źródeł: ścieżka dostępna wcześnie wypiera drugą na stałe; On the Occurence of Critical Learning Periods in Neural Networks (2025).
+- **Zachłanna konkurencja ścieżek / modalności** (prace 2022 o wspólnym treningu sieci wielomodalnych — przywołane z pamięci, `[NOT VERIFIED]`): sieć uczy się najpierw z łatwiejszego źródła i niedoucza drugiego.
+- **Uczenie w zespole ze słabym ekspertem** (2019): ten sam efekt używany celowo, żeby model NIE uczył się łatwych cech.
+
+Co z mojego wyniku nie jest wprost w tych pracach (według tego, co znalazłem): (a) instancja dla priorytetu n-gramowego na logitach modelu językowego trenowanego od zera, ze skalowaniem po rozmiarze modelu i długości treningu; (b) sprzeczność kierunku z pracami, które taki priorytet dodają od początku i raportują zysk (NGRAMRES 2022, Cold Fusion 2018); (c) kontrola „miękkiego startu” (model sam włącza podpowiedź i wpada w pułapkę) oraz pomiar sondą.
+
+Wniosek dla bramki nowości: zjawisko ogólne — `ZNANE`; moja instancja i pomiary — `CZĘŚCIOWO ZNANE`. Nie jest to „rzecz, do której nikt nie doszedł”.
+
 ## 3. Otwarte pytania
 (uzupełniane po iteracjach)
