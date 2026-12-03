@@ -52,7 +52,7 @@ def sentence_logprob(model, sents, orders=(), rows_log2=16, device="cpu", bs=102
         # pozycja j przewiduje bajt wiersza j + 1; bajty zdania to wiersz[len(PREFIX) .. len(PREFIX) + L)
         j = torch.arange(ctx, device=lp.device)[None]
         m = (j >= len(PREFIX) - 1) & (j < len(PREFIX) - 1 + torch.from_numpy(L[a : a + n]).to(lp.device)[:, None])
-        out.append((lp * m).sum(1).double().cpu())
+        out.append((lp * m).sum(1).cpu().double())
         if lp.device.type == "mps":
             torch.mps.empty_cache()
     model.train(was_training)
