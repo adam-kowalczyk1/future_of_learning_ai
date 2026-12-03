@@ -2575,6 +2575,33 @@ Werdykt: ODRZUCONE  (Decyzja pętli: DISCARD jako przepis; wynik toru A pozostaj
 Następne pytanie: czy pułapka dotyczy też innej gotowej podpowiedzi na wyjściu — głosów posortowanej pamięci (Iteracja 70).
 ```
 
+```text
+Iteracja: 70 | Domena: LLM / dynamika uczenia (cel v4, domknięcie toru A) | Sprzęt: M1 Max MPS; równa liczba kroków
+  (sorted_out w src/models/lm.py; scripts/run_iter70.sh → logs/n70_*)
+Oś przełomu & Mechanizm: ogólność pułapki — głosy posortowanej pamięci (skalarna waga na długość dopasowania, start od zera)
+  dodawane wprost do logitów od kroku 0 wobec włączanych między 25% a 45% kroków; pień ma uczone tablice na wejściu.
+Kotwica problemu & Odrzucone ukryte założenie: że każda gotowa podpowiedź na wyjściu tworzy pułapkę.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, arena strumieniowa, 1 warstwa d = 96 + tablice uczone, Muon,
+  wsad 256, 700 kroków, pozycje 64–127 w ocenie ścisłej, 3 seedy [VERIFIED]:
+                                              seedy 0/1/2                 średnia   z magazynem zamrożonym
+      O0: głosy w logitach od kroku 0         1,5829 / 1,5826 / 1,5846    1,5834    1,682–1,684
+      OL: głosy włączane w 25–45% kroków      1,5790 / 1,5797 / 1,5825    1,5804    1,674–1,678
+      odniesienie (Iteracja 60): głosy na WEJŚCIU od początku              1,4825    1,630–1,636
+  Różnica O0 − OL = 0,0030 (pary: 0,0039 / 0,0029 / 0,0021 — znak stały, wielkość znikoma).
+  Głosy na wyjściu są o 0,10 bpb gorsze niż te same głosy na wejściu; krok szybszy (85 ms wobec ok. 120).
+Artefakty Inżynieryjne & Testy (Full Dev): tryb sorted_out z testem (różnica logitów = dokładnie głosy); 75 testów szybkich.
+Dowód / Literatura / Kod [etykiety]: prerejestracja 96ce589 [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H70 (O0 − OL ≥ 0,02 z separacją → pułapka także dla pamięci na wyjściu; < 0,005 → odrzucone): 0,0030 → ODRZUCONE, zgodnie
+  z przewidywaniem.
+  Audyt: (1) to inna sytuacja niż w Iteracji 59 — pień ma tu uczone tablice wejściowe, które niosą łatwe statystyki, a wagi głosów
+  startują od zera; wynik ogranicza zasięg pułapki, nie obala jej; (2) jedno okno, lr nie strojone, 700 kroków.
+Werdykt: ODRZUCONE  (Decyzja pętli: DISCARD; tor A zamknięty)
+  Głosy pamięci dodane do wyjścia nie tworzą pułapki w tej konfiguracji (różnica 0,003) i są po prostu słabsze niż na wejściu.
+  Pułapka z Iteracji 59–68 pozostaje własnością gotowych statystyk zliczeń podanych w pełni od pierwszego kroku gołemu pniowi.
+Następne pytanie: nowe hipotezy (BROADEN) — z bramką nowości szukającą także pod nazwami zjawisk ogólnych.
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
