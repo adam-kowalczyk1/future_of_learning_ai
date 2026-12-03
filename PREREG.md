@@ -1487,3 +1487,21 @@ Kryteria H79 („systematyczny błąd w zestawach trudnych pochodzi z częstośc
 Moje przewidywanie zapisane z góry: 35–45% (nierozstrzygnięte); w zestawach trudnych zdanie niepoprawne ma częstsze słowa w ponad 60% par.
 
 Znane ograniczenia przed startem: jeden model (zliczeniowy); definicja zestawu trudnego pochodzi z tego samego modelu; wynik mówi o przyczynie błędu, nie daje metody.
+
+## Iteracja 80 — LLM — zliczanie rozszerzone o cechy nielokalne i mieszankę ziarnistości klas: czy zestawy trudne się ruszą? (BabyLM 10 mln słów + BLiMP; zero gradientu) (2026-12-03, cel v4, ostatni krok w głąb po Pętli Zewnętrznej nr 18)
+
+Skąd: Iteracja 79 — błąd w 17 zestawach trudnych siedzi w częstości lokalnych konstrukcji; n-gram klasowy trafia pełny kontekst 4 słów tylko w 23% pozycji (512 klas). Dwie tanie odpowiedzi: (1) mieszanka modeli o ziarnistościach 32 / 128 / 512 klas — rzadsze klasy dają gęstsze długie konteksty; (2) cechy spoza okna n-gramu: klasa pierwszego tokenu zdania (zdanie pytające czy oznajmujące) i zbiór klas, które wystąpiły w zdaniu co najmniej 5 pozycji wcześniej.
+
+Bramka nowości: `CZĘŚCIOWO ZNANE` — modele z wyzwalaczami (maksymalna entropia, lata 90.), mieszanki modeli klasowych i n-gramy z przeskokami są klasyką; pomiaru na BLiMP w reżimie 10 mln słów nie znalazłem (ta sama bramka co w Iteracji 74).
+
+Mechanizm (`scripts/blimp_count2.py`, `src/data/ngram_count.py` z testami): mieszanka = suma ważona prawdopodobieństw trzech modeli klasowych (9 zestawów wag); cechy nielokalne jako log-ilorazy naiwnego Bayesa z wagami λ (siatka 4 × 5); przy λ > 0 wynik zdania NIE jest prawdopodobieństwem (ocena nienormalizowana). Wybór mieszanki, a potem wag λ, na parach PARZYSTYCH; wynik na NIEPARZYSTYCH. Zestawy trudne = 17 zestawów z Iteracji 79.
+
+Kryteria H80 („cechy nielokalne i mieszanka ziarnistości ruszają zestawy trudne”):
+- POTWIERDZONE: wybrana konfiguracja ma na części testowej ≥ 61,6% makro ORAZ średnią zestawów trudnych (całość) ≥ 38% (z 28,3%);
+- ODRZUCONE: część testowa < 60,1%;
+- inaczej NIEROZSTRZYGNIĘTE.
+Jeśli ODRZUCONE albo NIEROZSTRZYGNIĘTE bez ruchu zestawów trudnych (< 33%): CONCLUDE areny gramatycznej dla metod minutowych (decyzja Pętli Zewnętrznej nr 18).
+
+Moje przewidywania zapisane z góry: mieszanka +0,3 do +1,0 pkt; cechy nielokalne od 0 do +1,5 pkt; razem 60–61,5%; potwierdzenie 15%, odrzucenie 45%.
+
+Znane ograniczenia przed startem: 20 + 9 konfiguracji wybieranych na połowie par; cechy naiwnego Bayesa są skorelowane (stąd wagi λ < 1); definicja zestawów trudnych pochodzi z modelu podstawowego.
