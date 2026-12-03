@@ -83,3 +83,22 @@ def test_model_computes_word_keys_itself_so_frozen_evaluators_work_unchanged():
     assert 0 < val_bpb(m, C) < 20
     r = blimp_accuracy(m, [("a", "syntax", b"these dogs are here .", b"these dog are here .")], orders=(2,), rows_log2=8)
     assert r["n_pairs"] == 1 and r["blimp_macro"] in (0.0, 1.0)
+
+
+def test_count_based_sampler_returns_words_seen_between_the_same_neighbour_classes():
+    from src.data.words import ContextSampler
+
+    rng = np.random.default_rng(0)
+    ids = rng.integers(1, 30, 5000)
+    cls_of = rng.integers(0, 5, 30)
+    cls = cls_of[ids]
+    g = ContextSampler(ids, cls)
+    seen = {}
+    for j in range(1, len(ids) - 1):
+        seen.setdefault((int(cls[j - 1]), int(cls[j + 1])), set()).add(int(ids[j]))
+    left, right = torch.from_numpy(cls[:-2]), torch.from_numpy(cls[2:])
+    out = g.sample(left, right, torch.rand(len(left), generator=torch.Generator().manual_seed(0)))
+    assert all(int(o) in seen[(int(a), int(b))] for o, a, b in zip(out.tolist(), left.tolist(), right.tolist()))
+    assert int(g.sample(torch.tensor([200]), torch.tensor([201]), torch.tensor([0.5]))[0]) == -1  # kontekst nigdy niewidziany
+    freq = torch.bincount(g.sample(left[:1].expand(4000), right[:1].expand(4000), torch.rand(4000, generator=torch.Generator().manual_seed(1))), minlength=30)
+    assert freq.sum() == 4000 and (freq > 0).sum() == len(seen[(int(left[0]), int(right[0]))])  # losuje wszystkie słowa tego kontekstu

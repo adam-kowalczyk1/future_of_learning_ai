@@ -15,6 +15,7 @@ tokenów (+ kubełek „inne”), pierwiastek, normalizacja; środki ważone lic
 Rodzaje kluczy: "w1"/"w2" — tożsamość 1 lub 2 ostatnich zakończonych tokenów; "cN" — klasy N ostatnich zakończonych tokenów.
 """
 import numpy as np
+import torch
 
 _P, _MIX = np.uint64(0x100000001B3), np.uint64(0x9E3779B97F4A7C15)
 _WORD, _SPACE = np.zeros(256, dtype=bool), np.zeros(256, dtype=bool)
@@ -104,3 +105,21 @@ class WordKeys:
             seq, n = (vid, int(spec[1:])) if spec[0] == "w" else (cls, int(spec[1:]))
             out.append(np.where(t - n + 1 >= lo, _seq_index(seq, n, rows_log2)[np.maximum(t, 0)], rows).reshape(Bn, T))
         return out
+
+
+class ContextSampler:
+    """Generator zliczeniowy podróbek (Iteracja 77): dla pozycji o klasach sąsiadów (lewa, prawa) losuje słowo, które w treningu
+    stało między takimi samymi klasami — z częstością empiryczną. Zero parametrów; budowa = jedno sortowanie wystąpień."""
+
+    def __init__(s, ids: np.ndarray, cls: np.ndarray, device="cpu"):
+        key = cls[:-2].astype(np.int64) * 256 + cls[2:]  # klucz wystąpienia j (1..N−2): klasy sąsiadów j−1 i j+1
+        order = np.argsort(key, kind="stable")
+        s.words = torch.from_numpy(ids[1:-1][order].astype(np.int64)).to(device)
+        s.start = torch.from_numpy(np.searchsorted(key[order], np.arange(65537))).to(device)
+
+    def sample(s, left, right, u):
+        """left, right: klasy sąsiadów (tensory long tego samego kształtu); u: liczby losowe z [0, 1). Kontekst niewidziany → −1."""
+        k = left * 256 + right
+        a, n = s.start[k], s.start[k + 1] - s.start[k]
+        r = a + (u * n).long().clamp(max=(n - 1).clamp(min=0))
+        return torch.where(n > 0, s.words[r.clamp(max=len(s.words) - 1)], torch.full_like(k, -1))

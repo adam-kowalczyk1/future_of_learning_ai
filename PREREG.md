@@ -1429,3 +1429,26 @@ Raportowane: przyrost każdej metody względem 104 s (pkt proc. na sześciokrotn
 Moje przewidywania zapisane z góry: KL 60–63%; BJ 59–61% (prosta z Iteracji 72 przy spodziewanym bpb ok. 1,62 daje 59,0); potwierdzenie 25%, odrzucenie 40%.
 
 Znane ograniczenia przed startem: dwa seedy; lr z budżetu 104 s (nie strojone na 600 s); harmonogram lr rozciągnięty na cały budżet; rozrzut seedów KL ok. 1 pkt.
+
+## Iteracja 77 — LLM — inny sygnał uczący: dyskryminator podmienionych słów z generatorem ZLICZENIOWYM na klasach (BabyLM 10 mln słów + BLiMP) (2026-12-03, cel v4, po Pętli Zewnętrznej nr 17)
+
+Skąd: Pętla Zewnętrzna nr 17 — wszystkie tanie metody przewidujące następny element kończą w paśmie 57,7–61% z tym samym profilem błędów; w zestawach trudnych zdanie niepoprawne jest lokalnie częstsze. Hipoteza: sygnał „odróżnij zdanie prawdziwe od lokalnie wiarygodnej podróbki” wymusza użycie reszty zdania.
+
+Bramka nowości: `CZĘŚCIOWO ZNANE`. Znane: wykrywanie podmienionych tokenów z generatorem-siecią (ELECTRA, ICLR 2020) i warianty z tańszym albo gotowym generatorem (Learning to Sample Replacements, 2021; Fast-ELECTRA, ICLR 2024). Nie znalazłem (Lacuna, 2 zapytania): generatora czysto zliczeniowego warunkowanego klasami sąsiadów, dyskryminatora na poziomie słów uczonego minuty na laptopie i jego oceny na BLiMP.
+
+Mechanizm (`scripts/rtd.py`; `src/data/words.py: ContextSampler` z testem): tokeny = słowa (słownik 121 998) + klasa słowa (254 klasy z zliczania); w oknie 64 tokenów ułamek p pozycji dostaje podróbkę — słowo wylosowane z rozkładu empirycznego słów, które w treningu stały między takimi samymi klasami lewego i prawego sąsiada; sieć dwustronna (4 warstwy d = 96, Muon dla macierzy bloków) daje dla każdej pozycji jedną liczbę: „podmienione czy oryginalne” (strata binarna na wszystkich pozycjach). Ocena zdania w BLiMP: zdanie między dwoma znakami nowej linii, wynik = suma log p(„oryginalne”) po tokenach zdania; para zaliczona, gdy zdanie poprawne ma wynik ściśle wyższy — te same pary i ta sama reguła co w `src/eval/blimp_eval.py`, ale INNA definicja wyniku zdania niż suma log-prawdopodobieństw modelu językowego (dyskryminator nie jest modelem prawdopodobieństwa zdań). Czas łączny obejmuje przygotowanie (klasy 9,1 s + tokeny i generator ok. 7 s).
+
+Biegi (`scripts/run_iter77.sh`):
+- 104 s łącznie, seed 0: p = 0,15 przy lr 0,016 i 0,032; p = 0,30 przy lr 0,016; kontrola — generator bez kontekstu (podróbka z samej częstości słów), p = 0,15, lr 0,016;
+- wybór konfiguracji z generatorem klasowym według PARZYSTYCH par (seed 0); świeże seedy 1 i 2 tej konfiguracji; kontrola bez kontekstu na seedzie 1;
+- 600 s łącznie: wybrana konfiguracja, seedy 0 i 1.
+
+Kryteria H77 (ta sama poprzeczka co w Iteracji 75), świeże seedy 1 i 2 przy 104 s, trafność makro na całości:
+- POTWIERDZONE: oba seedy ≥ 61,6% (zliczanie na klasach 59,57% + 2,0 pkt proc.);
+- ODRZUCONE: średnia < 59,6%;
+- inaczej NIEROZSTRZYGNIĘTE.
+Raportowane: 600 s wobec 60,78% (sieć na klasach) i 60,27% (przepis bajtowy); generator klasowy wobec generatora bez kontekstu; zestawy trudne (poniżej 40% w modelach językowych) — czy się ruszają; wariant oceny średnią zamiast sumy.
+
+Moje przewidywania zapisane z góry: przy 104 s 55–61%; potwierdzenie 20%, odrzucenie 50%; zestawy trudne poprawią się wyraźniej niż w modelach językowych z prawdopodobieństwem 40%. Próba dymna (40 kroków, 20 par na zestaw — nie pomiar): 47,3%.
+
+Znane ograniczenia przed startem: wynik zdania jako suma po tokenach karze dłuższe zdanie (jak w modelach językowych); dyskryminator widzi w teście pojedyncze zdanie, a w treningu okna wielu linii; podróbki tej samej klasy co oryginał mogą być poprawnymi zdaniami (szum etykiet); słowa spoza słownika w zdaniach testu (0,27%) mają wspólny wiersz osadzeń; porównanie z modelami językowymi nie jest „ta sama miara na innym modelu”, tylko inna rodzina modeli na tych samych parach.
