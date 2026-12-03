@@ -2647,6 +2647,52 @@ Werdykt: ODRZUCONE  (Decyzja pętli: DISCARD; trzecie odrzucenie z rzędu → P�
 Następne pytanie: Pętla Zewnętrzna nr 16 — trzeci raz z rzędu wczesna „pomoc” (podpowiedź, cel zgrubny) szkodzi w tej skali.
 ```
 
+```text
+Iteracja: 72 | Domena: LLM (cel v4; kalibracja nowej areny po Pętli Zewnętrznej nr 16) | Sprzęt: M1 Max MPS
+  (src/eval/blimp_eval.py — nowy zamrożony ewaluator; scripts/build_babylm.py, blimp_ngram.py, run_iter72.sh → logs/b72_*, blimp_ngram.json)
+Oś przełomu & Mechanizm: dane i jakość. Nowa miara: trafność na parach minimalnych BLiMP (67 zestawów, 59 875 par, 50% = losowo)
+  po nauce na 10 mln słów (BabyLM 2026 Strict-Small, 54,4 MB; trening = pierwsze 95%).
+Kotwica problemu & Odrzucone ukryte założenie: że bity na bajt wystarczą jako miara jakości modelu językowego uczonego od zera.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość) [VERIFIED]:
+                                                        val bpb (seedy 0/1/2)        BLiMP makro % (seedy 0/1/2)    średnia
+  klasyka: słowny n-gram, rzędy ≤ 1 / 2 / 3 / 4 / 5     —                            51,0 / 54,6 / 55,8 / 56,0 / 56,0   (zliczanie 30 s)
+  B: 4 warstwy d = 96, 2000 kroków, lr 0,008            2,0224 / 2,0255 / 2,0293     50,93 / 51,96 / 51,46          51,45
+  T: B + tablice n-gramów, lr 0,032                     1,8604 / 1,8633 / 1,8670     54,23 / 54,32 / 53,64          54,06
+  R: przepis pod zegarem (1 warstwa + tablice + Muon,
+     wsad 256), 104 s; kroki 1418 / 1277 / 1290         1,7277 / 1,7330 / 1,7358     58,13 / 57,39 / 57,25          57,59
+  B, 6000 kroków (seed 0)                               1,8660                       53,46
+  T, 6000 kroków (seed 0)                               1,7751                       55,60
+  lr (seed 0; wybór wg val bpb, optimum wewnątrz siatki): B 0,004 / 0,008 / 0,016 / 0,032 → 2,0986 / 2,0224 / 2,0371 / 2,1108
+     (BLiMP 52,0 / 50,9 / 51,9 / 51,9); T 0,016 / 0,032 / 0,064 → 1,8661 / 1,8604 / 1,9036 (BLiMP 53,3 / 54,2 / 53,7)
+  PPMd rzędu 16 (pełny kontekst) na tym korpusie: 1,6083 bpb; rzędu 6: 1,7741.
+  Dolne odniesienie „wybierz krótsze zdanie”: 31,1% (remisy długości 35,7%; z remisem jako pół punktu 48,9%); model przed treningiem
+  ok. 47% (próbka). Ocena BLiMP trwa 13–36 s; 25 ze 119 750 zdań uciętych do 128 bajtów.
+  Prosta przez 5 konfiguracji (B, T, B6000, T6000, R): BLiMP ≈ 91,1 − 19,8 · bpb, korelacja −0,965, reszty od −0,7 do +0,8 pkt proc.
+  Po dziedzinach (seed 0, B → T → R): morfologia 53 → 56 → 65; składnia 50 → 54 → 56; semantyka 41 → 47 → 49. Zyski R pochodzą
+  głównie ze zgody lokalnej (zgoda określnik–rzeczownik 53–54 → 83–88%); zgoda przez wtrącenie i „wyspy” są poniżej 50% i nie rosną.
+Artefakty Inżynieryjne & Testy (Full Dev): ewaluator z sumą kontrolną w FROZEN.sha256; tests/test_blimp.py (zgodność z ręczną sumą
+  log-prawdopodobieństw, także z tablicami; model wybiera zdanie widziane w treningu); 79 testów szybkich.
+Dowód / Literatura / Kod [etykiety]: prerejestracja 973a335 + poprawka typu liczbowego c48a23c przed pierwszym pomiarem [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H72a (arena użyteczna: każdy seed B ≥ 55%, rozstęp seedów ≤ 2 pkt, miara reaguje na trening): warunek pierwszy NIE spełniony
+  (B ma 50,9–52,0% — prawie losowo); rozstęp 1,0 pkt — spełniony; reakcja na trening — spełniona (B6000 − B = +2,5 pkt; T − B = +2,6 pkt
+  z pełną separacją). Warunki odrzucenia (B, T i R wszystkie < 53%) nie zaszły → NIEROZSTRZYGNIĘTE.
+  H72b (tablice kupują kompresję, nie gramatykę): kurs wymiany z dłuższego treningu 16,2 pkt proc. na bit/bajt; przewidywany zysk
+  tablic 2,62 pkt, rzeczywisty 2,61 pkt (stosunek 1,00 ≥ 0,8) → ODRZUCONE: tablice kupują gramatykę w tym samym kursie co dłuższy trening.
+  Audyt: (1) moje przewidywania były w większości za wysokie (klasyka 62–68% → 56,0; B 56–62% → 51,5; R 58–64% → 57,6; trafne tylko
+  B6000 − B); (2) biegi R pod zegarem zrobiły 1418 / 1277 / 1290 kroków w tym samym czasie — obciążenie maszyny zmieniało się
+  o ok. 10%, więc R ma niepewność od zegara, nie tylko od seedu; (3) kurs wymiany r pochodzi z jednego seeda; (4) optimum lr rodziny B
+  wypadło na krawędzi siatki, dołożyłem bieg przy 0,004 — optimum jest wewnątrz; (5) przepis R wygrywa z klasyką tylko o 1,6 pkt,
+  a klasyka kosztuje 30 s zliczania bez gradientu; (6) metryka sumuje log-prawdopodobieństwa po bajtach — zdania poprawne są częściej
+  dłuższe niż krótsze, więc długość nie pomaga modelowi.
+Werdykt: NIEROZSTRZYGNIĘTE  (Decyzja pętli: ITERATE w nowej arenie; H72b osobno: ODRZUCONE)
+  Miara gramatyczna reaguje na trening i ma rozdzielczość ok. 1 pkt proc., ale w tej skali modele leżą nisko (51–58%) i na jednej
+  prostej z kompresją: około 20 pkt proc. trafności na każdy bit na bajt. Żadna z pięciu konfiguracji nie odstaje od prostej
+  o więcej niż 0,8 pkt. Gramatyka jest tu produktem ubocznym kompresji, a zdobywana jest zgoda lokalna, nie zależności dalekie.
+Następne pytanie: co wyprowadza model PONAD prostą (więcej gramatyki przy tej samej kompresji i tym samym czasie)? Pierwszy kandydat:
+  abstrakcja przez zliczanie — klasy dystrybucyjne słów jako klucze tablic kontekstu (Iteracja 73).
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

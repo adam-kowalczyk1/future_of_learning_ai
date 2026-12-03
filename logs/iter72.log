@@ -1,3 +1,25 @@
 rząd ≤ 1: makro 0.5098 mikro 0.5078
 rząd ≤ 2: makro 0.5464 mikro 0.5447
 rząd ≤ 3: makro 0.5575 mikro 0.5561
+rząd ≤ 4: makro 0.5603 mikro 0.5588
+rząd ≤ 5: makro 0.56 mikro 0.5585
+WYNIK {"vocab": 121999, "train_tokens": 13772093, "count_s": 30.4, "total_s": 39.5, "unk_frac_in_blimp": 0.00269, "n_pairs": 59875}
+WYNIK {"name": "b72_B_lr0.016_s0", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.0371, "profile": {"wall_s": 113.8, "peak_rss_gib": 0.61, "mps_driver_gib": 2.49, "within_limit": true}, "blimp_macro": 0.5187}
+WYNIK {"name": "b72_T_lr0.032_s0", "mbytes": 51.342, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.8604, "profile": {"wall_s": 138.6, "peak_rss_gib": 2.81, "mps_driver_gib": 3.52, "within_limit": true}, "blimp_macro": 0.5423}
+WYNIK {"name": "b72_R_s0", "mbytes": 50.677, "steps": 1418, "tokens": 46465024, "final_val_bpb": 1.7277, "profile": {"wall_s": 109.6, "peak_rss_gib": 2.78, "mps_driver_gib": 3.58, "within_limit": true}, "blimp_macro": 0.5813}
+WYNIK {"name": "b72_B_lr0.008_s0", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.0224, "profile": {"wall_s": 114.4, "peak_rss_gib": 0.61, "mps_driver_gib": 2.49, "within_limit": true}, "blimp_macro": 0.5093}
+WYNIK {"name": "b72_B_lr0.032_s0", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.1108, "profile": {"wall_s": 117.2, "peak_rss_gib": 0.61, "mps_driver_gib": 2.49, "within_limit": true}, "blimp_macro": 0.5192}
+WYNIK {"name": "b72_T_lr0.016_s0", "mbytes": 51.342, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.8661, "profile": {"wall_s": 149.8, "peak_rss_gib": 2.81, "mps_driver_gib": 3.52, "within_limit": true}, "blimp_macro": 0.5326}
+WYNIK {"name": "b72_T_lr0.064_s0", "mbytes": 51.342, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.9036, "profile": {"wall_s": 154.0, "peak_rss_gib": 2.81, "mps_driver_gib": 3.52, "within_limit": true}, "blimp_macro": 0.5367}
+najlepsze lr wg val bpb: B 0.008, T 0.032
+WYNIK {"name": "b72_B_lr0.008_s1", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.0255, "profile": {"wall_s": 129.1, "peak_rss_gib": 0.61, "mps_driver_gib": 2.49, "within_limit": true}, "blimp_macro": 0.5196}
+WYNIK {"name": "b72_T_lr0.032_s1", "mbytes": 51.342, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.8633, "profile": {"wall_s": 160.0, "peak_rss_gib": 2.81, "mps_driver_gib": 3.52, "within_limit": true}, "blimp_macro": 0.5432}
+WYNIK {"name": "b72_B_lr0.008_s2", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.0293, "profile": {"wall_s": 129.6, "peak_rss_gib": 0.61, "mps_driver_gib": 2.49, "within_limit": true}, "blimp_macro": 0.5146}
+WYNIK {"name": "b72_T_lr0.032_s2", "mbytes": 51.342, "steps": 2000, "tokens": 16384000, "final_val_bpb": 1.867, "profile": {"wall_s": 155.0, "peak_rss_gib": 2.81, "mps_driver_gib": 3.52, "within_limit": true}, "blimp_macro": 0.5364}
+WYNIK {"name": "b72_B6000_s0", "mbytes": 1.009, "steps": 6000, "tokens": 49152000, "final_val_bpb": 1.866, "profile": {"wall_s": 346.2, "peak_rss_gib": 0.65, "mps_driver_gib": 2.49, "within_limit": true}, "blimp_macro": 0.5346}
+WYNIK {"name": "b72_T6000_s0", "mbytes": 51.342, "steps": 6000, "tokens": 49152000, "final_val_bpb": 1.7751, "profile": {"wall_s": 411.2, "peak_rss_gib": 2.86, "mps_driver_gib": 3.52, "within_limit": true}, "blimp_macro": 0.556}
+WYNIK {"name": "b72_R_s1", "mbytes": 50.677, "steps": 1277, "tokens": 41844736, "final_val_bpb": 1.733, "profile": {"wall_s": 109.6, "peak_rss_gib": 2.78, "mps_driver_gib": 3.58, "within_limit": true}, "blimp_macro": 0.5739}
+WYNIK {"name": "b72_R_s2", "mbytes": 50.677, "steps": 1290, "tokens": 42270720, "final_val_bpb": 1.7358, "profile": {"wall_s": 109.8, "peak_rss_gib": 2.78, "mps_driver_gib": 3.58, "within_limit": true}, "blimp_macro": 0.5725}
+data/babylm10m/train.bin ppmd_o6_1g {'bpb_val_given_train': 1.7741, 'bpb_whole': 1.8062, 'cpu_s_both': 10.2}
+data/babylm10m/train.bin ppmd_o16_2g {'bpb_val_given_train': 1.6083, 'bpb_whole': 1.6984, 'cpu_s_both': 27.9}
+data/babylm10m/train.bin xz_9e_128m {'bpb_val_given_train': 1.9209, 'bpb_whole': 2.0264, 'cpu_s_both': 65.5}

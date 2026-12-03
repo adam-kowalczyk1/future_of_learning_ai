@@ -1,0 +1,1 @@
+WYNIK {"name": "b72_B_lr0.004_s0", "mbytes": 1.009, "steps": 2000, "tokens": 16384000, "final_val_bpb": 2.0986, "profile": {"wall_s": 114.6, "peak_rss_gib": 0.61, "mps_driver_gib": 2.49, "within_limit": true}, "blimp_macro": 0.5204}

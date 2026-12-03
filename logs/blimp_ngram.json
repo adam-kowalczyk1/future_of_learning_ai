@@ -1,0 +1,30 @@
+{
+ "orders": {
+  "1": {
+   "blimp_macro": 0.5098,
+   "blimp_micro": 0.5078
+  },
+  "2": {
+   "blimp_macro": 0.5464,
+   "blimp_micro": 0.5447
+  },
+  "3": {
+   "blimp_macro": 0.5575,
+   "blimp_micro": 0.5561
+  },
+  "4": {
+   "blimp_macro": 0.5603,
+   "blimp_micro": 0.5588
+  },
+  "5": {
+   "blimp_macro": 0.56,
+   "blimp_micro": 0.5585
+  }
+ },
+ "vocab": 121999,
+ "train_tokens": 13772093,
+ "count_s": 30.4,
+ "total_s": 39.5,
+ "unk_frac_in_blimp": 0.00269,
+ "n_pairs": 59875
+}
