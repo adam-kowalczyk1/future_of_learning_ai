@@ -1233,3 +1233,21 @@ Kryteria (α = 1,0; val bpb, średnia z 3 seedów):
 Moje przewidywanie zapisane z góry: POTWIERDZONE (pułapka zostaje), różnica 0,05–0,10.
 
 Znane ograniczenia przed startem: lr nie strojone dla stałej wagi; α na dwóch wartościach; to nadal haszowane zliczenia, nie model Knesera–Neya.
+
+## Iteracja 68 — LLM / dynamika uczenia — mechanizm pułapki: ile informacji o następnym bajcie niesie pień? Sonda liniowa (enwik8, metryka okien) (2026-12-03, cel v4, tor A)
+
+Skąd: Iteracje 59–67 — pułapka jest odporna na kolejne próby wyjaśnienia jej inaczej. Dotąd „pień nie buduje cech” to interpretacja oparta na wyniku „samego pnia” (ok. 8 bpb), który mówi tylko, że pień z własną głowicą nie przewiduje sam — nie mówi, czy informacja jest w jego stanach.
+
+Bramka nowości: test mechanizmu własnego wyniku.
+
+Pomiar (`scripts/run_iter68.sh`; 4 warstwy d = 96, 2000 kroków, 3 seedy; modele zapisane w `data/ckpt68/`):
+- trzy rodzaje modeli: N — sama sieć bez priorytetu (lr 0,008); P0 — priorytet zliczeń od kroku 0 (lr 0,004); PA — priorytet włączany w krokach 600–1000 (lr 0,008);
+- sonda (`--probe_steps 500`, lr 0,01, wsad 64): cały model zamrożony, nowa głowica liniowa uczona od zera na stanach pnia BEZ priorytetu; wynik = val bpb sondy.
+
+Kryteria (bpb sondy, średnia z 3 seedów):
+- H68 (pień uczony z podpowiedzią od początku niesie wyraźnie mniej informacji): sonda(P0) − sonda(PA) ≥ 0,30 i pełna separacja → POTWIERDZONE; |sonda(P0) − sonda(PA)| < 0,10 → ODRZUCONE (informacja jest w obu pniach; pułapka leży w łączeniu z priorytetem, nie w cechach); inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane: sonda(N) jako odniesienie; różnica sonda(PA) − sonda(N) (ile pień traci, specjalizując się w reszcie po włączeniu priorytetu).
+
+Moje przewidywanie zapisane z góry: POTWIERDZONE — sonda(P0) ok. 3 bpb lub więcej, sonda(PA) ok. 2,3, sonda(N) ok. 2,13.
+
+Znane ograniczenia przed startem: sonda liniowa mierzy tylko informację dostępną liniowo z ostatniej warstwy; 500 kroków sondy może nie wystarczyć do zbieżności (ta sama liczba dla wszystkich); jeden rozmiar modelu.

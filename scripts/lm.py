@@ -40,6 +40,7 @@ ap.add_argument("--wq", choices=["fp", "ternary", "bin", "binste"], default="fp"
 ap.add_argument("--prior_ramp", default="", help="a,b: waga priorytetu ze zliczeń rośnie liniowo od 0 do 1 między krokami a i b (Iteracja 59)")
 ap.add_argument("--reader_ramp", default="", help="a,b: wkład czytników pamięci rośnie liniowo od 0 do 1 między ułamkami a i b budżetu treningu (Iteracja 60)")
 ap.add_argument("--count_interp", type=float, default=0.0, help="> 0: priorytet zliczeń z wygładzaniem interpolowanym (tyle pseudoobserwacji z rzędu niższego) i jednym uczonym skalarem zamiast wag mieszania (Iteracja 66)")
+ap.add_argument("--probe_steps", type=int, default=0, help="> 0 (z --load): sonda liniowa — zamroź cały model, wyucz nową głowicę przez tyle kroków BEZ priorytetu, podaj val bpb sondy i zakończ (Iteracja 68)")
 ap.add_argument("--mix_fixed", type=float, default=0.0, help="> 0: STAŁA łączna waga priorytetu zliczeń (rozłożona równo na rzędy), bez uczenia wag mieszania (Iteracja 67)")
 ap.add_argument("--prior_floor", type=float, default=0.0, help="> 0: log-prawdopodobieństwo pojedynczego rzędu w priorytecie nie niższe niż −wartość (Iteracja 66)")
 ap.add_argument("--mix_zero", type=int, default=0, help="1 = wagi mieszania priorytetu zliczeń startują od zera (podpowiedź wyłączona na starcie, model sam ją włącza; Iteracja 63)")
@@ -132,6 +133,22 @@ with Profile() as prof:
         if a.reset_tables:
             for e in m.ng:
                 torch.nn.init.zeros_(e.weight)
+    if a.probe_steps:  # ile informacji o następnym bajcie jest liniowo dostępne w stanach zamrożonego pnia
+        for p_ in m.parameters():
+            p_.requires_grad_(False)
+        own = round(val_bpb(m, C), 4)  # model taki, jak został wytrenowany (z priorytetem, jeśli go ma)
+        m.head = torch.nn.Linear(a.d, 256, bias=False).to(a.device)
+        m.prior_scale, opt_ = 0.0, torch.optim.AdamW(m.head.parameters(), lr=a.lr, weight_decay=0.0)
+        for _ in range(a.probe_steps):
+            x_, y_, ng_ = windows(C, 0, torch.randint(0, C.split - a.ctx - 1, (a.bs,), device=a.device), a.ctx)
+            loss_ = F.cross_entropy(m(x_, ng_).view(-1, 256), y_.reshape(-1))
+            opt_.zero_grad()
+            loss_.backward()
+            opt_.step()
+        probe = round(val_bpb(m, C), 4)
+        print("SONDA", json.dumps({"name": a.name, "own_val_bpb": own, "probe_bpb": probe, "probe_steps": a.probe_steps}), flush=True)
+        json.dump({"name": a.name, "own_val_bpb": own, "probe_bpb": probe, "cfg": vars(a)}, open(f"logs/{a.name}.json", "w"))
+        sys.exit(0)
     trunk0 = {n: p.detach().clone() for n, p in m.named_parameters() if not n.startswith("ng.")} if a.trunk_lr_mult == 0 else None
     also = {"start": round(val_bpb(m, C2), 4)} if C2 else {}
     prior_sched = tuple(int(v) for v in a.prior_ramp.split(",")) if a.prior_ramp else None
