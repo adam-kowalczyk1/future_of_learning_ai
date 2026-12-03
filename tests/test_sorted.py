@@ -142,3 +142,17 @@ def test_class_store_votes_with_real_bytes_and_starts_neutral():
         m.sw2.weight.fill_(0.3)
         assert not torch.allclose(out0, m(x, ng))
     assert torch.nn.functional.cross_entropy(m(x, ng).view(-1, 256), y.reshape(-1)).isfinite()
+
+
+def test_output_side_reader_votes_in_logits_and_starts_neutral():
+    torch.manual_seed(0)
+    m = ByteLM(LMConfig(d=32, layers=1, heads=2, ctx=8, sorted_k=2, sorted_out=True))
+    x = torch.randint(0, 256, (2, 8))
+    nb, ln, ok = torch.randint(0, 256, (2, 8, 4)), torch.randint(1, 22, (2, 8, 4)), torch.ones(2, 8, 4, dtype=torch.bool)
+    with torch.no_grad():
+        base = m(x, [(nb, ln, ok)])
+        m.sw.weight.fill_(2.0)
+        out = m(x, [(nb, ln, ok)])
+    diff = out - base  # różnica = dokładnie głosy: 2,0 na każde wystąpienie bajtu wśród sąsiadów
+    want = torch.zeros(2, 8, 256).scatter_add_(-1, nb, torch.full((2, 8, 4), 2.0))
+    assert torch.allclose(diff, want, atol=1e-5)

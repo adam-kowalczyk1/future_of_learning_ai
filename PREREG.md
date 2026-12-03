@@ -1273,3 +1273,24 @@ Kryteria (val bpb, średnia z 3 seedów):
 Moje przewidywanie zapisane z góry: H69a odrzucone (R2 wyraźnie gorsze od tablic uczonych, bo krok z priorytetem jest wolniejszy, a tablice uczone są lepsze także przy równych krokach); H69b nierozstrzygnięte (zysk 0,00–0,02).
 
 Znane ograniczenia przed startem: okno 30–50% niestrojone; przy budżecie czasu wynik zależy od obciążenia maszyny — jeśli czas kroku tego samego ramienia różni się między seedami o więcej niż 15%, zapisuję NIEROZSTRZYGNIĘTE z powodu warunków.
+
+## Iteracja 70 — LLM / dynamika uczenia — czy pułapka dotyczy też głosów posortowanej pamięci dodanych do WYJŚCIA? (enwik8, arena strumieniowa) (2026-12-03, cel v4, domknięcie toru A)
+
+Skąd: Pętla Zewnętrzna nr 15. Pułapka była mierzona dla jednej gotowej podpowiedzi na wyjściu (tablice zliczeń). Czytnik posortowanej pamięci (Iteracja 55) podawał swoje głosy na wejście i pułapki nie było (Iteracja 60). Tu te same głosy trafiają wprost do logitów.
+
+Bramka nowości: test ogólności własnego wyniku (`CZĘŚCIOWO ZNANE`; sąsiedzi: kNN-LM i pamięć podręczna neuronowa mieszane z modelem po fakcie; TRIME — trening z pamięcią na wyjściu od początku).
+
+Mechanizm: `sorted_out` — głosy sąsiadów (skalarna waga na długość dopasowania, start od zera) dodawane do logitów; waga całego wkładu `reader_scale` od kroku 0 albo włączana między 25% a 45% kroków.
+
+Biegi (`scripts/run_iter70.sh`; 1 warstwa d = 96 + tablice uczone na wejściu, Muon, wsad 256, lr 0,032, 700 kroków, równa liczba kroków, na przemian; miara: pozycje 64–127 w ocenie ścisłej):
+- O0: głosy pamięci w logitach od kroku 0, 3 seedy;
+- OL: głosy w logitach włączane między 25% a 45% kroków, 3 seedy.
+Odniesienie (Iteracja 60, te same ustawienia, czytnik na wejściu): 1,4825.
+
+Kryteria:
+- H70 (pułapka dotyczy też pamięci na wyjściu): O0 − OL ≥ 0,02 z pełną separacją → POTWIERDZONE; O0 − OL < 0,005 → ODRZUCONE; inaczej NIEROZSTRZYGNIĘTE.
+- Raportowane: wyjście wobec wejścia (O0, OL wobec 1,4825).
+
+Moje przewidywanie zapisane z góry: NIEROZSTRZYGNIĘTE albo ODRZUCONE (różnica < 0,02) — pień ma już uczone tablice na wejściu, które niosą łatwe statystyki, a wagi głosów startują od zera.
+
+Znane ograniczenia przed startem: jedno okno, lr nie strojone, 700 kroków; pień z tablicami wejściowymi to inna sytuacja niż goły pień z Iteracji 59 — wynik negatywny nie obala pułapki, tylko ogranicza jej zasięg.

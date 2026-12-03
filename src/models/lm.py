@@ -26,6 +26,7 @@ class LMConfig:
     sorted_m: int = 21
     sorted2_c: int = 0  # > 0: drugi czytnik (magazyn posortowany po klasach bajtów), tyle kanałów; wejście = przedostatni element ng
     sorted2_m: int = 40
+    sorted_out: bool = False  # czytnik pamięci głosuje wprost w LOGITACH (skalarna waga na długość dopasowania) zamiast na wejściu (Iteracja 70)
     sorted_c: int = 0  # > 0: czytnik sfaktoryzowany — c kanałów skalarnych wag zależnych od długości dopasowania (Iteracja 55)
 
 
@@ -93,7 +94,7 @@ class ByteLM(nn.Module):
         for e in s.ng:
             nn.init.zeros_(e.weight)  # start identyczny z modelem bez tablic
         if c.sorted_k:  # czytnik: wzmocnienie zależne od długości dopasowania × wiersz macierzy wyjściowej dla bajtu sąsiada
-            s.sw, s.sl = nn.Embedding(c.sorted_m + 1, c.sorted_c or c.d), nn.Embedding(c.sorted_m + 1, c.d)
+            s.sw, s.sl = nn.Embedding(c.sorted_m + 1, 1 if c.sorted_out else (c.sorted_c or c.d)), nn.Embedding(c.sorted_m + 1, c.d)
             nn.init.zeros_(s.sw.weight)
             if c.sorted_c:  # losowe wzmocnienia kanałów łamią symetrię między kanałami
                 s.sa = nn.Parameter(torch.randn(c.sorted_c, c.d))
@@ -128,7 +129,7 @@ class ByteLM(nn.Module):
             g = ((F.one_hot(ln, s.cfg.sorted2_m + 1).to(h.dtype) @ s.sw2.weight) * ok[..., None]).transpose(-1, -2)
             votes = torch.zeros(*g.shape[:-1], 256, device=g.device, dtype=g.dtype).scatter_add_(-1, nb[:, :, None, :].expand_as(g), g)
             h = h + s.reader_scale * (((votes @ s.head.weight) * (s.sa2 * s.cfg.d**0.5)).sum(-2) + s.sl2(ln.max(-1).values))
-        if s.cfg.sorted_k:
+        if s.cfg.sorted_k and not s.cfg.sorted_out:
             nb, ln, ok = ng[-1]
             # wagi wg długości dopasowania przez one-hot × macierz: wsteczne przejście nn.Embedding przy milionie indeksów
             # w 22 wiersze zajmowało na MPS ok. 210 ms na krok (pomiar 2026-12-02), ta postać ok. 11 ms; funkcja ta sama
@@ -142,6 +143,10 @@ class ByteLM(nn.Module):
         for b in s.blocks:
             h = b(h)
         out = s.head(s.nf(h))
+        if s.cfg.sorted_k and s.cfg.sorted_out:  # głosy sąsiadów dodawane do logitów: gotowa podpowiedź na wyjściu
+            nb, ln, ok = ng[-1]
+            g = (F.one_hot(ln, s.cfg.sorted_m + 1).to(out.dtype) @ s.sw.weight).squeeze(-1) * ok
+            out = out + s.reader_scale * torch.zeros_like(out).scatter_add_(-1, nb, g)
         if s.mix is not None:
             cn = torch.stack([t[i] for t, i in zip(s.cnt, ng)], 2)  # B×T×K×256
             if loo is not None:
