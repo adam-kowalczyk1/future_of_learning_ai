@@ -1,0 +1,28 @@
+struktura 1 ('nn', True, 64) seed 65 krok 2400: {'in_mean': 0.1088, 'out_mean': 0.17333, 'out_q90': 
+struktura 1 ('nn', True, 64) seed 61 krok 2400: {'in_mean': 0.10818, 'out_mean': 0.1851, 'out_q90': 
+struktura 1 ('nn', True, 64) seed 63 krok 2400: {'in_mean': 0.10879, 'out_mean': 0.18102, 'out_q90':
+struktura 1 ('nn', True, 64) seed 62 krok 2400: {'in_mean': 0.10936, 'out_mean': 0.18474, 'out_q90':
+struktura 1 ('nn', True, 64) seed 60 krok 2400: {'in_mean': 0.11025, 'out_mean': 0.18341, 'out_q90':
+struktura 1 ('nn', True, 64) seed 64 krok 2400: {'in_mean': 0.10869, 'out_mean': 0.1834, 'out_q90': 
+struktura 1 ('nn', True, 64) seed 60 krok 600: {'in_mean': 0.11497, 'out_mean': 0.18596, 'out_q90': 
+struktura 1 ('nn', True, 64) seed 60 krok 600: {'in_mean': 0.11397, 'out_mean': 0.18358, 'out_q90': 
+struktura 1 ('nn', True, 64) seed 61 krok 600: {'in_mean': 0.11283, 'out_mean': 0.17663, 'out_q90': 
+struktura 1 ('nn', True, 64) seed 61 krok 600: {'in_mean': 0.11361, 'out_mean': 0.18171, 'out_q90': 
+struktura 1 ('nn', True, 64) seed 62 krok 600: {'in_mean': 0.11185, 'out_mean': 0.20007, 'out_q90': 
+struktura 1 ('nn', True, 64) seed 62 krok 600: {'in_mean': 0.11063, 'out_mean': 0.19786, 'out_q90': 
+struktura 1 ('nn', True, 64) seed 63 krok 600: {'in_mean': 0.11244, 'out_mean': 0.19524, 'out_q90': 
+struktura 1 ('nn', True, 64) seed 64 krok 600: {'in_mean': 0.11213, 'out_mean': 0.19828, 'out_q90': 
+struktura 1 ('nn', True, 64) seed 63 krok 600: {'in_mean': 0.11145, 'out_mean': 0.19145, 'out_q90': 
+struktura 1 ('nn', True, 64) seed 64 krok 600: {'in_mean': 0.11141, 'out_mean': 0.19421, 'out_q90': 
+struktura 1 ('nn', True, 64) seed 65 krok 600: {'in_mean': 0.11401, 'out_mean': 0.19216, 'out_q90': 
+struktura 1 ('nn', True, 64) seed 65 krok 600: {'in_mean': 0.11238, 'out_mean': 0.18981, 'out_q90': 
+kroki 150 {'in_mean': 0.1254, 'out_mean': 0.1956, 'out_q90': 0.3505, 'one_delay': 0.1397, 'one_mass': 0.1275, 'grid_d8_b0.45': 0.3613, 'servo': 0.1327}
+kroki 300 {'in_mean': 0.1173, 'out_mean': 0.1884, 'out_q90': 0.351, 'one_delay': 0.1329, 'one_mass': 0.1188, 'grid_d8_b0.45': 0.3748, 'servo': 0.1231}
+kroki 600 {'in_mean': 0.1129, 'out_mean': 0.1916, 'out_q90': 0.3572, 'one_delay': 0.1359, 'one_mass': 0.1129, 'grid_d8_b0.45': 0.3949, 'servo': 0.1158}
+kroki 1200 {'in_mean': 0.1102, 'out_mean': 0.1895, 'out_q90': 0.3518, 'one_delay': 0.1353, 'one_mass': 0.1106, 'grid_d8_b0.45': 0.3926, 'servo': 0.1148}
+kroki 2400 {'in_mean': 0.109, 'out_mean': 0.1818, 'out_q90': 0.3371, 'one_delay': 0.1338, 'one_mass': 0.1098, 'grid_d8_b0.45': 0.3736, 'servo': 0.1115}
+600 → 2400 {'in_pct_each': [np.float64(-3.94), np.float64(-4.56), np.float64(-1.91), np.float64(-3.03), np.float64(-2.89), np.float64(-4.32)], 'out_pct_each': [np.float64(-1.12), np.float64(2.51), np.float64(-7.45), np.float64(-6.96), np.float64(-7.15), np.float64(-9.63)], 'in_pct_mean': -3.44, 'out_pct_mean': -4.97, 'n_in_decrease': 6, 'n_out_increase': 1, 'n': 6}
+krok o najniższym koszcie poza zakresem w każdym biegu: [300, 600, 1200, 1200, 300, 2400]
+kara 0,001 (600 kroków): {'in_mean': 0.1132, 'out_mean': 0.1922, 'out_q90': 0.3579, 'one_delay': 0.1367, 'one_mass': 0.113, 'grid_d8_b0.45': 0.3952, 'servo': 0.1156}
+kara 0,1 (600 kroków): {'in_mean': 0.1121, 'out_mean': 0.1889, 'out_q90': 0.3536, 'one_delay': 0.1326, 'one_mass': 0.113, 'grid_d8_b0.45': 0.393, 'servo': 0.1171}
+kara 0,01 (600 kroków, te same seedy z długich biegów): {'in_mean': 0.1129, 'out_mean': 0.1916, 'out_q90': 0.3572, 'one_delay': 0.1359, 'one_mass': 0.1129, 'grid_d8_b0.45': 0.3949, 'servo': 0.1158}

@@ -3088,6 +3088,38 @@ Werdykt: NIEROZSTRZYGNIĘTE  (Decyzja pętli: KEEP wyniku 83 z mechanizmem z H84
 Następne pytanie: wybór następnej pozycji z kolejki (robotyka dała, co mogła tanio).
 ```
 
+```text
+Iteracja: 85 | Domena: Robotyka (WYŁĄCZNIE symulacja; cel v4; test przyczynowy z findings 1v) | Sprzęt: M1 Max, CPU, 18 biegów
+  (scripts/arm_screen.py z --rate_pen, arm_tradeoff_analyze.py; run_iter85.sh → logs/r85*, logs/arm_tradeoff.json)
+Oś przełomu & Mechanizm: jakość / odporność. Czy zależność między seedami (lepszy w zakresie = gorszy poza zakresem, r = −0,85)
+  to przyczynowa krzywa wymiany, po której polityka przesuwa się z długością treningu albo z karą za zmianę momentu.
+Kotwica problemu & Odrzucone ukryte założenie: że korelacja między biegami oznacza wymianę w obrębie biegu.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość) [VERIFIED]: sama sieć (pamięć akcji, 64), 6 świeżych seedów (60–65), średnie:
+  kroki treningu                  150      300      600      1200     2400
+  koszt w zakresie                0,1254   0,1173   0,1129   0,1102   0,1090
+  koszt poza zakresem             0,1956   0,1884   0,1916   0,1895   0,1818
+  komórka opóźnienie 8 × tarcie × 0,45   0,3613   0,3748   0,3949   0,3926   0,3736
+  600 → 2400 w poszczególnych biegach: w zakresie −3,94 / −4,56 / −1,91 / −3,03 / −2,89 / −4,32% (średnio −3,44%; 6 z 6 spadków);
+  poza zakresem −1,12 / +2,51 / −7,45 / −6,96 / −7,15 / −9,63% (średnio −4,97%; wzrost w 1 z 6).
+  Krok o najniższym koszcie poza zakresem w każdym biegu: 300, 600, 1200, 1200, 300, 2400.
+  Kara za zmianę momentu przy 600 krokach (w zakresie / poza zakresem): 0,001: 0,1132 / 0,1922;  0,01: 0,1129 / 0,1916;  0,1: 0,1121 / 0,1889.
+Artefakty Inżynieryjne & Testy (Full Dev): opcja wagi kary w skrypcie (domyślnie bez zmian); punkty kontrolne w jednym biegu.
+Dowód / Literatura / Kod [etykiety]: prerejestracja 3445fba [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H85 (600 → 2400 kroków: w zakresie −1% i poza zakresem +3%, każde w ≥ 5 z 6 biegów → potwierdzone; koszt poza zakresem przy 2400
+  nie wyższy niż przy 600 → odrzucone): w zakresie −3,44%, poza zakresem −4,97% → ODRZUCONE.
+  Audyt: (1) moje przewidywanie (potwierdzenie 55%) i „wniosek praktyczny” z sekcji 1v były błędne: dłuższy trening poprawia OBA
+  koszty, a większa kara za zmianę momentu też nie pogarsza wyniku w zakresie; (2) korelacja między seedami przy 600 krokach
+  (r = −0,85 na 24 biegach) pozostaje faktem pomiarowym, ale nie jest krzywą wymiany w obrębie biegu; (3) przebieg kosztu poza zakresem
+  nie jest monotoniczny (garb przy 600–1200 krokach w komórce krytycznej), więc budżet 600 kroków z Iteracji 81–84 wypadał w pobliżu
+  najgorszego miejsca; (4) to podważa ogólność wyniku 83: porównanie „sama sieć wobec PD + sieć” było robione przy jednym, krótkim
+  budżecie — trzeba je powtórzyć przy dłuższym treningu; (5) 6 seedów.
+Werdykt: ODRZUCONE  (Decyzja pętli: DISCARD hipotezy o krzywej wymiany; sprawdzić trwałość wyniku 83 przy dłuższym treningu)
+  Polityka nie przesuwa się z długością treningu po krzywej „lepiej w zakresie, gorzej poza nim”: przy 2400 krokach jest lepsza
+  i tu, i tu. Zalecenie o wybieraniu polityk „gorszych w symulatorze” nie ma podstaw.
+Następne pytanie: czy strata odporności rusztowania PD (Iteracje 83–84, 600 kroków) utrzymuje się przy 2400 krokach (Iteracja 86).
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
@@ -3498,6 +3530,8 @@ Na 24 biegach samej sieci (seedy 20–31 i 40–51, ten sam kod i trening) koszt
 **Wniosek praktyczny (do sprawdzenia przyczynowo w Iteracji 85):** wybieranie polityki albo punktu zatrzymania treningu według wyniku w symulatorze z fizyką treningową systematycznie wybiera polityki najmniej odporne na opóźnienie.
 
 **Czego nie twierdzę.** To klasyczna wymiana między szybkością regulacji a zapasem stabilności; zależy od tego, jakie odchylenia fizyki uznajemy za „poza zakresem” (dla samych mas znak jest odwrotny). Analiza jest po fakcie; jedno ramię, jeden symulator.
+
+**Dopisek po Iteracji 85 (12:25):** test przyczynowy tego „wniosku praktycznego” wypadł negatywnie — dłuższy trening (600 → 2400 kroków) poprawia koszt w zakresie o 3,4% i poza zakresem o 5,0%. Korelacja między seedami przy 600 krokach jest faktem pomiarowym, ale nie jest krzywą wymiany, po której polityka przesuwa się w trakcie treningu; zalecenia o wyborze polityk nie wolno z niej wyprowadzać.
 
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
