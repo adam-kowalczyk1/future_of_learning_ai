@@ -40,6 +40,7 @@ ap.add_argument("--wq", choices=["fp", "ternary", "bin", "binste"], default="fp"
 ap.add_argument("--prior_ramp", default="", help="a,b: waga priorytetu ze zliczeń rośnie liniowo od 0 do 1 między krokami a i b (Iteracja 59)")
 ap.add_argument("--reader_ramp", default="", help="a,b: wkład czytników pamięci rośnie liniowo od 0 do 1 między ułamkami a i b budżetu treningu (Iteracja 60)")
 ap.add_argument("--count_interp", type=float, default=0.0, help="> 0: priorytet zliczeń z wygładzaniem interpolowanym (tyle pseudoobserwacji z rzędu niższego) i jednym uczonym skalarem zamiast wag mieszania (Iteracja 66)")
+ap.add_argument("--mix_fixed", type=float, default=0.0, help="> 0: STAŁA łączna waga priorytetu zliczeń (rozłożona równo na rzędy), bez uczenia wag mieszania (Iteracja 67)")
 ap.add_argument("--prior_floor", type=float, default=0.0, help="> 0: log-prawdopodobieństwo pojedynczego rzędu w priorytecie nie niższe niż −wartość (Iteracja 66)")
 ap.add_argument("--mix_zero", type=int, default=0, help="1 = wagi mieszania priorytetu zliczeń startują od zera (podpowiedź wyłączona na starcie, model sam ją włącza; Iteracja 63)")
 ap.add_argument("--prior_drop", type=float, default=0.0, help="kontrola: w każdym kroku priorytet wyłączony z tym prawdopodobieństwem (bez kolejności)")
@@ -112,6 +113,11 @@ with Profile() as prof:
         torch.nn.init.zeros_(m.mix.bias)
     if a.prior_floor:
         m.prior_floor = a.prior_floor
+    if a.mix_fixed and m.mix is not None:
+        m.mix.weight.data.zero_()
+        m.mix.bias.data.fill_(a.mix_fixed / n_counts)
+        for p_ in m.mix.parameters():
+            p_.requires_grad_(False)
     if a.count_interp and m.mix is not None:
         m.count_interp, m.count_mu = True, a.count_interp
         m.palpha = torch.nn.Parameter(torch.ones((), device=a.device))

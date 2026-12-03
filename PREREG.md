@@ -1216,3 +1216,20 @@ Kryteria (val bpb, średnia z 3 seedów, osobno dla V1 i V2):
 Moje przewidywanie zapisane z góry: V2 zachowa efekt (≥ 0,04), V1 częściowo (słabszy priorytet → mniejsza różnica, 0,02–0,04).
 
 Znane ograniczenia przed startem: lr nie strojone osobno dla wariantów; to nadal priorytet z haszowanych zliczeń, nie model Knesera–Neya; rozbieżność z NGRAMRES może wynikać także ze skali (tokeny, 100 M+ parametrów), czego tu nie sprawdzę.
+
+## Iteracja 67 — LLM / dynamika uczenia — czy pułapka zależy od tego, że model sam stroi wagę priorytetu? Stała waga jak w NGRAMRES (enwik8, metryka okien) (2026-12-03, cel v4, tor A)
+
+Skąd: Iteracja 66 — pułapka nie zależy od postaci statystyk, ale rozbieżność z literaturą (priorytet od początku pomaga) pozostaje. Najbliższa różnica, którą umiem tu odtworzyć: w NGRAMRES waga priorytetu jest STAŁYM hiperparametrem, u mnie model uczy wagi mieszania (i w Iteracji 63 zachłannie je podnosi).
+
+Bramka nowości: kontrola mechanizmu własnego wyniku.
+
+Biegi (`scripts/run_iter67.sh`; 4 warstwy d = 96, 2000 kroków, cztery rzędy, wagi mieszania zamrożone: łączna waga α rozłożona równo na rzędy; lr z Iteracji 59 bez strojenia: P0 0,004, PA 0,008 z oknem 600–1000; na przemian):
+- α = 1,0 (średnia geometryczna rzędów; sama daje 2,387 bpb): P0 i PA, 3 seedy;
+- α = 0,5: P0 i PA, 1 seed — informacyjnie.
+
+Kryteria (α = 1,0; val bpb, średnia z 3 seedów):
+- H67 (pułapka nie zależy od uczenia wagi): P0 − PA ≥ 0,04 z pełną separacją → POTWIERDZONE; P0 − PA < 0,015 → ODRZUCONE (przy stałej wadze pułapki nie ma — to tłumaczyłoby rozbieżność z NGRAMRES); inaczej NIEROZSTRZYGNIĘTE.
+
+Moje przewidywanie zapisane z góry: POTWIERDZONE (pułapka zostaje), różnica 0,05–0,10.
+
+Znane ograniczenia przed startem: lr nie strojone dla stałej wagi; α na dwóch wartościach; to nadal haszowane zliczenia, nie model Knesera–Neya.
