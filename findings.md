@@ -3298,5 +3298,12 @@ Wniosek dla bramki nowości: zjawisko ogólne — `ZNANE`; moja instancja i pomi
 - **Findings of the Third BabyLM Challenge** (2025): w reżimie 10–100 mln słów wynik nie koreluje silnie z FLOPs treningu; duży wpływ tokenizacji.
 - Hipotezy z bazy odłożone po bramce: ranking regulatorów z symulatora z luką dynamiki ważoną polityką (bliskie prace 2020–2026); zegar Adama liczony wystąpieniami wiersza (u mnie już zmierzone w Iteracji 37).
 
+### 2.9 Oficjalne punkty odniesienia konkursu BabyLM na teście BLiMP (odczytane 2026-12-03 z kart modeli na Hugging Face) `[REPORTED]`
+
+- `BabyLM-community/babylm-baseline-10m-gpt2`: GPT-2 Small, 124 M parametrów, 10 epok po 10 mln słów (ok. 100 mln słów ekspozycji, 21 300 kroków × 16 × 512 tokenów): **BLiMP 66,36%**.
+- `BabyLM-community/babylm-baseline-10m-gpt-bert-causal-focus`: GPT-BERT, 31 M parametrów, 10 epok: **BLiMP 71,66%** (ocena przyczynowa), 69,07% (ocena z maskowaniem).
+- Zastrzeżenia: to punkty odniesienia edycji 2025 (karta mówi o „filtrowanej wersji” BLiMP); mój test to `BabyLM-BLIMP-Filtered` z kolekcji 2026, a korpus 2026 jest dodatkowo oczyszczony — liczby są porównywalne co do rzędu, nie co do dziesiątych części punktu. Nie uruchamiałem tych modeli sam.
+- Moje wyniki na tej skali: zliczanie na klasach słów 59,6% (niecała minuta CPU, zero gradientu); małe sieci 57,7–58,9% (104 s) i 60,3–60,8% (600 s). Do naiwnego punktu odniesienia brakuje 5,6–6,8 pkt, do GPT-BERT 11–12 pkt.
+
 ## 3. Otwarte pytania
 (uzupełniane po iteracjach)
