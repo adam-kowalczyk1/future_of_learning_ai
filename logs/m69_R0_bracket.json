@@ -1,0 +1,35 @@
+{
+ "tag": "m69_R0",
+ "param": "lr",
+ "points_seed0": {
+  "0.032": 2.2771,
+  "0.064": 2.279
+ },
+ "best": 0.032,
+ "bracketed": false,
+ "best_seeds": [
+  2.2771,
+  2.2752,
+  2.2782
+ ],
+ "rest": [
+  "--corpus",
+  "data/dl_enwik8/enwik8",
+  "--time_budget_s",
+  "103.9",
+  "--eval_every",
+  "100000000",
+  "--timeout_s",
+  "1800",
+  "--opt",
+  "muon",
+  "--muon_lr",
+  "0.04",
+  "--layers",
+  "1",
+  "--bs",
+  "256",
+  "--novel",
+  "0"
+ ]
+}

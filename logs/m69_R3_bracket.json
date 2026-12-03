@@ -1,0 +1,43 @@
+{
+ "tag": "m69_R3",
+ "param": "lr",
+ "points_seed0": {
+  "0.032": 1.8116,
+  "0.064": 1.8022,
+  "0.128": 1.8016,
+  "0.256": 1.8136
+ },
+ "best": 0.128,
+ "bracketed": true,
+ "best_seeds": [
+  1.8016,
+  1.8034,
+  1.8087
+ ],
+ "rest": [
+  "--corpus",
+  "data/dl_enwik8/enwik8",
+  "--time_budget_s",
+  "103.9",
+  "--eval_every",
+  "100000000",
+  "--timeout_s",
+  "1800",
+  "--opt",
+  "muon",
+  "--muon_lr",
+  "0.04",
+  "--layers",
+  "1",
+  "--bs",
+  "256",
+  "--novel",
+  "0",
+  "--ngram_orders",
+  "2,3,4,6",
+  "--tables",
+  "both",
+  "--prior_ramp",
+  "0.3,0.5"
+ ]
+}

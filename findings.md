@@ -2544,6 +2544,37 @@ Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP)
 Następne pytanie: synteza (Pętla Zewnętrzna nr 15).
 ```
 
+```text
+Iteracja: 69 | Domena: LLM (cel v4, domknięcie toru A; bramka nowości: ZNANE co do składników — inżynieria przepisu) | Sprzęt: M1 Max MPS, maszyna nieobciążona (kontrola dryfu na końcu)
+  (okno priorytetu jako ułamek budżetu czasu w train_lm; scripts/run_iter69.sh → logs/m69_*)
+Oś przełomu & Mechanizm: praktyczna wartość wyniku z Iteracji 59–68 — priorytet zliczeń włączany późno jako darmowy zamiennik
+  albo dodatek do uczonych tablic n-gramów w najlepszym przepisie pod zegarem (1 warstwa d = 96, Muon, wsad 256), przy równym czasie.
+Kotwica problemu & Odrzucone ukryte założenie: że zasada z toru A przekłada się na lepszy przepis treningu.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, metryka okien 128, 103,9 s czasu treningu, lr strojone
+  w każdym ramieniu, 3 seedy [VERIFIED]:
+                                                  val bpb (seedy)              średnia   kroki        ms/krok    lr (seed 0)
+      R0: bez tablic                              2,2771 / 2,2752 / 2,2782     2,2768    1602–1603    65         0,032 → 2,277; 0,064 → 2,279
+      R1: tablice uczone na wejściu (przepis)     1,7667 / 1,7732 / 1,7833     1,7744    1276–1377    76–81      0,032 → 1,776; 0,064 → 1,767; 0,128 → 1,776
+      R2: priorytet zliczeń włączany w 30–50%     2,0292 / 2,0295 / 2,0296     2,0294    958–978      106–109    0,032 → 2,030; 0,064 → 2,029; 0,128 → 2,039
+      R3: tablice uczone + priorytet późno        1,8016 / 1,8034 / 1,8087     1,8046    839–848      123–124    0,032 → 1,812; 0,064 → 1,802; 0,128 → 1,802; 0,256 → 1,814
+  Kontrola dryfu: R1 powtórzony na końcu kolejki 1,7745 (1258 kroków) — zgodny z R1 i z Iteracją 52 (1,7737).
+  Priorytet kosztuje: krok dłuższy o 35–55% (odczyt czterech wierszy po 256 liczb na pozycję), więc mniej kroków w budżecie.
+  Pamięć modelu: R2 0,35 MB uczonych parametrów (tablice zliczeń to dane) wobec 50,7 MB w R1 (16 bitów).
+Artefakty Inżynieryjne & Testy (Full Dev): --prior_ramp przyjmuje ułamki budżetu; 74 testy szybkie + 2 wolne (regresja domyślnej
+  ścieżki sprawdzona 02:58).
+Dowód / Literatura / Kod [etykiety]: prerejestracja c81896f [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H69a (R2 ≤ R1 + 0,02 → darmowy zamiennik; ≥ R1 + 0,08 → odrzucone): R2 − R1 = +0,255 → ODRZUCONE.
+  H69b (R3 ≤ R1 − 0,02 z separacją → dodatek pomaga; ≥ R1 − 0,005 → odrzucone): R3 − R1 = +0,030 → ODRZUCONE.
+  Oba zgodne z kierunkiem moich przewidywań (dla H69b spodziewałem się braku zysku, wyszła strata).
+  Audyt: (1) czas kroku w ramionach stabilny (rozrzut ≤ 8%), kontrola dryfu czysta; (2) R0: lr na dolnym brzegu siatki — bez znaczenia
+  dla werdyktów; (3) okno 30–50% niestrojone; (4) w R3 priorytet dubluje to, co tablice uczone już niosą, a kosztuje czas.
+Werdykt: ODRZUCONE  (Decyzja pętli: DISCARD jako przepis; wynik toru A pozostaje wynikiem o dynamice uczenia)
+  Przy równym czasie priorytet zliczeń włączany późno poprawia model bez tablic o 0,25 bpb, ale przegrywa z tablicami uczonymi
+  o 0,26 i dodany do nich pogarsza wynik o 0,03, bo spowalnia krok. W najlepszym przepisie nie ma z niego pożytku.
+Następne pytanie: czy pułapka dotyczy też innej gotowej podpowiedzi na wyjściu — głosów posortowanej pamięci (Iteracja 70).
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

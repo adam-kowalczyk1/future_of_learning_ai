@@ -1,0 +1,25 @@
+m69_R1_lr0.032_s0: val_bpb 1.7757
+m69_R1_lr0.064_s0: val_bpb 1.7667
+m69_R1_lr0.128_s0: val_bpb 1.7764
+m69_R1_lr0.064_s1: val_bpb 1.7732
+m69_R1_lr0.064_s2: val_bpb 1.7833
+WYNIK {"tag": "m69_R1", "param": "lr", "points_seed0": {"0.032": 1.7757, "0.064": 1.7667, "0.128": 1.7764}, "best": 0.064, "bracketed": true, "best_seeds": [1.7667, 1.7732, 1.7833], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--time_budget_s", "103.9", "--eval_every", "100000000", "--timeout_s", "1800", "--opt", "muon", "--muon_lr", "0.04", "--layers", "1", "--bs", "256", "--novel", "0", "--ngram_orders", "2,3,4,6"]}
+m69_R3_lr0.032_s0: val_bpb 1.8116
+m69_R3_lr0.064_s0: val_bpb 1.8022
+m69_R3_lr0.128_s0: val_bpb 1.8016
+m69_R3_lr0.256_s0: val_bpb 1.8136
+m69_R3_lr0.128_s1: val_bpb 1.8034
+m69_R3_lr0.128_s2: val_bpb 1.8087
+WYNIK {"tag": "m69_R3", "param": "lr", "points_seed0": {"0.032": 1.8116, "0.064": 1.8022, "0.128": 1.8016, "0.256": 1.8136}, "best": 0.128, "bracketed": true, "best_seeds": [1.8016, 1.8034, 1.8087], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--time_budget_s", "103.9", "--eval_every", "100000000", "--timeout_s", "1800", "--opt", "muon", "--muon_lr", "0.04", "--layers", "1", "--bs", "256", "--novel", "0", "--ngram_orders", "2,3,4,6", "--tables", "both", "--prior_ramp", "0.3,0.5"]}
+m69_R2_lr0.032_s0: val_bpb 2.0302
+m69_R2_lr0.064_s0: val_bpb 2.0292
+m69_R2_lr0.128_s0: val_bpb 2.0385
+m69_R2_lr0.064_s1: val_bpb 2.0295
+m69_R2_lr0.064_s2: val_bpb 2.0296
+WYNIK {"tag": "m69_R2", "param": "lr", "points_seed0": {"0.032": 2.0302, "0.064": 2.0292, "0.128": 2.0385}, "best": 0.064, "bracketed": true, "best_seeds": [2.0292, 2.0295, 2.0296], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--time_budget_s", "103.9", "--eval_every", "100000000", "--timeout_s", "1800", "--opt", "muon", "--muon_lr", "0.04", "--layers", "1", "--bs", "256", "--novel", "0", "--ngram_orders", "2,3,4,6", "--tables", "counts", "--prior_ramp", "0.3,0.5"]}
+m69_R0_lr0.032_s0: val_bpb 2.2771
+m69_R0_lr0.064_s0: val_bpb 2.279
+m69_R0_lr0.032_s1: val_bpb 2.2752
+m69_R0_lr0.032_s2: val_bpb 2.2782
+WYNIK {"tag": "m69_R0", "param": "lr", "points_seed0": {"0.032": 2.2771, "0.064": 2.279}, "best": 0.032, "bracketed": false, "best_seeds": [2.2771, 2.2752, 2.2782], "rest": ["--corpus", "data/dl_enwik8/enwik8", "--time_budget_s", "103.9", "--eval_every", "100000000", "--timeout_s", "1800", "--opt", "muon", "--muon_lr", "0.04", "--layers", "1", "--bs", "256", "--novel", "0"]}
+WYNIK {"name": "m69_R1_check", "mbytes": 50.677, "steps": 1258, "tokens": 41222144, "final_val_bpb": 1.7745, "profile": {"wall_s": 113.9, "peak_rss_gib": 4.03, "mps_driver_gib": 3.46, "within_limit": 
