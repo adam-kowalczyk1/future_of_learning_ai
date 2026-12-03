@@ -65,6 +65,9 @@ def train_lm(model: ByteLM, corpus: Corpus, steps=2000, lr=2e-3, bs=64, eval_eve
                 return curve
         if callable(prior_ramp):  # dowolny harmonogram wagi priorytetu: krok → waga (kontrole Iteracji 59)
             model.prior_scale = prior_ramp(step)
+        elif prior_ramp is not None and prior_ramp[1] <= 1:  # okno podane jako UŁAMKI budżetu (czasu albo kroków) — do biegów z budżetem czasu
+            pr_ = step / steps if time_budget_s is None else min(t_train / time_budget_s, 1.0)
+            model.prior_scale = min(1.0, max(0.0, (pr_ - prior_ramp[0]) / max(prior_ramp[1] - prior_ramp[0], 1e-9)))
         elif prior_ramp is not None:  # priorytet ze zliczeń włączany liniowo między krokami a i b
             model.prior_scale = min(1.0, max(0.0, (step - prior_ramp[0]) / max(prior_ramp[1] - prior_ramp[0], 1)))
         t0 = time.perf_counter()

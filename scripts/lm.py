@@ -151,7 +151,7 @@ with Profile() as prof:
         sys.exit(0)
     trunk0 = {n: p.detach().clone() for n, p in m.named_parameters() if not n.startswith("ng.")} if a.trunk_lr_mult == 0 else None
     also = {"start": round(val_bpb(m, C2), 4)} if C2 else {}
-    prior_sched = tuple(int(v) for v in a.prior_ramp.split(",")) if a.prior_ramp else None
+    prior_sched = tuple(float(v) if "." in v else int(v) for v in a.prior_ramp.split(",")) if a.prior_ramp else None  # ułamki (0.3,0.5) albo kroki (600,1000)
     if a.prior_drop:
         _g = torch.Generator().manual_seed(1000 + a.seed)
         prior_sched = lambda step: float(torch.rand((), generator=_g) >= a.prior_drop)

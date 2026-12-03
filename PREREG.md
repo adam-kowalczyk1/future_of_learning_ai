@@ -1251,3 +1251,25 @@ Kryteria (bpb sondy, średnia z 3 seedów):
 Moje przewidywanie zapisane z góry: POTWIERDZONE — sonda(P0) ok. 3 bpb lub więcej, sonda(PA) ok. 2,3, sonda(N) ok. 2,13.
 
 Znane ograniczenia przed startem: sonda liniowa mierzy tylko informację dostępną liniowo z ostatniej warstwy; 500 kroków sondy może nie wystarczyć do zbieżności (ta sama liczba dla wszystkich); jeden rozmiar modelu.
+
+## Iteracja 69 — LLM — przepis: priorytet zliczeń włączany późno jako darmowy zamiennik (albo dodatek do) uczonych tablic przy równym CZASIE (enwik8, metryka okien) (2026-12-03, cel v4, domknięcie toru A)
+
+Skąd: Pętla Zewnętrzna nr 15. Priorytet zliczeń nie ma uczonych parametrów ani stanu optymalizatora (Iteracja 36: ruch pamięci optymalizatora dominował modelowaną energię tablic uczonych). Dotąd był porównywany przy równych krokach w modelu 4-warstwowym; tu — w najlepszym przepisie pod zegarem (1 warstwa d = 96, Muon lr 0,04, wsad 256) i przy równym czasie treningu.
+
+Bramka nowości: `ZNANE` co do składników (to inżynieria przepisu); robię jako domknięcie i kontrolę praktycznej wartości wyniku z Iteracji 59–68.
+
+Biegi (`scripts/run_iter69.sh`; maszyna nieobciążona — sprawdzam biegiem odniesienia przed startem; 103,9 s czasu treningu; lr AdamW strojone od 0,032 z domknięciem w każdym ramieniu; 3 seedy; na przemian nie da się przy strojeniu, więc ramiona po kolei, a bieg odniesienia R1 powtórzony na końcu jako kontrola dryfu):
+- R0: 1 warstwa bez tablic;
+- R1: uczone tablice n-gramów na wejściu (przepis; Iteracja 52: 1,7737);
+- R2: zamiast tablic — priorytet zliczeń na wyjściu włączany między 30% a 50% budżetu czasu;
+- R3: uczone tablice na wejściu + priorytet zliczeń na wyjściu włączany między 30% a 50% budżetu.
+
+Kryteria (val bpb, średnia z 3 seedów):
+- H69a (darmowy zamiennik): R2 ≤ R1 + 0,02 → POTWIERDZONE; R2 ≥ R1 + 0,08 → ODRZUCONE; inaczej NIEROZSTRZYGNIĘTE.
+- H69b (dodatek): R3 ≤ R1 − 0,02 z pełną separacją → POTWIERDZONE; R3 ≥ R1 − 0,005 → ODRZUCONE; inaczej NIEROZSTRZYGNIĘTE.
+- Werdykt iteracji = H69b (czy wynik z toru A poprawia najlepszy przepis); H69a raportowane osobno.
+- Raportowane: kroki i czas kroku w każdym ramieniu (priorytet kosztuje dodatkowe odczyty tablic 256-wymiarowych), pamięć, modelowany ruch pamięci optymalizatora.
+
+Moje przewidywanie zapisane z góry: H69a odrzucone (R2 wyraźnie gorsze od tablic uczonych, bo krok z priorytetem jest wolniejszy, a tablice uczone są lepsze także przy równych krokach); H69b nierozstrzygnięte (zysk 0,00–0,02).
+
+Znane ograniczenia przed startem: okno 30–50% niestrojone; przy budżecie czasu wynik zależy od obciążenia maszyny — jeśli czas kroku tego samego ramienia różni się między seedami o więcej niż 15%, zapisuję NIEROZSTRZYGNIĘTE z powodu warunków.
