@@ -1,12 +1,12 @@
 # Kolejka hipotez (min. 5; poniżej 3 → uzupełnić)
 
 Kolejność = priorytet (nowość × potencjał × koszt testu). Po użyciu przenieść do `findings.md` albo `DEAD_ENDS.md`.
-Ostatnia aktualizacja: 2026-12-03 04:00 (cel v4: priorytet nowości). Zakończone: 1–72 (71: faza worków bajtów — odrzucona; 72: kalibracja areny gramatycznej — nierozstrzygnięta, modele na jednej prostej z kompresją). Pętla Zewnętrzna nr 16 (04:30): PIVOT areny LLM na uogólnianie gramatyczne z 10 mln słów. Tor A („pułapka gotowej podpowiedzi”) zamknięty Iteracją 70; Pętla Zewnętrzna nr 15: BROADEN.
+Ostatnia aktualizacja: 2026-12-03 04:00 (cel v4: priorytet nowości). Zakończone: 1–74 (72: kalibracja areny gramatycznej — modele na jednej prostej z kompresją; 73: tablice klas słów w modelu bajtowym — odrzucone przy równym czasie; 74: samo zliczanie na klasach słów 59,6% — nierozstrzygnięte, o 0,1 pkt pod progiem). Pętla Zewnętrzna nr 16 (04:30): PIVOT areny LLM na uogólnianie gramatyczne z 10 mln słów. Tor A („pułapka gotowej podpowiedzi”) zamknięty Iteracją 70; Pętla Zewnętrzna nr 15: BROADEN.
 
 Warunki stałe: (a) bramka nowości PRZED prerejestracją — `ZNANE` / `CZĘŚCIOWO ZNANE` / `NIE ZNALAZŁEM`, szukać też pod nazwą zjawiska ogólnego; `ZNANE` tylko jako kontrola; (b) punkt odniesienia obejmuje klasyczne kompresory (PPMd, zpaq) i dostrojoną sieć; (c) każda strona strojona z optimum wewnątrz siatki; (d) ENERGIA ≠ FLOPs; (e) czas zmierzony zegarem; (f) pierwszy test ≤ 10–20 min i zabójczy.
 
 ## W toku / prerejestrowane (kryteria w `PREREG.md`)
-- **Iteracja 73 [LLM | CZĘŚCIOWO ZNANE]** tablice kluczowane klasami dystrybucyjnymi słów (zliczanie, 5 s) na bazie przepisu pod zegarem; cel: wyjść ponad prostą BLiMP ≈ 91,07 − 19,78·bpb z Iteracji 72 o ≥ 2 pkt proc.; kontrola: klasy losowe.
+- **Iteracja 75 [LLM | CZĘŚCIOWO ZNANE]** sieć ucząca się na ciągu KLAS słów (klasy z zliczania, jeden bajt = klasa) wobec zliczania na klasach (59,57%, Iteracja 74) i przepisu bajtowego (57,70%); równy czas łączny 104 s.
 
 ## Następne (po bramce nowości)
 1. **[LLM | nowa arena]** Wszystkie pozycje 2–5 mierzyć od teraz trafnością BLiMP obok val bpb (Iteracja 71 — faza worków bajtów — odrzucona w metryce bpb; worki na granicach słów mają sens tylko, jeśli arena gramatyczna okaże się czuła).

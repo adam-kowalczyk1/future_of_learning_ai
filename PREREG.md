@@ -1386,3 +1386,25 @@ Kryteria H74 („samo zliczanie z klasami bije najlepszy przepis sieciowy przy r
 Moje przewidywania zapisane z góry: słowny przyczynowy ≈ 56 (jak w Iteracji 72); słowny dwustronny 57–61; klasowy przyczynowy w mieszance 58–60; dwustronny z klasami 59–63; potwierdzenie z prawdopodobieństwem 45%.
 
 Znane ograniczenia przed startem: ocena dwustronna to inna reguła punktowania niż przyczynowa suma log-prawdopodobieństw (dopuszczana w konkursie dla modeli maskowanych); wybór z 18 konfiguracji na połowie par — stąd podział; czas liczenia siatki przekroczy 104 s, do kryterium liczy się czas jednej wybranej konfiguracji (zmierzę osobno, jeśli wynik będzie blisko progu); modele zliczeniowe nie dają tekstu ani osadzeń — to punkt odniesienia dla pytania „ile gramatyki jest w samych statystykach”, nie zamiennik modelu językowego.
+
+## Iteracja 75 — LLM — mała sieć ucząca się na CIĄGU KLAS słów zamiast bajtów: czy przebije zliczanie na klasach przy równym czasie? (BabyLM 10 mln słów + BLiMP) (2026-12-03, cel v4)
+
+Skąd: Iteracja 74 — sam model n-gramowy na klasach dystrybucyjnych słów ma 59,57% BLiMP (bez sieci), więcej niż najlepszy przepis bajtowy (57,70% w 104 s); klasy są lepszym alfabetem dla gramatyki niż słowa i bajty. Model n-gramowy widzi najwyżej 4 słowa wstecz (pełny kontekst trafia w 23% pozycji). Sieć na ciągu klas widzi całe zdanie, a ciąg jest ok. 5 razy krótszy niż w bajtach.
+
+Bramka nowości: `CZĘŚCIOWO ZNANE`. Znane: modele językowe z klasami (warstwa wyjściowa po klasach, modele czynnikowe), konteksty bez leksyki w parsowaniu. Nie znalazłem (Lacuna, 2 zapytania): sieci uczonej od zera na ciągu klas indukowanych zliczaniem, ocenianej na BLiMP w reżimie 10 mln słów i budżecie ok. 100 s.
+
+Mechanizm: `scripts/build_class_corpus.py` zamienia każdy token korpusu na jeden bajt = numer klasy (254 klasy z k-średnich na licznościach sąsiadów, 181 niepustych; klasy i p(słowo | klasa) wyłącznie z 95% treningowych; przygotowanie 9,1 s). Na tym ciągu uczy się ten sam `ByteLM` tym samym kodem. Ocena zdania: log p(ciąg klas) z sieci (zamrożona funkcja `sentence_logprob`; klasa znaku nowej linii ma numer 10 = stały prefiks ewaluatora) + suma log p(słowo | klasa) ze zliczeń; reguła pary i uśrednianie jak w `src/eval/blimp_eval.py` (kod w `scripts/lm.py`, flaga `--cls_blimp`). Budżet czasu treningu = 103,9 − 9,1 = 94,8 s (równy czas ŁĄCZNY).
+
+Biegi (`scripts/run_iter75.sh`; wsad 256, okno 128 tokenów, Muon dla macierzy bloków):
+- seed 0, sześć wariantów: 1 warstwa + tablice n-gramów klas (rzędy 2, 3, 4, 6) przy lr 0,032 i 0,064; 4 warstwy + tablice przy lr 0,032 i 0,064; 4 warstwy bez tablic przy lr 0,016 i 0,032;
+- wybór wariantu według trafności na PARZYSTYCH parach (seed 0); potem świeże seedy 1 i 2 wybranego wariantu.
+
+Kryteria H75 („sieć na ciągu klas przebija zliczanie na klasach przy równym czasie łącznym ≤ 104 s”), liczone na świeżych seedach 1 i 2, trafność makro na całości:
+- POTWIERDZONE: oba seedy ≥ 61,6% (zliczanie 59,57% + 2,0 pkt proc.);
+- ODRZUCONE: średnia z seedów 1 i 2 < 59,6%;
+- inaczej NIEROZSTRZYGNIĘTE.
+Raportowane: wszystkie sześć wariantów (seed 0), wynik „same klasy” (bez członu p(słowo | klasa)), liczba kroków, wyniki po zestawach wobec przepisu bajtowego i wobec zliczania.
+
+Moje przewidywania zapisane z góry: 60–65%; potwierdzenie 40%, odrzucenie 25%. Próba dymna (30 kroków, 20 par na zestaw — nie pomiar): 56,0%.
+
+Znane ograniczenia przed startem: model nie rozróżnia słów tej samej klasy inaczej niż częstością, więc pary różniące się słowem w obrębie klasy rozstrzyga sama częstość; podział korpusu klas na trening i walidację idzie po tokenach, a klasy liczone są z 95% bajtów — granice różnią się o ułamek procenta (val bpb na klasach jest tylko miarą pomocniczą); val bpb liczone na klasach nie jest porównywalne z bajtowym, więc prosta „gramatyka–kompresja” z Iteracji 72 tu nie obowiązuje; lr tylko w dwóch punktach na wariant.

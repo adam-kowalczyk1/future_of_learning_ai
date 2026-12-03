@@ -84,6 +84,8 @@ ap.add_argument("--word_tables", default="", help="np. w1,c1,c2,c3: dodatkowe ta
 ap.add_argument("--word_k", type=int, default=128, help="liczba klas słów")
 ap.add_argument("--word_kind", choices=["kmeans", "random"], default="kmeans", help="random = kontrola: losowe przypisanie słów do klas")
 ap.add_argument("--charge_prep", type=int, default=0, help="1 = budżet czasu treningu pomniejszony o czas przygotowania kluczy słów")
+ap.add_argument("--cls_blimp", default="", help="katalog BLiMP: ocena modelu uczonego na ciągu KLAS słów — log p(klasy) z modelu + log p(słowo | klasa) ze zliczeń (Iteracja 75)")
+ap.add_argument("--cls_meta", default="data/babylm10m/cls254_meta.npz", help="słownik i klasy z scripts/build_class_corpus.py")
 ap.add_argument("--device", default="mps")
 a = ap.parse_args()
 signal.alarm(a.timeout_s)
@@ -260,7 +262,40 @@ if a.blimp:  # trafność gramatyczna na parach minimalnych (tylko modele bez pa
     blimp = blimp_accuracy(m, load_blimp(a.blimp, a.blimp_per_set), orders if n_learned else (), a.ngram_rows_log2, a.device)
     blimp["eval_s"] = round(time.perf_counter() - _t, 1)
     print(f"{a.name} BLiMP makro {blimp['blimp_macro']} mikro {blimp['blimp_micro']} dziedziny {blimp['by_field']} ({blimp['eval_s']} s)", flush=True)
-out = {"name": a.name, "blimp": blimp, "word_prep_s": word_prep_s, "trunk_only_bpb": trunk_only, "bitflip": flip, "by_pos": by_pos, "by_pos_static": by_pos_static, "by_pos_exact": by_pos_exact, "train_bpb_sample": train_bpb, "cfg": vars(a), "model": asdict(cfg), **c, "ptq": ptq, "count_topk": topk, "count_build_s": count_build_s, "sort_s": sort_s, "table_bytes_per_step": getattr(m, "table_bytes_per_step", n_learned * (C.rows + 1) * a.d * 28), "also": also, "by_novelty": by_novelty, "trunk_unchanged": trunk_unchanged, "steps": curve[-1]["step"], "tokens": curve[-1]["tokens"],
+cls_blimp = None
+if a.cls_blimp:  # zdanie → klasy jego tokenów (po jednym bajcie); reguła pary ta sama co w src/eval/blimp_eval.py
+    import numpy as np
+
+    from src.data.words import tokenize
+    from src.eval.blimp_eval import load_blimp, sentence_logprob
+
+    meta = np.load(a.cls_meta)
+    uh, vcls, lpw, eos = meta["uh"], meta["cls"], meta["logpwc"], int(meta["eos"])
+    assert eos == 10, "prefiks ewaluatora (bajt 10) musi być klasą znaku nowej linii"
+    prs = load_blimp(a.cls_blimp, a.blimp_per_set)
+    rows, lex = [], []
+    for s_ in [p_[2] for p_ in prs] + [p_[3] for p_ in prs]:
+        h_ = tokenize(np.frombuffer(s_, dtype=np.uint8))[1]
+        i_ = np.searchsorted(uh, h_).clip(max=len(uh) - 1)
+        vid = np.where(uh[i_] == h_, i_ + 1, 0)
+        rows.append(bytes(vcls[vid].astype(np.uint8)) + bytes([eos]))
+        lex.append(float(lpw[vid].sum()))
+    lp_, cut_ = sentence_logprob(m, rows, orders if n_learned else (), a.ngram_rows_log2, a.device)
+
+    def _acc(v, part=None):
+        ok = (v[: len(prs)] > v[len(prs) :]).double()
+        by = {}
+        for j_, (p_, o_) in enumerate(zip(prs, ok.tolist())):
+            if part is None or j_ % 2 == part:
+                by.setdefault(p_[0], []).append(o_)
+        return {u_: sum(x_) / len(x_) for u_, x_ in by.items()}
+
+    tot_ = lp_ + torch.tensor(lex, dtype=torch.float64)
+    mac = lambda d_: round(sum(d_.values()) / len(d_), 4)
+    full_ = _acc(tot_)
+    cls_blimp = {"macro": mac(full_), "macro_dev": mac(_acc(tot_, 0)), "macro_test": mac(_acc(tot_, 1)), "macro_classes_only": mac(_acc(lp_)), "truncated": cut_, "n_pairs": len(prs), "by_uid": {u_: round(x_, 4) for u_, x_ in sorted(full_.items())}}
+    print(f"{a.name} BLiMP (model na klasach) makro {cls_blimp['macro']} | część do wyboru {cls_blimp['macro_dev']} | testowa {cls_blimp['macro_test']} | same klasy {cls_blimp['macro_classes_only']}", flush=True)
+out = {"name": a.name, "blimp": blimp, "cls_blimp": cls_blimp, "word_prep_s": word_prep_s, "trunk_only_bpb": trunk_only, "bitflip": flip, "by_pos": by_pos, "by_pos_static": by_pos_static, "by_pos_exact": by_pos_exact, "train_bpb_sample": train_bpb, "cfg": vars(a), "model": asdict(cfg), **c, "ptq": ptq, "count_topk": topk, "count_build_s": count_build_s, "sort_s": sort_s, "table_bytes_per_step": getattr(m, "table_bytes_per_step", n_learned * (C.rows + 1) * a.d * 28), "also": also, "by_novelty": by_novelty, "trunk_unchanged": trunk_unchanged, "steps": curve[-1]["step"], "tokens": curve[-1]["tokens"],
        "final_val_bpb": curve[-1]["val_bpb"], "curve": curve, "profile": prof.report()}
 json.dump(out, open(f"logs/{a.name}.json", "w"))
-print("WYNIK", json.dumps({k: out[k] for k in ("name", "mbytes", "steps", "tokens", "final_val_bpb", "profile")} | ({"blimp_macro": blimp["blimp_macro"]} if blimp else {})), flush=True)
+print("WYNIK", json.dumps({k: out[k] for k in ("name", "mbytes", "steps", "tokens", "final_val_bpb", "profile")} | ({"blimp_macro": blimp["blimp_macro"]} if blimp else {}) | ({"cls_blimp_macro": cls_blimp["macro"]} if cls_blimp else {})), flush=True)
