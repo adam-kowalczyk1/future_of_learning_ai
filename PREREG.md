@@ -1367,3 +1367,22 @@ Raportowane: RW (sama tożsamość słowa), val bpb, liczba kroków w budżecie,
 Moje przewidywania zapisane z góry: RW +1 do +2 pkt nad R_ref (wzdłuż prostej); RC +1 do +3; RWC +2 do +4; reszta od prostej ≥ 2 pkt z prawdopodobieństwem 35%; kontrola losowa ≈ R_ref − 0,5 (mniej kroków). Werdykt: NIEROZSTRZYGNIĘTE 45%, POTWIERDZONE 30%, ODRZUCONE 25%.
 
 Znane ograniczenia przed startem: prosta dopasowana do 5 punktów z jednej iteracji; czas zegarowy biegów R wahał się o ok. 10% liczby kroków (obciążenie maszyny) — stąd odniesienie na przemian; jedna liczba klas (128) i jedno grupowanie; lr bazy strojone na innym korpusie; 0,27% tokenów w zdaniach testu spoza słownika; więcej tablic = wolniejszy krok, co jest częścią kosztu metody.
+
+## Iteracja 74 — LLM — gramatyka z samego zliczania: klasowe modele n-gramowe i ocena dwustronna, bez sieci (BabyLM 10 mln słów + BLiMP) (2026-12-03, cel v4)
+
+Skąd: Iteracja 73 — klasy dystrybucyjne słów niosą informację gramatyczną (biją klasy losowe o 1,4–1,7 pkt proc.), ale jako tablice sieci nie zwracają kosztu przy równym czasie. Pytanie: ile gramatyki daje samo zliczanie z tymi klasami, bez żadnego gradientu, i czy bije najlepszy przepis sieciowy przy równym czasie (57,70% w 104 s).
+
+Bramka nowości: `CZĘŚCIOWO ZNANE`. Składniki są klasyczne (modele klasowe n-gramów 1992; mocniejsze punkty odniesienia n-gramowe 2019; odniesienie 5-gramowe w publikacji BLiMP). Nie znalazłem (Lacuna, 2 zapytania): modelu klasowego ani oceny DWUSTRONNEJ zliczeniami (pseudo-wiarygodność ze zliczeń) mierzonych na BLiMP w reżimie 10 mln słów.
+
+Mechanizm (`scripts/blimp_count.py`; tokeny i klasy z `src/data/words.py`, wszystko z 95% treningowych): łańcuchy poziomów z interpolacją Wittena–Bella — przyczynowy (do 4 słów wstecz) i dwustronny (do 2 słów z każdej strony; ocena zdania = suma log p(słowo | sąsiedzi)); model klasowy p(w | kontekst) = p(klasa(w) | klasy kontekstu) · p(w | klasa(w)); mieszanka λ · słowny + (1 − λ) · klasowy. Siatka: k ∈ {128, 512}, λ ∈ {0,25; 0,5; 0,75}, oba łańcuchy — 18 konfiguracji.
+
+Uczciwość wyboru: pary w każdym zestawie dzielone na część do wyboru ustawień (parzyste) i testową (nieparzyste); konfiguracja wybierana WYŁĄCZNIE na części do wyboru, wynik raportowany na części testowej (i dla porządku na całości). Odniesienia sieciowe (57,70% dla przepisu, 56,0% dla słownego 5-gramu) są liczone na całości — różnica między połową a całością dla tej samej metody zostanie podana.
+
+Kryteria H74 („samo zliczanie z klasami bije najlepszy przepis sieciowy przy równym czasie”):
+- POTWIERDZONE: wybrana konfiguracja ma na części testowej ≥ 59,7% makro (przepis + 2,0 pkt proc.) przy łącznym czasie liczenia ≤ 104 s;
+- ODRZUCONE: wybrana konfiguracja ma na części testowej < 57,0%;
+- inaczej NIEROZSTRZYGNIĘTE.
+
+Moje przewidywania zapisane z góry: słowny przyczynowy ≈ 56 (jak w Iteracji 72); słowny dwustronny 57–61; klasowy przyczynowy w mieszance 58–60; dwustronny z klasami 59–63; potwierdzenie z prawdopodobieństwem 45%.
+
+Znane ograniczenia przed startem: ocena dwustronna to inna reguła punktowania niż przyczynowa suma log-prawdopodobieństw (dopuszczana w konkursie dla modeli maskowanych); wybór z 18 konfiguracji na połowie par — stąd podział; czas liczenia siatki przekroczy 104 s, do kryterium liczy się czas jednej wybranej konfiguracji (zmierzę osobno, jeśli wynik będzie blisko progu); modele zliczeniowe nie dają tekstu ani osadzeń — to punkt odniesienia dla pytania „ile gramatyki jest w samych statystykach”, nie zamiennik modelu językowego.
