@@ -3150,6 +3150,33 @@ Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP)
 Następne pytanie: czy rusztowanie włączane dopiero po samodzielnej nauce sieci unika tej straty przy długim treningu (kolejność; Iteracja 87).
 ```
 
+```text
+Iteracja: 87 | Domena: Robotyka (WYŁĄCZNIE symulacja; cel v4; kolejność przy długim treningu) | Sprzęt: M1 Max, CPU, 12 biegów po 2400 kroków
+  (scripts/run_iter87.sh, arm_late_analyze.py → logs/r87pdr_*, logs/arm_late.json; odniesienia A i B z Iteracji 85–86, te same seedy 60–71)
+Oś przełomu & Mechanizm: jakość / odporność. C = PD (4,0; 0,2) + sieć, człon PD włączany liniowo między 40% a 60% z 2400 kroków.
+Kotwica problemu & Odrzucone ukryte założenie: że trwała strata odporności bierze się z obecności rusztowania od pierwszego kroku
+  i że późne włączenie jej unika (analog pułapki gotowej podpowiedzi z Iteracji 59–68).
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość) [VERIFIED]: koszt J po 2400 krokach, 12 seedów na ramię:
+                               A: sieć     B: PD od początku   C: PD późno    C−A (p)           C−B (p)
+  poza zakresem fizyki         0,1846      0,1951              0,1894         +2,60% (0,33)     −2,95% (0,18)
+  90. percentyl                0,3461      0,3673              0,3561         +2,88% (0,39)     −3,06% (0,30)
+  komórka opóźnienie 8 × tarcie × 0,45   0,3816   0,4142       0,3958         +3,71% (0,27)     −4,45% (0,10)
+  w zakresie treningowym       0,1089      0,1092              0,1089         −0,06% (0,85)     −0,30% (0,34)
+  ramię „serwo”                0,1113      0,1148              0,1115         +0,15% (0,79)     −2,92% (0,0001)
+Artefakty Inżynieryjne & Testy (Full Dev): analiza trzech ramion z testami permutacyjnymi.
+Dowód / Literatura / Kod [etykiety]: prerejestracja a0b6ac4 [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H87 (C ≤ A + 2% i C niższe od B o ≥ 3% z p < 0,05 → potwierdzone; C w granicach 1,5% od B → odrzucone): C−A = +2,60%,
+  C−B = −2,95% (p = 0,18) → NIEROZSTRZYGNIĘTE.
+  Audyt: (1) kierunek ten sam co w Iteracji 84 (600 kroków: C−B −2,46%, p = 0,084): późne rusztowanie odzyskuje od jednej trzeciej
+  do połowy straty poza zakresem, ale żaden z dwóch pomiarów nie jest istotny; (2) jedyna istotna różnica: na ramieniu „serwo” późne
+  rusztowanie jest lepsze od rusztowania od początku o 2,9% (p = 0,0001) i równe samej sieci — ale „serwo” nie było miarą główną;
+  (3) efekt bazowy (5,7%) jest mały, więc 12 seedów daje małą moc; (4) jedno okno włączenia, jedno ramię, jeden symulator.
+Werdykt: NIEROZSTRZYGNIĘTE  (Decyzja pętli: wątek robotyczny zamknąć na tym etapie — Pętla Zewnętrzna nr 20)
+  Kolejność może mieć znaczenie także w sterowaniu (dwa pomiary w tę samą stronę), ale efekt jest zbyt mały, żeby go tu rozstrzygnąć.
+Następne pytanie: Pętla Zewnętrzna nr 20.
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
@@ -3562,6 +3589,27 @@ Na 24 biegach samej sieci (seedy 20–31 i 40–51, ten sam kod i trening) koszt
 **Czego nie twierdzę.** To klasyczna wymiana między szybkością regulacji a zapasem stabilności; zależy od tego, jakie odchylenia fizyki uznajemy za „poza zakresem” (dla samych mas znak jest odwrotny). Analiza jest po fakcie; jedno ramię, jeden symulator.
 
 **Dopisek po Iteracji 85 (12:25):** test przyczynowy tego „wniosku praktycznego” wypadł negatywnie — dłuższy trening (600 → 2400 kroków) poprawia koszt w zakresie o 3,4% i poza zakresem o 5,0%. Korelacja między seedami przy 600 krokach jest faktem pomiarowym, ale nie jest krzywą wymiany, po której polityka przesuwa się w trakcie treningu; zalecenia o wyborze polityk nie wolno z niej wyprowadzać.
+
+## 1w. Pętla Zewnętrzna nr 20 (po Iteracjach 84–87; robotyka w symulacji) — 2026-12-03 13:40
+
+**Co doszło**
+
+| Iteracja | Wynik | Werdykt |
+|---|---|---|
+| 84 | strata rusztowania PD zlokalizowana (długie opóźnienie × małe tarcie: +14%); późne włączenie odzyskuje ok. 1/3 (p = 0,084); powtórka wyniku 83 (+7,3%) | NIEROZSTRZYGNIĘTE (kolejność) |
+| 85 | dłuższy trening poprawia koszt w zakresie i poza nim — korelacja między seedami nie jest krzywą wymiany | ODRZUCONE |
+| 86 | strata rusztowania trwa przy 2400 krokach (+5,7%, p = 0,034); przewaga w zakresie znika | POTWIERDZONE |
+| 87 | późne rusztowanie przy 2400 krokach: połowa straty odzyskana, nieistotnie (p = 0,18); na „serwie” istotnie (p = 0,0001) | NIEROZSTRZYGNIĘTE |
+
+**Stan wątku robotycznego `[VERIFIED lokalnie]`.** Stałe rusztowanie PD wokół uczonej polityki: (a) przyspiesza naukę na początku; (b) nie poprawia jakości końcowej w zakresie fizyki z treningu; (c) zostawia politykę gorszą poza zakresem o 6–9% (trzy rozłączne zestawy seedów przy 600 krokach i jeden przy 2400), wyłącznie w kombinacji długiego opóźnienia z małym tarciem lepkim; (d) włączane późno traci mniej, ale tego nie rozstrzygnąłem. Efekty rzędu kilku procent, jedno ramię, jeden symulator.
+
+**Wzorzec `[INFERRED]`.** Trzy potwierdzone linie pętli pod kursem v4 mają wspólną postać i różną siłę: (1) pułapka gotowej podpowiedzi w modelach językowych — efekt duży (0,08–0,22 bita na bajt) i ROSNĄCY ze skalą w zakresie, który zmierzyłem; (2) rusztowanie PD w sterowaniu — efekt mały (6–9%) i MALEJĄCY z długością treningu; (3) pamięć rosnąca w trakcie czytania — przyrostowy. Jedynym wynikiem, którego znaczenie mogłoby być duże, pozostaje (1), a jego słabym ogniwem jest od Iteracji 68 to samo: nie wiem, co dzieje się powyżej 3 M parametrów i 6000 kroków, a literatura dużych modeli raportuje kierunek przeciwny.
+
+**Operator: Constraint Manipulation — zdjąć własne ograniczenie „biegi po kilka–kilkanaście minut”.** Laptop pozwala na bieg o rząd wielkości większy (kilkanaście milionów parametrów, dziesiątki tysięcy kroków, godziny). To nie jest eskalacja poza laptop (ta nadal czeka na decyzję użytkownika), tylko wykorzystanie sprzętu, który pętla ma do dyspozycji.
+
+**Decyzja: wątek robotyczny CONCLUDE na tym etapie; wrócić do pułapki gotowej podpowiedzi jednym dużym lokalnym testem skali (Iteracja 88).** Jeśli różnica między „podpowiedzią od początku” a „podpowiedzią później” przy modelu kilka razy większym i treningu kilka razy dłuższym dalej rośnie — argument za eskalacją się wzmacnia; jeśli maleje albo znika — sprzeczność z literaturą rozwiązuje się na korzyść literatury i wynik (1) zostaje zjawiskiem małej skali.
+
+**Czego nie twierdzę.** Jeden dodatkowy punkt skali nie rozstrzyga, co dzieje się przy miliardach parametrów.
 
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
