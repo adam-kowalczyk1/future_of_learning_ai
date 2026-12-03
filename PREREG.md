@@ -1689,3 +1689,26 @@ Raportowane też: różnice bieg po biegu wobec laptopa (te same seedy — spodz
 Przewidywanie zapisane z góry: POTWIERDZONE 85%; odchylenie średniej któregoś ramienia > 0,015: 10%.
 
 Ograniczenia: lr nie strojone ponownie na tej maszynie (celem jest powtórka, nie optimum); ta sama skala, ten sam korpus i metryka; nie mówi nic o skali 25 M parametrów.
+
+## Iteracja 90 — LLM / dynamika uczenia — czy różnica „pułapki gotowej podpowiedzi” dalej rośnie z długością treningu, czy zamyka się, gdy mały model zbliża się do nasycenia? (d = 96, 18 000 kroków, enwik8) (2026-12-03 19:01 UTC, zegar systemowy; cel v4: test skali własnego wyniku w jedynym wymiarze dostępnym bez GPU)
+
+Skąd: Iteracja 88 (25 M parametrów) jest na tej maszynie niewykonalna. Otwarte pytanie Pętli Zewnętrznej nr 20 brzmi: dlaczego u mnie różnica rośnie ze skalą, a literatura dużych modeli raportuje pożytek z priorytetów n-gramowych od początku. Jedna z możliwości: różnica jest zjawiskiem przejściowym niedotrenowanego modelu i maleje, gdy trening jest długi względem pojemności. Wymiaru „rozmiar” tu nie sprawdzę, ale wymiar „długość treningu przy stałym małym modelu” jest tani: d = 96 to konfiguracja, która nasyca się najwcześniej. Dotychczas `[VERIFIED: M1 Max, logs/c59_*, logs/f62_*]`: 2000 kroków: P0 2,0482, PA 1,9674, różnica 0,081; 6000 kroków: P0 1,9933, PA 1,8529, różnica 0,140 (po 3 seedy). Iteracja 89 pokazała, że punkt 2000 kroków odtwarza się na tej maszynie (0,0836).
+
+Bramka nowości: test trwałości własnego wyniku; zjawisko ogólne ZNANE (okresy krytyczne, findings 2.7) — w tamtej literaturze deficyt bywa trwały, ale nie znam pomiaru dla priorytetu n-gramowego przy treningu wielokrotnie dłuższym niż okno włączenia `[NOT VERIFIED — nie szukałem ponownie]`.
+
+Pomiar (`scripts/run_iter90.sh`, CPU, d = 96, 4 warstwy, wsad 64, okno 128, 18 000 kroków = 147 mln bajtów, ok. 1,6 przejścia przez część treningową; val bpb co 3000 kroków; ustawienia ramion jak w Iteracjach 59 / 62):
+- P0: priorytet zliczeń rzędów 2, 3, 4, 6 od kroku 0, lr 0,004;
+- PA: ten sam priorytet włączany między krokiem 600 a 1000, lr 0,008;
+- B: sama sieć, lr 0,016 (tylko seed 0; raportowane, bez kryterium).
+Kolejność: P0 s0, PA s0, B s0, P0 s1, PA s1. Każdy bieg ok. 60–70 min (przekracza budżet 15 min z v1 — świadomie; kolejka wznawialna na poziomie biegu, bez punktu kontrolnego w biegu).
+
+Kryteria H90 (średnia z dostępnych seedów, zapisane przed pierwszym biegiem):
+- POTWIERDZONE (różnica trwała przy 3× dłuższym treningu): P0 − PA ≥ 0,12 bpb po 18 000 kroków;
+- ODRZUCONE (różnica zamyka się): P0 − PA < 0,07 (połowa wartości z 6000 kroków);
+- inaczej NIEROZSTRZYGNIĘTE.
+Seed 1 liczę zawsze, jeśli kontener przeżyje; werdykt na jednym seedzie tylko wtedy, gdy różnica jest dalej niż 0,03 od obu progów (rozrzut seedów przy 6000 krokach: P0 0,010, PA 0,021).
+Raportowane: krzywa różnicy co 3000 kroków (czy rośnie, stoi, maleje); P0 wobec B; porównanie punktu 6000 kroków z laptopem (z poprawką, że harmonogram lr zależy od łącznej liczby kroków, więc punkt pośredni nie jest tym samym co bieg 6000 kroków).
+
+Przewidywanie zapisane z góry: ≥ 0,12: 55%; między: 35%; < 0,07: 10%. Spodziewam się, że różnica przestanie rosnąć (krzywa wypłaszczona), ale nie zamknie się.
+
+Ograniczenia: 2 seedy; lr przeniesione z 2000 / 6000 kroków bez strojenia przy 18 000 (ryzyko: każde ramię może mieć inne optimum przy długim treningu — przy wyniku blisko progów nieinterpretowalne); okno włączenia PA nie skalowane z długością (w Iteracji 62 okno późniejsze dawało wynik lepszy o 0,02, więc PA jest tu raczej zaniżone niż zawyżone); jeden rozmiar modelu — wynik nie zastępuje Iteracji 88.
