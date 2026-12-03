@@ -1667,3 +1667,25 @@ Moje przewidywanie zapisane z góry: P0 − PA ≥ 0,05 z prawdopodobieństwem 6
 Znane ograniczenia przed startem: jeden seed; lr nie strojone w tej skali (0,001 / 0,002 — przeniesione z proporcji przy d = 240; przy małej różnicy wynik będzie nieinterpretowalny); okno włączenia 30–50% (w Iteracjach 59–65 było 10–17%; w 65 późniejsze okno dawało wynik lepszy); bieg trwa ok. 10,5 h i nie ma wznawiania — przerwane ramię trzeba liczyć od nowa; nadal bajty, jeden korpus, okna 128.
 
 > Uwaga o znacznikach czasu (2026-12-03 10:50, zegar systemowy): godziny w nagłówkach prerejestracji z 3 grudnia od Iteracji 77 były szacowane i są zawyżone nawet o 3 godziny (Iteracja 88 zarejestrowana o 10:45, nie o 13:55). Dowodem kolejności „kryteria przed pomiarem” są commity `research(protocol)` z czasami z repozytorium.
+
+## Iteracja 89 — LLM / kontrola przenośności — czy wynik 59 („pułapka gotowej podpowiedzi”, d = 96, 2000 kroków, enwik8) odtwarza się na innej maszynie i innej wersji torch? (2026-12-03 17:42 UTC, zegar systemowy; cel v4: pomiar kontrolny, nie nowość)
+
+Skąd: przeprowadzka (PROTOCOL.md, Aktualizacja v5). Maszyna docelowa okazała się kontenerem chmurowym BEZ karty graficznej (4 rdzenie, 15 GiB RAM, torch 2.15.0 na CPU) — pomiar czasu kroku: fp96 0,15 s/krok (laptop MPS: 0,061), konfiguracja Iteracji 88 (d = 512, 8 warstw) 4,8 s/krok (laptop: 0,595) → 30 000 kroków to ok. 40 h na ramię plus oceny; kontener jest ulotny. Iteracja 88 jest tu niewykonalna i pozostaje PRZERWANA (bez werdyktu). Zanim cokolwiek nowego policzę na tej maszynie, sprawdzam, czy stary wynik w ogóle się na niej odtwarza — wszystkie dotychczasowe liczby pochodzą z jednego urządzenia (MPS) i jednej wersji bibliotek.
+
+Bramka nowości: ZNANE (powtórka własnego pomiaru) — kontrola.
+
+Pomiar (`scripts/run_iter89.sh`, `--device cpu`, ustawienia identyczne z logami laptopa; 9 biegów po 2000 kroków, seedy 0, 1, 2, na przemian):
+- B: sama sieć fp96, lr 0,016 (laptop, `a21_fp96_lr0.016_s*`: 2,1164 / 2,1268 / 2,1242; średnia 2,1225; tam `--novel 1`, co nie zmienia treningu);
+- P0: priorytet zliczeń rzędów 2, 3, 4, 6 od kroku 0, lr 0,004 (laptop, `c59_P0_s*`: 2,0465 / 2,0488 / 2,0494; średnia 2,0482);
+- PA: ten sam priorytet włączany między krokiem 600 a 1000, lr 0,008 (laptop, `c59_PA_lr0.008_s*`: 1,9707 / 1,9675 / 1,9639; średnia 1,9674).
+Różnica na laptopie: P0 − PA = 0,0808.
+
+Kryteria H89 (zapisane przed pierwszym biegiem):
+- POTWIERDZONE (wynik przenośny): średnia P0 − PA w przedziale [0,060; 0,100] ORAZ pełna separacja seedów (najgorszy PA lepszy od najlepszego P0) ORAZ średnia każdego ramienia w odległości ≤ 0,015 od średniej z laptopa;
+- ODRZUCONE (wynik był własnością maszyny): P0 − PA < 0,040 albo brak separacji seedów;
+- inaczej NIEROZSTRZYGNIĘTE.
+Raportowane też: różnice bieg po biegu wobec laptopa (te same seedy — spodziewam się innych trajektorii, bo generator liczb losowych urządzenia jest inny), czas treningu na krok.
+
+Przewidywanie zapisane z góry: POTWIERDZONE 85%; odchylenie średniej któregoś ramienia > 0,015: 10%.
+
+Ograniczenia: lr nie strojone ponownie na tej maszynie (celem jest powtórka, nie optimum); ta sama skala, ten sam korpus i metryka; nie mówi nic o skali 25 M parametrów.
