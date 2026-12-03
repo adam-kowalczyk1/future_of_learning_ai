@@ -6,7 +6,7 @@ Ostatnia aktualizacja: 2026-12-03 09:35 (cel v4: priorytet nowości). Zakończon
 Warunki stałe: (a) bramka nowości PRZED prerejestracją — `ZNANE` / `CZĘŚCIOWO ZNANE` / `NIE ZNALAZŁEM`, szukać też pod nazwą zjawiska ogólnego; `ZNANE` tylko jako kontrola; (b) punkt odniesienia obejmuje najlepszą tanią metodę klasyczną (kompresory dla bpb; n-gram klasowy 59,6% dla gramatyki); (c) każda strona strojona z optimum wewnątrz siatki; (d) ENERGIA ≠ FLOPs; (e) czas zmierzony zegarem na spokojnej maszynie; (f) pierwszy test tani i zabójczy; (g) src/eval/ nietykalne po zapisaniu sumy.
 
 ## W toku / prerejestrowane (kryteria w `PREREG.md`)
-- (nic — wybór Iteracji 82)
+- **Iteracja 82 [Robotyka, symulacja | CZĘŚCIOWO ZNANE; anomalia z Iteracji 81]** czy „PD + sieć” jest poza zakresem fizyki mniej odporne niż sama sieć, także przy dostrojonych wzmocnieniach, i czy przyczyną jest opóźnienie.
 
 ## Następne (po bramce nowości)
 1. **[LLM, gramatyka | pomysł własny 2026-12-03; bramka do zrobienia]** Priorytet uwagi wyliczony ze zliczeń: dodatek do logitów uwagi równy współwystępowaniu (PMI) klasy tokenu i-tego z klasą tokenu j-tego na danej odległości — dla modelu, który ocenia token w kontekście dwustronnym (dyskryminator albo model maskowany). Celuje w mechanizm opisany w literaturze opóźnionego uogólnienia (kilka głowic zaczyna patrzeć na właściwy kontekst). Ryzyko: dyskryminator z Iteracji 77 był niestabilny; kontrola: priorytet z przetasowanymi klasami.

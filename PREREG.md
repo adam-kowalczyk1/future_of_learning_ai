@@ -1528,3 +1528,23 @@ Raportowane: to samo po 120 krokach i dla prawdy „serwo”; zgodność prawdy 
 Moje przewidywanie zapisane z góry: po 10% treningu oba sygnały są ze sobą silnie skorelowane (struktura ucząca się szybko jest lepsza wszędzie), więc tau(S) ≈ tau(M); ODRZUCONE 55%, NIEROZSTRZYGNIĘTE 30%, POTWIERDZONE 15%.
 
 Znane ograniczenia przed startem: 16 struktur — tau ma błąd rzędu 0,15–0,2; jedno zadanie i jedno ramię (2 stawy); „przeniesienie” to pasmo fizyki tuż poza zakresem w tym samym symulatorze (plus wariant „serwo”), nie sprzęt; polityki uczone gradientem przez symulator, nie uczeniem ze wzmocnieniem jak w hipotezie; stałe wzmocnienia PD (4,0 / 0,3) niestrojone.
+
+## Iteracja 82 — Robotyka (wyłącznie symulacja) — czy „PD + sieć” jest poza zakresem fizyki MNIEJ odporne niż sama sieć, także przy dostrojonych wzmocnieniach? (2026-12-03, cel v4; sprawdzenie anomalii z Iteracji 81)
+
+Skąd: Iteracja 81 — po pełnym treningu z losowaniem fizyki struktury z wbudowanym członem PD były najlepsze w zakresie treningowym, ale poza zakresem najlepsza była sama sieć z pamięcią akcji (J 0,180 wobec 0,206–0,208 dla „PD + sieć” o tej samej szerokości; 2 seedy; wzmocnienia PD niestrojone). Obiegowe przekonanie (uczenie reszty na regulatorze klasycznym) mówi raczej o większej odporności takich struktur.
+
+Bramka nowości: `CZĘŚCIOWO ZNANE`. Znane: uczenie reszty na regulatorze klasycznym (Residual Policy Learning 2018; Residual RL for Robot Control, ICRA 2019; Bayesian Controller Fusion 2021) — raportowane jako bardziej wydajne i stabilne. Nie znalazłem (Lacuna, 2 zapytania) kontrolowanego pomiaru, że rusztowanie PD pogarsza odporność poza zakresem fizyki względem samej sieci uczonej tym samym budżetem.
+
+Pomiar (`scripts/run_iter82.sh`; ten sam kod i zakresy co w Iteracji 81; 600 kroków; pamięć akcji, szerokość 64; 4 ŚWIEŻE seedy 10–13):
+- A: sama sieć; B: PD dostrojone + sieć — wzmocnienia (4,0; 0,2) z siatki 5 × 6 dla samego PD w zakresie treningowym (`scripts/arm_pd_tune.py`, optimum wewnątrz siatki, J samego PD 0,149; policzone przed tą prerejestracją); C: PD miękkie (1,0; 0,1) + sieć; D: PD sztywne (7,0; 0,4) + sieć;
+- koszt J po pełnym treningu: w zakresie, poza zakresem (12 ramion, jak w 81), „serwo”, oraz przy JEDNYM czynniku poza zakresem: tylko opóźnienie (2, 3, 7, 8, 9 kroków), tylko masy (× 0,7 / × 1,35), tylko tarcia (× 0,55 / × 1,65).
+
+Kryteria H82 („rusztowanie PD pogarsza odporność poza zakresem, a przyczyną jest opóźnienie”), ramię B wobec A:
+- POTWIERDZONE: koszt poza zakresem B wyższy od A o ≥ 5% z pełną separacją 4 seedów ORAZ różnica przy samym opóźnieniu jest co najmniej tak duża jak przy samych masach i przy samych tarciach;
+- ODRZUCONE: koszt poza zakresem B w granicach ± 2% kosztu A albo niższy;
+- inaczej NIEROZSTRZYGNIĘTE.
+Raportowane: C i D (czy efekt rośnie ze sztywnością PD), koszt w zakresie i na „serwie”.
+
+Moje przewidywanie zapisane z góry: potwierdzenie 55% (w Iteracji 81 różnica wynosiła 9–16%); opóźnienie jako główny czynnik 60%; efekt rośnie ze sztywnością PD 60%.
+
+Znane ograniczenia przed startem: jedno ramię (2 stawy), jedno zadanie, trening gradientem przez symulator; „poza zakresem” to pasmo w tym samym symulatorze, nie sprzęt; sieć w strukturze „PD + sieć” ma ten sam limit momentu co sama sieć (suma jest obcinana), więc może w pełni znieść człon PD — wynik mówi o tym, co wychodzi z treningu, nie o granicy możliwości struktury.

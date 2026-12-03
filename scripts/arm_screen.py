@@ -32,6 +32,10 @@ ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--steps", type=int, default=600)
 ap.add_argument("--checkpoints", default="60,120,600")
 ap.add_argument("--threads", type=int, default=2)
+ap.add_argument("--kp", type=float, default=KP, help="wzmocnienie proporcjonalne członu PD (Iteracja 82)")
+ap.add_argument("--kd", type=float, default=KD)
+ap.add_argument("--tag", default="s81", help="przedrostek pliku wyniku")
+ap.add_argument("--factors", type=int, default=0, help="1 = dodatkowo koszt przy JEDNYM czynniku poza zakresem (opóźnienie / masy / tarcia), reszta nominalna")
 a = ap.parse_args()
 torch.set_num_threads(a.threads)
 kind, mem, width = STRUCTS[a.struct]
@@ -48,7 +52,7 @@ def act(q, dq, qt, buf):
     net = umax * torch.tanh(pi(feat_p(q, dq, qt, buf if mem else torch.zeros_like(buf), umax)))
     u = net
     if "pd" in kind:
-        u = u + KP * (qt - q) - KD * dq
+        u = u + a.kp * (qt - q) - a.kd * dq
     if "ff" in kind:
         u = u + nominal.gravity(qt)
     return u.clamp(-umax, umax), net
@@ -60,11 +64,18 @@ def costs(arm):
         return arm.rollout(lambda q, dq, t, buf: act(q, dq, t, buf)[0], q0, qt, torch.Generator().manual_seed(NOISE_SEED), hist=HIST)[0]
 
 
+P0 = ArmParams()
+ONE = {"delay": [Arm(ArmParams(delay=d)) for d in (2, 3, 7, 8, 9)],
+       "mass": [Arm(ArmParams(m1=P0.m1 * x, m2=P0.m2 * y)) for x, y in ((0.7, 0.7), (1.35, 1.35), (0.7, 1.35), (1.35, 0.7))],
+       "fric": [Arm(ArmParams(bv=P0.bv * x, tc=P0.tc * y)) for x, y in ((0.55, 0.55), (1.65, 1.65), (0.55, 1.65), (1.65, 0.55))]}
+
+
 def snapshot():
     jin = torch.stack([costs(m) for m in val_in])
     jout = torch.stack([costs(m) for m in val_out])
     return {"in_mean": round(jin.mean().item(), 5), "out_mean": round(jout.mean().item(), 5), "out_q90": round(jout.flatten().quantile(0.9).item(), 5),
-            "out_worst_arm": round(jout.mean(1).max().item(), 5), "servo": round(costs(servo).mean().item(), 5)}
+            "out_worst_arm": round(jout.mean(1).max().item(), 5), "servo": round(costs(servo).mean().item(), 5), "nominal": round(costs(nominal).mean().item(), 5)} | (
+        {f"one_{k}": round(torch.stack([costs(m) for m in v]).mean().item(), 5) for k, v in ONE.items()} if a.factors else {})
 
 
 cps, out, t0 = {int(c) for c in a.checkpoints.split(",")}, {}, time.perf_counter()
@@ -94,4 +105,4 @@ for it in range(1, a.steps + 1):
         out[it] = snapshot() | {"train_s": round(time.perf_counter() - t0, 1)}
         print(f"struktura {a.struct} {STRUCTS[a.struct]} seed {a.seed} krok {it}: {out[it]}", flush=True)
 assert abs(costs(nominal).mean().item() - test_J(nominal, lambda: (lambda q, dq, t, buf: act(q, dq, t, buf)[0]), hist=HIST)[0]) < 1e-3  # ta sama miara co zamrożony ewaluator
-json.dump({"struct": a.struct, "desc": {"akcja": kind, "pamiec": mem, "szerokosc": width}, "seed": a.seed, "checkpoints": out}, open(f"logs/s81_{a.struct:02d}_s{a.seed}.json", "w"))
+json.dump({"struct": a.struct, "desc": {"akcja": kind, "pamiec": mem, "szerokosc": width}, "seed": a.seed, "kp": a.kp, "kd": a.kd, "checkpoints": out}, open(f"logs/{a.tag}_{a.struct:02d}_s{a.seed}.json", "w"))
