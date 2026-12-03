@@ -2771,6 +2771,38 @@ Następne pytanie: skoro klasy są właściwym alfabetem dla gramatyki, czy mał
   kontekst całego zdania i przebije zliczanie przy tym samym czasie? (Iteracja 75)
 ```
 
+```text
+Iteracja: 75 | Domena: LLM (cel v4; arena gramatyczna) | Sprzęt: M1 Max MPS; równy czas ŁĄCZNY 103,9 s (94,8 s treningu + 9,1 s przygotowania)
+  (scripts/build_class_corpus.py, --cls_blimp w scripts/lm.py; scripts/run_iter75.sh → logs/k75_*)
+Oś przełomu & Mechanizm: obliczenia i dane. Ten sam mały Transformer uczony nie na bajtach, tylko na ciągu KLAS słów (jeden bajt = klasa
+  tokenu; 254 klasy z zliczania, 181 niepustych). Ocena zdania = log p(ciąg klas) z sieci + suma log p(słowo | klasa) ze zliczeń.
+Kotwica problemu & Odrzucone ukryte założenie: że sieć widząca całe zdanie na właściwym alfabecie przebije n-gram klasowy (4 słowa wstecz).
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość) [VERIFIED]: BLiMP makro %, całość (część do wyboru / testowa), kroki:
+  seed 0:  1 warstwa + tablice klas   lr 0,064: 58,56 (58,36 / 58,77), 1392 kroki;   lr 0,032: 58,86 (58,65 / 59,07), 1429
+           4 warstwy + tablice klas   lr 0,032: 59,39 (59,06 / 59,72),  541;         lr 0,064: 58,95 (58,76 / 59,14),  545
+           4 warstwy bez tablic       lr 0,016: 59,58 (59,47 / 59,70),  590;         lr 0,032: 59,40 (59,24 / 59,56),  583
+  wybrany na części do wyboru: 4 warstwy bez tablic, lr 0,016;  świeże seedy 1 i 2: 58,32 i 59,45 (średnia 58,89)
+  odniesienia: zliczanie na klasach 59,57 (Iteracja 74); przepis bajtowy 57,70 (Iteracja 73).
+  Sam człon klasowy (bez p(słowo | klasa)): 56,5–57,9; człon leksykalny dodaje ok. 1,7–2,0 pkt.
+  Po zestawach (średnie): korelacja między metodami 0,88–0,94 — ten sam profil: po 17–18 zestawów poniżej 40% (m.in. licencjonowanie
+  „ever/any”, luka po „what/that”, kwantyfikatory, zgoda przez wtrącenie) i po 11–14 zestawów ≥ 80%. Najlepsza z trzech metod
+  dobierana osobno dla każdego zestawu dałaby 64,0%.
+Artefakty Inżynieryjne & Testy (Full Dev): korpus klas z numerem 10 dla klasy znaku nowej linii (zgodność z prefiksem zamrożonego
+  ewaluatora); ocena używa zamrożonej funkcji sentence_logprob bez zmian; 83 testy szybkie; sumy kontrolne src/eval/ zgodne.
+Dowód / Literatura / Kod [etykiety]: prerejestracja 15b1ef8 [VERIFIED]; bramka: CZĘŚCIOWO ZNANE [REPORTED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H75 (oba świeże seedy ≥ 61,6% → potwierdzone; średnia < 59,6% → odrzucone): 58,32 i 59,45, średnia 58,89 → ODRZUCONE.
+  Audyt: (1) rozrzut seedów ok. 1,1 pkt — większy niż w modelach bajtowych; (2) 4 warstwy robią w budżecie tylko 530–590 kroków
+  (ok. 1,4 epoki korpusu klas) — model jest niedouczony, więc wynik mówi o budżecie 95 s, nie o granicy metody; (3) lr w dwóch punktach
+  na wariant; (4) moje przewidywanie 60–65% za wysokie; (5) wszystkie tanie metody (bajty, klasy w sieci, klasy zliczane) dają ten sam
+  profil błędów — różnią się o 2 pkt, a mylą w tych samych zestawach.
+Werdykt: ODRZUCONE  (Decyzja pętli: DISCARD przy tym budżecie)
+  W 104 s sieć na ciągu klas (58,9%) nie przebija zliczania na klasach (59,6%). Trzy różne tanie metody kończą w przedziale 57,7–59,6%
+  z tym samym profilem błędów.
+Następne pytanie: czy cokolwiek z tego skaluje się z czasem — przy 600 s sieć na klasach i przepis bajtowy wobec zliczania, które
+  czasu nie wykorzysta (Iteracja 76).
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.

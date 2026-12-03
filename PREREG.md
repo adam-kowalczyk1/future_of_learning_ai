@@ -1408,3 +1408,24 @@ Raportowane: wszystkie sześć wariantów (seed 0), wynik „same klasy” (bez 
 Moje przewidywania zapisane z góry: 60–65%; potwierdzenie 40%, odrzucenie 25%. Próba dymna (30 kroków, 20 par na zestaw — nie pomiar): 56,0%.
 
 Znane ograniczenia przed startem: model nie rozróżnia słów tej samej klasy inaczej niż częstością, więc pary różniące się słowem w obrębie klasy rozstrzyga sama częstość; podział korpusu klas na trening i walidację idzie po tokenach, a klasy liczone są z 95% bajtów — granice różnią się o ułamek procenta (val bpb na klasach jest tylko miarą pomocniczą); val bpb liczone na klasach nie jest porównywalne z bajtowym, więc prosta „gramatyka–kompresja” z Iteracji 72 tu nie obowiązuje; lr tylko w dwóch punktach na wariant.
+
+## Iteracja 76 — LLM — skalowanie z czasem w arenie gramatycznej: sieć na ciągu klas i przepis bajtowy przy 600 s wobec zliczania (BabyLM 10 mln słów + BLiMP) (2026-12-03, cel v4)
+
+Skąd: Iteracje 72–75 — przy 104 s trzy tanie metody kończą w przedziale 57,7–59,6% z tym samym profilem błędów; zliczanie na klasach (59,57%) nie ma jak wykorzystać dłuższego czasu, sieci mają. Pytanie rozstrzygające o dalszym kierunku: która reprezentacja (bajty czy klasy słów) zyskuje więcej na sześciokrotnie dłuższym treningu i czy którakolwiek odrywa się od poziomu zliczania.
+
+Bramka nowości: pomiar kontrolny własnych metod (skalowanie), nie nowa hipoteza mechanizmu.
+
+Biegi (`scripts/run_iter76.sh`; równy czas ŁĄCZNY 600 s; seedy 0 i 1, na przemian):
+- KL: 4 warstwy d = 96 na ciągu klas słów, bez tablic, Muon, wsad 256, lr 0,016 (wariant wybrany w Iteracji 75); budżet treningu 590,9 s (600 − 9,1 s przygotowania klas); ocena jak w Iteracji 75;
+- BJ: przepis bajtowy (1 warstwa + tablice n-gramów + Muon, wsad 256, lr 0,064), budżet 600 s; ocena zamrożonym ewaluatorem BLiMP.
+Odniesienia przy 104 s: KL 58,89% (średnia świeżych seedów), BJ 57,70%; zliczanie na klasach 59,57%.
+
+Kryteria H76 („sieć na ciągu klas odrywa się z czasem”):
+- POTWIERDZONE: KL ≥ 62,6% w obu seedach (zliczanie + 3,0 pkt proc.) ORAZ KL − BJ ≥ 2,0 pkt proc. w obu seedach;
+- ODRZUCONE: średnia KL < 60,6% (mniej niż +1 pkt nad zliczaniem mimo sześciokrotnie dłuższego treningu);
+- inaczej NIEROZSTRZYGNIĘTE.
+Raportowane: przyrost każdej metody względem 104 s (pkt proc. na sześciokrotność czasu), val bpb BJ i jego położenie względem prostej z Iteracji 72, liczba kroków, zestawy poniżej 40%.
+
+Moje przewidywania zapisane z góry: KL 60–63%; BJ 59–61% (prosta z Iteracji 72 przy spodziewanym bpb ok. 1,62 daje 59,0); potwierdzenie 25%, odrzucenie 40%.
+
+Znane ograniczenia przed startem: dwa seedy; lr z budżetu 104 s (nie strojone na 600 s); harmonogram lr rozciągnięty na cały budżet; rozrzut seedów KL ok. 1 pkt.

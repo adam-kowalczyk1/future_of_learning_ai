@@ -1,0 +1,9 @@
+WYNIK {"name": "k75_L1T_lr0.064_s0", "mbytes": 50.677, "steps": 1392, "tokens": 45613056, "final_val_bpb": 4.3357, "profile": {"wall_s": 97.8, "peak_rss_gib": 1.58, "mps_driver_gib": 3.58, "within_limit": true}, "cls_blimp_macro": 0.5856}
+WYNIK {"name": "k75_L4T_lr0.032_s0", "mbytes": 51.342, "steps": 541, "tokens": 17727488, "final_val_bpb": 3.8972, "profile": {"wall_s": 100.4, "peak_rss_gib": 1.59, "mps_driver_gib": 3.58, "within_limit": true}, "cls_blimp_macro": 0.5939}
+WYNIK {"name": "k75_L4N_lr0.016_s0", "mbytes": 1.009, "steps": 590, "tokens": 19333120, "final_val_bpb": 3.8988, "profile": {"wall_s": 99.1, "peak_rss_gib": 0.58, "mps_driver_gib": 2.55, "within_limit": true}, "cls_blimp_macro": 0.5958}
+WYNIK {"name": "k75_L1T_lr0.032_s0", "mbytes": 50.677, "steps": 1429, "tokens": 46825472, "final_val_bpb": 4.3072, "profile": {"wall_s": 97.8, "peak_rss_gib": 1.58, "mps_driver_gib": 3.58, "within_limit": true}, "cls_blimp_macro": 0.5886}
+WYNIK {"name": "k75_L4T_lr0.064_s0", "mbytes": 51.342, "steps": 545, "tokens": 17858560, "final_val_bpb": 3.9309, "profile": {"wall_s": 100.4, "peak_rss_gib": 1.59, "mps_driver_gib": 3.58, "within_limit": true}, "cls_blimp_macro": 0.5895}
+WYNIK {"name": "k75_L4N_lr0.032_s0", "mbytes": 1.009, "steps": 583, "tokens": 19103744, "final_val_bpb": 3.8848, "profile": {"wall_s": 99.4, "peak_rss_gib": 0.58, "mps_driver_gib": 2.55, "within_limit": true}, "cls_blimp_macro": 0.594}
+wybrany wariant: L4N_lr0.016
+WYNIK {"name": "k75_L4N_lr0.016_s1", "mbytes": 1.009, "steps": 545, "tokens": 17858560, "final_val_bpb": 3.8657, "profile": {"wall_s": 99.8, "peak_rss_gib": 0.58, "mps_driver_gib": 2.55, "within_limit": true}, "cls_blimp_macro": 0.5832}
+WYNIK {"name": "k75_L4N_lr0.016_s2", "mbytes": 1.009, "steps": 528, "tokens": 17301504, "final_val_bpb": 3.9048, "profile": {"wall_s": 99.9, "peak_rss_gib": 0.58, "mps_driver_gib": 2.55, "within_limit": true}, "cls_blimp_macro": 0.5945}
