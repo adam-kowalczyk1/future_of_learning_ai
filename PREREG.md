@@ -1470,3 +1470,20 @@ Raportowane: sam dyskryminator na obu połowach, cała siatka α, łączny czas 
 Moje przewidywania zapisane z góry: 60–62%; potwierdzenie 30%, odrzucenie 35%.
 
 Znane ograniczenia przed startem: połączony wynik nie jest prawdopodobieństwem zdania; dwie skale (log-prawdopodobieństwo i suma log p „oryginalne”) łączone jedną liczbą α; dwa seedy; górna granica 65,3% dotyczy doboru po zestawach, nie po parach.
+
+## Iteracja 79 — LLM — diagnoza: skąd systematyczny błąd w zestawach trudnych? (BabyLM 10 mln słów + BLiMP; model zliczeniowy na klasach, zero treningu) (2026-12-03, cel v4)
+
+Skąd: Iteracje 75–78 — modele oparte na przewidywaniu następnego elementu są w 15–18 zestawach systematycznie poniżej 40% (średnio 25–28%), niezależnie od alfabetu i czasu treningu. Dwa możliwe źródła: (1) częstość samych słów — zdanie niepoprawne zawiera częstsze słowo; (2) częstość konstrukcji — zdanie niepoprawne ma częstszy lokalny układ klas. Od tego zależy, czy błąd da się naprawić członem leksykalnym, czy wymaga zależności dalekich.
+
+Bramka nowości: diagnoza własnych modeli; normalizacja wyniku zdania częstością słów (SLOR) jest znana z badań nad akceptowalnością. To NIE jest propozycja metody: zmiana reguły zamiany liczb modelu na wynik zdania zmienia miarę, więc wyniki tej iteracji nie są porównywane z poprzednimi jako „lepszy model”.
+
+Pomiar (`scripts/blimp_count.py dump` → `scripts/blimp_diag.py`; ten sam model co w Iteracji 74: przyczynowy, 512 klas): trafność w zestawach trudnych (zwykła suma < 40%) i pozostałych dla pięciu sposobów punktowania: pełna suma; sam człon klasowy; suma minus suma log p(słowo); średnia na token; SLOR. Dodatkowo: w jakim ułamku par zdanie niepoprawne ma częstsze słowa i w jakim jest krótsze.
+
+Kryteria H79 („systematyczny błąd w zestawach trudnych pochodzi z częstości samych słów”):
+- POTWIERDZONE: po odjęciu częstości słów (wariant „−częstość”) średnia zestawów trudnych ≥ 45% (ze średnio 28,3%);
+- ODRZUCONE: < 35% (błąd siedzi w częstości konstrukcji, nie słów);
+- inaczej NIEROZSTRZYGNIĘTE.
+
+Moje przewidywanie zapisane z góry: 35–45% (nierozstrzygnięte); w zestawach trudnych zdanie niepoprawne ma częstsze słowa w ponad 60% par.
+
+Znane ograniczenia przed startem: jeden model (zliczeniowy); definicja zestawu trudnego pochodzi z tego samego modelu; wynik mówi o przyczynie błędu, nie daje metody.

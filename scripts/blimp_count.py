@@ -107,12 +107,15 @@ for k in ((512,) if DUMP else (128, 512)):
             logp["W" + ch] = prob(build(ids, CHAINS[ch]), CHAINS[ch], q, N, V)
             res["W" + ch] = accuracy(np.bincount(sid, weights=np.where(scored, np.log(logp["W" + ch]), 0.0), minlength=len(sents)))
             print("W" + ch, res["W" + ch], f"{time.time() - t0:.0f} s", flush=True)
-        pc = prob(build(cls, CHAINS[ch]), CHAINS[ch], qc, N, k + 1) * pwc
+        pcl = prob(build(cls, CHAINS[ch]), CHAINS[ch], qc, N, k + 1)
+        pc = pcl * pwc
         lp_c = np.bincount(sid, weights=np.where(scored, np.log(pc), 0.0), minlength=len(sents))
         res[f"C{ch}{k}"] = accuracy(lp_c)
         print(f"C{ch}{k}", res[f"C{ch}{k}"], f"{time.time() - t0:.0f} s", flush=True)
         if DUMP:
             np.save("logs/blimp_count_lp_Cc512.npy", lp_c)
+            tot = lambda v: np.bincount(sid, weights=np.where(scored, v, 0.0), minlength=len(sents))  # składniki wyniku zdania (Iteracja 79)
+            np.savez("logs/blimp_count_parts_Cc512.npz", lp=lp_c, cls=tot(np.log(pcl)), lex=tot(np.log(pwc)), uni=tot(np.log((cw[q] + 1.0) / (N + V))), ntok=tot(np.ones(len(q))))
             print("zapisano logs/blimp_count_lp_Cc512.npy;", res[f"C{ch}{k}"], f"{time.time() - t0:.0f} s")
             sys.exit(0)
         for lam in (0.25, 0.5, 0.75):
