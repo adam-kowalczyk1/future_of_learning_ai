@@ -2457,6 +2457,33 @@ Następne pytanie: trwałość przy d = 240 (Iteracja 65, w toku); potem stała 
   co da się tu odtworzyć).
 ```
 
+```text
+Iteracja: 67 | Domena: LLM / dynamika uczenia (cel v4, tor A) | Sprzęt: M1 Max MPS; równa liczba kroków
+  (--mix_fixed; scripts/run_iter67.sh → logs/k67_*)
+Oś przełomu & Mechanizm: kontrola najbliższa pracy NGRAMRES, jaką da się tu odtworzyć — waga priorytetu zliczeń jest STAŁYM
+  hiperparametrem (wagi mieszania zamrożone, łączna waga α rozłożona równo na cztery rzędy), a nie parametrem uczonym.
+Kotwica problemu & Odrzucone ukryte założenie: że pułapka powstaje dlatego, że model sam podkręca wagę gotowej podpowiedzi
+  (Iteracja 63), i że stała waga jej zapobiega — co tłumaczyłoby rozbieżność z literaturą.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość): enwik8, metryka okien 128, 4 warstwy d = 96, 2000 kroków [VERIFIED]:
+                              P0: od kroku 0 (lr 0,004)       PA: kroki 600–1000 (lr 0,008)     różnica   sam pień P0 / PA
+      α = 1,0 (3 seedy)       2,1191 / 2,1175 / 2,1209        1,9736 / 1,9654 / 1,9604          0,153     5,73–5,80 / 4,19–4,38
+      α = 0,5 (1 seed)        2,1511                          2,0162                            0,135     2,93 / 2,52
+      odniesienia: wagi uczone (Iteracja 59) 2,0482 / 1,9674 (różnica 0,081); sama sieć 2,1225; same statystyki przy α = 1: 2,387
+  Przy stałej wadze wariant „od początku” (2,119) nie zyskuje nad samą siecią NIC, a wariant opóźniony daje to samo co przy
+  wagach uczonych (1,967).
+Artefakty Inżynieryjne & Testy (Full Dev): --mix_fixed (zamrożone wagi mieszania); 74 testy szybkie.
+Dowód / Literatura / Kod [etykiety]: prerejestracja 08e1724 [VERIFIED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H67 (P0 − PA ≥ 0,04 z separacją → pułapka nie zależy od uczenia wagi; < 0,015 → przy stałej wadze pułapki nie ma): 0,153,
+  separacja pełna → TAK, zgodnie z przewidywaniem; wielkość większa niż przy wagach uczonych.
+  Audyt: (1) lr nie strojone dla stałej wagi; (2) α na dwóch wartościach; (3) to nadal haszowane zliczenia na bajtach — różnic
+  skali, tokenizacji i jakości wygładzania względem NGRAMRES nie usunąłem.
+Werdykt: POTWIERDZONE  (Decyzja pętli: KEEP)
+  Stała waga priorytetu nie usuwa pułapki, tylko ją pogłębia (0,153 zamiast 0,081). Żadna z trzech lokalnych prób wyjaśnienia
+  rozbieżności z literaturą (ostrość priorytetu, kolizje haszy, uczona waga) jej nie tłumaczy; zostaje skala i rodzaj danych.
+Następne pytanie: trwałość przy d = 240 (Iteracja 65, kończy się liczyć), potem synteza.
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
