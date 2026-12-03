@@ -2693,6 +2693,48 @@ Następne pytanie: co wyprowadza model PONAD prostą (więcej gramatyki przy tej
   abstrakcja przez zliczanie — klasy dystrybucyjne słów jako klucze tablic kontekstu (Iteracja 73).
 ```
 
+```text
+Iteracja: 73 | Domena: LLM (cel v4; arena gramatyczna) | Sprzęt: M1 Max MPS; równy czas ŁĄCZNY 103,9 s
+  (src/data/words.py, ByteLM.wordkeys, --word_tables; scripts/run_iter73.sh → logs/w73_*)
+Oś przełomu & Mechanizm: dane i jakość. Abstrakcja przez zliczanie: 128 klas dystrybucyjnych słów (skupienia wektorów sąsiedztwa,
+  5,3 s, bez gradientu) jako haszowane klucze dodatkowych tablic wejściowych modelu bajtowego: klasy 1, 2 i 3 ostatnich zakończonych
+  słów (c1, c2, c3) oraz tożsamość ostatniego słowa (w1). Klucze liczone z bajtów okna po stronie modelu (2,3 ms na wsad).
+Kotwica problemu & Odrzucone ukryte założenie: że model musi sam, gradientem, odkrywać kategorie słów, których potrzebuje gramatyka.
+Bilans liczb (FLOPs/Unified Mem, Energia/MACs, Dane, Jakość) [VERIFIED]: BabyLM 10 mln słów, BLiMP makro %, val bpb, kroki w budżecie:
+                                              seed 0                 seed 1                 seed 2               średnia BLiMP
+  R_ref (przepis z Iteracji 72)               57,77 / 1,7304 / 1372  57,98 / 1,7250 / 1441  57,35 / 1,7317 / 1362   57,70
+  RWC (+ w1, c1, c2, c3)                      58,68 / 1,7420 /  829  58,09 / 1,7381 /  847  57,87 / 1,7437 /  816   58,21
+  kontrola: te same tablice, klasy LOSOWE     55,77 / 1,7673 /  935* 56,36 / 1,7585 /  861  56,44 / 1,7567 /  878   56,19
+  RC (+ c1, c2, c3)                           58,02 / 1,7431 /  905
+  RW (+ w1)                                   57,69 / 1,7230 / 1200
+  RWC przy lr 0,032 / 0,064 / 0,128 (seed 0)  57,29 / 58,68 / 57,91
+  (* kontrola na seedzie 0 liczona dla wariantu RC; na seedach 1 i 2 dla RWC)
+  Reszta od prostej z Iteracji 72 (91,07 − 19,78 · bpb): R_ref +0,93 / +1,03 / +0,53; RWC +2,07 / +1,40 / +1,29; klasy losowe −0,34 / +0,07 / +0,12.
+  Koszt: cztery dodatkowe tablice wydłużają krok z ok. 74 do ok. 119 ms (−40% kroków w tym samym czasie); pamięć 101 MB wobec 51 MB.
+  Po zestawach (średnia 3 seedów): 19 z 67 zestawów zmienia się o ≥ 5 pkt w obie strony (np. +22 imiesłowy nieregularne, +20 i +19 dwa
+  zestawy licencjonowania i wiązania; −18 zakres „only”, −8 zgoda określnik–rzeczownik przez przymiotnik); mediana zmiany −0,2 pkt.
+Artefakty Inżynieryjne & Testy (Full Dev): tests/test_words.py (tokeny; klucze przyczynowe i lokalne dla wiersza; pominięcie
+  możliwie uciętego pierwszego słowa; klasy rozdzielają liczbę pojedynczą i mnogą; model sam liczy klucze, więc zamrożone ewaluatory
+  działają bez zmian); 83 testy szybkie; sumy kontrolne src/eval/ zgodne.
+Dowód / Literatura / Kod [etykiety]: prerejestracja 5fc80e2 [VERIFIED]; bramka: CZĘŚCIOWO ZNANE (modele klasowe 1992; klasy Browna
+  a morfoskładnia 2019) [REPORTED].
+Test Zabójczy (Killer Test) & Audyt Red-Team:
+  H73 na świeżych seedach 1 i 2: (i) zysk RWC nad R_ref +0,11 i +0,52 pkt (wymagane ≥ 2,0 w obu) — NIE; średni zysk 0,32 < 0,5 →
+  warunek odrzucenia spełniony; (ii) reszta od prostej +1,40 i +1,29 (wymagane średnio ≥ 2,0) — NIE; (iii) przewaga nad klasami
+  losowymi +1,73 i +1,43 (wymagane ≥ 1,0 w obu) — TAK. → ODRZUCONE.
+  Audyt: (1) informacja w klasach jest prawdziwa — przy tym samym koszcie kroku klasy wyliczone biją losowe o 1,4–2,3 pkt we wszystkich
+  trzech seedach i dają tę samą trafność co odniesienie przy 40% mniejszej liczbie kroków; przegrywa koszt czterech gęsto
+  aktualizowanych tablic, nie sam pomysł; (2) seed 0 posłużył do wyboru ramienia (58,68) i jest zawyżony względem seedów 1–2 —
+  dlatego kryteria liczone tylko na świeżych; (3) lr sprawdzone z obu stron, optimum wewnątrz; (4) biegi R_ref zrobiły 1362–1441
+  kroków — rozrzut zegara ok. 6%; (5) moje przewidywania (RWC +2 do +4 pkt; reszta ≥ 2 z prawdopodobieństwem 35%) były za wysokie;
+  trafne tylko dla kontroli losowej (poniżej odniesienia); (6) klasy zmieniają CO model umie (19 zestawów ±5 pkt), a nie ILE — sygnał,
+  że średnia po 67 zestawach maskuje przeciwne ruchy.
+Werdykt: ODRZUCONE  (Decyzja pętli: DISCARD w tej postaci)
+  Tablice kluczowane klasami słów nie dają przy równym czasie ani 2 pkt zysku, ani wyjścia ponad prostą o 2 pkt. Klasy policzone
+  zliczaniem niosą jednak informację gramatyczną, której klasy losowe nie mają.
+Następne pytanie: ile gramatyki daje SAMO zliczanie z klasami (bez sieci): klasowy model n-gramowy i ocena dwustronna (Iteracja 74).
+```
+
 ## 1c. Pętla Zewnętrzna nr 3 (po Iteracjach 15–18 i 17b) — 2026-12-01 23:20
 
 **Co się zmieniło od poprzedniej syntezy:** oba potwierdzone mechanizmy doszły do swoich granic.
