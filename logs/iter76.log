@@ -1,0 +1,1 @@
+WYNIK {"name": "t76_KL_s0", "mbytes": 1.009, "steps": 3059, "tokens": 100237312, "final_val_bpb": 3.7282, "profile": {"wall_s": 597.1, "peak_rss_gib": 0.61, "mps_driver_gib": 2.55, "within_limit": true}, "cls_blimp_macro": 0.6049}

@@ -3,3 +3,4 @@ __pycache__/
 .DS_Store
 logs/*.pt
 .venv/
+.claude/scheduled_tasks.lock
