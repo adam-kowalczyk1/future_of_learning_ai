@@ -10,6 +10,20 @@ Oznaczenia głębokości lektury (przy każdym źródle):
 
 Uwaga o datach: część źródeł pochodzi z okresu VII–XII 2026; istnienie każdego z nich potwierdziłem pobraniem strony arXiv (abs lub html). Są to w większości preprinty bez recenzji.
 
+### Streszczenie w 12 punktach (do szybkiego użycia przy formułowaniu tez)
+1. Mała polityka (ACT ~52–84 mln parametrów) uczy się jednego zadania na jednej karcie w 0,5–6 h i działa w ~10 ms; VLA wymagają 16–40 GB VRAM i mają za sobą pretrening rzędu dziesiątek tysięcy GPU-godzin, którego nikt nie dolicza.
+2. Na SO-101, w jedynym badaniu z przedziałami ufności: ≤ 25–50 demonstracji wygrywa dostrojone π0.5, od 100 demonstracji ACT co najmniej remisuje (93% vs 75%) – ale przy stałej liczbie kroków treningu, więc wynik przy dużych danych jest niepewny.
+3. W czterech innych benchmarkach SO-101 (50–160 demonstracji, zadania trudniejsze/wieloobiektowe) VLA wygrywają średnio; bezwzględne sukcesy są niskie (15–55%).
+4. SmolVLA nie potwierdza własnych wyników w testach niezależnych.
+5. Recepta dostrajania (które wagi, ile kroków) zmienia wynik VLA bardziej niż liczba demonstracji (4% vs 65%).
+6. Wady danych kosztują więcej niż architektura: bezczynny początek nagrań (3/110 → 49/150 po przycięciu), niespójny leader (36,7% → 73,3% po dodaniu sprężyn), rozproszone pokrycie (8/20 → 10/10).
+7. Dane typu „powrót i korekta" (RaC) dały ~10× oszczędność danych bez pretreningu robotycznego – niezmierzone na tanich ramionach.
+8. Polityka BC ucząca się komend jest krucha na dynamikę: inny egzemplarz 98% → 18%, Kp × 1,5 → 0%, ładunek → 0% (Franka/ARX); na serwach hobbystycznych nikt tego nie zmierzył.
+9. Tanie remedia z literatury: wejście „komenda + wykonanie" (EC2C), cel geometryczny + adapter liniowy (SPACE), wzmocnienia podatne i przetłumione, delta „chunk-wise".
+10. Propriocepcja bywa skrótem psującym uogólnianie; opóźnianie jej fuzji pomaga; harmonogramu w czasie treningu nikt nie badał.
+11. Strata walidacyjna nie przewiduje sukcesu; 10 prób nie rozróżnia polityk; potrzebne miary etapowe/ciągłe i testy sekwencyjne.
+12. Największe luki: dynamika na serwach z luzem (L1, L2, L8, L10), wyrównana ekspozycja (L3), pełny koszt energii (L4), enkoder naprawdę od zera (L5), reżim bez kamery (L6), moment podania podpowiedzi (L7).
+
 Uwaga o pojęciu „od zera": prawie wszystkie „from scratch" polityki w literaturze i w LeRobot startują z enkodera obrazu ResNet-18 wstępnie trenowanego na ImageNet (ACT) albo z DINOv2/CLIP. Wg reguły projektu („no pseudo from scratch") to jest koszt do policzenia; wyjątki opisuję w sekcji 1.
 
 ---
@@ -67,7 +81,7 @@ W 2026 r. pojawiło się co najmniej pięć niezależnych benchmarków na SO-101
 - Oświetlenie: 4 polityki, 50 demonstracji, SO-101: 20/40 przy ~520 lx i 19/40 przy ~45 lx (różnica −2,5 pp, 95% CI −23 do +19); automatyczna ekspozycja kamer zniwelowała 11,5-krotny spadek światła. — [arXiv 2611.13810](https://arxiv.org/abs/2611.13810) [ABS]
 - Pokrycie przestrzeni roboczej: skupienie demonstracji w mniejszym obszarze podniosło sukces ACT na SO-101 z 8/20 do 10/10. — [Practice Is Not Free, arXiv 2611.19979](https://arxiv.org/abs/2611.19979) [ABS]
 - Nieformalne raporty społeczności [SNIP, niezweryfikowane]: ACT 5/5 po 30 demonstracjach ze stałym startem i 3/7 po dodaniu 20 zróżnicowanych (openelab.io); 40% na 10 epizodów na Macu i „prawie 100%" po podłączeniu ramienia do innej maszyny (dev.classmethod.jp); forum HF: „nie ma użytecznej uniwersalnej liczby" dla ACT po 50 epizodach. — [wyniki wyszukiwania; forum HF](https://discuss.huggingface.co/t/what-is-the-expected-success-rate-for-a-act-trained-model-using-50-episodes/178517)
-- Sim-to-real dla SO-101: Squint (visual SAC) trenuje 8 zadań w ManiSkill3 w 15 minut na jednej RTX 3090 i przenosi na realne SO-101. — [Squint, arXiv 2602.21203](https://arxiv.org/abs/2602.21203) [ABS]. NeuralActuator modeluje serwa SO-101 (tarcie, histereza, luz, efekty cieplne psują przybliżenie τ = K_t·I). — [NeuralActuator, arXiv 2607.11734](https://arxiv.org/abs/2607.11734) [ABS]
+- Sim-to-real dla SO-101: Squint (visual SAC) trenuje polityki po 15 minut na jednej RTX 3090 (większość zadań zbiega w < 6 minut) na zestawie 8 zadań w ManiSkill3 i przenosi je na realne SO-101. — [Squint, arXiv 2602.21203](https://arxiv.org/abs/2602.21203) [ABS]. NeuralActuator modeluje serwa SO-101 (tarcie, histereza, luz, efekty cieplne psują przybliżenie τ = K_t·I). — [NeuralActuator, arXiv 2607.11734](https://arxiv.org/abs/2607.11734) [ABS]
 - ALOHA (klasa „low-cost" ~20 tys. USD, serwa Dynamixel z wewnętrznym PID pozycji): patrz ACT w sekcji 1. Mobile ALOHA: 50 demonstracji na zadanie, współtrening ze statycznymi danymi ALOHA podnosi sukces „by up to 90%". — [Mobile ALOHA, arXiv 2401.02117](https://arxiv.org/abs/2401.02117) [ABS]
 - UMI (ręczny chwytak, bez robota przy zbieraniu): dopasowanie opóźnień w czasie wnioskowania i akcje jako trajektoria względna. — [UMI, arXiv 2402.10329](https://arxiv.org/abs/2402.10329) [ABS]. 32 pary środowisko–obiekt × 50 demonstracji UMI → ~90% w nowych środowiskach (sekcja 4).
 
@@ -76,7 +90,7 @@ W 2026 r. pojawiło się co najmniej pięć niezależnych benchmarków na SO-101
 - Wynik własny SmolVLA (78,3% > π0 > ACT) nie został powtórzony niezależnie: w ArmnetBench jest ostatnia (15,0%), u Yu i Qiu poniżej ACT, u Cowlinga w 47% epizodów nie rusza.
 
 ### Luki (Gaps)
-- Koch v1.1: nie znalazłem żadnego opublikowanego, policzalnego wyniku (zapytanie do arXiv API `all:"SO-101" AND cat:cs.RO` dało 31 prac, żadna o Koch; osobnego zapytania o Koch nie zdążyłem wykonać – patrz dopiski na końcu sekcji źródeł).
+- Koch v1.1: nie znalazłem żadnego opublikowanego, policzalnego wyniku (zapytanie do arXiv API `all:"SO-101" AND cat:cs.RO` → 31 prac, żadna o Koch; osobne zapytanie o Koch (abs: Koch v1.1 / Koch arm / Koch robot, cat:cs.RO) → 1 praca nie na temat; szczegóły w dopisku B).
 - Liczba prób dla tabel realnych SmolVLA: nie znalazłem jej we fragmentach, które czytałem.
 - Powtarzalność między komórkami ArmnetBench: autorzy piszą wprost „cross-cell physical reproducibility remains unanswered".
 
@@ -224,7 +238,7 @@ Są trzy mocne, świeże dowody, że polityki BC przewidujące komendy są kruch
 - Dwie tanie klasy remediów z literatury: (a) cel = wielkość geometryczna niezależna od regulatora + mały adapter online (SPACE); (b) wejście = komenda i wykonanie jednocześnie (EC2C). Żadnego nie testowano na serwach hobbystycznych, gdzie dochodzi martwa strefa luzu i nasycenie prędkości.
 
 ### Luki (Gaps)
-- Brak kontrolowanego badania degradacji polityk imitacyjnych na SO-100/SO-101/Koch przy: innym egzemplarzu, zużytych serwach, ładunku, opóźnieniu (L1). Zapytania: WebSearch „low-cost robot arm imitation learning policy robustness servo backlash latency different arm copy transfer"; WebSearch „"SO-101" OR "SO-100" imitation policy robustness "payload" OR "servo wear" OR "backlash" OR "different arm" experiment results"; WebSearch „behavior cloning policy same robot model different unit hardware variation …"; arXiv API `abs:"imitation learning" AND (abs:"servo wear" OR abs:"actuator degradation" OR abs:"worn")` → 1 wynik (nie na temat); arXiv API `(abs:"behavior cloning" OR abs:"imitation learning") AND abs:"controller gains"` → 3 wyniki (SPACE; 2604.14484; 2604.02523 – dwa ostatnie do doczytania, patrz dopiski).
+- Brak kontrolowanego badania degradacji polityk imitacyjnych na SO-100/SO-101/Koch przy: innym egzemplarzu, zużytych serwach, ładunku, opóźnieniu (L1). Zapytania: WebSearch „low-cost robot arm imitation learning policy robustness servo backlash latency different arm copy transfer"; WebSearch „"SO-101" OR "SO-100" imitation policy robustness "payload" OR "servo wear" OR "backlash" OR "different arm" experiment results"; WebSearch „behavior cloning policy same robot model different unit hardware variation …"; arXiv API `abs:"imitation learning" AND (abs:"servo wear" OR abs:"actuator degradation" OR abs:"worn")` → 1 wynik (nie na temat); arXiv API `(abs:"behavior cloning" OR abs:"imitation learning") AND abs:"controller gains"` → 3 wyniki (SPACE; 2604.14484; 2604.02523 – dwa ostatnie przeczytane na poziomie abstraktu, patrz dopisek A: BC lubi wzmocnienia podatne i przetłumione, sztywne wzmacniają błąd).
 
 ---
 
@@ -319,7 +333,8 @@ Kluczowe liczby każdego źródła są w sekcjach 1–8; tu podaję metrykę i o
 48. *Training-Time Action Conditioning for Efficient Real-Time Chunking* – arXiv 2512.05964 – [ABS]. *VLASH* – arXiv 2512.01031 – [ABS]. *A2C2* – arXiv 2509.23224 – [ABS]. *RAPAC-DP* – arXiv 2608.15924 – [ABS]. *Bidirectional Decoding* – arXiv 2408.17355 – [ABS].
 49. *Do You Need Proprioceptive States in Visuomotor Policies?* – 2025, arXiv 2509.18644 – https://arxiv.org/abs/2509.18644 – [ABS]. Wymaga pełnej obserwacji zadania z kamer nadgarstkowych i względnych akcji EE.
 50. *When Absolute State Fails* – warsztat ICRA 2026, arXiv 2605.13067 – [ABS]. *When Dynamics Shift, Robust Task Inference Wins* – arXiv 2605.17017 – [ABS]. *Blind Precise Assembly* – arXiv 2610.23849 – [ABS]. *Blind Dexterity* – arXiv 2608.29487 – [ABS]. *χ0* – arXiv 2602.09021 – [ABS].
-51. *Effective Tuning Strategies for Generalist Robot Manipulation Policies* – arXiv 2410.01220 – [SNIP]. *AhaRobot* – arXiv 2503.10070 – [SNIP]. *Behavior Cloning Under PD Control: A Finite-Horizon Theory of Gain-Dependent Error Amplification* – arXiv 2604.14484 – [tytuł z arXiv API]. *Tune to Learn: How Controller Gains Shape Robot Policy Learning* – arXiv 2604.02523 – [tytuł z arXiv API].
+51. *Effective Tuning Strategies for Generalist Robot Manipulation Policies* – arXiv 2410.01220 – [SNIP]. *AhaRobot* – arXiv 2503.10070 – [SNIP]. *Behavior Cloning Under PD Control: A Finite-Horizon Theory of Gain-Dependent Error Amplification* – arXiv 2604.14484 – [ABS, dopisek A]. *Tune to Learn: How Controller Gains Shape Robot Policy Learning* – arXiv 2604.02523 – [ABS, dopisek A].
+54. Źródła z dopisków A–D (17 pozycji: 2604.02523, 2604.14484, 2410.01220, 2610.08183, 2601.11269, 2611.03168, 2606.25985, 2609.13984, 2411.09942, 2605.02881, 1703.09327, 2610.22977, 2610.02813, 2611.03091, 2610.20429, 2610.36420, 1810.02890) – metryka, co czytałem i ograniczenia podane przy każdej pozycji w sekcji 9.
 
 **Ewaluacja**
 52. *Robot Learning as an Empirical Science: Best Practices for Policy Evaluation* – Kress-Gazit i in., 2024, arXiv 2409.09491 – https://arxiv.org/abs/2409.09491 – [PT-fragmenty].
@@ -327,118 +342,7 @@ Kluczowe liczby każdego źródła są w sekcjach 1–8; tu podaję metrykę i o
 
 ---
 
-## Słowa kluczowe i nazwy zjawisk
-
-Te same zjawiska mają różne nazwy w różnych społecznościach; lista do dalszych wyszukiwań.
-
-- Polityki: `action chunking`, `ACT`, `Diffusion Policy`, `flow matching policy`, `VQ-BeT`, `regression control policy (RCP)` vs `generative control policy (GCP)`, `Minimal Iterative Policy (MIP)`, `specialist` / `single-task policy` / `tabula rasa policy` (= od zera) vs `generalist` / `LBM (Large Behavior Model)` / `VLA` / `robot foundation model`; `action expert`, `expert-only fine-tuning`, `LoRA`, `PEFT`, `knowledge insulation`.
-- Błąd narastający: `compounding errors`, `covariate shift`, `distribution shift`, `closed-loop vs open-loop`, `manifold adherence`, w teorii sterowania: `incremental stability`, `gain-dependent error amplification`.
-- Bezruch polityki: `initiation failure`, `policy idling`, `idle actions`, `pausing`, `freezing`, `failure to start`, `no-op filtering`, `idle lead-in trimming`.
-- Skróty: `shortcut learning`, `causal confusion`, `copycat problem`, `history shortcut`, `proprioceptive overfitting`, `state-free policy`, `vision–proprioception imbalance`, `spurious correlations`.
-- Cel akcji i sprzęt: `leader–follower teleoperation`, `command cloning (E2C)` vs `execution cloning (E2E)`, `dual-state conditioning (EC2C)`, `command–execution mismatch` / `intent–execution mismatch` / `tracking error as force proxy`, `virtual equilibrium`, `sensorless force estimation`, `bilateral control` (Bi-ACT – nurt japoński), `control command policy` vs `state delta policy`, `action adapter`.
-- Przestrzeń akcji: `absolute vs delta (relative) actions`, `chunk-wise delta` vs `step-wise delta`, `joint-space` vs `task-space` / `end-effector`, `relative trajectory` (UMI), `episode-wise relative frame`, `action tokenization`, `FAST`, `residual VQ`.
-- Opóźnienia: `inference delay`, `latency matching`, `asynchronous inference`, `real-time chunking (RTC)`, `inpainting`, `prefix conditioning`, `temporal ensembling`, `execution horizon`, `receding horizon control`, `pending-action compensation`, `action supply vs feedback frequency`.
-- Dynamika: `unit-to-unit variation`, `hardware instance`, `cross-site reproducibility`, `controller gains`, `payload shift`, `system-dynamics shift`, `actuator model`, `backlash`, `hysteresis`, `stiction`, `sim-to-real gap`, `dynamics randomization`, `embodiment uncertainty`.
-- Dane: `data scaling law`, `power law`, `environment–object pairs`, `demonstration consistency`, `data curation`, `demonstration quality`, `operator skill`, `multimodality`, `co-training`, `recovery and correction data`, `HG-DAgger`, `interactive imitation learning`, `human-in-the-loop`, `intervention`, `shared autonomy`, `exploratory data collection` / `noise injection` (DART).
-- Ewaluacja: `blind A/B testing`, `initial conditions`, `task completion rubric`, `staged outcome`, `Wilson interval`, `sequential testing` / `anytime-valid inference (SAVI)`, `STEP`, `seed variance`, `re-test variability`, `scoring audit`, `validation loss vs success rate`, `hold-out action error`, `chunk jump` / `chunk-to-chunk agreement`.
-- Uczenie w czasie (łącznik z wynikami projektu): `critical learning periods`, `loss of plasticity`, `curriculum onset`, `scaffold`, `residual policy learning`, `warm start`.
-
----
-
-## Wyniki negatywne i spory
-
-1. **Kto wygrywa na tanim ramieniu – spór o oś danych.** Cowling: ACT od zera ≥ π0.5 od 100 demonstracji (93% vs 75%, p = 0,07). ArmnetBench (50 demonstracji), VLA-REPLICA (50), Yu i Qiu (100), Wang (160): VLA wygrywają średnio, ACT bywa ostatni lub przedostatni (19,2%; 0,21; 33,75%; 50%). Nie jest to czysta sprzeczność: różnią się zadania (wieloobiektowe, językowe, dwuręczne), recepty i liczba prób; ale Wang (160 demonstracji, ACT najsłabszy) i Yu–Qiu (100 demonstracji) pokazują, że próg „≥100 demonstracji → ACT wystarczy" NIE jest ogólny. — [2610.37170](https://arxiv.org/abs/2610.37170), [2607.24481](https://arxiv.org/abs/2607.24481), [2605.20774](https://arxiv.org/abs/2605.20774), [2606.08881](https://arxiv.org/abs/2606.08881), [2605.28736](https://arxiv.org/abs/2605.28736)
-2. **SmolVLA nie powtarza się niezależnie.** Własny wynik 78,3% > π0 61,7% > ACT 48,3%; niezależnie: ostatnia w ArmnetBench (15,0%), ≈ ACT u Yu–Qiu (32,5% vs 33,75%), w 47% epizodów nie rusza u Cowlinga, 0,29 w VLA-REPLICA. — [2506.01844](https://arxiv.org/abs/2506.01844) vs źródła z p. 1
-3. **LoRA „dorównuje pełnemu dostrajaniu" – nie zawsze.** OpenVLA: 68,2% vs 69,7%. π0.5 na SO-101: LoRA 4/110 vs expert-only 130/200. DINOv2 w Diffusion Policy: LoRA 0,72 vs 0,90. — [2406.09246](https://arxiv.org/abs/2406.09246), [2610.37170](https://arxiv.org/abs/2610.37170), [2410.18647](https://arxiv.org/abs/2410.18647)
-4. **Diffusion Policy poza pracą źródłową jest krucha.** 0/10 po 200 tys. kroków (Jetson/SO-101); 106/110 epizodów bez ruchu na nieprzyciętych danych; największa zmienność między seedami; najwolniejsza (27,8 s vs 6,6 s π0); 1,1% w wielozadaniowej symulacji MESA. Ale: druga na zadaniach dwuręcznych ArmnetBench i najlepsza w 2 z 12 zadań. — [2608.03938](https://arxiv.org/abs/2608.03938), [2610.37170](https://arxiv.org/abs/2610.37170), [2605.28736](https://arxiv.org/abs/2605.28736), [2611.05567](https://arxiv.org/abs/2611.05567), [2607.24481](https://arxiv.org/abs/2607.24481)
-5. **Po co dyfuzja?** Teza „bo modeluje multimodalność" (Diffusion Policy) kontra „multi-modality … do not explain GCPs' performance; regresja z dobrą architekturą jest konkurencyjna" (Much Ado) i „L1 ≈ dyfuzja" (OFT); przeciwnie SmolVLA: flow matching 80,25 vs regresja L1 75,25 na LIBERO. — [2303.04137](https://arxiv.org/abs/2303.04137), [2512.01809](https://arxiv.org/abs/2512.01809), [2502.19645](https://arxiv.org/abs/2502.19645), [2506.01844](https://arxiv.org/abs/2506.01844)
-6. **Pretrenowany enkoder obrazu: konieczny czy nie?** Diffusion Policy: ResNet-18 od zera najlepszy lub równy (0,94 vs 0,92), zamrożone pretrenowane słabe. Data Scaling Laws: ViT-L od zera 0,03, pretrening + pełne dostrajanie konieczne. Różnica: rozmiar/architektura enkodera (ResNet-18 vs ViT-L) i cel (jedna scena vs nowe środowiska). — [2303.04137](https://arxiv.org/abs/2303.04137), [2410.18647](https://arxiv.org/abs/2410.18647)
-7. **Większa głowica akcji nie pomaga.** U-Net large gorszy od base; MLP 5 mln ≈ U-Net 244 mln. — [2410.18647](https://arxiv.org/abs/2410.18647), [2511.12101](https://arxiv.org/abs/2511.12101)
-8. **Stan proprioceptywny: pomoc czy szkoda?** Standard: wejście obowiązkowe. State-free Policy: usunięcie daje 0% → 85%. „Mind the Gap": krótka historia komend+wykonania pomaga, długa szkodzi w zadaniach quasi-statycznych. — [2509.18644](https://arxiv.org/abs/2509.18644), [2602.08776](https://arxiv.org/abs/2602.08776)
-9. **Temporal ensembling.** +3,3 pp w ACT; szkodzi VINN; przy +100 ms latencji wywołuje oscylacje i zatrzymanie ochronne. — [2304.13705](https://arxiv.org/abs/2304.13705), [2506.07339](https://arxiv.org/abs/2506.07339)
-10. **Wykonanie asynchroniczne nie jest darmowe.** SmolVLA async: szybciej o 30%, ale sukces 73,3% vs 78,3%; RTC nie naprawia źle dostrojonej polityki (1/30 vs 0/30). — [2506.01844](https://arxiv.org/abs/2506.01844), [2610.37170](https://arxiv.org/abs/2610.37170)
-11. **Strata walidacyjna nie wybiera checkpointu ani polityki.** ACT (oryginał) wybierał po stracie; blog HF i 2611.00283 pokazują brak lub odwrotną zależność. — [blog HF](https://huggingface.co/blog/m1b/validation-loss-robotics), [2611.00283](https://arxiv.org/abs/2611.00283)
-12. **Benchmarki symulacyjne są nasycone i zawyżone.** LIBERO >90% → 0,0% (LIBERO-PRO), 95% → <30% (LIBERO-Plus). — [2510.03827](https://arxiv.org/abs/2510.03827), [2510.13626](https://arxiv.org/abs/2510.13626)
-13. **„Wiele prac mierzy szum".** Ostrzeżenie TRI; potwierdzenie na SO-101: bloki po 10 prób różnią się o 2 przy tym samym checkpoincie. — [2507.05331](https://arxiv.org/abs/2507.05331), [2610.37170](https://arxiv.org/abs/2610.37170)
-14. **Dostrojony model bazowy bywa gorszy od polityki od zera.** OpenVLA i Octo przegrywają z ACT/DP w testach π0; dostrojony LBM przegrywa w 1/16 zadań symulacyjnych i „nie rusza" w 89/200 prób jednego zadania. — [2410.24164](https://arxiv.org/abs/2410.24164), [2507.05331](https://arxiv.org/abs/2507.05331)
-15. **Więcej różnorodnych danych pomocniczych nie pomaga automatycznie.** — [2611.05567](https://arxiv.org/abs/2611.05567)
-16. **Rekomendacja LeRobot „50 epizodów" kontra pomiar.** Na jednym zadaniu ACT przy 50 demonstracjach ma 45% (31–60%), a 93% dopiero przy 100; „25 epizodów nie wystarcza" dla SmolVLA zgadza się z 10% przy 25. — [LeRobot docs](https://huggingface.co/docs/lerobot/il_robots), [2610.37170](https://arxiv.org/abs/2610.37170)
-17. **Polityka komend nie przenosi się na drugi egzemplarz tego samego robota** (98% → 18%) – wynik negatywny dla zwyczajowego założenia „ten sam model robota = te same dane". — [2606.24049](https://arxiv.org/abs/2606.24049)
-
----
-
-## Luki i kandydaci na tezy
-
-Dla każdej luki: rozumowanie, zapytania użyte do sprawdzenia, jednozdaniowy pomysł taniego falsyfikowalnego testu (NIE wykonany).
-
-**L1. Brak pomiaru degradacji polityk imitacyjnych pod zmianą dynamiki na ramionach z serwami hobbystycznymi.**
-Rozumowanie: SPACE (Franka) i „Mind the Gap" (ARX) pokazują załamanie 98%→18% (inny egzemplarz), →0% (Kp × 1,5; +440 g obiektu; +500 g na ramieniu). Na SO-101 jest tylko jakościowy test szumu kalibracji i jednorundowa replikacja stanowiska; ArmnetBench wprost zostawia pytanie otwarte. Serwa hobbystyczne dodają luz, tarcie statyczne, nasycenie prędkości i starzenie – czynniki nieobecne w tamtych pracach.
-Zapytania: WebSearch „low-cost robot arm imitation learning policy robustness servo backlash latency different arm copy transfer"; „"SO-101" OR "SO-100" imitation policy robustness "payload" OR "servo wear" OR "backlash" OR "different arm" experiment results"; „behavior cloning policy same robot model different unit hardware variation "robot-to-robot" OR "inter-robot" OR "unit-to-unit" transfer degradation imitation learning"; „imitation learning policy robustness dynamics shift payload actuator latency behavior cloning real robot study 2025 arXiv"; arXiv API `all:"SO-101" AND cat:cs.RO` (31 prac przejrzanych po tytułach), `abs:"imitation learning" AND abs:backlash` (2), `abs:"imitation learning" AND (abs:"servo wear" OR abs:"actuator degradation" OR abs:"worn")` (1, nie na temat).
-Test: w symulatorze z parametrami serw z własnej identyfikacji wytrenować małą politykę BC na dynamice nominalnej i zmierzyć sukces przy Kp × {0,5; 1,5}, luzie × {0; 2}, opóźnieniu +{1; 3} kroków, ładunku +{0; 50%} – teza obalona, jeśli spadek jest < 10 pp w każdym warunku.
-
-**L2. Cel i wejście akcji przy luzie: komenda leadera, stan followera, czy oba (EC2C)?**
-Rozumowanie: EC2C daje duże zyski na ARX (np. 8/20 → 16/20; 0/10 → 8/10 pod ładunkiem), ale jego uzasadnienie (różnica komenda–wykonanie ∝ siła) zakłada brak martwej strefy; przy luzie przekładni różnica zawiera histerezę. Nie wiadomo, czy EC2C nadal pomaga, czy uczy się artefaktu konkretnego egzemplarza (i wtedy gorzej się przenosi).
-Zapytania: jak w L1 oraz WebSearch wyniki dla „Mind the Gap"; arXiv API `abs:"imitation learning" AND abs:backlash`.
-Test: w symulacji z modelem luzu porównać E2C i EC2C trenowane na luzie b i testowane na luzie 0 oraz 2b – teza „EC2C jest odporniejsze" obalona, jeśli EC2C traci więcej niż E2C przy zmianie luzu.
-
-**L3. Krzywa danych przy wyrównanej ekspozycji treningowej.**
-Rozumowanie: jedyna krzywa z przedziałami ufności (Cowling) ma stałą liczbę kroków; nie wiadomo, czy plateau π0.5 (~70%) i ACT (~90%) to sufit, czy niedotrenowanie; od tego zależy odpowiedź „kto wygrywa przy 100–200 demonstracjach".
-Zapytania: lektura sekcji 5 i 8.2 źródła; arXiv API `all:"SO-101" AND cat:cs.RO` (brak pracy następczej o stałej liczbie przejść poza 2611.00283).
-Test: w symulacji wytrenować tę samą małą politykę dla 25/50/100/200 demonstracji raz przy stałej liczbie kroków, raz przy stałej liczbie przejść po danych – teza „plateau przy stałych krokach to artefakt" obalona, jeśli obie krzywe pokrywają się w granicach błędu.
-
-**L4. Nikt nie liczy pełnego kosztu (energia, pamięć, pretrening) w porównaniu od zera kontra VLA.**
-Rozumowanie: raportowane są sukcesy przy tej samej liczbie demonstracji, nie przy tym samym budżecie; pretrening (21,5 tys. A100-godzin; ~30 tys. GPU-godzin; 10 000 h danych) jest pomijany; brak jakichkolwiek kWh.
-Zapytania: WebSearch „imitation learning training energy consumption kWh robot policy ACT diffusion VLA carbon footprint compute accounting"; „ACT policy trained on CPU laptop without GPU training time small imitation learning policy energy consumption compute cost comparison VLA" – brak liczb.
-Test: dla jednego zadania policzyć z logów (czas × moc karty) energię do osiągnięcia ustalonego progu sukcesu dla ACT od zera i dla dostrojenia małego VLA, z i bez doliczenia pretreningu podzielonego przez N zadań – teza „ACT jest ≥100× tańszy energetycznie przy ≥100 demonstracjach" obalona, jeśli stosunek jest < 100.
-
-**L5. Enkoder obrazu naprawdę od zera na tanim ramieniu.**
-Rozumowanie: sprzeczne wyniki (ResNet-18 od zera 0,94 w DP; ViT-L od zera 0,03 w Data Scaling Laws); ACT w LeRobot zawsze startuje z ImageNet, więc „od zera" w benchmarkach SO-101 jest pseudo-od-zera wg reguły projektu; brak ablacji przy 50–200 demonstracjach.
-Zapytania: WebSearch „ACT diffusion policy vision encoder trained from scratch without ImageNet pretraining low-data real robot ablation pretrained visual representation necessary" – brak ablacji dla ACT.
-Test: w symulacji z renderowanym obrazem porównać mały CNN od zera (GroupNorm, losowe kadrowanie) z ResNet-18 z ImageNet przy 50/100/200 demonstracjach, w rozkładzie i po zmianie tła – teza „od zera dorównuje w rozkładzie przy ≥100, a przegrywa po zmianie tła" obalona, jeśli przegrywa już w rozkładzie o > 10 pp.
-
-**L6. Reżim bez kamery (propriocepcja + historia komend) w imitacji.**
-Rozumowanie: nie ma ani jednej pracy BC z ludzkich demonstracji tylko na propriocepcji na realnym ramieniu; nurt RL pokazuje, że stawy są czujnikiem kontaktu; „Mind the Gap" pokazuje, że błąd śledzenia niesie informację o sile i masie. Dla zadań ze stałą pozą obiektu byłby to najtańszy możliwy reżim (MLP, CPU, minuty).
-Zapytania: WebSearch „imitation learning proprioception-only policy without camera "blind" manipulation low-dimensional state behavior cloning real robot"; arXiv API `(abs:"behavior cloning" OR abs:"imitation learning") AND (abs:"proprioception-only" OR abs:"without vision" OR abs:"vision-free") AND cat:cs.RO` (7, żadna na temat).
-Test: w symulacji zadanie ze stałą pozą celu i losową masą/tarciem: MLP na (stan, k ostatnich komend) kontra ten sam MLP bez historii komend – teza „historia komend daje odporność na zmianę dynamiki" obalona, jeśli różnica poza zakresem treningowym jest < 5 pp.
-
-**L7. Moment wprowadzenia „podpowiedzi" (propriocepcja, rusztowanie regulatora) w treningu imitacyjnym – okresy krytyczne.**
-Rozumowanie: wyniki projektu (rusztowanie PD od początku szkodzi poza zakresem fizyki; podpowiedź podana późno pomaga) mają w literaturze imitacji tylko pośrednie odpowiedniki: skrót proprioceptywny (State-free), skrót historii, izolowanie gradientów (knowledge insulation), różnica LoRA/expert-only. Nikt nie badał harmonogramu włączania wejścia stanu lub rusztowania w BC.
-Zapytania: WebSearch „"critical learning periods" OR "critical period" robot policy learning imitation OR reinforcement early training prior shortcut permanent deficit" (wyniki: Achille i in. o sieciach głębokich; okres wrażliwy na start curriculum w PPO na ramieniu w symulacji; nic o imitacji); WebSearch „residual policy on top of PD controller behavior cloning generalization out-of-distribution dynamics hurts OR degrades "residual" imitation learning study" (literatura przedstawia residua jako remedium, brak dowodu szkody).
-Test: w symulacji BC z obrazem (lub cechami wizualnymi) i stanem: wejście stanu (a) od kroku 0, (b) włączone po X% treningu, (c) nigdy – teza „(b) uogólnia przestrzennie lepiej niż (a) i nie gorzej niż (c) w rozkładzie" obalona, jeśli (b) ≤ (a) poza rozkładem.
-
-**L8. Wzmocnienia regulatora niskiego poziomu jako hiperparametr uczenia i źródło kruchości.**
-Rozumowanie: SPACE pokazuje skrajną wrażliwość na Kp po treningu; istnieją dwie świeże prace o wpływie wzmocnień na uczenie polityk (2604.14484, 2604.02523 – znam tylko tytuły, do doczytania). Dla serw STS3215 wzmocnienia PID są ustawialne i różnią się między egzemplarzami/po zużyciu.
-Zapytania: arXiv API `(abs:"behavior cloning" OR abs:"imitation learning") AND abs:"controller gains"` (3 wyniki).
-Test: w symulacji trenować BC przy losowanym Kp ∈ [0,5; 1,5] × nominalne kontra stałe Kp i testować na Kp spoza zakresu – teza „randomizacja wzmocnień w danych usuwa kruchość bez straty w nominalnych" obalona, jeśli strata nominalna > 5 pp lub brak zysku poza zakresem.
-
-**L9. Dane „powrót i korekta" (RaC / HG-DAgger) na tanim ramieniu przy stałym budżecie danych.**
-Rozumowanie: RaC daje ~10× oszczędność na xArm; na SO-101 brak pomiaru; para leader–follower bez napędu leadera utrudnia płynne przejęcie sterowania (skok pozycji) – możliwe, że zysk znika albo wymaga innego protokołu (np. wstrzymanie i ręczne dosunięcie leadera).
-Zapytania: WebSearch „DAgger human-in-the-loop corrections SO-100 OR SO-101 OR "low-cost arm" LeRobot interventions data efficiency arXiv 2026" (brak pracy na tych platformach).
-Test: w symulacji z zaszumionym ekspertem skryptowym porównać, przy tej samej liczbie klatek, (a) same pełne demonstracje, (b) 50% pełnych + segmenty korekty, (c) 50% pełnych + powrót-potem-korekta – teza „(c) > (a) o ≥ 15 pp" obalona, jeśli różnica mniejsza.
-
-**L10. Delta względem zmierzonego stanu czy względem poprzedniej komendy – przy luzie.**
-Rozumowanie: badanie ICML 2026 pokazuje delta chunk-wise > absolute na ramionach bez istotnego luzu; LeRobot dla SO-101 domyślnie używa absolutnych celów stawów; przy luzie odniesienie do zmierzonego stanu dodaje błąd martwej strefy do każdej komendy.
-Zapytania: WebSearch „action space design imitation learning absolute vs delta joint vs end-effector empirical study arXiv 2025 2026"; arXiv API `abs:"imitation learning" AND abs:backlash`.
-Test: w symulacji z luzem porównać trzy parametryzacje (absolute; delta od zmierzonego stanu; delta od ostatniej komendy) dla tej samej polityki – teza „delta od komendy ≥ pozostałe przy luzie > 0" obalona, jeśli absolute wygrywa.
-
-**L11. Budżet opóźnień na tanim ramieniu i wybór metody łączenia chunków dla polityk regresyjnych.**
-Rozumowanie: prace o RTC dotyczą opóźnienia wnioskowania dużych modeli i polityk flow; ACT ma 10 ms, więc dominują kamera, magistrala i ewentualnie sieć; temporal ensembling zawodzi przy +100 ms; warunkowanie na prefiksie w treningu nie było testowane dla polityk regresyjnych na serwach hobbystycznych.
-Zapytania: jak w L1; lektura RTC, Training-Time RTC, RAPAC-DP (abstrakty).
-Test: w symulacji wstrzyknąć opóźnienie obserwacji i akcji 0–5 kroków i porównać (a) wykonanie synchroniczne, (b) temporal ensembling, (c) trening z prefiksem akcji – teza „(c) utrzymuje sukces przy opóźnieniu 3 kroków, (b) nie" obalona, jeśli (b) ≥ (c).
-
-**L12. Tani wskaźnik offline zamiast straty walidacyjnej.**
-Rozumowanie: strata walidacyjna nie przewiduje sukcesu; u Cowlinga skok komendy na granicy chunków (mierzony w rolloutach) odróżniał działającą receptę od niedziałającej przy każdym budżecie danych. Nie sprawdzono, czy analogiczna miara liczona offline (niezgodność nakładających się chunków przewidzianych z kolejnych klatek demonstracji odłożonych) też to robi.
-Zapytania: lektura 2610.37170 i abstraktu 2611.00283; WebSearch wyniki o „validation loss".
-Test: na zbiorze checkpointów ze znanym sukcesem w symulacji policzyć korelację rangową sukcesu z (a) błędem akcji na danych odłożonych, (b) niezgodnością nakładających się chunków – teza „(b) koreluje silniej niż (a)" obalona, jeśli |ρ_b| ≤ |ρ_a|.
-
-**L13. Bezczynny początek demonstracji: zależność od stosunku czasu bezruchu do horyzontu predykcji.**
-Rozumowanie: hipoteza Cowlinga tłumaczy 3 z 4 polityk; test interwencyjny wykonano tylko dla Diffusion Policy; dla SmolVLA i ACT brak; nie ma krzywej dawka–odpowiedź.
-Zapytania: lektura 2610.37170, abstrakt 2508.15669.
-Test: w symulacji doklejać do demonstracji bezruch o długości 0; 0,5; 1; 2 × horyzont predykcji i mierzyć odsetek epizodów bez startu – teza „próg leży przy bezruchu ≈ horyzontowi" obalona, jeśli odsetek rośnie liniowo bez progu albo nie zależy od horyzontu.
-
----
-
-## Dopiski (uzupełniane po zapisie pierwszej wersji)
+## 9. Źródła doczytane po pierwszym zapisie (dopiski A–D)
 
 ### Dopisek A – wzmocnienia regulatora PD a klonowanie zachowań; enkoder obrazu (6 źródeł, wszystkie [ABS])
 
@@ -481,4 +385,126 @@ Znaczenie dla L11: opóźnienie na SO-ARM101 badano dotąd tylko dla VLA (Action
 Znaczenie dla sekcji 4: do listy dźwigni jakości danych dochodzi mechanika leadera (spójność w przestrzeni stawów) – istotne, bo polityki w LeRobot uczą się w przestrzeni stawów, gdzie redundancja 5–6 DoF daje wiele trajektorii dla tego samego ruchu końcówki.
 Znaczenie dla „Wyniki negatywne i spory": nowy spór nr 18 – **tokenizacja akcji**: „proste binowanie zawodzi" (FAST, OFT) kontra „proste binowanie dorównuje" (2610.20429).
 
-(miejsce na kolejne dopiski)
+### Dopisek D – symulacyjny bliźniak SO-101, uzupełnienia abstraktów (1 źródło [SNIP] + 4 uzupełnienia [ABS])
+
+- **SO-101 Bench: Accessible Spatial Manipulation** – 2026, arXiv 2610.36420 – https://arxiv.org/abs/2610.36420 – [SNIP] (nie pobierałem strony; liczby z wyniku wyszukiwarki i omówień prasowych). Cyfrowy bliźniak stanowiska SO-101 w Isaac Lab; pięć systemów trenowanych bez danych realnych (cztery VLA i agent LLM) zachowuje ten sam ranking na fizycznym ramieniu (wg omówień Spearman ρ = 1,00 na 45 dopasowanych układach), ale symulacja zawyża sukces o 9–31 pp (np. 84% w symulacji vs 64% na sprzęcie); w innym eksperymencie tej pracy (GR00T tylko-real vs tylko-sim, 15 warunków) ρ = 0,74, a korelacja na poziomie epizodów tylko 0,35. Wniosek ostrożny: symulacja SO-101 nadaje się do RANKINGU, nie do poziomów bezwzględnych; nie dotyczy małych polityk od zera (nie były w zestawie).
+- Octo (uzupełnienie abstraktu, arXiv 2405.12213): pretrening na 800 tys. trajektorii Open X-Embodiment; dostrajanie do nowych wejść i przestrzeni akcji „within a few hours on standard consumer GPUs”; 9 platform. W testach π0 i OpenVLA dostrojony Octo przegrywa z Diffusion Policy/ACT od zera na zadaniach wąskich (sekcja 3).
+- GR00T N1 (uzupełnienie abstraktu, arXiv 2503.14734): mieszanka trajektorii realnych, wideo ludzi i danych syntetycznych; „outperforms the state-of-the-art imitation learning baselines on standard simulation benchmarks”; na humanoidzie GR-1 „high data efficiency” – bez liczb w abstrakcie. Niezależnie na SO-101: GR00T N1.7 29,4% (ArmnetBench), 0,42 (VLA-REPLICA).
+- Robot Utility Models (uzupełnienie abstraktu, arXiv 2409.05865): pięć polityk zero-shot, średnio 90% w nowych środowiskach na tanim robocie Stretch; lekcja autorów: „importance of training data over training algorithm and policy class”, potrzeba „diverse yet high-quality demonstrations”, ponawianie prób z zewnętrznym weryfikatorem mLLM.
+- HG-DAgger (arXiv 1810.02890, [ABS]): w klasycznym DAgger ekspert etykietuje bez pełnej kontroli nad układem, co przy człowieku „is likely to degrade the quality of the collected labels due to perceived actuator lag”; HG-DAgger oddaje człowiekowi pełną kontrolę w chwili interwencji. Testy: jazda autonomiczna (symulacja i real). Uwaga dla tanich ramion: odczuwalne opóźnienie aktuatora jest tu nazwane wprost jako źródło złych etykiet.
+
+---
+
+## Słowa kluczowe i nazwy zjawisk
+
+Te same zjawiska mają różne nazwy w różnych społecznościach; lista do dalszych wyszukiwań.
+
+- Polityki: `action chunking`, `ACT`, `Diffusion Policy`, `flow matching policy`, `VQ-BeT`, `regression control policy (RCP)` vs `generative control policy (GCP)`, `Minimal Iterative Policy (MIP)`, `specialist` / `single-task policy` / `tabula rasa policy` (= od zera) vs `generalist` / `LBM (Large Behavior Model)` / `VLA` / `robot foundation model`; `action expert`, `expert-only fine-tuning`, `LoRA`, `PEFT`, `knowledge insulation`.
+- Błąd narastający: `compounding errors`, `covariate shift`, `distribution shift`, `closed-loop vs open-loop`, `manifold adherence`, w teorii sterowania: `incremental stability`, `gain-dependent error amplification`.
+- Bezruch polityki: `initiation failure`, `policy idling`, `idle actions`, `pausing`, `freezing`, `failure to start`, `no-op filtering`, `idle lead-in trimming`.
+- Skróty: `shortcut learning`, `causal confusion`, `copycat problem`, `history shortcut`, `proprioceptive overfitting`, `state-free policy`, `vision–proprioception imbalance`, `spurious correlations`.
+- Cel akcji i sprzęt: `leader–follower teleoperation`, `command cloning (E2C)` vs `execution cloning (E2E)`, `dual-state conditioning (EC2C)`, `command–execution mismatch` / `intent–execution mismatch` / `tracking error as force proxy`, `virtual equilibrium`, `sensorless force estimation`, `bilateral control` (Bi-ACT – nurt japoński), `control command policy` vs `state delta policy`, `action adapter`.
+- Przestrzeń akcji: `absolute vs delta (relative) actions`, `chunk-wise delta` vs `step-wise delta`, `joint-space` vs `task-space` / `end-effector`, `relative trajectory` (UMI), `episode-wise relative frame`, `action tokenization`, `FAST`, `residual VQ`.
+- Opóźnienia: `inference delay`, `latency matching`, `asynchronous inference`, `real-time chunking (RTC)`, `inpainting`, `prefix conditioning`, `temporal ensembling`, `execution horizon`, `receding horizon control`, `pending-action compensation`, `action supply vs feedback frequency`.
+- Dynamika: `unit-to-unit variation`, `hardware instance`, `cross-site reproducibility`, `controller gains`, `payload shift`, `system-dynamics shift`, `actuator model`, `backlash`, `hysteresis`, `stiction`, `sim-to-real gap`, `dynamics randomization`, `embodiment uncertainty`.
+- Dane: `data scaling law`, `power law`, `environment–object pairs`, `demonstration consistency`, `data curation`, `demonstration quality`, `operator skill`, `multimodality`, `co-training`, `recovery and correction data`, `HG-DAgger`, `interactive imitation learning`, `human-in-the-loop`, `intervention`, `shared autonomy`, `exploratory data collection` / `noise injection` (DART).
+- Ewaluacja: `blind A/B testing`, `initial conditions`, `task completion rubric`, `staged outcome`, `Wilson interval`, `sequential testing` / `anytime-valid inference (SAVI)`, `STEP`, `seed variance`, `re-test variability`, `scoring audit`, `validation loss vs success rate`, `hold-out action error`, `chunk jump` / `chunk-to-chunk agreement`.
+- Uczenie w czasie (łącznik z wynikami projektu): `critical learning periods`, `loss of plasticity`, `curriculum onset`, `scaffold`, `residual policy learning`, `warm start`.
+
+---
+
+## Wyniki negatywne i spory
+
+1. **Kto wygrywa na tanim ramieniu – spór o oś danych.** Cowling: ACT od zera ≥ π0.5 od 100 demonstracji (93% vs 75%, p = 0,07). ArmnetBench (50 demonstracji), VLA-REPLICA (50), Yu i Qiu (100), Wang (160): VLA wygrywają średnio, ACT bywa ostatni lub przedostatni (19,2%; 0,21; 33,75%; 50%). Nie jest to czysta sprzeczność: różnią się zadania (wieloobiektowe, językowe, dwuręczne), recepty i liczba prób; ale Wang (160 demonstracji, ACT najsłabszy) i Yu–Qiu (100 demonstracji) pokazują, że próg „≥100 demonstracji → ACT wystarczy" NIE jest ogólny. — [2610.37170](https://arxiv.org/abs/2610.37170), [2607.24481](https://arxiv.org/abs/2607.24481), [2605.20774](https://arxiv.org/abs/2605.20774), [2606.08881](https://arxiv.org/abs/2606.08881), [2605.28736](https://arxiv.org/abs/2605.28736)
+2. **SmolVLA nie powtarza się niezależnie.** Własny wynik 78,3% > π0 61,7% > ACT 48,3%; niezależnie: ostatnia w ArmnetBench (15,0%), ≈ ACT u Yu–Qiu (32,5% vs 33,75%), w 47% epizodów nie rusza u Cowlinga, 0,29 w VLA-REPLICA. — [2506.01844](https://arxiv.org/abs/2506.01844) vs źródła z p. 1
+3. **LoRA „dorównuje pełnemu dostrajaniu" – nie zawsze.** OpenVLA: 68,2% vs 69,7%. π0.5 na SO-101: LoRA 4/110 vs expert-only 130/200. DINOv2 w Diffusion Policy: LoRA 0,72 vs 0,90. — [2406.09246](https://arxiv.org/abs/2406.09246), [2610.37170](https://arxiv.org/abs/2610.37170), [2410.18647](https://arxiv.org/abs/2410.18647)
+4. **Diffusion Policy poza pracą źródłową jest krucha.** 0/10 po 200 tys. kroków (Jetson/SO-101); 106/110 epizodów bez ruchu na nieprzyciętych danych; największa zmienność między seedami; najwolniejsza (27,8 s vs 6,6 s π0); 1,1% w wielozadaniowej symulacji MESA. Ale: druga na zadaniach dwuręcznych ArmnetBench i najlepsza w 2 z 12 zadań. — [2608.03938](https://arxiv.org/abs/2608.03938), [2610.37170](https://arxiv.org/abs/2610.37170), [2605.28736](https://arxiv.org/abs/2605.28736), [2611.05567](https://arxiv.org/abs/2611.05567), [2607.24481](https://arxiv.org/abs/2607.24481)
+5. **Po co dyfuzja?** Teza „bo modeluje multimodalność" (Diffusion Policy) kontra „multi-modality … do not explain GCPs' performance; regresja z dobrą architekturą jest konkurencyjna" (Much Ado) i „L1 ≈ dyfuzja" (OFT); przeciwnie SmolVLA: flow matching 80,25 vs regresja L1 75,25 na LIBERO. — [2303.04137](https://arxiv.org/abs/2303.04137), [2512.01809](https://arxiv.org/abs/2512.01809), [2502.19645](https://arxiv.org/abs/2502.19645), [2506.01844](https://arxiv.org/abs/2506.01844)
+6. **Pretrenowany enkoder obrazu: konieczny czy nie?** Diffusion Policy: ResNet-18 od zera najlepszy lub równy (0,94 vs 0,92), zamrożone pretrenowane słabe. Data Scaling Laws: ViT-L od zera 0,03, pretrening + pełne dostrajanie konieczne. Różnica: rozmiar/architektura enkodera (ResNet-18 vs ViT-L) i cel (jedna scena vs nowe środowiska). — [2303.04137](https://arxiv.org/abs/2303.04137), [2410.18647](https://arxiv.org/abs/2410.18647)
+7. **Większa głowica akcji nie pomaga.** U-Net large gorszy od base; MLP 5 mln ≈ U-Net 244 mln. — [2410.18647](https://arxiv.org/abs/2410.18647), [2511.12101](https://arxiv.org/abs/2511.12101)
+8. **Stan proprioceptywny: pomoc czy szkoda?** Standard: wejście obowiązkowe. State-free Policy: usunięcie daje 0% → 85%. „Mind the Gap": krótka historia komend+wykonania pomaga, długa szkodzi w zadaniach quasi-statycznych. — [2509.18644](https://arxiv.org/abs/2509.18644), [2602.08776](https://arxiv.org/abs/2602.08776)
+9. **Temporal ensembling.** +3,3 pp w ACT; szkodzi VINN; przy +100 ms latencji wywołuje oscylacje i zatrzymanie ochronne. — [2304.13705](https://arxiv.org/abs/2304.13705), [2506.07339](https://arxiv.org/abs/2506.07339)
+10. **Wykonanie asynchroniczne nie jest darmowe.** SmolVLA async: szybciej o 30%, ale sukces 73,3% vs 78,3%; RTC nie naprawia źle dostrojonej polityki (1/30 vs 0/30). — [2506.01844](https://arxiv.org/abs/2506.01844), [2610.37170](https://arxiv.org/abs/2610.37170)
+11. **Strata walidacyjna nie wybiera checkpointu ani polityki.** ACT (oryginał) wybierał po stracie; blog HF i 2611.00283 pokazują brak lub odwrotną zależność. — [blog HF](https://huggingface.co/blog/m1b/validation-loss-robotics), [2611.00283](https://arxiv.org/abs/2611.00283)
+12. **Benchmarki symulacyjne są nasycone i zawyżone.** LIBERO >90% → 0,0% (LIBERO-PRO), 95% → <30% (LIBERO-Plus). — [2510.03827](https://arxiv.org/abs/2510.03827), [2510.13626](https://arxiv.org/abs/2510.13626)
+13. **„Wiele prac mierzy szum".** Ostrzeżenie TRI; potwierdzenie na SO-101: bloki po 10 prób różnią się o 2 przy tym samym checkpoincie. — [2507.05331](https://arxiv.org/abs/2507.05331), [2610.37170](https://arxiv.org/abs/2610.37170)
+14. **Dostrojony model bazowy bywa gorszy od polityki od zera.** OpenVLA i Octo przegrywają z ACT/DP w testach π0; dostrojony LBM przegrywa w 1/16 zadań symulacyjnych i „nie rusza" w 89/200 prób jednego zadania. — [2410.24164](https://arxiv.org/abs/2410.24164), [2507.05331](https://arxiv.org/abs/2507.05331)
+15. **Więcej różnorodnych danych pomocniczych nie pomaga automatycznie.** — [2611.05567](https://arxiv.org/abs/2611.05567)
+16. **Rekomendacja LeRobot „50 epizodów" kontra pomiar.** Na jednym zadaniu ACT przy 50 demonstracjach ma 45% (31–60%), a 93% dopiero przy 100; „25 epizodów nie wystarcza" dla SmolVLA zgadza się z 10% przy 25. — [LeRobot docs](https://huggingface.co/docs/lerobot/il_robots), [2610.37170](https://arxiv.org/abs/2610.37170)
+17. **Polityka komend nie przenosi się na drugi egzemplarz tego samego robota** (98% → 18%) – wynik negatywny dla zwyczajowego założenia „ten sam model robota = te same dane". — [2606.24049](https://arxiv.org/abs/2606.24049)
+18. **Tokenizacja akcji.** „Proste binowanie na wymiar i krok zawodzi dla danych o wysokiej częstotliwości” (FAST; OFT: ciągłe L1 lepsze od tokenów) kontra „even the most naive, uniform-bin quantization, can match or even outperform continuous-action policies” (problemem jest błąd faktoryzacji, nie precyzja). — [2501.09747](https://arxiv.org/abs/2501.09747), [2502.19645](https://arxiv.org/abs/2502.19645), [2610.20429](https://arxiv.org/abs/2610.20429)
+19. **Sztywny regulator pomaga czy szkodzi?** Intuicja inżynierska: sztywne śledzenie = dokładność. Wyniki: BC uczy się najlepiej przy wzmocnieniach podatnych i przetłumionych; sztywne wzmacniają błąd akcji; polityka komend załamuje się przy Kp × 1,5 (0%). Jednocześnie sim-to-real cierpi przy „stiff and overdamped”. — [2604.02523](https://arxiv.org/abs/2604.02523), [2604.14484](https://arxiv.org/abs/2604.14484), [2606.24049](https://arxiv.org/abs/2606.24049)
+20. **Symulacja SO-101: ranking tak, poziomy nie.** Ranking polityk zachowany (ρ = 1,00 wg omówień), ale sukces zawyżony o 9–31 pp, a korelacja epizodowa 0,35. — [2610.36420](https://arxiv.org/abs/2610.36420) [SNIP]
+21. **Głowica akcji w VLA: architektura czy inicjalizacja?** Flow matching i cięższy dekoder pomagają tylko przy źle zainicjowanej głowicy; dodatkowe kroki wnioskowania nic nie dają. — [2609.13984](https://arxiv.org/abs/2609.13984) [ABS]
+22. **Spójność demonstracji waży tyle, co ich liczba.** Pasywny podatny leader: 73,3% zamiast 36,7% przy tych samych warunkach; skupienie demonstracji w mniejszym obszarze: 8/20 → 10/10; zbyt wczesne dodawanie zmienności szkodzi (zalecenie LeRobot). — [2610.22977](https://arxiv.org/abs/2610.22977) [ABS], [2611.19979](https://arxiv.org/abs/2611.19979) [ABS], [LeRobot docs](https://huggingface.co/docs/lerobot/il_robots)
+
+---
+
+## Luki i kandydaci na tezy
+
+Dla każdej luki: rozumowanie, zapytania użyte do sprawdzenia, jednozdaniowy pomysł taniego falsyfikowalnego testu (NIE wykonany).
+
+**L1. Brak pomiaru degradacji polityk imitacyjnych pod zmianą dynamiki na ramionach z serwami hobbystycznymi.**
+Rozumowanie: SPACE (Franka) i „Mind the Gap" (ARX) pokazują załamanie 98%→18% (inny egzemplarz), →0% (Kp × 1,5; +440 g obiektu; +500 g na ramieniu). Na SO-101 jest tylko jakościowy test szumu kalibracji i jednorundowa replikacja stanowiska; ArmnetBench wprost zostawia pytanie otwarte. Serwa hobbystyczne dodają luz, tarcie statyczne, nasycenie prędkości i starzenie – czynniki nieobecne w tamtych pracach. Dwie prace o wzmocnieniach PD (2604.02523, 2604.14484) przewidują kierunek efektu (sztywniej = gorzej dla BC), ale nie mierzą przeniesienia między egzemplarzami. Symulacja SO-101 zachowuje ranking polityk, lecz zawyża poziomy (2610.36420 [SNIP]) – test symulacyjny rozstrzyga więc kolejność metod, nie wielkość spadku na sprzęcie.
+Zapytania: WebSearch „low-cost robot arm imitation learning policy robustness servo backlash latency different arm copy transfer"; „"SO-101" OR "SO-100" imitation policy robustness "payload" OR "servo wear" OR "backlash" OR "different arm" experiment results"; „behavior cloning policy same robot model different unit hardware variation "robot-to-robot" OR "inter-robot" OR "unit-to-unit" transfer degradation imitation learning"; „imitation learning policy robustness dynamics shift payload actuator latency behavior cloning real robot study 2025 arXiv"; arXiv API `all:"SO-101" AND cat:cs.RO` (31 prac przejrzanych po tytułach), `abs:"imitation learning" AND abs:backlash` (2), `abs:"imitation learning" AND (abs:"servo wear" OR abs:"actuator degradation" OR abs:"worn")` (1, nie na temat).
+Test: w symulatorze z parametrami serw z własnej identyfikacji wytrenować małą politykę BC na dynamice nominalnej i zmierzyć sukces przy Kp × {0,5; 1,5}, luzie × {0; 2}, opóźnieniu +{1; 3} kroków, ładunku +{0; 50%} – teza obalona, jeśli spadek jest < 10 pp w każdym warunku.
+
+**L2. Cel i wejście akcji przy luzie: komenda leadera, stan followera, czy oba (EC2C)?**
+Rozumowanie: EC2C daje duże zyski na ARX (np. 8/20 → 16/20; 0/10 → 8/10 pod ładunkiem), ale jego uzasadnienie (różnica komenda–wykonanie ∝ siła) zakłada brak martwej strefy; przy luzie przekładni różnica zawiera histerezę. Nie wiadomo, czy EC2C nadal pomaga, czy uczy się artefaktu konkretnego egzemplarza (i wtedy gorzej się przenosi).
+Zapytania: jak w L1 oraz WebSearch wyniki dla „Mind the Gap"; arXiv API `abs:"imitation learning" AND abs:backlash`.
+Test: w symulacji z modelem luzu porównać E2C i EC2C trenowane na luzie b i testowane na luzie 0 oraz 2b – teza „EC2C jest odporniejsze" obalona, jeśli EC2C traci więcej niż E2C przy zmianie luzu.
+
+**L3. Krzywa danych przy wyrównanej ekspozycji treningowej.**
+Rozumowanie: jedyna krzywa z przedziałami ufności (Cowling) ma stałą liczbę kroków; nie wiadomo, czy plateau π0.5 (~70%) i ACT (~90%) to sufit, czy niedotrenowanie; od tego zależy odpowiedź „kto wygrywa przy 100–200 demonstracjach".
+Zapytania: lektura sekcji 5 i 8.2 źródła; arXiv API `all:"SO-101" AND cat:cs.RO` (brak pracy następczej o stałej liczbie przejść poza 2611.00283).
+Test: w symulacji wytrenować tę samą małą politykę dla 25/50/100/200 demonstracji raz przy stałej liczbie kroków, raz przy stałej liczbie przejść po danych – teza „plateau przy stałych krokach to artefakt" obalona, jeśli obie krzywe pokrywają się w granicach błędu.
+
+**L4. Nikt nie liczy pełnego kosztu (energia, pamięć, pretrening) w porównaniu od zera kontra VLA.**
+Rozumowanie: raportowane są sukcesy przy tej samej liczbie demonstracji, nie przy tym samym budżecie; pretrening (21,5 tys. A100-godzin; ~30 tys. GPU-godzin; 10 000 h danych) jest pomijany; brak jakichkolwiek kWh.
+Zapytania: WebSearch „imitation learning training energy consumption kWh robot policy ACT diffusion VLA carbon footprint compute accounting"; „ACT policy trained on CPU laptop without GPU training time small imitation learning policy energy consumption compute cost comparison VLA" – brak liczb.
+Test: dla jednego zadania policzyć z logów (czas × moc karty) energię do osiągnięcia ustalonego progu sukcesu dla ACT od zera i dla dostrojenia małego VLA, z i bez doliczenia pretreningu podzielonego przez N zadań – teza „ACT jest ≥100× tańszy energetycznie przy ≥100 demonstracjach" obalona, jeśli stosunek jest < 100.
+
+**L5. Enkoder obrazu naprawdę od zera na tanim ramieniu.**
+Rozumowanie: sprzeczne wyniki (ResNet-18 od zera 0,94 w DP; ViT-L od zera 0,03 w Data Scaling Laws); ACT w LeRobot zawsze startuje z ImageNet, więc „od zera" w benchmarkach SO-101 jest pseudo-od-zera wg reguły projektu; brak ablacji przy 50–200 demonstracjach.
+Zapytania: WebSearch „ACT diffusion policy vision encoder trained from scratch without ImageNet pretraining low-data real robot ablation pretrained visual representation necessary" – brak ablacji dla ACT.
+Test: w symulacji z renderowanym obrazem porównać mały CNN od zera (GroupNorm, losowe kadrowanie) z ResNet-18 z ImageNet przy 50/100/200 demonstracjach, w rozkładzie i po zmianie tła – teza „od zera dorównuje w rozkładzie przy ≥100, a przegrywa po zmianie tła" obalona, jeśli przegrywa już w rozkładzie o > 10 pp.
+
+**L6. Reżim bez kamery (propriocepcja + historia komend) w imitacji.**
+Rozumowanie: nie ma ani jednej pracy BC z ludzkich demonstracji tylko na propriocepcji na realnym ramieniu; nurt RL pokazuje, że stawy są czujnikiem kontaktu; „Mind the Gap" pokazuje, że błąd śledzenia niesie informację o sile i masie. Dla zadań ze stałą pozą obiektu byłby to najtańszy możliwy reżim (MLP, CPU, minuty).
+Zapytania: WebSearch „imitation learning proprioception-only policy without camera "blind" manipulation low-dimensional state behavior cloning real robot"; arXiv API `(abs:"behavior cloning" OR abs:"imitation learning") AND (abs:"proprioception-only" OR abs:"without vision" OR abs:"vision-free") AND cat:cs.RO` (7, żadna na temat).
+Test: w symulacji zadanie ze stałą pozą celu i losową masą/tarciem: MLP na (stan, k ostatnich komend) kontra ten sam MLP bez historii komend – teza „historia komend daje odporność na zmianę dynamiki" obalona, jeśli różnica poza zakresem treningowym jest < 5 pp.
+
+**L7. Moment wprowadzenia „podpowiedzi" (propriocepcja, rusztowanie regulatora) w treningu imitacyjnym – okresy krytyczne.**
+Rozumowanie: wyniki projektu (rusztowanie PD od początku szkodzi poza zakresem fizyki; podpowiedź podana późno pomaga) mają w literaturze imitacji tylko pośrednie odpowiedniki: skrót proprioceptywny (State-free), skrót historii, izolowanie gradientów (knowledge insulation), różnica LoRA/expert-only. Najbliższy sąsiad: Register-Routed Delayed Fusion (2610.02813) opóźnia fuzję stanu z obrazem w GŁĘBOKOŚCI sieci i zyskuje na odłożonych pozycjach. Nikt nie badał harmonogramu włączania wejścia stanu lub rusztowania w CZASIE treningu BC.
+Zapytania: WebSearch „"critical learning periods" OR "critical period" robot policy learning imitation OR reinforcement early training prior shortcut permanent deficit" (wyniki: Achille i in. o sieciach głębokich; okres wrażliwy na start curriculum w PPO na ramieniu w symulacji; nic o imitacji); WebSearch „residual policy on top of PD controller behavior cloning generalization out-of-distribution dynamics hurts OR degrades "residual" imitation learning study" (literatura przedstawia residua jako remedium, brak dowodu szkody).
+Test: w symulacji BC z obrazem (lub cechami wizualnymi) i stanem: wejście stanu (a) od kroku 0, (b) włączone po X% treningu, (c) nigdy – teza „(b) uogólnia przestrzennie lepiej niż (a) i nie gorzej niż (c) w rozkładzie" obalona, jeśli (b) ≤ (a) poza rozkładem.
+
+**L8. Wzmocnienia regulatora niskiego poziomu jako hiperparametr uczenia i źródło kruchości.**
+Rozumowanie: SPACE pokazuje skrajną wrażliwość na Kp po treningu; istnieją dwie świeże prace o wpływie wzmocnień na uczenie polityk (2604.02523: BC korzysta z reżimu podatnego i przetłumionego, a sim-to-real cierpi przy sztywnym i przetłumionym; 2604.14484: teoria – wariancja błędu pozycji rośnie ze sztywnością, strata walidacyjna źle szereguje wzmocnienia; obie znam z abstraktów). Żadna nie bada serw z luzem ani tego, czy politykę da się uodpornić przez zmienność wzmocnień w danych. Dla serw STS3215 wzmocnienia PID są ustawialne i różnią się między egzemplarzami/po zużyciu.
+Zapytania: arXiv API `(abs:"behavior cloning" OR abs:"imitation learning") AND abs:"controller gains"` (3 wyniki).
+Test: w symulacji trenować BC przy losowanym Kp ∈ [0,5; 1,5] × nominalne kontra stałe Kp i testować na Kp spoza zakresu – teza „randomizacja wzmocnień w danych usuwa kruchość bez straty w nominalnych" obalona, jeśli strata nominalna > 5 pp lub brak zysku poza zakresem.
+
+**L9. Dane „powrót i korekta" (RaC / HG-DAgger) na tanim ramieniu przy stałym budżecie danych.**
+Rozumowanie: RaC daje ~10× oszczędność na xArm; na SO-101 brak pomiaru; para leader–follower bez napędu leadera utrudnia płynne przejęcie sterowania (skok pozycji) – możliwe, że zysk znika albo wymaga innego protokołu (np. wstrzymanie i ręczne dosunięcie leadera). Alternatywa bez przejmowania sterowania: szum wstrzykiwany w komendy podczas teleoperacji (DART, 1703.09327) – także niezmierzona na tych ramionach. HG-DAgger wprost wskazuje „perceived actuator lag” jako źródło złych etykiet człowieka.
+Zapytania: WebSearch „DAgger human-in-the-loop corrections SO-100 OR SO-101 OR "low-cost arm" LeRobot interventions data efficiency arXiv 2026" (brak pracy na tych platformach).
+Test: w symulacji z zaszumionym ekspertem skryptowym porównać, przy tej samej liczbie klatek, (a) same pełne demonstracje, (b) 50% pełnych + segmenty korekty, (c) 50% pełnych + powrót-potem-korekta – teza „(c) > (a) o ≥ 15 pp" obalona, jeśli różnica mniejsza.
+
+**L10. Delta względem zmierzonego stanu czy względem poprzedniej komendy – przy luzie.**
+Rozumowanie: badanie ICML 2026 pokazuje delta chunk-wise > absolute na ramionach bez istotnego luzu; LeRobot dla SO-101 domyślnie używa absolutnych celów stawów; przy luzie odniesienie do zmierzonego stanu dodaje błąd martwej strefy do każdej komendy.
+Zapytania: WebSearch „action space design imitation learning absolute vs delta joint vs end-effector empirical study arXiv 2025 2026"; arXiv API `abs:"imitation learning" AND abs:backlash`.
+Test: w symulacji z luzem porównać trzy parametryzacje (absolute; delta od zmierzonego stanu; delta od ostatniej komendy) dla tej samej polityki – teza „delta od komendy ≥ pozostałe przy luzie > 0" obalona, jeśli absolute wygrywa.
+
+**L11. Budżet opóźnień na tanim ramieniu i wybór metody łączenia chunków dla polityk regresyjnych.**
+Rozumowanie: prace o RTC dotyczą opóźnienia wnioskowania dużych modeli i polityk flow; ACT ma 10 ms, więc dominują kamera, magistrala i ewentualnie sieć; temporal ensembling zawodzi przy +100 ms; warunkowanie na prefiksie w treningu nie było testowane dla polityk regresyjnych na serwach hobbystycznych.
+Zapytania: jak w L1; lektura RTC, Training-Time RTC, RAPAC-DP (abstrakty).
+Test: w symulacji wstrzyknąć opóźnienie obserwacji i akcji 0–5 kroków i porównać (a) wykonanie synchroniczne, (b) temporal ensembling, (c) trening z prefiksem akcji – teza „(c) utrzymuje sukces przy opóźnieniu 3 kroków, (b) nie" obalona, jeśli (b) ≥ (c).
+
+**L12. Tani wskaźnik offline zamiast straty walidacyjnej.**
+Rozumowanie: strata walidacyjna nie przewiduje sukcesu; u Cowlinga skok komendy na granicy chunków (mierzony w rolloutach) odróżniał działającą receptę od niedziałającej przy każdym budżecie danych. Nie sprawdzono, czy analogiczna miara liczona offline (niezgodność nakładających się chunków przewidzianych z kolejnych klatek demonstracji odłożonych) też to robi.
+Zapytania: lektura 2610.37170 i abstraktu 2611.00283; WebSearch wyniki o „validation loss".
+Test: na zbiorze checkpointów ze znanym sukcesem w symulacji policzyć korelację rangową sukcesu z (a) błędem akcji na danych odłożonych, (b) niezgodnością nakładających się chunków – teza „(b) koreluje silniej niż (a)" obalona, jeśli |ρ_b| ≤ |ρ_a|.
+
+**L13. Bezczynny początek demonstracji: zależność od stosunku czasu bezruchu do horyzontu predykcji.**
+Rozumowanie: hipoteza Cowlinga tłumaczy 3 z 4 polityk; test interwencyjny wykonano tylko dla Diffusion Policy; dla SmolVLA i ACT brak; nie ma krzywej dawka–odpowiedź.
+Zapytania: lektura 2610.37170, abstrakt 2508.15669.
+Test: w symulacji doklejać do demonstracji bezruch o długości 0; 0,5; 1; 2 × horyzont predykcji i mierzyć odsetek epizodów bez startu – teza „próg leży przy bezruchu ≈ horyzontowi" obalona, jeśli odsetek rośnie liniowo bez progu albo nie zależy od horyzontu.
