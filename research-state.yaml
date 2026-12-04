@@ -1,6 +1,6 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
-faza: INNER
-ostatni_zapis: "2026-12-03 19:00 UTC"
+faza: LITERATURA
+ostatni_zapis: "2026-12-04 07:03 UTC"
 iteracje_zakonczone:
   89: "POTWIERDZONE (kontrola przenośności) — wynik 59 odtworzony na CPU x86 / torch 2.15: B 2,1166, P0 2,0523, PA 1,9688; P0 − PA = 0,0836 (laptop 0,0808), pełna separacja 3 seedów; odchylenia średnich ramion od laptopa ≤ 0,006"
   87: "NIEROZSTRZYGNIĘTE — rusztowanie PD włączane późno przy 2400 krokach: poza zakresem 0,1894 wobec 0,1951 (PD od początku; −2,95%, p = 0,18) i 0,1846 (sama sieć; +2,60%, p = 0,33); na „serwie” −2,92% wobec PD od początku (p = 0,0001)"
@@ -116,7 +116,7 @@ petla_zewnetrzna_3: "zrobiona 23:20 (findings.md sekcja 1c): oba mechanizmy dosz
 petla_zewnetrzna_2: "zrobiona 21:35 (findings.md sekcja 1b): operator Structural Bisociation (stronicowanie), kierunek DEEPEN na obu osiach"
 protokol: "v2 od 20:30 (PROTOCOL.md, sekcja Aktualizacja v2): src/ + tests/ + scripts/, .venv z pytest/ruff/mujoco, src/eval zamrożony, format iteracji z polami Sprzęt i Artefakty, commity protokołu jako research(protocol): ..., ≥3 seedy dla kluczowych twierdzeń. Uruchamiać: .venv/bin/python scripts/lm.py | scripts/arm.py; testy: .venv/bin/pytest (szybkie) i .venv/bin/pytest -m slow."
 legacy: "stary kod przeniesiony do legacy/ (21:05); PREREG.md jest w katalogu głównym; nowe biegi tylko przez scripts/"
-nastepny_krok: "MASZYNA DOCELOWA BEZ GPU (kontener chmurowy, 4 rdzenie, 15 GiB; PROTOCOL.md v5). Iteracja 88 niewykonalna tutaj (4,8 s/krok → ≥ 80 h na seed) — czeka na maszynę z GPU, progi bez zmian. Iteracja 89 (powtórka wyniku 59) POTWIERDZONA. Dalej: pętla wewnętrzna z IDEAS_QUEUE.md w skali CPU (biegi ≤ 15 min, fp96 = ok. 6 min); Pętla Zewnętrzna nr 21 po Iteracji 91. Odtworzenie środowiska po utracie kontenera: python3 -m venv .venv; pip install -r requirements.txt; bash scripts/fetch_data.sh; pytest."
+nastepny_krok: "PRIORYTET UŻYTKOWNIKA OD 2026-12-04: ROBOTYKA, NAJPIERW LITERATURA I TEZY (PROTOCOL.md v6) — żadnych symulacji, dopóki tezy nie są spisane i wybrane przez użytkownika. W toku: przegląd w 9 wątkach → research_notes/Tani trening robotów mapa i tezy/ → raport reports/Tani trening robotów mapa i tezy.md (mapa dziedziny, słownik pojęć, tezy z bramką nowości i testem zabójczym). Równolegle w tle dolicza się Iteracja 90 (B s0, P0 s1, PA s1; wznowiona 2026-12-04 06:28 UTC po zamrożeniu kontenera) — po zakończeniu zapisać werdykt wg PREREG.md. Iteracja 88 czeka na maszynę z GPU. Odtworzenie środowiska po utracie kontenera: python3 -m venv .venv; pip install -r requirements.txt; bash scripts/fetch_data.sh; pytest."
 najlepszy_wynik: "PO AUDYTACH. LLM (enwik8, fp96, 2000 kroków, lr strojone osobno): baseline AdamW 2,1225; tablice 1,9059; Muon 2,0222; Muon + tablice 1,8186 (zysk 0,304, addytywny w 96%). Robotyka (symulacja): polityka z modelu świata z 50 epizodów J ≈ 0,102 — o 22% lepsza od najlepszego PID (0,131), remis z PD + kompensacją z prawdziwego modelu (0,104); PD + kompensacja z nauczonego modelu 0,108."
 odrzucone_z_rzedu: 0  # 89 potwierdzone (kontrola); 87 nierozstrzygnięte
 iteracje_od_petli_zewnetrznej: 1

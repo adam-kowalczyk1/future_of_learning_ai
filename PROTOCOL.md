@@ -125,3 +125,16 @@ Polecenie użytkownika (dosłownie): „prznosimy sie na serwer z mojego kompa z
 - **Czas kroku (CPU, wsad 64, okno 128) [VERIFIED, t_train z biegu]:** fp96 0,15 s/krok (laptop MPS 0,061 — 2,5× wolniej); d = 512 / 8 warstw (Iteracja 88) 4,8 s/krok, mierzone przy równoległym pytest, więc zawyżone do ok. 1,5× (laptop 0,595). Wniosek: Iteracja 88 (30 000 kroków × 3 ramiona) to ≥ 80–120 h ciągłej pracy ulotnego kontenera dla jednego seedu — tu NIEWYKONALNA; czeka na maszynę z GPU. Ścieżka `--device cuda` pozostaje `[NOT VERIFIED]`.
 - **Limity na tej maszynie:** RAM ≤ 75% = 11 GiB; jeden bieg treningowy naraz (4 rdzenie); budżet jednego biegu jak w v1 (5–15 min), dłuższe tylko wznawialne.
 - **Korekta liczby odniesienia:** „fp96, seed 0: 2,0409” z MASTER_PROMPT.md dotyczy korpusu `data/corpus.bin` (strony man, lr 0,002), którego nie ma poza laptopem — NIE enwik8. Odniesienie na enwik8 z laptopa: fp96, lr 0,016, 2000 kroków: 2,1164 / 2,1268 / 2,1242 (`logs/a21_fp96_lr0.016_s*.json`). Powtórka na tej maszynie: Iteracja 89.
+
+
+## Aktualizacja v6 (2026-12-04 07:03 UTC, zegar systemowy) — priorytet: robotyka; najpierw literatura i tezy, potem testy
+
+Polecenie użytkownika (dosłownie, 2026-12-04): „Bo na tym chciałbym się skupić a może zrobisz jakiś /deepreserch czytaj literatury szukaj jakiś taki słów kluczy doszukuj się może najpierw trzeba sformułować tezy zamiast badać od razu i testować to twoim zadaniem jest teraz zrobić długi reaserch nic nie rób w symulacji długo pracuj dużo przeczytaj /loop” (odpowiedź na moje stwierdzenie, że dla robotyki nie mam nic na miarę przełomu).
+
+Jak to stosuję (moja interpretacja, do skorygowania przez użytkownika):
+- **Domena:** robotyka jest od teraz wątkiem głównym. Wątek językowy: tylko dokończenie zapisu Iteracji 90 (biegi już uruchomione w tle); Iteracja 88 nadal czeka na maszynę z GPU.
+- **Kolejność pracy:** (1) długi przegląd literatury w wielu wątkach, z pełnymi tekstami prac, nie tylko streszczeniami; (2) słownik pojęć — pod jakimi nazwami różne społeczności opisują te same zjawiska; (3) lista tez z bramką nowości (ZNANE / CZĘŚCIOWO ZNANE / NIE ZNALAZŁEM) i projektem testu zabójczego; (4) dopiero potem, po decyzji użytkownika, prerejestracja i pomiar.
+- **Zakaz na ten etap:** żadnych symulacji ani eksperymentów robotycznych, dopóki tezy nie są spisane i użytkownik nie wybierze, które testować.
+- **Gdzie:** notatki w `research_notes/Tani trening robotów mapa i tezy/`, raport w `reports/Tani trening robotów mapa i tezy.md`.
+- **Sieć:** do środowiska `future_of_learning_ai` dopisane za zgodą użytkownika hosty z publikacjami: arxiv.org, export.arxiv.org, openreview.net, api.semanticscholar.org, proceedings.mlr.press, www.roboticsproceedings.org, pmc.ncbi.nlm.nih.gov. Inne wydawnictwa (IEEE, Elsevier, Springer) są niedostępne — z nich tylko streszczenia z wyszukiwarki, oznaczane jako takie.
+- Zasady v1–v5 (etykiety dowodów, zakaz słów „rewolucja” / „przełom” w twierdzeniach bez dowodu, uczciwy punkt odniesienia klasyczny) obowiązują bez zmian.
