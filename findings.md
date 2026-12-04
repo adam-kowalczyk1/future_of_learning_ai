@@ -3721,5 +3721,14 @@ Wniosek dla bramki nowości: zjawisko ogólne — `ZNANE`; moja instancja i pomi
 - Zastrzeżenia: to punkty odniesienia edycji 2025 (karta mówi o „filtrowanej wersji” BLiMP); mój test to `BabyLM-BLIMP-Filtered` z kolekcji 2026, a korpus 2026 jest dodatkowo oczyszczony — liczby są porównywalne co do rzędu, nie co do dziesiątych części punktu. Nie uruchamiałem tych modeli sam.
 - Moje wyniki na tej skali: zliczanie na klasach słów 59,6% (niecała minuta CPU, zero gradientu); małe sieci 57,7–58,9% (104 s) i 60,3–60,8% (600 s). Do naiwnego punktu odniesienia brakuje 5,6–6,8 pkt, do GPT-BERT 11–12 pkt.
 
+### 2.10 Przegląd literatury robotycznej i biologicznej (2026-12-04 23:44 UTC) `[REPORTED]`
+
+Pełny tekst: `reports/Tani trening robotów mapa i tezy.md`; notatki: `research_notes/Tani trening robotów mapa i tezy/` (14 plików). Najważniejsze dla wcześniejszych wyników tej pętli:
+- Wynik 83–87 (rusztowanie PD) — CZĘŚCIOWO ZNANE: przyspieszenie startu bez zysku końcowego znane (Residual Policy Learning, CORE-RL); gorsza odporność poza zakresem częściowo znana (α-RPO, „Tune to Learn”, 2026); lokalizacja straty ma znany mechanizm (opóźniona pętla PD traci tłumienie: K_D^eff = K_D − δt·K_P), bez pomiaru dla polityk uczonych; efekt późnego włączenia pomocy — nie znaleziono.
+- `[VERIFIED: src/sim/arm.py, rollout]` W symulatorze całe sterowanie, łącznie z członem PD, jest przykładane po `delay` krokach — PD jest opóźniony. W serwie hobbystycznym pętla pozycyjna działa przed opóźnieniem magistrali, więc wynik 83–87 opisuje układ „regulator za opóźnieniem”, a nie SO-ARM100 `[INFERRED]`.
+- Ślepy zaułek 17/17b (model świata nie pobił „wyślij cel”) ma w literaturze wyjaśnienie: pętla pozycyjna serwa ukrywa błędy modelu `[REPORTED]`.
+- Korekta decyzji z 2026-12-02 („identyfikacja w kontekście — kierunek gęsto zajęty”): dwie przywołane wtedy prace nie dotyczą polityk dla ramion `[REPORTED]`.
+- Korelacji między seedami „lepszy w zakresie = gorszy poza nim” (r = −0,85, Iteracja 85) nie znaleziono w literaturze o sterowaniu.
+
 ## 3. Otwarte pytania
 (uzupełniane po iteracjach)

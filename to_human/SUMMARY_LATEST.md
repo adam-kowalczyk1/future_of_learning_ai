@@ -1,6 +1,16 @@
-# Podsumowanie dla człowieka — stan na 2026-12-03 19:00 UTC
+# Podsumowanie dla człowieka — stan na 2026-12-04 23:44 UTC
 
 *Uwaga o godzinach: w zapiskach z 3 grudnia od ok. 08:00 godziny w nagłówkach szacowałem zamiast odczytywać z zegara i odjechały do przodu nawet o 3 godziny. Kolejność i treść są poprawne; wiarygodne czasy są w historii commitów.*
+
+## Robotyka: przegląd literatury i tezy (2026-12-04 23:44 UTC)
+
+- **Zmiana kierunku na Twoje polecenie:** robotyka jest wątkiem głównym; najpierw literatura i tezy, potem testy. Niczego nie uruchamiałem w symulacji.
+- **Raport:** `reports/Tani trening robotów mapa i tezy.md` — mapa dziedziny, słownik pojęć, ocena naszego wyniku, 23 tezy uporządkowane od biologii, kierunki odradzane, ograniczenia. Notatki z 14 wątków czytania (9 o robotyce, 5 o tym, jak uczą się ludzie i zwierzęta) są w `research_notes/Tani trening robotów mapa i tezy/`.
+- **Nasz wynik z rusztowaniem PD jest częściowo znany i może nie dotyczyć prawdziwego serwa.** W naszej symulacji regulator PD jest opóźniony razem z siecią; w serwie hobbystycznym pętla działa wewnątrz serwa, przed opóźnieniem. Na prawdziwym ramieniu znak efektu może być odwrotny (teza T1).
+- **Największa luka:** nikt nie opublikował uczenia od zera bezpośrednio na ramieniu klasy SO-100 / SO-101 / Koch ani pomiaru, jak wyuczone sterowanie znosi tam zmianę dynamiki.
+- **Główna myśl z biologii:** szybka stabilizacja siedzi przy „mięśniu” (u nas: w serwie), a wolny ośrodek wysyła rzadkie nastawy z wyprzedzeniem. Pytanie badawcze brzmi więc: co i jak często wysyłać do serwa, a nie: jak zbudować drugą pętlę w komputerze.
+- **Do Twojej decyzji:** które tezy testować. Najtańsze: T21 i częściowo T2 na już zapisanych wynikach; potem T1.
+- **Zastrzeżenia:** większość źródeł czytana we fragmentach lub ze streszczeń; wiele prac z 2026 r. to nierecenzowane preprinty; „nie znalazłem” często opiera się na jednym–dwóch zapytaniach.
 
 ## Po przeprowadzce (2026-12-03 19:00 UTC)
 

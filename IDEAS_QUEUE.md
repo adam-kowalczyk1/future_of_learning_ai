@@ -5,6 +5,16 @@ Ostatnia aktualizacja: 2026-12-03 09:35 (cel v4: priorytet nowości). Zakończon
 
 Warunki stałe: (a) bramka nowości PRZED prerejestracją — `ZNANE` / `CZĘŚCIOWO ZNANE` / `NIE ZNALAZŁEM`, szukać też pod nazwą zjawiska ogólnego; `ZNANE` tylko jako kontrola; (b) punkt odniesienia obejmuje najlepszą tanią metodę klasyczną (kompresory dla bpb; n-gram klasowy 59,6% dla gramatyki); (c) każda strona strojona z optimum wewnątrz siatki; (d) ENERGIA ≠ FLOPs; (e) czas zmierzony zegarem na spokojnej maszynie; (f) pierwszy test tani i zabójczy; (g) src/eval/ nietykalne po zapisaniu sumy.
 
+## PRIORYTET OD 2026-12-04 23:44 UTC: robotyka — tezy z przeglądu literatury (PROTOCOL.md v6)
+
+Źródło: `reports/Tani trening robotów mapa i tezy.md` (23 tezy T1–T23 z pełnymi kartami + 16 rezerwowych; notatki z 14 wątków w `research_notes/Tani trening robotów mapa i tezy/`). **Nic z tej listy nie zostało uruchomione; wybór tez do testu należy do użytkownika.** Kolejność proponowana w raporcie:
+- **Na danych już zapisanych, bez symulacji:** T21 (ujemna korelacja między seedami „lepszy w zakresie = gorszy poza nim” jako reguła wyboru seeda) — w całości; T2 (jedna zmienna b + K_D − δt·K_P wyjaśnia stratę rusztowania) — tylko w rozdzielczości zapisanych wyników na ramię testowe. Wagi polityk z Iteracji 81–87 NIE są zapisane, więc T22 i gęsta siatka T2 wymagają ponownego treningu.
+- **T1 (bramka):** ta sama pętla PD przed opóźnieniem i za nim — czy znak efektu rusztowania się odwraca. W `src/sim/arm.py` całe sterowanie, łącznie z PD, jest opóźnione; w prawdziwym serwie pętla pozycyjna działa przed opóźnieniem magistrali. Dopóki T1 nie jest rozstrzygnięte, wynik 83–87 nie mówi nic o SO-ARM100.
+- **T11:** uczenie między powtórzeniami (iterative learning control) na komendzie pozycji jako najtańszy punkt odniesienia klasyczny dla każdej tezy „sieć pomaga”.
+- **T7:** cztery harmonogramy pomocy (od początku / późno / wygaszana / nigdy) oceniane poza zakresem fizyki.
+- **T3:** miękkość (wzmocnienia) pętli serwa jako zmienna uczenia; **T5:** kilka minut „gaworzenia ruchowego” i predyktor przed polityką; **T20:** zamrożona polityka jako termometr stanu serw — przed jakąkolwiek pracą na sprzęcie.
+- Kierunki odradzane przez literaturę (sekcja 5 raportu): sterowanie momentem na tanich serwach, szerokie losowanie fizyki zamiast pomiaru, sen / samodzielny wybór ćwiczeń / „variety wins” jako źródła zysku, wrodzona struktura bez kontroli z obcą strukturą.
+
 ## W toku / prerejestrowane (kryteria w `PREREG.md`)
 - **Iteracja 88 [LLM | test skali własnego wyniku] — PRZERWANA, do powtórzenia na serwerze.** Pułapka gotowej podpowiedzi przy 25 M parametrów i 30 000 kroków. Lokalnie ramię P0 doszło do 15 000 kroków i zginęło przy uśpieniu / restarcie laptopa (2026-12-03 ok. 13:20–14:17); PA i B nie zaczęte. Na maszynie z GPU: `DEVICE=cuda bash deploy/prior_order/run.sh` (3 ramiona × 3 seedy), progi z prerejestracji bez zmian. **2026-12-03 19:00 UTC: maszyna docelowa nie ma GPU (4 rdzenie CPU, 4,8 s/krok) — tu niewykonalna; czeka na sprzęt.**
 - **Iteracja 89 — ZAKOŃCZONA, POTWIERDZONE (kontrola):** wynik 59 odtworzony na CPU x86 / torch 2.15 (P0 − PA = 0,0836 wobec 0,0808).
