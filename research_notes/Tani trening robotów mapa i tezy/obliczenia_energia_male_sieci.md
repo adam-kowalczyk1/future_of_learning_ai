@@ -160,3 +160,68 @@ Istnieje kilka prawdziwych pomiarów na sprzęcie Loihi: 27 µJ na inferencję p
 
 ### Luki
 - Brak sterownika SNN dla taniego ramienia z serwami pozycyjnymi z jakimkolwiek pomiarem energii.
+
+---
+
+## 5. Uczenie bez backprop i reguły lokalne w sterowaniu: rezerwuary, FORCE, feedback-error learning, Hebb / trzy czynniki, forward-forward, predictive coding, strategie ewolucyjne, equilibrium propagation
+
+### Wniosek
+W sterowaniu ze stanu luka do backprop jest dużo mniejsza niż w modelowaniu języka: lokalna metoda ARQ osiąga na DeepMind Control 86–162% wyniku SAC (średnio w granicach kilkunastu procent), a sieci hebbowskie i liniowe trenowane ewolucyjnie dorównują PPO na prostszych zadaniach. Ceną jest koszt próbek i obliczeń (ES: 12–240 CPU-godzin i miliardy kroków symulacji) oraz brak jakichkolwiek pomiarów energii czy pamięci — wszystkie wyniki pochodzą z symulacji na CPU/GPU, więc zgodnie z regułami projektu nie dowodzą żadnej oszczędności.
+
+### Ustalenia ze źródłami
+- ARQ (lokalne uczenie RL w duchu Forward-Forward, bez propagacji między warstwami), DeepMind Control, kolejno Walker Walk / Walker Run / Hopper Hop / Cheetah Run / Reacher Hard: SAC (backprop) 980,4 / 895,0 / 319,5 / 917,4 / 980,0; TD-MPC2 (backprop) 958,8 / 834,1 / 348,6 / 808,5 / 934,8; AD (bez backprop) 975,3 / 762,5 / 471,0 / 831,6 / 955,9; ARQ (bez backprop) 976,3 / 771,2 / 516,2 / 880,6 / 973,7. `[PT-fragm.]` — [Local Reinforcement Learning with Action-Conditioned Root Mean Squared Q-Functions, 2025, arXiv 2510.06649](https://arxiv.org/abs/2510.06649). Ograniczenia: zadania niskowymiarowe („gdzie metody lokalne pozostają wykonalne" — słowa autorów); brak jakiegokolwiek raportu czasu, pamięci, FLOPs czy energii (sprawdziłem wyszukiwaniem słów w tekście).
+- Lokalne dopasowanie odległości par (warstwa po warstwie, bez backprop) w REINFORCE i PPO: „może konkurować z klasycznym treningiem backprop, a w wielu przypadkach poprawia jakość i stabilność". `[PT-fragm.]` — [Local Pairwise Distance Matching for Backpropagation-Free Reinforcement Learning, 2025, arXiv 2507.11367](https://arxiv.org/abs/2507.11367). Ograniczenie: brak raportu kosztu obliczeń i energii.
+- Active Predictive Coding (ActPC): agent bez backprop zbudowany z obwodów predictive coding, zadania robotyczne z rzadką nagrodą (w tym dwa z robosuite), „konkurencyjny lub lepszy od kilku metod RL z backprop". `[PT-fragm.]` — [Active Predictive Coding: Brain-Inspired Reinforcement Learning for Sparse Reward Robotic Control Problems, 2022/2023, arXiv 2209.09174](https://arxiv.org/abs/2209.09174). Ograniczenie: autorzy przyznają większy ślad pamięciowy (osobne synapsy sprzężenia błędu) i potrzebę wielu kroków iteracyjnej inferencji K.
+- Equilibrium propagation w RL: aktor uczony EP, krytyk backprop — rozwiązuje podstawowe zadania sterowania i daje „bardziej spójne" wysokie nagrody niż model w całości na backprop. `[SNIP]` — [Kubo, Chalmers, Luczak, 2022, Frontiers in Computational Neuroscience](https://www.frontiersin.org/articles/10.3389/fncom.2022.980613/full).
+- Hebbowskie meta-uczenie: reguły plastyczności (ponad 450 tys. parametrów) znalezione ewolucyjnie; sieć startująca z losowych wag uczy symulowanego czworonoga chodzić i adaptuje się do uszkodzeń morfologii niewidzianych w treningu, gdzie sieć o stałych wagach zawodzi. `[PT-fragm.]` — [Meta-Learning through Hebbian Plasticity in Random Networks, 2020, NeurIPS, arXiv 2007.02686](https://arxiv.org/abs/2007.02686).
+- Sieci hebbowskie z normalizacją wag, parametry reguł optymalizowane ES: adaptacja sim-to-real bez dodatkowego uczenia na prawdziwych robotach kroczących o 18 i 16 stopniach swobody, bez randomizacji terenu i masy. `[PT-fragm.]` — [Bio-Inspired Plastic Neural Networks for Zero-Shot Out-of-Distribution Generalization in Complex Animal-Inspired Robots, 2025, arXiv 2503.12406](https://arxiv.org/abs/2503.12406).
+- Hebbian Attractor Networks (trening OpenAI-ES) kontra PPO, MuJoCo: PPO z domyślną architekturą — Swimmer 135,7, Hopper 4068,8, HalfCheetah 9644,7, Walker2D 7947,8; PPO o liczbie parametrów zrównanej z sieciami hebbowskimi — 134,4 / 2641,2 / 3722,9 / 4022,8; sieci hebbowskie „porównywalne na prostszych środowiskach jak Swimmer", gorsze na trudniejszych od PPO z większą architekturą; koszt: populacja 128 × 1000 generacji (MuJoCo), Go1: populacja 512 × 500 generacji × 4 powtórzenia × 1000 kroków (≈10⁹ kroków), eksperymenty z uszkodzeniami: 6 mld kroków. `[PT-fragm.]` — [Hebbian Attractor Networks for Robot Locomotion, 2026, arXiv 2603.22512](https://arxiv.org/abs/2603.22512).
+- Ewoluowane sieci plastyczne z neuromodulacją na Crippled-Ant przewyższają tę samą sieć uczoną OpenAI-ES i PPO „przy krótszym czasie treningu". `[PT-fragm.]` — [arXiv 2006.05832](https://arxiv.org/abs/2006.05832).
+- Koszt obliczeniowy strategii ewolucyjnych: patrz tabela ARS w sekcji 2 (ES 197–240 CPU-godzin dla Humanoid, ARS 12–17 CPU-godzin). — [arXiv 1803.07055](https://arxiv.org/abs/1803.07055).
+- Rezerwuary w sterowaniu: uczenie tylko warstwy odczytu; patrz miękkie ramię (sekcja 4) i ramię silikonowe Nakajimy (sekcja 6). Przegląd: [Reservoir Computing in robotics: a review, 2022, arXiv 2206.11222](https://arxiv.org/abs/2206.11222) `[SNIP]`.
+
+### Wnioski pośrednie (moje)
+- Sterowanie ze stanu rzeczywiście wybacza więcej niż modelowanie języka: luka ARQ do SAC to od −14% do +62% na pojedynczych zadaniach, wobec 1,7–9× w perplexity. Powód jest prozaiczny — sieci są płytkie (2–3 warstwy), więc przypisanie zasług w głąb prawie nie jest potrzebne. To jednocześnie znaczy, że backprop w takiej sieci też jest tani, więc zysk z jego usunięcia jest mały.
+- Rodzina „ewolucja + reguła lokalna" przenosi koszt z pamięci (brak grafu obliczeń, brak bufora) na liczbę epizodów: 10⁹–10¹⁰ kroków symulacji. Na prawdziwym ramieniu to nieosiągalne; ma sens tylko jako trening w symulatorze na CPU.
+
+### Luki
+- FORCE learning, feedback-error learning i reguły trójczynnikowe: w tej turze nie znalazłem prac z lukami do backprop na zadaniach robotycznych (uzupełnienie w dopisku poniżej, jeśli się pojawi).
+
+---
+
+## 6. Morfologiczne obliczenia i fizyczne rezerwuary: przypadki skwantyfikowane
+
+### Wniosek
+Najlepiej udokumentowany przypadek to miękkie ramię silikonowe użyte jako rezerwuar (10 czujników zgięcia, uczony tylko liniowy odczyt), które emuluje funkcje wymagające pamięci i realizuje sterowanie w pętli zamkniętej; kwantyfikacja „ile obliczeń zastąpiło ciało" istnieje głównie w miarach teorii informacji, a nie w dżulach czy FLOPs.
+
+### Ustalenia ze źródłami
+- Silikonowe ramię (inspirowane ośmiornicą), 10 czujników zgięcia, zanurzone w wodzie, krok 0,03 s: dynamika ciała służy jako rezerwuar; z samym liniowym odczytem emuluje funkcje wymagające pamięci krótkotrwałej i osadza odporne sterowanie w pętli zamkniętej. `[PT-fragm.]` — [Exploiting short-term memory in soft body dynamics as a computational resource, 2014, J. R. Soc. Interface, arXiv 1406.4929](https://arxiv.org/abs/1406.4929).
+- Miary informacyjne morfologicznych obliczeń (Zahedi & Ay 2013; Ghazi-Zahedi & Rauh 2015); wniosek z modeli skoku: morfologiczne obliczenia „nie są własnością układu jako takiego, lecz zależą od zachowania i stanu". `[SNIP]` — [Quantifying Morphological Computation, arXiv 1301.6975](https://arxiv.org/abs/1301.6975); [Frontiers in Robotics and AI 2016](https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2016.00042/full).
+- Rezerwuar pneumatyczny (2024): lepsza dokładność niż ESN i „znacząco krótszy czas wykonania" w fazie testu. `[SNIP]` — [arXiv 2411.07309](https://arxiv.org/abs/2411.07309).
+- Polityka o niskiej częstotliwości wykorzystuje dynamikę ciała i podatność napędów: patrz sekcja 7 (ANYmal przy 8 Hz).
+
+### Luki
+- Nie znalazłem pracy podającej oszczędność w jednostkach obliczeń lub energii dla ramienia sztywnego z serwami; serwo hobbystyczne z wewnętrzną pętlą pozycyjną samo jest „morfologicznym" regulatorem niskiego poziomu, ale nikt tego tak nie wycenił.
+
+---
+
+## 7. Częstotliwość sterowania a rozmiar polityki a jakość; szybkie pętle niskiego poziomu plus wolna polityka wysokiego poziomu
+
+### Wniosek
+Zmierzone wyniki przeczą prostemu „szybciej = lepiej": polityka chodu przy 8 Hz na prawdziwym ANYmal C jest odporniejsza na opóźnienia i zmiany dynamiki niż polityki szybkie, a w manipulacji dynamicznej decyduje nieaktualność obserwacji (100 ms potrafi połowić sukces), nie sama częstotliwość wyjścia. Bezpośredniego, kontrolowanego porównania „mała polityka przy 500 Hz kontra duża przy 10 Hz" na tym samym zadaniu nie znalazłem.
+
+### Ustalenia ze źródłami
+- ANYmal C: polityki trenowane i wykonywane od 5 do 200 Hz; sterownik 8 Hz osiąga 1,5 m/s, pokonuje nierówny teren i opiera się zaburzeniom; polityki niskoczęstotliwościowe są mniej wrażliwe na opóźnienia napędów i zmiany dynamiki — do tego stopnia, że transfer sim-to-real udaje się bez randomizacji dynamiki i bez modelu aktuatora. `[PT-fragm.]` — [Learning Low-Frequency Motion Control for Robust and Dynamic Robot Locomotion, 2022, ICRA 2023, arXiv 2209.14887](https://arxiv.org/abs/2209.14887). Ograniczenie: pod polityką działa szybki regulator stawów i podatne napędy (SEA).
+- TARC: polityka sama wybiera akcję i czas jej trwania; na Unitree Go1 działa przy 16,7 Hz w spoczynku i skacze do 50 Hz po popchnięciu; transfer bez dostrajania na samochód RC i czworonoga; „dorównuje lub przewyższa" bazę o stałej częstotliwości przy znacznie mniejszej liczbie zapytań. `[PT-fragm.]` — [TARC: Time-Adaptive Robotic Control, 2025/2026, arXiv 2510.23176](https://arxiv.org/abs/2510.23176).
+- Fast-in-Slow (FiS-VLA): stosunek częstotliwości System 2 : System 1 badany od 1:1 do 1:8, najlepszy 1:4; 117,7 Hz sterowania na RTX 4090 (chunk 8); w tabeli z zadań rzeczywistych FiS-VLA 0,69±0,03 przy 21,9 Hz wobec bazy 0,61±0,04 przy 9,8 Hz. `[PT-fragm.]` — [Fast-in-Slow, 2025, NeurIPS, arXiv 2506.01953](https://arxiv.org/abs/2506.01953). Ograniczenie: nie ustaliłem, która baza stoi za wierszem 9,8 Hz; różnica miesza architekturę z częstotliwością.
+- GR00T N1 (10 Hz VLM + 120 Hz akcje), Helix (7–9 Hz + 200 Hz), π0 (inferencja co 0,5 s + 50 Hz wykonania) — ten sam wzorzec; żadna z tych prac nie zawiera ablacji izolującej wpływ częstotliwości. — źródła w sekcji 1.
+- Cassie: pętla PD 2 kHz, polityka ok. 33 Hz; ANYmal: polityka w 25 µs — rozmiar polityki nie ogranicza tu częstotliwości. — źródła w sekcji 2.
+- VLALagBench i porównanie metod asynchronicznych (sekcja 1): opóźnienie szkodzi przez nieaktualną obserwację i pauzy; lekka korekta liczona co krok jest najskuteczniejsza do d=8.
+- DynamicVLA (0,4 mld) ma najmniejsze opóźnienie wśród porównywanych, a mimo to na MOVEBENCH uzyskuje 44,9% wobec 56,9% dużo wolniejszego π0.5. `[SNIP]` (wynik przytoczony w innej pracy); MotionForge: „ani zmierzone opóźnienie, ani liczba parametrów same nie tłumaczą rankingu". `[SNIP]` — [arXiv 2609.25689](https://arxiv.org/abs/2609.25689).
+- Kandydat do sprawdzenia: [Micro Neural Policies for Safe Real-Time Robotic Control, 2026, arXiv 2610.08541](https://arxiv.org/abs/2610.08541) — trafienie zapytania „control frequency + policy size", jeszcze nieczytane (dopisek poniżej).
+
+### Wnioski pośrednie (moje)
+- Dla serw hobbystycznych (wewnętrzna pętla pozycyjna, magistrala ~50–100 Hz, luzy i opóźnienie) wynik z ANYmal sugeruje, że wolniejsza polityka może być nie tylko tańsza, ale i odporniejsza poza zakresem fizyki treningu. To teza falsyfikowalna tanim testem.
+
+### Luki
+- Brak siatki pomiarów (rozmiar polityki × częstotliwość × opóźnienie) na jednym zadaniu dynamicznym dla małych polityk ze stanu.
