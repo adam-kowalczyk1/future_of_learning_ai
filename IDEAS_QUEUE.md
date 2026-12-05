@@ -13,6 +13,7 @@ Warunki stałe: (a) bramka nowości PRZED prerejestracją — `ZNANE` / `CZĘŚC
 - **T11:** uczenie między powtórzeniami (iterative learning control) na komendzie pozycji jako najtańszy punkt odniesienia klasyczny dla każdej tezy „sieć pomaga”.
 - **T7:** cztery harmonogramy pomocy (od początku / późno / wygaszana / nigdy) oceniane poza zakresem fizyki.
 - **T3:** miękkość (wzmocnienia) pętli serwa jako zmienna uczenia; **T5:** kilka minut „gaworzenia ruchowego” i predyktor przed polityką; **T20:** zamrożona polityka jako termometr stanu serw — przed jakąkolwiek pracą na sprzęcie.
+- **T24 i T25 (tezy użytkownika, dopisane 2026-12-05 10:14 UTC; karty na końcu raportu):** T25 — robot sam odkrywa, który fragment przeszłości warto pamiętać, z par „ta sama komenda, inny skutek” (jedna oś z luzem; kontrola: okno historii, wyrocznia z bitem kierunku, świat bez luzu); T24 — po błędzie uczeń wybiera próbę rozróżniającą dwa wyjaśnienia (luz kontra ugięcie pisaka), mierzone pierwszą próbą nowej litery wobec ucznia powtarzającego i próbującego losowo. Obie CZĘŚCIOWO ZNANE po lekkim sprawdzeniu (3 zapytania, same skróty); przed prerejestracją pełniejsza bramka nowości. Użytkownik chce zacząć od T25. Nic nie uruchomione.
 - Kierunki odradzane przez literaturę (sekcja 5 raportu): sterowanie momentem na tanich serwach, szerokie losowanie fizyki zamiast pomiaru, sen / samodzielny wybór ćwiczeń / „variety wins” jako źródła zysku, wrodzona struktura bez kontroli z obcą strukturą.
 
 ## W toku / prerejestrowane (kryteria w `PREREG.md`)
