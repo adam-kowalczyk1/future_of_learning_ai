@@ -195,13 +195,22 @@ def run_learner(name, fault, seed, thr):
     world, gen = FaultArm(fault), torch.Generator().manual_seed(70_000 + 97 * seed + FAULTS.index(fault))
     test_b, t0, info = E2.moving_tasks(), time.perf_counter(), {}
     if name == "L4":
-        tune_task = task_b(30, torch.Generator().manual_seed(556))
+        tune_task = task_b(10, torch.Generator().manual_seed(556))
 
-        def tuned(model):
-            (kp, kd), _, _ = E2.tune_classic("za", [model], lambda a_: a_, tune_task)
+        def tuned(model, start=None):
+            """Siatka domknięta w modelu; po próbach: 3 × 3 wokół poprzedniego optimum (×½, ×1, ×2), rozszerzana do wnętrza."""
+            g = {} if start is None else {"kps": [start[0] / 2, start[0], start[0] * 2], "kds": [start[1] / 2, start[1], start[1] * 2]}
+            (kp, kd), _, _ = E2.tune_classic("za", [model], lambda a_: a_, tune_task, **g)
             return E2.Classic(kp, kd, model, "za")
 
-        L = tuned(Arm())  # przed pierwszą próbą: model nominalny (zdrowe ciało)
+        fn = OUT / "L4_nominal.json"  # przed pierwszą próbą: model nominalny (zdrowe ciało) — to samo dla ziaren i usterek
+        if not fn.exists():
+            C = tuned(Arm())
+            tmp = fn.with_suffix(f".{seed}{fault}.tmp")
+            json.dump({"kp": C.kp, "kd": C.kd}, open(tmp, "w"))
+            tmp.replace(fn)
+        k = json.load(open(fn))
+        L = E2.Classic(k["kp"], k["kd"], Arm(), "za")
     else:
         L = E2.make("NN", seed)  # ta sama polityka co NN w E2: MLP 64, historia 10 akcji, moment za opóźnieniem
         ens = Ensemble(seed)
@@ -225,12 +234,13 @@ def run_learner(name, fault, seed, thr):
         if trial in UPDATES:
             if name == "L4":
                 arm_id, inf = identify(data, world.p)
-                L, info[trial] = tuned(arm_id), {"delay": inf["delay"], "reszta": inf["reszta"]}
+                L, info[trial] = tuned(arm_id, (L.kp, L.kd)), {"delay": inf["delay"], "reszta": inf["reszta"]}
             else:
                 Dn = to_data(data)
                 D = Dn if D0 is None else {k: torch.cat([Dn[k]] * 4 + [D0[k]]) for k in Dn}
-                ens.fit(D, gen)
-                train_in_model(L, ens, Dn, POL_STEPS, gen)
+                extra = name == "L0" and trial == UPDATES[0]  # ten sam łączny koszt obliczeń, jaki L2 wydał z góry
+                ens.fit(D, gen, steps=FIT_STEPS * (2 if extra else 1))
+                train_in_model(L, ens, Dn, POL_STEPS + (POL_STEPS0 if extra else 0), gen)
         curve.append(round(E2.J_of(L, world, test_b).mean().item(), 5) if trial in UPDATES or trial == 1 else curve[-1])
     return {"curve": curve, "proby_do_kryterium": trials_after(curve, thr), "prog": thr, "info": info, "czas_s": round(time.perf_counter() - t0, 1)}
 

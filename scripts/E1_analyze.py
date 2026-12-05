@@ -25,7 +25,9 @@ def main(stage="main"):
     out = {"etap": stage, "ziarna": seeds, "wyrocznie": {f: json.load(open(D / f"ref_{f}.json")) for f in FAULTS + ("H",) if (D / f"ref_{f}.json").exists()}}
     out["podsumowanie"] = {f"{L}|{f}": summarize(v, BUDGET) | {"ci95": bootstrap_ci_median(v, BUDGET), "surowe": v,
                                                                 "J0_mediana": float(np.median([r["curve"][0] for r in R[(L, f)]])),
-                                                                "J_koniec_mediana": float(np.median([r["curve"][-1] for r in R[(L, f)]]))}
+                                                                "J_koniec_mediana": float(np.median([r["curve"][-1] for r in R[(L, f)]])),
+                                                                "J_po_probach_mediana": {k: float(np.median([r["curve"][k] for r in R[(L, f)]])) for k in (0, 1, 4, 16)},
+                                                                "pole_pod_krzywa_mediana": float(np.median([np.mean(r["curve"]) for r in R[(L, f)]]))}
                            for (L, f), v in T.items()}
 
     def pooled(L, faults):
@@ -37,6 +39,14 @@ def main(stage="main"):
         if pa is not None and pb is not None:
             tests[f"{a}|{b}|{'+'.join(faults)}"] = paired_permutation_test(pa, pb, BUDGET)
     out["testy"] = tests
+    # miary bez progu (zarejestrowane jako drugorzędne): pole pod krzywą kosztu, pary po ziarnie i usterce
+    from src.analysis.trials import sign_flip_p
+    auc = {k: [float(np.mean(r["curve"])) for r in v] for k, v in R.items()}
+    out["testy_pole_pod_krzywa"] = {}
+    for a, b, faults in (("L2", "L0", FAULTS), ("L2", "L4", ("U2", "U6")), ("L2", "L4", FAULTS), ("L3", "L2", FAULTS), ("L2", "L2init", FAULTS)):
+        if all((x, f) in auc for x in (a, b) for f in faults):
+            d = [auc[(b, f)][i] - auc[(a, f)][i] for f in faults for i in range(len(seeds))]
+            out["testy_pole_pod_krzywa"][f"{a}|{b}|{'+'.join(faults)}"] = sign_flip_p(d)
     v = {}
     t1, t2 = tests.get("L2|L0|U1+U2+U6"), tests.get("L2|L4|U2+U6")
     if t1 and t2 and all((L, f) in T for L in ("L2", "L4") for f in FAULTS):
