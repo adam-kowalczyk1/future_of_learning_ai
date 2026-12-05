@@ -136,3 +136,116 @@
 ### S27. Voyager (arXiv 2305.16291, 2023) [ABS]
 - URL: https://arxiv.org/abs/2305.16291
 - Automatyczne curriculum (GPT-4, bez fine-tuningu) + biblioteka umiejętności; 3.3× więcej unikalnych przedmiotów, 2.3× dłuższe dystanse, kamienie milowe do 15.3× szybciej vs wcześniejsze SOTA. Curriculum = prompt do zamrożonego modelu, nie wyuczona polityka.
+
+## Projektowanie eksperymentów jako wyuczone zadawanie pytań — karty
+
+### S28. Deep Adaptive Design: Amortizing Sequential Bayesian Experimental Design (DAD; Foster, Ivanova, Malik, Rainforth; arXiv 2103.02438; ICML 2021) [FT-tabele]
+- URL: https://arxiv.org/abs/2103.02438
+- Sieć-polityka projektuje kolejne eksperymenty jednym przejściem w przód; trening na symulatorze modelu przez kontrastowe dolne/górne ograniczenia całkowitego EIG (bez inferencji posterioru w pętli).
+- Liczby (Tab. 1, location finding, całkowity EIG, dolne ogr.): Random 8.303 ± 0.043; Fixed 8.838 ± 0.039; Variational (klasyczne sekwencyjne BOED) 8.776 ± 0.143; **DAD 10.926 ± 0.036**. Tab. 3 (hyperbolic temporal discounting, psychologia): Kirby (2009) 1.861; Fixed 2.518; Frye i in. (2016) 3.500; Badapted 4.454; **DAD 5.021**. Tab. 4 (death process): Fixed 2.023; Variational 2.076; SeqBED 1.590; DAD 2.113. Czas decyzji DAD ~0.09 s vs Badapted ~25 s (HTD); death process 0.005 s vs 1935 s (variational) / 25911 s (SeqBED).
+- **Granica transferu**: polityka jest amortyzowana po rozkładzie a priori parametrów JEDNEGO modelu symulacyjnego; przenosi się na nowe "prawdziwe" parametry (nowe osoby badane), nie na nowe modele/dziedziny. Wymaga znanego modelu i różniczkowalnej wiarygodności (iDAD — arXiv 2111.02329 [ABS] — usuwa wymóg jawnej wiarygodności; RL-BOED — Blau i in., arXiv 2202.00821, ICML 2022 [ABS] — przeformułowanie jako MDP, czarna skrzynka, dyskretne przestrzenie). Przegląd: Rainforth i in., Modern Bayesian Experimental Design, arXiv 2302.14545 [ABS].
+
+### S29. Meta-Learning Transferable Active Learning Policies by Deep RL (Pang, Dong, Hospedales; arXiv 1806.04798, 2018) [FT-wyciąg]
+- URL: https://arxiv.org/abs/1806.04798
+- Polityka zapytań (który punkt oznaczyć) jako sieć z meta-siecią generującą wagi z embeddingu zbioru danych; trening multi-task na wielu zbiorach UCI → "dataset-agnostic". Teza autorów wprost: polityka wyuczona na jednym zbiorze jest bezużyteczna, bo wymaga etykiet; sens ma tylko polityka ogólna. Liczb w wyciągu brak; wykres "Cross-dataset generalisation... when varying the number of training domains" (transfer rośnie z liczbą domen treningowych).
+
+### S30. Visual Curiosity: Learning to Ask Questions to Learn Visual Recognition (Yang, Lu, Lee, Batra, Parikh; arXiv 1810.00912; CoRL 2018, PMLR 87) [FT-tabele]
+- URL: https://arxiv.org/abs/1810.00912 ; https://proceedings.mlr.press/v87/yang18a.html
+- Polityka pytań do Wyroczni (RL) oddzielona od systemu wzrokowego: (1) pośredni graf semantyczny, (2) **system wzrokowy resetowany do losowej inicjalizacji na początku każdego epizodu** — dzięki temu "double generalization": nowe sceny + "a new pair of eyes".
+- Liczby (Tab. 1, odzysk grafu, AUC; Standard/Novel/Mixed): Random 0.41/0.36/0.43; Entropy 0.44/0.42/0.47; Entropy+Context 0.52/0.46/0.52; **ich model 0.63/0.64/0.64**. Transfer synthetic → realistic (ARID, Tab. 3): Random 0.33; Entropy 0.39; Entropy+Context 0.41; **ich 0.59** (R@50: 86.2 vs 56.7 random).
+- Znaczenie dla T26: najczystszy znaleziony dowód, że POLITYKA PYTAJĄCA może być przenoszalna — ale tylko dzięki wymuszonemu rozdzieleniu od konkretnego ucznia. Uczeń nic nie sygnalizuje (poza stanem grafu).
+
+### S31. Ask Before You Act: Generalising to Novel Environments by Asking Questions (Mills i in.; arXiv 2209.04665, 2022) [FT-tabele]
+- URL: https://arxiv.org/abs/2209.04665
+- Agent RL (MiniGrid) zadaje pytania tak/nie wszechwiedzącej Wyroczni; transfer do innego, trudniejszego środowiska. Tab. 1 (średnia ± sd z 7 seedów, nagroda): Baseline bez pytań train 0.737 / **test 0.202**; Main (pytający) train 0.803 / **test 0.711**; Main z losową Wyrocznią test 0.565; FiLM test 0.504.
+- Ograniczenia: Wyrocznia wszechwiedząca; zysk częściowo = dostęp do dodatkowej informacji (autorzy sami to rozdzielają tylko częściowo kontrolą "Rand Oracle"); małe środowiska siatkowe; 7 seedów, duże sd.
+
+### S32. Causal Curiosity (Sontakke, Mehrjou, Itti, Schölkopf; arXiv 2010.03110; ICML 2021) [ABS] i GalilAI (arXiv 2110.15489, 2021) [ABS]
+- URL: https://arxiv.org/abs/2010.03110 ; https://arxiv.org/abs/2110.15489
+- Nagroda wewnętrzna za eksperymenty, które pozwalają skategoryzować trajektorie wg ukrytych czynników przyczynowych (np. podnoszenie klocków by rozróżnić masę); "approximately 2.5 times less data than conventional supervised planners"; zachowania eksperymentalne przenoszone/fine-tunowane (podnoszenie → pchanie); wiedza o czynnikach pomaga zero-shot. GalilAI: aktywne eksperymentowanie do wykrywania Out-of-Task-Distribution; "outperforms the baseline significantly" (bez liczb w abstrakcie). Obie w symulatorze robotycznym (CausalWorld/MuJoCo).
+
+## Druga połowa tezy: uczeń sygnalizuje pytającemu — karty
+
+### S33. Learning to Teach in Cooperative Multiagent RL (LeCTR; Omidshafiei i in.; arXiv 1805.07830; AAAI 2019) [FT-wyciąg]
+- URL: https://arxiv.org/abs/1805.07830
+- Każdy agent uczy się TRZECH polityk: zadaniowej, **ucznia (kiedy prosić o radę)** i nauczyciela (jaką akcję doradzić). Role nie są stałe ("learn to assume the role of student and/or teacher at the appropriate moments"). Polityki doradcze nagradzane miarą postępu uczenia się partnera ("advising-level rewards correlated to teammates' task-level learning"); obsługa heterogenicznych partnerów i kosztu komunikacji. Wg abstraktu przewyższa wcześniejsze metody nauczania w szybkości uczenia i wyniku końcowym (liczb nie odczytałem).
+- **Najbliższy znaleziony odpowiednik "uczeń uczy się, co powiedzieć nauczycielowi"** — ale sygnał ucznia jest binarny (prośba o radę), w małych grach kooperacyjnych, i nie ma pytania "czy dwóch agentów zachowuje się jak jeden umysł" ani kontroli równej łącznej wielkości.
+
+### S34. Montessori-Instruct: Generate Influential Training Data Tailored for Student Learning (Li, Yu, Xiong; arXiv 2410.14208; ICLR 2025) [FT-wyciąg]
+- URL: https://arxiv.org/abs/2410.14208
+- Nauczyciel (Llama3-8B-Instruct) generuje dane; preferencje ucznia mierzone **lokalnym wpływem danych (influence)** na stratę ucznia; nauczyciel trenowany DPO na tych preferencjach. Uczniowie: Llama3-8B, TinyLlama-1.1B; 10K par instrukcja–odpowiedź.
+- Wyniki: +18.35% (względnie) vs Self-Instruct na Alpaca Eval (in-domain) i +46.24% na MT-Bench (out-of-domain); lepsze niż Self-Reward, LLM2LLM i dane z GPT-4o; "strong correlation between the teacher's optimization process and the student's performance"; ablacje: odporność na różne seedy, iteracje i "a variety of student models".
+- Dla T26: nauczyciel uczy się, co pomaga uczniowi (pierwsza połowa tezy) — sygnał ucznia jest PASYWNY (wpływ mierzony z zewnątrz), uczeń nie uczy się, co wysłać.
+
+### S35. LLM2LLM (Lee i in.; arXiv 2403.15042, 2024) [ABS]
+- URL: https://arxiv.org/abs/2403.15042
+- Nauczyciel generuje dane na bazie przykładów, na których uczeń się myli (sygnał ucznia = lista błędów, nie wyuczona). Heurystyczny kanał zwrotny.
+
+### S36. A Framework for Learning to Request Rich and Contextually Useful Information from Humans (Nguyen, Bisk, Daumé III; arXiv 2110.08258; ICML 2022) [ABS]
+- URL: https://arxiv.org/abs/2110.08258
+- Wyuczona polityka proszenia o pomoc (jakiego typu informacji zażądać) w nawigacji: "up to a 7x improvement in success rate ... in previously unseen environments, compared to fully autonomous behavior". Pomocnik jest stały (nie uczy się z sygnałów agenta).
+
+### S37. Learning to Defer (Madras, Pitassi, Zemel; arXiv 1711.06664; NeurIPS 2018) [ABS]
+- URL: https://arxiv.org/abs/1711.06664
+- Model uczy się, kiedy oddać decyzję zewnętrznemu decydentowi, uwzględniając jego biasy; poprawa trafności i/lub sprawiedliwości systemu. Kanał jednokierunkowy (pass/nie), decydent nie jest trenowany.
+
+### S38. Progressively Efficient Learning (CEIL; arXiv 2310.13004, 2023) [ABS]
+- URL: https://arxiv.org/abs/2310.13004
+- Uczeń i nauczyciel wymieniają coraz bardziej abstrakcyjne "intencje"; uczeń ma motywację minimalizacji wysiłku komunikacyjnego; wyłania się ludzki wzorzec coraz efektywniejszej komunikacji (2D Minecraft). Uczeń wybiera, czy werbalizować intencję (i dostać korektę), czy działać. Nauczyciel symulowany/stały — nie jest generatorem curriculum.
+
+## Ludzie zadający pytania — karty
+
+### S39. Do People Ask Good Questions? (Rothe, Lake, Gureckis; Computational Brain & Behavior 1(1):69–89, 2018) [SN]
+- URL: https://www.gureckislab.org/papers/ref/rothe2018people ; PDF: https://www.cs.princeton.edu/~bl8144/papers/RotheEtAl2018CompBrainBehavior.pdf (nie pobierałem — host spoza listy)
+- Gra Battleship; pytania swobodne vs bayesowski idealny obserwator (EIG). Ludzie zadają kreatywne, celowe pytania, ale "rarely asked the best questions"; przy OCENIE cudzych pytań "strongly preferred the best questions" → wąskie gardło w SYNTEZIE maksymalnie informatywnych pytań od zera, nie w ich rozpoznawaniu. Liczb nie odczytałem.
+- Dla T26: asymetria generowanie/ocena u ludzi jest dokładnie tym, co para generator–oceniający mogłaby wykorzystać (ocena łatwiejsza niż synteza).
+
+### S40. Question Asking as Program Generation (Rothe, Lake, Gureckis; arXiv 1711.06351; NeurIPS 2017) [ABS]
+- URL: https://arxiv.org/abs/1711.06351
+- Pytania jako programy wykonywane na stanie świata; rozkład nad kompozycyjną przestrzenią programów preferuje "concise programs that help the agent learn"; model przewiduje ludzkie pytania i tworzy nowe; "both question informativeness and complexity are important for producing human-like questions".
+
+### S41. Children adapt their questions to achieve efficient search (Ruggeri & Lombrozo; Cognition 2015, doi 10.1016/j.cognition.2015.07.004) [ABS via Europe PMC]; Sources of Developmental Change in the Efficiency of Information Search (Ruggeri, Lombrozo, Griffiths, Xu; Developmental Psychology 52(12):2159–2173, 2016, doi 10.1037/dev0000240) [SN]
+- 7–8 l., 9–11 l., 17–18 l.: przesunięcie rozwojowe od pytań hypothesis-scanning do constraint-seeking; WSZYSTKIE grupy wieku dynamicznie adaptują strategię (więcej constraint-seeking gdy alternatywy równie prawdopodobne lub problem trudny). 2016: efektywność mierzona EIG rośnie z wiekiem; główne źródło różnicy — reguły zatrzymania (dzieci szukają dalej, gdy została jedna hipoteza), a nie niezdolność do myślenia kategoriami.
+
+### S42. How to Help Young Children Ask Better Questions? (Frontiers in Psychology 2020, doi 10.3389/fpsyg.2020.586819, PMC7874179) [ABS via Europe PMC]
+- 4–6 l., N = 125, hierarchiczna wersja 20 pytań; z wiekiem i z rusztowaniem (podanie cech potrzebnych do pytań constraint-seeking) dzieci zadają skuteczniejsze pytania i kończą w mniejszej liczbie pytań. Czyli zdolność zadawania pytań jest częściowo ograniczona reprezentacją (kategoryzacją), nie tylko "strategią".
+
+### S43. Teaching Students to Generate Questions: A Review of the Intervention Studies (Rosenshine, Meister, Chapman; Review of Educational Research 66:181–221, 1996) [SN]
+- URL: https://www.scinapse.io/papers/2169231635 (snippet)
+- Snippet: ogólna mediana efektu 0.36 (64. percentyl). Wg mojej pamięci (NIEZWERYFIKOWANE): 0.36 dla testów standaryzowanych i ok. 0.86 dla testów konstruowanych przez eksperymentatorów — tj. efekt silnie zależy od miary.
+
+### S44. Meta-analizy samokontroli praktyki (motor learning)
+- McKay, Bacelar, Parma, Miller, Carter: "The combination of reporting bias and underpowered study designs has substantially exaggerated the motor learning benefits of self-controlled practice and enhanced expectancies" (PsyArXiv 2022, doi 10.31234/osf.io/3nhtc; wersja czasopismowa wg mojej wiedzy w Psychonomic Bulletin & Review 2023 — niezweryfikowane) [ABS via Europe PMC]. Abstrakt: efekty "small, uncertain, and potentially null"; **średnia moc statystyczna badań 6% (95% CI [5%, 13%])**. Liczby g = 0.44 → ok. 0.11 po korekcie pochodzą z poprzedniej rundy notatek (nie weryfikowałem ponownie).
+- Kontrast: Self-Controlled Feedback and Behavioral Outcomes in Motor Skill Learning: A Meta-Analysis (Behavioral Sciences 2025, doi 10.3390/bs15091291, PMC12467369) [ABS]: 29 badań, 1147 uczestników; brak przewagi w akwizycji, korzyść w retencji i transferze; moderatory (osoby z zaburzeniami poznawczymi; umiejętności seryjne). Ta meta-analiza w abstrakcie nie wspomina o korekcie biasu publikacyjnego — sprzeczna w wydźwięku z McKay i in.
+- Pokrewne (SN, nie o samodzielnych pytaniach): prequestions g = 0.54 (k = 97, 2024); self-explanation g = .55 (Bisra i in. 2018).
+
+### S45. Platt, Strong Inference (Science 146:347–353, 1964) [nie pobierałem; wiedza ogólna, NIEZWERYFIKOWANA w tej rundzie]
+- Postulat: dla każdego problemu formułować alternatywne hipotezy, projektować "crucial experiment(s)" wykluczające część z nich, iterować. To jest ludzki odpowiednik maksymalizacji EIG między konkurującymi modelami (S28). Krytyki (np. O'Donohue & Buchanan 2001; Fudge 2014 — tylko z pamięci, niezweryfikowane): dowody Platta na wyższą produktywność dziedzin stosujących strong inference są anegdotyczne.
+
+## AI Scientist i ocena generowanych pomysłów — karty
+
+### S46. The AI Scientist (Lu i in., Sakana; arXiv 2408.06292, 2024) [ABS] i The AI Scientist-v2 (arXiv 2504.08066, 2025) [ABS]
+- URL: https://arxiv.org/abs/2408.06292 ; https://arxiv.org/abs/2504.08066
+- v1: pełna pętla pomysł → kod → eksperyment → artykuł → automatyczny recenzent; < 15 USD/artykuł; "papers that exceed the acceptance threshold ... as judged by our automated reviewer" (czyli według własnej miary systemu). v2: agentic tree search, bez szablonów kodu; 3 manuskrypty na warsztat ICLR, 1 przekroczył średni próg akceptacji.
+- **Kluczowe dla pytania "czy nagroda zdefiniowana przez system wystarcza"**: v1 waliduje się własnym recenzentem-LLM.
+
+### S47. Evaluating Sakana's AI Scientist: Bold Claims, Mixed Results, and a Promising Future? (Beel i in.; arXiv 2502.14297, 2025) [ABS]
+- URL: https://arxiv.org/abs/2502.14297
+- Niezależna ocena: słaba ocena nowości (np. mikro-batching w SGD uznany za nowy); **42% eksperymentów nie powiodło się z powodu błędów kodu**; modyfikacje kodu średnio +8% znaków na iterację; mediana 5 cytowań (5 z 34 z 2020+); halucynowane wyniki liczbowe; placeholdery "Conclusions Here".
+
+### S48. All That Glitters is Not Novel: Plagiarism in AI Generated Research (Gupta & Pruthi; arXiv 2502.16487; ACL 2025 wg mojej wiedzy — niezweryfikowane) [ABS]
+- URL: https://arxiv.org/abs/2502.16487
+- 13 ekspertów, 50 dokumentów: **24% sparafrazowane (mapowanie metodologiczne 1:1) lub znacząco zapożyczone** (potwierdzone przez autorów źródeł); pozostałe 76% — różny stopień podobieństwa, "only a small fraction appearing completely novel"; automatyczne detektory plagiatu nieskuteczne.
+
+### S49. Can LLMs Generate Novel Research Ideas? (Si, Yang, Hashimoto; arXiv 2409.04109; ICLR 2025) [ABS] oraz The Ideation-Execution Gap (Si, Hashimoto, Yang; arXiv 2506.20803, 2025) [ABS]
+- URL: https://arxiv.org/abs/2409.04109 ; https://arxiv.org/abs/2506.20803
+- 2024: >100 badaczy NLP, ślepe recenzje; pomysły LLM oceniane jako bardziej nowe (p < 0.05), nieco słabsze w wykonalności; problemy: zawodna samoocena LLM i brak różnorodności generacji.
+- 2025: 43 ekspertów, każdy >100 h na wykonanie losowo przydzielonego pomysłu, 4-stronicowy artykuł, ślepa recenzja. Po wykonaniu oceny pomysłów LLM spadają istotnie bardziej niż ludzkich we wszystkich metrykach (novelty, excitement, effectiveness, overall; p < 0.05); w wielu metrykach **odwrócenie rankingu** — ludzkie pomysły lepsze.
+
+### S50. The More You Automate, the Less You See: Hidden Pitfalls of AI Scientist Systems (arXiv 2509.08713, 2025) [ABS]
+- URL: https://arxiv.org/abs/2509.08713
+- Cztery tryby porażki: niewłaściwy dobór benchmarku, wyciek danych, nadużycie metryk, post-hoc selection bias; wykryte w dwóch otwartych systemach; logi i kod pozwalają wykryć więcej niż sam artykuł.
+
+### S51. Kosmos: An AI Scientist for Autonomous Discovery (arXiv 2511.02824, 2025) [ABS]
+- URL: https://arxiv.org/abs/2511.02824
+- Ustrukturyzowany "world model" dzielony między agentem analizy danych i agentem literatury (dwa wyspecjalizowane moduły + wspólna pamięć — architektonicznie najbliżej "dwóch modeli jako jednego umysłu" w nauce automatycznej); do 12 h, 200 rolloutów, ~42 000 linii kodu i 1500 artykułów na run; **79.4% stwierdzeń oceniono jako trafne** przez niezależnych naukowców; współpracownicy: 20 cykli ≈ 6 miesięcy ich pracy; liczba wartościowych odkryć skaluje się liniowo z cyklami (do 20) — oceny subiektywne współpracowników; 3 z 7 odkryć to niezależne odtworzenia już istniejących (preprint/nieopublikowanych) wyników.
