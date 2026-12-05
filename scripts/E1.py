@@ -5,7 +5,8 @@ Usterki (nieznane uczniom, w podklasie FaultArm; domyślne ścieżki src/ bez zm
 U2 staw 2 zablokowany; U6 martwa strefa momentu 0,15 N·m w obu stawach (struktury nie ma we wzorze identyfikacji).
 Zadanie po usterce (B, nieobecne w gaworzeniu): śledzenie celu ruchomego; ocena na scripts/E2.py: moving_tasks().
 Uczniowie: L0 od zera; L2 model ciała z gaworzenia; L3 jak L2 + cele prób po niezgodzie zespołu; L4 identyfikacja
-najmniejszymi kwadratami + PD z kompensacją i predyktorem; L2pom model z gaworzenia o pomieszanych wejściach.
+najmniejszymi kwadratami + PD z kompensacją i predyktorem; L2pom model z gaworzenia o pomieszanych wejściach;
+L2init model z gaworzenia użyty tylko do wstępnego treningu polityki (po usterce model od nowa, jak L0 — teza B7).
 
   E1.py ref                          → logs/E1/ref.json (wyrocznia: polityka uczona przez prawdziwy symulator z usterką)
   E1.py run --learner L2 --fault U1 --seed 0 → logs/E1/<uczeń>_<usterka>_s<ziarno>.json
@@ -34,8 +35,8 @@ spec.loader.exec_module(E2)
 
 HIST, UMAX, DB, K_ENS = E2.HIST, E2.UMAX, 0.15, 3
 FAULTS = ("U1", "U2", "U6")
-LEARNERS = ("L0", "L2", "L3", "L4", "L2pom")
-BUDGET, SUSTAIN, UPDATES, CRIT = 20, 3, (1, 2, 4, 8, 16), 1.25
+LEARNERS = ("L0", "L2", "L3", "L4", "L2pom", "L2init")
+BUDGET, SUSTAIN, UPDATES, TOL = 20, 3, (1, 2, 4, 8, 16), 0.25
 BABBLE_EPS, FIT_STEPS, POL_STEPS, POL_STEPS0, LR = 50, 800, 150, 300, 3e-3
 OUT = ROOT / "logs" / "E1"
 
@@ -179,6 +180,13 @@ def pick_by_disagreement(L, ens, gen, n_cand=8, T=150):
     return q0[j : j + 1], (lambda t, tgt=tgt, j=j: tuple(x[j : j + 1] for x in tgt(t)))
 
 
+def threshold(fault):
+    """Próg kryterium: J_ref(usterka) + TOL × J_ref(zdrowe ciało). Tolerancja bezwzględna, liczona od wyroczni na zdrowym
+    ciele, żeby nieusuwalny błąd usterki (np. cel w zablokowanym stawie) nie poszerzał progu (zmiana przed pilotem)."""
+    jf, jh = (json.load(open(OUT / f"ref_{x}.json"))["J_ref"] for x in (fault, "H"))
+    return round(jf + TOL * jh, 5)
+
+
 def trials_after(curve, thr):
     return E2.trials_after(curve, thr)
 
@@ -204,6 +212,8 @@ def run_learner(name, fault, seed, thr):
                 D0 = scramble(D0, gen)
             ens.fit(D0, gen)
             train_in_model(L, ens, D0, POL_STEPS0, gen)  # zadanie B ogłoszone po usterce: planowanie w modelu, zero prób
+            if name == "L2init":  # wiedza o ciele zostaje tylko w polityce: po usterce model od nowa, bez danych gaworzenia
+                ens, D0 = Ensemble(seed + 500), None
     curve, data = [round(E2.J_of(L, world, test_b).mean().item(), 5)], []
     for trial in range(1, BUDGET + 1):
         if name == "L3":
@@ -235,20 +245,20 @@ def main():
     a = ap.parse_args()
     torch.set_num_threads(1)
     OUT.mkdir(parents=True, exist_ok=True)
-    if a.cmd == "ref":  # wyrocznia na usterkę: polityka NN uczona 2400 krokami przez PRAWDZIWY symulator z usterką
+    if a.cmd == "ref":  # wyrocznia: polityka NN uczona 2400 krokami przez PRAWDZIWY symulator (z usterką albo zdrowy: H)
         f = OUT / f"ref_{a.fault}.json"
         if f.exists():
             return
-        L = E2.make("NN", 0)
-        E2.train(L, [FaultArm(a.fault)], 2400, LR, torch.Generator().manual_seed(90_000 + FAULTS.index(a.fault)))
-        J = E2.J_of(L, FaultArm(a.fault), E2.moving_tasks()).mean().item()
-        json.dump({"fault": a.fault, "J_ref": round(J, 5), "prog": round(CRIT * J, 5)}, open(f, "w"), indent=1)
+        L, arm = E2.make("NN", 0), FaultArm(None if a.fault == "H" else a.fault)
+        E2.train(L, [arm], 2400, LR, torch.Generator().manual_seed(90_000 + (FAULTS + ("H",)).index(a.fault)))
+        J = E2.J_of(L, arm, E2.moving_tasks()).mean().item()
+        json.dump({"fault": a.fault, "J_ref": round(J, 5)}, open(f, "w"), indent=1)
         print(a.fault, round(J, 5), flush=True)
         return
     f = OUT / f"{a.tag}{a.learner}_{a.fault}_s{a.seed}.json"
     if f.exists():
         return
-    thr = json.load(open(OUT / f"ref_{a.fault}.json"))["prog"]
+    thr = threshold(a.fault)
     r = run_learner(a.learner, a.fault, a.seed, thr)
     json.dump({"learner": a.learner, "fault": a.fault, "seed": a.seed} | r, open(f, "w"), indent=1)
     print(a.learner, a.fault, a.seed, r["proby_do_kryterium"], r["curve"][:3], r["curve"][-1], r["czas_s"], flush=True)

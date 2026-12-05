@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT))
 from src.analysis.trials import bootstrap_ci_median, paired_permutation_test, summarize
 
 D = ROOT / "logs" / "E1"
-LEARNERS, FAULTS, BUDGET = ("L0", "L2", "L3", "L4", "L2pom"), ("U1", "U2", "U6"), 20
+LEARNERS, FAULTS, BUDGET = ("L0", "L2", "L3", "L4", "L2pom", "L2init"), ("U1", "U2", "U6"), 20
 
 
 def main(stage="main"):
@@ -22,7 +22,7 @@ def main(stage="main"):
             if all(x.exists() for x in fs):
                 R[(L, f)] = [json.load(open(x)) for x in fs]
     T = {k: [r["proby_do_kryterium"] for r in v] for k, v in R.items()}
-    out = {"etap": stage, "ziarna": seeds, "progi": {f: json.load(open(D / f"ref_{f}.json")) for f in FAULTS if (D / f"ref_{f}.json").exists()}}
+    out = {"etap": stage, "ziarna": seeds, "wyrocznie": {f: json.load(open(D / f"ref_{f}.json")) for f in FAULTS + ("H",) if (D / f"ref_{f}.json").exists()}}
     out["podsumowanie"] = {f"{L}|{f}": summarize(v, BUDGET) | {"ci95": bootstrap_ci_median(v, BUDGET), "surowe": v,
                                                                 "J0_mediana": float(np.median([r["curve"][0] for r in R[(L, f)]])),
                                                                 "J_koniec_mediana": float(np.median([r["curve"][-1] for r in R[(L, f)]]))}
@@ -32,7 +32,7 @@ def main(stage="main"):
         return [x for f in faults for x in T.get((L, f), [])] if all((L, f) in T for f in faults) else None
 
     tests = {}
-    for a, b, faults in (("L2", "L0", FAULTS), ("L2", "L4", ("U2", "U6")), ("L2", "L4", ("U1",)), ("L3", "L2", FAULTS), ("L2pom", "L0", FAULTS), ("L2", "L2pom", FAULTS)):
+    for a, b, faults in (("L2", "L0", FAULTS), ("L2", "L4", ("U2", "U6")), ("L2", "L4", ("U1",)), ("L3", "L2", FAULTS), ("L2pom", "L0", FAULTS), ("L2", "L2pom", FAULTS), ("L2", "L2init", FAULTS), ("L2init", "L0", FAULTS)):
         pa, pb = pooled(a, faults), pooled(b, faults)
         if pa is not None and pb is not None:
             tests[f"{a}|{b}|{'+'.join(faults)}"] = paired_permutation_test(pa, pb, BUDGET)
