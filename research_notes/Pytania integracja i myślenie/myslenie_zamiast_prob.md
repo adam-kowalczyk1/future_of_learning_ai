@@ -4,7 +4,9 @@ Notatka robocza dla wątku „jakieś myślenie” (prośba właściciela). Budu
 
 **Oznaczenia głębokości czytania (jak w notatkach B4):** **[PT]** = pełny tekst czytany wybiórczo filtrem słów kluczowych (abstrakt + akapity z wynikami/ograniczeniami); **[A]** = tylko abstrakt; **[S]** = tylko fragment z wyszukiwarki; **[W]** = liczba podana wtórnie przez inną pracę, niesprawdzona w oryginale; **[P]** = z pamięci, NIEZWERYFIKOWANE.
 
-**Dostęp:** arXiv PDF → `pdftotext` działał; pozostałe — patrz przy źródłach.
+**Dostęp:** arXiv PDF/HTML (→ `pdftotext` / filtr słów kluczowych) i Europe PMC REST działały; pełne teksty manuskryptów autorskich w Europe PMC zwracały błąd 500 (np. Pfeiffer & Foster 2013); pmc.ncbi i bioRxiv nieużywane.
+
+**Uwaga bibliograficzna:** DOI, PMID i PMCID pochodzą z Europe PMC lub arXiv (zweryfikowane). Tom i strony czasopism zweryfikowałem tylko dla Mattar & Daw 2018 (21(11):1609–1617) i Momennejad i in. 2018 (eLife 7:e32548); **pozostałe tomy/strony podane z pamięci — [P], niezweryfikowane**.
 
 ---
 
