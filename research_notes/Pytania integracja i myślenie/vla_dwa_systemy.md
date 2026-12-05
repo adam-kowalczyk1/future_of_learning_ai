@@ -427,7 +427,7 @@ Wspólne kontrole dla KAŻDEGO testu pary (wymóg): (K1) jeden model o tej samej
 - Liczby z wykresów: π0.5 Fig. 13, Hi Robot Fig. 5/8, RoboDual Fig. 6a, LCB Tab. I/II, OpenHelix Tab. 7, CycleVLA Tab. VI — nieodczytane; do ewentualnego doczytania z PDF.
 
 ## Podsumowanie głębokości czytania
-- **[PEŁNY] (19):** OneTwoVLA, FiS-VLA, LCB, Hi Robot, π0.5, RoboDual, GR00T N1, HAMSTER, RT-H, DuoCore-FS, Knowledge Insulation, RTC, VLA-OS, Hi-VLA study (2606.10267), CycleVLA, OpenHelix, Fast Plans Faithful Actions, Leap-VLA, LIBERO-CF (tylko abstrakt+wstęp z HTML, liczę jako ABS w praktyce). Wszystkie przez filtr słów kluczowych, nie w całości; liczby z tabel-obrazków nieodczytane.
-- **[ABS] (10):** HiRT, DP-VLA, DexVLA, Hume, LoHoVLA, LaST0, StreamVLA, NeuroVLA, SaiVLA-0, Gemini Robotics 1.5.
+- **[PEŁNY] (18):** OneTwoVLA, FiS-VLA, LCB, Hi Robot, π0.5, RoboDual, GR00T N1, HAMSTER, RT-H, DuoCore-FS, Knowledge Insulation, RTC (abstrakt + wstęp), VLA-OS, Hi-VLA study (2606.10267), CycleVLA, OpenHelix, Fast Plans Faithful Actions, Leap-VLA (abstrakt + spis treści). Wszystkie przez filtr słów kluczowych, nie w całości; liczby z tabel-obrazków nieodczytane.
+- **[ABS] (11):** LIBERO-CF (abstrakt + wstęp z HTML), HiRT, DP-VLA, DexVLA, Hume, LoHoVLA, LaST0, StreamVLA, NeuroVLA, SaiVLA-0, Gemini Robotics 1.5 (abstrakt; szczegóły z bloga [SNIP]).
 - **[SNIP] (~10):** Helix, Helix 02, GR00T N1.6, GR00T N1.7, Analytics Vidhya (rozmiary Helix), linguistic blindness (2603.06001), LangGap (2603.00592), Counterfactual Instruction Grounding (NeurIPS 2026), When to Re-Plan (ICML 2026), Agentic Robots survey (2610.20442), Libra-VLA (blog), krytyka etykiety Kahnemana (wiki).
 - **[P] (oznaczone w tekście):** venue części prac (IROS/ICML/RSS/ICLR/CoRL/NeurIPS), DexVLA „sub-step reasoning”, π0.6 Recap, OneTwoVLA baza π0, RT-H częstotliwość.
