@@ -1,7 +1,7 @@
 # Przestrzeń bez współrzędnych: jak mózg i maszyny zapisują „gdzie”, i co to daje dla uczenia i przenoszenia (wątek B6, stan na 2026-12-05)
 
 Status: W TOKU (plik zapisywany przyrostowo). Tylko literatura; nic nie uruchamiano, żadnych eksperymentów ani kodu projektu.
-Notatka do kandydata **T30** (sposób zapisu przestrzeni decyduje o przenoszeniu), z odniesieniami do T27 (czy robot sam wytworzy taki zapis), T28/T29 (mało prób, przenoszenie na podobne zadania). Przykład roboczy: ramię SO-ARM100/SO-101 (6 przegubów, serwa hobbystyczne) pisze „o” w jednym miejscu i rozmiarze, a potem gdzie indziej, większe, obrócone, albo „a”.
+Notatka do kandydata **T30** (sposób zapisu przestrzeni decyduje o przenoszeniu), z odniesieniami do T27 (czy uczący się system sam wytworzy taki zapis), T28/T29 (mało prób, przenoszenie na podobne zadania). Projekt dotyczy **ogólnych zasad uczenia maszynowego**, nie uczenia robota pisania (pisanie odręczne to osobny projekt właściciela). Zgodnie z korektą właściciela (2026-12-05) proponowane testy opieram na tanich, ogólnych środowiskach: małe symulowane światy, nawigacja w siatce lub w przestrzeni ciągłej, proste sięganie/przesuwanie obiektów w symulacji, gry, abstrakcyjne zadania relacyjne; tanie ramię 6-DoF (SO-ARM100/SO-101) najwyżej jako jedno opcjonalne środowisko. Literatura o pisaniu i motor equivalence została tylko jako dowód o tym, jak zapis przestrzeni daje przenoszenie (jedna krótka podsekcja).
 
 Oznaczenia głębokości czytania: **[PEŁNY]** = pełny tekst przefiltrowany po słowach kluczowych (abstrakt + akapity z wynikami/ograniczeniami); **[ABSTRAKT]** = tylko abstrakt/strona abs/metadane; **[SNIPPET]** = tylko tekst wyniku wyszukiwarki; **[PAMIĘĆ — NIEZWERYFIKOWANE]** = wiedza modelu, nie sprawdzona w tej rundzie (liczby z tej kategorii nie mogą wejść do tez bez sprawdzenia).
 
@@ -23,7 +23,7 @@ Nie powtarzam źródeł już opisanych w `kilka_prob_i_przenoszenie.md` (S15 Ins
 - Architektura gwarantuje, że gdy wejście (chmura punktów sceny + propriocepcja) jest przesunięte, obrócone i **przeskalowane**, wyjście (akcje chwytaka: prędkości 6D) przesuwa się, obraca i skaluje tak samo — „nawet bez pełnego wytrenowania”.
 - Liczby: 6 zadań w symulacji; w realu **10 wariantów 6 zadań** mobilnej manipulacji, uogólnienie na nowe obiekty i sceny po **ok. 5 minutach demonstracji ludzkich na zadanie**. Bazowy Diffusion Policy z augmentacją trenowany na skalowaniu obserwacji w zakresie **0,5×–1,5×** (wg wyniku wyszukiwarki) i mimo to słabszy.
 - Koszt/założenia: wejście to *object-centric* chmura punktów (trzeba segmentować obiekt); skalowanie całej sceny jest przybliżeniem — fizyka (siła, masa, tarcie) się nie skaluje.
-- Znaczenie dla T30 i liter: najbliższy znaleziony odpowiednik „napisz to samo większe/obrócone/gdzie indziej bez dodatkowych prób”: gwarancja przez konstrukcję, nie przez dane.
+- Znaczenie dla T30: najbliższy znaleziony odpowiednik „wykonaj ten sam ruch większy/obrócony/gdzie indziej bez dodatkowych prób”: gwarancja przez konstrukcję, nie przez dane — ale tylko dla przekształceń wpisanych w architekturę.
 
 #### P3. Wang, Hart, Surovik, Kelestemur, Huang, Zhao, Yeatman, Wang, Walters, Platt 2024 — "Equivariant Diffusion Policy"
 - CoRL 2024; arXiv:2407.01812. URL: https://arxiv.org/abs/2407.01812 — **[PEŁNY]** (filtrowany).
