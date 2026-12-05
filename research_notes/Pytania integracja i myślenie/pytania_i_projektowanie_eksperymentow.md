@@ -249,3 +249,33 @@
 ### S51. Kosmos: An AI Scientist for Autonomous Discovery (arXiv 2511.02824, 2025) [ABS]
 - URL: https://arxiv.org/abs/2511.02824
 - Ustrukturyzowany "world model" dzielony między agentem analizy danych i agentem literatury (dwa wyspecjalizowane moduły + wspólna pamięć — architektonicznie najbliżej "dwóch modeli jako jednego umysłu" w nauce automatycznej); do 12 h, 200 rolloutów, ~42 000 linii kodu i 1500 artykułów na run; **79.4% stwierdzeń oceniono jako trafne** przez niezależnych naukowców; współpracownicy: 20 cykli ≈ 6 miesięcy ich pracy; liczba wartościowych odkryć skaluje się liniowo z cyklami (do 20) — oceny subiektywne współpracowników; 3 z 7 odkryć to niezależne odtworzenia już istniejących (preprint/nieopublikowanych) wyników.
+
+## Karty uzupełniające (2025–2026 następcy i kanał uczeń→nauczyciel)
+
+### S52. SOAR — doprecyzowanie (tytuł: "Teaching Models to Teach Themselves: Reasoning at the Edge of Learnability", Zheng i in. 2026, arXiv 2601.18778) [FT-wyciąg]
+- Uczeń w pętli wewnętrznej trenowany RLOO 10 kroków (batch 8) i **po każdej pętli wraca do polityki bazowej** — nauczyciel optymalizuje pytania dla "świeżego" ucznia. Ocena nauczyciela: trening świeżych uczniów na 128 problemach z nauczyciela; 6–12 seedów zagnieżdżonych.
+- **Kontrola compute (częściowa)**: Hard-Only z group size 128 (4× więcej compute) daje tylko +2.8% pass@32 (Tab. 4) — mniej niż pytania nauczyciela. To kontrola "więcej RL dla ucznia", NIE "jeden model o łącznej wielkości pary".
+- Transfer: pytania optymalizowane pod MATH/HARP przenoszą się na OlympiadBench fail@128 (OOD). Teacher "Grounded-T" stabilniejszy niż "Base-T" i "Intrinsic-T" (nagroda learnability).
+
+### S53. Reinforcement Learning Teachers of Test Time Scaling (RLT; Cetin, Zhao, Tang — Sakana; arXiv 2506.08388, 2025) [ABS]
+- URL: https://arxiv.org/abs/2506.08388
+- Nauczyciel dostaje pytanie I rozwiązanie, ma "połączyć kropki" wyjaśnieniem; gęsta nagroda = na ile wyjaśnienie pozwala uczniowi zrozumieć rozwiązanie (log-prawdopodobieństwa ucznia). 7B RLT daje lepszy końcowy wynik niż potoki destylacji z śladów modeli o rzędy wielkości większych; **"RLTs maintain their effectiveness when training larger students and when applied zero-shot to out-of-distribution tasks"** (wg bloga Sakana: 7B nauczyciel → 32B uczeń; blog, nie recenzowane).
+- Dla T26: przykład nauczyciela przenoszalnego na INNEGO (większego) ucznia — ale nauczyciel nie zadaje pytań, tylko wyjaśnia znane rozwiązania.
+
+### S54. SPICE: Self-Play In Corpus Environments (arXiv 2510.24684, 2025) [ABS]; DARC: Decoupled Asymmetric Reasoning Curriculum (arXiv 2601.13761, 2026) [ABS]
+- URL: https://arxiv.org/abs/2510.24684 ; https://arxiv.org/abs/2601.13761
+- SPICE: jeden model, Challenger generuje zadania z dokumentów korpusu (asymetria informacji), Reasoner bez dokumentów; +8.9% math, +9.8% general; "document grounding is a key ingredient" dla trwałej poprawy vs "ungrounded self-play methods that offer more limited benefits".
+- DARC: rozdziela trening Questionera i Solvera na dwa etapy (bo sprzężenie daje niestacjonarne cele i "self-confirmation bias"); Questioner warunkowany jawnym poziomem trudności i korpusem; Solver uczony samodestylacją od nauczyciela z dostępem do dokumentu; +10.9 pkt średnio na 9 benchmarkach i 3 backbone'ach; zbliża się do modeli w pełni nadzorowanych.
+- Dla T26: kierunek pola w 2026 to ODŁĄCZANIE pary i dosypywanie zewnętrznej informacji — przeciwieństwo "zamkniętej pary jako jednego umysłu".
+
+### S55. Learning to Request Guidance in Emergent Communication (Kolb i in.; arXiv 1912.05525, 2019) [SN]
+- URL: https://arxiv.org/abs/1912.05525
+- Jednobitowy kanał: uczeń uczy się prosić wytrenowanego przewodnika o pomoc, z karą za prośby. Kanał uczeń→przewodnik istnieje, ale przewodnik nie generuje curriculum i nie uczy się z sygnału.
+
+### S56. A framework for the emergence and analysis of language in social learning agents (Wieczorek i in.; Nature Communications 15, 2024; arXiv 2305.02632) [SN]
+- URL: https://arxiv.org/abs/2305.02632
+- Nauczyciel (RL) wysyła wiadomości o zadaniu do ucznia; w rozszerzeniu uczeń sam generuje wiadomości po wykonaniu zadań i są one oceniane — najbliższa znaleziona pętla dwukierunkowa w emergent communication, ale bez generatora curriculum.
+
+### S57. SwS: Self-aware Weakness-driven Problem Synthesis (arXiv 2506.08989, 2025) [SN]; Tailored learning from LLM (arXiv 2310.13332, 2023) [SN]
+- URL: https://arxiv.org/abs/2506.08989 ; https://arxiv.org/abs/2310.13332
+- Model identyfikuje własne słabości (problemy, których nie opanował) i syntetyzuje na ich podstawie zadania; 2310.13332: mały uczeń "expose its deficiencies to the black-box teacher who then can provide customized training data" — sygnał ucznia = jego błędy (heurystyczny, nie wyuczony).
