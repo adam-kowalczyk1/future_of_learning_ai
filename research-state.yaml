@@ -1,6 +1,6 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: LITERATURA
-ostatni_zapis: "2026-12-05 10:14 UTC"
+ostatni_zapis: "2026-12-05 10:17 UTC"
 iteracje_zakonczone:
   90: "NIEROZSTRZYGNIĘTE — pułapka podpowiedzi przy 18 000 kroków (d = 96): seed 0 P0 − PA = 0,1016 (między progami 0,07 i 0,12); różnica przestaje rosnąć po ok. 6000 kroków (0,100 / 0,121 / 0,120 / 0,105 / 0,101 / 0,102) i nie zamyka się; seed 1 niepełny (P0 1,9012; PA zabite po 3000 krokach) — kontener czterokrotnie zamrożony"
   89: "POTWIERDZONE (kontrola przenośności) — wynik 59 odtworzony na CPU x86 / torch 2.15: B 2,1166, P0 2,0523, PA 1,9688; P0 − PA = 0,0836 (laptop 0,0808), pełna separacja 3 seedów; odchylenia średnich ramion od laptopa ≤ 0,006"
@@ -124,6 +124,7 @@ iteracje_od_petli_zewnetrznej: 2
 literatura: "raport gotowy i wysłany: reports/Oszczędny trening modeli od zera.md; notatki w research_notes/"
 maszyna: "kontener chmurowy bez GPU: 4 rdzenie x86-64, 15 GiB RAM, Python 3.13.18, torch 2.15.0 (CPU); pytest 87 testów — wszystkie przechodzą (2026-12-03 19:00 UTC); jeden bieg treningowy naraz; w trakcie biegów z pomiarem czasu nie uruchamiać pytest (sonda d = 512 została tak zakłócona)"
 zasady_lokalne:
+  - "CEL v5 (użytkownik, 2026-12-05: »nie mówimy o jednym urządzeniu… coś co będzie miało potencjał zrewolucjonizować świat tak szeroko a nie tylko ramię«): szukana jest ZASADA uczenia o szerokim zastosowaniu (kandydat użytkownika: uczenie się zadawania sobie coraz lepszych pytań — T24, T25, T26); ramię i symulacje jednej osi są tylko najtańszym miejscem, w którym zasadę da się obalić. Zasada przechodzi dalej dopiero po przetrwaniu testu w co najmniej dwóch różnych rodzajach światów. Zakaz słów »rewolucja« / »przełom« w twierdzeniach bez dowodu obowiązuje nadal"
   - "DŁUGIE BIEGI (lekcja z 2026-12-03, Iteracja 88): nohup + setsid chroni przed końcem sesji, ale nie przed uśpieniem ani restartem maszyny — bieg 10,5 h zginął po 2,5 h. Bieg dłuższy niż godzina musi być wznawialny: ramiona jako osobne procesy pomijane po pliku wyniku (tak jest) ORAZ punkt kontrolny w trakcie ramienia (scripts/lm.py ma --save/--load tylko dla wag końcowych — dopisać przed kolejnym długim biegiem); na laptopie dodatkowo caffeinate -i"
   - "ZNACZNIKI CZASU (lekcja z 2026-12-03 10:50): godziny w nagłówkach wpisów, prerejestracji i podsumowań z 3 grudnia od ok. 08:00 SZACOWAŁEM zamiast odczytać z zegara i odjechały do przodu nawet o 3 godziny (np. „Pętla Zewnętrzna nr 20 — 13:40” powstała o 10:40). Kolejność zdarzeń i treść są poprawne; wiarygodne czasy są w historii commitów (git log). Od teraz każdą godzinę wpisywać z polecenia date"
   - "ZAMROŻONE src/eval/ (lekcja z 2026-12-03 05:40): pliku z sumą w FROZEN.sha256 nie zmieniam w ogóle, także „wstecznie zgodnie” — reguła użytkownika to zero nadpisywania; blokada uprawnień zatrzymała moją próbę odświeżenia sumy po dopisaniu parametru do blimp_eval.py. Nowe cechy wejściowe mają być liczone po stronie modelu z bajtów okna (ByteLM.wordkeys), nowa miara = nowy plik. Jedyna zmiana po zapisaniu sumy, jaka zaszła: poprawka typu liczbowego w blimp_eval.py przed pierwszym pomiarem (c48a23c) — zgłoszona użytkownikowi"
