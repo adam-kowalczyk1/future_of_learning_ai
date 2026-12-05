@@ -18,7 +18,7 @@ Notatka robocza do kart tez T27 (najpierw swobodne poznanie ciała bez zadania �
 **M2. Koos S., Cully A., Mouret J.-B., „Fast Damage Recovery in Robotics with the T-Resilience Algorithm”, 2013, Int. J. Robotics Research 32(14), arXiv 1302.0386.** URL: https://arxiv.org/abs/1302.0386 **[PT]**
 - Idea: robot ma ręcznie zaprojektowany model siebie nieuszkodzonego i NIE aktualizuje go po uszkodzeniu; zamiast tego uczy się „przenośności” (transferability) — które zachowania działają tak samo w modelu i w rzeczywistości — i optymalizuje jednocześnie wynik w modelu i przenośność. Nie identyfikuje uszkodzenia („intuicja” uszkodzenia bez jawnej reprezentacji).
 - Liczby: heksapod 18 DOF; usunięta noga, złamane nogi, awarie silników (przypadki A–F); **25 testów na robocie, ok. 19–20 min** na przebieg (1000 generacji × 100 osobników w symulacji); pomiar wyłącznie czujnikami pokładowymi (RGB-D + SLAM); 5 powtórzeń; łącznie ok. 4000 kontrolerów ocenionych na prawdziwym robocie w całym porównaniu.
-- Porównanie: T-Resilience vs local search, policy gradient (Kohl & Stone) i proces modelowania siebie „inspirowany Bongardem”: mediana wyniku T-Resilience 2,0–2,9× lepsza od local search/policy search; **wariant modelowania siebie trwał ok. 250 min na przebieg**, a w tabeli ilorazów wyników dla przypadków B–D ma oznaczenie „+++” (moja interpretacja: iloraz nieokreślony, bo model-siebie dawał wynik bliski zeru lub ujemny; dla przypadku A ilorazy 6,3 przy równym czasie i 19,0 przy równej liczbie testów); w przypadkach E i F model-siebie i policy search w ogóle nie były testowane, bo w próbach wstępnych nie były konkurencyjne.
+- Porównanie: T-Resilience vs local search, policy gradient (Kohl & Stone) i proces modelowania siebie „inspirowany Bongardem”: mediana wyniku T-Resilience 2,0–2,9× lepsza od local search/policy search; **wariant modelowania siebie trwał ok. 250 min na przebieg**, a w tabeli ilorazów median wyników (T-Resilience / metoda) dla modelu-siebie: przypadek A — 6,3 przy równym czasie i 19,0 przy równej liczbie testów; B — „+++” przy równym czasie i 3,2 przy równej liczbie testów; C i D — „+++” w obu; mediana globalna „+++” (moja interpretacja „+++”: iloraz nieokreślony/bardzo duży, bo model-siebie dawał wynik bliski zeru lub ujemny; różnice median dla modelu-siebie +30 do +74 cm na korzyść T-Resilience); w przypadkach E i F model-siebie i policy search w ogóle nie były testowane, bo w próbach wstępnych nie były konkurencyjne.
 - Ważny szczegół dla T29: inicjowanie algorytmów parametrami kontrolera sprzed uszkodzenia **nie pomagało** — uszkodzony robot potrzebował jakościowo innego chodu; po uszkodzeniu robot przechodził co najwyżej 35% dystansu nieuszkodzonego (0,26 m vs 0,78 m).
 - Ograniczenia: zakłada, że uszkodzenie nie zmienia radykalnie ciała (model nieuszkodzonego nadal „w miarę trafny”); jedno zadanie (chód naprzód).
 
@@ -289,3 +289,95 @@ Notatka robocza do kart tez T27 (najpierw swobodne poznanie ciała bez zadania �
 **Inferences.** Dla T28 rozdział „model ciała vs część zadaniowa” ma wsparcie w symulacji (E2, M4). Dla T29 („jak doszedł do 100%”) są dwa pośrednie przykłady. W M2 kontroler idealny dla zdrowego robota był złym startem po uszkodzeniu. W E1 dłuższe uczenie bez zadania czasem pogarszało przeniesienie. Do tego dochodzi własny wynik projektu: r = −0,85 między wynikiem w zakresie treningu a odpornością poza nim.
 
 **Gaps.** Koszt z góry rzadko jest liczony w tej samej walucie co zysk. URLB liczy kroki pre-trainingu oddzielnie i nie podaje punktu „break-even”. Nie wiem, czy którakolwiek praca podała łączny koszt (eksploracja + fine-tuning) kontra uczenie od zera dla tego samego zadania na prawdziwym robocie.
+
+---
+
+## Słowa kluczowe i nazwy zjawisk
+
+- **Robotyka — model siebie:** self-model, self-modeling, continuous self-modeling, task-agnostic self-model, full-body visual self-model, implicit neural representation (space occupancy query), Free Form Kinematic Self-Model (FFKSM), egocentric visual self-model, motor babbling, kinematic vs dynamic self-model, damage detection / identification / recovery, embodied self-identification of morphology.
+- **Robotyka — adaptacja do uszkodzeń:** Intelligent Trial and Error (IT&E), MAP-Elites, behaviour-performance map, quality-diversity (QD), repertoire-based learning, transferability (T-Resilience), Reset-free Trial-and-Error (RTE), APROL (adaptive prior selection), Hierarchical Trial and Error, GrBAL/ReBAL (meta-learned dynamics prior), FAMLE, ES-MAML / Batch Hill-Climbing, Rapid Motor Adaptation (RMA), extrinsics, domain randomization, reality gap.
+- **Niepewność i eksploracja:** epistemic vs aleatoric uncertainty, probabilistic ensembles (PETS), exploration via disagreement, Model-Based Active eXploration (MAX), Plan2Explore, active learning of body schema, out-of-distribution (OOD) detection, anomaly detection by prediction failure, calibrated monitors (conformal), unsupervised RL (knowledge-based / data-based / competence-based), URLB, Dreamer / DayDreamer, Dyna-MPC.
+- **Neuronauka/psychologia:** body schema vs body image (Head & Holmes 1911: postural schema vs superficial schema; Gallagher [P]), forward model, efference copy, comparator model, sensory attenuation (self-tickle), sense of agency vs sense of ownership, rubber hand illusion (RHI), proprioceptive drift, demand characteristics, phenomenological control, hypnotisability (SWASH), peripersonal space, crossmodal congruency task, tool incorporation, mirror self-recognition (MSR), mark test, contingency detection (Watson), mobile paradigm (conjugate reinforcement), extinction burst, mismatch negativity (MMN), phantom limb, cortical reorganization / remapping, maladaptive plasticity model.
+- **Robotyczne odpowiedniki:** robot rubber-hand illusion, predictive coding / active inference body estimation, non-appearance self-recognition, efferent-afferent delay (self-detection vs self-recognition), body schema learning from visual self-perception, online body schema adaptation to tools, parametric bias (GeMuCo).
+
+## Wyniki negatywne i spory
+
+1. **Bongard 2006 nie jest tak niezawodny, jak bywa cytowany.** Według M2 (wtórnie) tylko około połowy przebiegów dawała poprawny model siebie. Ta sama grupa w symulacji potrzebowała 600–1500 testów do konsekwentnej identyfikacji. W reimplementacji M2 proces modelowania siebie trwał ok. 250 min na przebieg i przegrał z T-Resilience — [M2](https://arxiv.org/abs/1302.0386).
+2. **Parametry sprzed uszkodzenia nie pomagają jako start** (heksapod potrzebował jakościowo innego chodu) — [M2](https://arxiv.org/abs/1302.0386). Przeciwnik naiwnej wersji „wiedza zdrowego robota przenosi się na uszkodzonego”.
+3. **Pojedyncza meta-inicjalizacja zawodzi przy różnorodnych sytuacjach** — [FAMLE, M11](https://arxiv.org/abs/2003.04663).
+4. **Eksploracja bez nagrody nie rozwiązuje URLB.** Dłuższy pre-training czasem szkodzi, a odkrywanie umiejętności (competence-based) przegrywa z prostą ciekawością i entropią — [E1](https://arxiv.org/abs/2110.15191). Spór: z modelem świata i planowaniem 93,59% — [E2](https://arxiv.org/abs/2209.12016). Rozstrzygnięcie zależy od tego, czy wiedza siedzi w modelu, czy w polityce. Oba wyniki pochodzą tylko z symulacji.
+5. **Narzędzie nie przedłuża dosłownie przestrzeni okołociała**; efekty są małe, moc niska — [N2](https://doi.org/10.1007/s00221-012-3042-7) wobec [N1](https://doi.org/10.1097/00001756-199610020-00010).
+6. **Złudzenie gumowej ręki a sugestia** — [N9](https://doi.org/10.1038/s41467-020-18591-6), [N11](https://doi.org/10.31234/osf.io/harqd_v9) kontra [N10](https://doi.org/10.3389/fnhum.2022.834492). Spór nierozstrzygnięty. N11 to preprint na 25 wysoce sugestywnych osobach. N10 to re-analiza cudzych danych.
+7. **Paradygmat mobilu nie dowodzi poczucia sprawstwa**, bo babybot bez modelu przyczyny daje to samo zachowanie — [N6](https://doi.org/10.1016/j.cognition.2018.07.006). Model porównawczy w obecnej praktyce eksperymentalnej jest niewystarczający — [N5](https://doi.org/10.1093/nc/niz006).
+8. **Mapa ciała po amputacji: reorganizacja czy stabilność?** Flor 1995: r = 0,93 reorganizacja–ból — [N15](https://doi.org/10.1038/375482a0). Kontra: Makin 2013 (zachowana reprezentacja przy bólu) — [N16](https://doi.org/10.1038/ncomms2571) — i Schone 2025 (stabilna mapa, N = 3, podłużnie) — [N12](https://doi.org/10.1038/s41593-025-02037-7).
+9. **Test lustra:** wargacz „zdaje” test — [N13](https://doi.org/10.1371/journal.pbio.3000021). Albo więc ryby mają samorozpoznanie, albo test nie mierzy tego, co miał mierzyć.
+10. **Identyfikacja uszkodzenia zawodzi, gdy realne uszkodzenie nie pasuje do rodziny hipotez.** W M13 człony zablokowano pod kątem zamiast je usunąć, i liczba brakujących członów była błędnie szacowana — [M13](https://arxiv.org/abs/2506.19984).
+11. **Monitory OOD oparte na niezgodności zespołu są nieskalibrowane** i mogą przegapić zmianę, gdy model jest „pewnie błędny” — omówienie w [U1](https://arxiv.org/abs/2602.01515) [S].
+
+## Niespójności i sprzeczności
+
+**Między pracami**
+- Ile prawdziwych testów potrzebuje modelowanie siebie Bongarda? Około 15 akcji według opisu M1, ale M2 argumentuje, że „wymagałoby znacznie więcej testów”, a w symulacji było to 600–1500. Obie liczby pochodzą z tej samej grupy (Bongard & Lipson) w różnych warunkach — [M2](https://arxiv.org/abs/1302.0386).
+- Pomiar orientacji w M1: M2 pisze o zewnętrznej kamerze. Mój zapis z pamięci mówi o czujnikach przechyłu na robocie [P]. Nierozstrzygnięte bez pełnego tekstu.
+- Strategia po uszkodzeniu: przebudowa modelu siebie (M1, M4, M5, M12) kontra zachowanie starego modelu i nauka poprawki lub przenośności (M2, M6). Neuronauka (N12, N16) wspiera raczej „stary model zostaje”. Robotyczne prace nie porównują jednak tych strategii bezpośrednio.
+- Eksploracja bez zadania: E1 (nie pomaga monotonicznie) kontra E2/E3 (pomaga znacznie). Różnica to model vs polityka i inne protokoły fine-tuningu.
+
+**Między nagłówkiem a danymi**
+- Chen 2022 piszą „detect, identify and recover”. Identyfikacja działa jednak tylko w 2 klasach przyjętych z góry, a „recover” oznacza przeuczenie na 50 próbkach + 8 min GPU, a nie próby zadaniowe — [M4](https://arxiv.org/abs/2111.06389).
+- Hu 2025 obiecuje „eliminating the need for extensive real-world data collection”, a zbiera 12 000 punktów danych na prawdziwym ramieniu — [M5](https://arxiv.org/abs/2311.12151).
+- RMA w abstrakcie wymienia „wear and tear” wśród sytuacji, do których adaptuje. W przefiltrowanym tekście znalazłem testy terenów, stopni i ładunku, ale nie testu zużycia — [M9](https://arxiv.org/abs/2107.04034) (możliwe, że przeoczyłem; weryfikować).
+- Nagabandi 2019 w abstrakcie piszą o adaptacji do braku nogi. W tabeli prawdziwego robota liczby są tylko dla podłoży treningowych, a tam GrBAL ≈ zwykły model. Przewaga po utracie nogi jest pokazana tylko na wykresie — [M8](https://arxiv.org/abs/1803.11347).
+- Kwiatkowski 2019 „task-agnostic”: w otwartej pętli 44% sukcesu. 100% osiągnięto dopiero w zamkniętej pętli z korektą z obserwacji [S]. Sam model siebie nie wystarczał.
+
+**Robotyka vs neuronauka („self-model” / „body schema”)**
+- M2 definiuje self-model za Metzingerem jako model „dostępny introspekcji”. Wszystkie robotyczne modele siebie są jednak zwykłymi modelami forward bez żadnej introspekcji. To samo słowo, inny obiekt.
+- „Body schema” w robotyce (R5, R6, R7) to zwykle łańcuch kinematyczny lub korelacja czujnik–aktuator. W neuronauce (Head & Holmes, N14) to nieświadoma reprezentacja posturalna, a jej związek z kinematyką jest hipotezą, nie definicją.
+- Robotyczne „RHI” (R1) mierzy dryf estymaty końcówki. Ludzkie RHI to własność (ownership) i dryf, a właśnie ich mechanizm jest sporny (N9–N11). Robot nie ma sugestii, więc replikacja nie rozstrzyga sporu.
+- Robotyczne samorozpoznanie (R3, R4) to wykrywanie zgodności predykcji lub kontyngencji czasowej. Neuronauka rozwojowa (N5, N6) twierdzi, że takie zachowanie nie dowodzi poczucia sprawstwa. Roboty „zdające test lustra” podlegają tej samej krytyce co wargacz (N13).
+- Prasa (Columbia) mówi o „self-aware machines”. Prace mierzą błąd przewidywania geometrii.
+
+## Luki i kandydaci na tezy
+
+Do wszystkich kandydatów: zapytania użyte w tej rundzie (dokładne brzmienie).
+- **WebSearch:** „Bongard Zykov Lipson 2006 resilient machines continuous self-modeling number of actions”; „Hu Chen Lipson teaching robots to build simulations of themselves 2025”; „Kwiatkowski Lipson 2019 task-agnostic self-modeling machines Science Robotics arXiv”; „robot self-model 2024 2025 arXiv egocentric visual self-modeling legged robot damage adaptation”; „robot self-detection temporal contingency Stoytchev OR "body schema in robotics: a review" Hoffmann”; „robot body schema tool use extension learning kinematic model incorporate tool real robot”; „out-of-distribution detection learned dynamics model robot epistemic uncertainty ensemble disagreement failure detection”.
+- **Europe PMC:** `TITLE:"rubber hand illusion" AND (suggestion OR "demand characteristics" OR "phenomenological control")`; `TITLE:"stable cortical body maps" OR (TITLE:"phantom" AND TITLE:"amputation" AND makin)`; `(TITLE:"mobile paradigm" OR TITLE:"sense of agency") AND (infant OR infants) AND (Zaadnoordijk OR Hunnius OR Rochat)`; `TITLE:"Does tool use extend peripersonal space"`; `TITLE:"Body schema and body image" AND (Vignemont OR pros)`; zapytania tytułowe dla M1, M3, M5, N1, N3, N4, N9, N10, N13, N15, N16.
+- **arXiv /abs i /html:** 1302.0386, 2111.06389, 2311.12151, 1610.04213, 1907.07029, 1803.11347, 2107.04034, 2210.09918, 2003.04663, 2003.01239, 1806.06809, 2004.05473, 1805.03104, 2005.05960, 2110.15191, 2209.12016, 1810.12162, 1805.12114, 2206.14176, 2207.03386, 2506.19984, 2402.06067, 2409.06427, 2602.01515.
+
+**L1 → kandydat T27a: „Model ciała z eksploracji bez zadania skraca odzysk po uszkodzeniu spoza przewidzianej rodziny.”**
+- **Rozumowanie.** Wszystkie metody z małą liczbą prób (IT&E, RTE, APROL, RMA, FAMLE) płacą z góry przewidywaniem: repertuarem jednego zadania albo randomizacją przewidzianych parametrów. GrBAL jako jedyny pokazał adaptację do typu zmiany spoza treningu (brak nogi po treningu na podłożach) z modelu dynamiki zebranego polityką losową. Nikt nie liczył prób do kryterium dla uszkodzenia spoza rodziny i jednocześnie dla nowego zadania.
+- **Tani test falsyfikujący (symulacja SO-101).** Trzy ramiona przy tym samym budżecie 2000 ruchów przed uszkodzeniem: model dynamiki z losowej eksploracji, polityka zadaniowa, start od zera. Uszkodzenie spoza rodziny eksploracji: ładunek + ograniczenie momentu serwa 2 o 40%. Mierzymy próby do 80% wyniku w zadaniu nowym (sięganie do nieuczonych celów). **Obalenie:** model z eksploracji nie potrzebuje istotnie mniej prób niż start od zera.
+
+**L2 → kandydat T27b: „Ruchy-pytania z niezgodności zespołu modeli lokalizują uszkodzenie w mniejszej liczbie ruchów niż ruchy losowe.”**
+- **Rozumowanie.** M1 (15 akcji) i R6 (aktywny RLS) to jedyne testy na prawdziwym sprzęcie i oba są stare. Sieciowe modele siebie (M4, M5, M12) wracają do losowych ruchów (50 próbek – 30 min). MAX i Plan2Explore pokazują przewagę niezgodności tylko w symulacji i tylko dla eksploracji, nie dla diagnozy.
+- **Tani test.** Zespół 5 sieci dynamiki SO-101 (symulacja). Uszkodzenie = osłabienie losowego jednego z 6 serw. Liczymy ruchy do poprawnej lokalizacji (top-1) przy wyborze ruchu wg maksymalnej niezgodności zespołu i przy wyborze losowym. **Obalenie:** wybór aktywny nie skraca liczby ruchów o ≥30% (mediana z 20 uszkodzeń).
+
+**L3 → kandydat T27c: „Stary model + poprawka bije przebudowę modelu przy uszkodzeniach umiarkowanych, przegrywa przy radykalnych.”**
+- **Rozumowanie.** M2 i M6 (oraz mózg po amputacji: N12, N16) trzymają stary model. M1, M4, M5 i M12 przebudowują model. M2 zakłada, że uszkodzenie nie zmienia ciała radykalnie. Granica nie jest zmierzona.
+- **Tani test.** Na tym samym SO-101 w symulacji porównać rezydualny GP na starym modelu z pełnym przeuczeniem modelu, dla serii coraz silniejszych uszkodzeń (moment −10% … −90%, zablokowany staw). Miara: próby do 80%. **Obalenie:** brak przecięcia krzywych, czyli jedna strategia wygrywa wszędzie.
+
+**L4 → kandydat T27d (narzędzie i zużycie): „Ten sam model ciała odróżnia trzymane narzędzie, osłabione serwo i zewnętrzne pchnięcie po wzorcu błędu predykcji.”**
+- **Rozumowanie.** Detekcja zmiany z rozjazdu przewidywania jest tania i powszechna (M4, M5, M12, M13, U1). Rozróżnienie przyczyny prawie nie było testowane (M4: 2 klasy; U1: 75% z LLM). Neuronaukowe „włączenie narzędzia” nie daje tu liczb (N1–N3). Na SO-101 nie ma czujnika momentu, więc trzeba wnioskować z pozycji, prądu (jeśli dostępny) i opóźnienia.
+- **Tani test.** Symulacja z szumem i luzem jak w hobby-serwach. Trzy zmiany: ładunek 100 g na końcówce, −40% momentu serwa 3, impuls zewnętrzny. Klasyfikator na wektorze błędów predykcji z ≤10 ruchów. **Obalenie:** trafność < 80% dla 3 klas.
+
+**L5 → kandydat T28a: „Przewaga eksploracji bez zadania ma optimum długości, nie rośnie monotonicznie.”**
+- **Rozumowanie.** URLB: „dłuższy pre-training nie zawsze pomaga” [E1]; własny wynik projektu r = −0,85. T27 w mocnej wersji („więcej poznawania ciała → zawsze mniej prób”) jest prawdopodobnie fałszywa. Kształt krzywej jest nieznany dla modeli ciała.
+- **Tani test.** Checkpointy modelu ciała po 250, 1000, 4000 i 16 000 ruchach eksploracji; dla każdego liczba prób do kryterium na 3 nowych zadaniach i jednym uszkodzeniu. **Obalenie T28a:** krzywa monotonicznie malejąca w każdym zadaniu.
+
+**L6 → kandydat T29a: „Kontroler 100% dla zdrowego ciała bywa gorszym startem po uszkodzeniu niż model ciała bez kontrolera.”**
+- **Rozumowanie.** M2: start z parametrów sprzed uszkodzenia nie pomagał. M4: podsieć kinematyczna modelu siebie + 2 warstwy dała ~10× lepszą dokładność niż uczenie końcówki od zera. Nikt nie porównał dwóch dróg do tego samego 100% przed uszkodzeniem.
+- **Tani test.** Dwóch uczniów osiąga 100% w sięganiu do 8 celów: (a) tabela komend dopasowana powtórzeniami, (b) model dynamiki + planowanie. Po uszkodzeniu (−40% momentu serwa 2) liczymy próby do 80% na tych samych i na 8 nowych celach. **Obalenie:** różnica w liczbie prób < 20%.
+
+**L7 → luka metodologiczna: „koszt z góry w tej samej walucie”.**
+- **Rozumowanie.** Prace podają koszt z góry w ewaluacjach symulacji (40 mln, 1,2 mld), godzinach GPU albo godzinach realnych danych (17,5 h w M4, 1,5 h w M8). Zysk podają w próbach realnych. Bez wspólnej waluty (np. „próby realne + symulacja przeliczona na czas na jednym komputerze”) T27 nie da się porównać z mapą Cully’ego.
+- **Tani test (analityczny, bez uruchamiania).** Z tabeli powyżej policzyć „próg opłacalności”: po ilu uszkodzeniach lub zadaniach koszt z góry zwraca się w zaoszczędzonych próbach. **Obalenie przydatności T27:** dla żadnej metody próg < 10 zdarzeń przy cenach dla jednego komputera konsumenckiego.
+
+**L8 → luka neuronaukowa do rozstrzygnięcia przed użyciem analogii.** Analogie „robot jak niemowlę z mobilem” i „robot jak RHI” są metodologicznie słabe (N5, N6, N9–N11). Analogia „robot jak dorosły po amputacji” wspiera raczej zachowanie starego modelu (N12) niż jego szybką przebudowę. Karta T27 nie powinna więc opierać się na neuronauce jako dowodzie, a co najwyżej jako źródle hipotez.
+- **Tani test:** brak eksperymentalnego. Przed kartą tezy sprawdzić w pełnym tekście Iriki 1996, Cardinali 2009, Rochat & Morgan 1995 i Watsona. Pytanie kontrolne: czy podają czas lub liczbę prób do „włączenia” narzędzia lub wykrycia siebie? Jeśli nie, analogia odpada.
+
+---
+
+### Stan czytania (podsumowanie)
+- **Pełny tekst (wybiórczo, filtrem):** M2, M4, M5, M6, M8, M9, M12, M13, E1, N12 — 10 prac.
+- **Abstrakt:** M1, M3 (jednozdaniowy), M7, M10, M11, M14, R1, R2, R3, R6, R7, U1, E2, E3, E4, E5, E6, N1, N2, N4–N11, N13–N16.
+- **Tylko wyszukiwarka / wtórnie:** liczby M1 (przez M2), liczby M3 (prasa Columbia), R4, R5, Hart & Scassellati (52 próbki), npj Robotics dla M12.
+- **Z pamięci, niezweryfikowane [P]:** treść N3 (Cardinali 2009), czas narastania efektu w N1, definicja Gallaghera, Broesch i in. 2011, liczba badanych w N15, Minitaur w M14, sprzęt w DayDreamer, typ ramienia w M4.

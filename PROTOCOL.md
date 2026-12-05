@@ -144,3 +144,6 @@ Jak to stosuję (moja interpretacja, do skorygowania przez użytkownika):
 
 Polecenie użytkownika (2026-12-05): szukać dalej, stawiać tezy, łączyć kropki, inspirować się przyrodą, szukać sposobów na ścisłą integrację i „jakieś myślenie”; na razie tylko czytać, pracować długo, planować kroki, prosić agentów o pomoc w czytaniu, podsumowywaniu i szukaniu niespójności. Wcześniej (cel v5): szukana jest zasada o szerokim zastosowaniu, nie usprawnienie jednego urządzenia.
 Jak stosuję: plan rundy w `research_notes/Pytania integracja i myślenie/PLAN.md`; czytanie w porcjach po 4–5 wątków; w każdej porcji co najmniej jeden wątek audytuje niespójności (między notatkami, między notatkami a źródłami, między źródłami); zasady v1–v6 bez zmian, w tym zakaz symulacji przed wyborem tez przez użytkownika.
+
+### Uzupełnienie v7 (2026-12-05 12:54 UTC): przedmiot badań
+Polecenie użytkownika: „My tutaj mieliśmy sprawdzać future of machine learning, a nie … pisanie długopisem”. Przedmiotem są zasady uczenia maszynowego o szerokim zastosowaniu; robotyka (w tym SO-101) to jedno z tanich środowisk testowych, nie cel. Pisanie robotem to osobny projekt użytkownika i nie służy tu za przykład. Tezy formułować tak, żeby test dało się wykonać w co najmniej dwóch różnych rodzajach środowisk.

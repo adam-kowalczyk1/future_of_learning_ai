@@ -257,3 +257,140 @@ Oznaczenia głębokości czytania: **[PEŁNY]** = przeczytany pełny tekst (prze
 - 24-miesięczne dzieci poprawnie wybierają nowy obiekt dla nowej nazwy („fast mapping”), ale **po 5 minutach retencja na poziomie przypadku**; zapamiętanie tylko przy natychmiastowym nazwaniu ostensywnym. Replikacja: 24 mies. — brak retencji; 30 mies. — retencja po krótkim opóźnieniu (Bion, Borovsky, Fernald).
 - Znaczenie: „jednorazowe” uczenie u ludzi to często poprawny *wybór w chwili* (wnioskowanie przez wykluczenie), a nie trwała wiedza — rozróżnienie, które trzeba wpisać w kryterium „opanowania” w T28.
 
+---
+
+## Pytanie 1. Ludzie: przeniesienie bliskie vs dalekie, specyficzność ćwiczeń, zmienność, overlearning, analogia, eksperci, przeniesienie między kończynami i skalami
+
+### Takeaway
+Bliskie przeniesienie u ludzi jest solidne, a dalekie po kontroli placebo i publication bias wynosi praktycznie zero (Sala & Gobet). W ruchu przenosi się to, co dzieli *strukturę* (Braun 2009), a nie to, co jest „blisko” w parametrach. Bardzo długie ćwiczenie w stałych warunkach może zawężać umiejętność (Proteau, Adolph), ale ta „specyficzność” jest sporna. Zmienność ćwiczeń pomaga wyraźnie u dzieci, a u dorosłych niejednoznacznie (d ≈ 0,19 w badaniach stosowanych).
+
+### Cited Findings
+- Muzyka → odległe miary poznawcze: d = 0,25 vs kontrola pasywna (k = 64), **d = 0,03 vs aktywna (k = 54)**; trening WM: 0,18 (k = 34) vs **0,05 (k = 40)**; szachy: jedno badanie z aktywną kontrolą, 0,10 — [Sala & Gobet 2017](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5724589/fullTextXML)
+- Metaanaliza drugiego rzędu (k = 99/119/233): near transfer z treningu WM istnieje; far transfer po korekcie placebo i publication bias = 0 (efekt i prawdziwa wariancja) — [Sala i in. 2019, snippet](https://www.collabra.org/articles/10.1525/collabra.203)
+- Thorndike & Woodworth 1901 (identical/common elements): bliskie przeniesienie częste, dalekie rzadkie; wiedza eksperta szachowego to dziesiątki tysięcy wzorców specyficznych dla domeny — [Sala & Gobet 2017](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5724589/fullTextXML)
+- Jednego efektu „far transfer” nie da się sensownie oszacować; przeniesienie ma wymiary treści i kontekstu — [Barnett & Ceci 2002, snippet](https://pubmed.ncbi.nlm.nih.gov/12081085/)
+- 800 prób z losową rotacją (−90°…+90°) przyspiesza naukę +60° i zmniejsza interferencję przy −60° (p < 0,01; p < 0,001); losowe transformacje *innej* struktury nie pomagają — [Braun i in. 2009](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2669412/fullTextXML)
+- Specificity of learning: usunięcie/dodanie źródła informacji po treningu szkodzi, szkoda rośnie z praktyką (Proteau 1992); krytyka: dodanie wzroku nie szkodziło (Bennett & Davids 1997), wyniki niezgodne z mocną wersją (Elliott i in. 1995) — [snippet](https://informahealthcare.com/doi/ref/10.1080/02701367.2001.10608971)
+- Niemowlęta oceniają granice ciała w siadzie, ale wpadają w szczeliny w czworakowaniu (ta sama sesja) — [Adolph 2000, snippet](https://psychology.ecu.edu/wp-content/pv-uploads/sites/216/2019/03/Adolph-2000.pdf)
+- Hipoteza zmienności ćwiczeń (schema theory) nie potwierdzona jednoznacznie: częściej u dzieci, u dorosłych „equivocal… contradictory”; contextual interference w badaniach stosowanych d = 0,19 (Brady 2004) — [Czyż 2021](https://www.frontiersin.org/articles/10.3389/fpsyg.2021.639131)
+- Overlearning: umiarkowany efekt na retencję, malejący z długością okresu retencji; brak badań > 4 tyg. — [Driskell i in. 1992 przez Wikipedię/Rohrer, snippet](https://en.wikipedia.org/wiki/Overlearning); overlearning „hyperstabilizes a skill” (ochrona przed interferencją) — [Shibata i in. 2017, tytuł/abstrakt](https://europepmc.org/article/PMC/PMC5323354)
+- Analogia: spontanicznie większość nie korzysta z analogu, z podpowiedzią ok. 75% rozwiązuje (1980); dwa analogi + porównanie → schemat, którego jakość przewiduje przeniesienie (1983) — [Gick & Holyoak, snippet](https://deepblue.lib.umich.edu/handle/2027.42/23210)
+- Adaptacja do rotacji wzrokowo-ruchowej przenosi się na inne odległości i konfiguracje ramienia, ale **nie na inne kierunki** (strojenie ~23° w modelu późniejszym); adaptacja wzmocnienia — na wszystkie kierunki — [Krakauer i in. 2000, snippet](https://www.jneurosci.org/content/jneuro/20/23/8916.full.pdf)
+- Bilateral transfer: trening wyobrażeniowy ES = 0,78 vs brak ćwiczeń, równy treningowi fizycznemu; kierunek bez znaczenia (0,67 vs 0,87); 9 badań — [Yao i in. 2023, snippet](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2023.1187175/full)
+- Motor equivalence (pismo różnymi efektorami, Raibert 1977) — sporne: większość dorosłych nie pisze czytelnie ustami/stopą — [snippet](https://link.springer.com/doi/10.1007/BF00419834)
+- Eksperci: przewaga ekspertów oparta na wzorcach domenowych (chunking) — nie przenosi się poza domenę — [Sala & Gobet 2017](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5724589/fullTextXML). Klasyczne liczby Chase & Simon 1973 (przewaga mistrza znika przy losowych układach) — **[PAMIĘĆ — NIEZWERYFIKOWANE]**; Gobet & Simon 1996 podobno znaleźli małą resztkową przewagę — **[PAMIĘĆ — NIEZWERYFIKOWANE]**.
+
+### Inferences
+- „Odległość zadania” w T28 nie może być mierzona w parametrach zadania (kąt, pozycja), tylko w tym, czy nowe zadanie leży na *strukturze* już wyuczonej (Braun: losowe rotacje pomagają na +60°, losowe transformacje liniowe nie; Krakauer: rotacja nie generalizuje po kierunkach, gain tak).
+- Przewidywanie T28 dla zadań „bez wspólnej struktury” (koszt jak od zera) ma mocne poparcie u ludzi (far transfer ≈ 0). Przewidywanie dla zadań „bliskich” też ma poparcie. Najsłabiej opisany jest środek krzywej.
+- U ludzi wiedza o ciele (Adolph) bywa specyficzna dla układu sterowania; „model ciała” jako wiedza ogólna sam w sobie trzeba przenosić.
+
+### Gaps
+- Brak metaanalizy schema theory/variability of practice z ostatnich 10 lat (znaleziono tylko przegląd narracyjny 2021 i Brady 2004 przez cytat).
+- Brak danych o wpływie overlearning na *przeniesienie* (tylko retencja i stabilizacja).
+- Liczby Gick & Holyoak (spontaniczne %) i Harlow (% w próbie 2) nie zweryfikowane u źródła (DeepBlue/gwern niedostępne lub nie próbowane).
+
+## Pytanie 2. Roboty i ML: one-shot imitation, meta-RL i jego granice, prymitywy i składanie, przeniesienie vs odległość, reprezentacje dające niezmienniczość
+
+### Takeaway
+„One-shot” u robotów działa w obrębie wąskiej rodziny zadań i po dużym koszcie z góry (140 000 demo — Duan; ~1300 demo — Finn; 10 000 h — π0; nieskończona symulacja — Instant Policy). Meta-RL na naprawdę nowych zadaniach nie jest lepszy od zwykłego pretreningu z fine-tuningiem (Mandi 2022; Meta-World ML10/ML45: 13–40% sukcesu na testowych). Najtańsze uczciwe zyski daje architektura z wbudowaną symetrią/zapisem względnym (NDF 5–10 demo dla dowolnych póz; equivariant SAC 1–2 h na realnym robocie; DMP nowe cele i tempo bez prób).
+
+### Cited Findings
+- 140 zadań × 1000 trajektorii meta-treningu; na łatwych zadaniach „prawie perfekcyjnie”, spadek z liczbą etapów — [Duan i in. 2017](https://arxiv.org/abs/1703.07326)
+- ~1300 demonstracji na ~100 obiektach → one-shot na 29 nowych obiektach (PR2); wcześniejsze metody ≥ 10 000 demo — [Finn i in. 2017](https://arxiv.org/abs/1709.04905)
+- Meta-World ML10 test: MAML 31,6%, RL² 35,8% (trening 86,9%), PEARL 13%; ML45 test: MAML 39,9%, RL² 33,3%, PEARL 22% — [Yu i in. 2019](https://arxiv.org/abs/1910.10897)
+- PEARL: 20–100× lepsza sample efficiency meta-treningu na standardowych (wąskich) benchmarkach — [Rakelly i in. 2019](https://arxiv.org/abs/1903.08254)
+- Na różnych zadaniach (Procgen, RLBench, Atari) multi-task pretraining + fine-tuning ≥ meta-RL, taniej — [Mandi i in. 2022](https://arxiv.org/abs/2206.03271)
+- MAML = feature reuse; ANIL/NIL dorównują — [Raghu i in. 2020](https://arxiv.org/abs/1909.09157); dobra reprezentacja + liniowy klasyfikator > meta-learning — [Tian i in. 2020](https://arxiv.org/abs/2003.11539)
+- Teoria: koszt nowego zadania ~ C(F) przy dobrej wspólnej reprezentacji wyuczonej na różnorodnych zadaniach — [Tripuraneni i in. 2020](https://arxiv.org/abs/2006.11650)
+- Przenośność cech maleje z odległością zadań, ale nawet odległe > losowe — [Yosinski i in. 2014](https://arxiv.org/abs/1411.1792); pośrednie podobieństwo zadań → największe zapominanie (nie-monotoniczność) — [Lee, Goldt, Saxe 2021](https://arxiv.org/abs/2107.04384)
+- Generalizacja w obrębie zadania rośnie potęgowo z liczbą różnych otoczeń/obiektów; powyżej progu liczba demo nie pomaga; 32 otoczenia × 50 demo → ~90%; przeniesienie między zadaniami nie badane — [Lin i in. 2024](https://arxiv.org/abs/2410.18647)
+- In-context imitation z 1–2 demo, trening na pseudo-demonstracjach; ograniczenia: krótkie zadania, brak bogatych kontaktów — [Vosylius & Johns 2025](https://arxiv.org/abs/2411.12633)
+- SE(3)-ekwiwariantne NDF: 5–10 demo, >85% na nowych egzemplarzach w dowolnych pozach — [Simeonov i in. 2022](https://arxiv.org/abs/2112.05124)
+- Equivariant SAC: nauka na realnym robocie w < 1–2 h — [Wang i in. 2022](https://arxiv.org/abs/2203.04923)
+- DMP: samopodobieństwo przy zmianie celu, startu i skali czasu bez zmiany wag; awarie przy cel ≈ start — [Ijspeert i in. 2013, snippet](https://infoscience.epfl.ch/record/185437/files/neco_a_00393.pdf)
+- Code as Policies: nowe polecenia przez ponowne złożenie prymitywów przez LLM (few-shot prompting) — [Liang i in. 2023](https://arxiv.org/abs/2209.07753)
+- Object-centric: odporne na zmiany pojedynczego obiektu, niestabilne przy okluzjach/kadrowaniu/liczbie obiektów — [Dittadi i in. 2022](https://arxiv.org/abs/2107.00637)
+- π0: pretrening ~10 000 h z 7 robotów/68 zadań; fine-tuning nowego zadania 5 h – 100+ h — [Black i in. 2024](https://arxiv.org/abs/2410.24164)
+
+### Inferences
+- Wynik „kilka prób” w ML to prawie zawsze: (wspólna reprezentacja wyuczona drogo) + (mała część zadaniowa). To dokładnie rozdział, który postuluje T28 — ale literatura pokazuje, że korzyść znika, gdy test wychodzi poza rozkład zadań meta-treningowych (Mandi, Meta-World).
+- Jedyna klasa „przeniesienia za darmo” bez kosztu danych to symetrie wbudowane w zapis (ekwiwariancja, zapis względem celu w DMP, grafy względne). To wspiera T30, ale tylko w zakresie symetrii, które zadanie naprawdę ma.
+- Brakuje w robotyce pracy, która narysowałaby krzywą „liczba prób do kryterium vs odległość zadania” z jawną miarą odległości (znaleziono tylko Yosinski — klasyfikacja obrazów; Lee/Goldt/Saxe — teoria, zapominanie).
+
+### Gaps
+- Dokładne koszty meta-treningu (kroki) Meta-World i PEARL nieodczytane (w dodatkach).
+- Brak znalezionej pracy robotycznej mierzącej koszt nowego zadania jako funkcję zdefiniowanej odległości zadań (zapytania niżej, w „Luki i kandydaci”).
+
+## Pytanie 3. „Ten sam wynik, inna wiedza”: underspecification, shortcut learning, ziarna, robotyka; czy droga do wyniku przewiduje przeniesienie
+
+### Takeaway
+Tak, jest silna i powtarzalna evidencja: modele o niemal identycznym wyniku w dystrybucji różnią się dramatycznie poza nią (BERT: 83,6–84,8% vs 0–66% na HANS; ResNet-50 × 50 ziaren na ImageNet-C). Dwa świeże wyniki pokazują, że *droga* (RL vs naśladowanie) przewiduje przeniesienie przy porównywalnym wyniku w dystrybucji (VLA: +42,6% OOD dla RL; Chu: SFT −79,5 pp, RL +11 pp OOD). U ludzi klasyczny odpowiednik: zrozumienie vs zapamiętanie (Katona; Hilgard 1953).
+
+### Cited Findings
+- 100 × BERT: MNLI 83,6–84,8%; HANS (zamiana podmiot–dopełnienie) 0,0–66,2%; inna kategoria 4–76%; Weber 2018: >99% iid, OOD ~0–>90% — [McCoy i in. 2020](https://arxiv.org/abs/1911.02969)
+- Underspecification: wiele predyktorów równoważnych iid, różnych pod stress testami; wybór przez ziarno/inicjalizację; 50 × ResNet-50, 30 × BiT — [D'Amour i in. 2020](https://arxiv.org/abs/2011.03395)
+- Shortcut learning: reguły dobre na benchmarku, nieprzenośne; analogie u zwierząt i uczniów — [Geirhos i in. 2020](https://arxiv.org/abs/2004.07780)
+- Causal confusion w imitacji: więcej informacji → gorsza polityka; naprawa przez interwencje — [de Haan i in. 2019](https://arxiv.org/abs/1905.11979)
+- CoinRun: agenci „mastered ten levels… fail catastrophically… eleventh”; przeuczenie przy dużych zbiorach poziomów — [Cobbe i in. 2019](https://arxiv.org/abs/1812.02341)
+- RL vs SFT na VLA: porównywalne w treningu, RL o 42,6% lepszy na nowych obiektach/stołach; SFT plateau ~16k trajektorii — [Liu i in. 2025](https://arxiv.org/abs/2505.19789)
+- RL vs SFT na VLM: OOD reguły RL +3,5/+11,0 pp, SFT −8,1/−79,5 pp; SFT potrzebne do stabilizacji formatu przed RL — [Chu i in. 2025](https://arxiv.org/abs/2501.17161)
+- Ludzie: grupa „zrozumienia” uczy się dłużej, retencja po nocy równa, przeniesienie lepsze (Hilgard i in. 1953, rozszerzenie Katony 1940) — [snippet](https://informahealthcare.com/doi/ref/10.1080/00223980.1957.9713058)
+
+### Inferences
+- Projektowe r = −0,85 (ziarna lepsze w zakresie fizyki treningowej są gorsze poza nim) ma w literaturze dwa możliwe wyjaśnienia, które T29 musi rozdzielić: (a) underspecification — różnica wynika z przypadku (ziarno), nie z drogi; (b) specjalizacja/overfitting — im lepsze dopasowanie do wąskiego zakresu, tym gorzej poza nim (CoinRun, Proteau). Oba dają ujemną korelację; tylko (b) przewiduje, że korelacja utrzyma się przy *kontrolowanej* ilości treningu.
+- Najmocniejsza wersja T29 („droga > wynik”) ma wsparcie w modelach dużych (VLA, VLM). W małych politykach ruchowych (projekt) bezpośredniego testu nie znaleziono.
+
+### Gaps
+- Brak znalezionej pracy robotycznej porównującej przy *dokładnie* równym 100% w zadaniu źródłowym liczbę prób do kryterium na zadaniach podobnych dla różnych dróg (imitacja / RL / model-based). Liu 2025 jest najbliżej, ale mierzy sukces OOD zero-shot, nie liczbę prób.
+- Nie znaleziono badania, które mierzy rozrzut ziaren (underspecification) obok efektu drogi — więc nie wiadomo, czy efekt drogi przekracza szum ziaren.
+
+## Pytanie 4. Few-shot w mózgu i poznaniu: ile prób potrzebuje człowiek, learning to learn, structural learning, fast mapping
+
+### Takeaway
+Ludzie rozwiązują nowe zadania fizyczne w średnio 4,5 próby (Virtual Tools) i łapią podstawy gry Atari w minuty (DQN: 924 h), ale ten wynik stoi na nieliczonej wiedzy z całego życia. Learning sets (Harlow) i structural learning (Braun) pokazują, że „kilka prób” u naczelnych pojawia się dopiero po długiej serii zadań tej samej struktury — biologiczny odpowiednik meta-treningu. Fast mapping to szybki wybór, a nie szybka trwała wiedza.
+
+### Cited Findings
+- Virtual Tools: średnio 4,5 próby (sd 2,5; 1,5–9,4) na poziom, 81% rozwiązanych; model SSUP (priorytety obiektowe + symulacja + aktualizacja) odtwarza ludzi — [Allen i in. 2020](https://arxiv.org/abs/1907.09620)
+- DQN 200 mln klatek ≈ 924 h ≈ 500× doświadczenia gracza; < 10% poziomu ludzkiego w Frostbite; ludzie łapią podstawy „po kilku minutach” — [Lake i in. 2017](https://arxiv.org/abs/1604.00289); ludzie przewyższają asymptotyczny DDQN w Frostbite — [Tsividis i in. 2017, snippet](https://dspace.mit.edu/handle/1721.1/112620)
+- Learning sets: pod koniec serii ~90% trafień na początku nowego problemu — [Harlow 1949, snippet](https://psyc.franklin.uga.edu/sites/default/files/inline-files/Harlow.pdf)
+- Structural learning: ekspozycja na losowe parametry jednej struktury przyspiesza nowe zadanie tej struktury — [Braun i in. 2009](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2669412/fullTextXML)
+- Fast mapping 24 mies.: trafny wybór, retencja po 5 min na poziomie przypadku — [Horst & Samuelson 2008, snippet](https://pmc.ncbi.nlm.nih.gov/articles/PMC3314248)
+- Prawo uogólnienia: wykładniczy spadek z odległością w przestrzeni psychologicznej — [Shepard 1987, snippet](https://en.wikipedia.org/wiki/Universal_law_of_generalization)
+
+### Inferences
+- Ludzkie „kilka prób” to: (model świata/ciała zbudowany wcześniej) + (próby jako hipotezy do sprawdzenia, SSUP). To dokładnie mechanizm T28 + T24/T26 — ale ludzki koszt z góry jest nieznany i ogromny; porównanie „człowiek 5 prób vs robot 10⁶” jest nieuczciwe bez tego kosztu.
+- Kryterium „opanowania” musi rozróżniać sukces chwilowy (fast mapping, one-shot w chwili) od trwałego (retencja, odporność).
+
+### Gaps
+- Nie znaleziono pomiaru liczby prób ludzi na *nowe narzędzie ruchowe* (prawdziwe sterowanie ciałem, nie 2D-puzzle) w funkcji podobieństwa do znanych narzędzi.
+
+## Pytanie 5. Uczciwy koszt: ile prób/obliczeń przed fazą „few-shot”
+
+### Takeaway
+Każdy przeczytany wynik „few-shot/one-shot” ma koszt z góry o 2–6 rzędów większy niż faza few-shot. Gdzie porównano uczciwie, prostszy pretrening + fine-tuning wypada równie dobrze lub lepiej (Mandi; Tian; Raghu).
+
+### Cited Findings
+- Tabela kosztów (liczby z przeczytanych prac):
+
+| Praca | Faza „few-shot” | Koszt z góry | Zakres nowego zadania |
+|---|---|---|---|
+| Duan 2017 | 1 demonstracja | 140 zadań × 1000 trajektorii = 140 000 demo | nowe układy klocków |
+| Finn 2017 (MIL) | 1 demonstracja wideo | ~1300 demo teleop., ~100 obiektów | nowe obiekty, ten sam ruch |
+| Meta-World 2019 | kilka epizodów adaptacji | dziesiątki mln kroków (nieodczytane) | ML45: 22–40% sukcesu |
+| PEARL 2019 | kilka epizodów | „20–100× mniej” niż wcześniejsze meta-RL (nadal miliony) | wąskie rozkłady |
+| Instant Policy 2025 | 1–2 demo | nieskończona pula pseudo-demo w symulacji | krótkie zadania pick/place itp. |
+| NDF 2022 | 5–10 demo | autoenkoder 3D na kształtach kategorii | nowe pozy i egzemplarze |
+| Equivariant SAC 2022 | 1–2 h na realnym robocie | ~0 (architektura) | zadania z symetrią |
+| Lin 2024 | 0 (zero-shot nowe otoczenie) | ~1600 demo (32 × 50) na zadanie | nowe otoczenie/obiekt, to samo zadanie |
+| π0 2024 | 5 h – 100+ h danych | VLM + ~10 000 h robotów | nowe zadania zręcznościowe |
+| Liu 2025 (RL VLA) | 0 (OOD zero-shot) | 16k trajektorii SFT + RL ~0,4 mln kroków+ | nowe obiekty/stoły |
+| Ludzie, Virtual Tools | ~4,5 próby | całe życie (nieliczone) | nowy poziom 2D |
+| Ludzie, Atari | minuty | całe życie + inne gry (nieliczone) | nowa gra |
+
+### Inferences
+- Uczciwa miara dla projektu: łączny budżet = koszt z góry + Σ (próby na nowe zadania). Few-shot opłaca się dopiero po N* zadaniach, gdzie N* = koszt z góry / oszczędność na zadanie. Żadna przeczytana praca nie podaje N* wprost.
+
+### Gaps
+- Brak prac raportujących N* (punkt zwrotu) ani krzywej łącznego budżetu vs liczba zadań.
+
