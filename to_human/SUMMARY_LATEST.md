@@ -1,4 +1,4 @@
-# Podsumowanie dla człowieka — stan na 2026-12-05 09:53 UTC
+# Podsumowanie dla człowieka — stan na 2026-12-05 14:04 UTC
 
 *Uwaga o godzinach: w zapiskach z 3 grudnia od ok. 08:00 godziny w nagłówkach szacowałem zamiast odczytywać z zegara i odjechały do przodu nawet o 3 godziny. Kolejność i treść są poprawne; wiarygodne czasy są w historii commitów.*
 
@@ -11,6 +11,12 @@
 - **Główna myśl z biologii:** szybka stabilizacja siedzi przy „mięśniu” (u nas: w serwie), a wolny ośrodek wysyła rzadkie nastawy z wyprzedzeniem. Pytanie badawcze brzmi więc: co i jak często wysyłać do serwa, a nie: jak zbudować drugą pętlę w komputerze.
 - **Do Twojej decyzji:** które tezy testować. Najtańsze: T21 i częściowo T2 na już zapisanych wynikach; potem T1.
 - **Zastrzeżenia:** większość źródeł czytana we fragmentach lub ze streszczeń; wiele prac z 2026 r. to nierecenzowane preprinty; „nie znalazłem” często opiera się na jednym–dwóch zapytaniach.
+
+## Runda: pytania, integracja, myślenie, VLA (2026-12-05 14:04 UTC)
+
+- **Raport:** `reports/Pytania integracja i myślenie.md` — co już istnieje dla Twoich pomysłów T24–T31, stan modeli VLA, siedem tez scalonych z dwóch niezależnych syntez, kierunki odradzane, poprawki do poprzedniego raportu.
+- **Główny wniosek:** robot uczy się w kilku próbach tylko wtedy, gdy wcześniej ktoś zapłacił za wiedzę o rodzinie możliwych zmian, a każda próba niesie dużo informacji o tym, co się zmieniło. Mechanizmy z Twoich pomysłów prawie zawsze już istnieją; brakuje pomiaru „ile prób po zmianie wobec ucznia bez mechanizmu i wobec taniej klasyki”.
+- **Pomiary u Ciebie:** prompt `to_human/PROMPT_POMIARY_LOKALNE.md` i skill `pomiar-adaptacji-robota`; pierwszy eksperyment E2.
 
 ## Iteracja 90 — nierozstrzygnięte (2026-12-05 09:53 UTC)
 

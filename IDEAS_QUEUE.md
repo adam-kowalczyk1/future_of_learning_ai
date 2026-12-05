@@ -5,6 +5,9 @@ Ostatnia aktualizacja: 2026-12-03 09:35 (cel v4: priorytet nowości). Zakończon
 
 Warunki stałe: (a) bramka nowości PRZED prerejestracją — `ZNANE` / `CZĘŚCIOWO ZNANE` / `NIE ZNALAZŁEM`, szukać też pod nazwą zjawiska ogólnego; `ZNANE` tylko jako kontrola; (b) punkt odniesienia obejmuje najlepszą tanią metodę klasyczną (kompresory dla bpb; n-gram klasowy 59,6% dla gramatyki); (c) każda strona strojona z optimum wewnątrz siatki; (d) ENERGIA ≠ FLOPs; (e) czas zmierzony zegarem na spokojnej maszynie; (f) pierwszy test tani i zabójczy; (g) src/eval/ nietykalne po zapisaniu sumy.
 
+## STAN 2026-12-05 14:04 UTC: pomiary przejęte przez lokalnego agenta
+Raport `reports/Pytania integracja i myślenie.md`: tezy T-1 (przewaga pary = świeżość informacji, szybka część przed opóźnieniem) … T-7, scalone z dwóch niezależnych syntez. Eksperymenty w skillu `pomiar-adaptacji-robota` (`eksperymenty.md`); kolejność E2 → E1a → E1b → E3′ → E4′ → E5′; prompt dla agenta użytkownika: `to_human/PROMPT_POMIARY_LOKALNE.md`; wyniki na gałęzi `pomiary-lokalne`.
+
 ## PRIORYTET OD 2026-12-04 23:44 UTC: robotyka — tezy z przeglądu literatury (PROTOCOL.md v6)
 
 Źródło: `reports/Tani trening robotów mapa i tezy.md` (23 tezy T1–T23 z pełnymi kartami + 16 rezerwowych; notatki z 14 wątków w `research_notes/Tani trening robotów mapa i tezy/`). **Nic z tej listy nie zostało uruchomione; wybór tez do testu należy do użytkownika.** Kolejność proponowana w raporcie:
