@@ -1,0 +1,10 @@
+start r90_P0_s0 Thu Dec  3 19:01:54 UTC 2026
+WYNIK {"name": "r90_P0_s0", "mbytes": 1.009, "steps": 18000, "tokens": 147456000, "final_val_bpb": 1.8789, "profile": {"wall_s": 3782.3, "peak_rss_gib": 0.0, "mps_driver_gib": 0.0, "within_limit": true}}
+start r90_PA_s0 Thu Dec  3 20:05:10 UTC 2026
+WYNIK {"name": "r90_PA_s0", "mbytes": 1.009, "steps": 18000, "tokens": 147456000, "final_val_bpb": 1.7773, "profile": {"wall_s": 3839.8, "peak_rss_gib": 0.0, "mps_driver_gib": 0.0, "within_limit": true}}
+start r90_B_s0 Thu Dec  3 21:09:23 UTC 2026
+start r90_B_s0 Fri Dec  4 06:28:21 UTC 2026
+start r90_P0_s1 Fri Dec  4 12:46:12 UTC 2026
+start r90_P0_s1 Fri Dec  4 22:33:39 UTC 2026
+WYNIK {"name": "r90_P0_s1", "mbytes": 1.009, "steps": 18000, "tokens": 147456000, "final_val_bpb": 1.9012, "profile": {"wall_s": 3727.6, "peak_rss_gib": 0.0, "mps_driver_gib": 0.0, "within_limit": true}}
+start r90_PA_s1 Fri Dec  4 23:36:49 UTC 2026

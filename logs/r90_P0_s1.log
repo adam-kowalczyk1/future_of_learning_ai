@@ -1,0 +1,11 @@
+r90_P0_s1 tablice zliczeń: 4 rzędy, 3.1 s (jeden przebieg po części treningowej)
+r90_P0_s1 step 0 tok 0.0M t 0s val_bpb 2.5689
+r90_P0_s1 step 3000 tok 24.6M t 627s val_bpb 2.0370
+r90_P0_s1 step 6000 tok 49.2M t 1237s val_bpb 1.9920
+r90_P0_s1 step 9000 tok 73.7M t 1833s val_bpb 1.9599
+r90_P0_s1 step 12000 tok 98.3M t 2420s val_bpb 1.9325
+r90_P0_s1 step 15000 tok 122.9M t 3038s val_bpb 1.9120
+r90_P0_s1 step 18000 tok 147.5M t 3614s val_bpb 1.9012
+r90_P0_s1 val bpb wg pozycji w oknie {'all': 1.9012, '0-15': 2.2878, '16-63': 1.8785, '64-127': 1.8215} | magazyn zamrożony None | tylko przeszłość (512 kandydatów) None | próbka treningowa None
+r90_P0_s1 sam pień (bez priorytetu): val_bpb 6.8481
+WYNIK {"name": "r90_P0_s1", "mbytes": 1.009, "steps": 18000, "tokens": 147456000, "final_val_bpb": 1.9012, "profile": {"wall_s": 3727.6, "peak_rss_gib": 0.0, "mps_driver_gib": 0.0, "within_limit": true}}

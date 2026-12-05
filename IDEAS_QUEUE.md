@@ -17,6 +17,7 @@ Warunki stałe: (a) bramka nowości PRZED prerejestracją — `ZNANE` / `CZĘŚC
 
 ## W toku / prerejestrowane (kryteria w `PREREG.md`)
 - **Iteracja 88 [LLM | test skali własnego wyniku] — PRZERWANA, do powtórzenia na serwerze.** Pułapka gotowej podpowiedzi przy 25 M parametrów i 30 000 kroków. Lokalnie ramię P0 doszło do 15 000 kroków i zginęło przy uśpieniu / restarcie laptopa (2026-12-03 ok. 13:20–14:17); PA i B nie zaczęte. Na maszynie z GPU: `DEVICE=cuda bash deploy/prior_order/run.sh` (3 ramiona × 3 seedy), progi z prerejestracji bez zmian. **2026-12-03 19:00 UTC: maszyna docelowa nie ma GPU (4 rdzenie CPU, 4,8 s/krok) — tu niewykonalna; czeka na sprzęt.**
+- **Iteracja 90 — ZAKOŃCZONA, NIEROZSTRZYGNIĘTE:** przy 18 000 kroków (d = 96) różnica P0 − PA = 0,1016 na jednym seedzie, przestaje rosnąć po ok. 6000 kroków; drugi seed niepełny (zamrożenia kontenera).
 - **Iteracja 89 — ZAKOŃCZONA, POTWIERDZONE (kontrola):** wynik 59 odtworzony na CPU x86 / torch 2.15 (P0 − PA = 0,0836 wobec 0,0808).
 
 ## Następne (po bramce nowości)

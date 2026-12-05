@@ -3643,6 +3643,20 @@ Czego to NIE mówi: nic o skali 25 M parametrów (Iteracja 88 nadal bez werdyktu
 
 Następne pytanie: co da się rozstrzygnąć na 4 rdzeniach CPU w biegach ≤ 15 min — IDEAS_QUEUE.md.
 
+### 1y. Iteracja 90 — pułapka podpowiedzi przy 18 000 kroków (d = 96) (2026-12-05 09:53 UTC) — NIEROZSTRZYGNIĘTE
+
+Kryteria: PREREG.md, commit da4c035. Wynik `[VERIFIED: logs/r90_*.json, logs/r90_*.log]`:
+  seed 0: P0 1,8789, PA 1,7773 → P0 − PA = 0,1016 (progi: ≥ 0,12 potwierdzone; < 0,07 odrzucone) — między progami.
+  krzywa różnicy co 3000 kroków (seed 0, punkty pośrednie jednego harmonogramu lr): 0,100 / 0,121 / 0,120 / 0,105 / 0,101 / 0,102.
+  seed 1: P0 1,9012 (pełny bieg); PA przerwane po 3000 krokach (1,9734; P0 w tym punkcie 2,0370); B nie policzone.
+Werdykt: NIEROZSTRZYGNIĘTE — jeden pełny seed z różnicą między progami; prerejestracja nie pozwala na werdykt z jednego seeda bliżej niż 0,03 od progu (tu 0,018 od górnego).
+
+Co widać mimo braku werdyktu `[INFERRED, jeden seed]`: różnica przestaje rosnąć po ok. 6000 kroków i nie zamyka się do 18 000; wcześniejsze sformułowanie „różnica rośnie z długością treningu” (Iteracje 62, 65) obowiązuje więc tylko do ok. 6000 kroków przy d = 96.
+
+Dlaczego niepełne: kontener chmurowy był czterokrotnie zamrażany w trakcie biegów (B dwa razy, P0 seed 1 raz, PA seed 1 raz); bieg trwa ok. 63 min i nie ma punktów kontrolnych. Kolejność pozostałych biegów zmieniłem po prerejestracji (B na koniec) — bez wpływu na kryteria. Odstępstwo od reguły „bieg ponad godzinę musi być wznawialny w trakcie” było zapisane w prerejestracji i okazało się błędem: przed kolejnym długim biegiem dopisać punkt kontrolny do `scripts/lm.py`.
+
+Koszt: t_train ok. 3650 s na bieg (0,20 s/krok, 4 rdzenie); szybkości wnioskowania nie mierzyłem. Nie zastępuje Iteracji 88 (25 M parametrów), która czeka na maszynę z GPU.
+
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
 ### 2.1 LLM od zera: algorytmika i dane — `llm_algorytmika_dane.md`

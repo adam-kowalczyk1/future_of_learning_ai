@@ -1,4 +1,4 @@
-# Podsumowanie dla człowieka — stan na 2026-12-04 23:44 UTC
+# Podsumowanie dla człowieka — stan na 2026-12-05 09:53 UTC
 
 *Uwaga o godzinach: w zapiskach z 3 grudnia od ok. 08:00 godziny w nagłówkach szacowałem zamiast odczytywać z zegara i odjechały do przodu nawet o 3 godziny. Kolejność i treść są poprawne; wiarygodne czasy są w historii commitów.*
 
@@ -11,6 +11,12 @@
 - **Główna myśl z biologii:** szybka stabilizacja siedzi przy „mięśniu” (u nas: w serwie), a wolny ośrodek wysyła rzadkie nastawy z wyprzedzeniem. Pytanie badawcze brzmi więc: co i jak często wysyłać do serwa, a nie: jak zbudować drugą pętlę w komputerze.
 - **Do Twojej decyzji:** które tezy testować. Najtańsze: T21 i częściowo T2 na już zapisanych wynikach; potem T1.
 - **Zastrzeżenia:** większość źródeł czytana we fragmentach lub ze streszczeń; wiele prac z 2026 r. to nierecenzowane preprinty; „nie znalazłem” często opiera się na jednym–dwóch zapytaniach.
+
+## Iteracja 90 — nierozstrzygnięte (2026-12-05 09:53 UTC)
+
+- Pytanie: czy różnica „pułapki gotowej podpowiedzi” dalej rośnie przy 18 000 kroków małego modelu. Na jednym pełnym seedzie wyszło 0,102 bita/bajt — między zapisanymi z góry progami (0,07 i 0,12).
+- Co widać: różnica przestaje rosnąć po ok. 6000 kroków i się nie zamyka (0,100 / 0,121 / 0,120 / 0,105 / 0,101 / 0,102 co 3000 kroków).
+- Drugi seed jest niepełny: kontener był czterokrotnie zamrażany w trakcie godzinnych biegów. W tle nic się już nie liczy.
 
 ## Po przeprowadzce (2026-12-03 19:00 UTC)
 
