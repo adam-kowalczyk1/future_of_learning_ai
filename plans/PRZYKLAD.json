@@ -1,0 +1,20 @@
+{
+  "id": "PRZYKLAD",
+  "teza": ["T27"],
+  "pytanie": "Przykład struktury planu — nie jest prerejestracją.",
+  "ciala": ["ramie-2-czlonowe-moment (src/sim/arm.py)", "so-arm100-serwa-pozycyjne (src/sim/so100.py)"],
+  "zadanie_przed": "dojście do losowych celów w przestrzeni stawów",
+  "zadanie_po": "śledzenie celu przez 3 punkty pośrednie",
+  "odleglosc_zadan": {"definicja": "liczba punktów pośrednich i średnia prędkość celu", "przez_liczbe_prob": false},
+  "zmiany": [{"nazwa": "oslabiony-naped", "przewidziana": true}, {"nazwa": "odwrocony-naped", "przewidziana": false}],
+  "uczniowie": [
+    {"nazwa": "L0", "rola": "bez_mechanizmu", "koszt_z_gory": {"proby": 0, "kroki_symulacji": 0, "godziny_gpu": 0}},
+    {"nazwa": "L2", "rola": "badany", "koszt_z_gory": {"proby": 30, "kroki_symulacji": 0, "godziny_gpu": 0}},
+    {"nazwa": "L4", "rola": "klasyka", "koszt_z_gory": {"proby": 0, "kroki_symulacji": 0, "godziny_gpu": 0}},
+    {"nazwa": "L2-pomieszane-wejscia", "rola": "kontrola_negatywna", "koszt_z_gory": {"proby": 30, "kroki_symulacji": 0, "godziny_gpu": 0}}
+  ],
+  "miara": {"kryterium": "J <= 1.25 x J najlepszego ucznia na zdrowym ciele", "sustain": 3, "budzet_po_zmianie": 50},
+  "ziarna": {"pilot": 2, "glowne": 12},
+  "werdykt": {"potwierdzone": "mediana L2 <= 0.5 x mediana L0 i p < 0.01", "odrzucone": "różnica < 10% albo L0 lepsze"},
+  "przewidywania": [{"tekst": "L2 < L0 na zmianach nieprzewidzianych", "p": 0.55}]
+}
