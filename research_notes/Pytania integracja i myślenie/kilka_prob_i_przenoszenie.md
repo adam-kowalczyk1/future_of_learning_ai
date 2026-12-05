@@ -46,3 +46,74 @@ Oznaczenia głębokości czytania: **[PEŁNY]** = przeczytany pełny tekst (prze
 - Symulowane pchanie z obiektami nieznanymi: ~85% (liczba ucięta w filtrze: „with 85.”, prawdopodobnie 85,8%). Wynik real-robot z Tabeli 2 nieodczytany; z pamięci ~90% MIL vs ~25% dla LSTM/contextual — **[PAMIĘĆ — NIEZWERYFIKOWANE]**.
 - Zmienne zadania = nowe obiekty/cele w tej samej rodzinie ruchu (umieść/pchnij/sięgnij), nie nowe umiejętności.
 
+### S7. Sala & Gobet 2017 — "Does Far Transfer Exist? Negative Evidence From Chess, Music, and Working Memory Training"
+- Current Directions in Psychological Science 26(6); PMC5724589. URL: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5724589/fullTextXML (Europe PMC) — **[PEŁNY]**.
+- Trzy metaanalizy interwencji (szachy, muzyka, trening pamięci roboczej, WM) u dzieci/dorosłych na miarach odległych (poznawczych, szkolnych). Efekty „small to moderate”, ale **odwrotnie proporcjonalne do jakości planu badania**:
+  - muzyka: d = 0,25 SD (95% CI 0,17–0,34; k = 64) vs kontrola pasywna, ale **d = 0,03 SD (CI −0,07–0,12; k = 54) vs kontrola aktywna**;
+  - trening WM: 0,18 SD (k = 34) vs pasywna; **0,05 SD (CI −0,05–0,15; k = 40) vs aktywna**;
+  - szachy: tylko jedno badanie z aktywną kontrolą, efekt 0,10 SD.
+- Wniosek autorów: „far transfer of learning rarely occurs”. Teoretyczna podstawa: Thorndike & Woodworth 1901 (common/identical elements — przeniesienie jest funkcją wspólnych elementów) + chunking/template theory (ekspertyza szachowa = dziesiątki tysięcy wzorców specyficznych dla domeny).
+- Ograniczenia: dotyczy treningów „poznawczych”, nie umiejętności ruchowych; miary dalekie to IQ/osiągnięcia szkolne.
+
+### S8. Sala, Aksayli, Tatlidil, Tatsumi, Gondo, Gobet 2019 — "Near and Far Transfer in Cognitive Training: A Second-Order Meta-Analysis"
+- Collabra: Psychology 5(1), doi:10.1525/collabra.203. URL: https://www.collabra.org/articles/10.1525/collabra.203 — **[SNIPPET]** (wynik wyszukiwarki streszczający abstrakt).
+- Model 1 (k = 99): trening WM → **near transfer (pamięć) istnieje**, wielkość moderowana typem populacji. Modele 2 (k = 119) i 3 (k = 233, + gry wideo, muzyka, szachy, exergames): far transfer mały lub brak; **po kontroli placebo i publication bias ogólny efekt i prawdziwa wariancja = 0**. Autorzy nazywają brak generalizacji „inwariantem ludzkiego poznania”.
+- Spór: zwolennicy treningu (np. Jaeggi i in. 2008 — WM → Raven) i późniejsze metaanalizy gier wideo akcji (Bediou i in.) — patrz sekcja sporów; tu nie czytane.
+
+### S9. Braun, Aertsen, Wolpert, Mehring 2009 — "Motor task variation induces structural learning"
+- Current Biology 19(4); PMC2669412. URL: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2669412/fullTextXML — **[PEŁNY]**.
+- Dwie hipotezy szybkiego uczenia nowego zadania: (a) bliskość parametrów starego i nowego rozwiązania; (b) **structural learning** — układ ruchowy uczy się niskowymiarowej struktury (kowariancji parametrów sterowania) i potem przeszukuje tylko tę podprzestrzeń.
+- Protokół: 800 prób sięgania z **losowo zmienianą rotacją wzrokowo-ruchową** (kąt z U(−90°, +90°), zmiana co 8 prób) vs kontrola bez transformacji (oraz grupa „random linear” — losowe transformacje liniowe innej struktury). Potem stała rotacja +60°: grupa random rotation uczy się szybciej (przewaga w pierwszych ~10 próbach); przewaga nie wynika z bliskości ostatnio widzianych kątów (r² < 0,07 i < 0,001; średni poprzedni kąt −12°, czyli na niekorzyść).
+- Następnie −60° (przeciwna rotacja): kontrola i random linear mają typową interferencję anterogradową; grupa random rotation — **istotnie mniejsza interferencja** (p < 0,01; dla błędu skumulowanego p < 0,001).
+- Znaczenie: ludzki odpowiednik „oddzielenia wiedzy ogólnej (struktura) od parametru zadania” — T28. Przeniesienie jest specyficzne dla struktury (random linear nie pomagał na rotację).
+- Ograniczenia: proste sięganie w płaszczyźnie, małe grupy (dokładne N nieodczytane), zadanie testowe leży *na* wyuczonej strukturze — nie testuje dalekiego przeniesienia.
+
+### S10. Czyż 2021 — "Variability of Practice, Information Processing, and Decision Making — How Much Do We Know?"
+- Frontiers in Psychology 12:639131; PMC7933225. URL: https://www.frontiersin.org/articles/10.3389/fpsyg.2021.639131 — **[PEŁNY]** (przegląd, nie metaanaliza).
+- Hipoteza zmienności ćwiczeń (Schmidt 1975, schema theory) „testowana w wielu badaniach, ale **nie potwierdzona jednoznacznie**” (Van Rossum 1987, 1990). Największa niespójność: wiek — u dzieci zmienność częściej pomaga, u dorosłych wyniki „co najmniej niejednoznaczne, czasem sprzeczne” (Shapiro & Schmidt 1982). Interpretacja: zmienność pomaga przy *tworzeniu* schematu, mniej przy dopasowaniu parametrów do istniejącego programu.
+- Metaanaliza contextual interference (Brady 2004): w badaniach stosowanych efekt mały, **Cohen's d = 0,19**.
+- Ograniczenia: przegląd narracyjny; liczby metaanaliz pośrednie.
+
+### S11. Allen, Smith, Tenenbaum 2020 — "Rapid trial-and-error learning with simulation supports flexible tool use and physical reasoning"
+- PNAS 117(47); arXiv:1907.09620. URL: https://arxiv.org/abs/1907.09620 — **[PEŁNY]** (wersja arXiv).
+- Gra Virtual Tools (2D fizyka, umieść jedno z 3 narzędzi, by doprowadzić piłkę do celu). Ludzie: średnio **4,5 próby na poziom (sd 2,5; zakres średnich 1,5–9,4)**, średni odsetek rozwiązań 81% (sd 19%; od 31% do 100%). „Zazwyczaj nie rozwiązują w pierwszej próbie, ale też nie potrzebują więcej niż 5–10 prób.”
+- Model SSUP (Sample, Simulate, Update): priorytety akcji zorientowane na obiekty + wewnętrzny symulator fizyki + aktualizacja po każdej próbie — odtwarza krzywe ludzi na 20–30 poziomach.
+- Znaczenie dla T28: „próby jako pytania” + model świata → kilka prób na nowe zadanie; ale *koszt z góry* to cała życiowa wiedza o fizyce (nieliczona), a model dostaje gotowy symulator.
+- Ograniczenia: 2D, brak sterowania ciałem; porównanie z deep RL w filtrze nieodczytane.
+
+### S12. Yu et al. 2019 — "Meta-World: A Benchmark and Evaluation for Multi-Task and Meta Reinforcement Learning"
+- CoRL 2019; arXiv:1910.10897. URL: https://arxiv.org/abs/1910.10897 — **[PEŁNY]**.
+- Protokoły: ML1 (zmiana celu/pozycji w obrębie jednego zadania — „bliskie”), ML10/ML45 (5 zadań testowych *nowych*, trening na 10/45 zadaniach „celowo wybranych o podobnej strukturze”).
+- Tabela 1 (średni maks. sukces, 10 ziaren): ML10 meta-train/meta-test — MAML 44,4%/31,6%; RL² 86,9%/35,8%; PEARL 23,2%/13%. ML45 — MAML 40,7%/**39,9%**; RL² 70%/33,3%; PEARL 14,5%/22%. MT10: multi-task SAC 68,3%; MT50: 38,5%.
+- Autorzy: nawet meta-trening ma „considerable room for improvement” — optymalizacja w meta-uczeniu jest trudniejsza. RL² ma wyraźną lukę train→test (86,9→35,8) = meta-overfitting.
+- Koszt z góry: dziesiątki milionów kroków na metodę (dokładne liczby w dodatku, nieodczytane) — **[luka]**.
+
+### S13. Rakelly et al. 2019 — PEARL: "Efficient Off-Policy Meta-Reinforcement Learning via Probabilistic Context Variables"
+- ICML 2019; arXiv:1903.08254. URL: https://arxiv.org/abs/1903.08254 — **[PEŁNY]** (filtrowany; główne liczby z abstraktu).
+- Oddziela wnioskowanie o zadaniu (zmienna ukryta z) od sterowania; „20–100× lepsza sample efficiency” meta-treningu niż wcześniejsze metody. Zwykłe RL: „miliony interakcji na zadanie”.
+- Niespójność: ten sam PEARL w Meta-World ML10 osiąga tylko 13% na zadaniach testowych (S12) — świetny na wąskich rozkładach (zmiana prędkości/kierunku biegu), słaby przy nowych zadaniach.
+
+### S14. Lee, Goldt, Saxe 2021 — "Continual Learning in the Teacher-Student Setup: Impact of Task Similarity"
+- ICML 2021; arXiv:2107.04384. URL: https://arxiv.org/abs/2107.04384 — **[PEŁNY]** (filtrowany).
+- Analitycznie (sieci dwuwarstwowe, nauczyciel–uczeń): przy zadaniach zależnych od podobnych cech **pośrednie podobieństwo zadań daje największe zapominanie** (potwierdza empirię Ramasesh i in. 2020 na CIFAR). Rozdzielają podobieństwo „cech” (wejście→ukryta) i „odczytu” (ukryta→wyjście): wpływ na transfer i zapominanie jest złożony, czasem niesymetryczny.
+- Znaczenie dla T28: krzywa „koszt vs odległość zadania” nie musi być monotoniczna; w sieciach współdzielonych pośrednia odległość może kosztować najwięcej (interferencja) — przewidywanie do jawnego zapisania.
+
+### S15. Vosylius & Johns 2024/2025 — "Instant Policy: In-Context Imitation Learning via Graph Diffusion"
+- ICLR 2025; arXiv:2411.12633. URL: https://arxiv.org/abs/2411.12633 — **[PEŁNY]** (filtrowany).
+- Nowe zadanie z **1–2 demonstracji bez douczania** (in-context). Koszt z góry: trening na „praktycznie nieskończonej” puli *pseudo-demonstracji* (proceduralne trajektorie w symulacji, spójne semantycznie w obrębie zadania) — nie ludzkie demonstracje. Kontekst: zwykłe BC „hundreds or thousands of demonstrations per task”.
+- Ograniczenia (autorzy): wymaga posegmentowanych chmur punktów; brak koloru/semantyki; krótkie zadania (Markov); wrażliwość na jakość i próbkowanie demonstracji; brak omijania kolizji; za mała precyzja dla ciasnych tolerancji i bogatych kontaktów.
+- Znaczenie: reprezentacja grafowa *względna* (punkty obiektu względem chwytaka) jest tu wbudowanym uprzedzeniem — wspiera T30.
+
+### S16. Lin et al. 2024 — "Data Scaling Laws in Imitation Learning for Robotic Manipulation"
+- ICLR 2025; arXiv:2410.18647. URL: https://arxiv.org/abs/2410.18647 — **[PEŁNY]** (filtrowany).
+- >40 000 demonstracji (UMI) i >15 000 przebiegów na prawdziwym robocie; Diffusion Policy. Generalizacja na nowe obiekty/otoczenia rośnie **mniej więcej potęgowo z liczbą *różnych* otoczeń i obiektów**; liczba demonstracji na otoczenie powyżej progu prawie nic nie daje („Diversity is all you need”).
+- Przepis: 32 otoczenia × 1 obiekt × 50 demonstracji (≈1600 demo) → ~90% sukcesu w nowym otoczeniu z nowym obiektem; dla dwóch nowych zadań: 4 osoby, jedno popołudnie → ~90% w 8 nowych otoczeniach/obiektach.
+- Ograniczenie kluczowe: autorzy **wprost nie badają przeniesienia między zadaniami** („would require … thousands of tasks”). To przeniesienie *w obrębie zadania* (bliskie/średnie).
+- Znaczenie dla T29/T15: zmienność w obrębie czynności, nie liczba powtórzeń, decyduje o przeniesieniu (zgodne z schema theory u ludzi, S10, i structural learning, S9).
+
+### S17. Simeonov, Du et al. 2022 — "Neural Descriptor Fields: SE(3)-Equivariant Object Representations for Manipulation"
+- ICRA 2022; arXiv:2112.05124. URL: https://arxiv.org/abs/2112.05124 — **[PEŁNY]** (filtrowany).
+- Reprezentacja SE(3)-ekwiwariantna (gwarantowana niezmienniczość względem przesunięć i obrotów 3D) — **~5–10 demonstracji** wystarcza do pick-and-place nowych egzemplarzy kategorii w dowolnych pozach 6-DoF; >85% sukcesu na 3 zadaniach przy 10 demo, także na realnym robocie.
+- Koszt z góry: samonadzorowany autoenkoder 3D trenowany na kształtach z kategorii (liczba kształtów nieodczytana — **[luka]**). Niezmienniczość obrotu jest „za darmo” (architektura), ale niezmienniczość *kształtu* tylko w obrębie kategorii.
+- Znaczenie dla T30: najmocniejszy znaleziony dowód, że zapis względny/ekwiwariantny daje przeniesienie na nowe pozy bez dodatkowych prób.
+

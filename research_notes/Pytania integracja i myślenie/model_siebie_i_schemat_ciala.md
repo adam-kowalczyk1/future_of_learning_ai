@@ -69,3 +69,80 @@ Notatka robocza do kart tez T27 (najpierw swobodne poznanie ciała bez zadania �
 
 **M11. Kaushik R., Anne T., Mouret J.-B., „Fast Online Adaptation in Robotics through Meta-Learning Embeddings of Simulated Priors” (FAMLE), IROS 2020, arXiv 2003.04663.** URL: https://arxiv.org/abs/2003.04663 **[A]**
 - Wynik negatywny dla meta-uczenia jednego punktu startowego: gdy sytuacje treningowe (od awarii silnika po kamienisty teren) mają bardzo różną dynamikę, **pojedyncza inicjalizacja MAML nadal wymaga dużo obserwacji** z prawdziwego systemu; FAMLE meta-uczy kilku punktów startowych + osadzeń i wybiera właściwy — „nowe uszkodzenia w istotnie mniej krokach” niż MBRL, MBRL+MAML i PPO (symulacja i prawdziwe roboty; liczb w abstrakcie brak).
+
+### Neuronauka i psychologia schematu ciała
+
+**N1. Iriki A., Tanaka M., Iwamura Y., „Coding of modified body schema during tool use by macaque postcentral neurones”, 1996, NeuroReport 7(14):2325–2330, DOI 10.1097/00001756-199610020-00010.** URL: https://doi.org/10.1097/00001756-199610020-00010 **[A]** (cytowań w Europe PMC: 673)
+- Makaki uczone przyciągać odległe przedmioty grabkami; w tylnej części zakrętu zaśrodkowego „duża liczba” neuronów dwumodalnych (dotyk ręki + wzrok); **podczas używania narzędzia** ich wzrokowe pola recepcyjne rozszerzały się na całą długość grabek lub na poszerzoną dostępną przestrzeń. Autorzy ostrożnie: „mogą reprezentować” neuronalny korelat zmodyfikowanego schematu ręki. W abstrakcie brak liczby neuronów, liczby zwierząt i czasu narastania/zanikania efektu (wg wtórnych opisów [P]: rozszerzenie po kilku minutach aktywnego używania, zanik po ok. 3 min biernego trzymania — NIEZWERYFIKOWANE). Ważne: małpy trenowano tygodniami, zanim w ogóle używały grabek [P].
+
+**N2. Holmes N. P., „Does tool use extend peripersonal space? A review and re-analysis”, 2012, Experimental Brain Research 218:273–282, DOI 10.1007/s00221-012-3042-7.** URL: https://doi.org/10.1007/s00221-012-3042-7 **[A]**
+- Ponowna analiza 6 opublikowanych + 1 nieopublikowanego eksperymentu z crossmodal congruency task: potwierdza, że używanie narzędzia **nie przedłuża dosłownie** przestrzeni okołociała (raczej przesuwa uwagę na koniec narzędzia); efekty małe, moc statystyczna niska; autor kwestionuje, czy to zadanie w ogóle nadaje się do testu hipotezy.
+
+**N3. Cardinali L., Frassinetti F., Brozzoli C., Urquizar C., Roy A. C., Farnè A., „Tool-use induces morphological updating of the body schema”, 2009, Current Biology 19(12):R478–R479, DOI 10.1016/j.cub.2009.05.009.** **[tytuł i metadane z Europe PMC; treść P]**
+- Z pamięci (NIEZWERYFIKOWANE): po ok. kilkunastu minutach używania mechanicznego chwytaka ok. 40 cm kinematyka późniejszego chwytania gołą ręką zmienia się tak, jakby ramię było dłuższe (dłuższy czas i niższe szczyty prędkości transportu), a odległości między dotknięciami na ramieniu oceniane są jako większe. To jest pomiar „schematu ciała” przez skutek w kinematyce, a nie przez raport — bliższy temu, co robot może zmierzyć.
+
+**N4. Blakemore S.-J., Wolpert D. M., Frith C. D., „Central cancellation of self-produced tickle sensation”, 1998, Nature Neuroscience 1:635–640, DOI 10.1038/2870.** **[A]**
+- Bodziec dotykowy wytworzony samemu jest odczuwany jako mniej łaskoczący; fMRI: więcej aktywności w korze somatosensorycznej przy bodźcu zewnętrznym; móżdżek mniej aktywny, gdy ruch wytwarza przewidywalny dotyk → interpretacja: móżdżek przewiduje sensoryczne skutki ruchu i ten sygnał wygasza odpowiedź na bodziec własny (model porównawczy / forward model + efference copy).
+
+**N5. Zaadnoordijk L., Besold T. R., Hunnius S., „A match does not make a sense: on the sufficiency of the comparator model for explaining the sense of agency”, 2019, Neuroscience of Consciousness niz006, PMC6511607.** URL: https://doi.org/10.1093/nc/niz006 **[A]**
+- Teza: samo **dopasowanie** przewidywania i obserwacji (jak testuje się je w praktyce eksperymentalnej) daje tylko kategoryzację „równe / nierówne”, nie reprezentację „to ja byłem przyczyną”; przenoszenie modelu porównawczego z dorosłych na niemowlęta i roboty ma „unieważniający błąd teoretyczny”. Bezpośrednio dotyczy robotów, które „wykrywają siebie” po zgodności przewidywania.
+
+**N6. Zaadnoordijk L., Otworowska M., Kwisthout J., Hunnius S., „Can infants' sense of agency be found in their behavior? Insights from babybot simulations of the mobile-paradigm”, 2018, Cognition 181:58–64, DOI 10.1016/j.cognition.2018.07.006.** **[A]**
+- Paradygmat mobilu (wstążka od kończyny niemowlęcia porusza zawieszką; Rovee-Collier i in., >50 lat): wzrost częstości ruchu „nagradzanej” kończyny interpretowano jako poczucie sprawstwa. Symulowany „babybot” **bez żadnej reprezentacji przyczyna–skutek** odtwarza ten wzrost częstości specyficzny dla kończyny → samo zachowanie nie dowodzi modelu siebie. Wynik negatywny metodologiczny ważny dla każdej robotycznej „samorozpoznawalności przez kontyngencję”.
+
+**N7. Zaadnoordijk L., Meyer M., Zaharieva M., Kemalasari F., van Pelt S., Hunnius S., „From movement to action: An EEG study into the emerging sense of agency in early infancy”, 2020, Developmental Cognitive Neuroscience 42:100760, PMC7013163.** **[A]**
+- Niemowlęta 3–4,5 mies. eksplorują zależność ruch → efekt audiowizualny, potem zależność się urywa; tylko **część** grupy wykazała mismatch negativity w EEG i to ta podgrupa miała silniejszy, specyficzny dla kończyny „extinction burst” — czyli przewidywanie skutku własnego ruchu (model przyczynowy) jest wykrywalne, ale nie u wszystkich niemowląt w tym wieku.
+
+**N8. Sen U., Gredebäck G., „Making the World Behave: A New Embodied Account on Mobile Paradigm”, 2021, Frontiers in Systems Neuroscience 15:643526, PMC7956955.** **[A]**
+- Przegląd: niemowlęta <6 mies. pamiętają środowisko uczenia tygodniami, gdy okresowo przypomniane; integrują informację rozłożoną w czasie tylko w oknie kilku dni (szerokość okna zależy od wieku); krytyka: literatura zaniedbywała ucieleśnienie (ruch traktowano jak zastępnik odpowiedzi werbalnej).
+
+**N9. Lush P., Botan V., Scott R. B., Seth A. K., Ward J., Dienes Z., „Trait phenomenological control predicts experience of mirror synaesthesia and the rubber hand illusion”, 2020, Nature Communications 11:4853, PMC7519080.** **[A]**
+- Próby 156, 404 i 353 osób: istotne związki między hipnotyzowalnością (SWASH) a miarami złudzenia gumowej ręki (RHI) i synestezji lustrzanej, porównywalne do związków z pojedynczymi pozycjami skali hipnozy; wniosek: kontrola fenomenologii pod oczekiwania z wymagań zadania może tłumaczyć zmiany doświadczenia w eksperymentach.
+
+**N10. Slater M., Ehrsson H. H., „Multisensory Integration Dominates Hypnotisability and Expectations in the Rubber Hand Illusion”, 2022, Frontiers in Human Neuroscience 16:834492, PMC9244625.** **[A]**
+- Re-analiza danych N9 (353 os.): na **każdym** poziomie SWASH stymulacja synchroniczna daje silniejsze złudzenie i większy dryf proprioceptywny niż asynchroniczna; hipnotyzowalność „umiarkowanie” podnosi raporty, ale różnica synchr.–asynchr. jest zawsze obecna.
+
+**N11. Lush P., Dienes Z., „Mesmer’s error: Beliefs reverse the rubber hand illusion (a Registered Report)”, 2026, preprint PsyArXiv DOI 10.31234/osf.io/harqd_v9.** **[A]**
+- 25 osób z najwyższych 15% kontroli fenomenologicznej; klasyczny efekt (synchr. > asynchr.) zreplikowany; po sugestii wyobrażeniowej odwracającej efekt — **odwrócone** zarówno raporty własności ręki, jak i **dryf proprioceptywny** (miara uchodząca za „obiektywną”); autorzy: synchronia wielozmysłowa nie jest konieczna do klasycznych efektów, „falsyfikuje” teorię integracji wielozmysłowej. Ograniczenie: tylko osoby wysoce sugestywne (top 15%), N = 25, preprint — nie mówi, co dzieje się u typowej osoby.
+
+**N12. Schone H. R., Maimon-Mor R. O., Kollamkulam M., Szymanska M. A., Gerrand C., Woollard A., …, Makin T. R. (i in.), „Stable cortical body maps before and after arm amputation”, 2025, Nature Neuroscience, DOI 10.1038/s41593-025-02037-7, PMC12477700 (preprint bioRxiv 2023).** **[A]** (cytowań: 40)
+- Podłużne fMRI **3 dorosłych** przed i do 5 lat po amputacji ręki: reprezentacje ręki (ruch fantomowy po amputacji) i ust w pierwotnej korze czuciowo-ruchowej **stabilne**; „amputacja nie wywołuje reorganizacji korowej na dużą skalę”; preprint pisał wprost, że to „obala dekady badań zwierzęcych i ludzkich”. Ograniczenie: N = 3.
+- Dla T27: mapa ciała w korze NIE jest szybko przebudowywana po utracie kończyny — mózg trzyma stary model (fantom), a adaptacja zachowania dzieje się gdzie indziej/inaczej. Analogia: robot może zachować model nieuszkodzonego ciała i uczyć się poprawki (jak M2 T-Resilience, M6 RTE), zamiast przebudowywać model.
+
+**N13. Kohda M., Hotta T., Takeyama T., Awata S., Tanaka H., Asai J., Jordan A. L., „If a fish can pass the mark test, what are the implications for consciousness and self-awareness testing in animals?”, 2019, PLoS Biology 17(2):e3000021, PMC6366756.** **[A]**
+- Wargacz czyściciel (Labroides dimidiatus) przechodzi fazy testu lustra: reakcje społeczne, powtarzane nietypowe zachowania przed lustrem (testowanie kontyngencji), obserwacja odbicia; z kolorowym znakiem próbuje go zetrzeć, ocierając ciało w obecności lustra. Spór: albo ryba ma samorozpoznanie, albo test lustra nie mierzy samoświadomości. Dla robotyki: „przejście testu lustra” może wynikać z wykrycia kontyngencji ruch–obraz bez bogatego modelu siebie (por. N6).
+
+### Robotyczne wdrożenia schematu ciała, samorozpoznania i złudzeń
+
+**R1. Hinz N.-A., Lanillos P., Mueller H., Cheng G., „Drifting perceptual patterns suggest prediction errors fusion rather than hypothesis selection: replicating the rubber-hand illusion on a robot”, ICDL-EpiRob 2018, arXiv 1806.06809.** URL: https://arxiv.org/abs/1806.06809 **[A]**
+- Ramię robota z percepcją predictive processing; porównanie dryfu estymacji końcówki robota z dryfem ręki u ludzi w RHI: „podobne wzorce dryfu”; interpretacja: dryf to fuzja błędów predykcji, nie wybór hipotezy. Liczby uczestników/odległości tylko w pełnym tekście (nie czytałem).
+- Uwaga krytyczna (moja): odtworzenie „dryfu” przez model, który z konstrukcji uśrednia źródła, nie rozstrzyga sporu N9–N11 — model robota nie ma sugestii ani oczekiwań, więc pokazuje tylko, że fuzja WYSTARCZA, nie że jest przyczyną u ludzi.
+
+**R2. Lanillos P., Cheng G., „Adaptive robot body learning and estimation through predictive coding”, IROS 2018, arXiv 1805.03104.** URL: https://arxiv.org/abs/1805.03104 **[A]**
+- Body learning = model forward (sensory | zmienne ciała) przez regresję GP; estymacja ciała = minimalizacja energii swobodnej z błędów predykcji wzroku, dotyku i propriocepcji; test na prawdziwym ramieniu wielosensorowym; system „dostosowuje się do najbardziej prawdopodobnego rozwiązania” przy silnych zaburzeniach. Brak liczb w abstrakcie.
+
+**R3. Lanillos P., Pages J., Cheng G., „Robot self/other distinction: active inference meets neural networks learning in a mirror”, ECAI 2020, arXiv 2004.05473.** URL: https://arxiv.org/abs/2004.05473 **[A]**
+- Humanoid (niezależny od wyglądu — „non-appearance”) rozpoznaje siebie w lustrze pytając „czy to ja generuję te wrażenia?”: sieci uczą relacji akcja → efekt wzrokowy i czuciowy; błąd predykcji akumuluje dowód „to moje ciało”; działa w różnych perspektywach, odróżnia robota od innego robota i od człowieka. To jest robotyczna wersja kontyngencji Watsona (i podlega krytyce N5/N6: zgodność predykcji ≠ model sprawstwa).
+
+### Eksploracja bez zadania, modele świata i niepewność
+
+**E1. Laskin M., Yarats D., Liu H., Lee K., Zhan A., Lu K., Cang C., Pinto L., Abbeel P., „URLB: Unsupervised Reinforcement Learning Benchmark”, NeurIPS 2021 Datasets & Benchmarks, arXiv 2110.15191.** URL: https://arxiv.org/abs/2110.15191 **[PT]**
+- Protokół: pre-training bez nagrody (checkpointy 100k, 500k, 1M, 2M kroków) → fine-tuning **100k kroków** z nagrodą; 12 zadań w 3 domenach (Walker, Quadruped, Jaco Arm 6 DOF); 8 metod (knowledge-based: ICM, Disagreement, RND; data-based: APT, ProtoRL; competence-based: DIAYN, SMM, APS).
+- Wyniki: „baseline’y robią postęp, ale **nie rozwiązują** URLB”; z pikseli większość metod traci **20–50%** względem stanów (najbardziej Quadruped i Jaco); metody competence-based (odkrywanie umiejętności, np. DIAYN) **gorsze** od knowledge-/data-based; **„dłuższy pre-training nie zawsze pomaga”** — w kilku przypadkach wynik po fine-tuningu spada z długością eksploracji.
+- Dla T27/T28: to bezpośredni wynik negatywny do prostej wersji „więcej swobodnej eksploracji → szybsze zadania”.
+
+**E2. Rajeswar S., Mazzaglia P., Verbelen T., Piché A., Dhoedt B., Courville A., Lacoste A., „Mastering the Unsupervised Reinforcement Learning Benchmark from Pixels”, ICML 2023 (oral), arXiv 2209.12016.** URL: https://arxiv.org/abs/2209.12016 **[A]**
+- Model-based pre-training bez nagrody (model świata typu Dreamer) + fine-tuning świadomy zadania + planer hybrydowy Dyna-MPC: **93,59%** znormalizowanego wyniku na URLB, „z ogromną przewagą” nad baseline’ami; odporność na zaburzenia w Real-World RL benchmark (symulacja).
+- Wniosek dla T28: przewaga pojawia się, gdy wiedza bez zadania jest przechowywana jako **model** (dynamiki), a nie jako polityka — zgodne z rozdzieleniem „wiedza ogólna / część zadaniowa”.
+
+**E3. Sekar R., Rybkin O., Daniilidis K., Abbeel P., Hafner D., Pathak D., „Planning to Explore via Self-Supervised World Models” (Plan2Explore), ICML 2020, arXiv 2005.05960.** URL: https://arxiv.org/abs/2005.05960 **[A]**
+- Eksploracja planowana pod **oczekiwaną przyszłą** nowość (niezgodność zespołu modeli), nie retrospektywną; potem adaptacja do wielu zadań nieznanych w czasie eksploracji „zero- lub few-shot”; z obrazów (DM Control) — „prawie dorównuje wyroczni z dostępem do nagród”. Tylko symulacja.
+
+**E4. Shyam P., Jaśkowski W., Gomez F., „Model-Based Active Exploration” (MAX), ICML 2019, arXiv 1810.12162.** URL: https://arxiv.org/abs/1810.12162 **[A]**
+- Zespół modeli forward; nowość = niezgodność przyszłości przewidywanych przez członków zespołu (ujęcie bayesowskie); w środowiskach dyskretnych „co najmniej rząd wielkości” wydajniej niż silne baseline’y; w ciągłych buduje **modele niezależne od zadania** do dowolnego zadania później. To współczesny odpowiednik wyboru akcji z M1 (niezgodność konkurujących modeli siebie).
+
+**E5. Chua K., Calandra R., McAllister R., Levine S., „Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models” (PETS), NeurIPS 2018, arXiv 1805.12114.** URL: https://arxiv.org/abs/1805.12114 **[A]**
+- Probabilistyczne zespoły (aleatoryczna + epistemiczna niepewność) + trajectory sampling; asymptotycznie jak model-free przy **8× mniej próbek niż SAC i 125× mniej niż PPO** (half-cheetah). Niepewność epistemiczna jako sygnał „tu model siebie nie wie” — podstawa do wyboru ruchów-pytań.
+
+**E6. Wu P., Escontrela A., Hafner D., Goldberg K., Abbeel P., „DayDreamer: World Models for Physical Robot Learning”, CoRL 2022, arXiv 2206.14176.** URL: https://arxiv.org/abs/2206.14176 **[A]**
+- Dreamer bezpośrednio na 4 prawdziwych robotach, bez symulatora: czworonóg uczy się przewrócić z pleców, wstać i iść **od zera w 1 h** bez resetów; po pchnięciach **adaptuje się w ok. 10 min**. Model świata uczony razem z zadaniem (nie bez zadania), ale pokazuje skalę czasu dla adaptacji modelu na prawdziwym sprzęcie.
