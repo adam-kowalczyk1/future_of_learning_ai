@@ -1,0 +1,9 @@
+{
+ "PD_za": 0.03,
+ "PARA_za": 0.001,
+ "PD_przed": 0.003,
+ "PARA_przed": 0.001,
+ "MALY_przed": 0.01,
+ "NN": 0.003,
+ "JEDEN": 0.003
+}

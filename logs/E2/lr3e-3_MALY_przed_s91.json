@@ -1,0 +1,10 @@
+{
+ "learner": "MALY_przed",
+ "seed": 91,
+ "steps": 600,
+ "lr": 0.003,
+ "params": 1602,
+ "train_s": 147.7,
+ "val_in": 0.08182,
+ "total_s": 150.1
+}

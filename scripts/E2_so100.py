@@ -6,7 +6,9 @@ Ta sama postać regulatora: u = K_P (q* − q) − K_D q̇ + g(q*) (g: grawitacj
              (zanim dotrze pierwsza nastawa: moment 0, jak w PD_za).
   SERWO    — So100 (serwo pozycyjne z modelu menagerie, pętla w serwie przed opóźnieniem), komenda = cel (u = 0).
 PD_przed i PD_za strojone OSOBNO siatką domkniętą przy d = 5 na zadaniach strojenia (ziarno 555); ocena zerowego strzału
-dla d ∈ DELAYS na zadaniach z ziarna 9999 i szumie czujników z ziarna 4242. Wynik: logs/E2/so100.json
+dla d ∈ DELAYS. Pilot: zadania z ziarna 9999, szum z ziarna 4242 → logs/E2/so100.json. Bieg główny (`main`, po
+prerejestracji): te same wzmocnienia, 12 nowych zestawów (zadania z ziarna 20000 + s, szum z ziarna 30000 + s)
+→ logs/E2/so100_main.json; pary po zestawie.
 """
 import json
 import sys
@@ -34,10 +36,10 @@ def ctrl_pd(kp, kd, g, wait=0):
     return c
 
 
-def J(side, kp, kd, d, q0, qt, g):
-    gen = torch.Generator().manual_seed(4242)
+def J(side, kp, kd, d, q0, qt, g, noise_seed=4242):
+    gen = torch.Generator().manual_seed(noise_seed)
     if side == "SERWO":
-        return So100(So100Params(delay=d)).rollout(lambda q, dq, t, b: torch.zeros_like(q), q0, qt, gen)[0].mean().item()
+        return So100(So100Params(delay=d)).rollout(lambda q, dq, t, b: torch.zeros_like(q), q0, qt, gen, hist=1)[0].mean().item()
     if side == "PD_za":
         return So100Torque(So100Params(delay=d)).rollout(ctrl_pd(kp, kd, g), q0, qt, gen)[0].mean().item()
     return So100Torque(So100Params(delay=0)).rollout(ctrl_pd(kp, kd, g, wait=d), q0, qt, gen)[0].mean().item()
@@ -66,6 +68,18 @@ def tune(side, q0, qt, g, d=5, max_ext=4):
     return best, cost(*best), edge, {f"{k[0]},{k[1]}": round(v, 5) for k, v in cache.items()}
 
 
+def main_run():
+    t0, pilot = time.perf_counter(), json.load(open(ROOT / "logs" / "E2" / "so100.json"))
+    base, out = So100Torque(), {"strojenie": {k: {x: v[x] for x in ("kp", "kd")} for k, v in pilot["strojenie"].items()}, "J": {}}
+    for s in range(12):
+        q0, qt = base.tasks(30, torch.Generator().manual_seed(20000 + s))
+        g = base.gravity_ff(qt)
+        out["J"][s] = {side: {str(d): round(J(side, out["strojenie"].get(side, {"kp": 0})["kp"], out["strojenie"].get(side, {"kd": 0})["kd"], d, q0, qt, g, 30000 + s), 5)
+                              for d in DELAYS} for side in ("PD_przed", "PD_za", "SERWO")}
+        print(s, {k: (v["5"], v["9"]) for k, v in out["J"][s].items()}, f"{time.perf_counter() - t0:.0f}s", flush=True)
+    json.dump(out, open(ROOT / "logs" / "E2" / "so100_main.json", "w"), indent=1)
+
+
 def main():
     t0 = time.perf_counter()
     base = So100Torque()
@@ -87,4 +101,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main_run() if sys.argv[1:] == ["main"] else main()

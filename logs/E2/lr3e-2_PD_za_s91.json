@@ -1,0 +1,10 @@
+{
+ "learner": "PD_za",
+ "seed": 91,
+ "steps": 600,
+ "lr": 0.03,
+ "params": 6530,
+ "train_s": 146.8,
+ "val_in": 0.08303,
+ "total_s": 150.3
+}

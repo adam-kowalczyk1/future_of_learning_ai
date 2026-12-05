@@ -3,7 +3,7 @@
 Uczeń = planista (MLP, liczy na obserwacji z chwili t) + prawo sterowania. `side` mówi, gdzie liczone jest prawo:
   'za'    — na tej samej obserwacji co planista; gotowy moment czeka `delay` kroków (jak src/sim/arm.py, biegi 83–86),
   'przed' — przez opóźnienie idzie wiadomość planisty (z nastawą); prawo liczy co krok na ŚWIEŻEJ obserwacji przy napędzie.
-Rodzaje: 'tau' sama sieć; 'pd' sieć + PD o stałych K_P = 4,0, K_D = 0,2; 'imp' planista wysyła q_ref, K_P, K_D i moment
+Rodzaje: 'fast' mała sieć przy napędzie (świeży stan, przez kanał idzie tylko cel — bez planisty); 'tau' sama sieć; 'pd' sieć + PD o stałych K_P = 4,0, K_D = 0,2; 'imp' planista wysyła q_ref, K_P, K_D i moment
 wyprzedzający (prawo impedancji bez parametrów); 'cls' klasyka (PD + kompensacja grawitacji; za opóźnieniem z predyktorem).
 Domyślne ścieżki src/ bez zmian: pętla symulacji tutaj używa Arm.accel; zgodność z Arm.rollout sprawdza tests/test_E2.py.
 
@@ -35,7 +35,8 @@ from src.sim.arm_dr import sample_arms
 
 HIST, KP, KD, UMAX = 10, 4.0, 0.2, ArmParams().umax
 LEARNERS = {"NN": ("tau", "za", 64), "PD_za": ("pd", "za", 64), "PD_przed": ("pd", "przed", 64),
-            "PARA_przed": ("imp", "przed", 64), "PARA_za": ("imp", "za", 64), "JEDEN": ("tau", "za", 87)}
+            "PARA_przed": ("imp", "przed", 64), "PARA_za": ("imp", "za", 64), "JEDEN": ("tau", "za", 87),
+            "MALY_przed": ("fast", "przed", 32)}
 DELAYS, FRICS = (0, 2, 4, 5, 6, 7, 8, 9), (0.45, 1.0, 1.8)
 CHANGES = {"U4a": {"delay": 8}, "U4b": {"delay": 8, "bv": 0.2 * 0.45}}
 BUDGET, SUSTAIN, UPDATES, FT_STEPS, CRIT = 10, 3, (1, 2, 3, 4, 6, 8), 200, 1.25
@@ -48,17 +49,24 @@ class Learner(nn.Module):
     def __init__(s, kind, side, width):
         super().__init__()
         s.kind, s.side, s.k = kind, side, 8 if kind == "imp" else 2
-        s.net = mlp(14 + s.k * HIST, width, s.k)
+        s.net = mlp(14, width, 2) if kind == "fast" else mlp(14 + s.k * HIST, width, s.k)
         if kind == "imp":  # start: q_ref = cel, K_P = 4, K_D = 0,2, bez momentu wyprzedzającego (= PD przed/za opóźnieniem)
             nn.init.zeros_(s.net[-1].weight)
             nn.init.zeros_(s.net[-1].bias)
 
+    @staticmethod
+    def feat(q, dq, qt, dqt):
+        return torch.cat([torch.sin(q), torch.cos(q), dq / 5, torch.sin(qt), torch.cos(qt), qt - q, dqt / 2], 1)
+
     def plan(s, q, dq, qt, dqt, hist):
-        f = torch.cat([torch.sin(q), torch.cos(q), dq / 5, torch.sin(qt), torch.cos(qt), qt - q, dqt / 2, hist], 1)
-        return torch.tanh(s.net(f))
+        if s.kind == "fast":
+            return torch.zeros(q.shape[0], 2)
+        return torch.tanh(s.net(torch.cat([s.feat(q, dq, qt, dqt), hist], 1)))
 
     def law(s, raw, q, dq, qt, dqt):
-        if s.kind == "tau":
+        if s.kind == "fast":
+            u = UMAX * torch.tanh(s.net(s.feat(q, dq, qt, dqt)))
+        elif s.kind == "tau":
             u = UMAX * raw
         elif s.kind == "pd":
             u = UMAX * raw + KP * (qt - q) - KD * dq
@@ -311,7 +319,7 @@ def adapt(L, change, seed, lr, thr, retune=None):
 # ---------- CLI ----------
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["train", "adapt", "classic", "ref"])
+    ap.add_argument("cmd", choices=["train", "adapt", "classic", "classic_tune", "ref"])
     ap.add_argument("--learner", default="NN")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--steps", type=int, default=2400)
@@ -320,6 +328,9 @@ def main():
     ap.add_argument("--change", default="U4a")
     ap.add_argument("--threads", type=int, default=1)
     ap.add_argument("--no_grid", action="store_true", help="lr: tylko koszt walidacyjny, bez siatki")
+    ap.add_argument("--ft_lr", type=float, default=0.0, help="lr dostrajania po zmianie (0 = lr treningu)")
+    ap.add_argument("--suffix", default="", help="dopisek do nazwy pliku adaptacji (strojenie ft_lr)")
+    ap.add_argument("--shared", action="store_true", help="classic: wzmocnienia i siatka z logs/E2/classic_tune_<uczeń>.json (bieg główny)")
     a = ap.parse_args()
     torch.set_num_threads(a.threads)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -359,33 +370,48 @@ def main():
 
     ref = json.load(open(OUT / "ref.json"))
     if a.cmd == "adapt":
-        f = OUT / f"adapt_{a.learner}_{a.change}_s{a.seed}.json"
+        f = OUT / f"adapt_{a.learner}_{a.change}_s{a.seed}{a.suffix}.json"
         if f.exists():
             print("jest", f)
             return
         L = make(a.learner, a.seed)
         L.load_state_dict(torch.load(OUT / f"{a.tag}_{a.learner}_s{a.seed}.pt"))
-        r = adapt(L, a.change, a.seed, a.lr, ref[a.change]["prog"])
-        json.dump({"learner": a.learner, "seed": a.seed, "change": a.change, "lr": a.lr} | r, open(f, "w"), indent=1)
+        ft = a.ft_lr or a.lr
+        r = adapt(L, a.change, a.seed, ft, ref[a.change]["prog"])
+        json.dump({"learner": a.learner, "seed": a.seed, "change": a.change, "lr": a.lr, "ft_lr": ft} | r, open(f, "w"), indent=1)
         print(a.learner, a.change, a.seed, r["proby_do_kryterium"], r["curve"], flush=True)
         return
 
-    if a.cmd == "classic":  # strojenie na 12 ramionach z zakresu (model nominalny), siatka, adaptacja po obu zmianach
-        nominal = Arm()
-        arms = sample_arms(12, 200)
-        tune_task = static_tasks(555 + a.seed)
-        for side, name in (("przed", "KLASYKA_przed"), ("za", "KLASYKA_za_predyktor")):
+    SIDES = {"KLASYKA_przed": "przed", "KLASYKA_za_predyktor": "za"}
+    nominal = Arm()
+
+    def tune_and_grid(name, tune_task):
+        """Strojenie na 12 ramionach z zakresu (model nominalny) + siatka zerowego strzału."""
+        side = SIDES[name]
+        (kp, kd), jt, edge = tune_classic(side, sample_arms(12, 200), lambda a_: nominal, tune_task)
+        C, grid_ = Classic(kp, kd, nominal, side), {}
+        for d in DELAYS:  # predyktor zakłada opóźnienie nominalne (5): po zmianie nie wie o niej, dopóki nie zmierzy
+            for b in FRICS:
+                arm = Arm(ArmParams(delay=d, bv=0.2 * b))
+                for tn, task in (("static", static_tasks()), ("moving", moving_tasks())):
+                    grid_[f"d{d}_b{b}_{tn}"] = round(J_of(C, arm, task).mean().item(), 5)
+        return {"kp": kp, "kd": kd, "J_tuning": round(jt, 5), "krawedz": edge, "grid": grid_}
+
+    if a.cmd == "classic_tune":  # bieg główny: strojenie raz, wspólne dla ziaren (zadania strojenia z ziarna 555)
+        f = OUT / f"classic_tune_{a.learner}.json"
+        if not f.exists():
+            json.dump(tune_and_grid(a.learner, static_tasks(555)) | {"total_s": round(time.perf_counter() - t0, 1)}, open(f, "w"), indent=1)
+        return
+
+    if a.cmd == "classic":  # pilot: strojenie na ziarno (zadania 555 + ziarno); --shared: wspólne strojenie; potem adaptacja
+        tune_task = static_tasks(555 if a.shared else 555 + a.seed)
+        for name, side in SIDES.items():
             f = OUT / f"{a.tag}_{name}_s{a.seed}.json"
             if f.exists():
                 continue
-            (kp, kd), jt, edge = tune_classic(side, arms, lambda a_: nominal, tune_task)
-            C = Classic(kp, kd, nominal, side)
-            out = {"learner": name, "seed": a.seed, "kp": kp, "kd": kd, "J_tuning": round(jt, 5), "krawedz": edge, "grid": {}}
-            for d in DELAYS:  # predyktor zakłada opóźnienie nominalne (5): po zmianie nie wie o niej, dopóki nie zmierzy
-                for b in FRICS:
-                    arm = Arm(ArmParams(delay=d, bv=0.2 * b))
-                    for tn, task in (("static", static_tasks()), ("moving", moving_tasks())):
-                        out["grid"][f"d{d}_b{b}_{tn}"] = round(J_of(C, arm, task).mean().item(), 5)
+            t = json.load(open(OUT / f"classic_tune_{name}.json")) if a.shared else tune_and_grid(name, tune_task)
+            C = Classic(t["kp"], t["kd"], nominal, side)
+            out = {"learner": name, "seed": a.seed, "wspolne_strojenie": a.shared} | {k: t[k] for k in ("kp", "kd", "J_tuning", "krawedz", "grid")}
 
             def retune(arm_id, side=side):
                 (kp2, kd2), _, _ = tune_classic(side, [arm_id], lambda a_: a_, tune_task)
@@ -394,8 +420,7 @@ def main():
             out["adapt"] = {ch: adapt(C, ch, a.seed, 0.0, ref[ch]["prog"], retune=retune) for ch in CHANGES}
             out["total_s"] = round(time.perf_counter() - t0, 1)
             json.dump(out, open(f, "w"), indent=1)
-            print(name, a.seed, kp, kd, {ch: v["proby_do_kryterium"] for ch, v in out["adapt"].items()}, flush=True)
-
+            print(name, a.seed, t["kp"], t["kd"], {ch: v["proby_do_kryterium"] for ch, v in out["adapt"].items()}, flush=True)
 
 if __name__ == "__main__":
     main()

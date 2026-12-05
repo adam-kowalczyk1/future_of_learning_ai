@@ -1,0 +1,10 @@
+{
+ "learner": "JEDEN",
+ "seed": 90,
+ "steps": 600,
+ "lr": 0.003,
+ "params": 10877,
+ "train_s": 140.6,
+ "val_in": 0.08485,
+ "total_s": 144.8
+}

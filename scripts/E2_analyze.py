@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT))
 from src.analysis.trials import bootstrap_ci_median, paired_permutation_test, summarize
 
 D = ROOT / "logs" / "E2"
-LEARNED = ["NN", "PD_za", "PD_przed", "PARA_przed", "PARA_za", "JEDEN"]
+LEARNED = ["NN", "PD_za", "PD_przed", "PARA_przed", "PARA_za", "JEDEN", "MALY_przed"]
 CLASSIC = ["KLASYKA_przed", "KLASYKA_za_predyktor"]
 SLOPE_D, FRICS, TASKS, BUDGET = (4, 5, 6, 7, 8, 9), (0.45, 1.0, 1.8), ("static", "moving"), 10
 
@@ -76,7 +76,7 @@ def main(stage="main"):
         return {"a": a, "b": b, "mediana_a": round(float(np.median(S[a][key])), 5), "mediana_b": round(float(np.median(S[b][key])), 5),
                 "stosunek_median": round(ra, 3), "p_a_mniejsze": perm_less(S[a][key], S[b][key])}
 
-    c = {k: cmp(*k.split("|")) for k in ("PARA_przed|PARA_za", "PARA_przed|JEDEN", "PD_przed|PD_za", "PARA_za|JEDEN", "PD_przed|NN", "PARA_przed|KLASYKA_przed")}
+    c = {k: cmp(*k.split("|")) for k in ("PARA_przed|PARA_za", "PARA_przed|JEDEN", "PD_przed|PD_za", "PARA_za|JEDEN", "PD_przed|NN", "PARA_przed|KLASYKA_przed", "PARA_przed|MALY_przed")}
     c |= {f"{k}|{t}": cmp(*k.split("|"), key=t) for k in ("PARA_przed|JEDEN", "PARA_przed|PARA_za") for t in TASKS}
     out["porownania_nachylen"] = c
 
@@ -101,15 +101,17 @@ def main(stage="main"):
                 "ci95_mediany": bootstrap_ci_median(x, BUDGET), "surowe": v}
     out["proby_po_zmianie"] = T
     pt = {}
-    for a, b in (("PARA_przed", "JEDEN"), ("PARA_przed", "PARA_za"), ("PD_przed", "PD_za"), ("PD_przed", "NN"), ("PARA_przed", "KLASYKA_przed")):
+    for a, b in (("PARA_przed", "JEDEN"), ("PARA_przed", "PARA_za"), ("PD_przed", "PD_za"), ("PD_przed", "NN"), ("PARA_przed", "KLASYKA_przed"), ("PARA_przed", "MALY_przed")):
         if a in A and b in A:
             pt[f"{a}|{b}"] = paired_permutation_test(A[a]["U4a"] + A[a]["U4b"], A[b]["U4a"] + A[b]["U4b"], BUDGET)
     out["proby_testy"] = pt
 
-    so = D / "so100.json"
+    so = D / ("so100.json" if stage == "pilot" else "so100_main.json")
     if so.exists():
-        s = json.load(open(so))["J"]
-        out["C2"] = {k: round(float(np.polyfit(SLOPE_D, [v[str(d)] for d in SLOPE_D], 1)[0]), 5) for k, v in s.items()}
+        js = json.load(open(so))["J"]
+        sets = [js] if stage == "pilot" else list(js.values())  # pilot: jeden zestaw; główny: 12 zestawów zadań i szumu
+        sl = {k: np.array([np.polyfit(SLOPE_D, [x[k][str(d)] for d in SLOPE_D], 1)[0] for x in sets]) for k in ("PD_przed", "PD_za", "SERWO")}
+        out["C2"] = {k: round(float(np.median(v)), 5) for k, v in sl.items()} | {"p_PD_przed_mniejsze": perm_less(sl["PD_przed"], sl["PD_za"]), "n_zestawow": len(sets)}
 
     # werdykt według progów z prerejestracji
     v = {}

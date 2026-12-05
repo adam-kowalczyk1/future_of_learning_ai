@@ -116,6 +116,17 @@
       }
     },
     {
+      "nazwa": "MALY_przed",
+      "rola": "inny",
+      "opis": "trzeci wariant pojedynczego modelu z syntezy A: sama mała sieć (MLP 32) przy napędzie, na świeżym stanie; przez kanał z opóźnieniem dociera tylko cel; bez planisty i bez historii akcji",
+      "parametry": 1602,
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
       "nazwa": "PARA_przed_kanal_przeciety",
       "rola": "przeciety_kanal",
       "opis": "wybór z góry: tylko w teście — wytrenowana PARA_przed, planista zastąpiony stałą wiadomością: q_ref = cel, K_P = 4,0, K_D = 0,2, moment wyprzedzający 0",
@@ -243,9 +254,19 @@
     {
       "tekst": "P10: w komórce d = 8 × tarcie × 0,45 PD_przed nie przegrywa z NN, a PD_za przegrywa (powtórka zjawiska z Iteracji 83–86 i jego odwrócenie)",
       "p": 0.6
+    },
+    {
+      "tekst": "P11: MALY_przed (sam odruch przy napędzie) dorównuje PARA_przed na zadaniu nieruchomym, ale przegrywa na ruchomym",
+      "p": 0.45
     }
   ],
   "rdzen_jesli_za_dlugo": "bez celu ruchomego w adaptacji (już jest), adaptacja tylko U4a, 12 ziaren; C2 tylko d ∈ {0, 5, 8}",
   "ograniczenia_z_gory": "uczeni tylko w C1; C2 tylko klasyka; prawo impedancji szybkiej części bez parametrów (para = planista + prawo), więc „dwa modele” to planista + ustalone prawo; szybka część liczy z częstotliwością sterowania (100 Hz), nie szybciej; szum czujników ten sam po obu stronach opóźnienia; uczenie gradientem przez symulator o znanych parametrach (nie RL)",
-  "jednostka_krokow_symulacji": "kroki sterowania po 10 ms (każdy = 5 podkroków fizyki); trening: 2400 × 256 × 60; klasyka: ≥ 30 par wzmocnień × 12 ramion × 30 zadań × 300 kroków"
+  "jednostka_krokow_symulacji": "kroki sterowania po 10 ms (każdy = 5 podkroków fizyki); trening: 2400 × 256 × 60; klasyka: ≥ 30 par wzmocnień × 12 ramion × 30 zadań × 300 kroków",
+  "zmiany_po_pilocie": [
+    "PD_za: lr dostrajania 1e-3 (siatka na ziarnach pilota), inni: lr treningu",
+    "klasyka strojona raz, wspólnie dla ziaren (zadania 555)",
+    "C2 w biegu głównym na 12 nowych zestawach zadań i szumu",
+    "rdzeń: 6 uczniów uczonych; MALY_przed jako dokładka poza werdyktem (szacunek pełnego biegu 6,4 h > 6 h)"
+  ]
 }

@@ -1,0 +1,10 @@
+{
+ "learner": "PD_przed",
+ "seed": 90,
+ "steps": 600,
+ "lr": 0.001,
+ "params": 6530,
+ "train_s": 218.7,
+ "val_in": 0.08084,
+ "total_s": 228.4
+}

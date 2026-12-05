@@ -1,0 +1,10 @@
+{
+ "learner": "NN",
+ "seed": 90,
+ "steps": 600,
+ "lr": 0.01,
+ "params": 6530,
+ "train_s": 189.9,
+ "val_in": 0.08508,
+ "total_s": 192.4
+}

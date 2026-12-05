@@ -1,0 +1,18 @@
+{
+ "U4a": {
+  "kp": 24.0,
+  "kd": 0.8,
+  "J_tuning": 0.09447,
+  "krawedz": false,
+  "J_ref": 0.11575,
+  "prog": 0.14468
+ },
+ "U4b": {
+  "kp": 24.0,
+  "kd": 0.8,
+  "J_tuning": 0.08348,
+  "krawedz": false,
+  "J_ref": 0.10147,
+  "prog": 0.12684
+ }
+}
