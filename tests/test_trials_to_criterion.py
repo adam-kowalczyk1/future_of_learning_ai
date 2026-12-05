@@ -3,7 +3,7 @@ import math
 import pytest
 
 from src.analysis.trials import (break_even_tasks, bootstrap_ci_median, cost_ledger, paired_permutation_test,
-                                 summarize, trials_to_criterion)
+                                 sign_flip_p, summarize, trials_to_criterion)
 
 
 def test_trials_to_criterion_first_and_sustained():
@@ -35,3 +35,10 @@ def test_ci_ledger_and_break_even():
     led = cost_ledger(30, 10_000, 0.0, [4, 6, None], budget=20)
     assert led["lacznie_proby_rzeczywiste_mediana"] == 36
     assert break_even_tasks(100, 10) == 10 and math.isinf(break_even_tasks(100, 0))
+
+
+def test_sign_flip_p_never_below_achievable_minimum():
+    r = sign_flip_p([0.03] * 12)  # 12 par, wszystkie w tę samą stronę
+    assert r["metoda"] == "dokladny" and abs(r["p_jednostronne"] - 1 / 4096) < 1e-12
+    big = sign_flip_p([0.03] * 24, n_perm=2000)
+    assert big["metoda"] == "monte_carlo_plus1" and big["p_jednostronne"] >= 1 / 2001
