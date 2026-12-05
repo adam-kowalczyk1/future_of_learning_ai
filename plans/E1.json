@@ -1,0 +1,55 @@
+{
+  "id": "E1",
+  "teza": ["T27", "T27b/T24", "T29a"],
+  "pytanie": "Czy wiedza o własnym ciele zdobyta bez zadania (model świata z gaworzenia ruchowego na zdrowym ciele) skraca liczbę prawdziwych prób potrzebnych po nieprzewidzianej usterce do kryterium na NOWYM zadaniu — wobec ucznia bez tej wiedzy i wobec klasycznej identyfikacji parametrów?",
+  "bramka_nowosci": {
+    "werdykt": "ISTNIEJE CZĘŚCIOWO (mechanizm); pomiaru NIE ZNALAZŁEM",
+    "najblizsze": ["Cully i in. 2015 (8 prób po uszkodzeniu, ale mapa z zadaniem chodu i ok. 40 mln symulacji)", "URSA arXiv 2508.19172 (5 h danych na prawdziwym A1, 8 prób; eksploracja z nagrodą chodu, to samo zadanie po uszkodzeniu)", "Chen i in. 2022 (model z losowych ruchów bez zadania, nowe zadania, uszkodzenia z 2 klas)", "GrBAL 2019 (brak nogi spoza treningu, miara ciągła, bez nowego zadania)", "Bongard i in. 2006 (model siebie, ruchy rozróżniające; uszkodzenie w sparametryzowanej rodzinie)", "ReGround (model ciała z gaworzenia przy zamrożonym VLA; kalibracja liniowa naprawia obrót i wzmocnienie, zawodzi przy 400 ms)", "Zhang 2026 arXiv 2610.07616 (9 prób bez wiedzy o sobie, GP-EI)"],
+    "roznica": "jeden eksperyment: model ciała bez zadania + usterka spoza rodziny przewidzianej przez klasyczną identyfikację + nowe zadanie po usterce + licznik prawdziwych prób do kryterium, obok ucznia od zera, klasyki i kontroli z pomieszanymi wejściami",
+    "zapytania": ["notatki co_juz_istnieje_cialo_pamiec_przestrzen.md I2 (zapytania tam wypisane)", "model_siebie_i_schemat_ciala.md", "vla_adaptacja_i_odpornosc.md"]
+  },
+  "ciala": [
+    "C1: ramię 2-członowe sterowane momentem, opóźnienie 5 kroków (src/sim/arm.py), usterki w podklasie w scripts/E1.py",
+    "C2: SO-ARM100 w MuJoCo sterowane momentem (So100Torque, src/sim/so100.py) — po pilocie C1, jeśli czas pozwoli (rdzeń: U1 i U6)"
+  ],
+  "zadanie_przed": "brak zadania: gaworzenie ruchowe na zdrowym ciele (PD o losowych wzmocnieniach do losowych celów + szum akcji), 50 epizodów po 3 s",
+  "zadanie_po": "zadanie B, nieobecne w gaworzeniu: śledzenie celu ruchomego (sinusoida 0,5 Hz, amplituda 0,4 rad wokół losowego środka); ocena na 30 stałych zadaniach B (ziarno 9998), szum z ziarna 4242",
+  "odleglosc_zadan": {"definicja": "B różni się od danych gaworzenia rodzajem celu (ruchomy wobec nieruchomego) — częstotliwość 0,5 Hz i amplituda 0,4 rad; w gaworzeniu cel stały", "przez_liczbe_prob": false},
+  "zmiany": [
+    {"nazwa": "U1 osłabiony napęd stawu 1 (moment × 0,5)", "przewidziana": false},
+    {"nazwa": "U2 zablokowany staw 2", "przewidziana": false},
+    {"nazwa": "U6 martwa strefa momentu 0,15 N·m w obu stawach (struktura spoza wzoru identyfikacji)", "przewidziana": false}
+  ],
+  "uczniowie": [
+    {"nazwa": "L0", "rola": "bez_mechanizmu", "opis": "od zera po usterce: model świata (zespół 3 MLP) tylko z prób po usterce, polityka uczona w modelu na zadaniu B", "koszt_z_gory": {"proby": 0, "kroki_symulacji": 0, "godziny_gpu": 0}},
+    {"nazwa": "L2", "rola": "badany", "opis": "model ciała z 50 epizodów gaworzenia na zdrowym ciele (bez zadania); po usterce dotrenowanie modelu na próbach po usterce (waga 4:1) i polityka uczona w modelu na zadaniu B; cele prób losowe", "koszt_z_gory": {"proby": 50, "kroki_symulacji": 0, "godziny_gpu": 0}},
+    {"nazwa": "L3", "rola": "badany", "opis": "jak L2, ale cel każdej próby wybierany spośród 8 losowych kandydatów według największej niezgody zespołu modeli", "koszt_z_gory": {"proby": 50, "kroki_symulacji": 0, "godziny_gpu": 0}},
+    {"nazwa": "L4", "rola": "klasyka", "opis": "identyfikacja parametrów najmniejszymi kwadratami (src/learning/sysid.py) z prób po usterce + PD z kompensacją grawitacji i predyktorem Smitha z modelu zidentyfikowanego (scripts/E2.py: Classic), wzmocnienia z siatki domkniętej w modelu; przed pierwszą próbą model nominalny", "koszt_z_gory": {"proby": 0, "kroki_symulacji": 0, "godziny_gpu": 0}},
+    {"nazwa": "L2-pom", "rola": "kontrola_negatywna", "opis": "L2 z modelem uczonym na gaworzeniu z pomieszanymi wejściami (wiersze cech przetasowane względem wyjść); ta sama liczba parametrów i danych", "koszt_z_gory": {"proby": 50, "kroki_symulacji": 0, "godziny_gpu": 0}}
+  ],
+  "adaptacja": "próba = epizod 3 s na zadaniu B (cel ruchomy) bieżącą polityką; chwila usterki znana (ograniczenie rdzenia); aktualizacje po próbach 1, 2, 4, 8, 16: model (zespół 3 MLP) dopasowany do danych (L0: tylko po usterce; L2, L3: po usterce × 4 + gaworzenie; L2-pom: po usterce × 4 + gaworzenie pomieszane), polityka (MLP 64, historia 10 akcji) dostrajana 300 krokami w modelu na celach ruchomych; L4: identyfikacja i ponowne strojenie siatką",
+  "miara": {
+    "kryterium": "J_B ≤ 1,25 × J_ref(usterka), J_ref = wyrocznia: ta sama polityka uczona 2400 krokami gradientem przez PRAWDZIWY symulator z usterką (dokładny model), policzona przed pomiarem uczniów",
+    "sustain": 3,
+    "budzet_po_zmianie": 20,
+    "glowna_miara": "próby po usterce do kryterium (0 = w zerowym strzale; None → 21 w testach)",
+    "pomiar_nie_jest_proba": "ocena po każdej próbie na zamrożonych zadaniach B to termometr; uczeń nie dostaje z niej danych"
+  },
+  "ziarna": {"pilot": 2, "glowne": 12, "pary": "po ziarnie i usterce (12 × 3 = 36 par)"},
+  "statystyka": "src.analysis.trials: paired_permutation_test (dokładny do 16 par, powyżej Monte Carlo z poprawką +1), bootstrap_ci_median",
+  "werdykt": {
+    "potwierdzone": "oba: (i) L2 potrzebuje mniej prób niż L0 (36 par, p < 0,05, średnia różnica ≥ 1 próba); (ii) na usterkach strukturalnych U2 i U6 L2 potrzebuje mniej prób niż L4 (24 pary, p < 0,05)",
+    "odrzucone": "którekolwiek: (a) L2 nie lepszy od L0 (średnia różnica < 0,5 próby albo L0 lepszy, p < 0,05); (b) L4 potrzebuje nie więcej prób niż L2 na każdej z trzech usterek (mediany)",
+    "inaczej": "NIEROZSTRZYGNIĘTE"
+  },
+  "przewidywania": [
+    {"tekst": "P1: na U1 (liniowej) L4 ≤ L2; przewaga L2 nad L4 tylko na U2 i U6", "p": 0.55},
+    {"tekst": "P2: L3 < L2 (wybór prób po niezgodzie pomaga)", "p": 0.35},
+    {"tekst": "P4: L4 słaby na U2 i U6 (cenzurowany w ≥ połowie ziaren)", "p": 0.5},
+    {"tekst": "P0: L2 < L0 o ≥ 2 próby (mediana)", "p": 0.5},
+    {"tekst": "Pk: L2-pom ≈ L0 (różnica < 1 próba)", "p": 0.7},
+    {"tekst": "Ryzyko: L2 przegrywa z L4 wszędzie (lokalne zmiany szkodzą modelom świata — LoCA)", "p": 0.25}
+  ],
+  "rdzen_jesli_za_dlugo": "C1; U1, U2, U6; L0, L2, L3, L4, L2-pom; 12 ziaren; C2 tylko jeśli czas pozwoli (U1, U6; L0, L2, L4)",
+  "ograniczenia_z_gory": "chwila usterki znana uczniom (L0 dostaje ją za darmo); bez ucznia L1 (mistrz zadania A) i L5 (losowanie fizyki); zadanie B to cel ruchomy — inna struktura, ale ta sama przestrzeń stawów; C1 ma prostą dynamikę 2 stawów; klasyka ma predyktor i kompensację z modelu o złej budowie przy U1, U2, U6"
+}
