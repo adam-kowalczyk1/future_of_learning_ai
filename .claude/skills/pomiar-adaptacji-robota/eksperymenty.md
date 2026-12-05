@@ -11,13 +11,15 @@ Projekty są punktem wyjścia; szczegóły (progi, budżety, liczby) ustalasz w 
 
 ## E1 — Czy wiedza o własnym ciele, zdobyta bez zadania, skraca powrót do sprawności po nieprzewidzianej usterce i na nowym zadaniu?
 
-**Najbliższe prace (bramka nowości):** Cully i in. 2015 (mapa zachowań, 8 prób po uszkodzeniu, ale ok. 40 mln ocen w symulacji z góry i jedno zadanie); URSA arXiv 2508.19172 (5 h danych, 8 prób po uszkodzeniu, eksploracja nagradzana chodem, to samo zadanie po uszkodzeniu); Bongard i in. 2006 (modele siebie, ruchy rozróżniające; poprawny model w ok. połowie przebiegów); Chen i in. 2022 (7888 próbek; rozpoznanie usterki spośród dwóch klas). Najbliżej w świecie VLA (notatka `vla_adaptacja_i_odpornosc.md`): ReGround — model ciała z gaworzenia bez zadania przy zamrożonym VLA, π0.5 przy opóźnieniu 400 ms z 0,16 do 0,90 (tylko symulacja, budżet gaworzenia nieopisany); Self-Adaptive VLA — 46–49% odzysku po 1 nieudanej próbie i 80–84% po 6, ale tylko dla rodzajów zmian widzianych w dotrenowaniu. Brakuje: wiedza o ciele bez zadania → usterka spoza przewidzianej rodziny → NOWE zadanie → próby do kryterium wobec ucznia bez tej wiedzy.
+**Najbliższe prace (bramka nowości):** Cully i in. 2015 (mapa zachowań, 8 prób po uszkodzeniu, ale ok. 40 mln ocen w symulacji z góry i jedno zadanie); URSA arXiv 2508.19172 (5 h danych, 8 prób po uszkodzeniu, eksploracja nagradzana chodem, to samo zadanie po uszkodzeniu); Bongard i in. 2006 (modele siebie, ruchy rozróżniające; poprawny model w ok. połowie przebiegów); Chen i in. 2022 (7888 próbek; rozpoznanie usterki spośród dwóch klas). Najbliżej w świecie VLA (notatka `vla_adaptacja_i_odpornosc.md`): ReGround — model ciała z gaworzenia bez zadania przy zamrożonym VLA, π0.5 przy opóźnieniu 400 ms z 0,16 do 0,90, a przy 250 ms 1000 przejść gaworzenia (ok. 50 s czasu robota) daje 0,98 z 0,61; prosta liniowa kalibracja naprawia obrót i wzmocnienie, ale zawodzi przy 400 ms (0,07) — tylko symulacja LIBERO (sprawdzone u źródła, `weryfikacja_kluczowych_twierdzen.md`); Self-Adaptive VLA — 46–49% odzysku po 1 nieudanej próbie i 80–84% po 6, ale tylko dla rodzajów zmian widzianych w dotrenowaniu. Brakuje: wiedza o ciele bez zadania → usterka spoza przewidzianej rodziny → NOWE zadanie → próby do kryterium wobec ucznia bez tej wiedzy.
 
 **Ciała:** C1 — `src/sim/arm.py` (`Arm`, `ArmParams`, `tasks()`, `rollout()`; moment, opóźnienie); C2 — `src/sim/so100.py` (`So100`, `So100Params`, `explore_ctrl()`; serwa pozycyjne, opóźnienie komendy; wariant `So100Torque`).
 
 **Zadania:** A — dojście do losowych celów w przestrzeni stawów (`tasks()`); B — nowe, nieobecne w poznawaniu ciała i w treningu L1, o innej strukturze (np. śledzenie celu przez kilka punktów pośrednich albo cele w wydzielonym, nieodwiedzanym rejonie). Odległość B od A z parametrów zadania.
 
-**Usterki** (w symulatorze, nieznane uczniom): U1 osłabiony napęd jednego stawu (moment lub wzmocnienie serwa × 0,5); U2 zablokowany staw; U3 ciężar na końcówce; U4 opóźnienie + 3 kroki; U5 odwrócony kierunek jednego napędu. Rodzina „przewidziana” dla L5: U1 i U3.
+**Usterki** (w symulatorze, nieznane uczniom): U1 osłabiony napęd jednego stawu (moment lub wzmocnienie serwa × 0,5); U2 zablokowany staw; U3 ciężar na końcówce; U4 opóźnienie + 3 kroki; U5 odwrócony kierunek jednego napędu; U6 usterka strukturalna, której liniowa identyfikacja nie ma w swoim wzorze: martwa strefa momentu (C1: `ArmParams(servo=True, db=…)`) albo luz w przekładni. Rodzina „przewidziana” dla L5: U1 i U3.
+
+**Chwila usterki:** usterka pojawia się w chwili nieznanej uczniom, w trakcie pracy na zadaniu A. Mierz też, po ilu próbach L2–L4 ją wykryli; L0 uruchamiany „od zera” dostaje wiedzę o chwili usterki za darmo — zapisz to jako jego przewagę albo dodaj wariant L0 bez tej wiedzy.
 
 **Uczniowie:**
 | Uczeń | Rola | Opis |
@@ -33,9 +35,11 @@ Dodatkowo „usterka zerowa” (zdrowe ciało, tylko nowe zadanie B). L1, L2, L5
 
 **Miara:** próby po usterce do kryterium na zadaniu B (np. J ≤ 1,25 × J najlepszego ucznia na zdrowym ciele, sustain 3, budżet 50); dodatkowo: czy i po ilu próbach uczeń wykrył i nazwał usterkę (L2–L4).
 
-**Przewidywania (wpisz prawdopodobieństwa):** P1 — L2 < L0 na U2, U4, U5; P2 — L3 < L2; P3 — L5 dobre na U1 i U3, słabe na U2, U4, U5; P4 — L4 bardzo dobre na U1, U3, U4, U5, słabe na U2; P5 — L1 zaczyna po usterce gorzej niż L2. Ryzyko z góry: L2 może przegrać z L4 (lokalne zmiany szkodzą modelom świata) — to ważny wynik.
+**Przewidywania (wpisz prawdopodobieństwa):** P1 — na usterkach liniowych (U1, U3, U4, U5) klasyka L4 dorównuje L2 albo ją bije; przewaga L2 nad L4 i nad L0 pojawia się tylko na usterkach strukturalnych (U2, U6) — główne porównanie to L2 wobec L4, nie tylko wobec L0; P2 — L3 < L2; P3 — L5 dobre na U1 i U3, słabe poza nimi; P4 — L4 słabe na U2 i U6; P5 — L1 zaczyna po usterce gorzej niż L2. Ryzyko z góry: L2 może przegrać z L4 wszędzie (lokalne zmiany szkodzą modelom świata) — to ważny wynik.
 
-**Rdzeń, jeśli całość za długa:** C1 i C2; U1, U2, U5; L0, L2, L3, L4; 12 ziaren.
+**Rdzeń, jeśli całość za długa:** C1 i C2; U1, U2, U6; L0, L2, L3, L4; 12 ziaren.
+
+*Poprawione 2026-12-05 13:46 UTC po niezależnej syntezie A (`research_notes/Pytania integracja i myślenie/synteza_A.md`): liczby ReGround, usterka strukturalna U6, nieznana chwila usterki, przewidywanie P1 względem klasyki. Dalsze zmiany E1 (uczeń przypisujący przyczynę błędu, ramię z kanałem historii i sondą) czekają na drugą syntezę.*
 
 ## E2 — Pętla PD przed opóźnieniem i za nim (T1, T2)
 
