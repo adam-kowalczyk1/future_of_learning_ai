@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uczenie rozłożone na części</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Układ: jedna kolumna do 1040 px; schemat pętli → wybór rodzaju uczenia → żywa próba trzech sygnałów → tabele. */
+:root {
+  --bg: #f3f5f7;
+  --panel: #ffffff;
+  --ink: #131a24;
+  --muted: #566070;
+  --line: #d5dae2;
+  --accent: #2446c8;
+  --accent-soft: #e4e9fb;
+  --c-dir: #2446c8;
+  --c-score: #c2570c;
+  --c-none: #7b8494;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #10141b;
+    --panel: #181e28;
+    --ink: #e8ecf3;
+    --muted: #9aa5b6;
+    --line: #2c3544;
+    --accent: #8fa6ff;
+    --accent-soft: #212b4d;
+    --c-dir: #8fa6ff;
+    --c-score: #f0a35a;
+    --c-none: #8a94a6;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #10141b;
+  --panel: #181e28;
+  --ink: #e8ecf3;
+  --muted: #9aa5b6;
+  --line: #2c3544;
+  --accent: #8fa6ff;
+  --accent-soft: #212b4d;
+  --c-dir: #8fa6ff;
+  --c-score: #f0a35a;
+  --c-none: #8a94a6;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+}
+main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 40px 20px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 1.1rem; font-weight: 500; }
+p { margin: 0; max-width: 66ch; }
+.lead { font-size: 1.12rem; color: var(--ink); }
+.muted { color: var(--muted); }
+.small { font-size: 0.88rem; }
+section { display: flex; flex-direction: column; gap: 18px; }
+header { display: flex; flex-direction: column; gap: 14px; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+}
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+figcaption { color: var(--muted); font-size: 0.88rem; max-width: 70ch; }
+.diagram-wrap { overflow-x: auto; }
+.diagram-wrap svg { display: block; width: 100%; min-width: 620px; height: auto; color: var(--ink); }
+svg .node { fill: var(--panel); stroke: currentColor; stroke-width: 1.4; }
+svg .node-hot { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+svg .t-title { font-family: var(--font-display); font-size: 15px; font-weight: 700; fill: currentColor; }
+svg .t-sub { font-family: var(--font-body); font-size: 12px; fill: var(--muted); }
+svg .t-arrow { font-family: var(--font-body); font-size: 11.5px; fill: var(--muted); }
+svg .t-loop { font-family: var(--font-mono); font-size: 11.5px; fill: var(--accent); }
+svg .edge { stroke: currentColor; stroke-width: 1.4; fill: none; }
+svg .edge-dash { stroke: currentColor; stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; }
+
+.parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.part { border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; display: flex; flex-direction: column; gap: 2px; }
+.part b { font-family: var(--font-display); font-size: 1rem; }
+.part span { color: var(--muted); font-size: 0.9rem; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font: inherit; font-size: 0.93rem; font-weight: 500;
+  padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  background: var(--panel); color: var(--ink); border: 1px solid var(--line);
+}
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.chip:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.type-head { display: flex; flex-direction: column; gap: 6px; }
+.type-head .eng { font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); }
+.type-image { font-size: 1.05rem; }
+.atoms { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.atom { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+.atom .k { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.atom.hot { border-color: var(--accent); background: var(--accent-soft); }
+.atom p { font-size: 0.95rem; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.note { border: 1px dashed var(--line); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+.note .k { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.note p { font-size: 0.95rem; }
+
+.demo-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 760px) { .demo-grid { grid-template-columns: minmax(0, 1fr); } }
+canvas { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); }
+.cap { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 520px) { .tiles { grid-template-columns: minmax(0, 1fr); } }
+.tile { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; background: var(--bg); min-width: 0; }
+.tile .who { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.93rem; }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.tile .hint { color: var(--muted); font-size: 0.82rem; }
+.tile .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 1.25rem; }
+.tile .sub { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 0.8rem; color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end; }
+.ctl { display: flex; flex-direction: column; gap: 4px; min-width: 150px; flex: 1; }
+.ctl label { font-size: 0.86rem; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+.ctl output { font-family: var(--font-mono); color: var(--ink); }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; }
+button.act {
+  font: inherit; font-weight: 600; font-size: 0.93rem; cursor: pointer;
+  padding: 9px 16px; border-radius: 8px; border: 1px solid var(--accent);
+  background: var(--accent); color: var(--bg);
+}
+button.act.ghost { background: transparent; color: var(--accent); }
+.verdict { font-size: 0.95rem; }
+
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 0.92rem; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--font-mono); font-weight: 500; font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+td:first-child { font-weight: 600; white-space: nowrap; }
+ol.plain { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; max-width: 70ch; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Uczenie rozłożone na części</h1>
+  <p class="lead">Sieć neuronowa, robot, ptak uczący się śpiewu i dziecko uczące się chodzić robią w gruncie rzeczy to samo: próbują, dowiadują się, co poszło źle, i trochę się poprawiają. Rodzaje uczenia różnią się głównie tym, <strong>skąd biorą się próby</strong> i <strong>co uczeń słyszy po każdej z nich</strong>.</p>
+  <p class="muted small">To uproszczony obraz do zrozumienia zasady. Liczby oznaczone „z przeglądu” pochodzą z naszego raportu o tanim treningu robotów; większość źródeł była tam czytana we fragmentach.</p>
+</header>
+
+<section aria-labelledby="h-petla">
+  <h2 id="h-petla">Pięć części, które ma każde uczenie</h2>
+  <div class="panel">
+    <figure>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 780 300" role="img" aria-label="Pętla uczenia: doświadczenie podaje sytuację uczniowi, uczeń odpowiada, sygnał mówi, co poszło źle, poprawka przestawia pokrętła ucznia. Jedno okrążenie to jeden krok nauki. Co jakiś czas uczeń trafia na sprawdzian w nowej sytuacji.">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <!-- wiersz 1 -->
+          <rect class="node" x="20" y="36" width="190" height="76" rx="8"/>
+          <text class="t-title" x="115" y="66" text-anchor="middle">1 · Doświadczenie</text>
+          <text class="t-sub" id="s-dosw" x="115" y="90" text-anchor="middle">skąd biorą się sytuacje</text>
+
+          <rect class="node" x="295" y="36" width="190" height="76" rx="8"/>
+          <text class="t-title" x="390" y="66" text-anchor="middle">2 · Uczeń</text>
+          <text class="t-sub" id="s-uczen" x="390" y="90" text-anchor="middle">pokrętła do przestawiania</text>
+
+          <rect class="node node-hot" x="570" y="36" width="190" height="76" rx="8"/>
+          <text class="t-title" x="665" y="66" text-anchor="middle">3 · Sygnał</text>
+          <text class="t-sub" id="s-sygnal" x="665" y="90" text-anchor="middle">co poszło źle</text>
+
+          <!-- wiersz 2 -->
+          <rect class="node" x="432" y="196" width="190" height="76" rx="8"/>
+          <text class="t-title" x="527" y="226" text-anchor="middle">4 · Poprawka</text>
+          <text class="t-sub" id="s-popr" x="527" y="250" text-anchor="middle">jak przestawić pokrętła</text>
+
+          <rect class="node" x="20" y="196" width="190" height="76" rx="8"/>
+          <text class="t-title" x="115" y="226" text-anchor="middle">5 · Sprawdzian</text>
+          <text class="t-sub" id="s-spr" x="115" y="250" text-anchor="middle">nowa sytuacja</text>
+
+          <!-- krawędzie -->
+          <line class="edge" x1="210" y1="74" x2="293" y2="74" marker-end="url(#arr)"/>
+          <text class="t-arrow" x="252" y="64" text-anchor="middle">sytuacja</text>
+
+          <line class="edge" x1="485" y1="74" x2="568" y2="74" marker-end="url(#arr)"/>
+          <text class="t-arrow" x="527" y="64" text-anchor="middle">odpowiedź</text>
+
+          <line class="edge" x1="640" y1="112" x2="572" y2="194" marker-end="url(#arr)"/>
+          <text class="t-arrow" x="660" y="158" text-anchor="start">błąd albo ocena</text>
+
+          <line class="edge" x1="478" y1="196" x2="412" y2="114" marker-end="url(#arr)"/>
+          <text class="t-arrow" x="392" y="158" text-anchor="end">nowe ustawienie</text>
+
+          <text class="t-loop" x="527" y="150" text-anchor="middle">jedno okrążenie</text>
+          <text class="t-loop" x="527" y="166" text-anchor="middle">= jeden krok nauki</text>
+
+          <line class="edge-dash" x1="330" y1="112" x2="190" y2="194" marker-end="url(#arr)"/>
+          <text class="t-arrow" x="232" y="146" text-anchor="end">co jakiś czas</text>
+        </svg>
+      </div>
+      <figcaption>Okrążenie 2 → 3 → 4 → 2 to „krok nauki” z licznika w Twojej aplikacji. Podpisy pod nazwami części zmieniają się razem z rodzajem uczenia wybranym niżej; wyróżniony jest sygnał, bo to on najmocniej odróżnia rodzaje od siebie.</figcaption>
+    </figure>
+  </div>
+  <div class="parts">
+    <div class="part"><b>Doświadczenie</b><span>Skąd biorą się sytuacje: gotowy zbiór, pokazy mistrza czy własne próby.</span></div>
+    <div class="part"><b>Uczeń</b><span>To, co da się zmieniać. W sieci są to wagi, czyli siła połączeń.</span></div>
+    <div class="part"><b>Sygnał</b><span>Skąd wiadomo, że było źle: poprawna odpowiedź, sama ocena albo nic.</span></div>
+    <div class="part"><b>Poprawka</b><span>Przepis, jak przestawić pokrętła po usłyszeniu sygnału.</span></div>
+    <div class="part"><b>Sprawdzian</b><span>Sytuacja, której nie było w nauce. Dopiero ona mówi, czy to działa.</span></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-rodzaje">
+  <h2 id="h-rodzaje">Osiem rodzajów uczenia w tych samych pięciu częściach</h2>
+  <p class="muted">Wybierz rodzaj. Zmienia się wypełnienie pięciu części, a pętla zostaje ta sama.</p>
+  <div class="chips" id="chips" role="group" aria-label="Rodzaj uczenia"></div>
+  <div class="panel" id="type-panel" aria-live="polite">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="type-head">
+        <h3 id="t-name"></h3>
+        <span class="eng" id="t-eng"></span>
+        <p class="type-image" id="t-image"></p>
+      </div>
+      <div class="atoms">
+        <div class="atom"><span class="k">1 · Doświadczenie</span><p id="a-dosw"></p></div>
+        <div class="atom"><span class="k">2 · Uczeń</span><p id="a-uczen"></p></div>
+        <div class="atom hot"><span class="k">3 · Sygnał</span><p id="a-sygnal"></p></div>
+        <div class="atom"><span class="k">4 · Poprawka</span><p id="a-popr"></p></div>
+        <div class="atom"><span class="k">5 · Sprawdzian</span><p id="a-spr"></p></div>
+      </div>
+      <div class="two">
+        <div class="note"><span class="k">Na tanim ramieniu</span><p id="t-arm"></p></div>
+        <div class="note"><span class="k">Główna słabość</span><p id="t-weak"></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-demo">
+  <h2 id="h-demo">Ten sam cel, trzy rodzaje sygnału</h2>
+  <p>Trzech uczniów ma tyle samo pokręteł i ten sam ukryty cel. Różni ich tylko to, co słyszą po każdym kroku. Mapa pokazuje dwa pierwsze pokrętła, a linie łączą ustawienia o tym samym błędzie, jak poziomice na mapie gór.</p>
+  <div class="panel" style="display:flex;flex-direction:column;gap:16px">
+    <div class="tiles">
+      <div class="tile">
+        <span class="who"><span class="dot" style="background:var(--c-dir)"></span>Słyszy kierunek</span>
+        <span class="hint">„Przekręć pierwsze w lewo, drugie mocno w prawo”</span>
+        <span class="num" id="n-dir">0</span><span class="sub" id="e-dir"></span>
+      </div>
+      <div class="tile">
+        <span class="who"><span class="dot" style="background:var(--c-score)"></span>Słyszy tylko ocenę</span>
+        <span class="hint">„Cieplej” albo „zimniej” po każdej próbie; sam dobiera wielkość prób</span>
+        <span class="num" id="n-score">0</span><span class="sub" id="e-score"></span>
+      </div>
+      <div class="tile">
+        <span class="who"><span class="dot" style="background:var(--c-none)"></span>Nie słyszy nic</span>
+        <span class="hint">Kręci na oślep</span>
+        <span class="num" id="n-none">0</span><span class="sub" id="e-none"></span>
+      </div>
+    </div>
+    <div class="demo-grid">
+      <div>
+        <div class="cap">Mapa pokręteł: gdzie jest każdy uczeń</div>
+        <canvas id="map" width="560" height="460" role="img" aria-label="Mapa dwóch pokręteł z poziomicami błędu, celem i śladami trzech uczniów"></canvas>
+      </div>
+      <div>
+        <div class="cap">Błąd po kolejnych krokach (skala logarytmiczna)</div>
+        <canvas id="chart" width="520" height="460" role="img" aria-label="Wykres błędu trzech uczniów w funkcji liczby kroków"></canvas>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="btns">
+        <button class="act" id="b-run" type="button">Pauza</button>
+        <button class="act ghost" id="b-new" type="button">Nowy cel i start od zera</button>
+      </div>
+      <div class="ctl" style="flex:none">
+        <span class="small muted" id="l-dim">Liczba pokręteł</span>
+        <div class="chips" id="dims" role="group" aria-labelledby="l-dim">
+          <button type="button" class="chip" data-d="2" aria-pressed="false">2</button>
+          <button type="button" class="chip" data-d="10" aria-pressed="true">10</button>
+          <button type="button" class="chip" data-d="50" aria-pressed="false">50</button>
+        </div>
+      </div>
+      <div class="ctl">
+        <label for="r-step">Wielkość kroku <output id="o-step" for="r-step"></output></label>
+        <input type="range" id="r-step" min="1" max="100" value="35">
+      </div>
+      <div class="ctl">
+        <label for="r-noise">Szum w sygnale <output id="o-noise" for="r-noise"></output></label>
+        <input type="range" id="r-noise" min="0" max="100" value="0">
+      </div>
+    </div>
+    <p class="verdict" id="verdict" aria-live="polite"></p>
+    <p class="muted small">Liczba w kafelku to kroki do trafienia w cel (błąd poniżej 0,01); „—” znaczy, że uczeń jeszcze nie trafił. Co warto wypróbować: zmień liczbę pokręteł z 2 na 50. Przy dwóch sama ocena prawie wystarcza, a przy pięćdziesięciu kosztuje wielokrotnie więcej kroków, bo ocena nie mówi, które pokrętło zawiniło. Przesuń „Wielkość kroku” na maksimum, a uczeń słyszący kierunek zacznie przeskakiwać cel tam i z powrotem. Dodaj szum, a hałaśliwy sygnał nie pozwoli dojść dokładnie do celu. To zabawka; prawdziwe sieci mają od tysięcy do miliardów pokręteł i dlatego prawie zawsze uczy się je sygnałem z kierunkiem.</p>
+  </div>
+</section>
+
+<section aria-labelledby="h-tabela">
+  <h2 id="h-tabela">Wszystkie rodzaje obok siebie</h2>
+  <div class="panel table-wrap">
+    <table>
+      <thead>
+        <tr><th>Rodzaj</th><th>Co jest sygnałem</th><th>Skąd dane</th><th>Ile prób</th><th>Gdzie zawodzi</th></tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <p class="muted small">Kolumna „Ile prób” podaje liczby tylko tam, gdzie mamy je z przeglądu literatury, i dotyczą one konkretnych robotów oraz zadań, a nie każdej sytuacji.</p>
+</section>
+
+<section aria-labelledby="h-mozg">
+  <h2 id="h-mozg">Mózg używa kilku rodzajów naraz</h2>
+  <p>Biologia nie wybrała jednego sposobu. Znany podział (Doya, 2000) przypisuje różnym częściom mózgu różne rodzaje sygnału. Późniejsze prace ten podział rozmywają, więc traktuj go jako mapę orientacyjną.</p>
+  <div class="panel table-wrap">
+    <table>
+      <thead><tr><th>Część ciała</th><th>Jaki sygnał</th><th>Odpowiednik powyżej</th><th>Co robi w ruchu</th></tr></thead>
+      <tbody>
+        <tr><td>Móżdżek</td><td>Błąd ruchu, ze znakiem i wielkością</td><td>Z nauczycielem, poprawka między powtórzeniami</td><td>Szybko dostraja ruch i przewiduje jego skutki</td></tr>
+        <tr><td>Jądra podstawy</td><td>Ocena: lepiej albo gorzej, niż oczekiwano</td><td>Prób i błędów</td><td>Wybiera, które działanie warto powtarzać</td></tr>
+        <tr><td>Kora mózgu</td><td>Brak oceny z zewnątrz</td><td>Bez nauczyciela, samonadzorowane</td><td>Porządkuje to, co widać i czuć</td></tr>
+        <tr><td>Rdzeń kręgowy i mięśnie</td><td>Nie uczą się na bieżąco</td><td>Wrodzona struktura</td><td>Stabilizują ruch od razu, bez czekania na mózg</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="h-wniosek">
+  <h2 id="h-wniosek">Co z tego wynika dla taniego ramienia</h2>
+  <ol class="plain">
+    <li><strong>Im bogatszy sygnał, tym mniej prób.</strong> Dlatego pomiar serwa i poprawka między powtórzeniami są najtańsze, a uczenie prób i błędów najdroższe. Raport proponuje, żeby każdy nowy pomysł najpierw porównać z tymi dwiema tanimi metodami.</li>
+    <li><strong>Naśladowanie daje kształt ruchu, ale nie odporność.</strong> Uczeń zna tylko sytuacje z trasy mistrza, więc drobna odchyłka wyprowadza go w nieznane.</li>
+    <li><strong>Serwo ma już wrodzoną strukturę.</strong> Jego własna pętla stabilizuje ruch od pierwszej sekundy. Pytanie badawcze brzmi, co i jak często do niego wysyłać.</li>
+  </ol>
+</section>
+
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- Rodzaje uczenia ----------
+  var TYPES = [
+    { id: "nauczyciel", name: "Z nauczycielem", eng: "supervised learning",
+      image: "Uczeń rozwiązuje zadania i do każdego ma klucz odpowiedzi.",
+      dosw: "Gotowy zbiór przykładów: sytuacja i poprawna odpowiedź do niej.",
+      uczen: "Wagi sieci albo parametry dowolnego innego modelu.",
+      sygnal: "Różnica między odpowiedzią ucznia a poprawną odpowiedzią, osobno dla każdego przykładu.",
+      popr: "Małe przestawienie każdego pokrętła w stronę, która tę różnicę zmniejsza.",
+      spr: "Przykłady, których uczeń nie widział.",
+      arm: "Przewidywanie z nagranych ruchów, gdzie znajdzie się ramię po wysłaniu komendy.",
+      weak: "Ktoś musi dostarczyć poprawne odpowiedzi. Poza zakresem przykładów uczeń zgaduje.",
+      s: ["przykłady z odpowiedzią", "wagi sieci", "różnica od odpowiedzi", "krok w stronę mniejszego błędu", "nowe przykłady"],
+      row: ["Poprawna odpowiedź do każdego przykładu", "Gotowy, opisany zbiór", "Zależy od zadania"] },
+    { id: "nasladowanie", name: "Naśladowanie", eng: "imitation learning, behavior cloning",
+      image: "Uczeń patrzy, jak robi to mistrz, i stara się robić tak samo.",
+      dosw: "Nagrania pokazów: co mistrz widział i co wtedy zrobił.",
+      uczen: "Wagi sieci, która z obrazu i położenia ramienia wylicza ruch.",
+      sygnal: "Różnica między ruchem ucznia a ruchem mistrza w tej samej sytuacji.",
+      popr: "Taka sama jak przy uczeniu z nauczycielem.",
+      spr: "Samodzielne wykonanie zadania, już bez mistrza.",
+      arm: "Kilkadziesiąt do stu pokazów zadania prowadzonych ręcznie. Tak uczy się dziś większość tanich ramion.",
+      weak: "Uczeń zna tylko sytuacje z trasy mistrza. Mały błąd wyprowadza go tam, gdzie mistrz nigdy nie był, dlatego błąd naśladowania może być zerowy, a samodzielny przejazd słaby.",
+      s: ["pokazy mistrza", "wagi sieci", "różnica od ruchu mistrza", "krok w stronę mniejszego błędu", "zadanie bez mistrza"],
+      row: ["Ruch mistrza w tej samej sytuacji", "Pokazy prowadzone przez człowieka", "Ok. 100 pokazów na zadanie na ramieniu SO-101 (jedno badanie, z przeglądu)"] },
+    { id: "proby", name: "Prób i błędów", eng: "reinforcement learning",
+      image: "Gra w ciepło-zimno: nikt nie mówi, co zrobić, słychać tylko ocenę.",
+      dosw: "Własne próby ucznia. Sam wytwarza swoje dane.",
+      uczen: "Wagi sieci, która wybiera ruch.",
+      sygnal: "Jedna liczba, czyli ocena (nagroda), często dopiero na końcu próby. Nie mówi, co było źle ani jak to poprawić.",
+      popr: "Rób częściej to, po czym ocena była wyższa niż zwykle. Do tego potrzebna jest celowa zmienność prób.",
+      spr: "Nowe próby, najlepiej w zmienionych warunkach.",
+      arm: "Ramię samo ćwiczy sięganie i dostaje punkt za dotknięcie celu.",
+      weak: "Potrzebuje bardzo wielu prób, a każda próba na prawdziwym sprzęcie kosztuje czas i zużycie serw.",
+      s: ["własne próby", "wagi sieci", "sama ocena", "częściej to, co wyszło lepiej", "zmienione warunki"],
+      row: ["Sama ocena, często spóźniona", "Własne próby ucznia", "Chód czworonoga: 8–20 minut; manipulacja od zera: godziny (z przeglądu)"] },
+    { id: "samonadzor", name: "Samonadzorowane", eng: "self-supervised learning",
+      image: "Zasłaniasz kawałek tekstu i zgadujesz, co pod nim jest. Odpowiedź masz od razu pod palcem.",
+      dosw: "Surowe dane bez żadnych opisów: tekst, nagrania, zapis ruchów.",
+      uczen: "Wagi sieci, która przewiduje brakujący fragment.",
+      sygnal: "Ukryta część tych samych danych, na przykład następne słowo albo następne położenie ramienia.",
+      popr: "Taka sama jak przy uczeniu z nauczycielem.",
+      spr: "Czy to, czego uczeń się nauczył, przydaje się w innym zadaniu.",
+      arm: "Kilka minut losowych ruchów i nauka przewidywania, co się stanie po komendzie.",
+      weak: "Uczeń uczy się przewidywać, a nie działać. Do działania potrzebny jest jeszcze drugi etap.",
+      s: ["surowe dane bez opisów", "wagi sieci", "zasłonięty fragment danych", "krok w stronę mniejszego błędu", "inne zadanie"],
+      row: ["Zasłonięta część tych samych danych", "Surowe dane, bez opisów", "Zależy od zadania; tak uczą się modele językowe"] },
+    { id: "bez", name: "Bez nauczyciela", eng: "unsupervised learning",
+      image: "Sortujesz guziki na kupki, choć nikt nie powiedział, jakie to mają być kupki.",
+      dosw: "Dane bez opisów.",
+      uczen: "Opis danych: na przykład środki kilku grup.",
+      sygnal: "Brak oceny z zewnątrz. Miarą jest tylko to, jak dobrze dane dają się streścić albo pogrupować.",
+      popr: "Przesuwaj opis tak, żeby lepiej pasował do danych.",
+      spr: "Czy znalezione grupy mają sens dla człowieka albo dla kolejnego zadania.",
+      arm: "Grupowanie nagranych ruchów na kilka powtarzalnych wzorców.",
+      weak: "Z góry nie wiadomo, czy znaleziona struktura do czegokolwiek się przyda.",
+      s: ["dane bez opisów", "opis grup", "brak oceny z zewnątrz", "lepsze dopasowanie opisu", "czy grupy mają sens"],
+      row: ["Brak; liczy się, jak dobrze dane dają się streścić", "Surowe dane, bez opisów", "Zależy od zadania"] },
+    { id: "powtorzenia", name: "Poprawka między powtórzeniami", eng: "iterative learning control; u ludzi: adaptacja na podstawie błędu",
+      image: "Rzucasz do kosza z tego samego miejsca. Za krótko, więc następnym razem rzucasz mocniej.",
+      dosw: "Ten sam ruch powtarzany wiele razy.",
+      uczen: "Sama komenda dla tego ruchu, punkt po punkcie. Sieci nie ma.",
+      sygnal: "Zmierzony błąd toru w poprzednim powtórzeniu, ze znakiem i wielkością.",
+      popr: "Dodaj do komendy część zmierzonego błędu.",
+      spr: "Kolejne powtórzenie tego samego ruchu.",
+      arm: "Ramię rysuje ten sam łuk i po każdym przejeździe poprawia komendę.",
+      weak: "Uczy się jednego ruchu; nowy ruch to nauka od początku. Nikt nie pokazał tej metody na serwach hobbystycznych z luzem.",
+      s: ["ten sam ruch w kółko", "komenda, bez sieci", "zmierzony błąd toru", "dodaj część błędu", "następne powtórzenie"],
+      row: ["Zmierzony błąd toru, ze znakiem", "Powtórzenia jednego ruchu", "3–20 powtórzeń na ramionach przemysłowych, do 50 przy dużym luzie (z przeglądu)"] },
+    { id: "pomiar", name: "Pomiar zamiast nauki", eng: "system identification",
+      image: "Zamiast uczyć się jeździć każdym autem od nowa, ważysz je i mierzysz hamulce.",
+      dosw: "Krótka, zaplanowana seria ruchów pomiarowych.",
+      uczen: "Kilka liczb o znaczeniu fizycznym: tarcie, opóźnienie, masa.",
+      sygnal: "Różnica między tym, co przewiduje wzór, a tym, co zmierzono.",
+      popr: "Dopasowanie tych kilku liczb, często jednym obliczeniem.",
+      spr: "Ruch, którego nie było w pomiarach.",
+      arm: "Kilkanaście krótkich ruchów jednego stawu, żeby wyznaczyć tarcie i opóźnienie serwa.",
+      weak: "Działa tylko na tyle, na ile wzór opisuje rzeczywistość. Luzu, którego we wzorze nie ma, nie znajdzie.",
+      s: ["ruchy pomiarowe", "kilka liczb fizycznych", "wzór kontra pomiar", "dopasuj liczby", "ruch spoza pomiarów"],
+      row: ["Różnica między wzorem a pomiarem", "Krótka seria ruchów pomiarowych", "Ok. 100 zapisów po 6 s dla jednego typu serwa (z przeglądu)"] },
+    { id: "wrodzone", name: "Wrodzona struktura", eng: "ewolucja u zwierząt, projekt inżyniera u robotów",
+      image: "Źrebię nie uczy się nóg od zera. Dostaje gotowy układ, który tylko dostraja.",
+      dosw: "Pokolenia przodków albo wcześniejsze projekty.",
+      uczen: "Budowa samego ucznia: co jest z czym połączone, zanim zacznie się nauka.",
+      sygnal: "Przeżył albo nie. Projekt zadziałał albo nie.",
+      popr: "Dobór i drobne zmiany między pokoleniami albo wersjami.",
+      spr: "Życie w prawdziwych warunkach.",
+      arm: "Pętla pozycyjna wbudowana w serwo: działa od pierwszej sekundy, bez żadnej nauki.",
+      weak: "Daje dobry start, ale według przeglądu nie przyspiesza późniejszej nauki, i zawodzi, gdy warunki odbiegają od założonych.",
+      s: ["pokolenia albo projekty", "budowa ucznia", "przeżył albo nie", "dobór między wersjami", "prawdziwe warunki"],
+      row: ["Przeżycie albo działający projekt", "Pokolenia przodków, wcześniejsze wersje", "Bardzo dużo, ale zapłacone wcześniej"] }
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var chips = $("chips");
+  var current = 1;
+
+  function showType(i) {
+    current = i;
+    var t = TYPES[i];
+    $("t-name").textContent = t.name;
+    $("t-eng").textContent = t.eng;
+    $("t-image").textContent = t.image;
+    $("a-dosw").textContent = t.dosw;
+    $("a-uczen").textContent = t.uczen;
+    $("a-sygnal").textContent = t.sygnal;
+    $("a-popr").textContent = t.popr;
+    $("a-spr").textContent = t.spr;
+    $("t-arm").textContent = t.arm;
+    $("t-weak").textContent = t.weak;
+    $("s-dosw").textContent = t.s[0];
+    $("s-uczen").textContent = t.s[1];
+    $("s-sygnal").textContent = t.s[2];
+    $("s-popr").textContent = t.s[3];
+    $("s-spr").textContent = t.s[4];
+    Array.prototype.forEach.call(chips.children, function (c, k) {
+      c.setAttribute("aria-pressed", k === i ? "true" : "false");
+    });
+  }
+
+  TYPES.forEach(function (t, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = t.name;
+    b.addEventListener("click", function () { showType(i); });
+    chips.appendChild(b);
+    var tr = document.createElement("tr");
+    [t.name, t.row[0], t.row[1], t.row[2], t.weak].forEach(function (txt) {
+      var td = document.createElement("td"); td.textContent = txt; tr.appendChild(td);
+    });
+    $("tbody").appendChild(tr);
+  });
+  showType(current);
+
+  // ---------- Demonstracja trzech sygnałów ----------
+  var map = $("map"), chart = $("chart");
+  var mctx = map.getContext("2d"), cctx = chart.getContext("2d");
+  var R = 2.2;                 // zakres pokręteł: od -R do R
+  var A = 1, B = 6;            // krzywizny doliny (wydłużona miska)
+  var THETA = 0.6;             // obrót doliny
+  var COS = Math.cos(THETA), SIN = Math.sin(THETA);
+  var GOAL = 0.01, MAXSTEPS = 8000;
+  var D = 10;                  // liczba pokręteł; mapa pokazuje dwa pierwsze
+  var target, curv, agents, steps, running, raf = 0, seed = 7;
+
+  function rnd() { // prosty generator powtarzalny
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+  function gauss() {
+    var u = Math.max(rnd(), 1e-9), v = rnd();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  }
+  function err(w) {
+    var dx = w[0] - target[0], dy = w[1] - target[1];
+    var u = COS * dx + SIN * dy, v = -SIN * dx + COS * dy;
+    var e = A * u * u + B * v * v;
+    for (var i = 2; i < D; i++) { var d = w[i] - target[i]; e += curv[i] * d * d; }
+    return e;
+  }
+  function grad(w) {
+    var dx = w[0] - target[0], dy = w[1] - target[1];
+    var u = COS * dx + SIN * dy, v = -SIN * dx + COS * dy;
+    var gu = 2 * A * u, gv = 2 * B * v;
+    var g = [COS * gu - SIN * gv, SIN * gu + COS * gv];
+    for (var i = 2; i < D; i++) g.push(2 * curv[i] * (w[i] - target[i]));
+    return g;
+  }
+  function clampR(v) { return Math.max(-R, Math.min(R, v)); }
+
+  function params() {
+    var s = +$("r-step").value / 100, n = +$("r-noise").value / 100;
+    return { lr: 0.004 + s * 0.172, sigma: 0.03 + s * 0.42, noise: n };
+  }
+
+  function reset(newSeed) {
+    if (newSeed) seed = (Date.now() & 0xffff) + 11;
+    target = [(rnd() - 0.5) * 1.6, (rnd() - 0.5) * 1.6];
+    curv = [A, B];
+    var ang = rnd() * Math.PI * 2;
+    var start = [clampR(target[0] + Math.cos(ang) * 1.7), clampR(target[1] + Math.sin(ang) * 1.7)];
+    for (var i = 2; i < D; i++) {
+      target.push((rnd() - 0.5) * 1.6);
+      curv.push(1 + 5 * rnd());
+      start.push(clampR(target[i] + (rnd() < 0.5 ? -0.5 : 0.5)));
+    }
+    var sig0 = params().sigma;
+    agents = ["dir", "score", "none"].map(function (k) {
+      return { k: k, w: start.slice(), x: start[0], y: start[1], sig: sig0, trail: [[start[0], start[1]]], errs: [err(start)], hit: null };
+    });
+    steps = 0;
+  }
+
+  function stepOnce() {
+    var p = params(), i;
+    steps++;
+    agents.forEach(function (a) {
+      if (a.k === "dir") {
+        var g = grad(a.w);
+        for (i = 0; i < D; i++) a.w[i] = clampR(a.w[i] - p.lr * (g[i] + p.noise * 6 * gauss()));
+      } else if (a.k === "score") {
+        // próbna zmiana wszystkich pokręteł naraz; zostaje tylko wtedy, gdy ocena się poprawiła
+        var cand = a.w.map(function (v) { return clampR(v + a.sig * gauss()); });
+        var eNew = err(cand) + p.noise * 0.6 * gauss();
+        var eOld = err(a.w) + p.noise * 0.6 * gauss();
+        if (eNew < eOld) { a.w = cand; a.sig = Math.min(a.sig * 1.22, 0.6); }
+        else { a.sig = Math.max(a.sig * 0.95, 1e-4); }
+      } else {
+        for (i = 0; i < D; i++) a.w[i] = clampR(a.w[i] + p.sigma * gauss());
+      }
+      a.x = a.w[0]; a.y = a.w[1];
+      var e = err(a.w);
+      a.trail.push([a.x, a.y]);
+      a.errs.push(e);
+      if (a.hit === null && e < GOAL) a.hit = steps;
+    });
+  }
+
+  function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function colorOf(k) { return css(k === "dir" ? "--c-dir" : k === "score" ? "--c-score" : "--c-none"); }
+
+  function drawMap() {
+    var W = map.width, H = map.height, ctx = mctx;
+    var ink = css("--ink"), line = css("--line"), muted = css("--muted");
+    ctx.clearRect(0, 0, W, H);
+    var px = function (x) { return (x + R) / (2 * R) * W; };
+    var py = function (y) { return H - (y + R) / (2 * R) * H; };
+    var sx = W / (2 * R), sy = H / (2 * R);
+    // poziomice: elipsy o stałym błędzie
+    [0.05, 0.3, 0.9, 2, 3.6, 5.8, 9, 13].forEach(function (lv) {
+      ctx.beginPath();
+      for (var i = 0; i <= 72; i++) {
+        var t = i / 72 * Math.PI * 2;
+        var u = Math.sqrt(lv / A) * Math.cos(t), v = Math.sqrt(lv / B) * Math.sin(t);
+        var x = target[0] + COS * u - SIN * v, y = target[1] + SIN * u + COS * v;
+        if (i === 0) ctx.moveTo(px(x), py(y)); else ctx.lineTo(px(x), py(y));
+      }
+      ctx.strokeStyle = line; ctx.lineWidth = 1; ctx.stroke();
+    });
+    // cel
+    ctx.strokeStyle = ink; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(px(target[0]), py(target[1]), 9, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(px(target[0]), py(target[1]), 2.5, 0, Math.PI * 2); ctx.fillStyle = ink; ctx.fill();
+    ctx.font = "500 13px 'IBM Plex Sans', system-ui, sans-serif"; ctx.fillStyle = muted;
+    var lx = px(target[0]) + 14, ly = py(target[1]) - 12;
+    if (lx > W - 40) lx = px(target[0]) - 44;
+    if (ly < 16) ly = py(target[1]) + 24;
+    ctx.fillText("cel", lx, ly);
+    // ślady
+    agents.forEach(function (a) {
+      var c = colorOf(a.k);
+      ctx.beginPath();
+      var n = a.trail.length, from = Math.max(0, n - 500);
+      for (var i = from; i < n; i++) {
+        var q = a.trail[i];
+        if (i === from) ctx.moveTo(px(q[0]), py(q[1])); else ctx.lineTo(px(q[0]), py(q[1]));
+      }
+      ctx.strokeStyle = c; ctx.lineWidth = a.k === "none" ? 1.2 : 2; ctx.globalAlpha = a.k === "none" ? 0.7 : 0.95; ctx.stroke();
+      ctx.globalAlpha = 1;
+      ctx.beginPath(); ctx.arc(px(a.x), py(a.y), 6, 0, Math.PI * 2); ctx.fillStyle = c; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = css("--bg"); ctx.stroke();
+    });
+    // start
+    var s0 = agents[0].trail[0];
+    ctx.fillStyle = muted;
+    ctx.beginPath(); ctx.arc(px(s0[0]), py(s0[1]), 3, 0, Math.PI * 2); ctx.fill();
+    var tx = px(s0[0]) + 8, ty = py(s0[1]) + 16;
+    if (tx > W - 48) tx = px(s0[0]) - 44;
+    if (ty > H - 6) ty = py(s0[1]) - 8;
+    ctx.fillText("start", tx, ty);
+    // osie
+    ctx.fillStyle = muted; ctx.font = "400 12px 'IBM Plex Mono', monospace";
+    ctx.fillText("pokrętło 1 →", 10, H - 10);
+    ctx.save(); ctx.translate(16, H - 34); ctx.rotate(-Math.PI / 2); ctx.fillText("pokrętło 2 →", 0, 0); ctx.restore();
+  }
+
+  function drawChart() {
+    var W = chart.width, H = chart.height, ctx = cctx;
+    var line = css("--line"), muted = css("--muted");
+    ctx.clearRect(0, 0, W, H);
+    var L = 58, Rr = 14, T = 16, Bm = 38;
+    var xmax = 200; while (xmax < steps) xmax *= 2;
+    var lo = -4, hi = 2; // log10 błędu
+    var X = function (s) { return L + s / xmax * (W - L - Rr); };
+    var Y = function (e) { var l = Math.log(Math.max(e, 1e-4)) / Math.LN10; l = Math.max(lo, Math.min(hi, l)); return T + (hi - l) / (hi - lo) * (H - T - Bm); };
+    ctx.font = "400 12px 'IBM Plex Mono', monospace"; ctx.textBaseline = "middle";
+    [[100, "100"], [10, "10"], [1, "1"], [0.1, "0,1"], [0.01, "0,01"], [0.001, "0,001"], [0.0001, "0,0001"]].forEach(function (g) {
+      var y = Y(g[0]);
+      ctx.strokeStyle = line; ctx.lineWidth = 1; ctx.setLineDash(g[0] === GOAL ? [6, 4] : []);
+      ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(W - Rr, y); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = muted; ctx.textAlign = "right"; ctx.fillText(g[1], L - 8, y);
+    });
+    ctx.textAlign = "left"; ctx.fillStyle = muted;
+    ctx.fillText("próg „trafił w cel”", L + 6, Y(GOAL) - 10);
+    ctx.textBaseline = "alphabetic"; ctx.textAlign = "center";
+    for (var s = 0; s <= xmax; s += xmax / 4) { ctx.fillText(String(Math.round(s)), X(s), H - 18); }
+    ctx.fillText("kroki nauki", (L + W - Rr) / 2, H - 3);
+    agents.forEach(function (a) {
+      ctx.beginPath();
+      var n = a.errs.length, stride = Math.max(1, Math.floor(n / 600));
+      for (var i = 0; i < n; i += stride) {
+        var x = X(i), y = Y(a.errs[i]);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.lineTo(X(n - 1), Y(a.errs[n - 1]));
+      ctx.strokeStyle = colorOf(a.k); ctx.lineWidth = 2; ctx.stroke();
+      ctx.beginPath(); ctx.arc(X(n - 1), Y(a.errs[n - 1]), 4, 0, Math.PI * 2); ctx.fillStyle = colorOf(a.k); ctx.fill();
+    });
+  }
+
+  function fmt(e) {
+    if (e >= 10) return e.toFixed(0);
+    if (e >= 0.1) return e.toFixed(2).replace(".", ",");
+    return e.toFixed(4).replace(".", ",");
+  }
+  function updateText() {
+    var by = {};
+    agents.forEach(function (a) {
+      by[a.k] = a;
+      $("n-" + a.k).textContent = a.hit === null ? "—" : String(a.hit);
+      $("e-" + a.k).textContent = "błąd teraz " + fmt(a.errs[a.errs.length - 1]) + " · krok " + steps;
+    });
+    var p = params();
+    $("o-step").textContent = (+$("r-step").value) + "%";
+    $("o-noise").textContent = (+$("r-noise").value) + "%";
+    var v;
+    if (by.dir.hit !== null && by.score.hit !== null) {
+      var ratio = by.score.hit / by.dir.hit;
+      v = "Ten, kto słyszy kierunek, trafił w " + by.dir.hit + " krokach; ten, kto słyszy tylko ocenę, w " + by.score.hit +
+          (ratio >= 1.5 ? ", czyli ok. " + ratio.toFixed(0) + " razy wolniej." : ".") +
+          (by.none.hit === null ? " Ten, kto nie słyszy nic, nadal błądzi." : "");
+    } else if (by.dir.hit !== null) {
+      v = steps >= MAXSTEPS
+        ? "Ten, kto słyszy kierunek, trafił w " + by.dir.hit + " krokach. Ten, kto słyszy tylko ocenę, nie trafił w " + MAXSTEPS + " krokach."
+        : "Ten, kto słyszy kierunek, trafił w " + by.dir.hit + " krokach. Ten, kto słyszy tylko ocenę, jeszcze szuka (krok " + steps + ").";
+    } else if (by.score.hit !== null) {
+      v = "Przy tych ustawieniach ten, kto słyszy tylko ocenę, trafił w " + by.score.hit + " krokach, a ten, kto słyszy kierunek, jeszcze nie: krok jest za duży albo sygnał zbyt zaszumiony.";
+    } else if (steps >= MAXSTEPS) {
+      v = "Po " + MAXSTEPS + " krokach nikt nie trafił. Zmniejsz krok albo szum i zacznij od nowa.";
+    } else {
+      v = "Trwa nauka…";
+    }
+    $("verdict").textContent = v;
+  }
+  function render() { drawMap(); drawChart(); updateText(); }
+
+  function done() {
+    return steps >= MAXSTEPS || (agents[0].hit !== null && agents[1].hit !== null && steps > agents[1].hit + 60);
+  }
+  function setRunning(on) {
+    running = on;
+    $("b-run").textContent = on ? "Pauza" : (done() ? "Koniec — zacznij od nowa" : "Start");
+    if (on && !raf) raf = requestAnimationFrame(tick);
+  }
+  function tick() {
+    raf = 0;
+    if (!running) return;
+    var per = D <= 2 ? 1 : (D <= 10 ? 5 : 24);
+    for (var i = 0; i < per; i++) { if (!done()) stepOnce(); }
+    render();
+    if (done()) { setRunning(false); return; }
+    raf = requestAnimationFrame(tick);
+  }
+
+  $("b-run").addEventListener("click", function () {
+    if (done()) { reset(true); render(); setRunning(true); return; }
+    setRunning(!running);
+  });
+  $("b-new").addEventListener("click", function () { reset(true); render(); setRunning(true); });
+  Array.prototype.forEach.call($("dims").children, function (btn) {
+    btn.addEventListener("click", function () {
+      D = +btn.getAttribute("data-d");
+      Array.prototype.forEach.call($("dims").children, function (o) { o.setAttribute("aria-pressed", o === btn ? "true" : "false"); });
+      reset(true); render(); setRunning(true);
+    });
+  });
+  ["r-step", "r-noise"].forEach(function (id) { $(id).addEventListener("input", function () { updateText(); }); });
+
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  reset(false);
+  var pre = reduce ? 600 : 40;         // strona od razu pokazuje ślady, nie pustą mapę
+  for (var i = 0; i < pre && !done(); i++) stepOnce();
+  render();
+  setRunning(!reduce && !done());
+
+  // przerysuj po zmianie motywu i po wczytaniu czcionek
+  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  if (window.matchMedia) {
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    if (mq.addEventListener) mq.addEventListener("change", render);
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+})();
+</script>
+</body>
+</html>
