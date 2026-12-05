@@ -11,7 +11,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from src.analysis.trials import bootstrap_ci_median, paired_permutation_test, summarize
+from src.analysis.trials import bootstrap_ci_median, paired_permutation_test, sign_flip_p, summarize
 
 D = ROOT / "logs" / "E2"
 LEARNED = ["NN", "PD_za", "PD_przed", "PARA_przed", "PARA_za", "JEDEN", "MALY_przed"]
@@ -53,12 +53,10 @@ def slopes(grids, suffix=""):
         "mean": np.array([np.mean([slope(g, t, suffix) for t in TASKS]) for g in grids])}
 
 
-def perm_less(a, b, n=20000, seed=0):
-    """Jednostronne p, że a < b (pary), test permutacyjny ze zmianą znaku różnic."""
-    d = np.asarray(b) - np.asarray(a)
-    rng = np.random.default_rng(seed)
-    null = (rng.choice([-1.0, 1.0], size=(n, len(d))) * d).mean(1)
-    return float((null >= d.mean() - 1e-12).mean())
+def p_less(a, b, key):
+    """Jednostronne p, że a < b (pary po ziarnie): src.analysis.trials.sign_flip_p na różnicach b − a (dokładny do 16 par)."""
+    r = sign_flip_p(np.asarray(b) - np.asarray(a))
+    return {key: r["p_jednostronne"], "p_metoda": r["metoda"], "p_minimalne": r["p_minimalne_osiagalne"], "n_par": r["n_par"]}
 
 
 def main(stage="main"):
@@ -74,7 +72,7 @@ def main(stage="main"):
             return None
         ra = float(np.median(S[a][key]) / np.median(S[b][key]))
         return {"a": a, "b": b, "mediana_a": round(float(np.median(S[a][key])), 5), "mediana_b": round(float(np.median(S[b][key])), 5),
-                "stosunek_median": round(ra, 3), "p_a_mniejsze": perm_less(S[a][key], S[b][key])}
+                "stosunek_median": round(ra, 3)} | p_less(S[a][key], S[b][key], "p_a_mniejsze")
 
     c = {k: cmp(*k.split("|")) for k in ("PARA_przed|PARA_za", "PARA_przed|JEDEN", "PD_przed|PD_za", "PARA_za|JEDEN", "PD_przed|NN", "PARA_przed|KLASYKA_przed", "PARA_przed|MALY_przed")}
     c |= {f"{k}|{t}": cmp(*k.split("|"), key=t) for k in ("PARA_przed|JEDEN", "PARA_przed|PARA_za") for t in TASKS}
@@ -111,7 +109,7 @@ def main(stage="main"):
         js = json.load(open(so))["J"]
         sets = [js] if stage == "pilot" else list(js.values())  # pilot: jeden zestaw; główny: 12 zestawów zadań i szumu
         sl = {k: np.array([np.polyfit(SLOPE_D, [x[k][str(d)] for d in SLOPE_D], 1)[0] for x in sets]) for k in ("PD_przed", "PD_za", "SERWO")}
-        out["C2"] = {k: round(float(np.median(v)), 5) for k, v in sl.items()} | {"p_PD_przed_mniejsze": perm_less(sl["PD_przed"], sl["PD_za"]), "n_zestawow": len(sets)}
+        out["C2"] = {k: round(float(np.median(v)), 5) for k, v in sl.items()} | p_less(sl["PD_przed"], sl["PD_za"], "p_PD_przed_mniejsze")
 
     # werdykt według progów z prerejestracji
     v = {}
