@@ -4,6 +4,72 @@ W przejrzanej literaturze nie znaleziono ani jednej publikacji, w której sterow
 
 **Jak czytać oznaczenia.** Przy liczbach, których nie potwierdzono w pełnym tekście, zostają znaczniki z notatek, ujednolicone do czterech: **[PT]** — czytano fragmenty pełnego tekstu (wyniki, ograniczenia; prawie nigdy całość); **[ABS]** — tylko streszczenie pracy (w części notatek zapisywane jako [A]); **[SNIP]** — tylko skrót zwrócony przez wyszukiwarkę, źródła nie otwierano (w części notatek [S]); **[P]** — z pamięci, niezweryfikowane. Liczba bez znacznika pochodzi z fragmentu pełnego tekstu. Oceny nowości mają trzy stopnie: ZNANE, CZĘŚCIOWO ZNANE, NIE ZNALAZŁEM — ten ostatni znaczy „nie pojawiło się w wypisanych zapytaniach", a nie „nie istnieje". Litery g, d, δ i SMD oznaczają wielkość efektu w badaniach na ludziach (umownie: 0,2 mały, 0,5 średni, 0,8 duży); metaanaliza to zbiorcze przeliczenie wielu badań; p to szansa, że taki wynik wyszedłby z samego przypadku; preprint to praca udostępniona przed recenzją.
 
+## Poprawki po audycie (2026-12-05)
+
+Raport poprawiono według dwóch audytów: `research_notes/Pytania integracja i myślenie/audyt_niespojnosci_rundy_1_2.md` (33 ustalenia A01–A33: KRYTYCZNE A01–A02, ISTOTNE A03–A20 i A33, DROBNE A21–A32) oraz `research_notes/Pytania integracja i myślenie/weryfikacja_kluczowych_twierdzen.md` (sprawdzenie 17 twierdzeń u źródła; tu jako W1–W17, z W13a i W13b). Wynik własny projektu opisano według `findings.md` (sekcja 1v, H85, H86). Nie dodano nowych tez ani literatury spoza obu audytów; żadnej tezy nie usunięto. Gdy audyt nie rozstrzygał sprawy, niepewność wpisano do karty.
+
+| id | waga / werdykt źródła | gdzie | co zmieniono | werdykt nowości zmieniony? |
+|---|---|---|---|---|
+| A01 | KRYTYCZNE | T7 (Nowość), tabela „Kolejność” | NIE ZNALAZŁEM zostaje tylko dla składnika (D), czyli późnego włączenia pomocy; trzy harmonogramy porównało α-RPO | **tak: T7 NIE ZNALAZŁEM → CZĘŚCIOWO ZNANE** |
+| A02 | KRYTYCZNE | T7 (Przewidywanie), T10 | rozdzielono „wcześnie, wygaszana” od „wcześnie, nagle wyłączona”; α-RPO przewiduje dla wygaszanej brak straty albo zysk; w T10 dodano warunek i ryzyko „nie ma czego naprawiać” | nie |
+| A03 | ISTOTNE | wstęp, „Wynik projektu…”, ograniczenia, wnioski | główna liczba to +5,7% przy 2400 krokach (p = 0,034) przy remisie w zakresie; +9,1% i +7,1% opisano jako splątane z krzywą wymiany (garb przy 600–1200 krokach; przy 600 krokach i tym samym koszcie w zakresie PD o 3,2% lepsze poza zakresem) | nie |
+| A04 | ISTOTNE | T21, wstęp, grupa F, „Kolejność”, uwaga koordynatora | korelację r = −0,85 wyprowadzono z tych samych biegów: test wymaga ≥ 30 nowych ziaren albo ogranicza się do zestawu z Iteracji 86; T21 wyjęta z „Na już” | nie |
+| A05 | ISTOTNE | T9, kontrole T7 i T9, „Wynik projektu…” | „projekt widzi efekt kolejności … zgodne z zasadą” → efekt nierozstrzygnięty, porównanie z grawitacją było w różnych miarach; kontrola wymaga nowego pomiaru poza zakresem | nie |
+| A06 | ISTOTNE | mapa (sporne), T22, kierunki odradzane | 17 → 41 ms poprawione na 17 → 32 ms przy losowaniu samego opóźnienia; 38–41 ms tylko przy pełnym losowaniu i nieudanym transferze | nie |
+| A07 | ISTOTNE | T13, T25 | „efekt > 60%” zastąpiono opisem zadania z przeciwnymi polami; 60% to dno krzywej strojenia; kontekst zanika po ok. 1 s | nie |
+| A08 | ISTOTNE | kierunki odradzane (sen) | pokazano obie metaanalizy: Pan i Rickard 2015 oraz Schmid i in. 2020 (g = 0,43) | nie |
+| A09 | ISTOTNE | mapa, T3, wiersz (B) | „RL uczy się w każdym reżimie” dostało warunek osobnego strojenia dla każdego reżimu (≥ 99%, cztery narożniki; jak W2) | nie |
+| A10 | ISTOTNE | mapa, zastrzeżenie o kodzie, T1, ograniczenia | 93,5% przypisano polityce z wzmocnieniami uczonymi; stałe PD 65,6% (jak W4) | nie |
+| A11 | ISTOTNE | wiersz (B) | „Tune to Learn” przeniesione do kolumny „Czym się różni”: inna zmienna, wartość wzmocnień | nie; (B) zostaje CZĘŚCIOWO ZNANE |
+| A12 | ISTOTNE | T1 (test zabójczy) | pozorny układ 2 × 2 zastąpiono trzema ramionami; 2 × 2 z opóźnieniem zerowym jako wariant | nie |
+| A13 | ISTOTNE | T4 (kontrole, wynik obalający) | kontrolę „przy zerowym opóźnieniu przewaga znika” zastąpiono testem interakcji częstotliwość × opóźnienie | nie |
+| A14 | ISTOTNE | T24 | dodano ucznia z tym samym modelem dwóch hipotez i dopasowaniem biernym; uczeń losowy ma ten sam model | nie |
+| A15 | ISTOTNE | T2, T22 (nagłówki, test, koszt), wstęp, grupa F, „Kolejność” | wag nie zapisano: T22 i gęsta siatka T2 wymagają ponownego treningu | nie |
+| A16 | ISTOTNE | T7 (Przewidywanie) | ramię „w połowie” ustawiono względem pomiaru: odzysk ≥ 1/2 straty przy 24 ziarnach (dotąd 1/3–1/2) | nie |
+| A17 | ISTOTNE | T8 | „nikt nie mierzył” zawężono do układu FEL | nie; zawężono zakres „NIE ZNALAZŁEM” |
+| A18 | ISTOTNE | T11 | dopisano wynik RILC z zaburzeniem (0,071 wobec 0,112 rad); „niedopasowany model” to szum wejścia | nie |
+| A19 | ISTOTNE | wstęp, mapa (ustalone), T11 | „3–20 powtórzeń” tylko dla ramion o wysokiej powtarzalności; 6-DoF: 100–150 prób albo brak zbieżności | nie |
+| A20 | ISTOTNE | werdykt zbiorczy, wiersz (B) | dopisano, że (B) stoi praktycznie na jednym preprincie (α-RPO) | nie |
+| A33 | ISTOTNE | „Wynik projektu…”, zastrzeżenie o kodzie, ograniczenia | „poza zakresem” to wszystkie czynniki fizyki naraz, a miara jest zdominowana przez opóźnienie; dla samych mas znak jest przeciwny | nie |
+| A21 | DROBNE | T13 | „20–87%” → maksima 87 / 48 / 30 / 20% w symulacji oraz 19,5% na sprzęcie (ViperX) | nie |
+| A22 | DROBNE | kierunki odradzane, T26 | g = 0,44 → 0,107 przypisano DOI 8d3nb, moc 6% — DOI 3nhtc | nie |
+| A23 | DROBNE | T7 (zasada), kierunki odradzane | Bellanda oznaczono jako metaanalizę z dydaktyki (pomoc informacyjna) | nie |
+| A24 | DROBNE | kierunki odradzane (informacja zwrotna) | dodano odnośnik v2cp7 [ABS]; liczby g zostają z tagiem [SNIP] | nie |
+| A25 | DROBNE | T25 | „odpowiednika nie znaleziono” zawężono do samodzielnego odkrywania cechy | nie |
+| A26 | DROBNE | T15 (kontrole) | rozdzielono regulator z 2–5 epizodów i politykę z 10 epizodów | nie |
+| A27 | DROBNE | wstęp, „Wynik projektu…”, T7 | „6–9%” → 5,7–9,1%; p podano osobno dla 600 i 2400 kroków | nie |
+| A28 | DROBNE | T3 (b) | zapisano, że Xie i in. 2020 przewiduje wynik zerowy | nie |
+| A29 | DROBNE | wstęp, sekcja tez, T24–T26 | liczba tez (23 + 3 = 26); pole „Wątki” w T24–T26; nazwa pola w T26 jak w T10 (częściowo — niżej) | nie |
+| A30 | DROBNE | mapa (ustalone) | przy 93% wobec 75% dopisano „różnica nieistotna (p = 0,07)” | nie |
+| A31 | DROBNE | mapa | tagi przy Izzi [PT, jeden mięsień] i Miall [PT] (częściowo — niżej) | nie |
+| W1 | α-RPO: POTWIERDZONE | wiersz (B), T7, T10 | czasy to 5 okrążeń z karą 5 s za kolizję; strata stałej bazy pochodzi głównie z kolizji; harmonogram „pierwsze 25%” oznaczono jako niesprawdzony u źródła | nie |
+| W2 | Tune to Learn: CZĘŚCIOWO | mapa, wiersz (B), T2, T3, T4 | tekst z sekcji 3.1 (warunek strojenia, 0,043 dla regionu wobec reszty siatki, Franka, drgania); T4: praca nie bada opóźnienia; T2: β_Kd > 0; bez „RSS 2026” | nie |
+| W3 | K_D^eff: POTWIERDZONE | wiersz (C), T2 | δt to opóźnienie dyskretyzacji, przybliżenie pierwszego rzędu, J^eff; przy 7–9 krokach dokładny warunek stabilności | nie |
+| W4 | ImpedanceMimic: CZĘŚCIOWO | mapa, T1, T3, zastrzeżenie o kodzie, ograniczenia | tekst z sekcji 3.2: 93,5% uczone / 65,6% stałe / 3,3% moment; 2× sztywność → 60,1%; w T1 kontrolować K_P | nie |
+| W6 | PEA: CZĘŚCIOWO | T24, kierunki odradzane (obszary zajęte) | sonda porusza kolejno każdą osią (30 kroków); 42,8 → 76,3 przy sprzężonej zmianie kamery i wzmocnień; sprzęt p = 0,17; δ ≤ 3 | nie |
+| W8 | SOAR: POTWIERDZONE | T26 | tag [SNIP] → [PT]; „transfer” to zadania matematyczne na innym zbiorze; niepewność oceny wpisano do karty | nie (zapisano niepewność) |
+| W10 | Mulligan: POTWIERDZONE | mapa (ustalone) | Robosuite Square; HiL-SERL w porcie autorów, jedno ziarno | nie |
+| W11 | HIL-SERL: POTWIERDZONE | mapa (ustalone) | dopisano residual RL 0 / 0 / 97% z tej samej tabeli | nie |
+| W13a | 2606.22062: CZĘŚCIOWO | mapa (ustalone), T15 | „luka symulator–sprzęt” → eksperyment sim-to-sim; zastrzeżenie autorów o niedopasowaniu strukturalnym; dla SO-101 dowód słabnie | nie |
+| W13b | 2612.03747: POTWIERDZONE | mapa, T15, kierunki odradzane | dopisano „w ocenie symulacyjnej, 3 ziarna” | nie |
+| W14 | Squint: POTWIERDZONE | mapa (sporne) | konieczność losowania bez ablacji; losowanie głównie wizualne i obiektowe | nie |
+| W15 | Leveling: POTWIERDZONE | reguły wspólne, kierunki odradzane | symulacja; klasyka lepsza w zadaniach wolnych, RL w zwinnych | nie |
+| W16 | digital sphinx: POTWIERDZONE | reguły wspólne | „uczona warstwa” → sieć-dekoder trenowana głębokim RL | nie |
+
+**Czego celowo nie zastosowano i dlaczego.**
+
+- **A32** (DROBNE) — dotyczy wyłącznie notatek (różne miejsca publikacji „Tune to Learn”). Raport nie podaje miejsca publikacji; zgodnie z W2 nigdzie nie wpisano „RSS 2026”.
+- **Części ustaleń dotyczące tylko notatek** — A06 (`struktura`), A08 (tagi w `bio_dorosli`), A21 (tytuły w `neuro` i `struktura`), A25 (`bio_dorosli`), A30 („~70%”, „autorzy zaznaczają”). Edytowano tylko raport, więc w raporcie poprawiono tylko jego część tych ustaleń.
+- **A29, częściowo** — nagłówka „Dwadzieścia trzy tezy…” nie zmieniono, bo opisuje sekcję z T1–T23, a T24–T26 stoją w osobnej sekcji. Pod nagłówkiem dopisano zdanie o łącznej liczbie 26. Pole „Wątki” w T24–T26 nie ma treści z notatek, bo tezy pochodzą od właściciela projektu.
+- **A31, częściowo** — tagi przeniesiono tylko tam, gdzie karty je mają (Izzi, Miall). Pozostałe liczby w mapie nie mają tagu w żadnej karcie, więc według legendy pochodzą z fragmentów pełnego tekstu. Ustalenie słabszych tagów wymaga powrotu do notatek.
+- **Tolerancja liczbowa granicy τ w T1 i próg „wyraźnie dodatnie” w T2** — audyt wymaga zapisania tych progów przed pomiarem, ale ich nie ustala. Karty zapisują ten wymóg bez wartości. Audyt sam zastrzega, że liczył τ dla domyślnych wzmocnień skryptu i nie sprawdzał, czy biegi 83–86 ich nie zmieniły.
+- **Ocena T26 „przenoszenie między światami”** — W8 skłania się ku NIE ZNALAZŁEM, ale weryfikacja nie czytała dwóch innych prac z karty (Yang i in. 2018, Xu i in. 2023). Werdyktu nie zmieniono; niepewność wpisano do karty.
+- **Harmonogram wygaszania w α-RPO („liniowo w pierwszych 25%”)** — oba audyty go używają, ale pochodzi z notatki; weryfikacja u źródła go nie opisała. Liczbę zostawiono w T7 i T10 z tym zastrzeżeniem.
+- **W5, W7, W9, W12, W17** — POTWIERDZONE, a raport jest ze źródłem zgodny (W7: wiersz o ReGround był poprawny). Dodatkowy kontekst z tabeli weryfikacji (np. W5: inne dni i słabsze światło dla π0.5; W17: czas reakcji, funkcja wykładnicza lub APEX) nie należał do poprawek z sekcji 3.
+- **Sekcja 4 weryfikacji** (uzgodnienia między źródłami: wielkość wzmocnień jako trzecia oś, „wzmocnienie pętli polityki” zamiast samej częstotliwości w T4, amplituda residualu w T7 i T8, nieporównywalność „godzin treningu”, PEA przy 7–9 krokach, Kleinman dla T7 i T9) — to hipotezy weryfikatora, a nie poprawki. Wpisano tylko to, co powtarza sekcja 3: kontrola K_P w T1, β_Kd w T2, δ ≤ 3 w T24.
+- **Sekcja 4 audytu** (12 twierdzeń do sprawdzenia u źródła: pełny tekst Sheahana i in., Hadjiosif i in. dla T21, Hidler i Rymer, de Vlugt i in., g = 0,21 i 0,06, Pan i Rickard 2017, Kluzik i in., 2609.36182, 2403.14864) — wymaga źródeł, których jeszcze nikt nie czytał; tych miejsc nie zmieniano.
+- **Weryfikacja kodu symulatora i pozycje 1b audytu** — zgodne, bez poprawek poza A33.
+
 ## Mapa dziedziny: ustalone jest niewiele, sporne są wzmocnienia i losowanie fizyki, niezmierzone — tanie serwa
 
 Najpierw kilka pojęć, bez których dalsza część jest nieczytelna.
