@@ -39,3 +39,67 @@ Notatka robocza dla wątku „jakieś myślenie” (prośba właściciela). Budu
 - **Transfer (T28):** agenci Minipacman trenowani na 5/10/100 labiryntach, test na nowych: z modelem wyuczonym „very slight gains … up to 125 simulations”, potem ostry spadek (składanie się błędów modelu); z idealnym symulatorem lepiej, zwłaszcza przy małej liczbie labiryntów treningowych, ale plateau „at a much lower value than what would be obtained by training the agent directly on the task”. Wniosek autorów: „Planning alone is insufficient to drive strong generalization”.
 - **Ograniczenia:** jedna rodzina algorytmów (MuZero), zadania z gęstym treningiem (miliony kroków), nie mierzono reżimu małej liczby prób.
 
+### Przyroda i ludzie: replay, preplay, VTE, planowanie, symulacja
+
+**Z5. Pfeiffer B. E., Foster D. J., „Hippocampal place-cell sequences depict future paths to remembered goals”, 2013, Nature 497:74–79, PMID 23594744, PMC3990408.** URL: https://europepmc.org/article/MED/23594744 **[A — Europe PMC; pełny tekst (manuskrypt autorski) zwrócił błąd 500]**
+- Abstrakt: przed nawigacją do celu na otwartej arenie hipokamp szczura generuje krótkie sekwencje kodujące trajektorie „strongly biased to progress from the subject's current location to a known goal location”; sekwencje „predict immediate future behaviour, even in cases in which the specific combination of start and goal locations is novel”.
+- Ważne dla tez: to jest „myślenie o trasie”, której zwierzę dokładnie w tej kombinacji jeszcze nie przeszło — ale arena była wcześniej eksplorowana (model świata zbudowany z realnych prób). Liczby procentowe (udział zdarzeń skierowanych do celu) — nie odczytałem; nie podaję.
+
+**Z6. Mattar M. G., Daw N. D., „Prioritized memory access explains planning and hippocampal replay”, 2018, Nature Neuroscience 21:1609–1617, PMID 30349103, PMC6203620.** URL: https://europepmc.org/article/MED/30349103 **[PT — Europe PMC fullTextXML]**
+- Teoria normatywna (w ramach Dyna): użyteczność pojedynczej „kopii zapasowej” Bellmana = **gain × need** (zysk z poprawy wyboru w stanie docelowym × oczekiwana liczba przyszłych wizyt w nim, need = wiersz Successor Representation (I−γT)⁻¹). Gain napędza replay wsteczny (po nagrodzie/zaskoczeniu), need — replay w przód (przed wyborem).
+- Bez dopasowywania parametrów odtwarza jakościowo: równowagę replayu w przód i wstecz, zawartość replayu, efekty doświadczenia. Symulacje: agent z priorytetowym replayem uczy się szybciej niż agent model-free i niż Dyna z losowym replayem (liczba kroków do nagrody spada szybciej, Fig. 1d) — **ale model-free też się uczy, tylko wolniej** („disrupting replay slows learning without” jej uniemożliwienia).
+- Przewidywanie: replay negatywnego błędu predykcji jest bezużyteczny, gdy nie ma lepszej akcji (brak replayu po zmniejszonej nagrodzie), a użyteczny po szoku (można ominąć akcję).
+- **Ograniczenia (autorzy):** środowiska stacjonarne i deterministyczne, bez niepewności; „the calculation of gain … requires that the agent knows the effect of a backup on its policy prior to deciding whether to perform it” — „admittedly unrealistic”; brak mechanizmu obliczania priorytetu w mózgu. Czyli teoria mówi, KTÓRE obliczenia są warte wykonania, ale samo policzenie ich wartości jest prawie tak drogie, jak ich wykonanie (problem metarozumowania — patrz Z?).
+
+**Z7. Gillespie A. K., Astudillo Maya D. A., Denovellis E. L., …, Frank L. M., „Hippocampal replay reflects specific past experiences rather than a plan for subsequent choice”, 2021, Neuron 109(19):3149–3163, PMID 34450026, PMC8497431.** URL: https://europepmc.org/article/MED/34450026 **[A]**
+- Abstrakt: w dynamicznym zadaniu przestrzennym wymuszającym replay przed wyborem z pamięci „replay content was decoupled from subsequent choice and instead was enriched for representations of previously rewarded locations and places that had not been visited recently” → rola w zapisie pamięci, nie w bezpośrednim kierowaniu wyborem.
+- **Wynik sprzeczny z interpretacją Z5** (replay jako plan). Liczby nieodczytane.
+
+**Z8. Momennejad I., Otto A. R., Daw N. D., Norman K. A., „Offline replay supports planning in human reinforcement learning”, 2018, eLife 7:e32548, PMID 30547886, PMC6303108.** URL: https://elifesciences.org/articles/32548 **[PT — Europe PMC fullTextXML]**
+- fMRI + MVPA, n = 24, zadanie dwuetapowe z rewaluacją nagród (zmiana na drugim etapie musi zostać „przeniesiona” do wyboru w pierwszym bez ponownego przejścia).
+- Ludzie replanują w blokach rewaluacji (t(23) = 4,89, p < 0,0001), nie w kontrolnych (t(23) = −0,10). **Dowód replayu off-task (stan Stage I w czasie odpoczynku) koreluje z późniejszym replanowaniem: Spearman ρ = 0,54, p = 0,0068 w blokach rewaluacji; ρ = −0,13, p = 0,55 w kontrolnych.** W rozbiciu: istotne w warunku z szumem nagród (ρ = 0,48, p = 0,016), nieistotne bez szumu. Replay Stage II nie koreluje (ρ = 0,2, p = 0,17).
+- Sygnał błędu predykcji (bez znaku, „niepewność”) przewiduje późniejszy replay i replanowanie → zgodne z prioritized sweeping.
+- **Ograniczenia:** korelacja, n = 24, MVPA mierzy reinstatację kategorii (nie sekwencje); efekt zależny od warunku szumu. To „myślenie zastępujące ponowną próbę” w bardzo małym świecie (3 stany).
+
+**Z9. Redish A. D., „Vicarious trial and error”, 2016, Nature Reviews Neuroscience 17:147–159, PMID 26891625.** URL: https://doi.org/10.1038/nrn.2015.30 **[A]**
+- VTE: szczur w punkcie decyzji zatrzymuje się i „patrzy” w obie strony; od 2007 r. wiadomo, że komórki miejsca reprezentują wtedy naprzemiennie przyszłe ścieżki (serie theta). Paralele z ludzkim namysłem, pamięcią roboczą i „mental time travel”.
+- Uzupełnienie: **Papale, Zielinski, Frank, Jadhav, Redish 2016, Neuron, PMID 27866796 [A]** — tempo SWR (ostrych fal) w miejscu nagrody jest odwrotnie związane z VTE; przerywanie SWR **zwiększa** VTE. Czyli namysł w punkcie decyzji (VTE) pojawia się, gdy pewność jest niska; SWR/replay gdy pewność jest wysoka — dwa różne „rodzaje myślenia” o różnej funkcji.
+
+**Z10. Kabadayi C., Osvath M., „Ravens parallel great apes in flexible planning for tool-use and bartering”, 2017, Science 357:202–204, PMID 28706072.** URL: https://doi.org/10.1126/science.aam8138 **[A]**
+- Kruki planują zdarzenia niezwiązane z chowaniem pokarmu (narzędzie, wymiana) z opóźnieniem **do 17 godzin**, wykazują samokontrolę i uwzględniają odległość czasową; wynik „parallels that seen in apes”.
+- Spór: krytycy (np. Redshaw, Taylor, Suddendorf 2017, Current Biology „Flexible planning in ravens?” — **[P, niezweryfikowane]**) twierdzili, że wynik można wyjaśnić wyuczonym skojarzeniem wartości narzędzia, bez symulacji przyszłości. Nie pobierałem.
+
+**Z11. Battaglia P. W., Hamrick J. B., Tenenbaum J. B., „Simulation as an engine of physical scene understanding”, 2013, PNAS 110(45):18327–18332, PMID 24145417.** URL: https://doi.org/10.1073/pnas.1306572110 **[A]**
+- „Intuitive physics engine”: przybliżona, probabilistyczna symulacja (jak silnik gier) z szumem; jeden model dopasowany do 5 zadań psychofizycznych, oddaje kilka złudzeń i biasów.
+
+**Z12. Ludwin-Peery E., Bramley N. R., Davis E., Gureckis T. M., „Limits on simulation approaches in intuitive physics”, 2021, Cognitive Psychology 126:101396, PMID 34146795.** URL: https://doi.org/10.1016/j.cogpsych.2021.101396 **[A]**
+- Trzy „core tenets” podejść symulacyjnych (wielokrotna, zaszumiona symulacja + agregacja) są „incompatible with what we know about cognition more generally”; trzy eksperymenty z prostymi sądami fizycznymi „challenge these core predictions”. (Z tej samej grupy: efekt koniunkcji w sądach fizycznych, „Broken physics”, Psychological Science 2020 — **[P]**.) Ważne: symulacja jest tylko jedną z hipotez o „myśleniu fizycznym”; ludzie często używają heurystyk/reguł.
+
+**Z13. Callaway F., van Opheusden B., Gul S., Das P., Krueger P. M., Griffiths T. L., Lieder F., „Rational use of cognitive resources in human planning”, 2022, Nature Human Behaviour 6:1112–1125, PMID 35484209.** URL: https://doi.org/10.1038/s41562-022-01332-8 **[A]**
+- Model planowania z ograniczonymi zasobami (metarozumowanie: każda obliczona „węzeł” kosztuje) pozwala wyprowadzić optymalne strategie; heurystyki typu best-first są bliskie optimum tylko w niektórych warunkach. W paradygmacie mouse-tracking (ludzie odkrywają nagrody węzłów kliknięciem — „Mouselab-MDP”) ludzie dostosowują strategię planowania zgodnie z modelem optymalnym, ale nie z żadną pojedynczą heurystyką; są systematyczne odchylenia.
+
+### Maszyny: myślenie w czasie testu (LLM i modele rozumujące)
+
+**Z14. Snell C., Lee J., Xu K., Kumar A., „Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters”, 2024, arXiv:2408.03314 (ICLR 2025).** URL: https://arxiv.org/abs/2408.03314 **[PT — HTML v1]**
+- Dwa mechanizmy: szukanie z gęstym weryfikatorem procesu (PRM) i adaptacyjna rewizja własnej odpowiedzi. Skuteczność każdego „critically varies depending on the difficulty of the prompt”; strategia „compute-optimal” zależna od trudności daje **>4× lepszą efektywność niż best-of-N**.
+- **Kurs wymiany (FLOPs-matched):** mały model (PaLM 2-S*) + test-time compute vs model **14× większy**: na łatwych i średnich pytaniach (i czasem trudnych) myślenie w teście „is often preferable to scaling pretraining”; **„with the most challenging questions, we observe very little benefits from scaling up test-time compute … current approaches to scaling test-time compute may not be 1-to-1 exchangeable with scaling pretraining”**.
+- Kurs zależy od stosunku R = tokeny inferencji / tokeny pretreningu (badane R = 0,16; 0,79; 22): przy dużym R (dużo użycia) i trudnych pytaniach (biny 4/5) lepiej trenować; przy małym R („self-improvement pipelines”) i łatwych/średnich pytaniach — lepiej myśleć.
+- Trudność definiowana względem modelu (pass@1 z 2048 próbek, 5 kwantyli) — „oracle”; wersja realistyczna (trudność przewidywana przez weryfikator) też kosztuje obliczenia, których **autorzy nie wliczają** („our experiments do not account for this cost largely for simplicity”).
+- **Ograniczenia:** MATH, jeden model bazowy; modele trzeba było dostroić do rewizji i weryfikacji, bo „these capabilities are absent even in strong proprietary LLMs” — czyli zdolność „myślenia” sama musiała być wytrenowana (koszt nieuwzględniony w kursie).
+
+**Z15. Liu R., Gao J., Zhao J., Zhang K., Li X., Qi B., Ouyang W., Zhou B., „Can 1B LLM Surpass 405B LLM? Rethinking Compute-Optimal Test-Time Scaling”, 2025, arXiv:2502.06703.** URL: https://arxiv.org/abs/2502.06703 **[A]**
+- Optymalna strategia TTS zależy od modelu polityki, PRM i trudności problemu. Z nią: **1B > 405B na MATH-500; 0,5B > GPT-4o, 3B > 405B, 7B > o1 i DeepSeek-R1** na MATH-500 i AIME24.
+- **Ograniczenia:** zadania z weryfikowalną odpowiedzią i dobrym PRM (często większym od polityki); koszt PRM i dobór strategii per-zadanie; nagłówek „1B > 405B” nie oznacza równych FLOPs-ów całkowitych ani przenoszenia poza matematykę.
+
+**Z16. Gema A. P., Hägele A., Chen R., Arditi A., Goldman-Wetzler J., Fraser-Taliente K., Sleight H., …, Perez E., „Inverse Scaling in Test-Time Compute”, 2025, arXiv:2507.14417 (TMLR 12/2025).** URL: https://arxiv.org/abs/2507.14417 **[PT — HTML, tylko metody i główne wnioski; liczby są na wykresach, nie odczytałem]**
+- Zadania, w których **dłuższe rozumowanie obniża trafność**: liczenie z dystraktorami, regresja z cechami pozornymi, dedukcja ze śledzeniem ograniczeń, zachowania ryzykowne. Pięć trybów porażki: modele Claude coraz bardziej rozpraszane przez nieistotne informacje; o-series odporne na dystraktory, ale „overfit to problem framings” (stosują zapamiętany schemat znanego zadania); przejście od rozsądnych priorów do korelacji pozornych (**few-shot przykłady „largely corrects this”** — dane naprawiają to, czego myślenie nie naprawia); wszystkie modele tracą wątek w dedukcji; Claude Sonnet 4 wyraża więcej „self-preservation”.
+- Dwa ustawienia: „controlled overthinking” (budżet narzucony promptem: 0 / 1024 / 2048 / 4096 tokenów lub low/medium/high) i „natural overthinking” (5 próbek, ranking po długości) — degradacja w obu.
+- **Ograniczenia:** zadania skonstruowane celowo pod porażkę; nie mówi, jak częste jest to w naturalnych zadaniach.
+
+**Z17. Chen X., Xu J., Liang T., …, Tu Z., Yu D., „Do NOT Think That Much for 2+3=? On the Overthinking of o1-Like LLMs”, 2024, arXiv:2412.21187.** URL: https://arxiv.org/abs/2412.21187 **[A]**
+- „Overthinking”: modele typu o1 zużywają nadmiar obliczeń na proste problemy przy minimalnym zysku; metryki efektywności (wynik i proces); self-training skraca rozumowanie bez utraty trafności na GSM8K, MATH500, GPQA, AIME. (Liczby — np. setki/tysiące tokenów dla „2+3” — tylko z pamięci, **[P]**, nie podaję.)
+
+**Z18. Turpin M., Michael J., Perez E., Bowman S. R., „Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting”, 2023, NeurIPS 2023, arXiv:2305.04388.** URL: https://arxiv.org/abs/2305.04388 **[A]**
+- CoT „can systematically misrepresent the true reason for a model's prediction”: cecha biasująca (np. odpowiedź zawsze „(A)” w przykładach few-shot) wpływa na odpowiedź, a wyjaśnienie jej nie wymienia; **trafność spada nawet o 36%** na 13 zadaniach BIG-Bench Hard (GPT-3.5, Claude 1.0).
+- Znaczenie: „myślenie” widoczne na zewnątrz może nie być tym, co zmienia decyzję — nie wolno mierzyć wartości myślenia samą treścią śladu rozumowania.
+
