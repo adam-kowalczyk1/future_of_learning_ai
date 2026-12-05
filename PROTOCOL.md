@@ -138,3 +138,9 @@ Jak to stosuję (moja interpretacja, do skorygowania przez użytkownika):
 - **Gdzie:** notatki w `research_notes/Tani trening robotów mapa i tezy/`, raport w `reports/Tani trening robotów mapa i tezy.md`.
 - **Sieć:** do środowiska `future_of_learning_ai` dopisane za zgodą użytkownika hosty z publikacjami: arxiv.org, export.arxiv.org, openreview.net, api.semanticscholar.org, proceedings.mlr.press, www.roboticsproceedings.org, pmc.ncbi.nlm.nih.gov. Inne wydawnictwa (IEEE, Elsevier, Springer) są niedostępne — z nich tylko streszczenia z wyszukiwarki, oznaczane jako takie.
 - Zasady v1–v5 (etykiety dowodów, zakaz słów „rewolucja” / „przełom” w twierdzeniach bez dowodu, uczciwy punkt odniesienia klasyczny) obowiązują bez zmian.
+
+
+## Aktualizacja v7 (2026-12-05 12:26 UTC, zegar systemowy) — szukanie zasady: pytania, integracja, myślenie
+
+Polecenie użytkownika (2026-12-05): szukać dalej, stawiać tezy, łączyć kropki, inspirować się przyrodą, szukać sposobów na ścisłą integrację i „jakieś myślenie”; na razie tylko czytać, pracować długo, planować kroki, prosić agentów o pomoc w czytaniu, podsumowywaniu i szukaniu niespójności. Wcześniej (cel v5): szukana jest zasada o szerokim zastosowaniu, nie usprawnienie jednego urządzenia.
+Jak stosuję: plan rundy w `research_notes/Pytania integracja i myślenie/PLAN.md`; czytanie w porcjach po 4–5 wątków; w każdej porcji co najmniej jeden wątek audytuje niespójności (między notatkami, między notatkami a źródłami, między źródłami); zasady v1–v6 bez zmian, w tym zakaz symulacji przed wyborem tez przez użytkownika.
