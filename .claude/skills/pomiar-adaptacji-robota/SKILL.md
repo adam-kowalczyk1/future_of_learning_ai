@@ -26,7 +26,7 @@ Pliki pomocnicze (czytaj, gdy są potrzebne):
 - **Budżet** po zmianie; brak kryterium w budżecie = wynik cenzurowany (`None`), nigdy liczba „na oko”.
 - **Koszt z góry** osobno (próby, kroki symulacji, godziny GPU): `cost_ledger()`; zwrot kosztu na wielu zadaniach: `break_even_tasks()`.
 - **Odległość zadań** definiuj z parametrów zadania albo reprezentacji ucznia, nigdy przez liczbę prób.
-- **Statystyka**: pilot 1–2 ziarna; główne porównanie ≥ 12 ziaren (≥ 24 przy efektach rzędu kilku procent), pary po ziarnie i zmianie; `paired_permutation_test()` i `bootstrap_ci_median()`.
+- **Statystyka**: pilot 1–2 ziarna; główne porównanie ≥ 12 ziaren (≥ 24 przy efektach rzędu kilku procent), pary po ziarnie i zmianie; `paired_permutation_test()` albo `sign_flip_p()` (dokładny do 16 par, powyżej z poprawką +1 — nigdy nie raportuj p mniejszego niż 1/2^n dla n par) i `bootstrap_ci_median()`.
 
 ## Ramiona obowiązkowe
 

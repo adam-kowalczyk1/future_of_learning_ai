@@ -54,22 +54,44 @@ def bootstrap_ci_median(values: Sequence[int | None], budget: int, n_boot: int =
     return float(np.quantile(meds, alpha / 2)), float(np.quantile(meds, 1 - alpha / 2))
 
 
+def sign_flip_p(d: Sequence[float], n_perm: int = 20000, seed: int = 0, exact_max: int = 16) -> dict:
+    """p-wartości testu ze zmianą znaku dla różnic par d (H1: średnia d > 0).
+
+    Do `exact_max` par liczy DOKŁADNIE po wszystkich 2^n układach znaków; powyżej — Monte Carlo
+    z poprawką (k + 1) / (n_perm + 1), żeby p nigdy nie spadło poniżej tego, co test potrafi wykazać.
+    Przy n parach najmniejsze osiągalne p jednostronne to 1 / 2^n (np. 12 par → 0,000244).
+    """
+    d = np.asarray(d, dtype=float)
+    n = len(d)
+    obs = float(d.mean())
+    if n <= exact_max:
+        signs = 1.0 - 2.0 * ((np.arange(2 ** n)[:, None] >> np.arange(n)) & 1)
+        null = (signs * d).mean(axis=1)
+        p_one = float((null >= obs - 1e-12).mean())
+        p_two = float((np.abs(null) >= abs(obs) - 1e-12).mean())
+        method = "dokladny"
+    else:
+        rng = np.random.default_rng(seed)
+        null = (rng.choice([-1.0, 1.0], size=(n_perm, n)) * d).mean(axis=1)
+        p_one = float(((null >= obs - 1e-12).sum() + 1) / (n_perm + 1))
+        p_two = float(((np.abs(null) >= abs(obs) - 1e-12).sum() + 1) / (n_perm + 1))
+        method = "monte_carlo_plus1"
+    return {"srednia": obs, "p_jednostronne": p_one, "p_dwustronne": p_two, "n_par": n,
+            "p_minimalne_osiagalne": 2.0 ** -n, "metoda": method}
+
+
 def paired_permutation_test(a: Sequence[int | None], b: Sequence[int | None], budget: int,
                             n_perm: int = 20000, seed: int = 0) -> dict:
-    """Test permutacyjny ze zmianą znaku dla par (to samo ziarno, ta sama usterka): czy a potrzebuje mniej prób niż b.
+    """Test ze zmianą znaku dla par (to samo ziarno, ta sama zmiana): czy a potrzebuje mniej prób niż b.
 
-    Statystyka: średnia różnica b − a (dodatnia = a lepsze). Zwraca p dwustronne i jednostronne.
+    Statystyka: średnia różnica b − a (dodatnia = a lepsze). Dokładny do 16 par, powyżej Monte Carlo z poprawką +1.
     """
     if len(a) != len(b):
-        raise ValueError("pary muszą mieć tę samą długość (te same ziarna i usterki)")
+        raise ValueError("pary muszą mieć tę samą długość (te same ziarna i zmiany)")
     d = _capped(b, budget) - _capped(a, budget)
-    obs = float(d.mean())
-    rng = np.random.default_rng(seed)
-    signs = rng.choice([-1.0, 1.0], size=(n_perm, len(d)))
-    null = (signs * d).mean(axis=1)
-    p_two = float((np.abs(null) >= abs(obs) - 1e-12).mean())
-    p_one = float((null >= obs - 1e-12).mean())
-    return {"srednia_roznica_b_minus_a": obs, "p_dwustronne": p_two, "p_a_lepsze": p_one, "n_par": len(d)}
+    r = sign_flip_p(d, n_perm=n_perm, seed=seed)
+    return {"srednia_roznica_b_minus_a": r["srednia"], "p_dwustronne": r["p_dwustronne"],
+            "p_a_lepsze": r["p_jednostronne"], "n_par": r["n_par"], "metoda": r["metoda"]}
 
 
 def cost_ledger(upfront_real_trials: int, upfront_sim_steps: int, upfront_gpu_hours: float,
