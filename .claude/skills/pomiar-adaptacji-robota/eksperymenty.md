@@ -9,6 +9,9 @@
 
 Projekty są punktem wyjścia; szczegóły (progi, budżety, liczby) ustalasz w `plans/<id>.json` i w prerejestracji.
 
+## Kolejność (konsensus dwóch niezależnych syntez, 2026-12-05 13:48 UTC)
+Obie syntezy (`research_notes/Pytania integracja i myślenie/synteza_A.md`, `synteza_B.md`), pisane bez wglądu w siebie nawzajem, niezależnie postawiły **E2 na pierwszym miejscu** i niezależnie doszły do tej samej tezy (A3 = B6): przewaga układu „szybka pętla + wolny uczeń” nad jednym modelem tej samej wielkości pochodzi ze świeżości informacji — szybka część liczy przed opóźnieniem — a nie z samego podziału pracy. E2 jest więc jednocześnie bramką dla wszystkich wyników z regulatorem i pierwszym testem tezy o dwóch modelach (T26). Dalej: rdzeń E1 (z poprawkami niżej), potem E3 w postaci „geometria × napęd”, E4 z pomiarem czułości ucznia na kanał historii, E5 jako testy celowane. Obie syntezy proponują też porzucić sieci impulsowe jako osobną tezę (zostaje tylko ślad uczenia przesunięty o opóźnienie jako opcjonalne ramię E2) i porzucić „dwa modele jak jeden umysł” jako twierdzenie bez miary.
+
 ## E1 — Czy wiedza o własnym ciele, zdobyta bez zadania, skraca powrót do sprawności po nieprzewidzianej usterce i na nowym zadaniu?
 
 **Najbliższe prace (bramka nowości):** Cully i in. 2015 (mapa zachowań, 8 prób po uszkodzeniu, ale ok. 40 mln ocen w symulacji z góry i jedno zadanie); URSA arXiv 2508.19172 (5 h danych, 8 prób po uszkodzeniu, eksploracja nagradzana chodem, to samo zadanie po uszkodzeniu); Bongard i in. 2006 (modele siebie, ruchy rozróżniające; poprawny model w ok. połowie przebiegów); Chen i in. 2022 (7888 próbek; rozpoznanie usterki spośród dwóch klas). Najbliżej w świecie VLA (notatka `vla_adaptacja_i_odpornosc.md`): ReGround — model ciała z gaworzenia bez zadania przy zamrożonym VLA, π0.5 przy opóźnieniu 400 ms z 0,16 do 0,90, a przy 250 ms 1000 przejść gaworzenia (ok. 50 s czasu robota) daje 0,98 z 0,61; prosta liniowa kalibracja naprawia obrót i wzmocnienie, ale zawodzi przy 400 ms (0,07) — tylko symulacja LIBERO (sprawdzone u źródła, `weryfikacja_kluczowych_twierdzen.md`); Self-Adaptive VLA — 46–49% odzysku po 1 nieudanej próbie i 80–84% po 6, ale tylko dla rodzajów zmian widzianych w dotrenowaniu. Brakuje: wiedza o ciele bez zadania → usterka spoza przewidzianej rodziny → NOWE zadanie → próby do kryterium wobec ucznia bez tej wiedzy.
@@ -39,11 +42,40 @@ Dodatkowo „usterka zerowa” (zdrowe ciało, tylko nowe zadanie B). L1, L2, L5
 
 **Rdzeń, jeśli całość za długa:** C1 i C2; U1, U2, U6; L0, L2, L3, L4; 12 ziaren.
 
+**Do zrobienia po syntezach (zgodne w obu):** podzielić E1 na E1a — ile mówi jedna próba po usterce (cały przebieg ruchu wobec samej oceny) i gdzie siedzi wiedza o ciele (model używany przy decyzji wobec wstępnego treningu polityki; za długie gaworzenie na zdrowym ciele może spowalniać odzysk) — oraz E1b — ruchy-pytania przypisujące przyczynę własnego błędu (A1 = B8), wobec losowych i wobec stałej listy pomiarów.
+
 *Poprawione 2026-12-05 13:46 UTC po niezależnej syntezie A (`research_notes/Pytania integracja i myślenie/synteza_A.md`): liczby ReGround, usterka strukturalna U6, nieznana chwila usterki, przewidywanie P1 względem klasyki. Dalsze zmiany E1 (uczeń przypisujący przyczynę błędu, ramię z kanałem historii i sondą) czekają na drugą syntezę.*
 
-## E2 — Pętla PD przed opóźnieniem i za nim (T1, T2)
+## E2 — Szybka pętla przed opóźnieniem czy za nim: odruch, nie „dwa modele” (T1, T2, T26; tezy A3 i B6)
 
-Ta sama para (K_P, K_D) liczona na świeżym stanie (jak wewnątrz serwa) i na stanie opóźnionym (jak dotąd w `src/sim/arm.py`); uczniowie: sama sieć, PD + sieć, sam PD; siatka opóźnienie × tarcie lepkie. Najpierw liniowy model jednego stawu na papierze: granica τ ≈ (K_D + b)/K_P (dla K_P = 4,0, K_D = 0,2, b = 0,09: ok. 7,3 kroku). Przewidywanie: rusztowanie przegrywa poza zakresem tylko w wariancie „za opóźnieniem”. Kontrola negatywna: opóźnienie zerowe.
+**Pytanie:** czy przewaga układu „szybka pętla + wolny uczeń” nad jednym modelem tej samej wielkości wynika z tego, że szybka część liczy na świeżym stanie przed opóźnieniem aktuacji — i czy znika, gdy przenieść ją za opóźnienie.
+
+**Najbliższe prace:** ImpedanceMimic (przy 20 ms opóźnienia obserwacji: uczona impedancja na bieżącym stanie 93,5%, stałe PD 65,6%, sam moment 3,3%; sprawdzone u źródła); wzór K_D^eff = K_D − δt·K_P (arXiv 2607.24079, przybliżenie pierwszego rzędu); Leap-VLA (97,5% → 61,4% przy planie odświeżanym co 2 s, 95,5% z wiekiem wiadomości na wejściu). Porównania pary z jednym modelem tej samej wielkości z kontrolami kanału i atrap nie znaleziono.
+
+**Ciała:** C1 `src/sim/arm.py` (moment; dziś CAŁE sterowanie, łącznie z PD, przykładane po opóźnieniu — wariant „przed opóźnieniem” wymaga nowej ścieżki w skrypcie eksperymentu, bez zmiany domyślnych ścieżek `src/`); C2 `src/sim/so100.py` (serwo pozycyjne: pętla sprzętowa już jest przed opóźnieniem magistrali) oraz `So100Torque` (bez pętli sprzętowej).
+
+**Siatka:** opóźnienie 0, 2, 4–6 (zakres treningu), 7–9 kroków × tarcie lepkie (w tym rząd ×0,45); zadania: sięganie do celu nieruchomego (quasi-statyczne) i do celu ruchomego (dynamiczne).
+
+**Uczniowie:**
+| Uczeń | Rola | Opis |
+|---|---|---|
+| sama sieć | bez_mechanizmu | polityka na opóźnionym stanie |
+| PD za opóźnieniem | inny | jak w dotychczasowych biegach 83–86 (`--kp 4.0 --kd 0.2`) |
+| PD przed opóźnieniem | badany | ta sama para (K_P, K_D) liczona na świeżym stanie |
+| uczona impedancja przed opóźnieniem + wolny planista | badany | planista co M kroków na stanie opóźnionym, szybka część co krok na świeżym |
+| jeden model tej samej wielkości | jeden_model_tej_samej_wielkosci | suma parametrów, z historią akcji; (a) przy tym samym budżecie obliczeń na sekundę, (b) co krok — górna granica raportowana osobno |
+| przecięty kanał | przeciety_kanal | planista wysyła stały cel (wariant „także w treningu” i „tylko w teście” — wybór z góry) |
+| atrapy | atrapy | wiadomość planisty z innego epizodu z tym samym celem |
+| klasyka | klasyka | dostrojone PD + identyfikacja parametrów najmniejszymi kwadratami |
+| opóźnienie zerowe | kontrola_negatywna | test interakcji: przewaga może istnieć przy 0, ale ma rosnąć z opóźnieniem |
+
+**Krok zero, bez treningu:** liniowy model jednego stawu z opóźnieniem — granica stabilności dla obu położeń pętli; dla K_P = 4,0, K_D = 0,2, b = 0,09: τ ≈ (K_D + b)/K_P ≈ 7,3 kroku.
+
+**Miara:** koszt J w zakresie i poza nim oraz próby do kryterium po zmianie opóźnienia (U4); główny wynik to nachylenie „próby / koszt względem opóźnienia” dla pętli przed i za opóźnieniem.
+
+**Przewidywania (wpisz prawdopodobieństwa):** nachylenie mniejsze dla pętli przed opóźnieniem niż za nim i niż dla jednego modelu; za opóźnieniem para ≈ jeden model; przewaga pary rośnie z opóźnieniem × szybkością zmian celu, a przy celach nieruchomych i opóźnieniu zerowym ≈ 0; w C2 „para” jest za darmo dzięki pętli serwa. **Obalenie:** przewaga nie zależy od położenia szybkiej części względem opóźnienia, albo jeden model z historią akcji dorównuje przy wszystkich opóźnieniach, albo para nieświeża bije jeden model o próg z prerejestracji (wtedy liczy się podział pracy, nie świeżość).
+
+**Ryzyko:** teza może okazać się T1 w innym języku — wartość dodana to kontrole pary; uczciwe liczenie obliczeń na sekundę pary i jednego modelu łatwo zepsuć, więc rachunek zapisz w planie.
 
 ## E3 — Zapis przestrzeni (T30, T30b)
 
