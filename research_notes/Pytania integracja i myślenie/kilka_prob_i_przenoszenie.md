@@ -117,3 +117,143 @@ Oznaczenia głębokości czytania: **[PEŁNY]** = przeczytany pełny tekst (prze
 - Koszt z góry: samonadzorowany autoenkoder 3D trenowany na kształtach z kategorii (liczba kształtów nieodczytana — **[luka]**). Niezmienniczość obrotu jest „za darmo” (architektura), ale niezmienniczość *kształtu* tylko w obrębie kategorii.
 - Znaczenie dla T30: najmocniejszy znaleziony dowód, że zapis względny/ekwiwariantny daje przeniesienie na nowe pozy bez dodatkowych prób.
 
+### S18. Raghu, Raghu, Bengio, Vinyals 2020 — "Rapid Learning or Feature Reuse? Towards Understanding the Effectiveness of MAML"
+- ICLR 2020; arXiv:1909.09157. URL: https://arxiv.org/abs/1909.09157 — **[ABSTRAKT]**.
+- MAML działa głównie przez **ponowne użycie cech (feature reuse)**, nie „szybkie uczenie”: ANIL (pętla wewnętrzna tylko w głowicy zadaniowej) dorównuje MAML w few-shot klasyfikacji i RL; wynik na zadaniach testowych „entirely determined by the quality of the learned features”; można usunąć nawet głowicę (NIL).
+- Znaczenie dla T28: empiryczne wsparcie dla rozdziału „wiedza ogólna (ciało/cechy) | mała część zadaniowa” — ale zarazem dowód, że „few-shot” = jakość wspólnej reprezentacji z drogiego meta-treningu.
+
+### S19. Tian, Wang, Krishnan, Tenenbaum, Isola 2020 — "Rethinking Few-Shot Image Classification: a Good Embedding Is All You Need?"
+- ECCV 2020; arXiv:2003.11539. URL: https://arxiv.org/abs/2003.11539 — **[ABSTRAKT]**.
+- Zwykła reprezentacja (nadzorowana lub samonadzorowana) na zbiorze meta-treningowym + liniowy klasyfikator **pokonuje** ówczesne metody meta-uczenia few-shot. Spójne z S4 (Mandi) i S18.
+
+### S20. Geirhos et al. 2020 — "Shortcut Learning in Deep Neural Networks"
+- Nature Machine Intelligence 2, 665–673; arXiv:2004.07780. URL: https://arxiv.org/abs/2004.07780 — **[ABSTRAKT]**.
+- Skróty = reguły decyzyjne dobre na standardowych testach, które nie przenoszą się na trudniejsze warunki. Autorzy wskazują analogie w psychologii porównawczej, edukacji i lingwistyce — „wspólna cecha systemów uczących się, biologicznych i sztucznych”.
+- Znaczenie dla T29: nazwa zjawiska „ten sam wynik, inna wiedza” po stronie ML; perspektywa, nie nowe pomiary.
+
+### S21. de Haan, Jayaraman, Levine 2019 — "Causal Confusion in Imitation Learning"
+- NeurIPS 2019; arXiv:1905.11979. URL: https://arxiv.org/abs/1905.11979 — **[ABSTRAKT]**.
+- Behavioral cloning jest nieprzyczynowe; pod przesunięciem dystrybucji (własne błędy polityki) pojawia się „causal misidentification”: **więcej informacji na wejściu może dać gorszą politykę** (np. polityka uczy się z sygnału, który jest skutkiem akcji eksperta). Występuje w benchmarkach sterowania i jeździe. Naprawa: celowane interwencje (interakcja ze środowiskiem lub pytania do eksperta).
+- Znaczenie dla T29 i „prób jako pytań” (T24/T26): interwencje = próby-pytania rozstrzygające, który model przyczynowy jest prawdziwy. Robotyczny przypadek „ten sam wynik na danych demonstracji, inne zachowanie w pętli”.
+
+### S22. Yosinski, Clune, Bengio, Lipson 2014 — "How transferable are features in deep neural networks?"
+- NeurIPS 2014; arXiv:1411.1792. URL: https://arxiv.org/abs/1411.1792 — **[ABSTRAKT]**.
+- Jedna z niewielu prac mierzących **przeniesienie jako funkcję odległości zadań**: przenośność cech maleje, gdy rośnie odległość zadania bazowego od docelowego (podział ImageNet na klasy „naturalne/sztuczne”), ale nawet cechy z odległego zadania są lepsze niż losowe. Dwa źródła spadku: specjalizacja wyższych warstw i trudność optymalizacji po rozcięciu współzaadaptowanych neuronów.
+
+### S23. Wang, Walters, Platt et al. 2022 — "On-Robot Learning With Equivariant Models"
+- CoRL 2022; arXiv:2203.04923. URL: https://arxiv.org/abs/2203.04923 — **[ABSTRAKT]**.
+- Equivariant SAC uczony **wyłącznie na fizycznym robocie** (bez symulatora i danych offline): kilka nietrywialnych zadań manipulacji w **< 1–2 godziny** czasu zegarowego. Niezmienniczość obrotu wbudowana w sieć = mniej prób.
+- Koszt z góry ≈ 0 danych (tylko projekt architektury) — rzadki przypadek uczciwej przewagi „za darmo”, ale tylko dla symetrii, które są w zadaniu naprawdę obecne.
+
+### S24. Liang et al. 2023 — "Code as Policies: Language Model Programs for Embodied Control"
+- ICRA 2023; arXiv:2209.07753. URL: https://arxiv.org/abs/2209.07753 — **[ABSTRAKT]**.
+- LLM pisze kod polityki, składając gotowe API percepcji i prymitywów sterowania; uczenie nowych poleceń przez few-shot prompting (kilka przykładów polecenie→kod). Generalizacja na nowe polecenia przez *ponowne złożenie* prymitywów.
+- Koszt z góry: pretrening LLM na kodzie (ogromny, poza budżetem robota) + ręcznie napisane prymitywy. Granica: nowe zadanie musi dać się wyrazić złożeniem istniejących prymitywów — nowy *ruch* (np. inna dynamika) jest poza zasięgiem.
+
+### S25. Dittadi et al. 2022 — "Generalization and Robustness Implications in Object-Centric Learning"
+- ICML 2022; arXiv:2107.00637. URL: https://arxiv.org/abs/2107.00637 — **[ABSTRAKT]**.
+- Reprezentacje object-centric są „generally robust” na zmiany dotyczące pojedynczego obiektu (nowy kolor, tekstura, kształt), ale przy mniej strukturalnych zmianach (okluzje, kadrowanie, więcej obiektów) odporność „varies significantly across models and distribution shifts”. Wsparcie dla T30 tylko częściowe.
+
+### S26. Cobbe et al. 2019 — "Quantifying Generalization in Reinforcement Learning" (CoinRun)
+- ICML 2019; arXiv:1812.02341. URL: https://arxiv.org/abs/1812.02341 — **[PEŁNY]** (PDF, grep).
+- „Agents that have mastered ten levels in a video game often fail catastrophically when first encountering the eleventh.” Agenci przeuczają się na „zaskakująco dużych” zbiorach poziomów; wykresy train vs test dla 10²–10⁴ poziomów po 256 mln kroków; luka maleje z liczbą poziomów, głębszą siecią (IMPALA-CNN), L2, dropout, augmentacją, batch norm. Dokładny próg (z pamięci ~16 000 poziomów wciąż z luką) — **[PAMIĘĆ — NIEZWERYFIKOWANE]**.
+- Znaczenie dla T29: 100% na zbiorze treningowym nie mówi nic o nowym poziomie; to samo co r = −0,85 w projekcie (lepiej w zakresie treningu ↔ gorzej poza).
+
+### S27. Lake, Ullman, Tenenbaum, Gershman 2017 — "Building Machines That Learn and Think Like People"
+- Behavioral and Brain Sciences 40, e253; arXiv:1604.00289. URL: https://arxiv.org/abs/1604.00289 — **[PEŁNY]** (PDF, grep).
+- Frostbite: DQN trenowany na **200 mln klatek na grę ≈ 924 godziny gry (~38 dni), ~500× więcej doświadczenia** niż profesjonalny gracz (~2 h na grę); DQN mimo to < 10% poziomu ludzkiego w Frostbite. „Even non-professional humans can grasp the basics of the game after just a few minutes of play.”
+- Zastrzeżenie samych autorów: człowiek „likely had prior experience with some of the games” — uczciwe porównanie musi liczyć wiedzę z góry człowieka (życie, inne gry).
+- Tsividis i in. 2017 („Human learning in Atari”) — badanie ludzi na Frostbite itd.; nieczytane w tej rundzie (**[luka]**).
+
+### S28. Proteau — specificity of learning/practice (Proteau 1992; Proteau & Carnahan 2001; Mackrous & Proteau 2007; krytyka: Bennett & Davids 1997; Elliott i in. 1995)
+- **[SNIPPET]** (wyszukiwarka streszczająca abstrakty/listy referencji), np. https://informahealthcare.com/doi/ref/10.1080/02701367.2001.10608971 ; https://www.springermedizin.de/specificity-of-practice-results-from-differences-in-movement-pla/25613894
+- Hipoteza: uczenie wiąże się ze źródłem informacji najbardziej zapewniającym dokładność podczas ćwiczeń (np. widok ręki); usunięcie lub dodanie tego źródła po treningu pogarsza celowanie, **i szkodliwość rośnie z ilością ćwiczeń** (Proteau 1992).
+- Proteau & Carnahan 2001: zabranie widoku ręki daje duży wzrost błędu niezależnie od ilości wcześniejszej praktyki z widokiem. Mackrous & Proteau 2007: efekt wynika z użycia w transferze tego samego planu ruchu co w nabywaniu.
+- Krytyka: Bennett & Davids 1997 — *dodanie* wzroku nie szkodziło, a nawet zmniejszało błąd kierunku (niezgodne z mocną wersją); Elliott i in. 1995 — wyniki „not consistent with a strong specificity of learning position”.
+- Liczby (wielkości efektów) niezweryfikowane — **[luka]**.
+
+### S29. Adolph 2000 — "Specificity of Learning: Why Infants Fall Over a Veritable Cliff"
+- Psychological Science 11(4), 290–295. URL: https://psychology.ecu.edu/wp-content/pv-uploads/sites/216/2019/03/Adolph-2000.pdf — **[SNIPPET]**.
+- 9-miesięczne niemowlęta, ta sama sesja, dwie postawy: **w siadzie** precyzyjnie oceniały szczeliny i unikały zbyt szerokich; **w czworakowaniu** (nowsza postawa) wpadały w szczeliny niemożliwe do przekroczenia. Wiedza o granicach własnego ciała nie przenosi się między postawami; podobne efekty dla zboczy i przejścia czworakowanie→chodzenie (Adolph, inne prace).
+- Znaczenie dla T28/T27: „model własnego ciała” u niemowląt jest specyficzny dla układu sterowania (postawy), nie ogólny — przeniesienie między „ciałami” trzeba zdobyć osobno.
+
+### S30. Krakauer, Pine, Ghilardi, Ghez 2000 — "Learning of Visuomotor Transformations for Vectorial Planning of Reaching Trajectories"
+- J Neuroscience 20(23), 8916–8924. URL: https://www.jneurosci.org/content/jneuro/20/23/8916.full.pdf — **[SNIPPET]** (+ przeglądy cytujące).
+- Adaptacja do **rotacji** generalizuje się na inne odległości i konfiguracje ramienia, ale **nie na inne kierunki**; adaptacja **wzmocnienia (gain)** generalizuje się na wszystkie kierunki. Późniejszy model populacyjny: szerokość strojenia ~23° (wg przeglądu; Tanaka, Sejnowski, Krakauer 2009 — **[SNIPPET]**).
+- Znaczenie dla T30: nawet ludzki mózg nie dostaje przeniesienia na obroty „za darmo” w adaptacji ruchowej — to, co się przenosi, zależy od tego, w jakich współrzędnych zapisano poprawkę (wektor kierunkowy vs skala).
+
+### S31. Driskell, Willis, Copper (Cooper) 1992 — "Effect of Overlearning on Retention" (metaanaliza)
+- J Applied Psychology 77(5), 615–622. **[SNIPPET]** (przez Rohrer i in. 2005 i Wikipedię), np. https://en.wikipedia.org/wiki/Overlearning
+- Overlearning ma umiarkowany efekt na retencję; moderatory: stopień nadmiernego ćwiczenia, typ zadania, długość okresu retencji. **Przewaga maleje z dłuższym okresem retencji**; większość badań ≤ 1 tydzień, żadne > 4 tygodnie. Rohrer i in. 2005 (zadania poznawcze): korzyść zanika w długim okresie. Wg Wikipedii zadania fizyczne vs poznawcze różnią się (niepewne, źródło wtórne).
+- Brak metaanalizy wpływu overlearning na *przeniesienie* (nie znaleziono) — **[luka]**. Shibata i in. 2017 (Nat Neurosci, PMC5323354; **[ABSTRAKT/tytuł]**): overlearning „hyperstabilizes a skill” — chroni przed interferencją kolejnego uczenia (pełny tekst niedostępny w Europe PMC REST).
+
+### S32. Harlow 1949 — "The Formation of Learning Sets"
+- Psychological Review 56, 51–65. **[SNIPPET]** (np. https://psyc.franklin.uga.edu/sites/default/files/inline-files/Harlow.pdf ; Medin 1972).
+- „Learning to learn”: małpy rozwiązujące setki problemów dyskryminacji obiektów osiągają pod koniec ok. **90% trafień w pierwszej próbie** każdego nowego problemu (wg przeglądu wtórnego; ściśle: chodzi zwykle o próbę 2, bo w próbie 1 wybór jest losowy — sprzeczność do sprawdzenia w oryginale). Koszt z góry: setki problemów (z pamięci ~344 problemy — **[PAMIĘĆ — NIEZWERYFIKOWANE]**).
+- Biologiczny wzorzec „meta-treningu”: kilka prób na nowe zadanie dopiero po długiej serii zadań *tej samej struktury*.
+
+### S33. Barnett & Ceci 2002 — "When and where do we apply what we learn? A taxonomy for far transfer"
+- Psychological Bulletin 128(4), 612–637. URL: https://pubmed.ncbi.nlm.nih.gov/12081085/ — **[SNIPPET]**.
+- Taksonomia: *treść* (co przenoszone: specyficzność umiejętności, rodzaj zmiany wyniku, wymagania pamięciowe) i *kontekst* (gdzie i kiedy: dziedzina wiedzy, kontekst fizyczny, czasowy, funkcjonalny, społeczny, modalność). Liczba wymiarów „9” niepotwierdzona w snippecie. Kluczowa teza: **szacowanie jednego efektu dalekiego przeniesienia jest błędne** wobec tej złożoności.
+- Znaczenie dla T28: „odległość zadania” jest wielowymiarowa — oś X krzywej trzeba zdefiniować operacyjnie (np. które wymiary: ciało, cel, obiekt, dynamika, czas).
+
+### S34. Shepard 1987 — "Toward a Universal Law of Generalization for Psychological Science"
+- Science 237, 1317–1323. **[SNIPPET]** (Wikipedia + preprinty cytujące, np. https://arxiv.org/abs/2306.08564).
+- Prawdopodobieństwo uogólnienia odpowiedzi z bodźca A na B **maleje wykładniczo z odległością w przestrzeni psychologicznej** (wyprowadzone teoretycznie dla idealnego obserwatora; dane od ludzi i zwierząt, także pszczół — Cheng 2000). Krytyka: dowody głównie z niskowymiarowych sztucznych bodźców; 2024 — 605 019 ocen podobieństwa naturalnych obrazów wspiera prawo (Marjieh i in.); w części danych lepiej pasuje Gauss.
+- Znaczenie dla T28: gotowy kształt krzywej „przeniesienie vs odległość” (wykładniczy spadek) — ale *odległość jest mierzona w przestrzeni wewnętrznej ucznia*, nie w parametrach zadania. To kluczowe dla definicji osi X.
+
+### S35. Liu, Gao et al. 2025 — "What Can RL Bring to VLA Generalization? An Empirical Study"
+- NeurIPS 2025; arXiv:2505.19789 (v4). URL: https://arxiv.org/abs/2505.19789 — **[PEŁNY]** (filtrowany).
+- OpenVLA, pick-and-place w symulacji. SFT skalowane od kilkuset do 64 tys. trajektorii (~1,26 mln przejść); **plateau ok. 16 tys. trajektorii** zarówno w dystrybucji, jak i na nowych obiektach/stołach.
+- RL (PPO) od rozgrzanego modelu: wyprzedza najlepsze SFT-16k na OOD po ~0,4 mln kroków środowiska; **przy zbieżności porównywalny z SFT-16k w ustawieniu treningowym, a o 42,6% lepszy na nieznanych obiektach i stołach.** Wymiary: duży zysk w „Execution” (zmienione stany początkowe, zakłócenia w trakcie), umiarkowany w „Semantics”, równo w „Vision”.
+- Ograniczenia (autorzy): demonstracje z planera ruchu (mniej zmienne niż ludzkie), tylko pick-and-place, tylko symulacja.
+- Znaczenie: **najbliższy robotyczny dowód T29** — ten sam (porównywalny) wynik w dystrybucji, różne przeniesienie zależnie od drogi (naśladowanie vs próby i błędy). Ale „42,6% lepszy” — z tekstu nie wynika, czy względnie czy w punktach procentowych (**[luka]**).
+
+### S36. Black et al. 2024 — "π0: A Vision-Language-Action Flow Model for General Robot Control"
+- arXiv:2410.24164 (Physical Intelligence). URL: https://arxiv.org/abs/2410.24164 — **[PEŁNY]** (grep).
+- Koszt z góry: VLM PaliGemma (pretrening internetowy) + **~10 000 godzin demonstracji z 7 konfiguracji robotów i 68 zadań** + OXE, DROID, Bridge. Koszt „nowej umiejętności” przez fine-tuning: **od ~5 godzin danych (najprostsze zadania) do 100+ godzin (najtrudniejsze)**.
+- Autorzy: pretrening „often attains a larger improvement over the model trained from scratch”, ale też: „the strongest prior models are the ones that are trained entirely from scratch on the target tasks” — dla wcześniejszych modeli pretrening w zręcznej manipulacji bywał bezużyteczny.
+- Znaczenie: w erze modeli bazowych „kilka prób” nadal znaczy godziny demonstracji na nowe zadanie zręcznościowe.
+
+### S37. Tripuraneni, Jordan, Jin 2020 — "On the Theory of Transfer Learning: The Importance of Task Diversity"
+- NeurIPS 2020; arXiv:2006.11650. URL: https://arxiv.org/abs/2006.11650 — **[ABSTRAKT]**.
+- Zadania postaci f_j ∘ h (wspólna reprezentacja h + mała część zadaniowa f_j). Dla *różnorodnych* zadań treningowych: koszt nauczenia h na t zadaniach ~ C(H) + t·C(F); przy dobrym h **koszt nowego zadania skaluje się tylko z C(F)** (złożoność części zadaniowej).
+- Znaczenie: formalny odpowiednik T28 („liczba prób = to, czego uczeń jeszcze nie wie” ≈ C(F), jeśli nowe zadanie leży na wspólnym h). Warunek: zadanie testowe musi dzielić h; wymagana „task diversity” w treningu. Teoria dla uczenia nadzorowanego, nie RL z eksploracją.
+
+### S38. Ijspeert, Nakanishi, Hoffmann, Pastor, Schaal 2013 — "Dynamical Movement Primitives: Learning Attractor Models for Motor Behaviors"
+- Neural Computation 25, 328–373. URL: https://infoscience.epfl.ch/record/185437/files/neco_a_00393.pdf — **[SNIPPET]** (+ prace cytujące).
+- DMP: ruch jako atraktor; po nauczeniu z jednej demonstracji ruch jest **samopodobny przy zmianie celu, punktu startu i skali czasu bez zmiany nauczonych wag** — uogólnienie na nowe cele i tempo „za darmo” z budowy równań (zapis względny: cel − start, czas fazowy).
+- Granice: skalowanie przez (g − y0) zawodzi, gdy cel ≈ start (małe zmiany celu → ogromne przyspieszenia); klasyczne DMP potrafią „przeskalować” ruch nienaturalnie; obrót kierunku ruchu wymaga osobnego zapisu (wspomniane w literaturze modyfikacji). Nowy *rodzaj* ruchu wymaga nowej demonstracji.
+- Znaczenie dla T30: istniejący inżynierski przykład „zapis względny → przeniesienie na nowy cel i tempo w 0 prób”, z dobrze opisanymi miejscami awarii.
+
+### S39. Motor equivalence — Raibert 1977 (pismo różnymi efektorami), Bernstein 1967; krytyka: Hughes, Beanland, Danielson, Jacobson
+- **[SNIPPET]**: https://link.springer.com/doi/10.1007/BF00419834 ; https://ccs.fau.edu/hbblab/pdfs/ordered/2002-kelso-zanone-learning-across-effectors.pdf
+- Klasyczny dowód (Raibert 1977: palindrom pisany ręką, ramieniem, długopisem w zębach i przy stopie; Merton 1972) — „uderzające podobieństwo kształtu” — wspiera ideę programu ruchowego niezależnego od efektora (Schmidt 1975).
+- Krytyka (Hughes i in.): **większość dorosłych nie potrafi pisać czytelnie ustami ani stopą**, wbrew wcześniejszym relacjom (pojedynczy autor-demonstrator vs grupa). Kelso & Zanone 2002 (tytuł: uczenie przenoszone między efektorami — wzorce koordynacji przenoszą się na inne kończyny) — **[SNIPPET, tylko tytuł]**.
+- Znaczenie dla T30: niezmienniczość kształtu względem rozmiaru i efektora jest częściowa — przenosi się *plan przestrzenny*, nie wykonanie.
+
+### S40. Gick & Holyoak 1980 "Analogical problem solving" i 1983 "Schema induction and analogical transfer"
+- Cognitive Psychology 12, 306–355 i 15, 1–38. **[SNIPPET]** (przez Gentner & Rattermann i in.), np. https://deepblue.lib.umich.edu/handle/2027.42/23210
+- 1980: po przeczytaniu historii o generale (analog) większość osób **nie korzysta spontanicznie** z analogii przy problemie promieniowania Dunckera; z ogólną podpowiedzią „historia może pomóc” ok. **75%** rozwiązuje (porażka *dostępu*, nie przechowania). Pokrewne dane (1983/wizualne): bez podpowiedzi ~7%, po podpowiedzi ~60% — **[SNIPPET, kontekst niepewny]**.
+- 1983: jeden analog — żadna manipulacja nie dała abstrakcji schematu; **dwa analogi + porównanie** → częściej powstaje schemat; jakość schematu silnie przewiduje przeniesienie. Liczby ~20% (jeden analog) vs ~50% (dwa) — **[PAMIĘĆ — NIEZWERYFIKOWANE]** (podane przez wyszukiwarkę jako „z pamięci”).
+- Znaczenie dla T28/T29: przeniesienie wymaga (a) rozpoznania, że stara wiedza pasuje (problem *dostępu*), (b) abstrakcji z ≥ 2 przykładów — odpowiednik „zmienności w obrębie czynności”.
+
+### S41. Katona 1940 "Organizing and Memorizing"; Hilgard, Irvine, Whipple 1953
+- **[SNIPPET]** (np. https://informahealthcare.com/doi/ref/10.1080/00223980.1957.9713058).
+- Katona: uczenie przez zrozumienie zasady vs zapamiętanie sekwencji (zadania z zapałkami, sztuczki karciane) — zrozumienie lepsze w przeniesieniu. Hilgard i in. 1953 (sztuczki karciane): **grupa „zrozumienia” potrzebowała więcej czasu na początkowe nauczenie, retencja po nocy równa, przeniesienie lepsze** — potwierdzenie „generalizacji Katony”. Dokładne liczby niezweryfikowane.
+- Znaczenie dla T29: klasyczny ludzki odpowiednik „ten sam wynik, inna wiedza” — i od razu koszt: droga przez model jest *droższa* na starcie.
+
+### S42. Yao et al. 2023 — "Bilateral transfer of motor performance as a function of motor imagery training: a systematic review and meta-analysis"
+- Frontiers in Psychology 14:1187175. URL: https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2023.1187175/full — **[SNIPPET]**.
+- 9 artykułów (z 728). Trening wyobrażeniowy daje transfer na drugą kończynę vs brak ćwiczeń: ES = 0,78 (CI 0,57–0,98); **nie różni się od treningu fizycznego** (ES = −0,02). Kierunek: dominująca→niedominująca ES = 0,67, odwrotnie ES = 0,87 (bez istotnej różnicy). Mała baza, efekty w jednostkach ES, nie w %.
+- Znaczenie dla T30/T27: przeniesienie między kończynami istnieje i może pochodzić z planu (wyobrażenie) bez ruchu — wspiera rozdział „plan/zapis przestrzenny | wykonanie”.
+
+### S43. Tsividis, Pouncy, Xu, Tenenbaum, Gershman 2017 — "Human Learning in Atari"
+- AAAI Spring Symposium 2017. URL: https://dspace.mit.edu/handle/1721.1/112620 — **[SNIPPET]**.
+- Najlepsze sztuczne agenty potrzebują setek godzin gry; ludzie uczą się tych gier w minutach; w Frostbite ludzie przewyższają nawet asymptotyczny DDQN. Parafraza Davidson & Lake 2020: „15 minut pozwala ludziom dorównać modelom trenowanym przez ponad 100 godzin” — wtórna.
+
+### S44. Horst & Samuelson 2008 — "Fast mapping but poor retention by 24-month-old infants"
+- Infancy 13(2), 128–157. **[SNIPPET]** (przez prace cytujące, np. Europe PMC).
+- 24-miesięczne dzieci poprawnie wybierają nowy obiekt dla nowej nazwy („fast mapping”), ale **po 5 minutach retencja na poziomie przypadku**; zapamiętanie tylko przy natychmiastowym nazwaniu ostensywnym. Replikacja: 24 mies. — brak retencji; 30 mies. — retencja po krótkim opóźnieniu (Bion, Borovsky, Fernald).
+- Znaczenie: „jednorazowe” uczenie u ludzi to często poprawny *wybór w chwili* (wnioskowanie przez wykluczenie), a nie trwała wiedza — rozróżnienie, które trzeba wpisać w kryterium „opanowania” w T28.
+

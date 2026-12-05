@@ -146,3 +146,146 @@ Notatka robocza do kart tez T27 (najpierw swobodne poznanie ciała bez zadania �
 
 **E6. Wu P., Escontrela A., Hafner D., Goldberg K., Abbeel P., „DayDreamer: World Models for Physical Robot Learning”, CoRL 2022, arXiv 2206.14176.** URL: https://arxiv.org/abs/2206.14176 **[A]**
 - Dreamer bezpośrednio na 4 prawdziwych robotach, bez symulatora: czworonóg uczy się przewrócić z pleców, wstać i iść **od zera w 1 h** bez resetów; po pchnięciach **adaptuje się w ok. 10 min**. Model świata uczony razem z zadaniem (nie bez zadania), ale pokazuje skalę czasu dla adaptacji modelu na prawdziwym sprzęcie.
+
+### Uzupełnienia: nowsze modele siebie, diagnoza uszkodzeń, narzędzie w modelu ciała, wykrywanie „to nie jest moje ciało”
+
+**M12. Hu Y., Chen B., Lipson H., „Egocentric Visual Self-Modeling for Autonomous Robot Dynamics Prediction and Adaptation”, arXiv 2207.03386 (v3 03.2024), wersja czasopismowa npj Robotics 2025 (DOI 10.1038/s44182-025-00031-6 wg wyszukiwarki [S]).** URL: https://arxiv.org/abs/2207.03386 **[PT — HTML v3, wybiórczo]**
+- Model **dynamiki** (nie tylko kinematyki) niezależny od zadania, z jednej kamery pierwszoosobowej + komend silników, bez wiedzy o morfologii; czworonóg 12 DoF; pre-training w symulacji z domain randomization → zero-shot sim-to-real; enkoder wzrokowy przenoszony na 3 inne roboty (symulacja) z mniejszą ilością danych.
+- Uszkodzenie: moduł nogi ze złamanym członem końcowym; detekcja z rozjazdu przewidywań; **ponowne uczenie modelu siebie: ok. 30 min motor babbling w realu = 7000 kroków danych** (etykiety z odometrii wizyjnej); testy po 10 epizodów × 56 kroków na zadanie.
+- Dla T27: koszt odzysku po uszkodzeniu (30 min babblingu) jest rzędu „godziny”, nie „kilku prób” — model siebie trzeba przeuczyć, nie tylko wybrać hipotezę.
+
+**M13. „Robust Embodied Self-Identification of Morphology in Damaged Multi-Legged Robots”, arXiv 2506.19984 (2025).** URL: https://arxiv.org/abs/2506.19984 **[PT — wybiórczo; autorów nie zanotowałem]**
+- Tylko **tani IMU**; uszkodzenie wykrywane, gdy fluktuacja orientacji korpusu względem modelu przekracza 5° przez 2 s (okno co 0,1 s); identyfikacja przez algorytm genetyczny nad wariantami morfologii w szybkim symulatorze, przy chodzie **nominalnym** (celowo bez losowego pobudzania, by nie pogłębiać uszkodzeń — przeciwieństwo ruchów-pytań z M1).
+- Heksapod 24 DoF: identyfikacja uszkodzonych nóg **< 10 min**, średnio ok. 10 min, **trafność 89%**; lepiej dla uszkodzeń dwóch nóg niż jednej; liczby brakujących członów często błędne, bo w eksperymencie człony blokowano pod kątem zamiast odcinać (niezgodność rodziny hipotez z rzeczywistym uszkodzeniem).
+
+**M14. Song X., Yang Y., Choromanski K., Caluwaerts K., Gao W., Finn C., Tan J., „Rapidly Adaptable Legged Robots via Evolutionary Meta-Learning”, IROS 2020, arXiv 2003.01239.** URL: https://arxiv.org/abs/2003.01239 **[A]**
+- Meta-uczenie ES + Batch Hill-Climbing (odporne na szum); czworonóg adaptuje politykę do zmian dynamiki na podstawie **< 3 min prawdziwych danych**; lepsze od metod gradientowych (MAML) przy dużym szumie.
+
+**R4. Stoytchev A., „Self-detection in robots: a method based on detecting temporal contingencies”, 2011, Robotica 29(1):1–21, DOI 10.1017/S0263574710000755; oraz Stoytchev, EpiRob 2007 (wideo-sterowanie i rozszerzanie schematu ciała).** **[S]**
+- Robot z motor babbling uczy się własnego **opóźnienia eferentno-aferentnego**, a potem oznacza bodźce wzrokowe jako „ja/nie-ja” wg tego opóźnienia; eksperymenty aż do rozpoznania siebie na monitorze TV; rozróżnienie self-detection (kontyngencja czasowa) vs self-recognition (późniejsze). W 2007: kontyngencja komenda → obraz na ekranie użyta do rozszerzenia schematu ciała (por. N1) — [Robotica](https://doi.org/10.1017/S0263574710000755).
+- Dla SO-101: opóźnienie magistrali serw jest dokładnie tą wielkością — robot może je zmierzyć i użyć do samo-detekcji; ale zmienne opóźnienie magistrali może psuć kryterium (luka).
+
+**R5. Sturm J., Plagemann C., Burgard W., „Body schema learning for robotic manipulators from visual self-perception”, 2009, J. Physiology–Paris 103:220–231; Hersch M., Sauser E., Billard A., „Online learning of the body schema”, 2008, Int. J. Humanoid Robotics 5(2); Hart J., Scassellati B., Humanoids 2011.** **[S — tylko omówienie wyszukiwarki]**
+- Sturm i in.: sieć bayesowska kinematyki uczona z samoobserwacji wzrokowej; **lokalizuje niezgodność w funkcji kinematycznej i przeucza tylko dotknięte części** (np. przy wymianie narzędzia) — [TUM PDF](https://cvai.cit.tum.de/_media/spezial/bib/sturm09jp.pdf).
+- Hersch i in.: schemat ciała jako hierarchia transformacji układów odniesienia adaptowana online; humanoid 24 DOF w symulacji + prawdziwy humanoid adaptujący się do **narzędzia** — [EPFL](https://infoscience.epfl.ch/record/117918/files/IJHR_0502_P161.pdf?version=1); Hart & Scassellati: adaptacja do narzędzia po **52 próbkach** (liczba wyłącznie z omówienia wyszukiwarki, NIEZWERYFIKOWANA) — [Yale PDF](https://scazlab.yale.edu/sites/default/files/files/hart-humanoids-11.pdf).
+
+**R6. Martinez-Cantin R., Lopes M., Montesano L., „Body Schema Acquisition through Active Learning”, ICRA 2010, arXiv 2402.06067.** URL: https://arxiv.org/abs/2402.06067 **[A]**
+- Kinematyka szeregowego robota estymowana RLS online; **aktywny wybór konfiguracji** wg niepewności a posteriori estymatora minimalizuje ilość danych; test w symulacji i na prawdziwym humanoidzie (liczb w abstrakcie brak). Bezpośredni precedens „ruchów-pytań” dla ramienia.
+
+**R7. Kawaharazuka K., Okada K., Inaba M., „GeMuCo: Generalized Multisensory Correlational Model for Body Schema Learning”, IEEE Robotics & Automation Magazine (przyjęte), arXiv 2409.06427.** URL: https://arxiv.org/abs/2409.06427 **[A]**
+- Robot sam uczy się schematu ciała jako korelacji czujniki–aktuatory (łącznie ze strukturą wejść/wyjść sieci), aktualizuje go online (parametric bias), używa do estymacji stanu, sterowania, wykrywania anomalii i symulacji; demonstracje m.in. **używanie narzędzia przy zmianach chwytu** na prawdziwym robocie.
+
+**U1. Munn H., Tidd B., Bohm P., Gallagher M., Howard D., „RAPT: Model-Predictive Out-of-Distribution Detection and Failure Diagnosis for Sim-to-Real Humanoid Deployment”, arXiv 2602.01515 (2026).** URL: https://arxiv.org/abs/2602.01515 **[A]**
+- Lekki rekurencyjny model probabilistyczny „nominalnego wykonania” uczony w symulacji, 50 Hz, skalibrowane odchylenia per wymiar (kiedy i gdzie wykonanie odchodzi od normy); symulacja: +37% TPR przy 0,5% FPR na epizod względem najlepszego baseline’u; **sprzęt: 89% TPR w 78 próbach**, mniej fałszywych alarmów; diagnoza przyczyny (z LLM) 75%. Omówienie wyszukiwarki [S]: autorzy zauważają, że niezgodność zespołów jest czuła głównie na nieznane stany i może przegapić zmianę środowiska, gdy polityka jest „pewnie błędna”; inne prace (SODA-MPC) — że miary niezgodności zespołu nie są skalibrowane statystycznie.
+
+**N14. Vallar G., „Body schema and body image as internal representations of the body, and their disorders. An historical review”, 2025, Journal of Neuropsychology, PMC11923729.** **[A]**
+- Head & Holmes (1911, Brain 34:102): dwa schematy — **nieświadomy, plastyczny schemat posturalny** (postawa, równowaga, położenie części ciała) i świadomy schemat powierzchniowy (lokalizacja bodźców); Bonnier 1905, Pick 1922, Schilder 1935 (body image jako konstrukt wieloaspektowy). Terminologia była niespójna od początku. Rozróżnienie Gallaghera (body schema = system zdolności sensomotorycznych działających bez świadomości; body image = percepcje, postawy i przekonania o własnym ciele) — **[P]**, nie sprawdzałem źródła.
+
+**N15. Flor H., Elbert T., Knecht S., Wienbruch C., Pantev C., Birbaumer N., Larbig W., Taub E., „Phantom-limb pain as a perceptual correlate of cortical reorganization following arm amputation”, 1995, Nature 375:482–484.** **[A]**
+- MEG: „bardzo silny” związek **r = 0,93** między stopniem reorganizacji korowej a nasileniem bólu fantomowego (ale nie niebolesnych zjawisk fantomowych); liczba badanych nie w ściętym abstrakcie ([P]: 13 osób).
+
+**N16. Makin T. R., Scholz J., Filippini N., Henderson Slater D., Tracey I., Johansen-Berg H., „Phantom pain is associated with preserved structure and function in the former hand area”, 2013, Nature Communications 4:1570, PMC3615341.** **[A]**
+- Odwrotnie niż model „maladaptacyjnej reorganizacji” (N15): przewlekły ból fantomowy wiąże się z **zachowaną** strukturą i organizacją dawnej okolicy ręki oraz z osłabioną łącznością międzyregionalną. Uzupełnienie N12 (pełny tekst Europe PMC, wybiórczo **[PT]**): pomiary przed amputacją (2×) i po: 3 mies., 6 mies., 1,5/5 lat; dekoder SVM wyuczony na palcach przed amputacją dekoduje ruchy palców **fantomowych** po amputacji powyżej szansy; autorzy przyznają, że remapping obserwowano u **dzieci**.
+
+---
+
+## Tabela: metoda → koszt z góry → prawdziwe próby po uszkodzeniu → nieprzewidziane uszkodzenia/zadania → tani sprzęt
+
+| Metoda (źródło) | Koszt z góry (symulacja, dane) | Prawdziwe próby / dane po uszkodzeniu | Czy działa dla uszkodzeń i zadań nieprzewidzianych | Tani sprzęt? |
+|---|---|---|---|---|
+| Ciągłe modelowanie siebie, akcje maks. niezgodność modeli (Bongard 2006, M1) | Brak treningu z góry poza startowym modelem nieuszkodzonym; ewolucja populacji modeli + ewolucja chodu w modelu (wg M2: reimplementacja ok. 250 min/przebieg) | ok. **15** akcji do modelu + wykonanie chodu [W]; ok. **połowa** przebiegów daje poprawny model [W]; w symulacji 600–1500 testów do pewnej identyfikacji (Bongard & Lipson 2005) [W] | Uszkodzenie musi leżeć w parametryzowanej rodzinie morfologii; zadanie (chód) dowolne w ramach modelu, bo planuje się w modelu | Własny czworonóg; orientacja mierzona zewnętrznie wg M2 [W] (mój zapis z pamięci mówi o czujnikach przechyłu — sprzeczność do sprawdzenia) |
+| T-Resilience (M2) | Ręczny model siebie (symulator); po uszkodzeniu 1000 gen. × 100 w symulacji | **25** testów, ok. **20 min** (6,3 min czasu eksperymentu) | Nie diagnozuje, więc nie musi przewidzieć rodzaju uszkodzenia; jedno zadanie (chód) | Heksapod 18 DOF + RGB-D na pokładzie |
+| IT&E, mapa MAP-Elites + BO (Cully 2015, Z7) | ok. **40 mln** ewaluacji, ok. 2 tyg. (13 000 chodów) | **8 [3; 16]** prób, 66 s | Uszkodzenia nieprzewidziane — tak, o ile jakieś zachowanie z mapy je omija; nowe zadanie — nie (mapa jednego zadania) | Heksapod; ramię |
+| RTE (M6) | MAP-Elites repertuar w symulacji nieuszkodzonego robota (robot kołowy: 100 tys. ewaluacji → 331 akcji) | Prawdziwy heksapod bez nogi: **13 [12; 14]** i **18 [14; 19]** epizodów (3 s) na cel vs 28 i 25 bez uczenia | Teren nierówny nieobecny w symulacji — działało (symulacja); zadania: tylko „dojdź do punktu” z repertuaru | Heksapod, motion capture |
+| APROL (M7) | **Wiele** repertuarów dla przewidzianych sytuacji (koszt × liczba sytuacji) | „Mniej czasu interakcji niż RTE” (symulacja); demonstracja na prawdziwym heksapodzie | Z definicji wybiera z przewidzianych priorów | Heksapod |
+| Hierarchical Trial & Error (M10) | Hierarchiczny repertuar QD w symulacji | **−43%** akcji na prawdziwym robocie, −78% całkowitych porażek vs najlepsze baseline’y | Jak IT&E, ale bogatsze zachowania (labirynt) | Heksapod |
+| GrBAL meta-model dynamiki (M8) | **1,5–3 h** doświadczenia (symulacja); real: **3 × 30 min** losowej polityki na 3 podłożach | Adaptacja co krok z ostatnich M kroków — brak „prób” w sensie epizodów | **Tak, częściowo**: brak nogi, nachylenia, ładunek, błędna kalibracja — nie było ich w meta-treningu; miara: koszt śledzenia toru | Millirobot VelociRoACH (tani) |
+| ES-MAML + Batch Hill-Climbing (M14) | Meta-trening ES w symulacji | **< 3 min** prawdziwych danych | Zmiany dynamiki z rodziny meta-treningu | Czworonóg (Minitaur [P]) |
+| FAMLE (M11) | Kilka meta-inicjalizacji + osadzenia, symulowane priory | „Istotnie mniej kroków” niż MBRL/MAML/PPO (liczby nieznane) | Wybór najbliższego priora; uszkodzenia „nowe” w obrębie rodzin | Prawdziwe roboty (szczegóły nieczytane) |
+| RMA (M9) | **1,2 mld** kroków symulacji, ok. **24 h** + 3 h na 1 GPU | **0** prób (adaptacja w ułamku sekundy) | Teren nieobecny w treningu — tak (70–100% sukcesu); uszkodzenia — tylko jeśli wyrażalne w randomizowanych parametrach (masa, tarcie, siła silnika) | A1 (nie hobby-serwa) |
+| Pełnociałowy wizualny model siebie (Chen 2022, M4) | **7888** prawdziwych próbek (ok. 8 s każda ≈ 17,5 h), 5 kamer głębi, losowe ruchy bez zadania | **50** nowych próbek + 8,13 min GPU | Detekcja: dowolna zmiana kształtu; identyfikacja: tylko 2 klasy z góry; **nowe zadania: tak** (3 zadania planowania, 92/95 bez kolizji) | Ramię ze sklepu hobby/badawczego [P]; 5 kamer głębi |
+| FFKSM z jednej kamery (Hu 2025, M5) | **12 000** próbek, 1 kamera RGB, babbling po siatce 9° | Dotrenowanie na danych po uszkodzeniu (ilości tylko na wykresie) | Wygięty człon wykryty i odzyskany; nowe zadania planowania — tak (kinematyczne) | Ramię 4 DOF, 1 kamera RGB |
+| Egocentryczny model dynamiki (M12) | Pre-training w symulacji + domain randomization | **ok. 30 min** babblingu = 7000 kroków | Złamany człon nogi — tak, po przeuczeniu; zadania lokomocji z modelu | Czworonóg 12 DoF, 1 kamera |
+| Identyfikacja morfologii z IMU (M13) | Szybki symulator + GA nad wariantami nóg | **< 10 min** chodu nominalnego, trafność **89%** | Tylko w rodzinie „utrata nogi/członu”; błędy, gdy realne uszkodzenie ≠ hipoteza | **Tani IMU** |
+| Kwiatkowski & Lipson 2019 (M3) | ok. **1000** trajektorii × 100 punktów losowych ruchów [S] | Przeuczenie po wydrukowanej zdeformowanej części (liczby nieznane) | Nowe zadania z modelu: pick-and-place 44% (otwarta pętla) / 100% (zamknięta) [S] | Ramię 4 DOF |
+| DayDreamer (E6) | Brak (uczenie od zera w realu, z zadaniem) | Adaptacja do pchnięć **ok. 10 min** | Model uczony z zadaniem; brak testu nowego zadania | A1, ramiona UR5/XArm [P] |
+
+**Wniosek z tabeli:** nikt nie zmierzył tego, co postuluje T27, w jednym eksperymencie: (a) model ciała z eksploracji **bez zadania**, (b) uszkodzenie **spoza** rodziny przewidzianej przez projektanta, (c) **nowe** zadanie po uszkodzeniu, (d) liczba **prawdziwych prób** do kryterium, (e) tani sprzęt. Najbliżej są: GrBAL (a + częściowo b, ale miara ciągła, bez (c)), Chen 2022 (a + c, ale uszkodzenia z 2 klas i dane ≈ 17,5 h), Bongard 2006 (a w sensie „bez zadania przy budowie modelu”, ale tylko połowa przebiegów udana).
+
+---
+
+## Synteza według pytań kluczowych
+
+### P1. Robotyczne modele siebie (Bongard 2006 → Kwiatkowski 2019 → Chen 2022 → Hu 2025)
+
+**Takeaway.** Linia Lipsona przeszła od kilku sparametryzowanych hipotez morfologii wybieranych ~15 akcjami (2006) do sieci neuronowych uczonych na 10³–10⁴ losowych ruchach bez zadania (2019–2025). Te modele przenoszą się na zadania nieobecne w eksploracji (planowanie, omijanie przeszkód), ale opisują prawie wyłącznie **kinematykę/geometrię**. Odzysk po uszkodzeniu oznacza przeuczenie na dziesiątkach–tysiącach nowych próbek, a nie kilka prób.
+
+**Cited findings.**
+- Wybór akcji maksymalizujących niezgodność konkurujących modeli, 15 akcji, połowa przebiegów udana, symulacyjnie 600–1500 testów do pewnej identyfikacji — [M2 o M1](https://arxiv.org/abs/1302.0386) [W].
+- 7888 realnych próbek (~8 s każda), ~1% przestrzeni roboczej, 92/95 trajektorii bez kolizji w zadaniach, których nie było w eksploracji; po uszkodzeniu 50 próbek + 8 min GPU; identyfikacja tylko w 2 klasach — [M4](https://arxiv.org/abs/2111.06389).
+- 12 000 próbek z jednej kamery RGB, model 333 KB, wygięty człon wykryty i odzyskany przez dotrenowanie — [M5](https://arxiv.org/abs/2311.12151).
+- Model dynamiki z kamery pierwszoosobowej, odzysk po złamanym członie = ok. 30 min babblingu / 7000 kroków — [M12](https://arxiv.org/abs/2207.03386).
+- Pick-and-place 44% / 100% (otwarta/zamknięta pętla), ok. 1000 trajektorii — [Columbia, M3](https://www.engineering.columbia.edu/about/news/step-closer-self-aware-machines) [S].
+
+**Inferences.**
+- Kinematykę SO-101 znamy z CAD, więc „samokinematyka” z wideo niewiele by mu dała (zgodne z PLAN.md, punkt 3). Wartość modelu siebie leży w tym, czego CAD nie ma: luz, tarcie, opóźnienie magistrali, osłabienie serwa, ładunek. Dla tych wielkości nie znalazłem żadnej pracy z rodziny „self-model”, która mierzyłaby odzysk w próbach.
+- Przejście od dyskretnych hipotez (2006) do sieci (2019+) zamieniło **kilka ruchów-pytań** na **tysiące losowych ruchów**. Nikt z tej linii nie łączy obu: sieci jako modelu i aktywnego wyboru ruchów z niezgodności zespołu. Chen 2022 wymienia to tylko jako przyszłą pracę („exploration policy … may lower the total number of training data”).
+
+**Gaps.** Brak pełnego tekstu M1 i M3 (Science/Science Robotics niedostępne), więc liczby 15 akcji, ~50% i 44/100% są wtórne. Nie wiem, ile danych potrzebował M3 po uszkodzeniu ani ile M5 (tylko wykres).
+
+### P2. Adaptacja do uszkodzeń w kilku próbach — koszty i nieprzewidziane uszkodzenia
+
+**Takeaway.** Najmniej prawdziwych prób (0–25) wymagają metody, które dużo zapłaciły z góry: miliony–miliardy kroków symulacji (IT&E, RMA) albo repertuary/priory dla przewidzianych sytuacji (RTE, APROL, FAMLE). Gdy uszkodzenie wychodzi poza to, co wpisano w symulator lub randomizację, dowody są skąpe. Mamy kilka pozytywnych przykładów (GrBAL: brak nogi; RTE: nieznany teren w symulacji), ale też jawne porażki pojedynczego priora (FAMLE) i brak testów „poza rodziną”.
+
+**Cited findings.**
+- IT&E 8 [3; 16] prób po 40 mln ewaluacji — [Z7](https://arxiv.org/abs/1407.3501) (z wcześniejszej notatki).
+- T-Resilience 25 testów / 20 min, bez diagnozy; parametry sprzed uszkodzenia jako start nie pomagały — [M2](https://arxiv.org/abs/1302.0386).
+- RTE 13–18 epizodów na cel na prawdziwym heksapodzie bez nogi — [M6](https://arxiv.org/abs/1610.04213).
+- GrBAL: meta-trening na 3×30 min losowej polityki, adaptacja online do braku nogi i ładunku, których nie było w treningu — [M8](https://arxiv.org/abs/1803.11347).
+- RMA: 0 prób w realu, 1,2 mld kroków symulacji — [M9](https://arxiv.org/abs/2107.04034).
+- FAMLE: jedna meta-inicjalizacja przy różnorodnych sytuacjach nadal wymaga wielu obserwacji — [M11](https://arxiv.org/abs/2003.04663).
+- ES-MAML: < 3 min prawdziwych danych — [M14](https://arxiv.org/abs/2003.01239).
+
+**Inferences.**
+- Liczba prób po uszkodzeniu jest w tych pracach prawie odwrotnie proporcjonalna do tego, ile projektant przewidział z góry. To jest zgodne z T28 w wersji „liczba prób = czego robot nie wie”, ale trudne do odróżnienia od trywialnej wersji „im więcej przewidziano, tym mniej trzeba się uczyć”.
+- „Nieprzewidziane” u autorów zwykle znaczy „nie było **tej** instancji” (inna noga, inny teren), a nie „nie było tego **typu** zmiany”. Jedyny typ jawnie spoza meta-treningu na prawdziwym sprzęcie to GrBAL (trening na podłożach → test z brakiem nogi i ładunkiem).
+
+**Gaps.** Nie znalazłem pracy, która porównuje na tym samym robocie i tym samym uszkodzeniu: model siebie z eksploracji bez zadania kontra repertuar zadaniowy kontra meta-uczenie, przy liczeniu kosztu z góry w tej samej walucie. Nie znalazłem też żadnej pracy na ramieniu z hobby-serwami (SO-100/101) mierzącej odzysk po emulowanym uszkodzeniu.
+
+### P3. Schemat ciała w neuronauce i psychologii (i jego robotyczne odpowiedniki)
+
+**Takeaway.** Klasyczne filary są dziś podważane. Rozszerzanie schematu przez narzędzie jest efektem małym i zależnym od miary. Złudzenie gumowej ręki w dużej części wyjaśnia sugestia lub oczekiwania. Wzrost ruchów niemowlęcia w paradygmacie mobilu odtwarza agent bez modelu przyczyny. Mapa korowa po amputacji jest stabilna, a nie szybko przebudowywana. Robotyczne implementacje (RHI na robocie, lustro, kontyngencja) pokazują, że mechanizmy predykcyjne **wystarczają** do podobnych zachowań, ale nie rozstrzygają sporów u ludzi.
+
+**Cited findings.**
+- Neurony dwumodalne, pola recepcyjne obejmują grabki podczas używania — [N1](https://doi.org/10.1097/00001756-199610020-00010); re-analiza: brak dosłownego przedłużenia przestrzeni okołociała, małe efekty, niska moc — [N2](https://doi.org/10.1007/s00221-012-3042-7).
+- RHI a hipnotyzowalność (N = 156, 404, 353) — [N9](https://doi.org/10.1038/s41467-020-18591-6); kontra: synchr. > asynchr. na każdym poziomie SWASH — [N10](https://doi.org/10.3389/fnhum.2022.834492); sugestia odwraca także dryf proprioceptywny (N = 25, top 15%) — [N11](https://doi.org/10.31234/osf.io/harqd_v9).
+- Wygaszanie bodźca własnego (móżdżek przewiduje skutki ruchu) — [N4](https://doi.org/10.1038/2870); krytyka: dopasowanie ≠ poczucie sprawstwa — [N5](https://doi.org/10.1093/nc/niz006).
+- Babybot bez reprezentacji przyczyny odtwarza wzrost ruchu specyficzny dla kończyny — [N6](https://doi.org/10.1016/j.cognition.2018.07.006); tylko część niemowląt 3–4,5 mies. ma MMN po urwaniu kontyngencji — [N7](https://doi.org/10.1016/j.dcn.2020.100760).
+- Mapa ciała stabilna do 5 lat po amputacji (N = 3) — [N12](https://doi.org/10.1038/s41593-025-02037-7); r = 0,93 reorganizacja–ból — [N15](https://doi.org/10.1038/375482a0); ból fantomowy z zachowaną reprezentacją — [N16](https://doi.org/10.1038/ncomms2571).
+- Robot: dryf jak w RHI — [R1](https://arxiv.org/abs/1806.06809); samorozpoznanie w lustrze bez wyglądu — [R3](https://arxiv.org/abs/2004.05473); opóźnienie eferentno-aferentne jako kryterium „ja” — [R4](https://doi.org/10.1017/S0263574710000755) [S]; narzędzie w modelu ciała — [R5](https://cvai.cit.tum.de/_media/spezial/bib/sturm09jp.pdf) [S], [R7](https://arxiv.org/abs/2409.06427).
+
+**Inferences.**
+- U człowieka „model ciała” po amputacji nie przebudowuje się szybko (N12). Mózg zachowuje stary model i kompensuje zachowaniem. Robotycznie to bliżej T-Resilience/RTE (stary model + poprawka) niż Bongarda (przebudowa modelu). Nie jest to jednak dowód, że ta strategia jest lepsza — mózg może po prostu nie umieć przebudować mapy u dorosłych.
+- Neuronaukowe dowody na „szybkie włączenie narzędzia” mierzą zwykle raporty lub uwagę, a nie liczbę prób do opanowania zadania z narzędziem. Nie dają więc liczbowej przesłanki dla T27 w wersji „narzędzie”.
+
+**Gaps.** Nie czytałem Iriki 1996 ani Cardinali 2009 w pełnym tekście (czas narastania i zaniku efektu, liczba neuronów i zwierząt — [P]). Nie sprawdziłem Rochat & Morgan 1995 ani Watsona (1972, 1994). Nie sprawdziłem też danych międzykulturowych o teście lustra (Broesch i in. 2011 — z pamięci: bardzo niski odsetek „zdających” dzieci w Kenii; NIEZWERYFIKOWANE). Nie mam też liczb o czasie przemapowania u dzieci.
+
+### P4. Świadomość granic własnego modelu (niepewność, OOD, co sprawdzić dalej)
+
+**Takeaway.** Narzędzia istnieją od dawna: zespoły modeli, niepewność epistemiczna, aktywne uczenie kinematyki według niepewności a posteriori i monitory OOD. Mają jednak znane słabości. Niezgodność zespołu jest nieskalibrowana i czuła głównie na nieznane stany, a nie na zmianę ciała, gdy model jest „pewnie błędny”. Rzadko też używa się ich do **wyboru ruchu diagnostycznego po uszkodzeniu** na prawdziwym ramieniu.
+
+**Cited findings.** PETS 8×/125× mniej próbek niż SAC/PPO — [E5](https://arxiv.org/abs/1805.12114); MAX: niezgodność zespołu jako nowość, ≥10× wydajniej w środowiskach dyskretnych — [E4](https://arxiv.org/abs/1810.12162); aktywny wybór konfiguracji do nauki schematu ciała (RLS) — [R6](https://arxiv.org/abs/2402.06067); RAPT 89% TPR w 78 próbach sprzętowych — [U1](https://arxiv.org/abs/2602.01515); IMU-detekcja uszkodzenia (5° przez 2 s) — [M13](https://arxiv.org/abs/2506.19984).
+
+**Inferences.** Detekcja „ciało się zmieniło” z rozjazdu przewidywania jest tania i działa w wielu pracach (M4, M5, M12, M13, U1). Trudniejsza jest **lokalizacja** zmiany (M4: tylko 2 klasy; M13: 89%, gorzej dla pojedynczej nogi; R5: lokalizacja w łańcuchu kinematycznym). Najtrudniejsza jest decyzja, który ruch wykonać, żeby się dowiedzieć — tu poza M1 i R6 (oba stare, oba z małą liczbą parametrów) nie znalazłem nic na prawdziwym sprzęcie.
+
+**Gaps.** Nie znalazłem pracy, która porównuje na prawdziwym robocie „ruchy-pytania z niezgodności zespołu” z „losowymi ruchami” pod względem liczby ruchów do identyfikacji uszkodzenia.
+
+### P5. Co czyni wiedzę o sobie przenośną (oddzielenie modelu ciała od polityki; eksploracja bez zadania)
+
+**Takeaway.** Przewaga eksploracji bez zadania pojawia się w symulacji, gdy wiedza jest trzymana jako model (Plan2Explore; 93,59% na URLB z modelem świata). Gdy wiedza siedzi w polityce lub umiejętnościach (competence-based: DIAYN itd.), przewaga jest słaba lub żadna. Dłuższa eksploracja nie zawsze pomaga. Na prawdziwych robotach nie znalazłem testu „eksploracja bez zadania → mniej prób na nowe zadanie” z kontrolą od zera.
+
+**Cited findings.** URLB: baseline’y nie rozwiązują benchmarku, −20–50% z pikseli, „dłuższy pre-training nie zawsze pomaga”, competence-based najsłabsze — [E1](https://arxiv.org/abs/2110.15191); model-based pre-training + Dyna-MPC 93,59% — [E2](https://arxiv.org/abs/2209.12016); Plan2Explore zero/few-shot bliski wyroczni — [E3](https://arxiv.org/abs/2005.05960); podsieć kinematyczna modelu siebie + 2 warstwy → ~10× dokładniej niż model końcówki od zera — [M4](https://arxiv.org/abs/2111.06389); Dreamer na realnym czworonogu 1 h od zera, 10 min adaptacji — [E6](https://arxiv.org/abs/2206.14176).
+
+**Inferences.** Dla T28 rozdział „model ciała vs część zadaniowa” ma wsparcie w symulacji (E2, M4). Dla T29 („jak doszedł do 100%”) są dwa pośrednie przykłady. W M2 kontroler idealny dla zdrowego robota był złym startem po uszkodzeniu. W E1 dłuższe uczenie bez zadania czasem pogarszało przeniesienie. Do tego dochodzi własny wynik projektu: r = −0,85 między wynikiem w zakresie treningu a odpornością poza nim.
+
+**Gaps.** Koszt z góry rzadko jest liczony w tej samej walucie co zysk. URLB liczy kroki pre-trainingu oddzielnie i nie podaje punktu „break-even”. Nie wiem, czy którakolwiek praca podała łączny koszt (eksploracja + fine-tuning) kontra uczenie od zera dla tego samego zadania na prawdziwym robocie.
