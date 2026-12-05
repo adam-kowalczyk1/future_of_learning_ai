@@ -4,7 +4,7 @@ Wątek A4 rundy „Pytania, integracja i myślenie”. Cel: zebrać źródła po
 
 Oznaczenia głębokości czytania: **[PEŁNY]** = przeczytane fragmenty pełnego tekstu (HTML/PDF, filtr słów kluczowych, liczby sprawdzone w tekście); **[ABS]** = tylko abstrakt (z arXiv API / Europe PMC); **[SNIP]** = tylko skrót z wyszukiwarki; **[P]** = z pamięci, NIEZWERYFIKOWANE.
 
-(Plik zapisywany przyrostowo; sekcje uzupełniane w trakcie.)
+(Plik zapisywany przyrostowo. Uwaga: pełne listy współautorów i miejsca publikacji (venue) podaję częściowo z pamięci [P] — pewne są tytuły, identyfikatory arXiv/PMC i daty z API; pierwsze nazwiska z abstraktów/wyszukiwarki.)
 
 ## 1. Wyuczona komunikacja między agentami
 
@@ -94,3 +94,274 @@ Oznaczenia głębokości czytania: **[PEŁNY]** = przeczytane fragmenty pełnego
 - **Dream to Control (Dreamer)** (Hafner i in., 2019, ICLR 2020; arXiv:1912.01603) [ABS] — https://arxiv.org/abs/1912.01603 . Aktor-krytyk uczony w wyobraźni modelu świata (gradienty przez wyobrażone trajektorie); 20 zadań wizualnych, lepsza efektywność danych, czas obliczeń i wynik końcowy.
 - **Thought Communication in Multiagent Collaboration** (2025, NeurIPS; arXiv:2510.20733) [ABS] — https://arxiv.org/abs/2510.20733 . Model zmiennych ukrytych: stany agentów jako funkcja wspólnych i prywatnych „myśli”; dowód identyfikowalności wspólnych i prywatnych myśli każdej pary; komunikacja przez wydobyte myśli zamiast tokenów.
 
+## 7. Źródła dodatkowe (populacje, pedagogika, spoidło, spory o miary)
+
+- **Emergent Communication at Scale** (Chaabouni, Strub, Altché, Tarassov, Tallec, Pietquin, Piot, 2022, ICLR spotlight) [SNIP] — https://iclr.cc/virtual/2022/spotlight/6460 . Skalowanie danych, złożoności zadania i populacji (do 100 agentów): „larger populations do not induce robust emergent protocols with high generalization performance”; mało lub brak systematycznej korzyści dla właściwości języka; autorzy szukają innych sposobów wykorzystania populacji (głosowanie, imitacja).
+- **On the role of population heterogeneity in emergent communication** (Rita, Strub, Grill, Pietquin, Dupoux, 2022, ICLR; arXiv:2204.12982) [ABS] — https://arxiv.org/abs/2204.12982 . Gra Lewisa: właściwości języka zmienia **tylko względna różnica temp uczenia nadawcy i odbiorcy**, a nie ich wartości bezwzględne ani pojemność sieci; po wprowadzeniu zróżnicowania temp większe populacje dają stabilniejsze i bardziej ustrukturyzowane języki (zgodnie z socjolingwistyką).
+- **Emergent Communication for Understanding Human Language Evolution: What's Missing?** (Galke, Ram, Raviv, 2022; arXiv:2204.10590) [ABS] — https://arxiv.org/abs/2204.10590 . U ludzi: łatwość uczenia, generalizacja i efekt wielkości grupy sprzyjają kompozycyjności; u sieci dwa ostatnie **nie replikują się**. Brakujące ograniczenia: pamięć i **naprzemienność ról mówcy i słuchacza**.
+- **Cultural Evolution Drives the Emergence of Conventions in Neural Emergent Communication** (2026; arXiv:2611.00006) [ABS] — https://arxiv.org/abs/2611.00006 . Dwukierunkowi agenci (każdy mówi i słucha), trening w pełni rozproszony, duże populacje; bardziej konwencjonalne języki są łatwiejsze do nauczenia.
+- **Referential communication in heterogeneous communities of pre-trained visual deep networks** (autorów nie sprawdziłem; 2023, arXiv:2302.08913) [ABS] — https://arxiv.org/abs/2302.08913 . Heterogeniczne, wstępnie wytrenowane sieci wizyjne wypracowują wspólny protokół; nowa sieć spoza społeczności uczy się go „with remarkable ease”; protokół częściowo działa dla nowych kategorii.
+- **A rational account of pedagogical reasoning: Teaching by, and learning from, examples** (Shafto, Goodman, Griffiths, 2014, Cognitive Psychology 71:55–89) [SNIP] — https://web.stanford.edu/~ngoodman/papers/shaftogg14.pdf . Dwie sprzężone inferencje: nauczyciel wybiera przykłady, które doprowadzą ucznia do właściwej hipotezy; uczeń wnioskuje, wiedząc, że przykłady wybrano celowo (zamiast losowego próbkowania). To formalny wzór „rekurencyjnego modelowania partnera” (pokrewny Rational Speech Acts). Według skrótu z wyszukiwarki (praca późniejsza, prawdopodobnie Aboody i in., CogSci 2023: https://compdevlab.yale.edu/docs/2023/aboody2023-cogsci.pdf — przypisania nie sprawdziłem) dorośli proszeni o nauczanie dawali bardzo informatywne przykłady, a mimo to uczyli nieskutecznie, bo źle oceniali, co naiwny uczeń uważa za prawdopodobne.
+- **How does the corpus callosum mediate interhemispheric transfer? A review** (van der Knaap & van der Ham, 2011, Behavioural Brain Research 223(1):211–221; PMID 21530590) [SNIP] — https://pubmed.ncbi.nlm.nih.gov/21530590/ . Teoria pobudzeniowa (spoidło dzieli informację) i hamulcowa (spoidło tłumi drugą półkulę) — obie „likely candidates”, dowody na obie funkcje w tym samym spoidle; postulat badania podregionów. Inny przegląd (PMID 16211466, https://pubmed.ncbi.nlm.nih.gov/16211466) — przewaga funkcji pobudzeniowej. Spór nierozstrzygnięty.
+- **Information Flows? A Critique of Transfer Entropies** (James, Barnett, Crutchfield, 2016, Physical Review Letters; arXiv:1512.06479) [ABS] — https://arxiv.org/abs/1512.06479 . Transfer entropy i causation entropy **nie mierzą przepływu informacji**: mogą jednocześnie przeszacować przepływ i niedoszacować wpływ; sieci par (dyadic) gubią zależności wielostronne (polyadic).
+- **Nonnegative Decomposition of Multivariate Information (PID)** (Williams & Beer, 2010; arXiv:1004.2515) [ABS] — https://arxiv.org/abs/1004.2515 . Definicja redundancji jako minimalnej informacji o każdym wyniku (I_min), krata redundancji, atomy nieujemne. [P] Znana krytyka: I_min liczy „tę samą ilość” informacji jako „tę samą informację”; powstało wiele konkurencyjnych miar redundancji (np. I_broja, I_ccs, I_dep) bez konsensusu — z pamięci, niezweryfikowane w tej rundzie.
+- **When the map is better than the territory** (Hoel, 2017, Entropy; arXiv:1612.09592) [ABS] — https://arxiv.org/abs/1612.09592 . Causal emergence (Hoel, Albantakis, Tononi 2013, PNAS) uzasadniona przez pojemność kanału: model makro może lepiej wykorzystać „causal capacity” niż mikro.
+- **Causal Emergence 2.0: Quantifying emergent complexity** (Hoel, 2025; arXiv:2503.13395) [ABS] — https://arxiv.org/abs/2503.13395 . Nowa, aksjomatyczna wersja: skale jak przekroje obiektu wyższego wymiaru; wskazuje skale z unikalnym wkładem przyczynowym; według streszczenia z wyszukiwarki — oryginalna miara EI niedoszacowuje emergencji.
+- **Krytyki causal emergence** [SNIP]: Dewhurst (2020/2021), „Causal Emergence and Real Patterns” — https://philsci-archive.pitt.edu/17043 — emergencja tylko epistemiczna; praca z Caltech (2022) — https://authors.library.caltech.edu/113808 — problemy z uśredniania i z rozkładu maksymalnej entropii interwencji, obcego badanemu układowi; przegląd 2023 — https://arxiv.org/abs/2312.16815 — brak ograniczeń na sposób grubego ziarnowania (coarse-graining) prowadzi do niejednoznaczności.
+
+---
+
+# Synteza według pytań kluczowych
+
+## P1. Wyuczona komunikacja: kiedy protokół jest informatywny, a kiedy zdegenerowany; czy przenosi się na nowych partnerów
+
+### Takeaway
+Wyuczone kanały łatwo osiągają wysoką nagrodę, ale (a) przenoszą tylko minimum informacji potrzebne do celu, (b) bywają „mówieniem bez słuchania”, (c) tworzą prywatne konwencje, które załamują się z nowym partnerem (Hanabi: z ~24 do ~2,5 pkt). Przenośność trzeba wymusić (symetrie, populacje z różnym tempem uczenia, nauczanie nowych uczniów); sama kompozycyjność nie gwarantuje generalizacji.
+
+### Cited Findings
+- Większość wymyślonych języków jest skuteczna, ale nieinterpretowalna i niekompozycyjna, dopóki nie ograniczy się kanału i pamięci — [Kottur 2017](https://arxiv.org/abs/1706.08502).
+- Informacja wzajemna wejście–wiadomość jest minimalizowana do poziomu wymaganego przez zadanie, silniej przy dyskretnym kanale — [Kharitonov 2019](https://arxiv.org/abs/1905.13687).
+- Positive signaling może istnieć bez positive listening; większość miar w literaturze mierzy tylko signaling; CIC mierzy listening interwencyjnie — [Lowe i in. 2019](https://arxiv.org/abs/1903.05168).
+- Brak korelacji kompozycyjności z generalizacją; kompozycyjność ułatwia przekaz nowym uczniom innej architektury — [Chaabouni 2020](https://arxiv.org/abs/2004.09124); presja „łatwości nauczania” (wymiana agentów) zmienia strukturę języka — [Li & Bowling 2019](https://arxiv.org/abs/1906.02403).
+- Hanabi, cross-play/self-play: SAD 2,52/23,97; SAD+OP 15,32/23,93; SAD+AUX+OP 22,07/24,06; prostsze sieci koordynują się lepiej z obcymi; ludzie z botem OP 15,75 pkt — [Hu i in. 2020](https://arxiv.org/abs/2003.02979).
+- JPC: niezależnie uczeni partnerzy tracą do 71,7% wyniku z obcym partnerem w Laser Tag (small4), ~0% tam, gdzie koordynacja zbędna; populacja poziomów (DCH) redukuje stratę o 28,7–56,7% — [Lanctot i in. 2017](https://arxiv.org/abs/1711.00832).
+- Większe populacje same z siebie nie dają lepszej generalizacji protokołu — [Chaabouni i in. 2022](https://iclr.cc/virtual/2022/spotlight/6460) [SNIP]; pomaga dopiero zróżnicowanie względnego tempa uczenia nadawcy i odbiorcy — [Rita i in. 2022](https://arxiv.org/abs/2204.12982).
+- Nowa sieć uczy się protokołu heterogenicznej społeczności „with remarkable ease” — [arXiv:2302.08913](https://arxiv.org/abs/2302.08913).
+- Komunikacja aktywacjami zamiast tekstu: do +27% przy < 1/4 obliczeń względem debaty tekstowej — [Ramesh & Li 2025](https://arxiv.org/abs/2501.14082).
+- Pedagogika racjonalna: nauczyciel i uczeń modelują się nawzajem (uczeń wie, że przykłady wybrano celowo) — [Shafto, Goodman, Griffiths 2014](https://web.stanford.edu/~ngoodman/papers/shaftogg14.pdf) [SNIP]; agenci RL mogą uczyć się, kiedy i co doradzić — [LeCTR 2018](https://arxiv.org/abs/1805.07830); kiedy mówić — [IC3Net 2018](https://arxiv.org/abs/1812.09755).
+
+### Inferences
+- Dla T26: „uczeń wysyła sygnał, zanim pytający zapyta” to w języku literatury **positive signaling**; dowodem integracji jest dopiero **positive listening** (CIC: zmiana polityki pytającego po interwencji na wiadomości). Bez tej miary teza (b) z T26 jest nieodróżnialna od artefaktu.
+- Im ściślej para się współadaptuje, tym bardziej prywatny jest jej kod (Other-Play, JPC). „Działanie jak jeden umysł” i „przenośność umiejętności pytania” (rdzeń T26) mogą być **w napięciu**: trzeba mierzyć oba naraz.
+- Wąskie gardło kanału ma dwie twarze: wymusza strukturę i specjalizację (Kottur, Goyal, Béna & Goodman), ale też minimalizuje przekaz do potrzeb bieżącego celu (Kharitonov) — wiadomość nie przeniesie „zapasowej” wiedzy przydatnej w nowym świecie.
+
+### Gaps
+- Nie sprawdziłem liczb z DIAL/CommNet/TarMAC (tylko abstrakty) ani pełnych wyników Chaabouni 2022 (OpenReview API niedostępne z tej maszyny).
+- Nie znalazłem pracy, w której para pytający–generator z wyuczonym kanałem była testowana na przenośność do nowego partnera (cross-play) w zadaniu uczenia się, a nie gry.
+
+## P2. Patologie współadaptacji i tanie środki zaradcze
+
+### Takeaway
+Dwa uczące się nawzajem systemy tworzą problem niestacjonarny: oscylacje i brak zbieżności (GAN), cykle w grach nieprzechodnich, przeuczenie na partnera (JPC), rozjazd celów (model świata vs kontroler), konformizm (debata LLM). Najtańsze środki: dwa różne tempa uczenia (TTUR), regularyzacja gradientu (zero-centered GP), losowanie partnerów z populacji/archiwum (fictitious play, PSRO), symetrie (OP), nagroda zakotwiczona w zewnętrznym postępie (SOAR). Droższe: LOLA (pochodne wyższego rzędu), pełne PSRO z meta-solverem.
+
+### Cited Findings
+- TTUR: osobne learning rate dla dwóch graczy daje dowodliwą zbieżność do lokalnej równowagi Nasha — [Heusel 2017](https://arxiv.org/abs/1706.08500).
+- Bez regularyzacji GAN nie zawsze zbiega; WGAN-GP ze skończoną liczbą kroków krytyka też nie; zbiegają instance noise i zero-centered gradient penalty — [Mescheder 2018](https://arxiv.org/abs/1801.04406).
+- LOLA: uwzględnienie przewidywanej aktualizacji partnera → tit-for-tat i współpraca w IPD — [Foerster 2018](https://arxiv.org/abs/1709.04326).
+- Taksonomia radzenia sobie z niestacjonarnością: ignore / forget / target models / learn models / theory of mind — [Hernandez-Leal 2017](https://arxiv.org/abs/1707.09183).
+- Cykle w nieprzechodnich grach i PSRO_rN — [Balduzzi 2019](https://arxiv.org/abs/1901.08106); JPC i DCH — [Lanctot 2017](https://arxiv.org/abs/1711.00832).
+- Objective mismatch: wiarygodność modelu świata nie koreluje z jakością sterowania — [Lambert 2020](https://arxiv.org/abs/2002.04523); kontroler uczony w „śnie” modelu — [Ha & Schmidhuber 2018](https://arxiv.org/abs/1803.10122), [Dreamer](https://arxiv.org/abs/1912.01603).
+- Nauczyciel nagradzany realnym postępem ucznia unika niestabilności i zapaści różnorodności, w odróżnieniu od nagród wewnętrznych — [SOAR 2026](https://arxiv.org/abs/2601.18778).
+- Konformizm w debacie (do 85,5%), utrata poprawnych odpowiedzi (do 70%), zapaść konsensusu (do 32,3 pp) — [The Cost of Consensus 2026](https://arxiv.org/abs/2605.00914); zmiany z poprawnych na błędne pod wpływem partnera — [Talk Isn't Always Cheap 2025](https://arxiv.org/abs/2509.05396).
+- Względne tempo uczenia nadawcy i odbiorcy (nie bezwzględne) decyduje o strukturze języka — [Rita 2022](https://arxiv.org/abs/2204.12982).
+- [P] Teoria aktor–krytyk w dwóch skalach czasu (Konda & Tsitsiklis ~2000; Borkar 1997): krytyk musi uczyć się szybciej niż aktor — z pamięci, niezweryfikowane w tej rundzie.
+
+### Inferences
+- Dla pary pytający–uczeń najtańszy pierwszy środek to **stosunek temp uczenia** (jedna liczba) — zbieżne sygnały z TTUR, aktor-krytyk [P] i Rita 2022. Drugi: **archiwum dawnych wersji partnera** (fictitious-play-like) przeciw przeuczeniu na bieżącego partnera.
+- Patologia „sykofancji” w debacie ma odpowiednik w parze uczących się sieci: uczeń może nauczyć się mówić to, co pytający „chce usłyszeć”, jeśli nagroda pytającego zależy od zgody ucznia, a nie od zewnętrznego wyniku (SOAR: nagroda zakotwiczona na zewnątrz).
+
+### Gaps
+- Brak liczb porównujących koszt LOLA vs TTUR vs archiwum w tym samym zadaniu (nie szukałem dalej).
+- Nie znalazłem badań współadaptacji pary *pytający–generator* z oceną, która patologia pojawia się pierwsza.
+
+## P3. Moduły ze wspólnym kanałem; debata; czy para bije jeden model tej samej wielkości
+
+### Takeaway
+Architektury modułowe z wąskim wspólnym kanałem dają umiarkowane zyski (np. mediana ×1,11–1,13 na Atari), a uczone end-to-end często nie specjalizują się (collapse). W modelach językowych debata przy uczciwie dopasowanym budżecie zwykle **nie** bije self-consistency (PACE: średnio −0,042), choć jest pojedynczy kontrprzykład (+1,3/+2,7 pp). **Nie znalazłem pracy, w której dwa osobno uczące się, sprzężone modele pobiły jeden model o tej samej łącznej liczbie parametrów i tym samym budżecie uczenia z kontrolą „kanał przecięty” i „kanał z placebo”.** Najbliżej: Goyal 2021 (moduły + workspace vs monolit o zbliżonej liczbie parametrów, ale jeden system trenowany end-to-end) i komitety (wiele małych > jeden duży przy równym koszcie — bez żadnej komunikacji).
+
+### Cited Findings
+- Shared workspace: RIMs+SW vs RIMs, 36 par gier — mediana 1,13 i 1,11; MultiMNIST z modelami o 1–1,8 mln parametrów — [Goyal i in. 2021](https://arxiv.org/abs/2103.01197).
+- RIMs: komunikacja „sparingly” przez uwagę → specjalizacja i lepsza generalizacja OOD — [Goyal 2019](https://arxiv.org/abs/1909.10893).
+- Modułowe > monolityczne „with small margin”; uczone moduły sub-optymalne w specjalizacji; Collapse-Avg/Worst — [Mittal, Bengio, Lajoie 2022](https://arxiv.org/abs/2206.02713).
+- Debata poprawia wyniki względem jednego przebiegu — [Du i in. 2023](https://arxiv.org/abs/2305.14325); ale nie bije self-consistency/ensembli — [Smit 2023](https://arxiv.org/abs/2311.17371), [Zhang 2025](https://arxiv.org/abs/2502.08788); silny prompt dla jednego agenta ≈ najlepsza dyskusja — [Wang 2024](https://arxiv.org/abs/2402.18272); głosowanie wyjaśnia większość zysku, debata to martyngał — [Choi 2025](https://arxiv.org/abs/2508.17536).
+- PACE: 53/123 „wygranych” znika po dodaniu baseline'u z próbkowaniem; przy dopasowanym budżecie średnio −0,042; debata przegrywa z placebo w Hidden Profile — [PACE 2026](https://arxiv.org/abs/2611.17610).
+- Kontrprzykład: +1,3 pp (debata) i +2,7 pp (mixture-of-agents) nad self-consistency przy równym budżecie — [Wunderlich i in., ACL SRW 2026](https://aclanthology.org/2026.acl-srw.1/) [SNIP].
+- Samo próbkowanie+głosowanie skaluje się z liczbą „agentów” — [Li i in. 2024](https://arxiv.org/abs/2402.05120); komitety małych modeli 5,4× (EfficientNet) i 2,3× (ViT) szybsze przy tej samej trafności — [Wang i in. 2020](https://arxiv.org/abs/2012.01988).
+- 14 trybów porażek systemów wieloagentowych, w tym niedopasowanie między agentami — [Cemri 2025](https://arxiv.org/abs/2503.13657).
+- [P] Mixture-of-Experts (np. Switch Transformer, Fedus i in. 2021) bije gęste modele przy równych FLOP na token, ale przy **większej** łącznej liczbie parametrów — z pamięci, niezweryfikowane; to porównanie „równy koszt obliczeń”, nie „równy rozmiar”.
+
+### Inferences
+- Dla T26(c) kontrola „jeden model tej samej wielkości” jest konieczna, ale niewystarczająca: potrzebne są też (1) ensemble dwóch niezależnych modeli bez kanału (komitet), (2) para z kanałem przeciętym, (3) para z wiadomościami-placebo (z innego epizodu, ta sama długość/statystyka). Dopiero wygrana z (1)–(3) i z jednym modelem przypisuje zysk **integracji**, a nie pojemności, próbkowaniu czy regularyzacji.
+- Rozbieżność „heterogeniczność pomaga” (Zhang 2025) vs „różnorodność agentów little benefit” (2505.22960) sugeruje, że efekt zależy od zadania — dla T26 trzeba z góry zapisać, czy pytający i uczeń mają różne architektury.
+
+### Gaps
+- Nie odczytałem liczb z tabel Goyal 2021 (MultiMNIST) — HTML z pustymi tabelami.
+- Nie sprawdziłem w pełnym tekście, czy Mittal 2022 dopasowuje liczbę parametrów modułowych i monolitycznych.
+- Brak źródła: para osobnych uczniów vs jeden model o równym rozmiarze i budżecie, z placebo. To najważniejsza luka (patrz tezy).
+
+## P4. Mózg: rozwiązania integracji części
+
+### Takeaway
+Mózg łączy części przez kilka różnych mechanizmów, a nie jeden: spoidło (dzielenie informacji i/lub hamowanie — spór), pętle kora–móżdżek (móżdżek wysyła przewidywanie sygnału zwrotnego, zanim on nadejdzie), wzgórze jako regulator przepływu, hipokamp uczący neokorę przez replay. Wspólny motyw: integracja ma **koszt** (overhead spoidła opłaca się tylko w złożonych zadaniach), jest **przejściowa** (sprzężenie kora–móżdżek słabnie po konsolidacji) i może być **wyuczona przez kanały zastępcze** (cross-cueing po kalozotomii).
+
+### Cited Findings
+- Kalozotomia: szerokie załamanie integracji (percepcja, uwaga), ale kontrola działania zunifikowana; percepcja rozszczepiona, odpowiedź nie; trzy mechanizmy resztkowej jedności, w tym wyuczony cross-cueing przez ruchy oczu i twarzy; faza „alien hand”, potem nauka kanałów zastępczych — [de Haan i in. 2020](https://europepmc.org/article/PMC/PMC7305066).
+- Współpraca półkul pomaga w zadaniach złożonych, szkodzi w prostych („communication overhead”) — [Weissman & Banich 2000](https://www.colorado.edu/faculty/banich/sites/default/files/attached-files/the_cerebral_hemispheres_coope.pdf) [SNIP]; bilateral advantage tylko dla informacji przestrzennej — [Miller & Brincat 2025](https://ekmillerlab.mit.edu/wp-content/uploads/2025/04/MillerBrincat_Hemispheres-REVIEW_Neuropsychologia2025.pdf) [SNIP].
+- Spoidło: pobudzenie vs hamowanie — oba prawdopodobne, spór otwarty — [van der Knaap & van der Ham 2011](https://pubmed.ncbi.nlm.nih.gov/21530590/) [SNIP].
+- Móżdżek jako „feedback decoupling machine”: przewidywanie sygnału zwrotnego przyspiesza uczenie kory i zmniejsza dysmetrię, ale tylko przy horyzoncie sprzężenia < 50%; uszkodzenie „oliwki” gorsze niż usunięcie móżdżku; sprzężenie słabnie z konsolidacją — [Boven i in. 2023](https://europepmc.org/article/PMC/PMC9813152); ML-owy przodek: synthetic gradients — [Jaderberg 2016](https://arxiv.org/abs/1608.05343).
+- Wzgórze reguluje aktywność kory w uwadze i kontroli; obwody nieznane — [Halassa & Sherman 2019](https://europepmc.org/article/PMC/PMC6886702).
+- CLS: szybki hipokamp + wolna neokora, replay ważony celem; neokora szybka dla informacji zgodnej ze schematem — [Kumaran, Hassabis, McClelland 2016](https://europepmc.org/search?query=%22What%20Learning%20Systems%20do%20Intelligent%20Agents%20Need%22); ML: [CLS-ER 2022](https://arxiv.org/abs/2201.12604).
+- Synergia w obszarach asocjacyjnych, redundancja w czuciowo-ruchowych; integracja ≠ sprzężenie (coupling) — [Luppi i in. 2022](https://europepmc.org/article/PMC/PMC7614771).
+- Predictive coding: predykcje w dół, błędy w górę; przegląd teorii i dowodów — [Millidge, Seth, Buckley 2021](https://arxiv.org/abs/2107.12979).
+
+### Inferences
+- Pętla kora–móżdżek to najbliższy biologiczny wzór dla T26 („moduł podsuwa sygnał, zanim zostanie zapytany”): móżdżek **przewiduje**, czego kora będzie potrzebować (sygnał zwrotny), i uczy się z błędu tej predykcji. Przewidywanie z Boven: korzyść tylko przy rzadkim/opóźnionym sprzężeniu zwrotnym i znika po konsolidacji — to daje gotowe, falsyfikowalne przewidywanie dla pary pytający–uczeń.
+- Split-brain sugeruje, że miarą „jednego umysłu” nie powinna być tylko wspólna odpowiedź (ta zostaje zunifikowana nawet po przecięciu), ale **zdolność porównania informacji, którą ma tylko jedna strona** (cross-field comparison) — w parze modeli: zadania wymagające połączenia prywatnych obserwacji obu.
+
+### Gaps
+- Nie znalazłem liczb ilościowych dla przewagi bilateralnej ani dla efektu kalozotomii (tylko jakościowe opisy w przeglądzie).
+- Thalamus-jako-router i predictive coding: tylko abstrakty; brak przeglądu ML-owych implementacji z liczbami (np. PredNet, prospective configuration) — nie szukałem.
+- Brak danych, czy model Boven ma kontrolę na równą liczbę jednostek (kora bez móżdżku, ale większa).
+
+## P5. Pomiar integracji: co jest tanie, co sporne
+
+### Takeaway
+Dla dwóch małych sieci tanie i mało sporne są miary **interwencyjne**: przecięcie kanału, wiadomość-placebo, CIC (positive listening), cross-play/JPC, ablacja i sondowanie modułów (Béna & Goodman), Collapse-Avg. Informacyjno-teoretyczne (PID, O-information, Ψ, transfer entropy) są tanie dla kilku zmiennych dyskretnych lub gaussowskich, ale ich interpretacja jest sporna (wybór miary redundancji, TE ≠ przepływ, Ψ daje fałszywe negatywy). Φ z IIT jest drogie i teoria jest silnie kwestionowana (Cogitate 2025, list 2023).
+
+### Cited Findings
+- CIC i rozróżnienie signaling/listening — [Lowe 2019](https://arxiv.org/abs/1903.05168); JPC — [Lanctot 2017](https://arxiv.org/abs/1711.00832); placebo i reguła dopasowania zasobów — [PACE 2026](https://arxiv.org/abs/2611.17610).
+- Probing / ablation / hidden-state correlation dla dwóch modułów — [Béna & Goodman](https://arxiv.org/abs/2106.02626); Collapse-Avg/Worst — [Mittal 2022](https://arxiv.org/abs/2206.02713); maski wag — [Csordás 2020](https://arxiv.org/abs/2010.02066); CKA — [Kornblith 2019](https://arxiv.org/abs/1905.00414).
+- PID w sieciach: synergia rośnie z wieloma zadaniami, dropout zwiększa redundancję — [Proca i in. 2022](https://arxiv.org/abs/2210.02996); PID — [Williams & Beer 2010](https://arxiv.org/abs/1004.2515); ΦID — [Mediano 2021](https://arxiv.org/abs/2109.13186); O-information — [Rosas 2019](https://arxiv.org/abs/1902.11239).
+- Ψ: wystarczający warunek emergencji, tylko MI i rozkłady dwuzmiennowe, liniowo w rozmiarze, ale fałszywe negatywy i założenie Markowa — [Rosas i in. 2020](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1008289).
+- Transfer entropy nie mierzy przepływu — [James, Barnett, Crutchfield 2016](https://arxiv.org/abs/1512.06479).
+- Causal emergence (EI) i krytyki — [Hoel 2017](https://arxiv.org/abs/1612.09592), [Hoel 2025](https://arxiv.org/abs/2503.13395), [Dewhurst](https://philsci-archive.pitt.edu/17043) [SNIP], [Caltech 2022](https://authors.library.caltech.edu/113808) [SNIP].
+- IIT vs GNWT: obie teorie podważone w prerejestrowanym teście — [Cogitate 2025](https://pubmed.ncbi.nlm.nih.gov/40307561/) [SNIP].
+
+### Inferences
+- Proponowana bateria dla T26 (kolejność od najtańszej): (1) spadek wyniku po przecięciu kanału; (2) spadek po zamianie wiadomości na placebo; (3) CIC w obu kierunkach; (4) cross-play z partnerem z innego ziarna (JPC); (5) O-information (stan pytającego, stan ucznia, cel) w czasie treningu; (6) Ψ dla kandydującej cechy wspólnej (np. wspólnej predykcji). (1)–(4) rozstrzygają; (5)–(6) tylko opisują.
+- „Integracja” w sensie IIT i w sensie ML to różne pojęcia — nie należy uzasadniać T26 przez IIT.
+
+### Gaps
+- Nie sprawdziłem estymatorów (np. gaussowskie O-information, biblioteki dit/IDTxl) ani ich kosztu — [P] z pamięci: dla kilku zmiennych dyskretnych koszt pomijalny.
+- Nie znalazłem pracy stosującej PID/Ψ do **dwóch komunikujących się agentów** (są do neuronów jednej sieci i do mózgu).
+
+## P6. Minimalne tanie eksperymenty rozdzielające integrację od pojemności
+(Nie uruchamiać — opisy do prerejestracji.)
+- Komunikacja: para z kanałem K bitów vs ta sama para z kanałem przeciętym vs z placebo vs jeden model z 2× parametrów; miara: wynik + CIC + cross-play.
+- Współadaptacja: stosunek temp uczenia 1:4, 1:1, 4:1 i archiwum partnerów vs bez; miara: stabilność (wariancja między ziarnami), JPC.
+- Moduły: Béna & Goodman — parzystość dwóch cyfr; zmieniać przepustowość między modułami i mierzyć probing/ablację; porównać z monolitem tej samej wielkości.
+- Mózg-inspirowane: pytający z „móżdżkiem” przewidującym, o co zapyta, przy różnym opóźnieniu nagrody; przewidywanie: korzyść znika przy natychmiastowej nagrodzie i spada w trakcie treningu.
+- Pomiar: O-information i Ψ liczone na zapisanych stanach — zero dodatkowych treningów.
+
+---
+
+# Tabela: mechanizm integracji → gdzie → dowód → czy para > jeden model tej samej wielkości → tani test
+
+| Mechanizm integracji | Gdzie (ML / mózg) | Dowód i liczby | Czy zmierzono „para > jeden model tej samej wielkości” | Pomysł na tani test |
+|---|---|---|---|---|
+| Różniczkowalny kanał między agentami (DIAL, CommNet, TarMAC) | ML | Poprawa vs agenci bez komunikacji (abstrakty, bez liczb) [ABS] | Nie (porównanie z „bez kanału”, nie z jednym modelem) | Para z kanałem vs para bez kanału vs jeden model 2× większy |
+| Wąskie gardło kanału / dyskretność | ML (Kottur, Kharitonov, Goyal SW, Béna) | Kompozycyjność dopiero przy ograniczeniach; MI minimalizowane; specjalizacja przy silnym ograniczeniu zasobów | Częściowo: Goyal MultiMNIST — modele 1–1,8 mln param., TIMs+SW najlepszy (liczb nie odczytałem) | Szerokość kanału 1/4/64 i pomiar wyniku w nowym świecie |
+| Symetrie / other-play | ML (Hanabi) | Cross-play 2,52 → 15,32 (SAD → SAD+OP); 22,07 z AUX | Nie dotyczy | Cross-play pary pytający–uczeń z partnerem z innego ziarna |
+| Populacje, archiwum partnerów, PSRO/DCH | ML | JPC: strata do 71,7%; DCH redukuje o 28,7–56,7% | Nie | Trening z archiwum dawnych wersji partnera vs tylko bieżący |
+| Różne tempa uczenia (TTUR, aktor-krytyk, nadawca/odbiorca) | ML (+ [P] teoria SA) | TTUR: dowód zbieżności; Rita 2022: liczy się tylko względne tempo | Nie | Stosunek LR 1:4 / 1:1 / 4:1, wariancja między ziarnami |
+| Kształtowanie uczenia partnera (LOLA) | ML | Współpraca (tit-for-tat) w IPD zamiast defekcji | Nie | Za drogie na start; pominąć w pierwszym teście |
+| Doradzanie z wyuczonym „kiedy i co” (LeCTR, IC3Net) | ML | Abstrakty bez liczb | Nie | Uczeń z bramką „wyślij / milcz” vs zawsze-wysyła vs nigdy |
+| Przewidywanie sygnału zwrotnego zanim nadejdzie (synthetic gradients; kora–móżdżek) | ML + mózg | Szybsze uczenie, mniej dysmetrii; tylko gdy horyzont sprzężenia < 50%; sprzężenie słabnie z konsolidacją | Nie znalazłem kontroli na równą liczbę jednostek | Moduł przewidujący pytanie/nagrodę przy różnym opóźnieniu nagrody |
+| Wspólna przestrzeń robocza (broadcast po konkurencji) | ML (Goyal) + teoria GWT | Atari ×1,13/×1,11 (mediana); w mózgu GNWT częściowo podważona (Cogitate 2025) | Częściowo (MultiMNIST, param. zbliżone) | Dwa moduły + 1 slot workspace vs bezpośredni kanał vs monolit |
+| Debata / dyskusja modeli językowych | ML | Przy dopasowanym budżecie średnio −0,042 (PACE); głosowanie wyjaśnia większość zysku; +1,3/+2,7 pp w jednym badaniu | Tak (równy budżet tokenów) — wynik głównie **negatywny** | Self-consistency z tym samym budżetem jako obowiązkowy rywal |
+| Komunikacja aktywacjami | ML | Do +27% vs tekst przy < 1/4 obliczeń; 48/57 MMLU | Nie (3B+8B vs pojedyncze, nie vs 11B) | Dwie małe sieci łączone na warstwie pośredniej vs jedna o sumie parametrów |
+| Komitet / ensemble bez komunikacji | ML | 5,4× / 2,3× szybciej przy tej samej trafności | Tak (równa trafność, mniejszy koszt) — ale **bez integracji** | Obowiązkowy baseline: dwa niezależne modele + uśrednianie |
+| Spoidło wielkie (dzielenie / hamowanie) | Mózg | Kalozotomia: rozpad integracji percepcji, jedność działania; korzyść bilateralna tylko w złożonych zadaniach | Nie dotyczy | Zadanie z prywatnymi obserwacjami obu modułów: porównanie „przez linię środkową” |
+| Kanały zastępcze uczone po przecięciu (cross-cueing) | Mózg | Jakościowo (przegląd); brak liczb | Nie dotyczy | Przeciąć kanał w połowie treningu, zostawić tylko akcje widoczne dla partnera — czy wynik wraca |
+| Szybki uczeń uczy wolnego (CLS, replay) | Mózg + ML (CLS-ER) | SOTA continual learning (abstrakt) | Nie | Pytający jako szybki bufor epizodów vs wolny uczeń; czy replay wybierany przez pytającego bije losowy |
+| Synergia vs redundancja (PID, O-information, ΦID) | Mózg (Luppi) + ML (Proca) | Synergia rośnie z wieloma zadaniami; dropout → redundancja | Nie | O-information(stan A, stan B, cel) w czasie treningu pary |
+
+---
+
+# Słowa kluczowe i nazwy zjawisk
+- *emergent communication*, *referential game / Lewis game*, *positive signaling*, *positive listening*, *causal influence of communication (CIC)*, *speaker consistency*, *instantaneous coordination*, *entropy minimization (emergent languages)*, *compositionality / topographic similarity*, *ease-of-teaching*, *iterated learning*, *cultural transmission*, *population heterogeneity*.
+- *zero-shot coordination*, *ad-hoc teamwork*, *cross-play*, *other-play*, *joint-policy correlation (JPC)*, *self-play conventions*, *off-belief learning* [P — nie czytane].
+- *non-stationarity*, *two time-scale update rule (TTUR)*, *two-timescale stochastic approximation* [P], *fictitious play*, *PSRO*, *double oracle*, *DCH (deep cognitive hierarchies)*, *LOLA / opponent shaping*, *nontransitive games / strategic cycles*, *mode collapse*, *objective mismatch*.
+- *global workspace*, *shared workspace*, *RIMs*, *TIMs*, *mixture of experts*, *collapse (module under-utilization)*, *functional specialization*, *structural vs functional modularity*.
+- *multi-agent debate (MAD)*, *self-consistency*, *majority voting*, *sycophancy / conformity*, *consensus collapse*, *matched-compute / budget-matched baseline*, *placebo message control*, *mixture-of-agents*, *activation communication*, *thought communication*.
+- *learning to teach*, *machine teaching*, *iterative machine teaching*, *pedagogical reasoning*, *Rational Speech Acts* [P], *LeCTR (when and what to advise)*, *IC3Net (when to communicate)*, *teacher–student co-evolution*, *grounded teacher reward (SOAR)*.
+- *corpus callosum*, *callosotomy / split-brain*, *cross-cueing*, *subject unity*, *interhemispheric inhibition vs excitation*, *bilateral (distribution) advantage*, *communication overhead*.
+- *cerebro-cerebellar loop*, *feedback decoupling*, *synthetic gradients / decoupled neural interfaces*, *inferior olive / climbing fibres*, *dysmetria (of thought)*, *efference copy* [P].
+- *thalamocortical motifs*, *predictive coding*, *complementary learning systems*, *replay*.
+- *partial information decomposition (PID)*, *synergy / redundancy / unique information*, *I_min*, *O-information*, *ΦID*, *integrated information (Φ)*, *causal emergence*, *effective information (EI)*, *Ψ criterion*, *downward causation*, *causal decoupling*, *transfer entropy*, *CKA*, *module probing / module ablation*.
+
+# Wyniki negatywne i spory
+- Język wyłaniający się między agentami jest skuteczny, ale nie naturalny ani kompozycyjny bez sztucznych ograniczeń ([Kottur 2017](https://arxiv.org/abs/1706.08502)).
+- Kompozycyjność nie koreluje z generalizacją ([Chaabouni 2020](https://arxiv.org/abs/2004.09124)).
+- Komunikacja „widoczna” (wiadomości informatywne) bez żadnego wpływu na partnera ([Lowe 2019](https://arxiv.org/abs/1903.05168)).
+- Self-play daje prywatne konwencje: SAD z obcym partnerem 2,52 zamiast 23,97 ([Hu 2020](https://arxiv.org/abs/2003.02979)); niezależni uczniowie tracą do 71,7% z obcym partnerem ([Lanctot 2017](https://arxiv.org/abs/1711.00832)).
+- Większe populacje same nie poprawiają generalizacji protokołu ([Chaabouni 2022](https://iclr.cc/virtual/2022/spotlight/6460) [SNIP]).
+- Trening GAN (para uczących się) nie zawsze zbiega, także WGAN-GP ([Mescheder 2018](https://arxiv.org/abs/1801.04406)).
+- Wiarygodność modelu świata nie przekłada się na jakość sterowania ([Lambert 2020](https://arxiv.org/abs/2002.04523)).
+- Modułowość strukturalna nie gwarantuje funkcjonalnej ([Béna & Goodman](https://arxiv.org/abs/2106.02626)); moduły uczone end-to-end zapadają się ([Mittal 2022](https://arxiv.org/abs/2206.02713)); typowe sieci nie używają ponownie podmodułów ([Csordás 2020](https://arxiv.org/abs/2010.02066)).
+- Debata LLM: nie bije self-consistency przy równym budżecie ([PACE 2026](https://arxiv.org/abs/2611.17610), [Zhang 2025](https://arxiv.org/abs/2502.08788), [Smit 2023](https://arxiv.org/abs/2311.17371)); bywa szkodliwa ([2509.05396](https://arxiv.org/abs/2509.05396), [2605.00914](https://arxiv.org/abs/2605.00914)); zyski systemów wieloagentowych „often minimal” ([Cemri 2025](https://arxiv.org/abs/2503.13657)).
+- Korzyść móżdżku znika przy długim horyzoncie sprzężenia zwrotnego ([Boven 2023](https://europepmc.org/article/PMC/PMC9813152)).
+- Współpraca półkul szkodzi w prostych zadaniach ([Weissman & Banich 2000](https://www.colorado.edu/faculty/banich/sites/default/files/attached-files/the_cerebral_hemispheres_coope.pdf) [SNIP]).
+- IIT i GNWT podważone w prerejestrowanym teście ([Cogitate 2025](https://pubmed.ncbi.nlm.nih.gov/40307561/) [SNIP]); transfer entropy nie mierzy przepływu ([James 2016](https://arxiv.org/abs/1512.06479)); causal emergence (EI) krytykowana jako epistemiczna i zależna od arbitralnych wyborów ([Dewhurst](https://philsci-archive.pitt.edu/17043), [Caltech 2022](https://authors.library.caltech.edu/113808) [SNIP]).
+- Spory otwarte: jedna czy dwie świadomości po kalozotomii ([de Haan 2020](https://europepmc.org/article/PMC/PMC7305066)); spoidło pobudzające czy hamujące ([van der Knaap 2011](https://pubmed.ncbi.nlm.nih.gov/21530590/)).
+
+# Niespójności i sprzeczności
+1. **Między pracami — heterogeniczność w debacie:** [Zhang 2025](https://arxiv.org/abs/2502.08788) nazywa heterogeniczność modeli „universal antidote”, a [2505.22960](https://arxiv.org/abs/2505.22960) w matematyce znajduje, że „agent diversity shows little benefit”. Możliwe wyjaśnienia: różne zadania, różne rozumienie „różnorodności” (różne modele vs różne prompty/role) — nie sprawdzone.
+2. **Między pracami — debata przy równym budżecie:** [PACE 2026](https://arxiv.org/abs/2611.17610) (debata −0,015 na MMLU-Pro, średnio −0,042) vs [Wunderlich i in. ACL SRW 2026](https://aclanthology.org/2026.acl-srw.1/) (+1,3 pp debata, +2,7 pp MoA) [SNIP]. Różne definicje „równego budżetu” (tokeny vs wywołania) mogą to tłumaczyć.
+3. **Twierdzenie vs własne dane — „society of minds”:** [Du 2023](https://arxiv.org/abs/2305.14325) przypisuje zysk wymianie argumentów, a [Choi 2025](https://arxiv.org/abs/2508.17536) pokazuje, że głosowanie po pierwszej rundzie (zawarte w każdym przebiegu debaty) wyjaśnia większość zysku; PACE zauważa, że w tym układzie baseline głosowania jest zagnieżdżony w przebiegu debaty.
+4. **Twierdzenie vs dane — „agenci komunikują się”:** prace raportujące wzrost nagrody lub speaker consistency jako dowód komunikacji; [Lowe 2019](https://arxiv.org/abs/1903.05168) pokazuje układ, w którym te miary są wysokie, a wiadomości nie wpływają na nic.
+5. **Wąskie gardło vs szeroki kanał:** prace o ograniczonej przepustowości (Goyal SW, Kottur, Béna & Goodman) traktują ograniczenie jako źródło specjalizacji i struktury, a [Ramesh & Li 2025](https://arxiv.org/abs/2501.14082) pokazują, że **bogatszy** kanał (aktywacje zamiast tokenów) jest lepszy i tańszy. Pozorna sprzeczność: pierwsze mierzą strukturę/generalizację modułów trenowanych razem, drugie — wynik zamrożonych, wstępnie wytrenowanych modeli. Dla T26 to otwarte pytanie: która sytuacja jest bliższa parze uczących się modeli?
+6. **Populacja w socjolingwistyce vs w symulacjach:** u ludzi większa grupa → bardziej systematyczny język; w sieciach się nie replikuje ([Galke 2022](https://arxiv.org/abs/2204.10590), [Chaabouni 2022](https://iclr.cc/virtual/2022/spotlight/6460)), dopóki nie wprowadzi się zróżnicowania temp uczenia ([Rita 2022](https://arxiv.org/abs/2204.12982)).
+7. **To samo słowo, różne znaczenia — „integracja”:** w IIT/ΦID to własność przyczynowo-informacyjna całości (synergia, Φ); w neuropsychologii split-brain to zdolność porównania informacji z dwóch półpól i jedność podmiotu; w ML to zwykle wpływ kanału na wynik (ablacja) lub wspólna reprezentacja (CKA). [Luppi 2022](https://europepmc.org/article/PMC/PMC7614771) wprost ostrzega, że functional connectivity (sprzężenie) ≠ integracja. Wyniki z jednej dziedziny nie przenoszą się automatycznie.
+8. **To samo słowo — „global workspace”:** w GWT/GNWT to mechanizm świadomego dostępu z neuronalnym „ignition”; w [Goyal 2021](https://arxiv.org/abs/2103.01197) to sloty pamięci z konkurencją top-k. Kluczowe neuronalne przewidywanie GNWT (ignition przy końcu bodźca) nie potwierdziło się w [Cogitate 2025](https://pubmed.ncbi.nlm.nih.gov/40307561/) — ML-owe zapożyczenie nie zależy od tego, ale uzasadnienie „bo tak robi mózg” słabnie.
+9. **To samo słowo — „modułowość”:** strukturalna (rzadkie połączenia) vs funkcjonalna (specjalizacja); [Béna & Goodman](https://arxiv.org/abs/2106.02626) pokazują, że pierwsza nie daje drugiej. W neuronauce „moduł” często oznacza obszar wyznaczony korelacjami fMRI, które według tych autorów „can only tell us so much”.
+10. **Spoidło — przeglądy niezgodne w akcencie:** [van der Knaap 2011](https://pubmed.ncbi.nlm.nih.gov/21530590/) — obie funkcje; inny przegląd ([PMID 16211466](https://pubmed.ncbi.nlm.nih.gov/16211466)) — przewaga pobudzenia; streszczenie pracy studenckiej o van der Knaap — przewaga hamowania [SNIP]. Nie czytałem pełnych tekstów.
+11. **Causal emergence — dwie niezgodne definicje:** Hoel (EI, interwencje z rozkładem maksymalnej entropii) vs Rosas i in. 2020 (ΦID, dane obserwacyjne, Granger); [Rosas 2020](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1008289) pisze, że ramy Hoela „relies on strong assumptions that are rarely satisfied in practice”; [Hoel 2025](https://arxiv.org/abs/2503.13395) proponuje kolejną definicję. Liczba „emergencji” zależy od definicji.
+12. **ML vs neuronauka — „przewidywanie sygnału zwrotnego”:** w [Boven 2023](https://europepmc.org/article/PMC/PMC9813152) móżdżek pomaga uczeniu; w ML synthetic gradients ([Jaderberg 2016](https://arxiv.org/abs/1608.05343)) to przede wszystkim narzędzie przyspieszenia/odblokowania obliczeń — [P] z pamięci, w praktyce często nieco gorsze końcowo od pełnego backprop. Ta sama idea ma inną „obietnicę” w obu dziedzinach (szybsze uczenie vs równoległość).
+13. **Wewnątrz T26:** projekt zakłada, że uczeń „podsuwa sygnały” — literatura ([Kharitonov 2019](https://arxiv.org/abs/1905.13687)) przewiduje, że wyuczony kanał zredukuje się do minimum potrzebnego **bieżącemu** celowi pytającego; jeśli celem jest postęp na ćwiczonych światach, sygnały nie będą zawierać tego, co przydałoby się w nowym świecie — co wprost uderza w przenośność (T26a).
+
+# Luki i kandydaci na tezy
+Zapytania użyte w tej rundzie (dosłownie): WebSearch: „multi-agent debate LLM no better than self-consistency equal compute 2025”; „integrated information theory critique pseudoscience letter adversarial collaboration Nature 2025 results”; „Banich interhemispheric interaction benefit complex tasks bilateral distribution advantage review”; „two cooperating neural networks outperform single network same number of parameters modular vs monolithic controlled comparison”; „Hoel causal emergence effective information critique "neither causal nor emergent"”; „Emergent communication at scale Chaabouni 2022 population size new partners generalization results”; „corpus callosum excitatory or inhibitory interhemispheric inhibition versus cooperation review van der Knaap”; „Shafto Goodman Griffiths rational account of pedagogical reasoning teacher selects examples learner assumes teaching”. Europe PMC: `cerebro-cerebellar feedback decoupling learning`; `split-brain consciousness review "what we know now"`; `synergistic core human brain evolution cognition`; `TITLE:"cerebro-cerebellar networks facilitate learning"`; `TITLE:"synergistic core for human brain evolution"`; `TITLE:"thalamocortical circuit motifs"`; `TITLE:"what learning systems do intelligent agents need"`. arXiv API: pobranie abstraktów po identyfikatorach (listy w sekcjach wyżej).
+
+### L1. Kompromis „integracja ↔ przenośność” (T26a vs „jeden umysł”)
+- Rozumowanie: OP i JPC pokazują, że im ściślej para współadaptowana, tym gorzej działa z obcym partnerem; prostsze sieci mają lepszy cross-play. T26 chce naraz ścisłej integracji i przenośnej umiejętności pytania.
+- Zapytania: „Other-Play” (arXiv:2003.02979), PSRO/JPC (arXiv:1711.00832), drugie zapytanie wyszukiwarki o populacje (wyżej). Brak pracy o parze pytający–uczeń.
+- Teza: W parze pytający–uczeń wzrost CIC wewnątrz pary koreluje ze wzrostem straty JPC przy zamianie partnera na niezależnie wytrenowanego.
+- Tani test: 8 par z różnych ziaren; dla każdej CIC i R⁻ = 1 − Ō/D̄; obalenie, jeśli korelacja ≤ 0 lub R⁻ ≈ 0 przy wysokim CIC.
+
+### L2. Względne tempo uczenia jako główna dźwignia integracji
+- Rozumowanie: TTUR, aktor-krytyk [P] i Rita 2022 zgodnie wskazują, że w parze uczących się liczy się stosunek temp, nie ich wartość.
+- Zapytania: arXiv:1706.08500, arXiv:2204.12982.
+- Teza: Wynik pary i stabilność między ziarnami zależą od stosunku learning rate pytającego do ucznia silniej niż od ich wspólnej skali.
+- Tani test: siatka 3 stosunki × 3 skale; obalenie, jeśli wariancja wyjaśniona przez stosunek ≤ wariancja wyjaśniona przez skalę.
+
+### L3. „Sygnał przed pytaniem” pomaga tylko przy rzadkiej/opóźnionej informacji zwrotnej i słabnie z konsolidacją (wzór móżdżku)
+- Rozumowanie: Boven 2023 — korzyść tylko przy horyzoncie < 50%, sprzężenie maleje po konsolidacji; synthetic gradients — przewidywanie przyszłego sygnału.
+- Zapytania: Europe PMC `TITLE:"cerebro-cerebellar networks facilitate learning"`; arXiv:1608.05343.
+- Teza: Uczeń wysyłający predykcję tego, o co pytający zapyta, przyspiesza uczenie tylko, gdy nagroda pytającego jest opóźniona; przy nagrodzie natychmiastowej różnica znika, a spadek po przecięciu kanału maleje w trakcie treningu.
+- Tani test: opóźnienie nagrody 0 / połowa / całość epizodu; obalenie, jeśli zysk z sygnału nie zależy od opóźnienia.
+
+### L4. Para musi pobić cztery kontrole, nie jedną (PACE + komitety)
+- Rozumowanie: zysk „wielu agentów” w LLM w większości znika po dopasowaniu budżetu i dodaniu próbkowania; komitety bez komunikacji bywają lepsze od jednego dużego modelu; placebo ujawnia, czy liczy się treść wiadomości.
+- Zapytania: WebSearch o debacie (wyżej); arXiv:2611.17610, 2012.01988, 2508.17536.
+- Teza: Ewentualna przewaga pary w T26(c) zniknie wobec co najmniej jednej z kontroli: komitet dwóch niezależnych modeli, para z kanałem przeciętym, para z wiadomościami-placebo, jeden model o sumie parametrów i tym samym budżecie.
+- Tani test: 5 warunków × 5 ziaren w jednym małym świecie; teza „integracji” przeżywa tylko, gdy para > wszystkie 4 kontrole (paired bootstrap).
+
+### L5. Szerokość kanału: wąski lepszy dla przenośności, szeroki dla wyniku na ćwiczonym świecie
+- Rozumowanie: sprzeczność 5 z listy niespójności; Kharitonov (minimalizacja), Goyal/Béna (wąskie gardło → specjalizacja), Ramesh (szeroki kanał lepszy dla zamrożonych modeli).
+- Zapytania: arXiv:1905.13687, 2103.01197, 2106.02626, 2501.14082.
+- Teza: Zwiększanie szerokości kanału poprawia wynik pary na ćwiczonych światach, ale nie poprawia (lub pogarsza) wynik w świecie nieznanym.
+- Tani test: kanał 1 / 4 / 64 wymiary; obalenie, jeśli najszerszy kanał wygrywa także w nieznanym świecie.
+
+### L6. Synergia jako podpis „jednego umysłu”
+- Rozumowanie: Luppi i Proca łączą synergię z integracją i elastycznym uczeniem, redundancję z odpornością; daje to miarę „całości” niezależną od wyniku.
+- Zapytania: Europe PMC `TITLE:"synergistic core for human brain evolution"`; arXiv:2210.02996, 1902.11239.
+- Teza: Jeżeli para bije kontrole z L4, to O-information(stan pytającego, stan ucznia, cel) staje się ujemne (dominacja synergii) w trakcie treningu; para bez przewagi pozostaje redundantna.
+- Tani test: policzyć O-information na zapisanych stanach (bez dodatkowego treningu); obalenie, jeśli przewaga pary występuje przy O-information > 0. Uwaga: wynik zależy od estymatora — zapisać go przed testem.
+
+### L7. Kanały zastępcze po przecięciu (wzór split-brain)
+- Rozumowanie: po kalozotomii półkule uczą się porozumiewać przez zewnętrzne zachowanie (cross-cueing); w parze modeli — przez akcje widoczne dla partnera.
+- Zapytania: Europe PMC `split-brain consciousness review "what we know now"`.
+- Teza: Po przecięciu kanału w połowie treningu para odzyskuje część wyniku, kodując informację w akcjach (pytaniach) widocznych dla partnera; odzysk jest większy, gdy akcje mają więcej „wolnych stopni” nieobciążonych zadaniem.
+- Tani test: przecięcie kanału w kroku T/2, porównanie z przecięciem od początku; obalenie, jeśli krzywe po przecięciu się nie różnią.
+
+### Inne luki (bez tez)
+- Brak pracy łączącej uczenie zadawania pytań z uczoną komunikacją zwrotną ucznia (potwierdza ocenę „NIE ZNALAZŁEM” z T26, ale dowód braku nadal słaby — nie szukałem pod hasłami *active learning with learner feedback*, *learner-initiated communication*, *bidirectional teacher-student RL*).
+- Brak liczb z DIAL/CommNet/TarMAC/LOLA/RIMs (tylko abstrakty) i z tabel Goyal 2021.
+- Nie sprawdziłem prac o Rational Speech Acts w ML, o off-belief learning (następca OP) ani o wzgórzu jako routerze w ML.
+
+## Podsumowanie głębokości czytania
+- [PEŁNY] (12): Lowe 2019; Other-Play 2020 (tabela z PDF); PSRO/JPC 2017 (tabela z PDF); Goyal SW 2021; Ramesh & Li 2025; PACE 2026; de Haan 2020 (split-brain); Boven 2023; Proca 2022; Béna & Goodman; Rosas 2020; Mittal 2022. Wszystkie czytane przez filtr słów kluczowych, nie w całości.
+- [ABS] (~33): pozostałe prace z arXiv API i Europe PMC.
+- [SNIP] (~12): Chaabouni 2022, Wunderlich 2026, Weissman & Banich 2000, Miller & Brincat 2025, van der Knaap 2011, Shafto 2014, Aboody 2023, Cogitate 2025, list o IIT, Dewhurst, Caltech 2022, przegląd causal emergence 2023.
+- [P] (oznaczone w tekście): aktor-krytyk dwuskalowy, MoE przy równych FLOP, krytyka I_min, wzór Ψ, koszt estymatorów, synthetic gradients gorsze od backprop.
