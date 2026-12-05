@@ -29,7 +29,7 @@ Notatka robocza dla wątku „jakieś myślenie” (prośba właściciela). Budu
 - Teza: experience replay to też „planowanie” — „use more computation without additional data to improve predictions and behaviour”. Hipoteza: gdy model służy tylko do generowania fikcyjnych przejść z obserwowanych stanów dla reguły skądinąd model-free, replay powinien być równie dobry lub lepszy.
 - Wynik (Atari, reżim 100k interakcji): podrasowany „data-efficient Rainbow” **dorównał SimPLe po 70 000 interakcji, ok. 25% lepiej przy 100 000, lepszy w 17 z 26 gier**; przy tym 3,2 mln odtworzonych próbek vs 15,2 mln próbek z modelu w SimPLe.
 - Mechanizm szkody: w Dyna z aproksymacją funkcji planowanie „can, perhaps surprisingly easily, lead to catastrophic learning updates”; planowanie w przód z kiepskim modelem aktualizuje PRAWDZIWY stan zmyślonym przejściem; **planowanie wstecz** aktualizuje stan zmyślony, więc jest mniej szkodliwe przy niedokładnym modelu (przykład four-rooms: backward szybciej niż forward).
-- **Ograniczenia:** porównanie z jednym modelem (SimPLe); późniejsze metody (EfficientZero, DreamerV3) wyprzedziły oba — patrz Z?; wniosek dotyczy użycia modelu „tylko do fikcyjnych przejść z obserwowanych stanów”, nie planowania w czasie decyzji.
+- **Ograniczenia:** porównanie z jednym modelem (SimPLe); późniejsze metody (EfficientZero, DreamerV3) wyprzedziły oba — patrz Z23, Z24; wniosek dotyczy użycia modelu „tylko do fikcyjnych przejść z obserwowanych stanów”, nie planowania w czasie decyzji.
 
 **Z4. Hamrick J. B., Friesen A. L., Behbahani F., Guez A., Viola F., Witherspoon S., Anthony T., Buesing L., Veličković P., Weber T., „On the role of planning in model-based deep reinforcement learning”, 2021, ICLR 2021, arXiv:2011.04021.** URL: https://arxiv.org/abs/2011.04021 **[PT]**
 - Ablacje MuZero w 8 zadaniach (DM Control: Acrobot, Cheetah, Humanoid; Atari: Ms. Pacman, Hero; Minipacman; Sokoban; Go 9×9).
@@ -49,7 +49,7 @@ Notatka robocza dla wątku „jakieś myślenie” (prośba właściciela). Budu
 - Teoria normatywna (w ramach Dyna): użyteczność pojedynczej „kopii zapasowej” Bellmana = **gain × need** (zysk z poprawy wyboru w stanie docelowym × oczekiwana liczba przyszłych wizyt w nim, need = wiersz Successor Representation (I−γT)⁻¹). Gain napędza replay wsteczny (po nagrodzie/zaskoczeniu), need — replay w przód (przed wyborem).
 - Bez dopasowywania parametrów odtwarza jakościowo: równowagę replayu w przód i wstecz, zawartość replayu, efekty doświadczenia. Symulacje: agent z priorytetowym replayem uczy się szybciej niż agent model-free i niż Dyna z losowym replayem (liczba kroków do nagrody spada szybciej, Fig. 1d) — **ale model-free też się uczy, tylko wolniej** („disrupting replay slows learning without” jej uniemożliwienia).
 - Przewidywanie: replay negatywnego błędu predykcji jest bezużyteczny, gdy nie ma lepszej akcji (brak replayu po zmniejszonej nagrodzie), a użyteczny po szoku (można ominąć akcję).
-- **Ograniczenia (autorzy):** środowiska stacjonarne i deterministyczne, bez niepewności; „the calculation of gain … requires that the agent knows the effect of a backup on its policy prior to deciding whether to perform it” — „admittedly unrealistic”; brak mechanizmu obliczania priorytetu w mózgu. Czyli teoria mówi, KTÓRE obliczenia są warte wykonania, ale samo policzenie ich wartości jest prawie tak drogie, jak ich wykonanie (problem metarozumowania — patrz Z?).
+- **Ograniczenia (autorzy):** środowiska stacjonarne i deterministyczne, bez niepewności; „the calculation of gain … requires that the agent knows the effect of a backup on its policy prior to deciding whether to perform it” — „admittedly unrealistic”; brak mechanizmu obliczania priorytetu w mózgu. Czyli teoria mówi, KTÓRE obliczenia są warte wykonania, ale samo policzenie ich wartości jest prawie tak drogie, jak ich wykonanie (problem metarozumowania — patrz Z32).
 
 **Z7. Gillespie A. K., Astudillo Maya D. A., Denovellis E. L., …, Frank L. M., „Hippocampal replay reflects specific past experiences rather than a plan for subsequent choice”, 2021, Neuron 109(19):3149–3163, PMID 34450026, PMC8497431.** URL: https://europepmc.org/article/MED/34450026 **[A]**
 - Abstrakt: w dynamicznym zadaniu przestrzennym wymuszającym replay przed wyborem z pamięci „replay content was decoupled from subsequent choice and instead was enriched for representations of previously rewarded locations and places that had not been visited recently” → rola w zapisie pamięci, nie w bezpośrednim kierowaniu wyborem.
@@ -225,3 +225,243 @@ Notatka robocza dla wątku „jakieś myślenie” (prośba właściciela). Budu
 
 ---
 
+### Uzupełnienie: przenoszenie z modelem i ile wyobraźni (dodane po wyszukiwaniu luk)
+
+**Z49. Walker J., Vértes E., Li Y., Dulac-Arnold G., Anand A., Weber T., Hamrick J. B., „Investigating the role of model-based learning in exploration and transfer”, 2023, ICML 2023, arXiv:2302.04009.** URL: https://arxiv.org/abs/2302.04009 **[A]** (lista autorów **[P]**)
+- „A model-based approach outperforms controlled model-free baselines for transfer learning”; ablacje: liczą się OBA — polityka i model dynamiki wyuczone podczas eksploracji (wewnętrzna motywacja). Trzy domeny: Crafter (proceduralne, w rozkładzie), RoboDesk (identyczne), Meta-World (poza rozkładem). Kierunek: eksploracja wewnętrzna + model świata → uogólnienie na nowe funkcje nagrody.
+
+**Z50. Byravan A., Hasenclever L., Trochim P., Mirza M., …, Heess N. i in., „Evaluating model-based planning and planner amortization for continuous control”, 2021, arXiv:2110.03363 (ICLR 2022).** URL: https://arxiv.org/abs/2110.03363 **[A]** (autorzy częściowo **[P]**)
+- „Well-tuned model-free agents are strong baselines even for high DoF control problems”; MPC z wyuczonym modelem i propozycjami (trenowanymi na bieżąco lub przeniesionymi) „can significantly improve performance and data efficiency in hard multi-task/multi-goal settings”; planera można **zdestylować do polityki bez straty** (amortyzacja myślenia). Wg snippetu wyszukiwarki **[S]**: przy przenoszeniu modeli i propozycji na inne zadania „only marginal improvements in data efficiency relative to a well-tuned model-free baseline”.
+
+**Z51. „On Training in Imagination”, 2026, arXiv:2605.06732.** URL: https://arxiv.org/abs/2605.06732 **[A]**
+- Rozszerza analizę Asadi i in. (2018) na MDP z wyuczonym modelem nagrody: **optymalny podział próbek między model dynamiki a model nagrody** minimalizujący granicę błędu zwrotu przy założeniu potęgowych praw skalowania; niższe stałe Lipschitza dynamiki, nagrody i polityki zaciskają granicę; REINFORCE z zaszumioną nagrodą (szum o średniej zero) pozostaje nieobciążony — kompromis „więcej tanich zaszumionych rolloutów vs mniej drogich dokładnych” sprowadzony do jednowymiarowej optymalizacji. Najbliższa znaleziona próba ILOŚCIOWEGO prawa dla „ile wyobraźni”, ale dotyczy podziału danych do budowy modelu, nie kursu wyobraźnia ↔ realne próby.
+
+---
+
+## Pytanie 1. Myślenie u zwierząt i ludzi — co wiadomo z liczbami
+
+### Takeaway
+Mózgi zwierząt i ludzi wykonują kilka różnych rodzajów „myślenia” (replay offline, sekwencje przed wyborem, VTE, planowanie z przycinaniem, symulacja), ale dowody, że ZASTĘPUJĄ prawdziwe próby, są głównie korelacyjne i dotyczą bardzo małych światów; najlepiej udokumentowana funkcja to **przeniesienie lokalnej zmiany na cały plan bez ponownego przejścia (rewaluacja)**, a ludzie planują płytko, z przycinaniem, i głębiej dopiero z doświadczeniem. Ilościowo: praktyka wyobrażeniowa daje ok. 0,26–0,42 SD (mniej niż praktyka fizyczna).
+
+### Cited Findings
+- Sekwencje komórek miejsca przed ruchem prowadzą od bieżącego miejsca do znanego celu i przewidują najbliższe zachowanie także dla NOWEJ kombinacji start–cel (arena wcześniej znana) — [Z5 Pfeiffer & Foster 2013](https://europepmc.org/article/MED/23594744) [A].
+- Sprzeczny wynik: w zadaniu wymuszającym replay przed wyborem treść replayu była „decoupled from subsequent choice”, wzbogacona o miejsca wcześniej nagradzane i dawno nieodwiedzane — [Z7 Gillespie i in. 2021](https://europepmc.org/article/MED/34450026) [A].
+- Preplay (sekwencje „przed doświadczeniem”) jest sporny: przed doświadczeniem zdarzenia synchroniczne nie korelują z późniejszymi trajektoriami; zdarzenia „trajectory-depicting” wymagają doświadczenia i receptorów NMDA — [Z40 Silva, Feng & Foster 2015](https://doi.org/10.1038/nn.4151) [A].
+- Teoria normatywna replayu: priorytet obliczenia = gain × need; odtwarza proporcje replayu w przód/wstecz bez dopasowywania parametrów; priorytetowy replay przyspiesza uczenie w symulacji, ale model-free też się uczy (wolniej); autorzy przyznają, że obliczenie gain wymaga znajomości efektu obliczenia przed jego wykonaniem („admittedly unrealistic”) — [Z6 Mattar & Daw 2018](https://europepmc.org/article/MED/30349103) [PT].
+- Ludzie (n = 24): replay off-task (fMRI-MVPA) w przerwie przewiduje późniejsze replanowanie: ρ = 0,54 (p = 0,0068) w blokach rewaluacji, ρ = −0,13 w kontrolnych; tylko w warunku z szumem nagród (ρ = 0,48) — [Z8 Momennejad i in. 2018](https://elifesciences.org/articles/32548) [PT].
+- VTE (namysł w punkcie wyboru) i SWR (ostre fale z replayem) są odwrotnie związane; przerywanie SWR zwiększa VTE — [Z9 Redish 2016; Papale i in. 2016](https://doi.org/10.1038/nrn.2015.30) [A].
+- Kruki planują użycie narzędzia/wymianę z opóźnieniem do 17 h — [Z10 Kabadayi & Osvath 2017](https://doi.org/10.1126/science.aam8138) [A]; krytycy: możliwe wyjaśnienie asocjacyjne — [Z47](https://www.pubmed.gov/28927634/) [S].
+- „Intuitive physics engine” dopasowany do 5 zadań — [Z11 Battaglia i in. 2013](https://doi.org/10.1073/pnas.1306572110) [A]; trzy eksperymenty podważają „core tenets” symulacji — [Z12 Ludwin-Peery i in. 2021](https://doi.org/10.1016/j.cogpsych.2021.101396) [A].
+- Ludzie przycinają drzewo decyzji po dużej stracie, nawet gdy to kosztuje (pełne drzewo tłumaczy 77% wyborów, modele z przycinaniem ~90%) — [Z38 Huys i in. 2012](https://doi.org/10.1371/journal.pcbi.1002410) [PT]; presja czasu skraca głębokość planowania („plan-until-habit”) — [Z39 Keramati i in. 2016](https://doi.org/10.1073/pnas.1609094113) [A]; ludzie dostosowują strategię planowania do kosztu obliczeń zgodnie z modelem optymalnym, ale z systematycznymi odchyleniami — [Z13 Callaway i in. 2022](https://doi.org/10.1038/s41562-022-01332-8) [A]; głębokość planowania rośnie z biegłością — [Z37 van Opheusden i in. 2023](https://doi.org/10.1038/s41586-023-06124-2) [A].
+- Praktyka wyobrażeniowa: d = 0,419, po korekcie 0,264; sen: g = 0,43 vs brak wzmocnienia po kontroli artefaktów — [Z48, wcześniejsze notatki projektu](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2023.1187175/full) [W].
+
+### Inferences
+- W przyrodzie „myślenie” operuje na modelu zbudowanym z realnych prób; zastępuje POWTARZANIE prób (propagacja nowej informacji na odległe decyzje), nie pierwszą eksplorację. Najczystszy behawioralny podpis to rewaluacja/objazd: jedna obserwacja zmiany + myślenie offline zamiast wielokrotnego przejścia całej ścieżki.
+- Ludzie myślą oszczędnie: przycinanie, płytkie drzewa z wartościami „z nawyku”, skracanie pod presją czasu. To ten sam wzór co u maszyn (MCTS + funkcja wartości; Z4: płytkie drzewa wystarczają) — zbieżność rozwiązań, nie dowód tej samej implementacji.
+- Doświadczenie i myślenie są u ludzi komplementarne (eksperci planują głębiej, Z37), a nie substytucyjne.
+
+### Gaps
+- Nie znalazłem badania zwierzęcego, które podaje „liczbę prób zaoszczędzonych na zdarzenie replayu”. Prace z przerywaniem SWR (np. Jadhav i in. 2012, Science — **[P]**, nie pobierałem) mówią, że bez replayu uczenie jest wolniejsze, ale nie dają kursu wymiany.
+- Liczb z Pfeiffer & Foster (udział sekwencji skierowanych do celu) nie odczytałem — pełny tekst PMC niedostępny (500), pmc.ncbi zablokowane.
+
+## Pytanie 2. Maszyny: model-based RL i planowanie — udokumentowane oszczędności i szkody
+
+### Takeaway
+Model świata + wyobrażone rollouty oszczędzają ok. 10× realnych kroków w lokomocji (MBPO) i do 500× względem starego DQN na Atari (EfficientZero), ale dużą część tej przewagi odtwarza agent model-free, który więcej razy „przeżuwa” realne dane (replay ratio; BBF, van Hasselt). Planowanie pomaga głównie w UCZENIU (cele i dane), a nie w decyzji w teście; długie wyobrażenia szkodzą (składanie się błędów, „hallucinated value”, błędy funkcji wartości poza polityką), a głębokie modele świata słabo adaptują się do lokalnych zmian.
+
+### Cited Findings
+- MBPO: Ant przy 300 tys. kroków = SAC przy 3 mln; rollout k = 1 „surprisingly difficult to beat”; 500-krokowe rollouty „too inaccurate for effective learning”; teoria (składanie błędów ∝ (1/(1−γ))²) wzięta dosłownie wskazuje k = 0 — [Z2 Janner i in. 2019](https://arxiv.org/abs/1906.08253) [PT].
+- Data-efficient Rainbow (replay) dorównał SimPLe (model) po 70 tys. interakcji, +25% przy 100 tys., lepszy w 17/26 grach; planowanie w przód z kiepskim modelem prowadzi do „catastrophic learning updates”, planowanie wstecz bezpieczniejsze — [Z3 van Hasselt i in. 2019](https://arxiv.org/abs/1906.05243) [PT]; analogicznie „Hallucinated Value Hypothesis” — [Z22 Jafferjee i in. 2020](https://arxiv.org/abs/2006.04363) [A].
+- EfficientZero: 194,3% średniej / 109,0% mediany wyniku ludzkiego po ok. 2 h gry; 500× mniej danych niż DQN przy podobnym wyniku — [Z23 Ye i in. 2021](https://arxiv.org/abs/2111.00210) [A]; model-free BBF osiąga podobny wynik przy ≥4× mniejszym czasie GPU (replay ratio do 8) — [Z24 Schwarzer i in. 2023](https://arxiv.org/abs/2305.19452) [PT].
+- MuZero: szukanie tylko do celów uczenia → 68,5%, tylko do zbierania danych → 66,7%, oba → 90,3%, + w ewaluacji → 100%; nawet z idealnym symulatorem więcej symulacji daje medianowo ~2 p.p.; BFS zamiast MCTS — katastrofalny spadek; za dużo symulacji szkodzi — [Z4 Hamrick i in. 2021](https://arxiv.org/abs/2011.04021) [PT].
+- PlaNet i DreamerV2 (i wcześniej MuZero) słabo adaptują się do lokalnej zmiany; cztery tryby porażki (wartość aktualizowana lokalnie, cele modelu warunkowane starą polityką, stare dane w buforze, katastrofalne zapominanie); liniowa Dyna adaptuje się — [Z19 Wan i in. 2022](https://arxiv.org/abs/2204.11464) [PT]; [Z20 LoCA](https://arxiv.org/abs/2007.03158) [A].
+- DreamerV3: jedna konfiguracja, >150 zadań — [Z25](https://arxiv.org/abs/2301.04104) [A]; Dreamer 4: diamenty w Minecraft wyłącznie z danych offline, bez interakcji — [Z36](https://arxiv.org/abs/2509.24527) [A]; TD-MPC2: 104 zadania, agent 317M na 80 zadań — [Z26](https://arxiv.org/abs/2310.16828) [A].
+- Dobrze dostrojone model-free to „strong baselines” w lokomocji; MPC z modelem pomaga głównie w trudnych ustawieniach wielozadaniowych/wielocelowych; planer można zdestylować do polityki bez straty — [Z50 Byravan i in. 2021](https://arxiv.org/abs/2110.03363) [A].
+
+### Inferences
+- Jednostką, która naprawdę zastępuje próby, jest „więcej obliczeń na tych samych danych” (aktualizacje gradientu, replay, krótkie rollouty z realnych stanów). Długie wyobrażenia dodają wartość tylko przy dokładnym modelu (gry z regułami, Z1) — w świecie wyuczonym błąd się składa.
+- Dwie różne „szkody myślenia”: (a) zmyślone przejścia psują wartości prawdziwych stanów (Z3, Z22); (b) przeszukiwanie zagląda w akcje poza rozkładem, gdzie funkcja wartości jest błędna (Z4 BFS). Obie rosną z głębokością/szerokością myślenia.
+
+### Gaps
+- Brak benchmarku, który mierzy kurs „wyobrażone kroki / realne kroki” w funkcji kontrolowanego błędu modelu dla tego samego agenta (znalazłem tylko teorię: Z2, Z51).
+- Nie sprawdziłem pełnych tekstów EfficientZero/DreamerV3/TD-MPC2 — liczby oszczędności prób na zadaniach ciągłych pochodzą tylko z MBPO.
+
+## Pytanie 3. Myślenie w czasie testu: kursy wymiany „myśl więcej” ↔ „trenuj więcej / zobacz więcej danych”
+
+### Takeaway
+Istnieją trzy rodzaje liczb: (1) dokładny model gry — **10× treningu ≈ 15× szukania w teście** (Hex); (2) LLM — mały model + optymalnie rozdzielone myślenie bije **14× większy** na łatwych/średnich pytaniach, ale NIE na najtrudniejszych; z dobrym weryfikatorem 1B > 405B na MATH-500; (3) małe sieci rekurencyjne — 7M parametrów i ~1000 przykładów (plus 1000 augmentacji na przykład) bije duże LLM na Sudoku/ARC. Wszystkie kursy zależą od tego, czy wiedza potrzebna do zadania już jest w modelu i czy jest tani weryfikator; poza tym myślenie nasyca się lub szkodzi.
+
+### Cited Findings
+- „For each additional 10× of train-time compute, about 15× of test-time compute can be eliminated”; podwojenie obliczeń ≈ 2/3 wygranych — [Z1 Jones 2021](https://arxiv.org/abs/2104.03113) [PT].
+- Compute-optimal TTS > 4× efektywniejsze niż best-of-N; FLOPs-matched vs 14× większy model: myślenie lepsze na łatwych i średnich pytaniach, „very little benefits” na najtrudniejszych, „not 1-to-1 exchangeable”; kurs zależy od R = tokeny inferencji/tokeny pretreningu — [Z14 Snell i in. 2024](https://arxiv.org/abs/2408.03314) [PT].
+- 1B > 405B, 3B > 405B, 0,5B > GPT-4o, 7B > o1 i R1 (MATH-500, AIME24) przy strategii dobranej do modelu, PRM i trudności — [Z15 Liu i in. 2025](https://arxiv.org/abs/2502.06703) [A].
+- Pokrycie rośnie log-liniowo z liczbą próbek (4 rzędy wielkości); SWE-bench Lite 15,9% → 56% przy 250 próbkach; bez weryfikatora plateau po kilkuset próbkach — [Z35 Brown i in. 2024](https://arxiv.org/abs/2407.21787) [A].
+- 1000 przykładów + budget forcing: AIME24 50% → 57% przez wydłużenie myślenia — [Z33 s1](https://arxiv.org/abs/2501.19393) [A].
+- RLVR nie wytwarza nowych wzorców: przy dużym k model bazowy ma wyższe pass@k; destylacja od nauczyciela tak — [Z34 Yue i in. 2025](https://arxiv.org/abs/2504.13837) [A].
+- T² (2026): przy uwzględnieniu kosztu inferencji optymalny pretrening przesuwa się w „overtraining” (małe modele + wiele próbek) — [Z44](https://arxiv.org/abs/2604.01411) [A].
+- Teoria (ICLR 2026): przy stałym błędzie testu więcej myślenia pozwala na mniej przykładów w kontekście treningowym; gdy brakuje umiejętności w danych, więcej myślenia szkodzi — [Z45 Javanmard i in.](https://arxiv.org/abs/2510.03605) [PT].
+- Rekurencja ukryta: 3,5B model z obliczeniami „equivalent to 50 billion parameters” — [Z29 Geiping i in. 2025](https://arxiv.org/abs/2502.05171) [A]; TRM 7M: Sudoku-Extreme 87,4%, ARC-AGI-1 45%, ARC-AGI-2 8%; 2 warstwy + więcej rekurencji > 4 warstwy (79,5% → 87,4%) z powodu przeuczenia; 1000 augmentacji na przykład — [Z27 Jolicoeur-Martineau 2025](https://arxiv.org/abs/2510.04871) [PT]; PonderNet ekstrapoluje tam, gdzie zwykłe sieci zawodzą — [Z30](https://arxiv.org/abs/2107.05407) [A]; Coconut — myśli ciągłe kodują wiele alternatyw (BFS) — [Z31](https://arxiv.org/abs/2412.06769) [A].
+- Szkody: odwrotne skalowanie (dystraktory, cechy pozorne, utrata wątku w dedukcji; few-shot przykłady naprawiają część) — [Z16 Gema i in. 2025](https://arxiv.org/abs/2507.14417) [PT]; overthinking prostych zadań — [Z17 Chen i in. 2024](https://arxiv.org/abs/2412.21187) [A]; niewierne CoT, spadek trafności do 36% — [Z18 Turpin i in. 2023](https://arxiv.org/abs/2305.04388) [A]; nasycenie myślenia — [Z46](https://arxiv.org/abs/2512.24776) [A].
+
+### Inferences
+- Wspólny mianownik: myślenie w teście jest tanie, bo optymalizuje JEDEN przypadek, a trening musi pokryć rozkład (interpretacja Jonesa, Z1). Dlatego myślenie wygrywa, gdy rozkład jest szeroki, a pojedynczy przypadek leży w zasięgu modelu (łatwe/średnie pytania, Z14), i przegrywa, gdy przypadek wymaga wiedzy spoza modelu (najtrudniejsze pytania; Z34; Z45).
+- Myślenie w teście + weryfikator to w istocie „próby w symulatorze”: Z35 pokazuje, że bez wiarygodnej oceny nie ma skalowania — co odpowiada roli dokładnego modelu w RL (Z1 vs Z4).
+- TRM/HRM sugerują, że przy małych danych **więcej iteracji tej samej małej funkcji generalizuje lepiej niż więcej parametrów** — myślenie jako regularyzacja (mniej parametrów do dopasowania), ale tylko z silnymi augmentacjami kodującymi znane symetrie.
+
+### Gaps
+- Brak kursu wymiany „myślenie ↔ realne PRÓBY w środowisku” dla LLM-agentów (wszystkie liczby dotyczą obliczeń lub danych statycznych).
+- Liczb z wykresów Gema i in. (o ile spada trafność) nie odczytałem.
+- Nie sprawdziłem prac 2026 kontrujących Z34 (ProRL itp.) — tylko wzmianka [P/S].
+
+## Pytanie 4. Ogólna zasada: czy istnieje prawo „ile jest warta jednostka myślenia”?
+
+### Takeaway
+Jest normatywna rama (wartość obliczenia, VOC: Russell & Wefald; Hay i in. 2012; gain × need w Mattar & Daw; resource-rational analysis), są twarde separacje teoretyczne w wyidealizowanych światach (model-based potrzebuje mniej próbek o czynnik rzędu wymiaru stanu w LQR; wykładniczo mniej w niektórych MDP z bogatymi obserwacjami) i pierwsze prawa skalowania łączące trening i inferencję (Jones; T²; Javanmard). **Nie ma** ogólnego empirycznego prawa „1 jednostka myślenia = x prawdziwych prób”. Kurs zależy od co najmniej pięciu zmiennych: dokładności modelu, horyzontu, trudności względem wiedzy modelu, istnienia taniego weryfikatora i relatywnego kosztu prób.
+
+### Cited Findings
+- VOC/metarozumowanie: wybór symulacji wg oczekiwanej poprawy decyzji; optymalna polityka nie zawsze kończy namysł — [Z32 Hay i in. 2012](https://arxiv.org/abs/1207.5879) [A]; Russell & Wefald 1991 — [P].
+- gain × need jako użyteczność pojedynczego kroku myślenia; obliczenie gain wymaga wiedzy o efekcie kroku — [Z6](https://europepmc.org/article/MED/30349103) [PT].
+- Resource-rational analysis — [Z41 Lieder & Griffiths](https://doi.org/10.1017/s0140525x1900061x) [A]; ludzie zbliżeni do optymalnego planowania z kosztem — [Z13](https://doi.org/10.1038/s41562-022-01332-8) [A].
+- Separacje: LQR — przewaga model-based co najmniej o czynnik wymiaru stanu — [Z42 Tu & Recht](https://arxiv.org/abs/1812.03565) [A]; wykładnicza separacja (witness rank vs Bellman rank) — [Z43 Sun i in.](https://arxiv.org/abs/1811.08540) [A].
+- Zależność od dokładności modelu: rollout k = 1 najlepszy kompromis, 500 kroków bezużyteczne (Z2); z idealnym symulatorem szukanie pomaga, z wyuczonym modelem spada po 125 symulacjach (Z4) — [Z2](https://arxiv.org/abs/1906.08253), [Z4](https://arxiv.org/abs/2011.04021) [PT].
+- Zależność od horyzontu: błąd składany ∝ (1/(1−γ))² — [Z2](https://arxiv.org/abs/1906.08253) [PT].
+- Zależność od trudności i wiedzy: [Z14](https://arxiv.org/abs/2408.03314) [PT], [Z45](https://arxiv.org/abs/2510.03605) [PT].
+- Zależność od kosztu prób/użycia: R = inferencja/pretrening w [Z14](https://arxiv.org/abs/2408.03314); T² — [Z44](https://arxiv.org/abs/2604.01411) [A]; podział próbek model dynamiki vs nagrody — [Z51](https://arxiv.org/abs/2605.06732) [A].
+
+### Inferences
+- **Robocza zasada (do sfalsyfikowania):** niewiadomą ucznia można rozłożyć na (a) informację, której NIE MA w jego danych/modelu, i (b) informację, która JEST w danych, ale nie została jeszcze „przeliczona” (np. nie spropagowana do odległych decyzji, nie zintegrowana z innymi epizodami). Myślenie usuwa tylko (b); prawdziwe próby są potrzebne na (a). Wyjątek pozorny: gry z dokładnymi regułami — tam „model” zawiera całą informację, więc samorozgrywka (myślenie) jest pełnym doświadczeniem (Z1, AlphaZero). To uszczegóławia T28: „liczba prób = to, czego uczeń nie wie” → „= część (a)”, a myślenie skraca czas do opanowania części (b).
+- Konsekwencja: kurs wymiany myślenie/próby powinien rosnąć z dokładnością modelu, maleć z horyzontem, rosnąć z kosztem realnej próby i spadać do zera (lub poniżej zera — szkoda) dla zadań wymagających informacji spoza danych.
+
+### Gaps
+- Nie znalazłem pracy, która mierzy jednocześnie wszystkie pięć zmiennych na jednym agencie; nie znalazłem też formalnego połączenia VOC (Russell & Wefald) z prawami skalowania (Jones/T²).
+- Russell & Wefald 1991 i Lieder & Griffiths — nie czytane w pełni; wzory VOC podane z pamięci [P].
+
+## Pytanie 5. Powiązania z T26, T27, T28
+
+### Takeaway
+Najmocniejsze powiązanie dotyczy T28: model świata uczony BEZ zadania (eksploracja z ciekawości) przenosi się zero-/few-shot na nowe cele, a model uczony pod jeden cel — nie (Plan2Explore; Walker i in.). Ale samo planowanie nie wystarcza do uogólnienia (Hamrick), a głębokie modele świata słabo aktualizują się po lokalnej zmianie (LoCA) — co jest bezpośrednim zagrożeniem dla T27 (uszkodzenie ciała = lokalna zmiana dynamiki). Dla T26: myślenie bez zewnętrznego weryfikatora ma sufit wyznaczony przez model bazowy.
+
+### Cited Findings
+- T28: Dreamer trenowany na „run forward” na trzech nowych zadaniach Cheetah ≈ losowa eksploracja; Plan2Explore (model bez zadania) dobrze na wszystkich; few-shot 100–150 epizodów po 1M kroków eksploracji — [Z21 Sekar i in. 2020](https://arxiv.org/abs/2005.05960) [PT]; model-based > kontrolowane model-free w transferze, liczą się model i polityka z eksploracji — [Z49 Walker i in. 2023](https://arxiv.org/abs/2302.04009) [A]; przeciwnie: przy transferze modeli/propozycji „only marginal improvements” vs model-free — [Z50](https://arxiv.org/abs/2110.03363) [A/S]; „Planning alone is insufficient to drive strong generalization”, Minipacman plateau poniżej treningu na zadaniu — [Z4](https://arxiv.org/abs/2011.04021) [PT].
+- T27: LoCA — głębokie MBRL nie adaptują się do lokalnych zmian; stare dane w buforze psują model — [Z19](https://arxiv.org/abs/2204.11464) [PT]; ludzie robią rewaluację przez replay offline — [Z8](https://elifesciences.org/articles/32548) [PT]; skrajna amortyzacja kosztu: Dreamer 4 bez interakcji, ale z ogromnym zbiorem offline — [Z36](https://arxiv.org/abs/2509.24527) [A].
+- T26: RLVR ograniczony przez model bazowy, destylacja nie — [Z34](https://arxiv.org/abs/2504.13837) [A]; bez weryfikatora plateau — [Z35](https://arxiv.org/abs/2407.21787) [A]; za mało umiejętności w danych → więcej myślenia szkodzi — [Z45](https://arxiv.org/abs/2510.03605) [PT]; „pytanie do siebie” w RL: eksploracja przez niezgodność ensemble (Plan2Explore) — [Z21](https://arxiv.org/abs/2005.05960) [PT]; wybór, KTÓRE obliczenie wykonać (gain × need) — [Z6](https://europepmc.org/article/MED/30349103) [PT].
+
+### Inferences
+- T26: wcześniejsze obserwacje (pary pytający–rozwiązujący LLM zyskują kilka punktów i zapadają się po ~3 iteracjach) są zgodne z Z34/Z35/Z45: zamknięta pętla „pytam sam siebie” może tylko przeliczać część (b); sufit = pass@k modelu bazowego. Przewidywanie: dodanie TANIEGO zewnętrznego weryfikatora (środowisko z ukrytą regułą) usuwa zapaść; dodanie drugiego modelu bez weryfikatora — nie.
+- T27: model ciała daje mało prób po uszkodzeniu tylko wtedy, gdy model aktualizuje się lokalnie (jak liniowa Dyna) albo gdy uszkodzenie mieści się w przestrzeni wariantów, którą model już zna (wtedy uszkodzenie jest częścią (b)). Głęboki model świata z dużym buforem może przeciwnie — „pamiętać zdrowe ciało” (tryby 2–4 z Z19).
+- T28: dowód „planowanie przenosi się lepiej niż polityka” przy RÓWNEJ liczbie realnych kroków jest pośredni: w Z21 obie strony mają podobną liczbę kroków, ale różnią się sposobem zbierania danych, nie tylko planowaniem. Kluczową zmienną wydaje się pokrycie danych (task-agnostic exploration), a planowanie jest sposobem, by to pokrycie wykorzystać.
+
+### Gaps
+- Nie znalazłem badania z równą liczbą realnych kroków, które rozdziela czynniki: (i) planowanie vs polityka, (ii) dane zbierane bez celu vs z celem — w układzie 2×2. To jest wprost luka do testu.
+- Brak badań LoCA dla modeli ciała (uszkodzenie stawu jako lokalna zmiana dynamiki).
+
+## Tabela: rodzaj myślenia → gdzie → ile zastępuje prób/danych → kiedy szkodzi → znaczenie dla T26/T27/T28
+
+| Rodzaj myślenia | Gdzie (przyroda / ludzie / maszyny) | Ile zastępuje prawdziwych prób lub danych (liczby) | Kiedy szkodzi | Znaczenie dla T26 / T27 / T28 |
+|---|---|---|---|---|
+| **Replay offline** (odtwarzanie przeżytych sekwencji / przejść, priorytetyzowane) | Przyroda: SWR w hipokampie (Z6, Z7); ludzie: replay w odpoczynku (Z8); maszyny: experience replay, Dyna, prioritized sweeping (Z3, Z24) | Ludzie: replay koreluje z replanowaniem ρ = 0,54 (Z8). Maszyny: Rainbow z replayem = SimPLe po 70k zamiast 100k interakcji (Z3); BBF (replay ratio 8) ≈ EfficientZero przy ≥4× mniejszym GPU (Z24) | Stare dane w niestacjonarnym świecie (bufor „pamięta” stary cel — Z19); replay bez lepszej alternatywy jest bezużyteczny (Z6) | T27: po uszkodzeniu replay starych danych spowalnia adaptację → test „czyszczenia bufora”. T28: replay przelicza tylko część (b) niewiedzy |
+| **Sekwencje/plan przed wyborem** (forward replay, VTE, MCTS/MPC w punkcie decyzji) | Przyroda: Pfeiffer & Foster (Z5), VTE (Z9); ludzie: plan-until-habit (Z39); maszyny: MuZero, TD-MPC2 (Z4, Z26) | MuZero: szukanie w ewaluacji dodaje ok. 10 p.p. siły (90,3% → 100%) ponad korzyść w uczeniu (Z4); Hex: 15× szukania ≈ 10× treningu (Z1) | Za dużo symulacji (Z4); BFS / akcje poza polityką → błędy wartości (Z4); presja czasu (Z39); u ludzi przycinanie po stracie, nawet szkodliwe (Z38) | T28: planowanie w teście „only slightly improves zero-shot generalization” (Z4) |
+| **Wyobrażona praktyka / rollouty w modelu** (Dyna, MBPO, Dreamer; mental practice) | Ludzie: praktyka wyobrażeniowa (Z48); maszyny: MBPO, Dreamer (Z2, Z25, Z36) | MBPO: 300k vs 3M kroków (10×) w Ant (Z2); EfficientZero 500× mniej danych niż DQN (Z23); ludzie: d = 0,42 → 0,26 po korekcie, gorsza niż fizyczna (Z48) | Długie rollouty (500 kroków bezużyteczne, Z2); błąd ∝ (1/(1−γ))²; „hallucinated value” (Z22); planowanie w przód z kiepskim modelem (Z3) | T27: imaginacja wymaga modelu ciała; koszt z góry (1M kroków w Z21) |
+| **Symulacja fizyczna** („intuitive physics engine”, model świata do przewidywania) | Ludzie (Z11, Z12); maszyny: modele świata (Z36) | Brak liczb „prób zaoszczędzonych” u ludzi; maszyny: Dreamer 4 — 0 interakcji online, ale duże dane offline (Z36) | Ludzie: sądy niezgodne z symulacją (efekt koniunkcji, Z12); maszyny: przeszacowanie nagród ze starych danych (Z19) | T27: czy człowiek/robot w ogóle symuluje, czy używa reguł — spór otwarty |
+| **Szukanie z weryfikatorem** (best-of-N, PRM, MCTS z regułami gry) | Maszyny: AlphaZero/Hex (Z1), LLM (Z14, Z15, Z35) | 1B > 405B na MATH-500 (Z15); SWE-bench 15,9% → 56% przy 250 próbkach (Z35); compute-optimal > 4× efektywniej niż best-of-N (Z14) | Bez weryfikatora plateau po kilkuset próbkach (Z35); najtrudniejsze pytania — „very little benefits” (Z14) | T26: weryfikator zewnętrzny = to, czego brakuje parze pytający–rozwiązujący |
+| **Łańcuch myśli / długie rozumowanie** (CoT, modele rozumujące, budget forcing) | Maszyny: s1 (Z33), RLVR (Z34) | s1: 1000 przykładów; AIME24 50% → 57% przez dłuższe myślenie (Z33); vs 14× większy model wygrywa na łatwych/średnich (Z14) | Inverse scaling (dystraktory, cechy pozorne, dedukcja — Z16); overthinking (Z17); niewierne CoT, −36% (Z18); nasycenie (Z46); brak umiejętności w danych (Z45) | T26: RLVR ograniczony przez model bazowy (Z34) → pętla samopytania ma sufit |
+| **Rekurencja ukryta / adaptacyjny czas obliczeń** (TRM, HRM, recurrent depth, PonderNet, Coconut) | Maszyny (Z27–Z31) | TRM: 7M parametrów, 1K przykładów Sudoku → 87,4%; ARC-AGI-1 45% (Z27); 3,5B ≈ obliczenia 50B (Z29); 2 warstwy + więcej rekurencji > 4 warstwy (79,5% → 87,4%) | Więcej parametrów/warstw/MoE → przeuczenie (Z27); deterministyczna jedna odpowiedź; ukryty koszt 1000 augmentacji na przykład | T28: mało danych + dużo iteracji = mniej do dopasowania; kandydat na tani testbed (Sudoku/labirynt/ukryte reguły) |
+| **Planowanie eksploracji** („gdzie mój model się myli?”) | Maszyny: Plan2Explore (Z21), Walker i in. (Z49) | Zero-shot „almost matches” oracle; few-shot 100–150 epizodów po 1M kroków bez nagrody (Z21) | Koszt z góry; nie testowano przy zmianach dynamiki | T26 (pytanie do siebie = niezgodność modeli); T28 (model bez celu przenosi się, model pod cel — nie) |
+| **Rewaluacja / planowanie wstecz** (propagacja lokalnej zmiany) | Ludzie (Z8), przyroda (Z6 — replay wsteczny po nagrodzie/szoku), maszyny: backward planning, predecessor models (Z3, Z22), liniowa Dyna (Z19) | Ludzie: zmiana wyboru bez ponownego przejścia, t(23) = 4,89 (Z8); maszyny: liniowa Dyna adaptuje się, Dreamer/PlaNet nie (Z19) | Głębokie modele z dużym buforem i celami warunkowanymi polityką (Z19) | T27 (uszkodzenie = lokalna zmiana); T28 (nowy cel = lokalna zmiana nagrody) |
+| **Sen / konsolidacja offline** (tylko krótko) | Ludzie (Z48) | g = 0,43 (Schmid 2020) vs brak wzmocnienia po kontroli artefaktów (Pan & Rickard 2015) | — | Słaba podstawa do tez; nie budować na „śnie” |
+
+## Słowa kluczowe i nazwy zjawisk
+
+hippocampal replay; forward / reverse replay; preplay; sharp-wave ripples (SWR); theta sequences; vicarious trial and error (VTE); prioritized memory access (gain × need); Successor Representation; reward revaluation / Local Change Adaptation (LoCA) regret; Dyna; prioritized sweeping; experience replay / replay ratio; backward planning; predecessor models; Hallucinated Value Hypothesis; compounding model error; model exploitation; branched rollouts (MBPO); value expansion; MuZero / EfficientZero / Reanalyse; DreamerV3 / Dreamer 4 / imagination training; TD-MPC2 / MPC; planner amortization; Plan2Explore / disagreement-based exploration; certainty equivalence; witness rank / Bellman rank; intuitive physics engine; mental simulation; motor imagery / mental practice; resource-rational analysis; value of computation (VOC); metareasoning / selecting computations; plan-until-habit; Pavlovian pruning; planning depth; speed–accuracy tradeoff; test-time compute (TTC) / inference scaling; train–test compute trade-off; compute-optimal test-time scaling; process reward model (PRM) / verifier; best-of-N / repeated sampling / pass@k coverage; budget forcing; reasoning models (LRMs); RLVR; overthinking / underthinking; inverse scaling in test-time compute; unfaithful chain-of-thought; latent / continuous reasoning (Coconut); recurrent depth; adaptive computation time (ACT) / PonderNet; deep supervision; Tiny Recursive Model (TRM) / Hierarchical Reasoning Model (HRM); Train-to-Test (T²) scaling laws.
+
+## Wyniki negatywne i spory
+
+1. **Replay ≠ plan:** treść replayu nie przewiduje następnego wyboru (Z7) vs sekwencje przewidują trasę (Z5).
+2. **Preplay sporny:** sekwencje „przed doświadczeniem” nie korelują z późniejszymi trajektoriami (Z40).
+3. **Kruki:** wynik „planowania” podważany wyjaśnieniem asocjacyjnym i modelem asocjacyjnym (Z47) — [S].
+4. **Intuicyjna fizyka:** trzy eksperymenty przeciw założeniom symulacji (Z12).
+5. **Sen:** brak wzmocnienia po kontroli artefaktów (Z48, wcześniejsze notatki).
+6. **Model vs replay:** model-free z replayem dorównuje lub przewyższa model-based na Atari 100k (Z3, Z24).
+7. **Teoria MBPO wskazuje k = 0** (nie używać modelu) — praktyka działa mimo teorii (Z2).
+8. **Planowanie nie daje uogólnienia** samo w sobie; więcej symulacji często szkodzi; BFS katastrofalny (Z4).
+9. **Głębokie MBRL nie adaptują się do lokalnych zmian** (MuZero, PlaNet, DreamerV2 — Z19, Z20).
+10. **Model-free to „strong baselines”**, transfer modeli daje „marginal improvements” w lokomocji (Z50).
+11. **Test-time compute nie jest 1:1 wymienny z pretreningiem** na najtrudniejszych pytaniach (Z14); nasycenie (Z46).
+12. **Inverse scaling, overthinking, niewierne CoT** (Z16, Z17, Z18); więcej myślenia szkodzi, gdy brakuje umiejętności w danych (Z45).
+13. **RLVR nie poszerza granicy modelu bazowego** (Z34) — sporne (późniejsze prace, [P]).
+14. **HRM: „hierarchiczne rozumowanie” nie jest źródłem zysku** — deep supervision tak (analiza ARC Prize przez Z27).
+
+## Niespójności i sprzeczności
+
+**Między pracami**
+- Z5 (sekwencje = plan do celu) vs Z7 (replay = zapis pamięci, nie plan) — różne zadania i różne definicje „replayu” (otwarte pole vs zadanie z dynamicznym wyborem); żadna nie rozstrzyga, kiedy replay jest planem.
+- Z23 (EfficientZero: model daje nadludzki wynik przy 100k) vs Z24 (BBF bez modelu robi to samo taniej) — przewaga „myślenia z modelem” na tym benchmarku okazała się przewagą obliczeń na danych.
+- Z21 (model bez celu przenosi się) i Z49 (model-based > model-free w transferze) vs Z50 (transfer modeli „only marginal” w lokomocji) i Z4 (planowanie nie daje uogólnienia) — różnią się tym, czy model był uczony przez eksplorację bez celu.
+- Z1 (gładka wymiana 10× ↔ 15× w Hex) vs Z14 (wymiana nie 1:1 na trudnych pytaniach) — różnica: dokładny symulator vs brak weryfikatora/wiedzy.
+
+**Nagłówek vs własne dane**
+- Z14: tytuł „more effective than scaling model parameters”, ale własny tekst: na najtrudniejszych pytaniach „very little benefits”; koszt oceny trudności pominięty.
+- Z15: „1B > 405B” — przy dużym PRM i strategii dobranej per zadanie; nie jest to równość kosztów całkowitych.
+- Z27: „~1000 examples” — przy 1000 augmentacjach na przykład (ok. 1M wariantów); „recursive reasoning” — ale analiza HRM wskazuje, że zysk daje głównie deep supervision.
+- Z29: „equivalent to 50 billion parameters” to równoważnik obliczeń, nie jakości.
+- Z21: „almost matches oracle” zero-shot, a w praktyce 1M kroków eksploracji z góry + 100–150 epizodów zadaniowych.
+- Z2: teoria mówi „nie używaj modelu” (k = 0), dane mówią „k = 1–15 pomaga”; autorzy łatają teorię empirycznym pomiarem błędu.
+- Z1: autor oczekiwał, że test-time compute jest „much cheaper”, a wynik pokazał wymianę bliską 1:1,5.
+
+**Neuronauka vs ML — te same słowa, inne rzeczy**
+- „Replay” w neuronauce = skompresowane w czasie SEKWENCJE stanów (w przód i wstecz, czasem nigdy nieprzebyte ścieżki), wybierane selektywnie; „replay” w ML = losowanie (lub priorytetyzacja) pojedynczych przejść z bufora do kroków gradientu, bez sekwencji. Mattar & Daw (Z6) mostkują to przez Dyna, ale przyznają, że priorytetu nie da się realistycznie policzyć.
+- „Planning” w neuronauce/psychologii = ocena przyszłości w czasie decyzji, rozpoznawana behawioralnie (rewaluacja, objazd, VTE); w ML „planning” (Z4) działa głównie jako generator celów uczenia i danych — czyli bliżej „konsolidacji offline” niż „namysłu przed wyborem”.
+- „Model-based” w neuronauce = definicja behawioralna (wrażliwość na rewaluację); w ML = definicja architektoniczna (ma model). LoCA (Z19, Z20) pokazuje, że agent „z modelem” może zachowywać się „model-free”.
+- „Thinking” w LLM (test-time compute) to zwykle WIĘCEJ PRÓBEK Z TEJ SAMEJ POLITYKI (sekwencyjnie lub równolegle) + selekcja — bliżej „habitu próbkowanego wielokrotnie” niż symulacji świata; prawdziwy model świata pojawia się tylko jako weryfikator (Z35).
+- „Praktyka wyobrażeniowa” u ludzi (Z48) mierzy efekt dla umiejętności ruchowych; Dyna/MBPO mierzą oszczędność kroków środowiska — porównanie liczb (SD vs krotność kroków) nie jest bezpośrednie.
+
+## Luki i kandydaci na tezy
+
+Wszystkie testy poniżej są propozycjami — NIC nie uruchamiałem. Zapytania faktycznie użyte w tej sesji (dla przejrzystości, wspólne dla kilku kandydatów):
+- WebSearch: (W1) `2026 test-time compute versus training compute trade-off scaling law reasoning`; (W2) `Redshaw Taylor Suddendorf "Flexible planning in ravens?" Trends Cognitive Sciences critique Kabadayi Osvath`; (W3) `Pfeiffer Foster 2013 goal-directed trajectory events percent sequences toward goal place cells home well`; (W4) `model-based planning vs model-free policy transfer to new goals same number of environment samples comparison`; (W5) `optimal imagination ratio model rollouts per real step model error crossover harmful Dyna theory`.
+- Europe PMC REST (pola TITLE/AUTH): (E1) `TITLE:"place-cell sequences depict future paths"`; (E2) `TITLE:"Prioritized memory access explains planning"`; (E3) `TITLE:"Hippocampal replay reflects specific past experiences"`; (E4) `TITLE:"Offline replay supports planning"`; (E5) `TITLE:"Vicarious trial and error" AND AUTH:"Redish"`; (E6) `TITLE:"Ravens parallel great apes in flexible planning"`; (E7) `TITLE:"Simulation as an engine of physical scene understanding"`; (E8) `TITLE:"Limits on simulation approaches in intuitive physics"`; (E9) `TITLE:"Rational use of cognitive resources in human planning"`; (E10) `TITLE:"Expertise increases planning depth"`; (E11) `TITLE:"Bonsai trees in your head"`; (E12) `TITLE:"Adaptive integration of habits into depth-limited planning"`; (E13) `TITLE:"Trajectory events across hippocampal place cells require previous experience"`; (E14) `TITLE:"Resource-rational analysis" AND AUTH:"Lieder"`.
+- arXiv /abs, /html, /pdf po identyfikatorach: 2104.03113, 1906.08253, 1906.05243, 2011.04021, 2408.03314, 2507.14417, 2502.06703, 2412.21187, 2305.04388, 2204.11464, 2007.03158, 2005.05960, 2006.04363, 2111.00210, 2305.19452, 2301.04104, 2310.16828, 2502.05171, 2510.04871, 2107.05407, 2412.06769, 1207.5879, 2504.13837, 2501.19393, 2509.24527, 2407.21787, 1812.03565, 1811.08540, 2604.01411, 2510.03605, 2512.24776, 2605.06732, 2110.03363, 2302.04009.
+
+**K1. „Myślenie usuwa tylko niewiedzę obliczeniową, nie informacyjną” (uszczegółowienie T28).**
+- *Rozumowanie:* we wszystkich udanych przypadkach myślenie przelicza informację już obecną w danych lub modelu: rewaluacja po jednej obserwacji zmiany (Z8), propagacja wartości wstecz (Z6), samorozgrywka przy znanych regułach (Z1); tam, gdzie brakuje informacji, myślenie nie pomaga lub szkodzi (najtrudniejsze pytania Z14; brak umiejętności w danych Z45; sufit modelu bazowego Z34; nowe labirynty Z4).
+- *Zapytania:* W1, W4, E4, E2; brak trafień na pracę, która rozkłada niewiedzę na „informacyjną” i „obliczeniową” i mierzy obie.
+- *Test (nie uruchamiać):* (a) gridworld ze znaną mapą — przesunięcie nagrody (informacja do zdobycia jedną wizytą) vs nowa ukryta reguła drzwi (informacja nieobecna) przy budżecie planowania 0/10/100/1000 aktualizacji na krok: przewidywanie — liczba prawdziwych prób spada z budżetem tylko w pierwszym przypadku; (b) zadanie z ukrytą regułą na sekwencjach symboli (typ Zendo/Eleusis): więcej iteracji wnioskowania nie zejdzie poniżej informacyjnego minimum liczby przykładów (log₂ |H| / bity na przykład).
+
+**K2. „Opłacalny stosunek wyobrażonych do prawdziwych kroków maleje z błędem modelu × horyzontem i przechodzi w szkodę”.**
+- *Rozumowanie:* MBPO — k = 1 najlepsze, 500 kroków bezużyteczne, błąd ∝ (1/(1−γ))² (Z2); Hamrick — spadek po 125 symulacjach z wyuczonym modelem (Z4); brak znalezionego empirycznego prawa (tylko teoria Z51).
+- *Zapytania:* W5; brak trafień na krzywe „real steps-to-threshold vs (ε, H, imagined/real)”.
+- *Test:* (a) tabularna/mała Dyna w korytarzu długości 5/10/20/40 z wstrzykniętym szumem modelu ε ∈ {0; 0,05; 0,1; 0,2}: przewidywanie — optymalny stosunek wyobrażone/prawdziwe spada monotonicznie z ε·H, a powyżej progu agent z wyobraźnią potrzebuje WIĘCEJ prawdziwych kroków niż bez niej; (b) CartPole/Pendulum z krótkimi rolloutami typu MBPO i tym samym wstrzykiwanym szumem.
+
+**K3. „W świecie stacjonarnym replay ratio zastępuje model; model wygrywa tylko przy zmianach lokalnych i nowych celach”.**
+- *Rozumowanie:* Z3 i Z24 (replay ≈ model na Atari 100k); Z19 (zmiany lokalne odróżniają zachowanie model-based); Z50 (model pomaga w multi-goal).
+- *Zapytania:* W4, W5; brak pracy porównującej przy RÓWNYCH danych i RÓWNYCH obliczeniach gradientowych w obu typach środowisk.
+- *Test:* (a) MinAtar (stacjonarny) — model-free z replay ratio r vs Dyna przy tym samym budżecie aktualizacji: przewidywanie remisu (±10%); (b) gridworld z przeniesieniem nagrody po N krokach: Dyna (z modelem wstecznym/poprzedników) odzyskuje wynik ≥2× szybciej w realnych krokach.
+
+**K4. (T28) „Przenoszenie na nowe cele zależy bardziej od tego, JAK zbierano dane, niż od tego, czy agent planuje” — układ 2×2.**
+- *Rozumowanie:* Z21 (model bez celu przenosi się, Dreamer pod cel — nie; ale obie strony planują); Z49 (liczą się model i polityka z eksploracji); Z4 (samo planowanie nie uogólnia).
+- *Zapytania:* W4 (trafienia: Z49, Z50 — żadne nie ma układu 2×2 przy równych krokach).
+- *Test:* (a) gridworld z 10 pozycjami celu (uczenie na 1, test na 9) i (b) 2-D point-mass/reacher z nowymi celami; czynniki: {planer z wyuczonym modelem, polityka} × {dane z ciekawości, dane pod cel}, równa liczba prawdziwych kroków; miara: próby do 80% sukcesu na nowych celach; przewidywanie: efekt czynnika „dane” > efektu „planowanie”, a planowanie pomaga tylko z danymi z ciekawości.
+
+**K5. (T27) „LoCA dla ciała: głęboki model świata z dużym buforem dłużej »pamięta zdrowe ciało«”.**
+- *Rozumowanie:* Z19 (stare dane w buforze → przeszacowanie starego celu; katastrofalne zapominanie; liniowa Dyna adaptuje się); uszkodzenie ciała to lokalna zmiana dynamiki; wcześniejsze notatki T27: modele ciała są drogie z góry.
+- *Zapytania:* W4, W5; brak trafień na LoCA z uszkodzeniem ciała/dynamiki (tylko zmiany nagrody/celu).
+- *Test:* (a) symulowane ramię 2-członowe (reacher) z połową wzmocnienia jednego stawu; (b) gridworld, w którym akcja „góra” zaczyna przesuwać po skosie; porównać model z pełnym buforem, z wyczyszczonym buforem, z ważeniem świeżości i lokalny/liniowy model; przewidywanie: pełny bufor potrzebuje ≥2× więcej prawdziwych prób do powrotu do 90% wyniku.
+
+**K6. (T26) „Sufit samopytania = pass@k modelu bazowego; usuwa go tylko zewnętrzny, tani weryfikator, nie drugi model”.**
+- *Rozumowanie:* Z34 (RLVR ograniczony przez bazę, destylacja nie), Z35 (bez weryfikatora plateau), Z45 (brak umiejętności → myślenie szkodzi); wcześniejsze notatki T26: pary LLM zapadają się po ~3 iteracjach; nikt nie porównał pary z jednym modelem równej wielkości.
+- *Zapytania:* W1 (trafienia: Z44, Z45, Z46); nie szukałem ponownie par pytający–rozwiązujący (zrobione w notatkach T26).
+- *Test:* (a) arytmetyka/algebra z małym modelem: pętla samopytania z samoweryfikacją vs z programowym weryfikatorem vs para dwóch modeli o łącznej wielkości jednego; (b) labirynty generowane przez samego ucznia, weryfikator = symulator labiryntu; przewidywanie: bez zewnętrznego weryfikatora pass@1 po ~3 iteracjach ≤ pass@64 modelu bazowego, z weryfikatorem — powyżej; para = pojedynczy model.
+
+**K7. „Rekurencja zastępuje parametry i dane tylko w obrębie znanych symetrii” (TRM/HRM).**
+- *Rozumowanie:* Z27 (2 warstwy + więcej rekurencji > 4 warstwy; ale 1000 augmentacji na przykład; analiza HRM: zysk z deep supervision, nie z hierarchii); Z45 (myślenie bez pokrycia w danych szkodzi).
+- *Zapytania:* arXiv 2510.04871, 2502.05171, 2107.05407; brak ablacji TRM bez augmentacji w przeczytanych fragmentach.
+- *Test:* (a) Sudoku 4×4 / małe labirynty przy 100 i 1000 przykładach, siatka {warstwy × liczba rekurencji} przy stałym compute, z augmentacjami i bez; (b) mini-zadania ARC-podobne (ukryta transformacja siatki); przewidywanie: bez augmentacji przewaga rekurencji znika lub się odwraca, a trafność vs liczba kroków myślenia w teście ma kształt odwróconego U z wierzchołkiem przesuwanym przez pokrycie danych.
+
+**K8. „Mądre wybieranie, o czym myśleć (VOC, gain × need), oszczędza obliczenia, nie próby”.**
+- *Rozumowanie:* Z6 (priorytetowy replay szybszy, ale przy ograniczonej liczbie aktualizacji), Z32 (VOC), Z14 (compute-optimal przydział 4× efektywniejszy w obliczeniach); żadna praca nie oddziela oszczędności prób od oszczędności obliczeń.
+- *Zapytania:* E2, E9, E14, arXiv 1207.5879; brak trafień na „prioritized vs uniform planning at unlimited compute — sample efficiency”.
+- *Test:* (a) gridworld: prioritized sweeping vs Dyna z jednorodnym wyborem przy 1/10/100/∞ aktualizacji na krok; (b) bandyta z ukrytą strukturą (skorelowane ramiona) z planowaniem bayesowskim; przewidywanie: różnica w liczbie prawdziwych prób → 0, gdy budżet obliczeń rośnie; różnica w obliczeniach do progu pozostaje.
+
+**Pozostałe luki (bez kandydata):** brak liczby „prób zaoszczędzonych na zdarzenie replayu” u zwierząt; brak benchmarku kursu „myślenie ↔ realne próby” dla agentów LLM w środowiskach; nieodczytane liczby z wykresów Z16 i z Pfeiffer & Foster (Z5); nieczytane pełne teksty Russell & Wefald (1991) i Lieder & Griffiths (2020).
+
+*Bilans czytania:* 51 kart źródłowych (w tym Z48 jako odsyłacz do notatek projektu); pełny tekst (wybiórczo, [PT]): Z1, Z2, Z3, Z4, Z6, Z8, Z14, Z16 (częściowo), Z19, Z21, Z24, Z27, Z38, Z45 (częściowo) = 14; pozostałe — abstrakty [A], fragmenty wyszukiwarki [S], wtórne [W] lub z pamięci [P] (oznaczone przy każdej liczbie).
