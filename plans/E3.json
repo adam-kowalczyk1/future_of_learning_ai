@@ -1,0 +1,181 @@
+{
+  "id": "E3",
+  "teza": [
+    "T30",
+    "T30b",
+    "T-5 (zapis dwupiętrowy)"
+  ],
+  "pytanie": "Czy sposób zapisu położenia (współrzędne bezwzględne, wektor chwytak → cel, oba naraz, populacja „komórek miejsca”, układ dwupiętrowy: zadanie względem celu + osobna mapa ciała) decyduje o liczbie prawdziwych prób po zmianie geometrii (nowy rejon celów, przesunięcie bazy) i po zmianie napędu?",
+  "struktura_pomaga": true,
+  "bramka_nowosci": {
+    "werdykt": "CZĘŚCIOWO ZNANE (zapis względny bije bezwzględny: Rana i in. arXiv 2410.12124 — 83,1% wobec 0% poza rozkładem; ReGround rozdziela cel i ciało tylko dla zmian globalnych); skrzyżowania „geometria × napęd” z populacją i zapisem dwupiętrowym przy liczeniu prób NIE ZNALAZŁEM",
+    "najblizsze": [
+      "Rana i in. 2025 (XY 59,7% → 0,0%, chwytak 48,1% → 41,6%, względem celu 90,9% → 83,1%, 10 demonstracji)",
+      "Foster i in. 2000 (sam kod miejsca nie przenosi się na nowy cel)",
+      "arXiv 2602.23408 (przyrosty fragmentami lepsze od krokowych)",
+      "arXiv 2602.09722 (zapis względem chwytaka po pretreningu na wielu robotach +8,2 pkt proc.)"
+    ],
+    "zapytania": [
+      "notatki co_juz_istnieje_cialo_pamiec_przestrzen.md I5, przestrzen_bez_wspolrzednych.md; raport rundy „Pytania…”, karta T-5 (zapytania q9, q11)"
+    ]
+  },
+  "ciala": [
+    "C1: ramię 2-członowe sterowane momentem w płaszczyźnie pionowej (src/sim/arm.py), opóźnienie 5 kroków; zadanie w przestrzeni kartezjańskiej końcówki (kinematyka prosta l1 = 0,12, l2 = 0,14)",
+    "zadania dwóch rodzajów: sięganie do punktu (cel stały) i utrzymanie końcówki w strefie (kontrola wymagająca położenia bezwzględnego) — wymóg ≥ 2 rodzajów zadań przy jednym ciele"
+  ],
+  "zadanie_przed": "sięganie końcówką do celów w rejonie A (kąt 95°–175°, promień 0,12–0,24 m od bazy), baza w (0, 0)",
+  "zadanie_po": "to samo sięganie po zmianie: G1 nowy rejon (kąt 5°–85°), G2 baza przesunięta o (+0,06; 0) m w układzie świata (cele z rejonu A przesunięte razem z bazą), D1 napęd stawu 1 × 0,5 (rejon A), C łącznie G1 + D1",
+  "odleglosc_zadan": {
+    "definicja": "G1: kąt środka rejonu przesunięty o 90°; G2: przesunięcie układu świata o 0,06 m; D1: wzmocnienie napędu 0,5; C: suma G1 i D1",
+    "przez_liczbe_prob": false
+  },
+  "zmiany": [
+    {
+      "nazwa": "G1 nowy rejon celów",
+      "przewidziana": false
+    },
+    {
+      "nazwa": "G2 przesunięcie bazy",
+      "przewidziana": false
+    },
+    {
+      "nazwa": "D1 napęd stawu 1 × 0,5",
+      "przewidziana": false
+    },
+    {
+      "nazwa": "C nowy rejon + napęd",
+      "przewidziana": false
+    },
+    {
+      "nazwa": "A0 brak zmiany (kontrola)",
+      "przewidziana": true
+    }
+  ],
+  "uczniowie": [
+    {
+      "nazwa": "R_abs",
+      "rola": "bez_mechanizmu",
+      "opis": "wejście: XY celu i XY końcówki w układzie świata + propriocepcja (sin, cos, prędkości stawów, historia 10 akcji)",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "R_rel",
+      "rola": "inny",
+      "opis": "wejście: wektor końcówka → cel (osie świata) + propriocepcja; bez położeń bezwzględnych",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "R_skrot",
+      "rola": "inny",
+      "opis": "R_rel + XY bezwzględne (wariant skrótu z syntezy B)",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "R_pop",
+      "rola": "inny",
+      "opis": "populacja 36 „komórek miejsca” (siatka 6 × 6 funkcji Gaussa nad przestrzenią roboczą) kodująca cel i końcówkę + propriocepcja (pomysł właściciela)",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "R_pop_pom",
+      "rola": "obca_struktura",
+      "opis": "R_pop z kodem bez ciągłości przestrzennej: przestrzeń robocza podzielona na 24 × 24 pól, każde pole dostaje kod populacyjny środka losowo wybranego innego pola (stała permutacja pól na ziarno) — te same statystyki kodu, sąsiednie miejsca mają niepowiązane kody. (Stała permutacja numerów komórek NIE byłaby kontrolą: dla MLP to tylko inne ponumerowanie wejść.)",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "R_dwu",
+      "rola": "badany",
+      "opis": "dwupiętrowy: część zadaniowa (wektor końcówka → cel) wylicza pożądaną prędkość końcówki; osobna mapa ciała (propriocepcja + ta prędkość, bez celu) wylicza momenty; po zmianie napędu douczana tylko mapa ciała, po zmianie geometrii — obie części jak u innych",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "KLASYKA",
+      "rola": "klasyka",
+      "opis": "kinematyka odwrotna (analityczna) → cel w stawach + PD z kompensacją grawitacji i predyktorem (scripts/E2.py: Classic) ze wzmocnieniami z siatki domkniętej; po zmianie: identyfikacja najmniejszymi kwadratami i ponowne strojenie (D1, C); geometria zna położenie bazy z pomiaru (G2) — przewaga klasyki zapisana z góry",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "BRAK_ZMIANY",
+      "rola": "kontrola_negatywna",
+      "opis": "warunek A0: ten sam rejon celów i zdrowe ciało po „zmianie” — świat bez zjawiska: żaden zapis nie powinien mieć przewagi w liczbie prób (zadanie „strefa” odrzucone przy projektowaniu: kamera widzi chwytak i strefę w tym samym układzie, więc zapis względny jej nie traci)",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    }
+  ],
+  "adaptacja": "próba = epizod 3 s na losowym celu z warunku po zmianie; uczeń uczy się WYŁĄCZNIE na celach i stanach startowych, które naprawdę widział w próbach: po każdej próbie 40 kroków gradientu przez model (identyfikacja najmniejszymi kwadratami z prób po zmianie; przed pierwszą identyfikacją model nominalny) na zestawie widzianych par (start, cel); ocena na 30 stałych celach z warunku po zmianie (termometr)",
+  "miara": {
+    "kryterium": "J (średni błąd położenia końcówki [m]) ≤ J_ref(zmiana) + 0,25 × J_ref(rejon A, zdrowe); J_ref = wyrocznia: polityka R_rel uczona 2400 krokami przez prawdziwy symulator na rozkładzie po zmianie; policzone przed pilotem",
+    "sustain": 3,
+    "budzet_po_zmianie": 10,
+    "glowna_miara": "próby po zmianie do kryterium (0 = zerowy strzał); miary bez progu: J po 0, 1, 3, 10 próbach i pole pod krzywą"
+  },
+  "ziarna": {
+    "pilot": 2,
+    "glowne": 12,
+    "pary": "po ziarnie i zmianie"
+  },
+  "werdykt": {
+    "potwierdzone": "oba: (i) interakcja zapis × rodzaj zmiany: na G1 i G2 R_rel i R_dwu potrzebują mniej prób niż R_abs (p < 0,05, 24 pary), a na D1 R_dwu potrzebuje mniej prób niż R_rel (p < 0,05, 12 par); (ii) na C R_dwu ma najmniej prób spośród uczonych (mediana) i nie więcej niż jego wynik na D1 + 1",
+    "odrzucone": "którekolwiek: (a) jeden zapis jednopiętrowy (R_abs, R_rel, R_skrot albo R_pop) ma medianę prób ≤ R_dwu na wszystkich czterech zmianach G1, G2, D1, C; (b) R_pop_pom ma pole pod krzywą kosztu nie większe niż R_pop o 5% na G1 i G2 (kod bez ciągłości nie szkodzi → „sens przestrzenny” populacji nic nie daje)",
+    "inaczej": "NIEROZSTRZYGNIĘTE"
+  },
+  "przewidywania": [
+    {
+      "tekst": "P1: na G1 i G2 R_rel ≈ R_dwu < R_abs",
+      "p": 0.7
+    },
+    {
+      "tekst": "P2: na D1 R_dwu < R_rel (douczana tylko mapa ciała)",
+      "p": 0.4
+    },
+    {
+      "tekst": "P3: R_skrot zachowuje się jak R_abs przy G2 (sieć bierze skrót przez XY)",
+      "p": 0.5
+    },
+    {
+      "tekst": "P4: R_pop nie lepszy od R_abs na G1 (Foster i in.)",
+      "p": 0.6
+    },
+    {
+      "tekst": "P5: klasyka (IK + PD) najlepsza na G1 i G2 (zna geometrię)",
+      "p": 0.6
+    },
+    {
+      "tekst": "P6: na A0 brak różnic między zapisami (mediany prób ≤ 1 od siebie)",
+      "p": 0.7
+    }
+  ],
+  "rdzen_jesli_za_dlugo": "bez R_skrot; 12 ziaren",
+  "ograniczenia_z_gory": "ramię 2-członowe: przejście stawy ↔ końcówka jest proste, więc R_dwu może być klasyką w innym kostiumie; adaptacja przez model z identyfikacji o dokładnej budowie (D1 nie jest dokładnie w budowie: osobne wzmocnienie stawu); bez przyrostów „fragmentami” (chunking); jedno ciało (C2 nie w rdzeniu)"
+}
