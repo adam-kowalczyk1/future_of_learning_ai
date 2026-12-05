@@ -253,3 +253,74 @@ Najczęściej raportowane benchmarki są najmniej wiarygodne: na LIBERO sonda 90
 - Brak publicznej, wspólnej puli prawdziwych zadań do kalibracji benchmarków (audyt nazywa idealny test „impractical").
 - Nie przeczytałem pełnego RoboDojo (ranking z „WAM entries") ani BEHAVIOR 2026 — nie wiem, czy mają testy istotności.
 
+## Pytanie 4. Gdzie VLA zawodzą: OOD, język, długi horyzont, opóźnienie, bezpieczeństwo
+
+### Takeaway
+Pięć udokumentowanych klas porażek, z liczbami: (1) **OOD wizualne i pozycyjne** — kamera i poza startowa robota to najgroźniejsze perturbacje (OpenVLA 76,5→1,1%, π0 94,2→15,8% przy zmianie kamery; LIBERO-PRO >90% → 0%; REALM: wrażliwość na widok mimo różnorodności widoków w DROID); (2) **ignorowanie języka** — przy instrukcji kontrfaktycznej w znanej scenie grounding spada do 4,7% (OpenVLA-OFT) i 30,8% (π0.5), sukces 0,4% i 13,2%; π0.5 0% na zmienionych instrukcjach w LangGap; (3) **długi horyzont** — 21 zadań łańcuchowych: π0.5 28%, OpenVLA-OFT 2%; „long-horizon state drift"; (4) **opóźnienie** — od 38 ms (π0.7, H100) do 4,9 s (planowanie Cosmos Policy na 8×H100); (5) **bezpieczeństwo/adwersarialność** — łatka w kadrze obniża sukces do 100%, sufiks tekstowy przejmuje trajektorię. Dynamiki (inny egzemplarz, ładunek) VLA prawie nie testuje (notatka projektu §7).
+
+### Cited Findings
+- REALM: perturbacje semantyczne „surprisingly challenging for both π models, despite large-scale pre-training"; **„the diffusion training objective of π0 harms the language understanding capabilities"** (π0 gorszy od π0-FAST); „noticeable sensitivity to camera view for all models despite the unusually high diversity of viewpoints in the DROID data"; uogólnianie behawioralne (nowe obiekty i ich własności) „the most challenging for all tested models"; GR00T ma tak niski postęp, że perturbacje są nieinformatywne — [arXiv:2512.19562](https://arxiv.org/abs/2512.19562) [PEŁNY].
+- LIBERO-CF: OpenVLA-OFT 4,7% grounding / 0,4% sukcesu; π0.5 30,8% / 13,2%; usunięcie obiektu z zadania treningowego poprawia wykonanie instrukcji kontrfaktycznej — [arXiv:2602.17659](https://arxiv.org/abs/2602.17659) [PEŁNY].
+- LangGap: π0.5 0% → 90% (augmentacja, jedno zadanie), 0% → 28% (wiele zadań); „even trained tasks perform poorly" przy rosnącej różnorodności semantycznej — [arXiv:2603.00592](https://arxiv.org/abs/2603.00592) [ABS].
+- OpenVLA-OFT: „spurious correlations in visual inputs" zamiast języka przy kamerach nadgarstkowych; FiLM jako łata — [arXiv:2502.19645](https://arxiv.org/abs/2502.19645) [SEKCJE].
+- LiLo-VLA: VLA „prone to cascading failures due to environmental sensitivity"; π0.5 28%, OpenVLA-OFT 2% na 21 zadaniach długich — [arXiv:2602.21531](https://arxiv.org/abs/2602.21531) [ABS]. LongBench: trudność kontekstowa „not consistently improved by memory-based methods" — [arXiv:2604.16788](https://arxiv.org/abs/2604.16788) [ABS]. Benchmark ACT/OFT/RDT/π0: „near-miss grasps, premature releases, and long-horizon state drift" — [arXiv:2511.11298](https://arxiv.org/abs/2511.11298) [ABS].
+- π0.7: na zadaniach niewidzianych 60–80% (vs >90% widziane); wg prasy potrzebuje instrukcji krok po kroku dla złożonych zadań — [arXiv:2604.15483](https://arxiv.org/abs/2604.15483) [PEŁNY]; [forklog](https://forklog.com/en/former-google-engineers-unveil-ai-for-robots-with-untrained-skills/) [SNIPPET].
+- Opóźnienie: π0.7 38–127 ms (1×H100); ScaleVLA 216 ms (4×H200); Cosmos Policy z planowaniem 4,9 s (8×H100) — „difficulty in adapting the method to dynamic manipulation tasks or locomotion" — [2604.15483](https://arxiv.org/abs/2604.15483), [2611.21607](https://arxiv.org/abs/2611.21607), [2601.16163](https://arxiv.org/abs/2601.16163) [PEŁNY]. Mechanizmy ukrywania opóźnienia (RTC, async) — notatka obliczeniowa projektu.
+- Adwersarialność: łatka w kadrze, „up to a 100% reduction" sukcesu, cyfrowo i fizycznie — [arXiv:2411.13587](https://arxiv.org/abs/2411.13587) [ABS]; sufiks GCG — [arXiv:2506.03350](https://arxiv.org/abs/2506.03350) [SNIPPET]; ataki na trajektorię przez tekst zadania — [arXiv:2606.12978](https://arxiv.org/abs/2606.12978) [SNIPPET]; DRIFT na VLA flow-matching — [arXiv:2608.03207](https://arxiv.org/abs/2608.03207) [SNIPPET]. Po stronie firm: ASIMOV-2.0 i auto-red-teaming (GR-ER 1.5 odporniejszy z „Thinking") — [arXiv:2510.03342](https://arxiv.org/abs/2510.03342) [SEKCJE].
+- Wcześniejsze liczby perturbacyjne (LIBERO-Plus, LIBERO-PRO, LIBERO-RIG 0,932 → 0,509, INT-ACT „intention-action gap", PEA) — notatka projektu `otwarte_problemy...` §2–3.
+
+### Inferences
+- Porażki językowe i porażki OOD mają wspólny mechanizm: **skrót wizualny** (scena → wyuczony ruch). LIBERO, gdzie każdy układ ma jedno zadanie, nagradza ten skrót (sonda bez języka ~98%).
+- Wybór celu akcji (dyfuzja vs tokeny) wpływa na zachowanie rozumienia języka (REALM, KI) — to testowalny, tani czynnik.
+- Długi horyzont psuje się przez kaskadę stanów spoza rozkładu, a nie przez brak planu: modularne odcięcie transportu od interakcji (LiLo) daje +41 pp nad π0.5.
+
+### Gaps
+- Brak pomiarów zmian dynamiki (masa, tarcie, luz) dla dużych VLA poza notatką projektu (PEA).
+- Brak wspólnej miary „parafraza instrukcji" w benchmarkach real-world; SAT-BENCH (Findings EMNLP 2026) znany tylko ze snippetu.
+- Nie znalazłem niezależnej oceny bezpieczeństwa fizycznego (kolizje, siły) dla żadnego VLA firmowego.
+
+## Pytanie 5. Efektywność: koszt dostrojenia, PEFT, destylacja
+
+### Takeaway
+Dostrojenie VLA do nowego zadania/robota kosztuje w praktyce **od 10–100 demonstracji (deklaracje: Gemini Robotics 100, ScaleVLA 10 na LIBERO-Goal, RDT 1–5) do <10 h danych na zadanie (Xiaomi-Robotics-1)** i od jednej karty 8–24 GB (LoRA + kwantyzacja) do 8×A100 przez 5–15 h (pełny FT OpenVLA). LoRA działa, **jeśli** ranga jest wysoka (r≥32, czasem ~128) i enkoder wizji jest trenowany; zamrożenie VLM lub wizji istotnie szkodzi. Destylacja do 158M–0,8B zachowuje wynik nauczyciela — ale wykazana prawie wyłącznie na nasyconym LIBERO.
+
+### Cited Findings
+- LoRA w robotyce wymaga wyższej, zmiennej rangi niż w LLM (r≈128 lub prawie pełna) — [arXiv:2603.07404](https://arxiv.org/abs/2603.07404) [ABS]; π0 na UR5e: brak istotnej przewagi pełnego FT nad LoRA r=32 z pełnym enkoderem wizji; zamrożenie VLM / LoRA na wizji szkodzi; 36,2 → 10,8 GiB — [arXiv:2607.10172](https://arxiv.org/abs/2607.10172) [ABS]; VLA 3,1B dostrajana na 8 GB (LoRA + kwantyzacja) — [arXiv:2512.11921](https://arxiv.org/abs/2512.11921) [SNIPPET].
+- OpenVLA-OFT: LoRA i pełny FT autoregresyjnych VLA „often yield unsatisfactory performance in bimanual manipulation" — [arXiv:2502.19645](https://arxiv.org/abs/2502.19645) [SEKCJE].
+- ScaleVLA: 10 demonstracji/zadanie z backbone 552B ≈ 50 demonstracji z 2B (LIBERO-Goal) — [arXiv:2611.21607](https://arxiv.org/abs/2611.21607) [PEŁNY]. Xiaomi-Robotics-1: <10 h na zadanie → 75% vs 40% — [arXiv:2607.15330](https://arxiv.org/abs/2607.15330) [PEŁNY]. Gemini Robotics: nowe krótkie zadania „from as few as 100 demonstrations" — [arXiv:2503.20020](https://arxiv.org/abs/2503.20020) [ABS]. RDT-1B: „1~5 demonstrations" — [arXiv:2410.07864](https://arxiv.org/abs/2410.07864) [ABS].
+- Cosmos Policy na RoboCasa: 50 demonstracji ludzkich zamiast 300 — [arXiv:2601.16163](https://arxiv.org/abs/2601.16163) [PEŁNY].
+- Destylacja: VLA-AD 158M (44×) w 0,27% od OpenVLA-7B, 12,5 Hz — [arXiv:2605.16241](https://arxiv.org/abs/2605.16241) [ABS]; wyrównanie cech do modelu świata, 0,8B, 32 ms/1,86 GB, RoboCasa-GR1 +2,3 pp — [arXiv:2609.24682](https://arxiv.org/abs/2609.24682) [ABS].
+- π*0.6/RECAP: specjalizacja przez dane z robota (on-policy + interwencje) — [arXiv:2511.14759](https://arxiv.org/abs/2511.14759) [ABS]. π0.7: „coaching" językowy zamiast teleoperacji pozwala zbudować autonomiczną politykę dla nowych zadań bez nowych akcji niskiego poziomu — [arXiv:2604.15483](https://arxiv.org/abs/2604.15483) [PEŁNY].
+- SO-101: π0.5 z LoRA 4/110 vs 130/200 z pełnym action expert; ACT wygrywa od ~100 demonstracji — notatka projektu `imitacja_male_polityki...` §3.
+
+### Inferences
+- „Ile demonstracji potrzeba" zależy bardziej od receptury (które wagi, jaka ranga) niż od wielkości modelu bazowego; to samo pokazuje notatka projektu dla SO-101.
+- Destylacja i małe VLA są oceniane tam, gdzie mały model i tak wygrywa (LIBERO). Prawdziwy test destylacji to perturbacje (LIBERO-Plus/PRO, RoboCasa OOD) — nikt go nie raportuje w przeczytanych abstraktach.
+- Przesunięcie kosztu: π0.7 zamienia teleoperację na „coaching" językowy, π*0.6 na autonomiczną praktykę + interwencje — koszt danych przesuwa się z demonstracji na czas robota i człowieka-nadzorcy, którego nikt nie liczy w godzinach.
+
+### Gaps
+- Brak raportów GPU-godzin dostrojenia dla π0.5/π0.7/GR00T N1.6 w przeczytanych źródłach.
+- Brak testu destylacji pod perturbacjami.
+
+## Pytanie 6. Otwarte problemy według przeglądów i position papers 2025–2026; gdzie dziedzina się spiera
+
+### Takeaway
+Listy otwartych problemów (dane, uogólnianie OOD i między ciałami, ewaluacja, czas rzeczywisty, długi horyzont, bezpieczeństwo, uczenie ciągłe, dotyk — notatka projektu §1) uzupełniają w 2026 r. dwa nowe argumenty: (i) **nieweryfikowalność** — sukces binarny nie odróżnia semantyki od fizyki („narrative drift"), a przy gigantycznych zbiorach nie wiadomo, co jest „niewidziane"; (ii) **brakujące interfejsy** — nie skala polityki, lecz zamiana danych nie-robotycznych w nadzór (auto-etykietowanie, retargeting, modele świata, nagrody). Spory: skala vs struktura, język vs interfejsy latentne/wizualne, dyskretne tokeny vs ciągła dyfuzja, EE vs przestrzeń stawów, VLM-first vs video-first.
+
+### Cited Findings
+- „Position: VLA Models Cannot Be Verified to Perform Physical Reasoning" — [arXiv:2606.30686](https://arxiv.org/abs/2606.30686) [ABS].
+- „Robots Need More than VLA and World Models" — cztery interfejsy — [arXiv:2606.06556](https://arxiv.org/abs/2606.06556) [ABS].
+- 10 Open Challenges (2511.05936), Anatomy of VLA (2512.11362), Toward Unified Robot Learning (2609.03927) — notatka projektu `otwarte_problemy...` §1.
+- Spór skala vs struktura: za skalą — Xiaomi-Robotics-1 („continue improving performance as we further scale data and model size"), ScaleVLA (552B), π0.7 (różnorodność danych + kontekst) — [2607.15330](https://arxiv.org/abs/2607.15330), [2611.21607](https://arxiv.org/abs/2611.21607), [2604.15483](https://arxiv.org/abs/2604.15483); przeciw naiwnej skali — Rethinking-scaling („fragility of indiscriminate data scaling"), VLAct („Beyond Data Scaling"), LiLo-VLA (modułowość bije end-to-end w długim horyzoncie), VLANeXt (SOTA „without relying on heavy model scaling", [SNIPPET]) — [2602.09722](https://arxiv.org/abs/2602.09722), [2608.27550](https://arxiv.org/abs/2608.27550), [2602.21531](https://arxiv.org/abs/2602.21531), [2602.18532](https://arxiv.org/abs/2602.18532).
+- Spór o interfejs: język jako interfejs (GR 1.5 „thinking" + orkiestrator ER; π0.5 predykcja podzadań tekstem) vs. kontekst nie-językowy (π0.7: „simply captioning the data with more detailed text is not enough … might simply be hard to express with language alone", stąd obrazy-podcele i metadane) vs. latentne akcje (GO-1) vs. modele wideo jako „fresh and independent foundation" (LingBot-VA) — [2510.03342](https://arxiv.org/abs/2510.03342), [2604.15483](https://arxiv.org/abs/2604.15483), [2503.06669](https://arxiv.org/abs/2503.06669), [2601.21998](https://arxiv.org/abs/2601.21998).
+- Spór o reprezentację akcji: FAST („standard discretization methods fail completely") vs flow/dyfuzja; KI: ciągły ekspert szkodzi transferowi wiedzy VLM [SNIPPET, 2505.23705]; REALM: dyfuzja π0 szkodzi językowi; „Much Ado About Noising" (notatka projektu): przewaga dyfuzji z iteracyjnych obliczeń, nie multimodalności.
+- Spór EE vs stawy: EEF-Relative „critical for robust cross-embodiment transfer" [2602.09722] vs „EE control does not show clear advantage" w transferze π0.7 [2604.15483].
+
+### Inferences
+- Najbardziej użyteczny dla małego projektu spór to nie „skala vs struktura" in abstracto, ale **kiedy dokładnie łączenie danych/ciał pomaga** — to rozstrzyga się w kontrolowanym eksperymencie, którego wielkie laboratoria nie publikują w czystej postaci.
+- Argument „nieweryfikowalności" daje gotowy szablon tez: każda teza o zdolności VLA powinna mieć warunek kontrolny rozdzielający semantykę i fizykę.
+
+### Gaps
+- Nie przeczytałem pełnych tekstów obu position papers 2026 (tylko abstrakty).
+- Nie znalazłem przeglądu 2026, który systematycznie zestawia deklaracje firm z niezależnymi ewaluacjami.
+
