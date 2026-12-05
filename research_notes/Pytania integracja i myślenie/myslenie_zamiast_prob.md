@@ -162,3 +162,66 @@ Notatka robocza dla wątku „jakieś myślenie” (prośba właściciela). Budu
 - Decyzje meta-poziomu: którą symulację wykonać, na podstawie oczekiwanej poprawy jakości decyzji; ramy bayesowskich „selection problems” (lepsze niż bandyci dla MCTS); pierwsze skończone granice próbkowania dla polityk optymalnych w pewnych przypadkach; **kontrprzykład: optymalna polityka meta-poziomu nie zawsze kończy namysł i podejmuje decyzję**. Heurystyki lepsze od bandytowych w jednorazowych decyzjach i w Go.
 - Fundament: Russell S., Wefald E., „Do the Right Thing: Studies in Limited Rationality”, MIT Press 1991 — **[P]**: wartość obliczenia = oczekiwana poprawa użyteczności decyzji minus koszt czasu; myśl tylko, gdy VOC > 0 (myopic). Nie czytałem.
 
+### Maszyny: myślenie w LLM — skąd się bierze i co naprawdę dodaje
+
+**Z33. Muennighoff N., Yang Z., Shi W., Li X. L., Fei-Fei L., Hajishirzi H., Zettlemoyer L., Liang P., Candès E., Hashimoto T., „s1: Simple test-time scaling”, 2025, arXiv:2501.19393.** URL: https://arxiv.org/abs/2501.19393 **[A]**
+- **Tylko 1000 przykładów** (s1K: pytania + ślady rozumowania, wybrane wg trudności, różnorodności, jakości) + SFT Qwen2.5-32B + „budget forcing” (ucinanie myślenia albo przedłużanie przez dopisanie „Wait”). Przewyższa o1-preview na matematyce konkursowej o do 27% (MATH, AIME24); wydłużanie myślenia: AIME24 **50% → 57%**.
+- Znaczenie: mało danych wystarcza, by WYWOŁAĆ myślenie, ale tylko w modelu, który już ma ogromną wiedzę (32B po pretreningu) — „myślenie” zamienia mało danych zadaniowych, nie zamienia pretreningu.
+
+**Z34. Yue Y., Chen Z., Lu R., Zhao A., Wang Z., Yue Y., Song S., Huang G., „Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?”, 2025, arXiv:2504.13837.** URL: https://arxiv.org/abs/2504.13837 **[A]**
+- RLVR (RL z weryfikowalną nagrodą — trening „myślenia”): przy małym k (pass@1) modele RL lepsze od bazowych, ale **przy dużym k bazowe mają wyższe pass@k**; „reasoning abilities originate from and are bounded by the base model”; sześć algorytmów RLVR podobnych i dalekich od optimum; **destylacja od nauczyciela „can introduce new reasoning patterns”**.
+- Znaczenie: trenowane myślenie w LLM głównie zawęża rozkład do dobrych ścieżek, które już istniały (amortyzacja szukania), a nie tworzy nowej wiedzy — nowa wiedza przychodzi z danych (nauczyciel). Spór: późniejsze prace (2025, np. ProRL) twierdziły, że dłuższy RL poszerza granicę — **[S/P]**, nie sprawdzałem.
+
+**Z35. Brown B., Juravsky J., Ehrlich R., Clark R., Le Q. V., Ré C., Mirhoseini A., „Large Language Monkeys: Scaling Inference Compute with Repeated Sampling”, 2024, arXiv:2407.21787.** URL: https://arxiv.org/abs/2407.21787 **[A]**
+- Pokrycie (odsetek problemów rozwiązanych przez którąkolwiek próbkę) rośnie log-liniowo z liczbą próbek przez 4 rzędy wielkości (exponentiated power law). SWE-bench Lite: **15,9% przy 1 próbce → 56% przy 250** (wtedy SOTA jednej próbki: 43%). **Bez automatycznego weryfikatora** (głosowanie większościowe, modele nagrody) zysk „plateau beyond several hundred samples”.
+- Znaczenie: „myślenie przez wiele prób w głowie” zastępuje dane tylko wtedy, gdy jest TANI i WIARYGODNY sprawdzian (weryfikator = model świata/oceny). Bez niego — sufit.
+
+**Z36. Hafner D., Yan W., Lillicrap T., „Training Agents Inside of Scalable World Models” (Dreamer 4), 2025, arXiv:2509.24527.** URL: https://arxiv.org/abs/2509.24527 **[A]**
+- Model świata uczony głównie z nieoznaczonych filmów („learns general action conditioning from only a small amount of data”); RL w wyobraźni; **pierwszy agent, który zdobywa diamenty w Minecraft „purely from offline data, without environment interaction”** (sekwencje >20 000 akcji mysz/klawiatura z pikseli).
+- Znaczenie: skrajny przypadek „wyobraźnia zamiast prób” — zero interakcji online, ale ogromne dane offline (wideo + część z akcjami). Prawdziwe doświadczenie zostało przeniesione do fazy budowania modelu, nie wyeliminowane.
+
+### Ludzie: ile planujemy i jak przycinamy
+
+**Z37. van Opheusden B., Kuperwajs I., Galbiati G., Bnaya Z., Li Y., Ma W. J., „Expertise increases planning depth in human gameplay”, 2023, Nature 618:1000–1005, PMID 37258667.** URL: https://doi.org/10.1038/s41586-023-06124-2 **[A]**
+- Gra planszowa (wariant „4-in-a-row” — **[P]** co do nazwy); model heurystycznego przeszukiwania przewiduje wybory, czasy reakcji i ruchy oczu; „robust evidence for increased planning depth with expertise” w danych laboratoryjnych i dużych danych z aplikacji mobilnej; eksperci lepiej zapamiętują i odtwarzają cechy planszy.
+- Znaczenie: u ludzi myślenie (głębokość planowania) i doświadczenie rosną RAZEM — nie zastępują się; doświadczenie ulepsza heurystykę wartości, co pozwala głębiej planować.
+
+**Z38. Huys Q. J. M., Eshel N., O'Nions E., Sheridan L., Dayan P., Roiser J. P., „Bonsai trees in your head: how the Pavlovian system sculpts goal-directed choices by pruning decision trees”, 2012, PLoS Computational Biology 8(3):e1002410, PMC3297555.** URL: https://doi.org/10.1371/journal.pcbi.1002410 **[PT — Europe PMC fullTextXML]**
+- Zadanie sekwencyjne (6 stanów, 2 przyciski, sekwencje do 5 ruchów); trzy grupy z różną dużą karą (−140, −100, −70). Ludzie **przestają rozważać gałąź po napotkaniu dużej straty** (pruning pawłowowski), także gdy to „overwhelmingly counterproductive”: przycinanie nigdy nie poprawia zarobku, najbardziej szkodzi w grupie −70, a mimo rosnących kosztów jest stosowane. Pełne drzewo bez przycinania przewiduje 77% wyborów; modele z przycinaniem — blisko 90%.
+- Skłonność do przycinania przewidywana przez subkliniczne zaburzenia nastroju.
+
+**Z39. Keramati M., Smittenaar P., Dolan R. J., Dayan P., „Adaptive integration of habits into depth-limited planning defines a habitual-goal-directed spectrum”, 2016, PNAS 113(45):12868–12873, PMID 27791110.** URL: https://doi.org/10.1073/pnas.1609094113 **[A]**
+- Zadanie trzykrokowe: ludzie planują „until habit” — symulują do pewnej głębokości, dalej podstawiają zapamiętane (nawykowe) wartości, jak sztuczne systemy (MCTS + funkcja wartości). **Presja czasu → płytsze planowanie** (speed–accuracy tradeoff głębokości).
+
+**Z40. Silva D., Feng T., Foster D. J., „Trajectory events across hippocampal place cells require previous experience”, 2015, Nature Neuroscience 18:1772–1779, PMID 26502260, PMC6095134.** URL: https://doi.org/10.1038/nn.4151 **[A]**
+- Spór o **preplay** (Dragoi & Tonegawa 2011, Nature — **[P]**: sekwencje w nowym środowisku „przed doświadczeniem”): przy setkach jednocześnie rejestrowanych komórek miejsca w nowych środowiskach zdarzenia synchroniczne przed doświadczeniem **nie korelowały w czasie z późniejszym doświadczeniem**; zdarzenia „trajectory-depicting” powstają dopiero z doświadczeniem i ich powstawanie blokuje antagonista NMDA. Czyli „myślenie o nowym świecie przed pierwszą próbą” w hipokampie jest sporne.
+
+**Z41. Lieder F., Griffiths T. L., „Resource-rational analysis: Understanding human cognition as the optimal use of limited computational resources”, 2019/2020, Behavioral and Brain Sciences 43:e1, PMID 30714890.** URL: https://doi.org/10.1017/s0140525x1900061x **[A]**
+- Program „resource-rational analysis”: racjonalne modele + realistyczne ograniczenia obliczeniowe; zasada racjonalnego użycia ograniczonych zasobów jako zasada ujednolicająca. (Jest to ramka, nie prawo ilościowe kursu wymiany.)
+
+### Teoria i najnowsze (2025–2026) prawa wymiany
+
+**Z42. Tu S., Recht B., „The Gap Between Model-Based and Model-Free Methods on the Linear Quadratic Regulator: An Asymptotic Viewpoint”, 2018/2019, COLT 2019, arXiv:1812.03565.** URL: https://arxiv.org/abs/1812.03565 **[A]**
+- LQR: w ocenie polityki prosta metoda model-based (plug-in) potrzebuje asymptotycznie mniej próbek niż LSTD; **różnica co najmniej rzędu wymiaru stanu**; w sterowaniu „certainty equivalence” potrzebuje „several factors of state and input dimension fewer samples” niż policy gradient. Pierwsza teoretyczna separacja złożoności próbkowej model-based vs model-free w ciągłym sterowaniu.
+- Znaczenie: jedyny znaleziony **wzór** na kurs wymiany „model + obliczenia ↔ realne próbki” — i to tylko dla świata, którego klasa modeli jest DOKŁADNIE znana (liniowy).
+
+**Z43. Sun W., Jiang N., Krishnamurthy A., Agarwal A., Langford J., „Model-based RL in Contextual Decision Processes: PAC bounds and Exponential Improvements over Model-free Approaches”, 2019, COLT 2019, arXiv:1811.08540.** URL: https://arxiv.org/abs/1811.08540 **[A]**
+- Złożoność próbkowa model-based zależy od „witness rank”, który nigdy nie jest większy od Bellman rank (model-free OLIVE); dla faktoryzowanych MDP **wykładnicza dolna granica dla szerokiej klasy metod model-free** → wykładnicza separacja w niektórych środowiskach z bogatymi obserwacjami.
+- Uwaga: algorytmy te są obliczeniowo niewykonalne w praktyce (**[P]** — powszechna uwaga o OLIVE-podobnych metodach); separacja dotyczy liczby próbek, a nie wykonalnego „myślenia”.
+
+**Z44. Roberts N. i in., „Test-Time Scaling Makes Overtraining Compute-Optimal” (T² scaling laws), 2026, arXiv:2604.01411.** URL: https://arxiv.org/abs/2604.01411 **[A]** (autorstwo wg snippetu wyszukiwarki **[S]**)
+- Wspólne prawo skalowania: rozmiar modelu × tokeny treningu × liczba próbek w inferencji (pass@k) przy stałym budżecie end-to-end; na 8 zadaniach optymalne decyzje pretreningu przesuwają się „radically into the overtraining regime” (małe, długo trenowane modele + wiele próbek); potwierdzone pretreningiem takich modeli; wynik przetrwał post-training.
+- Znaczenie: gdy uwzględni się koszt myślenia, opłaca się MAŁY model, który dużo „widział” i dużo „próbuje w głowie”.
+
+**Z45. Javanmard A., Mirzasoleiman B. i in., „Understanding the Role of Training Data in Test-Time Scaling”, 2025, arXiv:2510.03605 (ICLR 2026).** URL: https://arxiv.org/abs/2510.03605 **[PT — HTML, wybiórczo; wzory w MathML pominięte przez filtr]**
+- Teoria na transformerze z jedną liniową warstwą uwagi (in-context regresja liniowa; CoT emuluje wielokrokową metodę (pseudo-)Newtona). **(1) „at any fixed test error, increasing test-time compute allows us to reduce the number of in-context examples (context length) in training prompts”** — formalny kurs wymiany myślenie ↔ dane; **(2) gdy umiejętności (kierunki macierzy kowariancji cech) „are not sufficiently present in the training data, increasing test-time compute can harm performance”** — teoria „overthinking”; (3) trudność zadania = najmniejsza wartość własna kowariancji cech; najlepiej trenować na zróżnicowanym, istotnym i trudnym zbiorze zadań.
+- **Ograniczenia (autorzy):** tylko regresja liniowa i jednowarstwowa liniowa uwaga; eksperymenty z GPT-2 i Qwen jako potwierdzenie jakościowe.
+
+**Z46. „Compute-Accuracy Pareto Frontiers for Open-Source Reasoning Large Language Models”, 2025, arXiv:2512.24776.** URL: https://arxiv.org/abs/2512.24776 **[A]** — „there is a saturation point for inference-time compute. Beyond a certain threshold, accuracy gains diminish … they cannot overcome intrinsic model limitations”; MoE jako dobry kompromis trafność/koszt.
+
+**Z47. Krytyka planowania u kruków (do Z10).** **[S]** Wg wyszukiwarki: Osvath & Kabadayi odpowiedzieli krytykom w Trends in Cognitive Sciences 2018 („Contrary to the Gospel, Ravens Do Plan Flexibly” — https://www.pubmed.gov/28927634/ — tylko rekord bibliograficzny); krytycy (Redshaw, Taylor; Hampton) twierdzą, że zadanie da się rozwiązać przez uczenie asocjacyjne (propozycja kontroli: widoczne zniszczenie pudełka z nagrodą, które czyni narzędzie bezużytecznym); osobna praca modelująca (Lind 2018 — **[P]** co do autora) pokazała, że zachowanie spełniające definicje „flexible planning” może wyłonić się z uczenia asocjacyjnego (https://lup.lub.lu.se/record/096effc9-8dbf-47f7-ac29-5199b82a42f9 — rekord LU, nie czytany).
+
+**Z48. Wcześniejsze notatki projektu (wtórnie, [W]):** praktyka wyobrażeniowa u ludzi: d = 0,527 (Driskell i in. 1994, 35 badań) i d = 0,419 → **0,264 po korekcie na stronniczość publikacji** (Toth i in. 2020, 37 badań, 99 efektów); „lepsza niż nic, gorsza niż fizyczna, najlepsza w połączeniu” — `Tani trening robotów mapa i tezy/bio_uczenie_ruchu_u_doroslych.md`. Sen: g = 0,43 (Schmid i in. 2020, 48 badań) vs brak wzmocnienia po kontroli artefaktów (Pan & Rickard 2015) — `Tani trening robotów mapa i tezy/bio_uczenie_od_innych_zabawa_sen.md`. Dyna/Dreamer i replay ratio na prawdziwym robocie — `Tani trening robotów mapa i tezy/rl_od_zera_na_prawdziwym_robocie.md` (nie powtarzam).
+
+---
+

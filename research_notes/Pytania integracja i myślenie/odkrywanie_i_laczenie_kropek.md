@@ -105,3 +105,75 @@ Wcześniejsze ustalenia projektu (nie badane ponownie): pomysły LLM oceniane ja
 **K20. Tshitoyan i in. — „Unsupervised word embeddings capture latent knowledge from materials science literature”** (2019, Nature 571:95–98). URL: https://doi.org/gf4kk5 ; komunikat: https://newscenter.lbl.gov/2019/07/03/machine-learning-algorithms-can-uncover-hidden-scientific-knowledge/ — **[SN]**.
 - Word2vec na 3,3 mln abstraktów; materiały rankingowane podobieństwem wektora do słowa „thermoelectric”. Retrospektywnie (modele trenowane na literaturze do roku X) przewidziałby część najlepszych termoelektryków odkrytych w następnej dekadzie (np. CuGaTe2) „lata wcześniej”; z top-predykcji ~4× więcej pojawiło się później w badaniach niż przy losowym wyborze (SN, komunikat prasowy). Top-10 predykcji: obliczony power factor nieco wyższy niż średnia znanych termoelektryków (DFT, nie eksperyment).
 - Ograniczenia: walidacja retrospektywna (przewiduje, co ludzie zbadają — samospełnianie przez popularność?), część kandydatów nigdy niezbadana; brak niezależnej replikacji „lata wcześniej” w znalezionych wynikach.
+
+### Wiarygodność ocen nowości (ludzie i LLM)
+
+**K21. Beygelzimer, Dauphin, Liang, Wortman Vaughan — „Has the Machine Learning Review Process Become More Arbitrary as the Field Has Grown? The NeurIPS 2021 Consistency Experiment”** (2023, arXiv 2306.03262; blog NeurIPS 2021-12-08). URL: https://arxiv.org/abs/2306.03262 ; https://blog.neurips.cc/2021/12/08/the-neurips-2021-consistency-experiment — **[SN]**.
+- 10% zgłoszeń (882 prace) oceniane przez dwa niezależne komitety; 203/882 (23,0%) z niespójną decyzją; akceptacja średnio 22,7%.
+- **50,6% prac przyjętych przez jeden komitet zostałoby odrzuconych przez drugi** (2014: 49,5%, szeroki CI, 116 prac). Czyli ocena „wartości/nowości” na poziomie konferencji ML jest w połowie losowa na marginesie akceptacji; nie pogorszyła się mimo wzrostu dziedziny.
+
+**K22. Shahid i in. — „Literature-Grounded Novelty Assessment of Scientific Ideas” (Idea Novelty Checker)** (2025, arXiv 2506.22026). URL: https://arxiv.org/abs/2506.22026 — **[SN]**.
+- Pipeline: wyszukiwanie po słowach kluczowych i fragmentach → filtr embeddingami → re-ranking przez LLM po „facetach” + przykłady oznaczone przez ekspertów; ~13% wyższa zgodność z ekspertami niż wcześniejsze podejścia. **Zgodność ekspertów między sobą: Cohen κ = 0,64 (umiarkowana).** → nawet ludzki „złoty standard” nowości jest szumny.
+
+**K23. „Old Ideas, Novel Problems: The Instability of LLM-Based Novelty Evaluation”** (AllenAI, 2026, arXiv 2610.02022). URL: https://arxiv.org/abs/2610.02022 — **[FT]**.
+- Benchmark z OpenReview: fragmenty recenzji jawnie potwierdzające/podważające oryginalność, tylko jednomyślne przypadki z górnego/dolnego decyla obszaru; plus pomysły z „waniliowego” generatora LLM.
+- Sześć sędziów LLM: **powiedzenie sędziemu, że recenzenci uznali jeden pomysł za nowy, zmienia werdykt na ponad połowie identycznych par i przesuwa trafność o >50 punktów, czasem poniżej losowej**; ta sama zmiana jednemu sędziemu pomaga, innemu szkodzi. Sama zmiana promptu odwraca średnio 1/4–1/3 werdyktów i przesuwa udział „wygranych” silniejszego systemu ideacji do 29 pkt.
+- **Retrieval i większy budżet rozumowania pomagają mało lub szkodzą**; w 10 przypadkach, gdzie retrieval odwrócił poprawny werdykt na błędny, przyczyną były mylące odnalezione prace. Dwa wyspecjalizowane ewaluatory nowości (m.in. z AI Scientist v2 i Shahid i in.) przegrały z najtańszym promptem. Sędziowie degradują się, gdy pomysły mniej nowe są generowane przez LLM, a nie ludzkie (czasem poniżej losowej); remisy do 35%.
+- Kontrola ekspercka: jeden profesor informatyki, 30 par (25 błędnych dla najlepszego sędziego): **we wszystkich 30 parach wybrał pomysł ludzki i nie uznał za nowy żadnego z 30 pomysłów generowanych**.
+- Ograniczenia: jeden ekspert; etykiety słabe dla pomysłów generowanych (założenie „generowany = mniej nowy”); tylko ML/ICLR.
+
+**K24. „On the Limits of LLM-as-Judge for Scientific Novelty Assessment” (RQ-Bench)** (2026, arXiv 2606.12071). URL: https://arxiv.org/abs/2606.12071 — **[FT]**.
+- Obiekt: pytania badawcze (RQ) odtworzone z prac arXiv (author-anchored) vs RQ generowane przez model. **Sędziowie LLM konsekwentnie oceniają generowane RQ jako bardzo nowe („novelty mirage”); eksperci dochodzą do odwrotnego wniosku** i wolą RQ autorów.
+- Na 50 próbkach (non-obviousness): zgodność ekspert–ekspert 60%, LLM–LLM 52%, **człowiek–LLM tylko do 22%**. Eksperci: win rate RQ autorów 78% i 56%; sędziowie LLM: win rate generowanych 82% (gemini-3.1-pro) i 52% (deepseek-v4-pro).
+- Wiele generowanych RQ jest „wąskich lub przywiązanych do źródła” — sędziowie LLM tego nie widzą, jeśli nie są jawnie o to pytani. Ograniczenia: tylko informatyka z arXiv; małe próbki ekspertów.
+
+**K25. Inne prace o ocenie nowości/LLM-judge (tylko snippet)** — „Beyond ‘Not Novel Enough’: Enriching Scholarly Critique with LLM-Assisted Feedback” (2025, arXiv 2508.10795) **[SN]**: 182 zgłoszenia ICLR 2025, 86,5% zgodności z rozumowaniem recenzentów i 75,3% zgodności co do konkluzji nowości (wynik raportowany przez autorów systemu; walidacja na ludzkich pracach, nie na pomysłach generowanych — dokładnie ta luka, którą wskazuje K23).
+
+### Literature-based discovery (LBD) — Swanson i ewaluacja
+
+**K26. Swanson (1986, 1988) i późniejsza ewaluacja LBD** — **[SN]** (przegląd przez wyniki wyszukiwania: Preiss i in. 2015 JAMIA https://academic.oup.com/jamia/article/22/5/987/929275 ; benchmark czasowy BMC Bioinformatics 2024 https://bmcbioinformatics.biomedcentral.com/counter/pdf/10.1186/s12859-024-05881-9.pdf ; „Make Literature-Based Discovery Great Again through Reproducible Pipelines” 2025 arXiv 2502.16450).
+- Model ABC: literatura A (olej rybi → zmiany krwi/naczyń: lepkość, agregacja płytek) i literatura C (Raynaud — te same zmiany szkodzą) bez wspólnych artykułów i cytowań; pośrednie terminy B łączą „niepublikowaną wiedzę publiczną”. Migrena–magnez: Swanson wskazał 43 terminy B (SN, wg pracy z 2025).
+- Ewaluacja: standardem jest **replikacja znanych odkryć** (system dostaje tylko literaturę sprzed odkrycia) oraz **time-slicing** (trening przed datą graniczną, ocena na przyszłych współwystąpieniach). Benchmark BMC 2024: dziedzina „uznawana za dojrzałą, ale standardowa praktyka ewaluacji jest metodologicznie słaba” (SN). Replikacje Swansona często na krótkich oknach (np. 1983–85), by zawęzić przestrzeń.
+- Słabość (wnioskuję z opisu, nie z liczby): „odkrycie” = przyszłe współwystąpienie terminów w literaturze, czyli trafność predykcji tego, co ludzie opublikują — nie prawdziwość ani wartość. Ewaluacja na dwóch słynnych przypadkach jest podatna na dobór (system strojony, aż odtworzy Swansona).
+- Nowsze: SKiM-GPT (2025, BMC Bioinformatics, PMC12829140) łączy LBD z oceną hipotez przez LLM — tylko tytuł [SN].
+
+### Metoda: zgodność ocen i strong inference
+
+**K27. Platt — „Strong inference”** (1964, Science 146:347–353) i krytyki — **[SN]**: O'Donohue & Buchanan 2001 „The Weakness of Strong Inference” (Behavior and Philosophy 29:1–20) https://cornerstone.lib.mnsu.edu/psyc_fac_pubs/37 ; Davis 2006 „Strong inference: rationale or inspiration?” (Perspectives in Biology and Medicine) https://muse.jhu.edu/article/195996 .
+- Platt: systematyczne eliminowanie rywalizujących hipotez krucjalnymi eksperymentami (alternatywne hipotezy → eksperyment wykluczający → wynik → powtórka); twierdził, że dziedziny tak pracujące (biologia molekularna, fizyka wysokich energii) rozwijają się szybciej.
+- Krytyka: Platt przecenił, jak bardzo te dziedziny faktycznie używały metody (brak danych porównawczych — dowód anegdotyczny); metoda pomija formułowanie problemu (pytania typu „co powoduje depresję?” są źle zdefiniowane); problem Quine’a–Duhema (żaden eksperyment nie wyklucza hipotezy w izolacji od założeń pomocniczych); zakłada badania „z góry na dół”, ignoruje obserwacje przypadkowe (serendipity); brak kryterium zakończenia. Davis 2006: tekst Platta to „traktat inspiracyjny, którego siła była głównie retoryczna”. **Nie znalazłem żadnego badania ilościowego, że strong inference przyspiesza postęp** — to luka.
+
+### Nauka o nauce — uzupełnienia
+
+**K28. Wu, Wang, Evans — „Large teams develop and small teams disrupt science and technology”** (2019, Nature 566:378–382; preprint arXiv 1709.02445). URL: https://ideas.repec.org/a/nat/nature/v566y2019i7744d10.1038_s41586-019-0941-9.html — **[SN]**.
+- >65 mln prac, patentów i produktów software (1954–2014; preprint: 50 mln — liczby różnią się między wersjami). Małe zespoły częściej „zakłócają” (wyższy indeks D/CD), duże „rozwijają” istniejące; różnica powiększona dla prac o wysokim wpływie; temat i typ badań wyjaśniają niewielką część; efekt występuje na poziomie TYCH SAMYCH osób przechodzących między małymi i dużymi zespołami.
+- Uwaga: opiera się na tym samym indeksie CD, który K3–K5 kwestionują dla porównań w czasie; Petersen i in. (K4) wprost ostrzegają przed korelowaniem CD z wielkością zespołu.
+
+**K29. Wang, Veugelers, Stephan — „Bias against novelty in science: A cautionary tale for users of bibliometric indicators”** (2017, Research Policy 46(8); NBER w22180). URL: https://www.nber.org/papers/w22180 — **[SN]**.
+- 773 311 artykułów WoS z 2001 r.; nowość = pierwsze w historii kombinacje cytowanych czasopism (ważone trudnością).
+- Bardzo nowe prace: częściej w top 1% cytowań w długim okresie, częściej inspirują wysoko cytowane prace, cytowane w szerszym zestawie dyscyplin — ALE wyższa wariancja (ryzyko), **opóźnione uznanie** (rzadziej top w krótkim oknie), publikowane w czasopismach o niższym niż oczekiwany IF, cytowane bardziej poza własną dziedziną niż w niej.
+- Implikacja dla oceny: krótkie okna cytowań i IF systematycznie karzą nowość → ocena nowości „na gorąco” jest obciążona przeciw prawdziwej nowości.
+
+**K30. Jones — „The Burden of Knowledge and the ‘Death of the Renaissance Man’: Is Innovation Getting Harder?”** (2009, Review of Economic Studies 76(1):283–317; NBER w11360). URL: https://www.nber.org/papers/w11360 — **[SN]**.
+- Mikrodane wynalazców: wiek przy pierwszym wynalazku, specjalizacja i praca zespołowa rosną w czasie; specjalizacja i zespołowość większe w „głębszych” dziedzinach; wiek przy pierwszym wynalazku mało różni się między dziedzinami. Mechanizm: rosnący „ciężar wiedzy” wydłuża edukację i zawęża ekspertyzę → spada zdolność jednostki do łączenia odległej wiedzy → innowacja przechodzi do zespołów. Dokładnych liczb (np. tempa wzrostu wieku) nie zweryfikowałem.
+- Krytyka (SN): Franz — specjalizacja tylko częściowo wyjaśnia wzrost zespołów; rośnie też „wielkość pomysłów” (dystans technologiczny).
+
+**K31. Lehman & Stanley — „Abandoning Objectives: Evolution through the Search for Novelty Alone”** (2011, Evolutionary Computation 19(2):189–223) i książka „Why Greatness Cannot Be Planned: The Myth of the Objective” (2015, Springer). URL: https://www.cs.swarthmore.edu/~meeden/cs81/f17/papers/lehman_ecj11.pdf — **[SN]**.
+- W zwodniczych (deceptive) labiryntach 2D novelty search (nagroda tylko za nowość zachowania) znajduje cel w istotnie mniejszej liczbie ewaluacji niż przeszukiwanie z celem; w trudniejszym labiryncie metoda z celem „prawie zawsze” zawodzi, novelty search udaje się „niemal za każdym razem” (SN).
+- Teza „stepping stones”: kamienie milowe prowadzące do celu nie muszą przypominać celu. Zastrzeżenie samych autorów: działa, bo „jest tylko tyle sposobów zachowania” — tzn. przestrzeń opisu zachowań (behavior characterization) musi być mała/dobrze dobrana. Znane z literatury (PAM, niezweryfikowane tu): w dużych przestrzeniach zachowań czysta nowość zawodzi, stąd quality-diversity (MAP-Elites, NSLC). Linia POET/OMNI opisana w `pytania_i_projektowanie_eksperymentow.md`.
+
+### Fałszywa nowość i „odkrycia na nowo”
+
+**K32. Tai — „A mathematical model for the determination of total area under glucose tolerance and other metabolic curves”** (1994, Diabetes Care 17(2):152–154) — **[SN]** (Wikipedia „Area under the curve (pharmacokinetics)”: https://en.wikipedia.org/wiki/Area_under_the_curve_(pharmacokinetics) ; blog 2014).
+- Praca „niezależnie odkryła” regułę trapezów (znaną w farmakokinetyce co najmniej od podręcznika Wagnera 1975; w matematyce od stuleci), przeszła recenzję; wg bloga z 2014 r. miała już 187 cytowań. Autorka odpowiedziała, że metoda była nowa dla jej współpracowników (liczyli kratki). Wzorcowy przykład: nowość względem LOKALNEJ wiedzy recenzentów ≠ nowość względem wiedzy ludzkości.
+
+**K33. Musgrave, Belongie, Lim — „A Metric Learning Reality Check”** (2020, ECCV; arXiv 2003.08505). URL: https://arxiv.org/abs/2003.08505 — **[ABS]**.
+- Prace z deep metric learning z 4 lat twierdziły, że często ponad dwukrotnie poprawiają wyniki metod sprzed dekady; po naprawie metodologii (równe warunki, walidacja, strojenie) **faktyczna poprawa w czasie „marginalna w najlepszym razie”**. (Szczegółowe liczby z tabel — nie czytane.)
+
+**K34. Lipton & Steinhardt — „Troubling Trends in Machine Learning Scholarship”** (2018, arXiv 1807.03341; ICML debates). URL: https://arxiv.org/abs/1807.03341 — **[ABS]**.
+- Cztery wzorce: (i) mylenie wyjaśnienia ze spekulacją; (ii) brak identyfikacji źródeł zysku empirycznego (np. zysk z hiperparametrów przypisany nowej architekturze); (iii) „mathiness”; (iv) nadużycie języka — terminy o potocznych konotacjach lub **przeciążanie ustalonych terminów** (droga do „renamed known phenomena”). Przyczyny (hipotezy autorów): szybki wzrost społeczności, cienka pula recenzentów, bodźce bibliometryczne.
+
+**K35. Dunbar — uzupełnienie z wyników wyszukiwania** — **[SN]** (https://serc.carleton.edu/resources/37408.html ; https://www.td.org/insights/where-do-new-ideas-come-from ; Dunbar 1997 „How scientists think: On-line creativity and conceptual change in science”, w: Ward, Smith, Vaid (red.) *Creative Thought*, APA).
+- Do 15 analogii w godzinnym spotkaniu laboratorium; laboratoria bardziej udane używały więcej analogii (SN). Ponad połowa omawianych eksperymentów dawała nieoczekiwane wyniki (SN, streszczenie popularne). Prezentujący więcej rozumowali o wynikach nieoczekiwanych niż oczekiwanych.
+- Sekwencja reakcji na anomalię: najpierw wyjaśnienie metodologiczne i nowy eksperyment „obchodzący” problem; dopiero gdy nieoczekiwane wyniki układają się we wzór — przejście do poziomu teorii i nowych hipotez (SN). Kluczowe czynności wg „How Scientists Build Models: InVivo Science…”: rozumowanie przez analogię, uwaga na nieoczekiwane wyniki, projekt eksperymentu, rozumowanie rozproszone (grupowe).
+- Odsetka analogii lokalnych vs odległych nadal NIE zweryfikowałem (PDF-y zablokowane).

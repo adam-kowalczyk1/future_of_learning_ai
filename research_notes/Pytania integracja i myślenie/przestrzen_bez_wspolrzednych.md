@@ -1,6 +1,6 @@
 # Przestrzeń bez współrzędnych: jak mózg i maszyny zapisują „gdzie”, i co to daje dla uczenia i przenoszenia (wątek B6, stan na 2026-12-05)
 
-Status: W TOKU (plik zapisywany przyrostowo). Tylko literatura; nic nie uruchamiano, żadnych eksperymentów ani kodu projektu.
+Status: ZAKOŃCZONE w tej rundzie (2026-12-05). Tylko literatura; nic nie uruchamiano, żadnych eksperymentów ani kodu projektu.
 Notatka do kandydata **T30** (sposób zapisu przestrzeni decyduje o przenoszeniu), z odniesieniami do T27 (czy uczący się system sam wytworzy taki zapis), T28/T29 (mało prób, przenoszenie na podobne zadania). Projekt dotyczy **ogólnych zasad uczenia maszynowego**, nie uczenia robota pisania (pisanie odręczne to osobny projekt właściciela). Zgodnie z korektą właściciela (2026-12-05) proponowane testy opieram na tanich, ogólnych środowiskach: małe symulowane światy, nawigacja w siatce lub w przestrzeni ciągłej, proste sięganie/przesuwanie obiektów w symulacji, gry, abstrakcyjne zadania relacyjne; tanie ramię 6-DoF (SO-ARM100/SO-101) najwyżej jako jedno opcjonalne środowisko. Literatura o pisaniu i motor equivalence została tylko jako dowód o tym, jak zapis przestrzeni daje przenoszenie (jedna krótka podsekcja).
 
 Oznaczenia głębokości czytania: **[PEŁNY]** = pełny tekst przefiltrowany po słowach kluczowych (abstrakt + akapity z wynikami/ograniczeniami); **[ABSTRAKT]** = tylko abstrakt/strona abs/metadane; **[SNIPPET]** = tylko tekst wyniku wyszukiwarki; **[PAMIĘĆ — NIEZWERYFIKOWANE]** = wiedza modelu, nie sprawdzona w tej rundzie (liczby z tej kategorii nie mogą wejść do tez bez sprawdzenia).
@@ -18,14 +18,14 @@ Nie powtarzam źródeł już opisanych w `kilka_prob_i_przenoszenie.md` (S15 Ins
 - Ograniczenia: tekst polemiczny autorów krytyki; strona przeciwna (Sorscher, Mel, Ocko, Giocomo, Ganguli) ma własną odpowiedź — tu znana tylko pośrednio.
 - Znaczenie dla T27/T30: „sieć ucząca się całkować ruch sama wymyśli kod siatkowy” jest twierdzeniem spornym; zadanie ruchowe samo w sobie **nie wymusza** konkretnego kodu, który neuronaukowiec rozpoznałby jako „przestrzenny”.
 
-#### P2. Yang, Chen, Wang i in. 2024 — "EquiBot: SIM(3)-Equivariant Diffusion Policy for Generalizable and Data Efficient Learning"
+#### P2. Yang i in. 2024 — "EquiBot: SIM(3)-Equivariant Diffusion Policy for Generalizable and Data Efficient Learning"
 - CoRL 2024 (PMLR v270); arXiv:2407.01479. URL: https://arxiv.org/abs/2407.01479 — **[PEŁNY]** (filtrowany; liczby z tabel skalowania nie wyciągnięte — **luka**).
 - Architektura gwarantuje, że gdy wejście (chmura punktów sceny + propriocepcja) jest przesunięte, obrócone i **przeskalowane**, wyjście (akcje chwytaka: prędkości 6D) przesuwa się, obraca i skaluje tak samo — „nawet bez pełnego wytrenowania”.
 - Liczby: 6 zadań w symulacji; w realu **10 wariantów 6 zadań** mobilnej manipulacji, uogólnienie na nowe obiekty i sceny po **ok. 5 minutach demonstracji ludzkich na zadanie**. Bazowy Diffusion Policy z augmentacją trenowany na skalowaniu obserwacji w zakresie **0,5×–1,5×** (wg wyniku wyszukiwarki) i mimo to słabszy.
 - Koszt/założenia: wejście to *object-centric* chmura punktów (trzeba segmentować obiekt); skalowanie całej sceny jest przybliżeniem — fizyka (siła, masa, tarcie) się nie skaluje.
 - Znaczenie dla T30: najbliższy znaleziony odpowiednik „wykonaj ten sam ruch większy/obrócony/gdzie indziej bez dodatkowych prób”: gwarancja przez konstrukcję, nie przez dane — ale tylko dla przekształceń wpisanych w architekturę.
 
-#### P3. Wang, Hart, Surovik, Kelestemur, Huang, Zhao, Yeatman, Wang, Walters, Platt 2024 — "Equivariant Diffusion Policy"
+#### P3. Wang i in. (grupa Walters/Platt) 2024 — "Equivariant Diffusion Policy"
 - CoRL 2024; arXiv:2407.01812. URL: https://arxiv.org/abs/2407.01812 — **[PEŁNY]** (filtrowany).
 - Symetria: obroty wokół osi grawitacji (SO(2) i podgrupa dyskretna C_u). Liczby: 12 zadań MimicGen, **średnio +21,9 pp sukcesu** względem Diffusion Policy przy **100 demonstracjach**; na sprzęcie **20–60 demonstracji** wystarcza na 6 zadań (w tym długie „pieczenie bajgla”), gdzie zwykły Diffusion Policy „działa słabo”.
 - Ważny szczegół dla T30: autorzy rozróżniają sterowanie **absolutne** (pozycja chwytaka w układzie świata) i **względne** (przyrost, „velocity control”) i wyprowadzają dla obu reprezentacje grupy — ekwiwariancja nie wymaga rezygnacji z liczb XY, wymaga określenia, *jak liczby transformują się pod obrotem*.
@@ -88,7 +88,7 @@ Nie powtarzam źródeł już opisanych w `kilka_prob_i_przenoszenie.md` (S15 Ins
 - Nature 568:400; DOI 10.1038/s41586-019-1077-7 — **[ABSTRAKT]** (obcięty; liczby z wyników niedostępne).
 - Komórki wektora obiektu (object-vector cells): strzelają, gdy zwierzę jest w określonej **odległości i kierunku od dowolnego obiektu** — kod relacyjny „ja względem rzeczy”, ogólny dla obiektów. Odsetek komórek i stabilność przy przesuwaniu obiektów — **[PAMIĘĆ — NIEZWERYFIKOWANE]**: ok. 10% komórek MEC, pole „przesuwa się razem z obiektem”, kierunek w układzie allocentrycznym.
 
-#### N3. Alexander, Carstensen, Hinman, Raudies, Chapman, Hasselmo 2020 — "Egocentric boundary vector tuning of the retrosplenial cortex"
+#### N3. Alexander i in. 2020 — "Egocentric boundary vector tuning of the retrosplenial cortex"
 - Science Advances 6:eaaz2322; PMC7035004. URL: https://europepmc.org/article/PMC/PMC7035004 — **[PEŁNY]** (filtrowany).
 - Liczby: z 555 neuronów RSC **45,8%** ma istotne korelacje przestrzenne; **17,3% (96/555)** to egocentryczne komórki granic (EBC) — strzelają, gdy granica jest w określonym kierunku i odległości **względem zwierzęcia**; 19,1% przy progu prędkości >5 cm/s; 21,4% gdy kierunek liczony względem kierunku ruchu (ale strojenie silniejsze względem kierunku głowy: MRL 0,22 vs 0,14). Kod niezależny od samego ruchu i **niezmienny względem kontekstu**; autorzy interpretują go jako ogniwo transformacji egocentryczne ↔ allocentryczne.
 - Ograniczenia: szczury, puste areny; korelacja, nie przyczynowość.
@@ -167,7 +167,7 @@ Nie powtarzam źródeł już opisanych w `kilka_prob_i_przenoszenie.md` (S15 Ins
 - Gdy symetria w danych jest tylko utajona/częściowa (np. obrót obiektu, a nie całego obrazu z perspektywą), narzucenie ekwiwariancji „nie pasującej dokładnie” **nadal pomaga**, o ile jest to symetria *zewnętrzna* (extrinsic: przekształca dane poza rozkład, ale ich nie myli); symetria *niepoprawna* (incorrect: utożsamia sytuacje wymagające różnych akcji) **szkodzi**.
 - Znaczenie: daje kryterium kosztu T30 — zapis względny/symetryczny kosztuje, gdy utożsamia stany, które zadanie rozróżnia (np. gdy bezwzględne położenie ma znaczenie: granice stołu, grawitacja, zasięg ramienia).
 
-#### P17. Neural Jacobian Fields — Li, Liu, Sitzmann i in. 2024/2025 — "Controlling diverse robots by inferring Jacobian fields with deep networks"
+#### P17. Neural Jacobian Fields — Li i in. 2024/2025 — "Controlling diverse robots by inferring Jacobian fields with deep networks"
 - arXiv:2407.08722 (Nature 2025 — **[PAMIĘĆ — NIEZWERYFIKOWANE]**) — **[PEŁNY]** (filtrowany).
 - Sieć mapuje obraz z kamery na **pole jakobianów wizualno-ruchowych** (wrażliwość każdego punktu 3D na każdy siłownik) — czyli lokalne, względne „jak ruch silnika przesunie ten punkt”, bez modelu kinematyki w XY. Trening: **2–3 h** wideo losowych komend z **12** kamer RGB-D (do treningu; sterowanie z jednej kamery). Roboty: pneumatyczna dłoń, platforma HSA, Allegro (16 DoF), tanie ramię Poppy z „istotnym luzem”. Błędy: głębia średnio od 1,109 mm (HSA) do 6,519 mm (dłoń pneumatyczna); przepływ optyczny: największy błąd dla Poppy, 6,797 px (luz). Błąd śledzenia pozy celu — wartość wycięta przez filtr (**luka**).
 - Znaczenie: istniejący dowód, że zapis „lokalny i względny” (jakobian w obrazie) wystarcza do sterowania tanim sprzętem; koszt — wiele kamer do treningu, precyzja ograniczona luzem i błędem głębi (mm).
@@ -204,11 +204,11 @@ Nie powtarzam źródeł już opisanych w `kilka_prob_i_przenoszenie.md` (S15 Ins
 #### P20. Gornet & Thomson 2023/2024 — "Automated construction of cognitive maps with visual predictive coding"
 - bioRxiv 10.1101/2023.09.18.558369 (wersja czasopismowa: Nature Machine Intelligence 2024 — **[PAMIĘĆ — NIEZWERYFIKOWANE]**) — **[ABSTRAKT]**. Agent w wirtualnym środowisku uczy się **tylko przewidywać następny obraz**; ukryta reprezentacja **ilościowo odzwierciedla odległości przestrzenne**, pozwala określić położenie względem punktów orientacyjnych z samego obrazu i wspiera nawigację wektorową; jednostki ukryte mają zlokalizowane, nakładające się „sąsiedztwa” (jak pola miejsca). Liczby korelacji odległości — nieodczytane (**luka**).
 
-#### P21. Vafa, Chen, Rambachan, Kleinberg, Mullainathan 2024 — "Evaluating the World Model Implicit in a Generative Model"
+#### P21. Vafa i in. 2024 — "Evaluating the World Model Implicit in a Generative Model"
 - NeurIPS 2024; arXiv:2406.03689 — **[SNIPPET]**. Transformery trenowane na sekwencjach kursów taksówek w Nowym Jorku: przewidywany następny skręt jest poprawny **prawie w 100%**, ale odtworzona „mapa” Manhattanu jest niespójna (ulice o niemożliwych kierunkach, wiadukty); po zamknięciu **1%** ulic trafność spada z prawie 100% do **67%** (liczba z omówienia MIT News — wtórne). Metryki inspirowane twierdzeniem Myhilla–Nerode’a.
 - Znaczenie: „dobrze przewiduje, gdzie będę” **nie implikuje** spójnej mapy, ani przenoszenia na zmienione środowisko.
 
-#### P22. Momennejad, Hasanbeig, Vieira Frujeri, Sharma, Ness, Jojic, Palangi, Larson 2023 — "Evaluating Cognitive Maps and Planning in Large Language Models with CogEval"
+#### P22. Momennejad i in. 2023 — "Evaluating Cognitive Maps and Planning in Large Language Models with CogEval"
 - NeurIPS 2023; arXiv:2309.15129 — **[SNIPPET]**. 8 modeli językowych (m.in. GPT-4): pozorna kompetencja w prostych grafach, systematyczne porażki w planowaniu (halucynowane nieistniejące przejścia, pętle); autorzy: brak „mapy poznawczej” ukrytej struktury relacyjnej.
 
 #### P23. Ijspeert, Nakanishi, Hoffmann, Pastor, Schaal 2013 — "Dynamical Movement Primitives: Learning Attractor Models for Motor Behaviors"; Luo, Wu, Gombolay 2020 — DMP* (arXiv:2012.03898)
@@ -219,3 +219,275 @@ Nie powtarzam źródeł już opisanych w `kilka_prob_i_przenoszenie.md` (S15 Ins
 #### Indeks URL dla wpisów bez osobnej linii URL
 - N2 https://doi.org/10.1038/s41586-019-1077-7 · N4 https://doi.org/10.1126/science.3749885 · N5 https://doi.org/10.1038/nn.2901 · N6 https://doi.org/10.1038/s41586-018-0102-6 · N7 https://doi.org/10.1523/JNEUROSCI.10-02-00420.1990 · N8 https://doi.org/10.1126/science.1166466 oraz https://doi.org/10.1523/JNEUROSCI.1319-09.2009 · N9 https://doi.org/10.1126/science.7973661, https://doi.org/10.1038/331679a0, https://doi.org/10.1038/81469 · N10 https://doi.org/10.1038/s41593-017-0039-3 · N11 https://doi.org/10.1126/science.aaf0941 · N12 https://doi.org/10.1016/j.neuron.2018.10.002 · N13 https://europepmc.org/article/PMC/PMC7707106 · N14 https://europepmc.org/article/PMC/PMC7508979 · N15 https://doi.org/10.1016/j.neuron.2015.03.039 · N16 https://doi.org/10.1038/s41593-018-0189-y · N17 https://doi.org/10.1523/JNEUROSCI.3761-07.2007, https://doi.org/10.1038/nature12112, https://doi.org/10.1038/nature09633 · N18 https://europepmc.org/article/PMC/PMC7244182 · N19 https://doi.org/10.1523/JNEUROSCI.19-18-08043.1999 · P12 https://arxiv.org/abs/1803.07770 · P13 https://arxiv.org/abs/2311.02316 · P14 https://arxiv.org/abs/2210.02684, https://arxiv.org/abs/2405.16865, https://arxiv.org/abs/2510.02853 · P15 https://arxiv.org/abs/1906.01401 · P16 https://arxiv.org/abs/2211.09231 · P17 https://arxiv.org/abs/2407.08722 · P18 https://arxiv.org/abs/1903.06684 · P19 https://europepmc.org/article/PMC/PMC8062558 · P20 https://doi.org/10.1101/2023.09.18.558369 · P21 https://arxiv.org/abs/2406.03689 · P22 https://arxiv.org/abs/2309.15129 · P23 https://doi.org/10.1162/NECO_a_00393, https://arxiv.org/abs/2012.03898
 - Bilans głębokości: **[PEŁNY]** (filtrowany) — P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11, P15, P16, P17, P19, N3, N13, N14 (18); **[ABSTRAKT]** — N1, N2, N4–N12, N15–N17, N19, P12, P13, P14 (2210.02684), P18, P20, P23 (DMP*); **[SNIPPET]** — N18, Raibert/Merton/Wright/Wing, P14 (wersje 2024–2025), P21, P22, P23 (Ijspeert 2013), NFL 2022 (tylko przez P1).
+
+---
+
+## 1. Kody przestrzeni w mózgu: co to jest i co dają
+
+### Takeaway
+Mózg nie trzyma „pozycji XY” w jednym miejscu, tylko **wiele populacji kodujących relacje**: ja→granica (EBC, BVC, border), ja→obiekt (object-vector), kierunek głowy, okresowy kod metryczny (grid), lokalne pola (place), oraz **mieszane kody układów odniesienia** (gain fields, basis functions) z których odczyt liniowy daje potrzebny układ. Dają one: całkowanie ścieżki (przyczynowo powiązane z kodem siatkowym), nawigację wektorową i skróty, przenoszenie na nowe rozmiary/kształty pomieszczeń (częściowe), szybkie remapowanie. Ale kod siatkowy **jest** kodem metrycznym — „bez współrzędnych” znaczy „bez jawnej osi”, nie „bez metryki”.
+
+### Cited Findings
+- Komórki siatki: regularna trójkątna siatka pól, moduły o rosnącym odstępie, mapa zakotwiczona w punktach orientacyjnych, ale trwająca bez nich — [Hafting i in. 2005](https://doi.org/10.1038/nature03721) [ABSTRAKT].
+- Zaburzenie strzelania komórek siatki (bez wpływu na inne typy komórek) upośledza całkowanie ścieżki u myszy — [Gil i in. 2018](https://doi.org/10.1038/s41593-017-0039-3) [ABSTRAKT].
+- Ok. 26% neuronów postsubiculum to komórki kierunku głowy, niezależne od położenia i zachowania — [Taube i in. 1990](https://doi.org/10.1523/JNEUROSCI.10-02-00420.1990) [ABSTRAKT].
+- Komórki granic (<10% populacji MEC) zachowują strojenie po rozciągnięciu otoczenia i w klatkach innego rozmiaru/kształtu w innych pokojach — [Solstad i in. 2008](https://doi.org/10.1126/science.1166466) [ABSTRAKT]; BVC w subiculum przewidziane jako wejście do komórek miejsca — [Lever i in. 2009](https://doi.org/10.1523/JNEUROSCI.1319-09.2009) [ABSTRAKT].
+- Komórki wektora obiektu: „duża frakcja” neuronów MEC strzela w danej odległości i kierunku od **dowolnego** obiektu, niezależnie od położenia obiektu w arenie i jego kształtu — autorzy: „vector coding jako dominująca forma kodowania pozycji w MEC” — [Høydal i in. 2019](https://doi.org/10.1038/s41586-019-1077-7) [ABSTRAKT].
+- Egocentryczne komórki granic w RSC: 17,3% (96/555) neuronów; kod niezależny od ruchu własnego i niezmienny względem kontekstu; proponowany pomost ego↔allo — [Alexander i in. 2020](https://europepmc.org/article/PMC/PMC7035004) [PEŁNY].
+- Neurony przedruchowe z polami wzrokowymi przy ręce, przesuwającymi się z ramieniem, nie z okiem (kod centrowany na kończynie) — [Graziano i in. 1994](https://doi.org/10.1126/science.7973661) [ABSTRAKT]; gain fields w 7a odtwarzane przez sieć uczoną backpropagation — [Zipser & Andersen 1988](https://doi.org/10.1038/331679a0) [ABSTRAKT]; reprezentacje z funkcji bazowych jako ogólny mechanizm transformacji, uczenia i pamięci krótkotrwałej — [Pouget & Snyder 2000](https://doi.org/10.1038/81469) [ABSTRAKT].
+- Kierunek ruchu przewidywany przez wektor populacyjny szeroko strojonych neuronów M1 — [Georgopoulos i in. 1986](https://doi.org/10.1126/science.3749885) [ABSTRAKT].
+- Wielomodułowy kod siatkowy z zaszumionymi neuronami: dokładność „jakościowo innej klasy” niż znane kody sensoryczne i ruchowe; korekta błędów prostą siecią — [Sreenivasan & Fiete 2011](https://doi.org/10.1038/nn.2901) [ABSTRAKT].
+- Agent z jednostkami siatkopodobnymi nawigował do celów w nieznanych i zmiennych środowiskach lepiej niż ekspert-człowiek i bazy porównawcze; wykonywał skróty — [Banino i in. 2018](https://doi.org/10.1038/s41586-018-0102-6) [ABSTRAKT].
+
+### Inferences
+- Biologia popiera *część* T30: kody relacyjne (ja→granica, ja→obiekt) przenoszą się na nowe obiekty, rozmiary i kształty otoczenia bez nauki — ale obok nich istnieje **metryczny kod siatkowy** i allocentryczna mapa hipokampa. Lepsze sformułowanie: „zapis przez relacje + metrykę zachowującą grupę ruchów, bez jawnych osi”.
+- Gain fields/basis functions sugerują, że alternatywą dla „względne zamiast XY” jest **kod mieszany**, z którego liniowo odczytuje się dowolny układ — to jest bezpośrednio testowalne w małej sieci.
+
+### Gaps
+- Brak twardych liczb o tym, *ile* nauki oszczędza zwierzęciu dany kod (mózg nie ma warunku kontrolnego „bez kodu”); jedyny przyczynowy wynik z tej rundy to Gil 2018 (bez liczb w abstrakcie).
+- Odsetki komórek wektora obiektu, szerokość strojenia HD, odstępy siatek — tylko z pamięci, niezweryfikowane.
+
+## 2. Samolokalizacja: całkowanie ruchów własnych i korekta punktami orientacyjnymi (prośba właściciela, pkt 1)
+
+### Takeaway
+„Wiedzieć, gdzie jestem” = całkowanie własnych ruchów (path integration) **plus** okresowa korekta z otoczenia. Samo całkowanie zawsze dryfuje (u mrówek, ludzi, w komórkach siatki), a korekta jest lokalna i kierunkowa (granica koryguje składową prostopadłą). W sieciach uczących się całkowanie ruchów jest łatwe (prawie każda z >11 000 sieci się go nauczyła), ale to nie wymusza konkretnego kodu.
+
+### Cited Findings
+- Błąd w komórkach siatki rośnie z czasem i dystansem od ostatniego kontaktu z granicą; jest to spójny dryf całego wzoru; kontakt z granicą daje korektę zależną od kierunku — [Hardcastle i in. 2015](https://doi.org/10.1016/j.neuron.2015.03.039) [ABSTRAKT].
+- Przy rozjechaniu (gain) ruchu nóg i obrazu w VR komórki granic idą za punktami orientacyjnymi, a siatki i prędkości za kombinacją sygnałów; model: przejście fazowe między „trzymaniem się” a „oderwaniem” od układu punktów orientacyjnych; zachowanie myszy zgodne — [Campbell i in. 2018](https://doi.org/10.1038/s41593-018-0189-y) [ABSTRAKT].
+- U mrówek *Cataglyphis* dłuższe wyprawy → większe, systematyczne błędy; u ludzi (triangle completion) błąd systematyczny rośnie logarytmicznie z długością drogi, część błędu z wykonania drogi powrotnej — wynik wyszukiwarki odwołujący się m.in. do [Harootonian i in. 2020](https://europepmc.org/article/PMC/PMC7244182) [SNIPPET].
+- >11 000 sieci RNN trenowanych do całkowania ścieżki: większość się nauczyła, mało która ma strojenie siatkowe bez specjalnego celu DoS — [Schaeffer i in. 2023](https://arxiv.org/abs/2312.03954) [PEŁNY].
+- Agent uczący się tylko przewidywać obraz buduje reprezentację odzwierciedlającą odległości i lokalizuje się względem punktów orientacyjnych z samego obrazu — [Gornet & Thomson 2023](https://doi.org/10.1101/2023.09.18.558369) [ABSTRAKT].
+- Wynik z robotyki o tym samym kształcie: polityka z bezwzględnym stanem (propriocepcja) uczy się „pamiętać trajektorię”; po jej usunięciu i przejściu na akcje względne: przeniesienie w pionie 0%→85%, w poziomie 6%→64% — [State-free Policy 2025](https://arxiv.org/abs/2509.18644) [PEŁNY].
+
+### Inferences
+- Dla uczącego się systemu kod względny/przyrostowy (całkowanie przyrostów) bez kotwic **musi** dryfować; więc T30 powinno mówić „względne + rzadkie kotwice”, a nie „względne zamiast bezwzględnego”. Analogia w ML: delta step-wise przegrywa (P9: −2,9 pp vs absolutne), delta chunk-wise wygrywa (P10) — kotwica co fragment.
+- Mierzalny podpis dryfu (błąd ∝ czas od ostatniej kotwicy, korekta kierunkowa) można sprawdzić w każdej wyuczonej sieci w symulowanej nawigacji — tani test bez sprzętu.
+
+### Gaps
+- Liczby dryfu (cm/s, % dystansu) dla komórek siatki, mrówek i ludzi — nieodczytane (abstrakty bez liczb; pełne teksty niedostępne).
+- Nie znalazłem pracy ML, która wprost mierzy „dryf vs czas od kotwicy” w wyuczonym integratorze i wiąże go z przenoszeniem.
+
+## 3. „Podróż w myślach” po mapie przestrzennej (prośba właściciela, pkt 2; replay ogólnie — inny wątek)
+
+### Takeaway
+Hipokamp generuje sekwencje pozycji **przed** zwierzęciem (theta sweeps przy decyzji), sekwencje **do celu** przed ruchem — także dla nowych par start–cel — oraz (spornie) **preplay** nowych tras przed ich przebyciem. Maszynowe analogi, w których agent planuje, „przechodząc” po wyuczonym grafie/mapie zamiast działać (CSCG, TEM), dają skróty przez nieodwiedzone miejsca i planowanie dla nowych par start–cel bez dodatkowych prób.
+
+### Cited Findings
+- Przy punkcie decyzji w CA3 zdekodowana pozycja przemiata do przodu kolejno obiema odnogami, zależnie od zadania i doświadczenia — [Johnson & Redish 2007](https://doi.org/10.1523/JNEUROSCI.3761-07.2007) [ABSTRAKT].
+- Przed ruchem do zapamiętanego celu: krótkie sekwencje od bieżącego miejsca do celu, przewidujące najbliższe zachowanie także dla nowych kombinacji start–cel — [Pfeiffer & Foster 2013](https://doi.org/10.1038/nature12112) [ABSTRAKT]; liczba zdarzeń (2 028 wg urwanego snippetu) — [SNIPPET].
+- Preplay: sekwencje przyszłego, nowego doświadczenia pojawiają się w odpoczynku przed nim — [Dragoi & Tonegawa 2011](https://doi.org/10.1038/nature09633) [ABSTRAKT].
+- CSCG po krótkim przejściu po obwodzie nowego pokoju zwraca poprawny najkrótszy ciąg akcji przez **nieodwiedzone** miejsca; po przeszkodzie przeplanowuje — [George i in. 2021](https://europepmc.org/article/PMC/PMC8062558) [PEŁNY].
+- Agent z kodem siatkopodobnym wykonuje skróty przypominające ssacze — [Banino i in. 2018](https://doi.org/10.1038/s41586-018-0102-6) [ABSTRAKT].
+- Kontra: transformery z prawie 100% poprawnych następnych skrętów mają niespójną mapę i tracą trafność (do 67%) po zamknięciu 1% ulic — [Vafa i in. 2024](https://arxiv.org/abs/2406.03689) [SNIPPET]; modele językowe halucynują przejścia i wpadają w pętle w zadaniach mapy poznawczej — [Momennejad i in. 2023](https://arxiv.org/abs/2309.15129) [SNIPPET].
+
+### Inferences
+- „Myślenie o przestrzeni” w sensie właściciela ma operacyjną definicję: **planowanie przez symulację w mapie** (rollout w wyuczonym modelu przejść) daje trasy dla nowych par start–cel i skróty bez prób. Warunek konieczny (P21): mapa musi być **spójna** (pętle się zamykają), a nie tylko dobra w przewidywaniu następnego kroku.
+
+### Gaps
+- Brak liczb z Pfeiffer & Foster (pełny tekst niedostępny przez API).
+- Nie znalazłem bezpośredniego porównania „agent planujący po mapie vs agent bez mapy” na **liczbie prób** w nowym środowisku z tym samym układem — CSCG pokazuje to jakościowo.
+
+## 4. Mapy poznawcze poza przestrzenią fizyczną i przenoszenie struktury (pkt 3 właściciela + pytanie 2)
+
+### Takeaway
+Ta sama maszyneria (heksagonalny sygnał, TEM, CSCG) koduje relacje w przestrzeniach pojęciowych i abstrakcyjnych grafach. Model, który **oddziela strukturę od bodźców** i uczy się przewidywać „gdzie będę po akcji X”, w nowym środowisku o tej samej strukturze potrzebuje **jednej wizyty na miejsce**, a nie na każde połączenie (TEM: „performance tracks nodes visited, not edges”; CSCG: „pokój nauczony, gdy każde miejsce odwiedzone raz”). U ludzi przenoszenie struktury jest istotne, ale **małe** (0,54 vs 0,50).
+
+### Cited Findings
+- Heksagonalny sygnał fMRI przy „nawigacji” w 2D przestrzeni pojęć, stabilny przez ponad tydzień — [Constantinescu i in. 2016](https://doi.org/10.1126/science.aaf0941) [ABSTRAKT].
+- Mapa poznawcza jako kod relacji między bytami, przestrzeń jako szczególny przypadek — [Behrens i in. 2018](https://doi.org/10.1016/j.neuron.2018.10.002) [ABSTRAKT].
+- TEM: rozdział struktury (MEC) i pamięci bodźców (hipokamp); w nowym środowisku zero-shot przewidywanie przy pierwszym powrocie nową krawędzią; wnioskowanie przechodnie i hierarchie społeczne — [Whittington i in. 2020](https://europepmc.org/article/PMC/PMC7707106) [PEŁNY]; transformer z rekurencyjnym kodowaniem pozycji ≈ TEM, z dużym zyskiem wydajności — [Whittington i in. 2022](https://arxiv.org/abs/2112.04035) [PEŁNY].
+- CSCG: graf 2D z 50 000 kroków przy obserwacjach aliasowanych; schemat z 10 000 kroków w pokoju 1 przyspiesza naukę pokoju 2 — [George i in. 2021](https://europepmc.org/article/PMC/PMC8062558) [PEŁNY].
+- Ludzie: poprawny prior strukturalny → lepsze wnioskowanie o nieobserwowanych krawędziach, 0,54 vs 0,50 (p=0,016) i 0,56 vs 0,52 (p=0,0068), n=30+30 — [Mark i in. 2020](https://europepmc.org/article/PMC/PMC7508979) [PEŁNY].
+- Agent egocentryczny lepiej uogólnia w zadaniu językowo-przestrzennym (t(8)=2,35, p<0,05), kosztem wolniejszej nauki zadania treningowego — [Hill i in. 2020](https://arxiv.org/abs/1910.00571) [PEŁNY].
+
+### Inferences
+- Najmocniejsza wersja T30 dla przestrzeni abstrakcyjnych: przeniesienie wynika nie z „względności” zapisu, tylko z **faktoryzacji**: struktura (jak akcje zmieniają położenie) osobno od wyglądu (co jest w danym miejscu). Wtedy koszt nowego środowiska ≈ liczba nowych miejsc, nie liczba par (wprost pasuje do T28: „liczba prób = to, czego jeszcze nie wiem”).
+- Rozbieżność skali efektu (modele: zero-shot; ludzie: +4 pp) sugeruje, że w modelach struktura jest dana idealnie (ta sama topologia), a u ludzi trzeba ją najpierw rozpoznać.
+
+### Gaps
+- Brak liczb dokładności TEM/CSCG w tej rundzie (ryciny).
+- Brak testu tych modeli na przestrzeniach ciągłych z szumem i na zmianie **rozmiaru** struktury (Mark 2020 wspomina rozmiar grafu, ale liczb nie odczytałem).
+
+## 5. Czy takie kody powstają same w sieciach uczących się? (pytanie 3; T27)
+
+### Takeaway
+Spór otwarty. Wczesne prace (Cueva & Wei 2018; Banino 2018) mówiły „siatki powstają naturalnie z całkowania ścieżki”; Schaeffer, Khona, Fiete (NFL 2022, odpowiedź 2023) pokazali na >11 000 sieciach, że powstają tylko przy wybranych celach/regularyzacjach; ta sama grupa (2023) uzyskała wielomodułowe siatki z samonadzoru bez nadzorowanej pozycji, ale z normatywnie zaprojektowanymi stratami. Niezależnie od siatek: **reprezentacja odzwierciedlająca metrykę przestrzeni** powstaje z przewidywania sensomotorycznego — pod warunkiem odpowiedniej eksploracji (Laflaquière & Ortiz: metryka tylko gdy otoczenie przesuwa się względem czujnika).
+
+### Cited Findings
+- RNN uczona lokalizacji z prędkości: jednostki siatkowe, granic, pasmowe; kolejność jak w rozwoju — [Cueva & Wei 2018](https://arxiv.org/abs/1803.07770) [ABSTRAKT].
+- >11 000 sieci; siatki tylko przy celu DoS, który nie poprawia całkowania; okres siatki ustawiony hiperparametrami badaczy; „unified theory” = teoria struktury Fouriera celów, nie całkowania ścieżki — [Schaeffer i in. 2023](https://arxiv.org/abs/2312.03954) [PEŁNY].
+- Samonadzór bez pozycji → wiele modułów siatek, uogólnianie poza rozkład — [Schaeffer i in. 2023 NeurIPS](https://arxiv.org/abs/2311.02316) [ABSTRAKT/SNIPPET].
+- Izometria konforemna → heksagony w modelu rekurencyjnym — [Xu i in. 2022](https://arxiv.org/abs/2210.02684) [ABSTRAKT]; sama izometria konforemna nie wystarcza — [Principle of Isomorphism 2025](https://arxiv.org/abs/2510.02853) [SNIPPET].
+- Topologia i metryka egocentrycznej pozycji czujnika z samego przewidywania; topologia wymaga spójnych przejść, metryka — ruchu otoczenia między doświadczeniami — [Laflaquière & Ortiz 2019](https://arxiv.org/abs/1906.01401) [PEŁNY].
+- TEM uczony przewidywania na wielu środowiskach wytwarza komórki siatki, granic, wektora obiektu, miejsca — [Whittington i in. 2020](https://europepmc.org/article/PMC/PMC7707106) [PEŁNY].
+- Czy kod pomaga zadaniom w dół: tak według Banino 2018 (nawigacja, skróty) [ABSTRAKT]; Schaeffer i in. wskazują, że cel DoS dający siatki **nie poprawia** całkowania ścieżki [PEŁNY] — dowody o pożytku „w dół” są więc mieszane.
+
+### Inferences
+- Dla T27: „robot sam wytworzy przestrzenny zapis” jest **warunkowo** poparte — zależy od celu (przewidywanie sensomotoryczne), struktury eksploracji (P15) i uprzedzeń architektury (P1). Teza musi nazwać te warunki, inaczej jest niefalsyfikowalna.
+- Wygląd komórek („czy to wygląda jak siatka?”) jest złym kryterium; lepsze: **czy kod zachowuje metrykę i składanie ruchów** (P14) i **czy przewiduje zero-shot przeniesienie** (P1 ostrzega przed oceną przez podobieństwo do danych biologicznych).
+
+### Gaps
+- Nie znalazłem odpowiedzi Sorschera i in. w pełnym tekście ani prac 2025–2026 rozstrzygających, czy emergentne siatki poprawiają *przenoszenie*; to luka do zamknięcia tanim eksperymentem (sekcja tez).
+
+## 6. ML i robotyka: które wybory reprezentacji dają niezmienniczość i przenoszenie „za darmo” (pytanie 4)
+
+### Takeaway
+Najsilniejsze liczby: (a) **kamera na ręce + akcje względne** daje niezmienniczość SE(3) z dowodu i +5,9/+7,4 pp średnio; (b) **usunięcie bezwzględnego stanu + akcje względne** daje skok przeniesienia 0→85% / 6→64%; (c) **sieci ekwiwariantne**: 600 prób (1,5 h) zamiast milionów, +21,9 pp przy 100 demonstracjach, 5 minut demonstracji ze skalą; (d) **akcje jako przemieszczenia w obrazie** (Transporter): rzędy wielkości mniej danych, pokonują bazę z prawdziwymi pozami; (e) **sloty obiektowe** — odporność na wygląd, nie testowane na geometrię. Wszystkie te zyski dotyczą przekształceń, które **zaprojektowano** jako symetrie.
+
+### Cited Findings
+- Eye-in-hand + relative trajectory = niezmienniczość SE(3); 10/12 zadań; +5,9 i +7,4 pp; ablacja −11,1 pp przy powrocie do absolutnej; delta step-wise −2,9 pp vs absolutna — [Wang i in. 2025](https://arxiv.org/abs/2505.13431) [PEŁNY].
+- >13 000 przebiegów, >500 modeli: delta konsekwentnie lepsze od absolutnych; przeguby = stabilność, przestrzeń zadania = uogólnianie — [Demystifying Action Space Design 2026](https://arxiv.org/abs/2602.23408) [PEŁNY].
+- State-free + relative EEF: 0→85% (wysokość), 6→64% (poziom) — [2025](https://arxiv.org/abs/2509.18644) [PEŁNY].
+- SE(2)-ekwiwariantne chwytanie: ~600 prób, ~1,5 h na robocie; inne metody: miliony symulowanych chwytów — [Zhu i in. 2022](https://arxiv.org/abs/2202.09468) [PEŁNY].
+- Equivariant Diffusion Policy: +21,9 pp przy 100 demo (12 zadań MimicGen); 20–60 demo na sprzęcie — [Wang i in. 2024](https://arxiv.org/abs/2407.01812) [PEŁNY].
+- EquiBot (SIM(3), także skala): nowe obiekty i sceny po ~5 min demonstracji na zadanie; baza z augmentacją skali 0,5–1,5× słabsza — [Yang i in. 2024](https://arxiv.org/abs/2407.01479) [PEŁNY].
+- Transporter: 1 demonstracja na części zadań przy losowych pozycjach i obrotach; lepszy niż MLP na prawdziwych pozach, który „nie ekstrapoluje daleko” — [Zeng i in. 2020](https://arxiv.org/abs/2010.14406) [PEŁNY].
+- NDF (SE(3)): 5–10 demo, >85% — i Instant Policy (graf względny): 1–2 demo — opisane w `kilka_prob_i_przenoszenie.md` (S17, S15).
+- Ekwiwariancja niepasująca dokładnie, ale „zewnętrzna”, pomaga; „niepoprawna” szkodzi — [Wang i in. 2023](https://arxiv.org/abs/2211.09231) [PEŁNY].
+- Sloty: odporność na światło/teksturę/bałagan; slot merging; OOD do 0,60 przy K=20 kosztem wyniku w rozkładzie — [Chapin i in. 2026](https://arxiv.org/abs/2601.21416) [PEŁNY].
+- Punkty kluczowe zamiast pozy 6-DoF przy zmienności kształtu w kategorii — [Manuelli i in. 2019](https://arxiv.org/abs/1903.06684) [ABSTRAKT].
+- Sterowanie bez modelu kinematyki z pola jakobianów w obrazie, 2–3 h losowych komend, tanie ramię z luzem — [Li i in. 2024](https://arxiv.org/abs/2407.08722) [PEŁNY].
+- Egocentryczne okno w świecie siatkowym poprawia uogólnianie (p<0,05) — [Hill i in. 2020](https://arxiv.org/abs/1910.00571) [PEŁNY].
+
+### Inferences
+- „Wewnątrz sieci wszystko jest liczbami; zmienia się, co znaczą” — literatura to potwierdza dosłownie: Equivariant Diffusion Policy ma reprezentację grupy zarówno dla akcji absolutnych, jak i względnych (P3). Kluczowe nie jest „względne vs XY”, tylko **czy przekształcenie zadania (przesunięcie, obrót, skala) działa na liczby w sposób, który sieć zna z konstrukcji** — wtedy przeniesienie jest bez prób; inaczej trzeba je wyuczyć z różnorodnych danych.
+- Dwa mechanizmy zysku są różne i warto je rozdzielać w tezach: (i) **niezmienniczość wejścia** (eye-in-hand, egocentryczne okno, brak bezwzględnego stanu) — usuwa skrót „zapamiętaj trajektorię”; (ii) **ekwiwariancja wyjścia** (akcja obraca/skaluje się z wejściem) — daje poprawną akcję w nowej pozie.
+
+### Gaps
+- Brak tabel z wynikami EquiBot przy różnych skalach (liczby z tabel nie wyciągnięte).
+- Prawie wszystkie wyniki to manipulacja z kamerami 3D lub symulacja MimicGen; brak dowodów dla serw hobbystycznych z luzem poza NJF.
+
+## 7. Motor equivalence (krótko; tylko jako dowód o zapisie przestrzeni)
+
+### Takeaway
+Wyuczony kształt ruchu przenosi się między efektorami i rozmiarami z małymi, przewidywalnymi zmianami — program jest przechowywany „ponad” mięśniami (wtórne obszary przedruchowe, kora ciemieniowa), czyli w zapisie przestrzennym/względnym względem samego kształtu, nie w poleceniach dla konkretnych stawów.
+
+### Cited Findings
+- Podpis palcem ręki i dużym palcem stopy aktywuje wspólne wtórne obszary ręki (PMd/PMv) dostępne dla stopy — [Rijntjes i in. 1999](https://doi.org/10.1523/JNEUROSCI.19-18-08043.1999) [ABSTRAKT].
+- Pismo ~10× większe ramieniem, zębami, stopą — podobny kształt; zmiany zmienności i czasu małe i przewidywalne (Merton 1972, Raibert 1977, Wright 1990/1993); pisanie stopą daje większy produkt — wynik wyszukiwarki [SNIPPET], źródła pierwotne nieczytane.
+- DMP: niezmienniczość przesunięcia, skali przestrzennej i czasu wbudowana w równania; słabość przy zmianie kierunku start→cel — [Ijspeert i in. 2013](https://doi.org/10.1162/NECO_a_00393) [SNIPPET]; [Luo i in. 2020](https://arxiv.org/abs/2012.03898) [ABSTRAKT].
+
+### Inferences
+- U ludzi przeniesienie na rozmiar i efektor jest „prawie za darmo”, ale nie idealne — to kalibruje oczekiwania wobec T30: przewidywać **małą, mierzalną** stratę, nie zero.
+
+### Gaps
+- Brak ilościowych danych pierwotnych (Wright, Raibert) w tej rundzie.
+
+## 8. Kompromis precyzji: kiedy kody względne/populacyjne przegrywają z bezwzględnymi (pytanie 6)
+
+### Takeaway
+Kody względne przegrywają, gdy: (1) zadanie zależy od **bezwzględnego kontekstu** (granice, grawitacja, zasięg, pozycja bazy) — wtedy symetria jest „niepoprawna”; (2) błąd się **kumuluje** (delta step-wise, całkowanie bez kotwic); (3) potrzebna jest **globalna spójność** mapy (pętle, objazdy); (4) obserwacja względna jest niepełna (eye-in-hand traci cel z widoku). Kody populacyjne same w sobie **nie muszą** tracić precyzji (kod siatkowy ma bardzo wysoką dokładność), ale lokalne pola (jak komórki miejsca/RBF) nie ekstrapolują poza obszar pokryty.
+
+### Cited Findings
+- Delta step-wise ma tę samą gwarancję co relative trajectory, a jest gorsza od absolutnej o 2,9 pp; usunięcie propriocepcji (silniejsza niezmienniczość) obniża wynik — [Wang i in. 2025](https://arxiv.org/abs/2505.13431) [PEŁNY].
+- Kompromis stabilność sterowania (przeguby/absolutne) vs uogólnianie (przestrzeń zadania/delta) — [Demystifying 2026](https://arxiv.org/abs/2602.23408) [PEŁNY].
+- Niepoprawna symetria szkodzi — [Wang i in. 2023](https://arxiv.org/abs/2211.09231) [PEŁNY].
+- Transporter wrażliwy na kalibrację kamera–robot — [Zeng i in. 2020](https://arxiv.org/abs/2010.14406) [PEŁNY]; Instant Policy: za mała precyzja dla ciasnych tolerancji — S15 w `kilka_prob_i_przenoszenie.md`.
+- NJF: błędy głębi 1,1–6,5 mm, największy błąd przepływu (6,8 px) dla taniego ramienia z luzem — [Li i in. 2024](https://arxiv.org/abs/2407.08722) [PEŁNY].
+- Dryf całkowania ścieżki bez kotwic — [Hardcastle i in. 2015](https://doi.org/10.1016/j.neuron.2015.03.039) [ABSTRAKT]; mapa „dobra lokalnie” bywa niespójna globalnie — [Vafa i in. 2024](https://arxiv.org/abs/2406.03689) [SNIPPET].
+- Kod siatkowy: precyzja wyższa niż typowe kody populacyjne — [Sreenivasan & Fiete 2011](https://doi.org/10.1038/nn.2901) [ABSTRAKT].
+- Slot merging pod bałaganem, kompromis K (OOD vs w rozkładzie) — [Chapin i in. 2026](https://arxiv.org/abs/2601.21416) [PEŁNY].
+
+### Inferences
+- Rozsądna wersja T30 przewiduje **krzywą**: im bardziej zadanie zależy od bezwzględnego kontekstu, tym mniejszy zysk kodu względnego, aż do straty; najlepszy jest kod mieszany (jak gain fields) lub względny z rzadką kotwicą.
+
+### Gaps
+- Brak wyników mm-precyzji dla polityk ekwiwariantnych na tanim sprzęcie; brak bezpośredniego porównania precyzji RBF/place-code vs skalarnego XY w sterowaniu (znane mi wyniki o Fourier features/RBF — **[PAMIĘĆ — NIEZWERYFIKOWANE]**).
+
+---
+
+## Tabela: sposób zapisu przestrzeni → gdzie → co daje → czego kosztuje → znaczenie dla T30
+
+| Sposób zapisu przestrzeni | Gdzie (mózg / ML / robotyka) | Co daje (liczby) | Czego kosztuje | Znaczenie dla T30 |
+|---|---|---|---|---|
+| Bezwzględne XY / bezwzględny stan (propriocepcja) | ML i robotyka klasyczna | Precyzja i globalna spójność; stabilność sterowania (P10) | Skrót „zapamiętaj trajektorię”: przeniesienie na nowe położenie 0% (pion), 6% (poziom) (P11); MLP na prawdziwych pozach przegrywa z Transporterem (P5) | Warunek kontrolny; P11 sugeruje, że *dodanie* XY do wejścia może zniszczyć przenoszenie |
+| Egocentryczny (względem ciała/czujnika) | RSC: EBC 17,3% neuronów (N3); kamera na ręce (P9); okno egocentryczne (P7) | +5,9/+7,4 pp, −11,1 pp po powrocie do absolutnej (P9); uogólnianie p<0,05 (P7); 0→85%, 6→64% (P11) | Wolniejsza nauka zadania treningowego (P7); niepełna obserwacja (P9); utrata kontekstu bezwzględnego | Rdzeń T30, dobrze poparty liczbami |
+| Względem celu / akcje względne (relative, delta) | DMP (P23); polityki dyfuzyjne (P9, P10) | Delta > absolutne w >13 000 przebiegach (P10); niezmienniczość skali/przesunięcia w DMP | Kumulacja błędu: delta step-wise −2,9 pp vs absolutne (P9); DMP źle znosi obrót kierunku start→cel | Popiera T30 pod warunkiem „kotwicy” co fragment |
+| Populacja lokalnych pól (komórki miejsca, RBF, klony) | Hipokamp; CSCG (P19); TEM (N13) | Nowy pokój nauczony po 1 wizycie na miejsce; skróty przez nieodwiedzone miejsca (P19); remapowanie | Brak ekstrapolacji poza pokryty obszar (niezweryfikowane); liczba jednostek rośnie z obszarem | Część „populacja komórek miejsca” T30 — daje szybkie wiązanie, nie przeniesienie na nowe położenia poza pokryciem |
+| Kod siatkowy (wielomodułowy, okresowy) | MEC (N1); Banino (N6); SSL (P13) | Przyczynowo potrzebny do całkowania ścieżki (N10); skróty (N6); precyzja „innej klasy” (N5) | Powstawanie w sieciach sporne (>11 000 sieci, P1); dryf bez kotwic (N15) | Kryterium: zachowanie metryki i grupy ruchów (P14), nie wygląd komórek |
+| Wektor do rzeczy: kierunek głowy, granica, obiekt | N7 (26% HD), N8 (<10% border), N2 (OVC) | Przenoszenie na nowe rozmiary/kształty pokoju i nowe obiekty bez nauki (N8, N2) | Zakotwiczone w punktach orientacyjnych; pola miejsca rozciągają się z otoczeniem (niezweryfikowane) | Najbliższy biologiczny odpowiednik relacji „bliżej / na lewo od” |
+| Kod mieszany / gain fields / funkcje bazowe | 7a, kora przedruchowa (N9) | Wiele układów odniesienia naraz, odczyt liniowy (N9) | Liczba jednostek rośnie z liczbą łączonych zmiennych (niezweryfikowane) | Alternatywa dla „względne *zamiast* XY”: „względne *i* XY w populacji” |
+| Wektor populacyjny kierunku | M1 (N4) | Precyzyjny kierunek z szeroko strojonych jednostek | To odczyt, nie dowód mechanizmu | Przykład „liczby znaczą kierunek, nie oś” |
+| Sieci ekwiwariantne (SE(2), SE(3), SIM(3)) | P2, P3, P4, P16; NDF (S17) | ~600 prób / 1,5 h (P4); +21,9 pp przy 100 demo, 20–60 demo (P3); ~5 min demo, w tym skala (P2); 5–10 demo >85% (S17) | Tylko zaprojektowane symetrie; niepoprawna symetria szkodzi (P16); fizyka nie skaluje się | Najmocniejszy dowód „przeniesienie bez prób” — ale symetria jest dana, nie wyuczona |
+| Przestrzeń obrazu / visual servoing / jakobian w obrazie | Transporter (P5); NJF (P17) | 1 demo na części zadań; „rzędy wielkości” mniej danych (P5); sterowanie po 2–3 h losowych komend (P17) | Wrażliwość na kalibrację (P5); błędy 1–7 mm, 12 kamer do treningu (P17) | Popiera tezę „działaj na błędach w obrazie, nie we współrzędnych świata” |
+| Sloty obiektowe | P8 | Odporność na światło/teksturę/bałagan; OOD do 0,60 przy K=20 | Slot merging; spadek w rozkładzie przy dużym K | Dotyczy wyglądu, nie geometrii — nie dowodzi T30 |
+| Punkty kluczowe / grafy relacyjne | kPAM (P18); Instant Policy (S15) | 1–2 demo bez douczania (S15) | Wymaga segmentacji/detektora punktów; mała precyzja dla ciasnych tolerancji (S15) | Relacje „część obiektu ↔ chwytak” jako zapis względny |
+| Struktura relacyjna (mapa poznawcza: TEM, CSCG, siatki pojęciowe) | N11–N14, P19, P6 | Zero-shot dla nieprzebytych krawędzi (N13); ludzie 0,54 vs 0,50 (N14) | Modele na dyskretnych zabawkowych grafach; u ludzi efekt mały | Rozszerza T30 na przestrzenie abstrakcyjne (T30b) |
+| Mapa z samego przewidywania (predictive coding, sensomotoryka) | P15, P20; kontra P21, P22 | Metryka i topologia bez nadzoru (P15); lokalizacja z obrazu (P20) | Warunki eksploracji (P15); „dobre przewidywanie ≠ spójna mapa” (P21: 67% po zamknięciu 1% ulic) | Kluczowe dla T27 i T30b |
+
+---
+
+## Słowa kluczowe i nazwy zjawisk
+
+place cells, grid cells (moduły, odstęp, faza), head-direction cells, border cells, boundary vector cells (BVC), object-vector cells (OVC), egocentric boundary cells (EBC), allocentric vs egocentric reference frame, peripersonal space, arm-centred receptive fields, gain fields, basis functions (sensorimotor transformations), population vector, population code, path integration, landmark-based error correction, coherent drift, phase transition (landmark vs self-motion), remapping (global/rate), theta sequences / forward sweeps, vicarious trial and error, replay, preplay, trajectory events, cognitive map (Tolman), structural abstraction / structural generalisation, schema, Tolman-Eichenbaum Machine (TEM, TEM-t), recurrent position encoding, clone-structured cognitive graph (CSCG), splitter cells, transitive inference, hexagonal (grid-like) fMRI signal, conceptual space, conformal isometry, Lie group representation, torus topology, Difference-of-Softmaxes (DoS) / Difference-of-Gaussians (DoG) targets, "No Free Lunch from Deep Learning in Neuroscience", self-supervised grid cells, sensorimotor contingencies, sensorimotor prediction, visual predictive coding, equivariance / invariance (SE(2), SE(3), SIM(3), C_n), extrinsic vs incorrect symmetry, latent symmetry, frame averaging, eye-in-hand, relative trajectory, delta (step-wise vs chunk-wise) actions, absolute vs delta action space, joint-space vs task-space, state-free policy, proprioception shortcut, spatial action maps / Transporter Networks, visual servoing, visuomotor Jacobian field (NJF), keypoint affordances (kPAM), Neural Descriptor Fields, object-centric / slot representations, slot merging, Dynamical Movement Primitives (translation/scale invariance), motor equivalence, effector independence, Myhill–Nerode world-model metrics.
+
+## Wyniki negatywne i spory
+
+1. **Siatki z całkowania ścieżki nie powstają „same”**: >11 000 sieci całkuje ścieżkę, mało która ma siatki bez celu DoS; DoS nie poprawia całkowania; okres siatki ustawia badacz — [P1](https://arxiv.org/abs/2312.03954). Spór z Sorscher i in. („unified theory”) nierozstrzygnięty w źródłach z tej rundy.
+2. **Izometria konforemna** — wystarczająca do heksagonów wg Xu i in. ([P14](https://arxiv.org/abs/2210.02684)), niewystarczająca wg „Principle of Isomorphism” 2025 ([snippet](https://arxiv.org/abs/2510.02853)).
+3. **Teoretyczna niezmienniczość ≠ zysk**: delta step-wise ma gwarancję SE(3) jak relative trajectory, a wypada gorzej od absolutnej (−2,9 pp) — [P9](https://arxiv.org/abs/2505.13431).
+4. **Usunięcie bezwzględnego kontekstu bywa szkodliwe**: silniejsza niezmienniczość (bez propriocepcji) obniża wynik w P9; niepoprawna symetria szkodzi ([P16](https://arxiv.org/abs/2211.09231)).
+5. **Dobre przewidywanie następnego kroku nie daje spójnej mapy** — prawie 100% poprawnych skrętów, niespójny Manhattan, spadek do 67% po zamknięciu 1% ulic ([P21](https://arxiv.org/abs/2406.03689), snippet); LLM halucynują przejścia w zadaniach mapy ([P22](https://arxiv.org/abs/2309.15129), snippet).
+6. **Przenoszenie struktury u ludzi jest małe**: 0,54 vs 0,50 ([N14](https://europepmc.org/article/PMC/PMC7508979)).
+7. **Egocentryczny zapis spowalnia naukę zadania treningowego**, choć poprawia test ([P7](https://arxiv.org/abs/1910.00571)).
+8. **Sloty obiektowe**: slot merging w bałaganie; kompromis K między OOD a wynikiem w rozkładzie ([P8](https://arxiv.org/abs/2601.21416)).
+9. **Całkowanie ścieżki dryfuje** u zwierząt i ludzi; bez kotwic mapa się rozjeżdża ([N15](https://doi.org/10.1016/j.neuron.2015.03.039), N18).
+10. **Preplay** jest metodologicznie sporny (z pamięci, niezweryfikowane w tej rundzie).
+
+## Niespójności i sprzeczności
+
+- **Między pracami o akcjach względnych:** P10 („delta konsekwentnie lepsze od absolutnych”) vs P9 („delta gorsze od absolutnych o 2,9 pp”). Pogodzenie: P10 rozróżnia delta *chunk-wise* (lepsze) i *step-wise* (znacząco gorsze), a P9 „relative trajectory” ≈ chunk-wise. Słowo „delta” znaczy w tych pracach różne rzeczy — teza musi nazwać wariant.
+- **Propriocepcja:** P9 — usunięcie propriocepcji (ostrzejsza niezmienniczość) **obniża** wynik; P11 — usunięcie stanu **podnosi** przeniesienie 0→85%. Różnica w ocenie: P9 mierzy głównie w rozkładzie MimicGen, P11 — przeniesienie na nowe położenia; oraz P11 wymaga dwóch szerokokątnych kamer na nadgarstku („pełna obserwacja”). Wniosek: bezwzględny stan pomaga w rozkładzie i szkodzi poza nim — klasyczny kompromis skrótu.
+- **Emergencja vs krytyka:** Cueva & Wei, Banino („siatki powstają naturalnie z całkowania”) vs P1 (tylko przy wybranych celach/regularyzacji) vs P13 (ta sama grupa co P1: powstają z samonadzoru — ale ze stratami zaprojektowanymi normatywnie) vs TEM (powstają z przewidywania wielu środowisk). Wspólny mianownik: **kod zależy od celu i ograniczeń, nie od samego zadania ruchowego**.
+- **„Pożytek w dół”**: Banino — siatki dają lepszą nawigację i skróty; P1 — cel dający siatki nie poprawia samego całkowania. Nie ma w źródłach testu: dwa integratory o równej dokładności, jeden z siatkami, drugi bez → przeniesienie.
+- **„Cognitive map” w neuronauce vs ML:** w neuronauce (Tolman; Behrens N12; TEM N13) = **struktura relacji** pozwalająca na wnioskowanie o nieprzebytych drogach i skróty, z oddzieleniem struktury od bodźców; w ML/LLM (P21, P22) = dowolny wewnętrzny model świata oceniany po przewidywaniach lub po przechodzeniu grafu opisanego tekstem; w robotyce — często po prostu mapa metryczna (SLAM, por. P20). Te same słowa, różne kryteria: model może „mieć mapę” w sensie ML (dobre przewidywanie) i nie mieć jej w sensie Tolmana (P21).
+- **„Bez współrzędnych” vs kod siatkowy:** T30 kontrastuje „przestrzennie” z „XY”, ale najbardziej znany kod przestrzenny mózgu (siatki) jest **metryczny i działa jak układ współrzędnych** (okresowy, wielomodułowy, z całkowaniem wektorów). Różnica jest w formie (rozproszona, okresowa, z korekcją błędów), nie w braku metryki.
+- **Ego vs allo:** P7, P9, P11 pokazują zysk z zapisu egocentrycznego, a mapa hipokampa (dająca skróty, N17, N13) jest allocentryczna; EBC (N3) i gain fields (N9) to pomosty. T30 łączy „względem ciała” i „populację komórek miejsca” w jedną tezę — w biologii to dwa różne układy, które się uzupełniają.
+- **Skala:** komórki granic utrzymują strojenie w pokojach innej wielkości (N8), DMP i EquiBot skalują ruch z konstrukcji, a u ludzi pisanie stopą daje większy produkt (N19, snippet) i fizyka manipulacji się nie skaluje (P2) — „przeniesienie na rozmiar” jest geometrycznie łatwe, dynamicznie nie.
+- **Wielkość efektu przenoszenia struktury:** modele (TEM, CSCG) — zero-shot/1 wizyta na miejsce; ludzie (N14) — +4 pp. Możliwa przyczyna: w modelach struktura testowa jest identyczna z treningową.
+
+## Luki i kandydaci na tezy
+
+Każda teza: uzasadnienie → dokładne zapytania użyte w tej rundzie → jednozdaniowy tani test (NIE uruchamiany). Środowiska testowe zgodnie z korektą właściciela: małe symulowane światy (siatka 2D, nawigacja ciągła), proste sięganie/przesuwanie w symulacji 2D, abstrakcyjne zadania relacyjne; ramię SO-101 najwyżej jako opcja.
+
+**T30 (doprecyzowana).** *Przy tej samej liczbie danych polityka, której wejście i wyjście są zapisane względem agenta i celu (wektor agent→cel, akcja względna fragmentami), przenosi się bez dodatkowych prób na przesunięcia, obroty i skalowanie zadania, a polityka na bezwzględnym XY nie; dodanie bezwzględnego XY do wejścia względnego obniża przeniesienie (skrót).*
+- Uzasadnienie: P9 (+5,9/+7,4 pp, −11,1 pp), P10 (>13 000 przebiegów), P11 (0→85%, 6→64% i efekt skrótu), P7 (p<0,05), P5, P2–P4; ograniczenia P9 (delta step-wise), P16 (niepoprawna symetria).
+- Zapytania: WebSearch „absolute vs relative action representation imitation learning generalization unseen positions ablation”; „"A Practical Guide for Incorporating Symmetry in Diffusion Policy" relative trajectory eye-in-hand”; „EquiBot SIM(3)-equivariant diffusion policy scale generalization”; arXiv HTML 2505.13431, 2602.23408, 2509.18644, 2407.01479, 2407.01812; arXiv PDF 1910.00571, 2010.14406, 2202.09468.
+- Test: w symulacji 2D (punkt lub ramię 2-członowe sięga/pcha klocek do celu) wytrenuj z 50 epizodów w jednej ćwiartce trzy wersje (XY, względna, względna+XY) i zmierz sukces bez douczania w pozostałych ćwiartkach, po obrocie o 90° i skali 2× — teza upada, jeśli wersja względna nie ma przewagi ≥20 pp nad XY albo jeśli względna+XY nie jest gorsza od względnej.
+
+**T30b (prośba właściciela: „myśleć o przestrzeni — gdzie jestem, w tym miejscu”).** *Uczeń, który musi przewidywać „gdzie będę (co zobaczę), jeśli zrobię X”, i ma oddzielony moduł struktury (jak akcje zmieniają położenie) od modułu wyglądu/pamięci, uczy się nowego środowiska o tej samej strukturze po ~1 wizycie na miejsce (a nie na połączenie), wnioskuje poprawnie o nieprzebytych połączeniach i planuje skróty bez prób — tak samo w świecie nawigacyjnym i w abstrakcyjnej przestrzeni relacyjnej.*
+- Uzasadnienie: TEM („performance tracks nodes visited, not edges”, zero-shot przy pierwszym powrocie nową krawędzią, wnioskowanie przechodnie) — N13; CSCG (schemat przyspiesza naukę, nauczony gdy każde miejsce odwiedzone raz, skróty przez nieodwiedzone miejsca) — P19; ludzie +4 pp — N14; ostrzeżenie: dobre przewidywanie ≠ spójna mapa — P21, P22; samolokalizacja wymaga kotwic — N15, N16; sekwencje do celu dla nowych par start–cel — N17.
+- Zapytania: Europe PMC TITLE „The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory”, „Clone-structured graph representations enable flexible learning…”, „Transferring structural knowledge across cognitive maps in humans and models”, „Environmental boundaries as an error correction mechanism for grid cells”, „Hippocampal place-cell sequences depict future paths to remembered goals”, „Automated construction of cognitive maps with visual predictive coding”; WebSearch „Vafa evaluating world model implicit generative model Manhattan map incoherent; CogEval cognitive maps LLM planning”, „Pfeiffer Foster 2013 place-cell sequences future paths goal percentage…”.
+- Test (min. dwa rodzaje środowisk): (a) siatka 2D 5×5–9×9 z losowymi teksturami pól (nowe tekstury w każdym środowisku, ta sama topologia) i (b) abstrakcyjna przestrzeń relacyjna (np. hierarchia/linia porządku 7 elementów z akcjami „wyżej/niżej” albo 2D przestrzeń cech z akcjami zmieniającymi jedną cechę), opcjonalnie (c) przestrzeń stawów symulowanego ramienia 2-DoF z dyskretnymi krokami — porównaj ucznia z oddzieloną strukturą (TEM/CSCG-podobny) z LSTM bez rozdziału przy tej samej liczbie kroków: teza upada, jeśli po odwiedzeniu wszystkich miejsc nowego środowiska trafność przewidywania na **nieprzebytych** połączeniach nie jest wyraźnie powyżej przypadku albo liczba kroków do 90% trafności nie spada co najmniej 2× względem nauki od zera w obu środowiskach (a) i (b).
+
+**T30c (samolokalizacja z kotwicą).** *Wyuczony integrator ruchów własnych dryfuje proporcjonalnie do czasu/drogi od ostatniej kotwicy, a rzadkie obserwacje kotwic (granica, punkt orientacyjny) wystarczają, by zapis względny dorównał bezwzględnemu w precyzji; bez kotwic zapis względny przegrywa na długich epizodach.*
+- Uzasadnienie: N15 (dryf, korekta kierunkowa), N16 (przejście fazowe), N18 (błąd rośnie z drogą), P9 (step-wise delta), P10 (chunk-wise).
+- Zapytania: WebSearch „path integration error accumulates distance desert ant Cataglyphis homing error percent human triangle completion”; Europe PMC TITLE „Principles governing the integration of landmark and self-motion cues…”.
+- Test: w ciągłej arenie 2D RNN dostaje prędkości i co N kroków (N ∈ {∞, 50, 10}) obserwację granicy; zmierz błąd pozycji vs czas od kotwicy — teza upada, jeśli błąd nie rośnie z czasem od kotwicy albo jeśli kotwica co 50 kroków nie obniża błędu końcowego o ≥50%.
+
+**T30d (kod metryczny, nie „wygląd siatki”, przewiduje przeniesienie).** *Spośród sieci o równej dokładności całkowania ścieżki przeniesienie na większą arenę bez douczania lepiej przewiduje miara izometrii konforemnej kodu (lokalne odległości w przestrzeni neuronów ∝ odległościom fizycznym) niż wskaźnik „gridness”.*
+- Uzasadnienie: P1 (siatki ≠ lepsze całkowanie), P14 (izometria konforemna), N6 (pożytek w dół), N5 (precyzja kodu okresowego).
+- Zapytania: WebSearch „grid cells emerge deep learning path integration critique 2024 2025 conformal isometry”, „Schaeffer self-supervised learning representations for space multi-modular grid cells NeurIPS 2023”; arXiv HTML 2312.03954.
+- Test: wytrenuj ~30 małych RNN-integratorów z różnymi regularyzacjami w arenie 1×1, zmierz gridness, izometrię konforemną i błąd w arenie 2×2 — teza upada, jeśli korelacja błędu z izometrią nie jest wyraźnie silniejsza niż z gridness.
+
+**T30e (kod mieszany > czysto względny, gdy zadanie zależy od kontekstu bezwzględnego).** *Gdy część zadania zależy od bezwzględnego miejsca (np. „nie wyjeżdżaj poza strefę”, „wróć do bazy”), populacja łącząca względne i bezwzględne (gain-field/funkcje bazowe) bije zarówno czysto względny, jak i czysto bezwzględny zapis na przeniesieniu.*
+- Uzasadnienie: N9 (gain fields, funkcje bazowe), P9 (propriocepcja łamie symetrię, ale pomaga), P16 (niepoprawna symetria szkodzi), P10 (kompromis stabilność/uogólnianie).
+- Zapytania: Europe PMC TITLE „Computational approaches to sensorimotor transformations”, „A back-propagation programmed network that simulates response properties of a subset of posterior parietal neurons”, „Coding of visual space by premotor neurons”.
+- Test: w świecie 2D z celem ruchomym i stałą strefą zakazaną porównaj trzy kody wejścia przy przesunięciu celu do nowej części areny — teza upada, jeśli kod mieszany nie jest najlepszy w ≥2 z 3 przekształceń.
+
+**T27-warunek (czy uczący się system sam wytworzy zapis przestrzenny).** *Reprezentacja oddająca metrykę przestrzeni powstaje z samego przewidywania sensomotorycznego tylko wtedy, gdy eksploracja zawiera ruchy otoczenia względem czujnika (warunek II Laflaquière & Ortiz); w statycznym świecie powstaje tylko topologia — i tylko metryczna wersja daje przeniesienie na nowe położenia.*
+- Uzasadnienie: P15, P20, N13; kontra P1 (kod zależy od celu).
+- Zapytania: arXiv PDF 1906.01401; Europe PMC TITLE „Automated construction of cognitive maps with visual predictive coding”.
+- Test: agent w siatce 2D uczony przewidywać obserwację po akcji, w wariantach „świat statyczny” vs „świat losowo przesuwany między epizodami”; zmierz korelację odległości w przestrzeni ukrytej z odległościami prawdziwymi i sukces dojścia do celu w nowych położeniach — teza upada, jeśli oba warianty dają podobną korelację metryczną (różnica <0,1) lub podobne przeniesienie.
+
+**T30f („podróż w myślach” po mapie zamiast prób).** *Agent, który planuje przez symulację w wyuczonej mapie przejść, osiąga nowe pary start–cel i skróty bez dodatkowych epizodów, a agent bez mapy (model-free) wymaga nowych prób; przewaga znika, gdy mapa jest lokalnie dobra, ale globalnie niespójna.*
+- Uzasadnienie: N17 (sekwencje do celu dla nowych par), P19 (skróty przez nieodwiedzone miejsca), N6 (skróty), P21 (niespójne mapy). (Replay/planowanie ogólnie — inny wątek; tu tylko mapa przestrzenna.)
+- Zapytania: Europe PMC TITLE „Neural ensembles in CA3 transiently encode paths forward of the animal at a decision point”, „Preplay of future place cell sequences by hippocampal cellular assemblies”, „Hippocampal place-cell sequences depict future paths to remembered goals”.
+- Test: w siatce 2D z przeszkodami porównaj planowanie BFS w wyuczonym modelu przejść z polityką Q-learning na 20 nowych parach start–cel po zamknięciu jednego przejścia — teza upada, jeśli agent z mapą nie osiąga ≥80% sukcesu bez prób, gdy model-free < 30%.
+
+**Luki ogólne (bez tez):**
+- Brak w tej rundzie liczb z: EquiBot (tabele skali), TEM i CSCG (ryciny), Pfeiffer & Foster (odsetki zdarzeń), Hardcastle (dryf), Høydal (odsetek OVC), Constantinescu (wielkość efektu).
+- Nie znalazłem pracy porównującej bezpośrednio kod populacyjny typu place-cell/RBF z wejściem skalarnym XY pod kątem przeniesienia na nowe położenia w RL — to najtańsza i najbardziej bezpośrednia luka dla „populacji komórek miejsca” z T30 (zapytania: brak trafień w ramach przeszukanych tematów; nie szukałem osobno „Fourier features RL extrapolation” — do następnej rundy).
+- Brak niezależnej replikacji wyników slotów obiektowych (P8) i State-free Policy (P11).
+- Odpowiedź Sorschera i in. na NFL — nieczytana.
