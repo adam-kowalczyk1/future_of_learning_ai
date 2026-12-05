@@ -6,7 +6,7 @@ Notatka robocza dla wątku „jakieś myślenie” (prośba właściciela). Budu
 
 **Dostęp:** arXiv PDF/HTML (→ `pdftotext` / filtr słów kluczowych) i Europe PMC REST działały; pełne teksty manuskryptów autorskich w Europe PMC zwracały błąd 500 (np. Pfeiffer & Foster 2013); pmc.ncbi i bioRxiv nieużywane.
 
-**Uwaga bibliograficzna:** DOI, PMID i PMCID pochodzą z Europe PMC lub arXiv (zweryfikowane). Tom i strony czasopism zweryfikowałem tylko dla Mattar & Daw 2018 (21(11):1609–1617) i Momennejad i in. 2018 (eLife 7:e32548); **pozostałe tomy/strony podane z pamięci — [P], niezweryfikowane**.
+**Uwaga bibliograficzna:** DOI, PMID i PMCID pochodzą z Europe PMC lub arXiv (zweryfikowane). Tom i strony czasopism zweryfikowałem tylko dla Mattar & Daw 2018 (21(11):1609–1617) Momennejad i in. 2018 (eLife 7:e32548) i van Opheusden i in. 2023 (Nature 618(7967):1000–1005); **pozostałe tomy/strony podane z pamięci — [P], niezweryfikowane**.
 
 ---
 
