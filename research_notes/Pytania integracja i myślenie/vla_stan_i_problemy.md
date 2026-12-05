@@ -4,6 +4,20 @@ Notatki badawcze (wątek C1). Tylko literatura, bez eksperymentów. Uzupełniaj�
 
 Oznaczenia głębokości czytania: **[PEŁNY]** = pełny tekst HTML z arXiv przefiltrowany po słowach kluczowych (czytane abstrakt + akapity z wynikami/ograniczeniami, nie każda strona); **[SEKCJE]** = wybrane sekcje pełnego tekstu; **[ABS]** = tylko abstrakt; **[SNIPPET]** = tylko fragment z wyszukiwarki; **[KARTA]** = karta modelu na huggingface.co; **[BLOG-FIRMY]** = twierdzenie wyłącznie z bloga/strony firmy (bez recenzji). Liczby oznaczone **(niezweryfikowane, z pamięci)** pochodzą z mojej wiedzy treningowej i nie zostały sprawdzone w tej sesji.
 
+Bilans czytania: 42 pozycje w dzienniku (ok. 55 prac łącznie z tropami): 11 przefiltrowanych pełnych tekstów (π0.7, Gemini Robotics 1.5, Rethinking VLA Scaling, LIBERO-CF, „What Are We Actually Benchmarking", Xiaomi-Robotics-1, ScaleVLA, Sim-and-Real Correlation Recipe, OpenVLA-OFT, Cosmos Policy, REALM), 1 karta modelu, ~22 abstrakty, reszta snippety.
+
+### Streszczenie w 10 punktach
+1. Szkielet 2026: VLM 2–5B + action expert 0,1–0,9B (flow/dyfuzja, chunk 16–50) + tokeny FAST jako sygnał dla backbone'u (KI). Nowości: kontekst nie-językowy (π0.7), RL z doświadczenia (π*0.6), polityki z modeli wideo (Cosmos Policy, LingBot-VA), backbone 552B (ScaleVLA), 100 tys. h UMI (Xiaomi-Robotics-1).
+2. Najmocniejsze modele (π0.7, Gemini Robotics 1.5, Helix 02, GR00T 2) nie mają niezależnych ewaluacji; π0.7 sam raportuje 60–80% na zadaniach niewidzianych i nie umie ustalić, co jest „niewidziane".
+3. Brak czystego prawa potęgowego sukcesu VLA w danych/ciałach/zadaniach; „skalowanie" bywa raportowane w walidacyjnym MSE.
+4. Naiwne łączenie danych wielu robotów daje ujemny transfer (73,8% → 72,1%); działa transfer kuratorowany i warunkowany (MT, metadane, EEF-Relative, soft prompts) — ale nawet tu są sprzeczności (EE vs stawy).
+5. LIBERO jest rozwiązywalny skrótem: sonda 90M bez języka ma 92–100%; tylko ~20% deklaracji SOTA na LIBERO/SimplerEnv jest statystycznie dowiedzionych.
+6. Korelacja sim–real: deklarowana silna przez autorów symulatorów; niezależnie SIMPLER średnio ρ=0,40, oś językowa ρ=0,20.
+7. VLA ignorują język, gdy scena podpowiada wyuczone zadanie: OpenVLA-OFT 4,7% grounding, π0.5 30,8%; cel dyfuzyjny π0 szkodzi rozumieniu języka (REALM).
+8. Długi horyzont: π0.5 28%, OpenVLA-OFT 2% na 21 zadaniach łańcuchowych; łatka adwersarialna w kadrze obniża sukces nawet o 100% (symulacja), a sufiks w instrukcji przejmuje trajektorię.
+9. Dostrojenie: LoRA działa tylko z wysoką rangą i trenowanym enkoderem wizji; destylacja do 158M–0,8B wykazana tylko na nasyconym LIBERO.
+10. Tezy K1–K10 na końcu: skrót wizualny jako własność danych, cel akcji a język, znak transferu między ciałami, MSE vs sukces, kaskada długiego horyzontu, destylat pod perturbacjami, ranga LoRA, sim–sim, opóźnienie vs czas zadania, metadane jakości w małej skali.
+
 ---
 
 ## Źródła zebrane w tej sesji (dziennik roboczy; uzupełniany na bieżąco)
@@ -137,6 +151,12 @@ Oznaczenia głębokości czytania: **[PEŁNY]** = pełny tekst HTML z arXiv prze
 40. **„Neural Scaling Laws in Robotics"** (Sartor, Thompson), arXiv:2405.14005 v2 — **[SNIPPET]** (projekt ma abstrakt v1): wersja z 198 pracami; „coefficients vary with task complexity, with familiar tasks scaling more differently from unseen tasks".
 
 41. **Dodatkowe tropy z wyszukiwarki [SNIPPET]** (do tez): „Knowledge Insulating VLA Models" (arXiv:2505.23705): dołączenie ciągłego eksperta flow/dyfuzji do VLM „significantly harms both training speed and knowledge transfer" — stąd przepis KI w π0.5/π0.7. VLAFlow (arXiv:2603.26320): kontrolowane porównanie paradygmatów treningu VLA w jednym frameworku flow matching na ~5000 h danych. „Embedding Morphology into Transformers for Cross-Robot Policy Learning" (ICLR 2026, arXiv:2603.00182): tokeny kinematyczne poprawiają uczenie między robotami. arXiv:2602.18025: „inter-robot gradient conflicts … induces negative transfer" przy łączeniu danych (offline RL). **preprints.org 202607.1034 (wynik negatywny)**: transferu między różnymi robotami nie przewiduje podobieństwo morfologii, wyrównanie źródło–cel ani różnorodność pretreningu; warunkowanie cechami wejścia nie pomogło przy tych samych danych. DRIFT (arXiv:2608.03207): atak łatką adwersarialną „derailing denoising trajectories" VLA typu flow matching.
+
+42. **„REALM: A Real-to-Sim Validated Benchmark for Generalization in Robotic Manipulation"** (tytuł zweryfikowany z HTML), XII 2025, arXiv:2512.19562 — https://arxiv.org/abs/2512.19562 — **[PEŁNY]** (projekt miał tylko abstrakt).
+   - Symulacja zestrojona z prawdziwym stanowiskiem DROID (Franka), 7 umiejętności, 15 perturbacji (wizualne, semantyczne, behawioralne), tysiące obiektów; walidacja real-to-sim na **~800 parach rolloutów**, „strong Pearson correlation", p<0,001 dla wszystkich ustawień (wg autorów).
+   - Modele: π0, π0-FAST (otwarte checkpointy dostrojone na DROID) i GR00T (dostrojony przez autorów do przestrzeni akcji DROID). **π0-FAST ma najwyższy średni postęp zadań w ustawieniu domyślnym i przy wszystkich 15 perturbacjach**, najwyższy sukces binarny na 9 z 10 zadań; GR00T „substantially lower task progression", więc perturbacje są dla niego nieinformatywne; zadania trwają ~20 s (π), ~30 s (GR00T).
+   - Wnioski autorów: (ii) „noticeable drop in performance from purely semantic perturbations" mimo VLM; **„the diffusion training objective of π0 harms the language understanding capabilities"**; (iii) „noticeable sensitivity to camera view for all models despite the unusually high diversity of viewpoints in the DROID data"; (iv) uogólnianie behawioralne (obiekty i ich własności) najtrudniejsze; perturbacje wizualne: RMSD postępu ≥0,12.
+   - Ograniczenia wg autorów: modele o niskim wyniku czynią perturbacje nieinformatywnymi; jedno stanowisko (DROID). Moje: konfund dostrojenia GR00T przez autorów benchmarku.
 
 ---
 
@@ -324,3 +344,87 @@ Listy otwartych problemów (dane, uogólnianie OOD i między ciałami, ewaluacja
 - Nie przeczytałem pełnych tekstów obu position papers 2026 (tylko abstrakty).
 - Nie znalazłem przeglądu 2026, który systematycznie zestawia deklaracje firm z niezależnymi ewaluacjami.
 
+---
+
+## Słowa kluczowe i nazwy zjawisk
+
+- **action expert** — osobny, mniejszy transformer generujący chunk akcji (flow/dyfuzja) i patrzący na aktywacje VLM (π0, π0.5, π0.7 860M, SmolVLA ~100M, GR00T DiT).
+- **knowledge insulation (KI)** — backbone VLM uczony dyskretnymi tokenami (FAST), gradient z eksperta ciągłego zatrzymany (π0.5/π0.7; arXiv:2505.23705).
+- **FAST / FAST+** — tokenizacja akcji przez DCT (+BPE); uniwersalny tokenizer na 1M trajektorii.
+- **action chunking, RTC (real-time chunking), training-time RTC, async inference** — ukrywanie opóźnienia.
+- **Motion Transfer (MT)** — receptura GDM do uczenia z wielu ciał (GR 1.5); **Thinking VLA** — przeplatanie rozumowania językowego z akcjami.
+- **episode metadata / strategy metadata / subgoal images / coaching** — kontekst π0.7; **MEM** — pamięć wideo PI.
+- **RECAP / advantage-conditioned policies** — RL z doświadczenia i korekt (π*0.6).
+- **world-action model (WAM), video-action model** — polityki z modeli wideo (Cosmos Policy, LingBot-VA, GigaWorld-Policy, mimic-video).
+- **soft prompt / embodiment prompt** (X-VLA), **embodiment ID MLP** (GR00T), **unified action space / EEF-Relative / World-Delta** (RDT, Rethinking-scaling).
+- **negative transfer, dataset fragmentation, inter-robot gradient conflicts** — szkody z łączenia danych.
+- **counterfactual failures, vision shortcuts, linguistic blindness, language gap, intention-action gap, modality imbalance** — porażki językowe (LIBERO-CF, ICBench, LangGap, INT-ACT).
+- **grounding rate** — chwytak dotyka obiektu wskazanego w instrukcji (LIBERO-CF).
+- **shortcut solvability, creeping overfitting, distribution/sample overfitting, data-source dependence, provably significant SOTA claims** — diagnostyki benchmarków (arXiv:2606.04233).
+- **sim-and-real correlation, MMRV (Mean Maximum Rank Violation), rank consistency, progress score** — miary wiarygodności ewaluacji.
+- **Grouped Blind Ensemble Protocol** — podwójnie ślepa ewaluacja na robocie.
+- **narrative drift, identifiability gap** — position paper arXiv:2606.30686.
+- **cascading failures, long-horizon state drift, near-miss grasps, premature releases** — długi horyzont.
+- **adversarial patch, GCG suffix, trajectory redirection, DRIFT** — ataki; **ASIMOV-2.0, auto-red-teaming** — ewaluacja bezpieczeństwa GDM.
+- **UMI (Universal Manipulation Interface)** — ręczny chwytak do zbierania danych bez robota (Xiaomi-Robotics-1: >100 tys. h).
+- **„remixing" skills** — π0.7: generalizacja może być rekombinacją fragmentów danych; „seen vs unseen" nieustalalne.
+
+## Wyniki negatywne i spory
+
+1. **Naiwne łączenie danych z wielu robotów szkodzi**: 73,8% → 72,1% w ślepej ewaluacji po dodaniu danych innych robotów i symulacji; pretrening w układzie świata daje ujemny transfer (−0,9; −0,5 pp); dropout sensoryczny i curricula nie pomagają w skali (arXiv:2602.09722). Snippet: transferu nie przewiduje morfologia ani różnorodność pretreningu (preprints.org 202607.1034).
+2. **LIBERO nie mierzy VLA**: sonda 90M bez języka ≈ SOTA; OpenVLA (7B) poniżej sondy na wszystkich 4 zestawach (arXiv:2606.04233). Kontynuacja wyników LIBERO-PRO/Plus z notatki projektu.
+3. **~80% deklaracji SOTA na LIBERO i SimplerEnv nie jest statystycznie dowiedzionych** (arXiv:2606.04233).
+4. **Ignorowanie języka**: OpenVLA-OFT 4,7% grounding; π0.5 30,8% (LIBERO-CF); π0.5 0% na zmienionych instrukcjach (LangGap); przy rosnącej różnorodności semantycznej „even trained tasks perform poorly" (LangGap); dyfuzyjny cel π0 szkodzi językowi (REALM).
+5. **Długi horyzont**: π0.5 28%, OpenVLA-OFT 2% (LiLo-VLA); pamięć nie poprawia konsekwentnie zadań kontekstowych (LongBench).
+6. **SIMPLER słabo koreluje z rzeczywistością w niezależnym badaniu** (średnio ρ=0,40; język ρ=0,20) i nie odróżnia uogólniania od bliskości danych (arXiv:2606.10366; 2606.04233).
+7. **Więcej danych do fine-tuningu w symulatorze nie poprawia monotonicznie korelacji sim–real** (arXiv:2606.10366, Obs. 4).
+8. **Planowanie modelem świata jest za wolne do zadań dynamicznych** (Cosmos Policy: 4,9 s/chunk, 8×H100).
+9. **LoRA z niską rangą / zamrożonym VLM lub wizją zawodzi** przy nowym ciele (arXiv:2603.07404, 2607.10172; projekt: π0.5 LoRA 4/110).
+10. **Nawet najlepszy model firmowy traci 10–30 pp na zadaniach niewidzianych** (π0.7: >90% → 60–80%) i nie wiadomo, co jest „niewidziane".
+11. **Spory**: skala (Xiaomi, ScaleVLA, GEN-0 blog) vs struktura/kuracja (Rethinking-scaling, VLAct, LiLo, VLANeXt); język vs kontekst nie-językowy vs latentne akcje vs modele wideo; tokeny vs dyfuzja; EE vs stawy; ocena w symulacji (GR 1.5 >90%) vs „simulators have not been widely adopted as reliable proxies" (2606.10366).
+
+## Niespójności i sprzeczności
+
+1. **SIMPLER — autorzy vs niezależni**: „strong correlation" z rzeczywistością (arXiv:2405.05941) vs średnio ρ=0,40, Language r=0,086 (arXiv:2606.10366) i „cannot distinguish a policy that generalizes from one trained on data close to the test" (arXiv:2606.04233). Możliwe pogodzenie: SIMPLER korelował dla zestawu polityk Google/Bridge z 2024 r. i osi wizualnych; nie dla nowszych polityk i osi językowej.
+2. **REALM — autorzy vs niezależni**: p<0,001 na ~800 parach (arXiv:2512.19562) vs ρ 0,6 (Vision i Language) w 2606.10366 — najlepszy z trzech, ale nie „strong" na każdej osi.
+3. **EE vs przestrzeń stawów**: „EEF-Relative … critical for robust cross-embodiment transfer" (2602.09722) vs „EE control does not show clear advantage" i wybór stawów w transferze π0.7 (2604.15483). Różne skale danych i różne ciała; nikt nie sprawdził obu na tych samych dwóch ciałach.
+4. **Transfer między ciałami**: zero-shot pranie na UR5e = poziom ekspertów-teleoperatorów (π0.7, badanie PI) i MT w GR 1.5 vs ujemny transfer przy łączeniu (2602.09722), brak istotnego dodatniego transferu (CrossFormer, projekt) i W=0,24 zgodności rankingów między ciałami (RoboColosseum, projekt). Kandydat na pogodzenie: transfer wymaga warunkowania/kuracji, a naiwne łączenie szkodzi — ale wynik negatywny ze snippetu (202607.1034) mówi, że warunkowanie cechami nie pomogło.
+5. **Firmy vs niezależni — π0.5**: w materiałach PI sprząta nowe domy (2504.16054), w niezależnych testach 13,2% sukcesu przy instrukcjach kontrfaktycznych (2602.17659), 28% w długich zadaniach (2602.21531), 0% w LangGap, przegrywa z ACT od ~100 demo na SO-101 (projekt). Uwaga: niezależni dostrajają π0.5 na swoich danych (np. LIBERO), więc mierzą recepturę dostrajania + model, nie model PI w jego środowisku.
+6. **Firmy vs niezależni — GR00T**: NVIDIA prezentuje N1/N1.5/N1.6 jako uogólniające; REALM: „substantially lower task progression", przy czym GR00T był dostrajany przez autorów REALM do przestrzeni akcji DROID (możliwy konfund). SmolVLA: 78,3% nie zreplikowane (projekt).
+7. **Język w VLA**: wstępy prac (np. OFT) przypisują VLA „language following ability", ale te same prace dokumentują „spurious correlations in visual inputs" (OFT) — a LangGap otwiera zdaniem „VLA … achieve over 95% success on standard benchmarks" i pokazuje 0% po zmianie instrukcji.
+8. **Opóźnienie a szybkość zadania**: ScaleVLA ma najwyższe opóźnienie na chunk (216 ms), a najkrótszy czas udanego zadania (114,4 s vs 132,0 s) — sprzeczne z założeniem, że niższe opóźnienie = szybsze wykonanie (notatka obliczeniowa projektu traktuje Hz jako miarę).
+9. **Skalowanie w stracie vs w sukcesie**: Xiaomi raportuje skalowanie walidacyjnym MSE; praca z notatki projektu (arXiv:2611.00283) pokazuje, że strata walidacyjna nie porządkuje polityk (ρ=+0,90 odwrócone między politykami).
+10. **Benchmark vs real — destylacja i world-model policies**: VLA-AD (0,27% straty), Cosmos Policy (98,5%), WM-distill (97,9%) — wszystkie na LIBERO, na którym sonda bez języka ma ~97,6% średnio; ich zyski są nieodróżnialne od skrótu.
+11. **Rygor w pracach „pro-skali"**: ScaleVLA 9/10 vs 4/10 (dokładny test Fishera p≈0,057, moje obliczenie); Rethinking-scaling 10 prób/zadanie przy różnicach 1–2 pp; π0.7 human study 30 prób — wszystkie poniżej mocy potrzebnej do wniosków, które z nich wyciągają.
+12. **GR 1.5 sam deklaruje, że >90% ewaluacji było w symulacji**, a niezależne badanie mówi, że symulatory „have not been widely adopted as reliable proxies" — sprzeczność praktyki firm i stanu wiedzy publicznej (firmy mogą mieć niepubliczną kalibrację).
+
+## Luki i kandydaci na tezy
+
+Każda teza: uzasadnienie → zapytania, którymi szukałem (dokładne brzmienie; wszystkie 2026-12-05) → jednozdaniowy tani test w symulacji na ≥2 rodzajach zadań lub ciał (nie uruchamiać).
+
+Zapytania (WebSearch, dalej odwołuję się numerem): Q1 „vision-language-action model 2026 arXiv new VLA state of the art"; Q2 „Physical Intelligence π0.6 OR π0.7 model release 2026"; Q3 „GR00T N1.6 OR GR00T N2 NVIDIA humanoid foundation model"; Q4 „Gemini Robotics 2.0 OR "Gemini Robotics 1.5" VLA technical report"; Q5 „pi.website blog 2026 Physical Intelligence new model π0.7"; Q6 „video world model robot policy 2026 arXiv video-pretrained VLA outperforms π0.5"; Q7 „scaling laws vision-language-action models data embodiments tasks power law 2026"; Q8 „VLA models ignore language instruction counterfactual language grounding failure benchmark"; Q9 „adversarial attack vision-language-action model safety jailbreak robot VLA arXiv"; Q10 „position paper 2026 vision-language-action models "position" scaling is not enough robot foundation models arXiv"; Q11 „LoRA fine-tuning VLA fails parameter-efficient fine-tuning vision-language-action comparison full fine-tuning new robot embodiment"; Q12 „distill VLA into small policy student teacher robot manipulation 2026 arXiv distillation vision-language-action"; Q13 „Figure Helix 02 OR "Gemini Robotics On-Device" VLA onboard parameters latency"; Q14 „long-horizon VLA benchmark error accumulation success drops subtask chain π0 OpenVLA 2026"; Q15 „flow matching versus discrete action tokens language following VLA comparison same backbone instruction grounding"; Q16 „embodiment token conditioning prevents negative transfer cross-embodiment pooling small policy simulation study". Plus pobrania arxiv.org/abs i /html wymienione w dzienniku źródeł.
+
+**K1. Skrót wizualny jest własnością danych, nie modelu.** Uzasadnienie: LIBERO-CF (usunięcie obiektu treningowego poprawia posłuszeństwo), audyt (sonda bez języka ≈ SOTA), LangGap (jedno zadanie na układ). Teza: grounding kontrfaktyczny zależy od tego, ile różnych zadań widziano w *tym samym układzie sceny* w treningu, silniej niż od rozmiaru modelu (90M vs ~500M). Zapytania: Q8, Q15; nie znalazłem pracy, która manipuluje liczbą zadań na układ przy stałej liczbie demonstracji. **Test:** w LIBERO (Franka) i RoboCasa trenuj małą politykę i SmolVLA na danych z 1, 2 i 4 zadaniami na układ (stała suma demonstracji) i mierz grounding rate na zamienionych instrukcjach — teza upada, jeśli efekt rozmiaru modelu > efekt liczby zadań na układ w obu domenach.
+
+**K2. Cel akcji (flow vs tokeny) zmienia posłuszeństwo językowi.** Uzasadnienie: REALM (π0 gorszy od π0-FAST semantycznie), KI. Teza: przy tym samym backbone i danych głowica dyskretna (FAST) daje wyższy grounding kontrfaktyczny niż głowica flow, a KI niweluje różnicę. Zapytania: Q15 (brak kontrolowanego porównania na języku), Q8. **Test:** SmolVLA-podobny model z głowicą flow vs FAST vs flow+KI na LIBERO-CF-podobnych zamianach instrukcji w LIBERO i na zadaniach bimanualnych RoboTwin 2.0 — teza upada, jeśli różnice grounding < 5 pp w obu.
+
+**K3. Znak transferu między ciałami zależy od reprezentacji akcji i warunkowania, a naiwne łączenie szkodzi.** Uzasadnienie: 2602.09722 vs π0.7 (sprzeczność EE/stawy), wynik negatywny 202607.1034. Teza: przy małej ilości danych docelowych EEF-Relative + token ciała daje dodatni transfer, a łączenie w przestrzeni stawów bez tokenu — ujemny. Zapytania: Q7, Q16. **Test:** w robosuite/ManiSkill trenuj na dużym zbiorze z ramienia A (Panda) + 20 demo z ramienia B (UR5e lub xArm) w 4 wariantach (EEF-Rel/stawy × z/bez tokenu ciała) na zadaniach pick-place i otwierania szuflady; teza upada, jeśli żaden wariant nie bije treningu tylko na 20 demo z B lub jeśli ranking wariantów różni się między zadaniami.
+
+**K4. Strata walidacyjna skaluje się gładko, sukces nie.** Uzasadnienie: Xiaomi (MSE), arXiv:2611.00283 (projekt). Teza: przy 12,5/25/50/100% danych MSE spada monotonicznie, a sukces w zadaniu z perturbacjami ma plateau lub odwrócenia. Zapytania: Q7. **Test:** jedna mała polityka (ACT lub dyfuzyjna) na 4 frakcjach danych w LIBERO-Plus (perturbowane) i RoboCasa OOD kitchens; teza upada, jeśli Spearman(MSE, sukces) ≥ 0,9 w obu domenach.
+
+**K5. Kaskada w długim horyzoncie jest gorsza niż iloczyn sukcesów podzadań (dryf stanu).** Uzasadnienie: LiLo (cascading failures), 2511.11298 (state drift), LongBench. Teza: P(łańcuch k) < Π p_i o >10 pp dla k≥3, a reset do stanu z rozkładu (moduł „reaching") zamyka lukę. Zapytania: Q14. **Test:** mierz p_i każdego podzadania osobno (start z rozkładu) i sukces łańcucha w CALVIN (5 instrukcji) i w RoboCasa multi-step; teza upada, jeśli obserwowany sukces łańcucha ≥ iloczyn − 5 pp w obu.
+
+**K6. Destylat dorównuje nauczycielowi tylko w rozkładzie.** Uzasadnienie: VLA-AD/WM-distill raportują tylko LIBERO (nasycony). Teza: student 20–150M zachowuje ≥95% wyniku nauczyciela na LIBERO, ale traci ≥2× więcej niż nauczyciel pod perturbacjami kamery/układu. Zapytania: Q12. **Test:** destyluj SmolVLA (lub OpenVLA-OFT) do 50M BC na LIBERO i RoboCasa, oceń na LIBERO-Plus (kamera, init robota) i RoboCasa OOD; teza upada, jeśli spadek studenta ≤ spadek nauczyciela + 5 pp w obu.
+
+**K7. Wymagana ranga LoRA rośnie z odległością ciała, a zamrożenie wizji szkodzi bardziej niż zamrożenie języka.** Uzasadnienie: 2603.07404 (r≈128), 2607.10172 (r=32 wystarcza dla π0 na UR5e). Zapytania: Q11. **Test:** SmolVLA z LoRA r∈{8,32,128} dostrojona do (a) tego samego ciała z nowym zadaniem, (b) nowego ciała w symulacji (SO-100 sim → Panda) na dwóch typach zadań; teza upada, jeśli optymalna ranga nie rośnie od (a) do (b).
+
+**K8. Korelacja sim–sim jako zastępnik sim–real: dostrajanie w „drugim symulatorze" poprawia zgodność rankingów nie-monotonicznie.** Uzasadnienie: 2606.10366 Obs. 3–4 (tylko 5 polityk). Teza: zgodność rankingów polityk między MuJoCo a SAPIEN/Isaac rośnie z małą ilością danych dostrajających i spada przy dużej (odwrócone U). Zapytania: brak dedykowanego (wynik ze źródła 29). **Test:** 6–8 małych polityk ocenionych w dwóch symulatorach tego samego zadania (pick-place i drzwi) przy 0/10/50/200 demo dostrajania; teza upada, jeśli Spearman rośnie monotonicznie w obu zadaniach.
+
+**K9. Opóźnienie chunku nie przewiduje czasu zadania.** Uzasadnienie: ScaleVLA (najwolniejszy chunk, najszybsze zadanie). Teza: czas udanego epizodu zależy silniej od fazy kontaktowej (liczby ponownych prób) niż od latencji do ~250 ms. Zapytania: Q13, notatka obliczeniowa projektu. **Test:** wstrzykuj opóźnienie 0/100/250 ms do tej samej polityki w zadaniu wkładania (peg-in-hole) i w pick-place, mierząc czas udanego epizodu i liczbę ponownych chwytów; teza upada, jeśli czas rośnie liniowo z opóźnieniem w obu zadaniach.
+
+**K10. Metadane jakości w promptcie (π0.7) pozwalają trenować na danych z porażkami bez szkody także w małej skali.** Uzasadnienie: π0.7 (kubełki jakości), ale tylko w skali PI. Zapytania: Q2, Q5. **Test:** mała polityka trenowana na mieszance demonstracji i nieudanych rolloutów, z tokenem jakości vs bez, w LIBERO i w zadaniu bimanualnym RoboTwin; teza upada, jeśli wariant z tokenem nie bije wariantu „tylko udane demo" w żadnej domenie.
+
+### Luki, których nie zamknąłem
+- Pełne teksty: π*0.6, GR00T N1.6/2, Helix 02, Gemini Robotics On-Device 2, SAT-BENCH, RoboDojo, oba position papers 2026.
+- Brak niezależnych ewaluacji modeli firmowych 2026; brak kosztów GPU pretreningu dla 2025–2026.
+- RT-1, MiniVLA, TinyVLA, π0.5/π*0.6 — część parametrów tylko z pamięci (oznaczone).
