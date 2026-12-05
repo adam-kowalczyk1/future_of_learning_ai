@@ -123,3 +123,42 @@ Notatka robocza dla wątku „jakieś myślenie” (prośba właściciela). Budu
 **Z22. Jafferjee T., Imani E., Talvitie E., White M., Bowling M., „Hallucinating Value: A Pitfall of Dyna-style Planning with Imperfect Environment Models”, 2020, arXiv:2006.04363 (wersja JAIR 2024: „Mitigating Value Hallucination in Dyna Planning via Multistep Predecessor Models”).** URL: https://arxiv.org/abs/2006.04363 **[A]**
 - „Even small errors may result in failure of Dyna agents”; **Hallucinated Value Hypothesis**: aktualizowanie wartości prawdziwych stanów w stronę wartości stanów symulowanych daje mylące wartości akcji. Z czterech wariantów Dyna (w przód/wstecz × jedno-/wielokrokowo) trzy aktualizują stany prawdziwe w stronę symulowanych; proponowany (modele poprzedników + wielokrokowe aktualizacje) — nie, i jest odporniejszy. Zgodne z Z3 (planowanie wstecz bezpieczniejsze).
 
+### Maszyny: ile realnych prób oszczędza model świata (benchmarki małych danych)
+
+**Z23. Ye W., Liu S., Kurutach T., Abbeel P., Gao Y., „Mastering Atari Games with Limited Data” (EfficientZero), 2021, NeurIPS 2021, arXiv:2111.00210.** URL: https://arxiv.org/abs/2111.00210 **[A]**
+- MuZero + ulepszenia; Atari 100k (ok. **2 godziny** gry w czasie rzeczywistym): **194,3% średniej i 109,0% mediany wyniku ludzkiego**; „close to DQN's performance at 200 million frames while we consume **500 times less data**”.
+
+**Z24. Schwarzer M., Obando-Ceron J., Courville A., Bellemare M., Agarwal R., Castro P. S., „Bigger, Better, Faster: Human-level Atari with human-level efficiency” (BBF), 2023, ICML 2023, arXiv:2305.19452.** URL: https://arxiv.org/abs/2305.19452 **[PT — PDF, wybiórczo]**
+- **Agent model-free** (bez modelu świata, bez planowania) osiąga nadludzki IQM (>1,0) na Atari 100K; „similar performance to model-based EfficientZero with **at least 4× reduction in runtime**” (godziny A100 na środowisko). Kluczowe: większa sieć + wysoki **replay ratio** (do 8 aktualizacji na krok środowiska; DQN używa 0,25) + inne wybory projektowe; „scaling network size is not sufficient on its own”.
+- Znaczenie: na Atari 100K przewaga „myślenia z modelem” (Z23) nad „myśleniem przez wielokrotne przeżuwanie realnych danych” (replay) zniknęła — zgodne z hipotezą Z3. Czyli **jednostką, która zastępuje próby, jest obliczenie na danych (aktualizacje gradientu), niekoniecznie wyobraźnia**.
+
+**Z25. Hafner D., Pasukonis J., Ba J., Lillicrap T., „Mastering Diverse Domains through World Models” (DreamerV3), 2023, arXiv:2301.04104 (Nature 2025).** URL: https://arxiv.org/abs/2301.04104 **[A]**
+- Jedna konfiguracja, >150 zadań; uczenie zachowań przez „imagining future scenarios”; pierwsze zebranie diamentów w Minecraft od zera bez danych ludzkich. Abstrakt nie podaje kursu wymiany na realne kroki.
+
+**Z26. Hansen N., Su H., Wang X., „TD-MPC2: Scalable, Robust World Models for Continuous Control”, 2023, ICLR 2024, arXiv:2310.16828.** URL: https://arxiv.org/abs/2310.16828 **[A]**
+- Lokalna optymalizacja trajektorii (MPC) w przestrzeni ukrytej modelu bez dekodera; 104 zadania online, jedna konfiguracja hiperparametrów; zdolności rosną z rozmiarem modelu i danych; jeden agent 317M parametrów na 80 zadań. (Liczby oszczędności prób — nie w abstrakcie.)
+
+### Maszyny: myślenie w ukryciu, rekurencja, adaptacyjny czas obliczeń
+
+**Z27. Jolicoeur-Martineau A., „Less is More: Recursive Reasoning with Tiny Networks” (TRM), 2025, arXiv:2510.04871.** URL: https://arxiv.org/abs/2510.04871 **[PT — HTML, wybiórczo]**
+- Sieć 2-warstwowa, **7M parametrów**, rekurencyjnie poprawia własną odpowiedź (do N_sup = 16 kroków „deep supervision”, w każdym n rekurencji ukrytego stanu). Wyniki: Sudoku-Extreme 55% (HRM) → **87,4%**; Maze-Hard 75% → 85%; ARC-AGI-1 40% → **45%**; ARC-AGI-2 5% → **8%** („higher than most LLMs … with less than 0.01% of the parameters”).
+- **Myślenie zamiast parametrów przy małych danych:** Sudoku-Extreme ma **tylko 1K przykładów treningowych** (423K testowych). „Adding layers decreased generalization due to overfitting”; zmniejszenie z 4 do 2 warstw przy proporcjonalnie większej liczbie rekurencji (ten sam compute i ta sama „emulowana głębokość”) podniosło wynik **79,5% → 87,4%**. MoE „generalization to decrease massively”. Autor: „we suspect it has to do with overfitting, but we have no theory”.
+- **Ukryty koszt danych:** „heavy data-augmentation” — Sudoku: **1000 przetasowań na przykład**, Maze: 8 przekształceń dihedralnych, ARC: **1000 augmentacji** (permutacje kolorów, dihedral, translacje) na przykład + 160 zadań ConceptARC. Czyli „1000 przykładów” to w praktyce ~1M przykładów wygenerowanych ze znanych symetrii — myślenie (rekurencja) + wiedza o niezmiennikach, nie samo myślenie.
+- Analiza HRM przez ARC Prize Foundation (cytowana w TRM): **deep supervision podwoiła trafność względem jednokrokowej supervision, a rekurencja hierarchiczna „only slightly improved”** względem zwykłego modelu (konkretne liczby w HTML zgubione przy parsowaniu). TRM: model deterministyczny, jedna odpowiedź; trening ARC ok. 3 dni na 4×H100.
+
+**Z28. Wang G. i in., „Hierarchical Reasoning Model” (HRM), 2025, arXiv:2506.21734.** **[W — przez Z27]** 27M parametrów, ~1000 przykładów; dwie sieci rekurencyjne o różnych częstotliwościach; ARC-AGI-1 40%, Sudoku-Extreme 55% (liczby wg tabel Z27). Efektywna głębokość 4·(2+1)·2·16 = 384 warstwy.
+
+**Z29. Geiping J., McLeish S., Jain N., Kirchenbauer J., Singh S., Bartoldson B. R., Kailkhura B., Bhatele A., Goldstein T., „Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach”, 2025, arXiv:2502.05171.** URL: https://arxiv.org/abs/2502.05171 **[A]**
+- Model iteruje blok rekurencyjny dowolnie głęboko w czasie testu (rozumowanie w przestrzeni ukrytej, bez tokenów CoT, bez specjalnych danych rozumowania); **3,5B parametrów, 800B tokenów**; poprawa na benchmarkach rozumowania „sometimes dramatically, up to a computation load equivalent to **50 billion parameters**”.
+- Uwaga: „równoważnik 50B” to równoważnik OBLICZEŃ na token, nie wyniku modelu 50B.
+
+**Z30. Banino A., Balaguer J., Blundell C., „PonderNet: Learning to Ponder”, 2021, arXiv:2107.05407 (ICML AutoML workshop).** URL: https://arxiv.org/abs/2107.05407 **[A]** — uczy end-to-end liczby kroków obliczeń (kompromis trafność / koszt / generalizacja); na syntetycznym problemie (parzystość) przewyższa wcześniejsze metody adaptacyjne (ACT, Graves 2016, arXiv:1603.08983 — **[P]**, nie pobierałem) i „succeeds at extrapolation tests where traditional neural networks fail”; na bAbI dorównał SOTA „using less compute”.
+
+**Z31. Hao S., Sukhbaatar S., Su D., Li X., Hu Z., Weston J., Tian Y., „Training Large Language Models to Reason in a Continuous Latent Space” (Coconut), 2024, arXiv:2412.06769 (COLM 2025).** URL: https://arxiv.org/abs/2412.06769 **[A]** — „ciągłe myśli” (ostatni stan ukryty podawany jako następne wejście) mogą kodować wiele alternatyw naraz → zachowanie podobne do BFS zamiast przedwczesnego zobowiązania; lepsze od CoT na zadaniach logicznych wymagających przeszukiwania, lepszy kompromis trafność/efektywność.
+
+### Teoria: wartość obliczenia (metarozumowanie)
+
+**Z32. Hay N., Russell S., Tolpin D., Shimony S. E., „Selecting Computations: Theory and Applications”, 2012, UAI 2012, arXiv:1207.5879.** URL: https://arxiv.org/abs/1207.5879 **[A]**
+- Decyzje meta-poziomu: którą symulację wykonać, na podstawie oczekiwanej poprawy jakości decyzji; ramy bayesowskich „selection problems” (lepsze niż bandyci dla MCTS); pierwsze skończone granice próbkowania dla polityk optymalnych w pewnych przypadkach; **kontrprzykład: optymalna polityka meta-poziomu nie zawsze kończy namysł i podejmuje decyzję**. Heurystyki lepsze od bandytowych w jednorazowych decyzjach i w Go.
+- Fundament: Russell S., Wefald E., „Do the Right Thing: Studies in Limited Rationality”, MIT Press 1991 — **[P]**: wartość obliczenia = oczekiwana poprawa użyteczności decyzji minus koszt czasu; myśl tylko, gdy VOC > 0 (myopic). Nie czytałem.
+

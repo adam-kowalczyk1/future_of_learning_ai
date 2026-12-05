@@ -73,3 +73,35 @@ Wcześniejsze ustalenia projektu (nie badane ponownie): pomysły LLM oceniane ja
 
 **K13. Lewis & Mitchell — „Using Counterfactual Tasks to Evaluate the Generality of Analogical Reasoning in Large Language Models”** (2024, arXiv 2402.08955). URL: https://arxiv.org/abs/2402.08955 — **[ABS]**.
 - Kontra Webb, Holyoak & Lu 2023 (Nature Human Behaviour: „emergent analogical reasoning” w GPT-3): na wariantach „counterfactual” (np. permutowany alfabet) ludzie zachowują wysoką skuteczność, modele GPT spadają ostro → zdolność analogiczna LLM mniej ogólna niż ludzka (przynajmniej dla modeli z 2023–24).
+
+**K14. Shi & Evans — „Surprising combinations of research contents and contexts are related to impact and emerge with scientific outsiders from distant disciplines”** (2023, Nature Communications 14:1641; PMC10039062). URL: https://europepmc.org/article/PMC/PMC10039062 — **[FT]**.
+- Dziesiątki milionów prac (MEDLINE, fizyka) i patentów; model hipergrafu przewiduje, które kombinacje treści (słowa kluczowe/MeSH) i kontekstów (cytowane czasopisma) się pojawią. Przewidywalność wysoka: AUC treści 0,98 (biomedycyna), 0,97 (fizyka), 0,95 (wynalazki); kontekstów 0,99 / 0,88 / 0,83 → „badacze wędrują lokalnie”.
+- Nowość = surprisal (nieprawdopodobieństwo w modelu). W biomedycynie prace z najbardziej zaskakującą kombinacją kontekstów są średnio **~4× bardziej** prawdopodobnie „hitem” (top 10% cytowań) niż losowe; zaskakujące treści ~2×; najbardziej zaskakujące treść+kontekst ~5×; efekt silniejszy dla top 1%. Patenty: najbardziej zaskakujące ~2×.
+- Zaskakujące postępy powstają „między”, a nie „wewnątrz” badaczy/zespołów: najczęściej gdy naukowcy z jednej dziedziny publikują rozwiązanie problemu dla odbiorców z odległej dziedziny (outsiderzy).
+- Ograniczenia: wpływ = cytowania (nie wartość); korelacja; autorzy sami wzywają do badań przyczynowych; wskazują, że subdziedziny bronią się przed „inwazją” outsiderów.
+
+**K15. Gick & Holyoak — „Analogical problem solving”** (1980, Cognitive Psychology 12:306–355). URL: https://deepblue.lib.umich.edu/handle/2027.42/23210 — **[SN]** (liczby z cytowań wtórnych).
+- Zadanie promieniowania Dunckera po przeczytaniu historii o generale (analogiczne rozwiązanie „zbieżnych sił”). Bez podpowiedzi, że historia jest istotna, odsetek analogicznych rozwiązań „wyraźnie spada”.
+- Liczby (SN, rozbieżne między źródłami wtórnymi): ~8% rozwiązań przed podpowiedzią (Ormerod 2003, porównanie z Gick & Holyoak Exp. 4); ~75% po ogólnej podpowiedzi (Reed i in. 1990, DTIC); 92% w warunku z podpowiedzią (cytowane przez Ormerod 2003). Diagram bez historii: 7% → 60% po podpowiedzi (Gick & Holyoak 1983).
+- Wniosek trwały w literaturze: **problem dostępu (access/retrieval)** — ludzie mają analog w pamięci, ale go nie przywołują, gdy podobieństwo jest tylko strukturalne, a nie powierzchowne; mapowanie po podpowiedzi jest łatwe.
+
+**K16. Sio & Ormerod — „Does incubation enhance problem solving? A meta-analytic review”** (2009, Psychological Bulletin 135(1):94–120). URL: https://pubmed.ncbi.nlm.nih.gov/19210055/ — **[SN]**.
+- 117 niezależnych badań; średni efekt inkubacji d ≈ 0,29 (nisko-średni; z cytowania wtórnego). Dłuższa faza przygotowania → większy efekt; wypełnienie przerwy zadaniem o wysokim obciążeniu poznawczym → mniejszy efekt. Efekty istotne dla zadań twórczych (divergent), wglądu wizualnego i językowego.
+- Ograniczenie: heterogeniczność paradygmatów; możliwy efekt publikacyjny (nie sprawdzono w snippecie).
+
+**K17. Silberzahn i in. — „Many analysts, one data set: Making transparent how variations in analytic choices affect results”** (2018, Advances in Methods and Practices in Psychological Science 1(3):337–356). URL: https://eprints.nottingham.ac.uk/48166 — **[SN]**.
+- 29 zespołów, te same dane (czerwone kartki a kolor skóry piłkarzy): OR od 0,89 do 2,93 (mediana 1,31); 20 zespołów (69%) istotny efekt dodatni, 9 (31%) brak istotnego efektu. Krytyczna reanaliza: Auspurg & Brüderl (2021, Socius) — część rozrzutu wynika z różnych pytań/estymandów, nie tylko „wyborów analitycznych”.
+
+**K18. Breznau i in. — „Observing many researchers using the same data and hypothesis reveals a hidden universe of uncertainty”** (2022, PNAS 119(44):e2203150119; PMC9636921; korekta 2024 PMC11214070). URL: https://europepmc.org/article/PMC/PMC9636921 — **[FT]**.
+- 73 zespoły, te same dane sondażowe, ta sama hipoteza (imigracja → poparcie dla polityki socjalnej); 72 zespoły złożyły 1261 modeli (71 z wynikami liczbowymi, 1253 modele). Wyniki od dużych ujemnych do dużych dodatnich.
+- Zidentyfikowano 166 decyzji projektowych (107 w analizie); **zidentyfikowane decyzje wyjaśniają 2,6% całkowitej wariancji wyników liczbowych, cechy badaczy (ekspertyza, przekonania) maks. 1,2%; 95,2% wariancji niewyjaśnione**; dla wniosków merytorycznych 80,1% niewyjaśnione. Nawet odsetek testów popierających wniosek wyjaśnia tylko ~1/3 rozrzutu wniosków → różni badacze różnie interpretują te same liczby.
+- Część zespołów zmieniła wyniki po tym, jak organizatorzy nie mogli ich odtworzyć (błędy w kodzie, niezgodność kodu z zamierzonym modelem).
+- Kontra: Auspurg & Brüderl 2023 (tytuł z Europe PMC: „Claims about ‘a hidden universe of uncertainty’ in social research are exaggerated: How many-analyst studies risk overestimating…”) — [SN/tytuł tylko]: many-analyst studies mogą przeszacowywać niepewność, gdy zespoły faktycznie testują różne estymandy.
+
+**K19. Kaplan & Irvin — „Likelihood of Null Effects of Large NHLBI Clinical Trials Has Increased over Time”** (2015, PLOS ONE 10(8):e0132382; PMC4526697). URL: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0132382 — **[FT]** (abstrakt + wyniki).
+- 55 dużych RCT NHLBI (1970–2012). Przed 2000: 17/30 (57%) istotna korzyść na pierwszorzędowym punkcie końcowym; po 2000 (gdy wymagano rejestracji w ClinicalTrials.gov): 2/25 (8%); χ²=12,2, p=0,0005. Prerejestracja silnie związana z trendem ku wynikom zerowym; współsponsoring przemysłu i rodzaj komparatora — bez związku.
+- Ograniczenie: obserwacyjne porównanie przed/po (inne zmiany w czasie możliwe); n=55.
+
+**K20. Tshitoyan i in. — „Unsupervised word embeddings capture latent knowledge from materials science literature”** (2019, Nature 571:95–98). URL: https://doi.org/gf4kk5 ; komunikat: https://newscenter.lbl.gov/2019/07/03/machine-learning-algorithms-can-uncover-hidden-scientific-knowledge/ — **[SN]**.
+- Word2vec na 3,3 mln abstraktów; materiały rankingowane podobieństwem wektora do słowa „thermoelectric”. Retrospektywnie (modele trenowane na literaturze do roku X) przewidziałby część najlepszych termoelektryków odkrytych w następnej dekadzie (np. CuGaTe2) „lata wcześniej”; z top-predykcji ~4× więcej pojawiło się później w badaniach niż przy losowym wyborze (SN, komunikat prasowy). Top-10 predykcji: obliczony power factor nieco wyższy niż średnia znanych termoelektryków (DFT, nie eksperyment).
+- Ograniczenia: walidacja retrospektywna (przewiduje, co ludzie zbadają — samospełnianie przez popularność?), część kandydatów nigdy niezbadana; brak niezależnej replikacji „lata wcześniej” w znalezionych wynikach.
