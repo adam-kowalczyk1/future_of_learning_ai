@@ -76,3 +76,14 @@ Pokrycie literaturą: wątek B6 (dopisane polecenie: samolokalizacja, „podró�
 
 ## Zmiana metody łączenia kropek (2026-12-05 13:12 UTC), na podstawie wątku B2
 Wątek B2 pokazał, że oceny nowości (ludzi i modeli) są zawodne: przy wskazaniu sędziemu, którą odpowiedź uznali recenzenci, ponad połowa werdyktów się odwraca; zgodność człowiek–model spada do 22%; „wiele zespołów na tych samych danych” daje rozrzut wniosków, którego w 95% nie tłumaczą wybory analizy. Dlatego B3 (łączenie kropek) uruchomię jako DWA niezależne wątki syntezy z tym samym poleceniem, bez wglądu w swoje wyniki; do raportu trafią z pierwszeństwem połączenia, które oba znalazły niezależnie; pozostałe oznaczę jako pojedyncze. Bramka nowości w raporcie: werdykt opiera się na wymienionych zapytaniach i przeczytanych pracach, nie na ocenie modelu „czy to nowe”.
+
+## Zmiana kierunku przez użytkownika (2026-12-05 13:17 UTC): robotyka i modele VLA zamiast LLM
+Użytkownik (dosłownie): „Raczej skup się na właśnie robotyce, na tych VLA-ach niż na LLM-ach i tak dalej.”
+Skutki: dziedziną jest uczenie robotów, w szczególności modele vision-language-action (VLA); wyniki z modeli językowych (pary pytający–rozwiązujący, debata, myślenie w czasie testu) służą tylko jako analogie i źródło pomysłów. Środowiska testowe: symulatory manipulacji (np. LIBERO, ManiSkill, MuJoCo), tanie ramię jako opcja. Zaplanowana ogólna synteza B3 zostaje zastąpiona rundą C skupioną na VLA, a dwie niezależne syntezy powstaną po niej, z perspektywy robotyki.
+## Runda C — VLA (uruchomiona 2026-12-05 13:17 UTC)
+| Wątek | Plik | Pytanie |
+|---|---|---|
+| C1 Stan VLA i otwarte problemy | vla_stan_i_problemy.md | Architektury, dane, koszt, ocena, porażki — mapa dziedziny na grudzień 2026 |
+| C2 Dwa systemy w jednym robocie | vla_dwa_systemy.md | Wolny model rozumujący + szybki model działający (System 2 / System 1): jak się komunikują, czy para bije jeden model — odpowiednik T26 i integracji |
+| C3 VLA, które myślą i pytają | vla_myslenie_i_pytania.md | Rozumowanie przed działaniem, modele świata w VLA, roboty pytające o pomoc i o niepewność — odpowiednik B1, T24, T26 |
+| C4 Adaptacja i odporność VLA | vla_adaptacja_i_odpornosc.md | Kilka prób na nowe zadanie, nowe ciało, uszkodzenie, zmiana dynamiki; RL po naśladowaniu; zapis przestrzeni w VLA — odpowiednik T27–T30 |

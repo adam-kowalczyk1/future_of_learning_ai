@@ -147,3 +147,6 @@ Jak stosuję: plan rundy w `research_notes/Pytania integracja i myślenie/PLAN.m
 
 ### Uzupełnienie v7 (2026-12-05 12:54 UTC): przedmiot badań
 Polecenie użytkownika: „My tutaj mieliśmy sprawdzać future of machine learning, a nie … pisanie długopisem”. Przedmiotem są zasady uczenia maszynowego o szerokim zastosowaniu; robotyka (w tym SO-101) to jedno z tanich środowisk testowych, nie cel. Pisanie robotem to osobny projekt użytkownika i nie służy tu za przykład. Tezy formułować tak, żeby test dało się wykonać w co najmniej dwóch różnych rodzajach środowisk.
+
+### Uzupełnienie v7 (2026-12-05 13:17 UTC): robotyka i VLA
+Polecenie użytkownika: „Raczej skup się na właśnie robotyce, na tych VLA-ach niż na LLM-ach”. Dziedziną jest uczenie robotów, w szczególności modele vision-language-action; wyniki z modeli językowych tylko jako analogie. Środowiska testowe: symulatory manipulacji, tanie ramię opcjonalnie. Wcześniejsze uzupełnienie (zasady ogólne, nie pisanie robotem, ≥ 2 rodzaje środowisk) obowiązuje w obrębie robotyki: ≥ 2 różne rodzaje zadań lub ciał robota.
