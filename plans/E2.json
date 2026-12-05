@@ -1,0 +1,251 @@
+{
+  "id": "E2",
+  "teza": [
+    "T1",
+    "T2",
+    "T26",
+    "A3=B6"
+  ],
+  "pytanie": "Czy szybka pętla licząca na świeżym stanie PRZED opóźnieniem aktuacji daje odporność na zmianę opóźnienia (mniej prób do kryterium po zmianie, łagodniejszy wzrost kosztu z opóźnieniem), której nie daje ta sama pętla ZA opóźnieniem ani jeden model tej samej wielkości z historią akcji?",
+  "para_modeli": true,
+  "bramka_nowosci": {
+    "werdykt": "mechanizm ZNANY (pętla wewnętrzna / kaskada, predyktor Smitha, polityki wydające nastawy PD); pomiar NIE ZNALAZŁEM",
+    "najblizsze": [
+      "ImpedanceMimic arXiv 2611.19153 (93,5% uczona impedancja / 65,6% stałe PD / 3,3% moment przy 20 ms opóźnienia obserwacji)",
+      "K_D^eff = K_D − δt·K_P, arXiv 2607.24079",
+      "Leap-VLA arXiv 2611.01011 (97,5% → 61,4% przy planie co 2 s)",
+      "Xie i in. 2020 / Peng i van de Panne 2017 (parametryzacja akcji z lokalnym sprzężeniem, bez opóźnienia)",
+      "Tran i Kiela 2026 arXiv 2604.02460 (jeden agent ≥ wielu przy równym budżecie, LLM)"
+    ],
+    "roznica": "ta sama pętla przenoszona z jednej strony opóźnienia na drugą przy tych samych wagach i wzmocnieniach; para wobec jednego modelu o równej liczbie parametrów z kontrolą przeciętego kanału i atrap; próby do kryterium po zmianie opóźnienia",
+    "zapytania": [
+      "learned policy actuation delay low-level PD controller inside delay versus outside delay comparison reinforcement learning robot",
+      "hierarchical policy high-level planner low frequency low-level controller high frequency versus single monolithic network same parameter count ablation communication delay",
+      "Lacuna: local feedback controller placed before communication delay vs remote controller learned policy delayed actuation"
+    ]
+  },
+  "ciala": [
+    "C1: ramię 2-członowe sterowane momentem (src/sim/arm.py; losowana fizyka jak src/sim/arm_dr.py), uczniowie uczeni gradientem przez symulator o znanych parametrach 16 losowanych ramion",
+    "C2: SO-ARM100 w MuJoCo (src/sim/so100.py): So100Torque z regulatorem PD + kompensacją grawitacji przed i za opóźnieniem (strojone osobno) oraz serwo pozycyjne „wyślij cel” (pętla sprzętowa przed opóźnieniem) — tylko uczniowie klasyczni"
+  ],
+  "zadanie_przed": "C1: dojście do celu nieruchomego (zadania zamrożonego ewaluatora, ziarno 9999) i śledzenie celu ruchomego (sinusoida 0,5 Hz, amplituda 0,4 rad, 30 zadań z ziarna 9998); fizyka z zakresu treningowego (opóźnienie 4–6 kroków po 10 ms)",
+  "zadanie_po": "to samo zadanie po zmianie opóźnienia aktuacji (U4a: 5 → 8 kroków; U4b: 5 → 8 kroków przy tarciu lepkim × 0,45; reszta fizyki nominalna)",
+  "odleglosc_zadan": {
+    "definicja": "zmiana opóźnienia w krokach względem zakresu treningowego 4–6 (|Δd| = 2–3) oraz tarcie lepkie względem nominału; dla siatki zerowego strzału opóźnienie 0, 2, 4, 5, 6, 7, 8, 9 × tarcie × 0,45 / 1,0 / 1,8",
+    "przez_liczbe_prob": false
+  },
+  "zmiany": [
+    {
+      "nazwa": "U4a opóźnienie +3 (5 → 8)",
+      "przewidziana": false
+    },
+    {
+      "nazwa": "U4b opóźnienie +3 i tarcie lepkie × 0,45",
+      "przewidziana": false
+    },
+    {
+      "nazwa": "siatka zerowego strzału: opóźnienie 0–9 × tarcie (bez adaptacji)",
+      "przewidziana": false
+    }
+  ],
+  "uczniowie": [
+    {
+      "nazwa": "NN",
+      "rola": "bez_mechanizmu",
+      "opis": "sama sieć (MLP 64), moment za opóźnieniem, historia 10 własnych akcji",
+      "parametry": 6530,
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "PD_za",
+      "rola": "inny",
+      "opis": "sieć + PD (K_P = 4,0, K_D = 0,2) liczone na stanie z chwili t i przykładane po opóźnieniu (jak biegi 83–86)",
+      "parametry": 6530,
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "PD_przed",
+      "rola": "badany",
+      "opis": "ta sama sieć i ta sama para (K_P, K_D), ale PD liczone co krok na świeżym stanie przy napędzie; przez opóźnienie idzie tylko wkład sieci i nastawa",
+      "parametry": 6530,
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "PARA_przed",
+      "rola": "badany",
+      "opis": "planista (MLP 64) wysyła przez opóźnienie nastawę q_ref, sztywność, tłumienie i moment wyprzedzający; szybka część (prawo impedancji) liczy co krok na świeżym stanie",
+      "parametry": 10760,
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "PARA_za",
+      "rola": "inny",
+      "opis": "para nieświeża: ta sama sieć i to samo prawo impedancji, ale liczone na stanie z chwili t i przykładane po opóźnieniu",
+      "parametry": 10760,
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "JEDEN",
+      "rola": "jeden_model_tej_samej_wielkosci",
+      "opis": "jedna sieć (MLP 87, 10 877 parametrów ≥ 10 760 pary), moment za opóźnieniem, historia 10 akcji; liczy co krok, czyli tyle samo co para (planista co krok, prawo impedancji bez parametrów) — warianty (a) i (b) z projektu E2 się pokrywają",
+      "parametry": 10877,
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "PARA_przed_kanal_przeciety",
+      "rola": "przeciety_kanal",
+      "opis": "wybór z góry: tylko w teście — wytrenowana PARA_przed, planista zastąpiony stałą wiadomością: q_ref = cel, K_P = 4,0, K_D = 0,2, moment wyprzedzający 0",
+      "parametry": 10760,
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "PARA_przed_atrapy",
+      "rola": "atrapy",
+      "opis": "tylko w teście — wytrenowana PARA_przed dostaje wiadomości planisty z innego epizodu z tym samym celem (inny start), wyrównane w czasie",
+      "parametry": 10760,
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "KLASYKA_przed",
+      "rola": "klasyka",
+      "opis": "PD przed opóźnieniem + kompensacja grawitacji z modelu nominalnego; wzmocnienia z siatki domkniętej na 12 ramionach z zakresu treningowego; po zmianie: identyfikacja najmniejszymi kwadratami (src/learning/sysid.py) i ponowne strojenie siatką w modelu zidentyfikowanym",
+      "parametry": 0,
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 3240000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "KLASYKA_za_predyktor",
+      "rola": "inny",
+      "opis": "PD + kompensacja grawitacji za opóźnieniem, liczone na stanie przewidzianym na chwilę przyłożenia (predyktor Smitha z modelu nominalnego i bufora wysłanych momentów); wzmocnienia z siatki domkniętej; po zmianie: identyfikacja i ponowne strojenie",
+      "parametry": 0,
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 3240000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "OPOZNIENIE_ZERO",
+      "rola": "kontrola_negatywna",
+      "opis": "świat bez opóźnienia (d = 0): PD_przed ≡ PD_za i PARA_przed ≡ PARA_za co do prawa sterowania; różnica może pochodzić tylko z wytrenowanych wag i ma być wyraźnie mniejsza niż przy d = 8 (test interakcji)",
+      "parametry": 0,
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "C2_PD_przed / C2_PD_za / C2_serwo",
+      "rola": "inny",
+      "opis": "SO-ARM100 (So100Torque): PD + kompensacja grawitacji z prawdziwego modelu przed i za opóźnieniem, każde strojone osobno siatką domkniętą przy d = 5; serwo pozycyjne „wyślij cel” jako pętla sprzętowa",
+      "parametry": 0,
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    }
+  ],
+  "trening": "wszyscy uczeni C1: 2400 kroków Adam, wsad 256, horyzont 60 kroków (0,6 s), 16 ramion z zakresu treningowego (ziarno 100), połowa wsadu z celem ruchomym (amplituda 0–0,5 rad, 0,2–1,0 Hz), 30% celów „trzymaj pozycję”; strata: smooth L1 błędu położenia + 1e-3 · wyjście² + 1e-2 · zmiana momentu²; lr każdego ucznia strojone osobno siatką {3e-4, 1e-3, 3e-3} (optimum wewnątrz, inaczej rozszerzenie) na 2 ziarnach i 600 krokach",
+  "adaptacja": "po zmianie każdy uczeń dostaje prawdziwe próby (epizod 3 s, losowy cel nieruchomy); opóźnienie zna z numeracji pakietów (pomiar czasu magistrali), resztę fizyki identyfikuje najmniejszymi kwadratami z wszystkich prób po zmianie (momenty przyłożone, src/learning/sysid.py); po próbach 1, 2, 3, 4, 6, 8 dostrajanie planisty 200 krokami w modelu zidentyfikowanym (ta sama procedura dla wszystkich uczonych; klasyka: ponowne strojenie siatką); koszt obliczeń adaptacji raportowany osobno",
+  "miara": {
+    "kryterium": "J (zamrożone zadania nieruchome, 30 zadań, szum z ziarna 4242) ≤ 1,25 × J_ref, gdzie J_ref = koszt wyroczni klasycznej (PD przed opóźnieniem + prawdziwa kompensacja grawitacji, wzmocnienia z siatki domkniętej na prawdziwym świecie po zmianie), policzony przed pomiarem uczniów",
+    "sustain": 3,
+    "budzet_po_zmianie": 10,
+    "glowna_miara_1": "próby po zmianie do kryterium (0 = już w zerowym strzale); cenzurowanie: None → budżet + 1 (src/analysis/trials.py)",
+    "glowna_miara_2": "nachylenie kosztu J względem opóźnienia d ∈ {4, …, 9} (najmniejsze kwadraty na średniej po tarciach), osobno dla zadania nieruchomego i ruchomego, potem średnia obu",
+    "pomiar_nie_jest_proba": "ocena na zamrożonych zadaniach po każdej próbie to termometr: uczeń nie dostaje z niej danych"
+  },
+  "ziarna": {
+    "pilot": 2,
+    "glowne": 12,
+    "pary": "po ziarnie (i po zmianie dla miary 1: 12 × 2 = 24 pary)"
+  },
+  "statystyka": "paired_permutation_test (20 000 permutacji) i bootstrap_ci_median z src/analysis/trials.py; dla nachyleń test permutacyjny ze zmianą znaku na różnicach par",
+  "werdykt": {
+    "potwierdzone": "wszystkie: (i) nachylenie PARA_przed ≤ 0,8 × nachylenie PARA_za i ≤ 0,8 × nachylenie JEDEN, każde p < 0,01; (ii) nachylenie PD_przed ≤ 0,8 × PD_za (p < 0,01) i w C2 nachylenie PD przed < PD za; (iii) interakcja: |J(PARA_za) − J(PARA_przed)| przy d = 0 < 1/3 tej różnicy przy d = 8 (mediany po ziarnach, średnia po tarciach i zadaniach); (iv) próby po zmianie: PARA_przed mniej niż JEDEN i mniej niż PARA_za, p < 0,05 (24 pary)",
+    "odrzucone": "którekolwiek: (a) nachylenie PARA_przed ≥ 0,9 × min(PARA_za, JEDEN) — brak przewagi ≥ 10%; (b) JEDEN ma koszt ≤ PARA_przed przy każdym d ∈ {7, 8, 9} (mediany, średnia po tarciach i zadaniach); (c) PARA_za ma nachylenie ≤ 0,8 × JEDEN (p < 0,01), a PARA_przed i PARA_za różnią się o < 10% — liczy się podział pracy, nie świeżość",
+    "inaczej": "NIEROZSTRZYGNIĘTE"
+  },
+  "przewidywania": [
+    {
+      "tekst": "P1: nachylenie PD_przed < PD_za (C1)",
+      "p": 0.85
+    },
+    {
+      "tekst": "P2: nachylenie PARA_przed < PARA_za i < JEDEN o ≥ 20%",
+      "p": 0.65
+    },
+    {
+      "tekst": "P3: PARA_za ≈ JEDEN (różnica nachyleń < 20%)",
+      "p": 0.55
+    },
+    {
+      "tekst": "P4: przy d = 0 różnica PARA_przed − PARA_za < 1/3 różnicy przy d = 8",
+      "p": 0.7
+    },
+    {
+      "tekst": "P5: przewaga PARA_przed nad JEDEN większa dla celu ruchomego niż nieruchomego",
+      "p": 0.6
+    },
+    {
+      "tekst": "P6: po zmianie U4a/U4b PARA_przed i PD_przed potrzebują mniej prób niż JEDEN i PD_za",
+      "p": 0.55
+    },
+    {
+      "tekst": "P7: KLASYKA_przed (dostrojone PD + kompensacja przed opóźnieniem) dorównuje PARA_przed albo ją bije na zadaniu nieruchomym (teza może być T1 w innym języku)",
+      "p": 0.5
+    },
+    {
+      "tekst": "P8: C2: nachylenie PD przed < PD za; serwo pozycyjne najpłaskie",
+      "p": 0.8
+    },
+    {
+      "tekst": "P9: przecięcie kanału w teście podnosi koszt PARA_przed w zakresie o ≥ 10% (planista jest używany)",
+      "p": 0.6
+    },
+    {
+      "tekst": "P10: w komórce d = 8 × tarcie × 0,45 PD_przed nie przegrywa z NN, a PD_za przegrywa (powtórka zjawiska z Iteracji 83–86 i jego odwrócenie)",
+      "p": 0.6
+    }
+  ],
+  "rdzen_jesli_za_dlugo": "bez celu ruchomego w adaptacji (już jest), adaptacja tylko U4a, 12 ziaren; C2 tylko d ∈ {0, 5, 8}",
+  "ograniczenia_z_gory": "uczeni tylko w C1; C2 tylko klasyka; prawo impedancji szybkiej części bez parametrów (para = planista + prawo), więc „dwa modele” to planista + ustalone prawo; szybka część liczy z częstotliwością sterowania (100 Hz), nie szybciej; szum czujników ten sam po obu stronach opóźnienia; uczenie gradientem przez symulator o znanych parametrach (nie RL)",
+  "jednostka_krokow_symulacji": "kroki sterowania po 10 ms (każdy = 5 podkroków fizyki); trening: 2400 × 256 × 60; klasyka: ≥ 30 par wzmocnień × 12 ramion × 30 zadań × 300 kroków"
+}

@@ -150,3 +150,14 @@ Polecenie użytkownika: „My tutaj mieliśmy sprawdzać future of machine learn
 
 ### Uzupełnienie v7 (2026-12-05 13:17 UTC): robotyka i VLA
 Polecenie użytkownika: „Raczej skup się na właśnie robotyce, na tych VLA-ach niż na LLM-ach”. Dziedziną jest uczenie robotów, w szczególności modele vision-language-action; wyniki z modeli językowych tylko jako analogie. Środowiska testowe: symulatory manipulacji, tanie ramię opcjonalnie. Wcześniejsze uzupełnienie (zasady ogólne, nie pisanie robotem, ≥ 2 rodzaje środowisk) obowiązuje w obrębie robotyki: ≥ 2 różne rodzaje zadań lub ciał robota.
+
+
+## Aktualizacja v8 (2026-12-05 14:02 UTC, zegar systemowy) — pomiary lokalne: eksperyment E2 na laptopie
+
+Polecenie użytkownika (2026-12-05): wykonać pomiar E2 (szybka pętla przed opóźnieniem i za nim) skillem `pomiar-adaptacji-robota`, w symulacji, na gałęzi `pomiary-lokalne` (z `origin/main-h49min`; na `main-h49min` pracuje równolegle inna sesja — jej notatki pobierać przez `git merge origin/main-h49min`). Następny w kolejce E1; dalsze eksperymenty tylko po zgodzie użytkownika. Później tego samego dnia: „rób sobie co chcesz, ważne, żebyś działał dalej” — praca w pętli bez czekania na odpowiedź.
+
+- **Sprzęt [VERIFIED 2026-12-05 14:02 UTC: sysctl, sw_vers, system_profiler, torch]:** Apple M1 Max (8 rdzeni wydajnych + 2 energooszczędne = 10), 32 GiB pamięci wspólnej, GPU 24 rdzenie (Metal 4), macOS 27.2.1 (arm64); `.venv` z pakietami systemowymi miniforge: Python 3.14.7, torch 2.11.0 (MPS zbudowane i dostępne, mnożenie macierzy na `mps` działa; CUDA brak), numpy 2.2.6, mujoco 4.1.0, pytest 9.2.0; 8 wątków torch domyślnie. Dysk: 175 GiB wolne. Uśpienie systemu wyłączone (`pmset`: SleepDisabled 1); długie biegi i tak pod `caffeinate -i`.
+- **Limity:** RAM ≤ 75% = 24 GiB łącznie dla moich procesów; pamięć karty (wspólna) ≤ 85%; obcy proces użytkownika z innego projektu (hardware/real_arm) — nie dotykać.
+- **Środowisko:** `pip install -r requirements.txt` — wszystko spełnione; `bash scripts/fetch_data.sh` — wszystkie sumy OK (enwik8, BabyLM, train.bin, BLiMP, SO-ARM100 79a68d4); `pytest` (szybkie, domyślne `-m 'not slow'`) — przechodzi, kod wyjścia 0.
+- **Tylko symulacja.** Żadnych komend do portów szeregowych ani USB, nawet jeśli ramię jest podłączone; fizyczny robot tylko po wyraźnej zgodzie użytkownika na konkretny eksperyment.
+- Czasy z tej maszyny cytować jako `[VERIFIED: M1 Max]`; nie mieszać z czasami kontenera z v5.
