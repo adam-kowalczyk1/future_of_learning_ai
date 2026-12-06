@@ -1,0 +1,206 @@
+{
+ "etap": "main",
+ "ziarna": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11
+ ],
+ "podsumowanie": {
+  "L2|U1": {
+   "n": 12,
+   "osiagnelo": 12,
+   "odsetek": 1.0,
+   "mediana": 4.0,
+   "mediana_cenzurowana": false,
+   "J0_mediana": 0.14055,
+   "J_koniec_mediana": 0.12398,
+   "pole_mediana": 0.12481
+  },
+  "L2|U2": {
+   "n": 12,
+   "osiagnelo": 5,
+   "odsetek": 0.4166666666666667,
+   "mediana": 21.0,
+   "mediana_cenzurowana": true,
+   "J0_mediana": 0.62911,
+   "J_koniec_mediana": 0.64694,
+   "pole_mediana": 0.66354
+  },
+  "L2|U6": {
+   "n": 12,
+   "osiagnelo": 12,
+   "odsetek": 1.0,
+   "mediana": 0.0,
+   "mediana_cenzurowana": false,
+   "J0_mediana": 0.09683,
+   "J_koniec_mediana": 0.09562,
+   "pole_mediana": 0.09522
+  },
+  "L4|U1": {
+   "n": 12,
+   "osiagnelo": 0,
+   "odsetek": 0.0,
+   "mediana": 21.0,
+   "mediana_cenzurowana": true,
+   "J0_mediana": 0.14756,
+   "J_koniec_mediana": 0.13107,
+   "pole_mediana": 0.13291
+  },
+  "L4|U2": {
+   "n": 12,
+   "osiagnelo": 2,
+   "odsetek": 0.16666666666666666,
+   "mediana": 21.0,
+   "mediana_cenzurowana": true,
+   "J0_mediana": 0.63282,
+   "J_koniec_mediana": 0.643,
+   "pole_mediana": 0.68017
+  },
+  "L4|U6": {
+   "n": 12,
+   "osiagnelo": 0,
+   "odsetek": 0.0,
+   "mediana": 21.0,
+   "mediana_cenzurowana": true,
+   "J0_mediana": 0.11674,
+   "J_koniec_mediana": 0.11331,
+   "pole_mediana": 0.11361
+  },
+  "L4v|U1": {
+   "n": 12,
+   "osiagnelo": 12,
+   "odsetek": 1.0,
+   "mediana": 0.0,
+   "mediana_cenzurowana": false,
+   "J0_mediana": 0.11925,
+   "J_koniec_mediana": 0.11112,
+   "pole_mediana": 0.11181
+  },
+  "L4v|U2": {
+   "n": 12,
+   "osiagnelo": 6,
+   "odsetek": 0.5,
+   "mediana": 18.5,
+   "mediana_cenzurowana": false,
+   "J0_mediana": 0.62062,
+   "J_koniec_mediana": 0.64273,
+   "pole_mediana": 0.67621
+  },
+  "L4v|U6": {
+   "n": 12,
+   "osiagnelo": 12,
+   "odsetek": 1.0,
+   "mediana": 0.0,
+   "mediana_cenzurowana": false,
+   "J0_mediana": 0.08416,
+   "J_koniec_mediana": 0.08265,
+   "pole_mediana": 0.08283
+  },
+  "L4p|U1": {
+   "n": 12,
+   "osiagnelo": 12,
+   "odsetek": 1.0,
+   "mediana": 0.0,
+   "mediana_cenzurowana": false,
+   "J0_mediana": 0.11925,
+   "J_koniec_mediana": 0.10573,
+   "pole_mediana": 0.10643
+  },
+  "L4p|U2": {
+   "n": 12,
+   "osiagnelo": 12,
+   "odsetek": 1.0,
+   "mediana": 0.0,
+   "mediana_cenzurowana": false,
+   "J0_mediana": 0.62062,
+   "J_koniec_mediana": 0.6161,
+   "pole_mediana": 0.61633
+  },
+  "L4p|U6": {
+   "n": 12,
+   "osiagnelo": 12,
+   "odsetek": 1.0,
+   "mediana": 0.0,
+   "mediana_cenzurowana": false,
+   "J0_mediana": 0.08416,
+   "J_koniec_mediana": 0.08113,
+   "pole_mediana": 0.08126
+  },
+  "L0|U1": {
+   "n": 12,
+   "osiagnelo": 0,
+   "odsetek": 0.0,
+   "mediana": 21.0,
+   "mediana_cenzurowana": true,
+   "J0_mediana": 1.68563,
+   "J_koniec_mediana": 0.2333,
+   "pole_mediana": 0.67262
+  },
+  "L0|U2": {
+   "n": 12,
+   "osiagnelo": 1,
+   "odsetek": 0.08333333333333333,
+   "mediana": 21.0,
+   "mediana_cenzurowana": true,
+   "J0_mediana": 1.67641,
+   "J_koniec_mediana": 0.71113,
+   "pole_mediana": 0.80307
+  },
+  "L0|U6": {
+   "n": 12,
+   "osiagnelo": 0,
+   "odsetek": 0.0,
+   "mediana": 21.0,
+   "mediana_cenzurowana": true,
+   "J0_mediana": 1.6527,
+   "J_koniec_mediana": 0.71469,
+   "pole_mediana": 1.72466
+  }
+ },
+ "testy": {
+  "L2<L4p": {
+   "proby_srednia_roznica": -7.083,
+   "proby_p": 1.0,
+   "ziaren_na_korzysc_a": 0,
+   "pole_srednia_roznica": -0.02948,
+   "pole_p": 1.0,
+   "pole_mediana_a_mniejsze": false
+  },
+  "L2<L4v": {
+   "proby_srednia_roznica": -2.361,
+   "proby_p": 0.95947265625,
+   "ziaren_na_korzysc_a": 3,
+   "pole_srednia_roznica": 0.04104,
+   "pole_p": 0.083740234375,
+   "pole_mediana_a_mniejsze": false
+  },
+  "L4v<L4": {
+   "proby_srednia_roznica": 15.667,
+   "proby_p": 0.000244140625,
+   "ziaren_na_korzysc_a": 12,
+   "pole_srednia_roznica": 0.00807,
+   "pole_p": 0.447021484375,
+   "pole_mediana_a_mniejsze": true
+  },
+  "L4p<L4v": {
+   "proby_srednia_roznica": 4.722,
+   "proby_p": 0.000244140625,
+   "ziaren_na_korzysc_a": 12,
+   "pole_srednia_roznica": 0.07052,
+   "pole_p": 0.000244140625,
+   "pole_mediana_a_mniejsze": true
+  }
+ },
+ "werdykt": {
+  "werdykt": "ODRZUCONE"
+ }
+}

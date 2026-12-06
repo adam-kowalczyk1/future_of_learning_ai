@@ -1,0 +1,152 @@
+{
+ "etap": "pilot",
+ "ziarna": [
+  100,
+  101
+ ],
+ "podsumowanie": {
+  "L2|U1": {
+   "n": 2,
+   "osiagnelo": 1,
+   "odsetek": 0.5,
+   "mediana": 11.5,
+   "mediana_cenzurowana": false,
+   "J0_mediana": 0.13997,
+   "J_koniec_mediana": 0.12518,
+   "pole_mediana": 0.12659
+  },
+  "L2|U2": {
+   "n": 2,
+   "osiagnelo": 1,
+   "odsetek": 0.5,
+   "mediana": 14.5,
+   "mediana_cenzurowana": false,
+   "J0_mediana": 0.62665,
+   "J_koniec_mediana": 0.63996,
+   "pole_mediana": 0.65173
+  },
+  "L2|U6": {
+   "n": 2,
+   "osiagnelo": 2,
+   "odsetek": 1.0,
+   "mediana": 0.0,
+   "mediana_cenzurowana": false,
+   "J0_mediana": 0.09505,
+   "J_koniec_mediana": 0.09716,
+   "pole_mediana": 0.09516
+  },
+  "L4|U1": {
+   "n": 2,
+   "osiagnelo": 0,
+   "odsetek": 0.0,
+   "mediana": 21.0,
+   "mediana_cenzurowana": true,
+   "J0_mediana": 0.14756,
+   "J_koniec_mediana": 0.13073,
+   "pole_mediana": 0.13201
+  },
+  "L4|U2": {
+   "n": 2,
+   "osiagnelo": 0,
+   "odsetek": 0.0,
+   "mediana": 21.0,
+   "mediana_cenzurowana": true,
+   "J0_mediana": 0.63282,
+   "J_koniec_mediana": 1.09453,
+   "pole_mediana": 1.34131
+  },
+  "L4|U6": {
+   "n": 2,
+   "osiagnelo": 0,
+   "odsetek": 0.0,
+   "mediana": 21.0,
+   "mediana_cenzurowana": true,
+   "J0_mediana": 0.11674,
+   "J_koniec_mediana": 0.11345,
+   "pole_mediana": 0.1137
+  },
+  "L4v|U1": {
+   "n": 2,
+   "osiagnelo": 2,
+   "odsetek": 1.0,
+   "mediana": 0.0,
+   "mediana_cenzurowana": false,
+   "J0_mediana": 0.11925,
+   "J_koniec_mediana": 0.11162,
+   "pole_mediana": 0.1151
+  },
+  "L4p|U1": {
+   "n": 2,
+   "osiagnelo": 2,
+   "odsetek": 1.0,
+   "mediana": 0.0,
+   "mediana_cenzurowana": false,
+   "J0_mediana": 0.11925,
+   "J_koniec_mediana": 0.10575,
+   "pole_mediana": 0.1064
+  },
+  "L4p|U2": {
+   "n": 2,
+   "osiagnelo": 2,
+   "odsetek": 1.0,
+   "mediana": 0.0,
+   "mediana_cenzurowana": false,
+   "J0_mediana": 0.62062,
+   "J_koniec_mediana": 0.61608,
+   "pole_mediana": 0.61636
+  },
+  "L4p|U6": {
+   "n": 2,
+   "osiagnelo": 2,
+   "odsetek": 1.0,
+   "mediana": 0.0,
+   "mediana_cenzurowana": false,
+   "J0_mediana": 0.08416,
+   "J_koniec_mediana": 0.08111,
+   "pole_mediana": 0.08131
+  },
+  "L0|U1": {
+   "n": 2,
+   "osiagnelo": 0,
+   "odsetek": 0.0,
+   "mediana": 21.0,
+   "mediana_cenzurowana": true,
+   "J0_mediana": 1.60938,
+   "J_koniec_mediana": 0.64814,
+   "pole_mediana": 1.34031
+  },
+  "L0|U2": {
+   "n": 2,
+   "osiagnelo": 0,
+   "odsetek": 0.0,
+   "mediana": 21.0,
+   "mediana_cenzurowana": true,
+   "J0_mediana": 1.66126,
+   "J_koniec_mediana": 0.64271,
+   "pole_mediana": 0.85315
+  },
+  "L0|U6": {
+   "n": 2,
+   "osiagnelo": 0,
+   "odsetek": 0.0,
+   "mediana": 21.0,
+   "mediana_cenzurowana": true,
+   "J0_mediana": 1.65293,
+   "J_koniec_mediana": 0.95399,
+   "pole_mediana": 2.31259
+  }
+ },
+ "testy": {
+  "L2<L4p": {
+   "proby_srednia_roznica": -8.667,
+   "proby_p": 1.0,
+   "ziaren_na_korzysc_a": 0,
+   "pole_srednia_roznica": -0.02314,
+   "pole_p": 1.0,
+   "pole_mediana_a_mniejsze": false
+  }
+ },
+ "werdykt": {
+  "werdykt": "ODRZUCONE"
+ }
+}
