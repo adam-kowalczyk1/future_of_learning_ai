@@ -108,6 +108,26 @@
         "kroki_symulacji": 0,
         "godziny_gpu": 0
       }
+    },
+    {
+      "nazwa": "L4v",
+      "rola": "klasyka",
+      "opis": "dokładka (Iteracja 96): L4 (identyfikacja pełna najmniejszymi kwadratami, PD + kompensacja grawitacji + predyktor Smitha za opóźnieniem, siatka 3 × 3 po aktualizacjach) z celem przesuniętym na chwilę przyłożenia: q* + dq*·d·dt, d = opóźnienie modelu",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "L4p",
+      "rola": "klasyka",
+      "opis": "dokładka (Iteracja 96): L4v z poprawną budową usterek — ciało sztywne nominalne (znane z konstrukcji), identyfikacja napędu każdego stawu z prób po usterce (wzmocnienie k_j i martwa strefa dz_j: siatka dz 0–0,30 co 0,025 + najmniejsze kwadraty dla k; zablokowany staw 2, gdy średnia |dq_2| < 0,05 rad/s), polecenie przez odwrócony model napędu",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
     }
   ],
   "adaptacja": "próba = epizod 3 s na zadaniu B (cel ruchomy) bieżącą polityką; chwila usterki znana (ograniczenie rdzenia); aktualizacje po próbach 1, 2, 4, 8, 16: model (zespół 3 MLP) dopasowany do danych (L0: tylko po usterce; L2, L3: po usterce × 4 + gaworzenie; L2-pom: po usterce × 4 + gaworzenie pomieszane), polityka (MLP 64, historia 10 akcji) dostrajana 300 krokami w modelu na celach ruchomych; L4: identyfikacja i ponowne strojenie siatką",
@@ -164,5 +184,33 @@
   "zmiany_przed_pilotem": [
     "budżety obliczeń na aktualizację: dopasowanie modelu 800 kroków (było 1500), polityka 150 kroków (było 300), start 300 (było 600) — czas biegu",
     "kryterium: tolerancja bezwzględna 0,25 × J_ref(zdrowe) zamiast 1,25 × J_ref(usterka) — przy U2 wyrocznia ma J = 0,615 (cel nieosiągalny w stawie 2) i próg mnożnikowy dawałby zapas 0,15"
-  ]
+  ],
+  "dokladka_96": {
+    "pytanie": "Czy przewaga L2 nad klasyką utrzymuje się wobec klasyki, która (L4v) celuje w cel z chwili przyłożenia polecenia, i (L4p) dodatkowo ma poprawną budowę usterek?",
+    "co_wiadomo_przed_rejestracja": "diagnostyka (bez prób, dokładnie znana usterka, siatka 3 × 3 wokół wzmocnień nominalnych): klasyka bez przesunięcia celu — zdrowe 0,1088, U1 0,137, U6 0,1137; z przesunięciem — 0,0763, 0,106, 0,0814 (wyrocznia zdrowa 0,0767; progi U1 0,12627, U6 0,1036); pierwszy pilot L4p bez przesunięcia celu (archiwum logs/E1/pilot_L4p_bez_przesuniecia): U1 i U6 bez kryterium (0,136 / 0,113), U2 od razu",
+    "miara": "jak w głównym: próby do kryterium (budżet 20, sustain 3), J po 0 próbach, pole pod krzywą kosztu (próby 0–20); test po ziarnie: średnia z trzech usterek na ziarno (usterki dzielą ziarna), sign_flip_p dokładny (12 par); brak kryterium → 21",
+    "werdykt": {
+      "potwierdzone": "L2 lepszy od L4p: średnia różnica prób po ziarnie > 0 i p < 0,05 ORAZ średnia różnica pola pod krzywą > 0 i p < 0,05",
+      "odrzucone": "średnia różnica prób L4p − L2 po ziarnie ≤ 0 i mediana różnicy pola nie na korzyść L2",
+      "inaczej": "NIEROZSTRZYGNIĘTE"
+    },
+    "przewidywania": [
+      {
+        "tekst": "D1: L4p osiąga kryterium na U1 w ≤ 2 próbach w ≥ 9 z 12 ziaren",
+        "p": 0.7
+      },
+      {
+        "tekst": "D2: L4p osiąga kryterium na U6 od razu (0 prób) w ≥ 9 z 12 ziaren",
+        "p": 0.6
+      },
+      {
+        "tekst": "D3: werdykt dokładki ODRZUCONE (L2 nie lepszy od najlepszej klasyki)",
+        "p": 0.75
+      },
+      {
+        "tekst": "D4: L4v (samo przesunięcie celu) osiąga kryterium na U6, ale nie na U1 (bez osobnego wzmocnienia stawu)",
+        "p": 0.45
+      }
+    ]
+  }
 }

@@ -32,14 +32,19 @@ spec.loader.exec_module(E2)
 
 HIST, UMAX = E2.HIST, E2.UMAX
 LEARNERS = {"PARA_przed_M10": ("imp", "przed", 64, 10, False), "FLAGA_przed_M10": ("imp", "przed", 64, 10, True),
-            "PARA_za_M10": ("imp", "za", 64, 10, False), "JEDEN_M10": ("tau", "za", 87, 10, False)}
+            "PARA_za_M10": ("imp", "za", 64, 10, False), "JEDEN_M10": ("tau", "za", 87, 10, False),
+            # dokładka (Iteracja 96): rzadszy planista; _ct = cel z chwili planowania (ekstrapolowany liniowo), nie strumień z zadania
+            "PARA_przed_M25": ("imp", "przed", 64, 25, False), "PARA_przed_M100": ("imp", "przed", 64, 100, False),
+            "JEDEN_M25": ("tau", "za", 87, 25, False), "JEDEN_M100": ("tau", "za", 87, 100, False),
+            "PARA_przed_M10_ct": ("imp", "przed", 64, 10, False, True), "PARA_przed_M25_ct": ("imp", "przed", 64, 25, False, True),
+            "PARA_przed_M100_ct": ("imp", "przed", 64, 100, False, True)}
 OUT = ROOT / "logs" / "E5"
 
 
 class Learner5(E2.Learner):
-    def __init__(s, kind, side, width, M=1, flag=False):
+    def __init__(s, kind, side, width, M=1, flag=False, ct=False):
         super().__init__(kind, side, width)
-        s.M, s.flag, s.fb = M, flag, None
+        s.M, s.flag, s.fb, s.ct = M, flag, None, ct
         if flag:
             s.net = mlp(16 + s.k * HIST, width, s.k)
             nn.init.zeros_(s.net[-1].weight)
@@ -63,7 +68,7 @@ def make5(name, seed=0):
 
 def run5(L, arm: Arm, q, dq, tgt, T, hist, gen=None, noise=0.0, pend="zero", override=None, rec=None, train=False, rate_pen=1e-2, raw_log=None):
     """Jak E2.run, plus: planista co L.M kroków (wiadomość trzymana), flaga zwrotna (L.flag), raw_log — wiadomość w każdym kroku."""
-    M, flag = getattr(L, "M", 1), getattr(L, "flag", False)
+    M, flag, ct = getattr(L, "M", 1), getattr(L, "flag", False), getattr(L, "ct", False)
     p, d, n = arm.p, arm.p.delay, q.shape[0]
     queue = []
     for j in range(d):
@@ -84,12 +89,16 @@ def run5(L, arm: Arm, q, dq, tgt, T, hist, gen=None, noise=0.0, pend="zero", ove
         qt, dqt = tgt(t)
         if flag:
             L.fb = fb
+        if t % M == 0:
+            t_k, qt_k, dqt_k = t, qt, dqt
         if override is not None:
             raw = override(t)
         elif held is None or t % M == 0:
             raw = held = L.plan(qo, dqo, qt, dqt, hist)
         else:
             raw = held
+        if ct:  # prawo przy napędzie zna cel tylko z chwili planowania: nastawa + prędkość, ekstrapolacja liniowa
+            qt, dqt = qt_k + dqt_k * (t - t_k) * p.dt, dqt_k
         if raw_log is not None:
             raw_log.append(raw)
         hist = torch.cat([hist[:, L.k :], raw], 1)
@@ -160,7 +169,8 @@ def main():
         if f.exists():
             return
         L = make5(a.learner, a.seed)
-        E2.train(L, sample_arms(16, 100), a.steps, a.lr, torch.Generator().manual_seed(1000 * a.seed + 10 + list(LEARNERS).index(a.learner)))
+        E2.train(L, sample_arms(16, 100), a.steps, a.lr, torch.Generator().manual_seed(1000 * a.seed + 10 + list(LEARNERS).index(a.learner)),
+                 H=max(60, L.M))  # horyzont treningu ≥ przerwa planisty (M ≤ 60: bez zmian)
         val = sum(E2.J_of(L, arm, E2.static_tasks(4321)).mean().item() for arm in sample_arms(12, 200)) / 12
         out = {"learner": a.learner, "seed": a.seed, "steps": a.steps, "lr": a.lr, "params": sum(p.numel() for p in L.parameters()), "val_in": round(val, 5)}
         if not a.no_grid:

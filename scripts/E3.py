@@ -47,7 +47,7 @@ REGION = {"A": (95.0, 175.0), "B": (5.0, 85.0)}
 RMIN, RMAX = 0.17, 0.24
 COND = {"A0": ("A", None, (0.0, 0.0)), "G1": ("B", None, (0.0, 0.0)), "G2": ("A", None, (0.06, 0.0)),
         "D1": ("A", "U1", (0.0, 0.0)), "C": ("B", "U1", (0.0, 0.0))}
-LEARNERS = {"R_abs": 4, "R_rel": 2, "R_skrot": 6, "R_pop": 72, "R_pop_pom": 72, "R_dwu": 2}
+LEARNERS = {"R_abs": 4, "R_rel": 2, "R_skrot": 6, "R_pop": 72, "R_pop_pom": 72, "R_dwu": 2, "R_rff": 72}  # R_rff: dokładka, Iteracja 96
 BUDGET, SUSTAIN, K_STEPS, TOL = 10, 3, 40, 0.25
 BOX = (-0.30, 0.36, -0.06, 0.30)  # x0, x1, y0, y1 — przestrzeń robocza z zapasem na przesunięcie bazy
 OUT = ROOT / "logs" / "E3"
@@ -112,10 +112,16 @@ class Learner(nn.Module):
         if kind == "R_pop_pom":  # stała permutacja pól: miejsce → kod środka innego, losowego pola
             perm = torch.randperm(NB * NB, generator=torch.Generator().manual_seed(40_000 + seed))
             s.register_buffer("scr", bin_centers()[perm])
+        if kind == "R_rff":  # losowe cechy Fouriera: to samo jądro co populacja (szerokość σ√2), ale każda cecha globalna
+            g = torch.Generator().manual_seed(41_000 + seed)
+            s.register_buffer("W", torch.randn(2, 36, generator=g) / (SIGMA * 2**0.5))
+            s.register_buffer("b", 2 * torch.pi * torch.rand(36, generator=g))
 
     def code(s, p):
         if s.kind == "R_pop":
             return pop_code(p)
+        if s.kind == "R_rff":
+            return torch.cos(p @ s.W + s.b)
         ix = ((p[:, 0] - BOX[0]) / (BOX[1] - BOX[0]) * NB).long().clamp(0, NB - 1)
         iy = ((p[:, 1] - BOX[2]) / (BOX[3] - BOX[2]) * NB).long().clamp(0, NB - 1)
         return pop_code(s.scr[ix * NB + iy])
@@ -128,7 +134,8 @@ class Learner(nn.Module):
             return UMAX * torch.tanh(s.body(torch.cat([prop, v], 1)))
         f = {"R_abs": lambda: torch.cat([tgt, hand], 1) / 0.25, "R_rel": lambda: rel,
              "R_skrot": lambda: torch.cat([rel, tgt / 0.25, hand / 0.25], 1),
-             "R_pop": lambda: torch.cat([s.code(tgt), s.code(hand)], 1), "R_pop_pom": lambda: torch.cat([s.code(tgt), s.code(hand)], 1)}[k]()
+             "R_pop": lambda: torch.cat([s.code(tgt), s.code(hand)], 1), "R_pop_pom": lambda: torch.cat([s.code(tgt), s.code(hand)], 1),
+             "R_rff": lambda: torch.cat([s.code(tgt), s.code(hand)], 1)}[k]()
         return UMAX * torch.tanh(s.net(torch.cat([prop, f], 1)))
 
 

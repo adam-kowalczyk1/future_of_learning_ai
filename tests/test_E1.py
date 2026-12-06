@@ -29,3 +29,21 @@ def test_faults():
     q0, qt = tasks(3, torch.Generator().manual_seed(2))
     _, rec = E1.rollout(arm, lambda q, dq, t, dt_, b: 3 * (t - q), q0, E1.E2.static_target(qt), torch.Generator().manual_seed(3))
     assert (rec[-1][0][:, 1] - q0[:, 1]).abs().max() < 0.02  # staw 2 stoi (tylko szum czujnika)
+
+
+def test_identify_act_recovers_fault_structure():
+    """L4p: z dwóch epizodów ruchu po usterce identyfikacja napędu odzyskuje wzmocnienie (U1), martwą strefę (U6), blokadę (U2)."""
+    def data(fault):
+        gen = torch.Generator().manual_seed(5)
+        q0, qt = tasks(2, gen)
+        kp = 1 + 5 * torch.rand(2, 2, generator=gen)
+        _, rec = E1.rollout(E1.FaultArm(fault), lambda q, dq, t, dt_, b: kp * (t - q) - 0.2 * dq, q0, E1.E2.static_target(qt), gen, act_noise=0.15)
+        return rec
+
+    _, i1 = E1.identify_act(data("U1"))
+    assert abs(i1["k"][0] - 0.5) < 0.1 and abs(i1["k"][1] - 1.0) < 0.15 and not i1["zablokowany_2"]
+    _, i6 = E1.identify_act(data("U6"))
+    assert all(abs(z - E1.DB) <= 0.05 for z in i6["dz"])
+    m2, i2 = E1.identify_act(data("U2"))
+    assert i2["zablokowany_2"] and abs(i2["k"][0] - 1.0) < 0.15
+    assert torch.equal(m2.inverse(torch.tensor([[0.3, 0.4]]))[:, 1], torch.zeros(1))

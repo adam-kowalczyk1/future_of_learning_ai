@@ -140,6 +140,76 @@
         "kroki_symulacji": 0,
         "godziny_gpu": 0
       }
+    },
+    {
+      "nazwa": "PARA_przed_M25",
+      "rola": "badany",
+      "opis": "dokładka (Iteracja 96): para: planista + prawo impedancji przy napędzie, planista co 25 kroków (250 ms); cel z zadania w każdym kroku (jak w Iteracji 94); horyzont treningu 60 kroków",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "PARA_przed_M100",
+      "rola": "badany",
+      "opis": "dokładka (Iteracja 96): para: planista + prawo impedancji przy napędzie, planista co 100 kroków (1000 ms); cel z zadania w każdym kroku (jak w Iteracji 94); horyzont treningu 100 kroków",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "JEDEN_M25",
+      "rola": "jeden_model_tej_samej_wielkosci",
+      "opis": "dokładka (Iteracja 96): jeden model (moment trzymany), planista co 25 kroków (250 ms); horyzont treningu 60 kroków",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "JEDEN_M100",
+      "rola": "jeden_model_tej_samej_wielkosci",
+      "opis": "dokładka (Iteracja 96): jeden model (moment trzymany), planista co 100 kroków (1000 ms); horyzont treningu 100 kroków",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "PARA_przed_M10_ct",
+      "rola": "badany",
+      "opis": "dokładka (Iteracja 96): para: planista + prawo impedancji przy napędzie, planista co 10 kroków (100 ms); prawo przy napędzie zna cel tylko z chwili planowania (nastawa + prędkość, ekstrapolacja liniowa) — jak w modelu VLA, który sam wyznacza trajektorię; horyzont treningu 60 kroków",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "PARA_przed_M25_ct",
+      "rola": "badany",
+      "opis": "dokładka (Iteracja 96): para: planista + prawo impedancji przy napędzie, planista co 25 kroków (250 ms); prawo przy napędzie zna cel tylko z chwili planowania (nastawa + prędkość, ekstrapolacja liniowa) — jak w modelu VLA, który sam wyznacza trajektorię; horyzont treningu 60 kroków",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "PARA_przed_M100_ct",
+      "rola": "badany",
+      "opis": "dokładka (Iteracja 96): para: planista + prawo impedancji przy napędzie, planista co 100 kroków (1000 ms); prawo przy napędzie zna cel tylko z chwili planowania (nastawa + prędkość, ekstrapolacja liniowa) — jak w modelu VLA, który sam wyznacza trajektorię; horyzont treningu 100 kroków",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
     }
   ],
   "miara": {
@@ -176,5 +246,36 @@
     }
   ],
   "rdzen_jesli_za_dlugo": "bez FLAGA; 12 ziaren",
-  "ograniczenia_z_gory": "jedno ciało; „para” = planista + prawo impedancji bez parametrów (flaga to 2 liczby); M = 10 kroków = 100 ms (wolny planista VLA bywa wolniejszy); wyniki M = 1 z E2 z tych samych ziaren i tej samej procedury"
+  "ograniczenia_z_gory": "jedno ciało; „para” = planista + prawo impedancji bez parametrów (flaga to 2 liczby); M = 10 kroków = 100 ms (wolny planista VLA bywa wolniejszy); wyniki M = 1 z E2 z tych samych ziaren i tej samej procedury",
+  "dokladka_96": {
+    "pytanie": "Jak rzadko może działać planista, gdy prawo przy napędzie (a) dostaje cel z zadania w każdym kroku (jak w Iteracji 94), (b) zna cel tylko z chwili planowania — i czy para dalej wygrywa z jednym modelem przy tej samej liczbie wywołań sieci?",
+    "koszt": "wywołania sieci na sekundę = 100/M (para 10 760, jeden model 10 877 parametrów; ok. 2 operacje na parametr na wywołanie); prawo impedancji przy napędzie ok. 30 operacji na krok (100 na sekundę) — podane osobno, nie wliczone do budżetu wywołań",
+    "zastrzezenie_iteracji_94": "w Iteracji 94 prawo przy napędzie dostawało cel z zadania w każdym kroku, a jeden model nie — porównanie PARA_przed_M10 / JEDEN_M10 łączyło świeży odczyt przy napędzie ze strumieniem celu; wariant _ct rozdziela te dwie rzeczy",
+    "miara": "J w zakresie (d 4–6), nachylenie (d 4–9), próby po U4a; pary po ziarnie (12), sign_flip_p dokładny",
+    "werdykt": {
+      "potwierdzone": "(i) PARA_przed_M10_ct ≤ 1,15 × PARA_przed (M = 1, E2) ORAZ (ii) PARA_przed_M10_ct / JEDEN_M10 ≤ 0,8 w J w zakresie i w nachyleniu, oba p < 0,01",
+      "odrzucone": "PARA_przed_M10_ct > 1,5 × PARA_przed albo J PARA_przed_M10_ct ≥ J JEDEN_M10",
+      "inaczej": "NIEROZSTRZYGNIĘTE",
+      "opisowo": "granica M* = największe M ∈ {10, 25, 100}, przy którym J w zakresie ≤ 1,15 × J przy M = 1 — osobno dla (a), (b) i jednego modelu"
+    },
+    "przewidywania": [
+      {
+        "tekst": "D1: (a) PARA_przed_M100 ≤ 1,15 × PARA_przed (strumień celu wystarcza)",
+        "p": 0.6
+      },
+      {
+        "tekst": "D2: (b) PARA_przed_M10_ct ≤ 1,15 × PARA_przed",
+        "p": 0.6
+      },
+      {
+        "tekst": "D3: (b) PARA_przed_M100_ct > 1,5 × PARA_przed (cel sprzed 1 s za stary dla celu ruchomego)",
+        "p": 0.55
+      },
+      {
+        "tekst": "D4: przy każdym M para (b) lepsza od jednego modelu o tym samym M",
+        "p": 0.7
+      }
+    ],
+    "lr": "strojenie {3e-4, 1e-3, 3e-3}, ziarna 90, 91, 600 kroków, każdy uczeń osobno"
+  }
 }

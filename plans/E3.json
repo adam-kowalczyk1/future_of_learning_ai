@@ -131,6 +131,16 @@
         "kroki_symulacji": 0,
         "godziny_gpu": 0
       }
+    },
+    {
+      "nazwa": "R_rff",
+      "rola": "obca_struktura",
+      "opis": "dokładka (Iteracja 96, po przeglądzie): losowe cechy Fouriera cos(W·p + b), 36 na cel i 36 na końcówkę (72 wejścia jak R_pop); W ~ N(0, 1/(2σ²)), σ = 0,08 m, b ~ U(0, 2π), stałe dla ziarna — to samo jądro podobieństwa co populacja komórek miejsca (szerokość σ√2), ale każda cecha zmienia się w całej przestrzeni (brak lokalności)",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
     }
   ],
   "adaptacja": "próba = epizod 3 s na losowym celu z warunku po zmianie; uczeń uczy się WYŁĄCZNIE na celach i stanach startowych, które naprawdę widział w próbach: po każdej próbie 40 kroków gradientu przez model (identyfikacja najmniejszymi kwadratami z prób po zmianie; przed pierwszą identyfikacją model nominalny) na zestawie widzianych par (start, cel); ocena na 30 stałych celach z warunku po zmianie (termometr)",
@@ -177,5 +187,29 @@
     }
   ],
   "rdzen_jesli_za_dlugo": "bez R_skrot; 12 ziaren",
-  "ograniczenia_z_gory": "ramię 2-członowe: przejście stawy ↔ końcówka jest proste, więc R_dwu może być klasyką w innym kostiumie; adaptacja przez model z identyfikacji o dokładnej budowie (D1 nie jest dokładnie w budowie: osobne wzmocnienie stawu); bez przyrostów „fragmentami” (chunking); jedno ciało (C2 nie w rdzeniu)"
+  "ograniczenia_z_gory": "ramię 2-członowe: przejście stawy ↔ końcówka jest proste, więc R_dwu może być klasyką w innym kostiumie; adaptacja przez model z identyfikacji o dokładnej budowie (D1 nie jest dokładnie w budowie: osobne wzmocnienie stawu); bez przyrostów „fragmentami” (chunking); jedno ciało (C2 nie w rdzeniu)",
+  "dokladka_96": {
+    "pytanie": "Czy przewaga R_pop (jeśli jest) bierze się z lokalności komórek miejsca, czy z samej płynności kodu? R_pop_pom niszczy i sens, i ciągłość; R_rff zachowuje płynność i liczbę wejść, niszczy lokalność.",
+    "miara": "pole pod krzywą kosztu (próby 0–10) na G1 (główna) i G2; próby do kryterium; J w zerowym strzale; pary po ziarnie (12), sign_flip_p dokładny",
+    "werdykt": {
+      "potwierdzone": "na G1: mediana pola R_pop ≤ 0,95 × mediana R_rff i p < 0,05 (jednostronne, R_pop mniejsze)",
+      "odrzucone": "na G1: mediana pola R_rff ≤ mediana pola R_pop",
+      "inaczej": "NIEROZSTRZYGNIĘTE"
+    },
+    "przewidywania": [
+      {
+        "tekst": "D1: na G1 pole R_pop < R_rff (lokalność pomaga przy nowym rejonie)",
+        "p": 0.55
+      },
+      {
+        "tekst": "D2: na A0 (bez zmiany) R_rff w granicach ±5% od R_pop",
+        "p": 0.6
+      },
+      {
+        "tekst": "D3: na G1 R_rff lepszy od R_pop_pom (płynność pomaga)",
+        "p": 0.65
+      }
+    ],
+    "lr": "strojenie {1e-3, 3e-3, 1e-2}, ziarna 90, 91, 600 kroków; reguła z E3: 3e-3, chyba że inne lepsze o > 3% i stabilne"
+  }
 }

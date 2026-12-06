@@ -35,7 +35,7 @@ spec.loader.exec_module(E2)
 
 HIST, UMAX, DB, K_ENS = E2.HIST, E2.UMAX, 0.15, 3
 FAULTS = ("U1", "U2", "U6")
-LEARNERS = ("L0", "L2", "L3", "L4", "L2pom", "L2init")
+LEARNERS = ("L0", "L2", "L3", "L4", "L2pom", "L2init", "L4p", "L4v")  # dokładka, Iteracja 96: L4v = L4 + cel przesunięty; L4p = L4v + poprawna budowa usterek
 BUDGET, SUSTAIN, UPDATES, TOL = 20, 3, (1, 2, 4, 8, 16), 0.25
 BABBLE_EPS, FIT_STEPS, POL_STEPS, POL_STEPS0, LR = 50, 800, 150, 300, 3e-3
 OUT = ROOT / "logs" / "E1"
@@ -59,6 +59,68 @@ class FaultArm(Arm):
         m11 = s.A + 2 * s.B * torch.cos(q[:, 1])
         r1 = u[:, 0] - s.gravity(q)[:, 0] - p.bv * dq[:, 0] - p.tc * torch.tanh(dq[:, 0] / 0.05)
         return torch.stack([r1 / m11, -dq[:, 1] / (p.dt / p.sub)], 1)
+
+
+class ActArm(FaultArm):
+    """Model klasyki L4p: nominalne ciało sztywne (znane z konstrukcji) + zidentyfikowany napęd każdego stawu:
+    wzmocnienie k, martwa strefa dz, staw 2 zablokowany (ta sama budowa co usterki U1, U6, U2)."""
+
+    def __init__(s, k=(1.0, 1.0), dz=(0.0, 0.0), locked=False):
+        super().__init__("U2" if locked else None)
+        s.k, s.dz, s.locked = torch.tensor(k), torch.tensor(dz), locked
+
+    def accel(s, q, dq, u):
+        return super().accel(q, dq, torch.sign(u) * (u.abs() - s.dz).clamp(min=0) * s.k)
+
+    def inverse(s, tau):
+        """Polecenie, które daje moment tau: odwrotność martwej strefy i wzmocnienia; zablokowany staw 2 → 0."""
+        u = torch.sign(tau) * (tau.abs() / s.k + s.dz)
+        return u * torch.tensor([1.0, 0.0]) if s.locked else u
+
+
+class ClassicV(E2.Classic):
+    """L4 z celem przesuniętym na chwilę przyłożenia (q* + dq*·d·dt, d = opóźnienie modelu): polecenie działa po d krokach."""
+
+    def plan(s, q, dq, qt, dqt, hist):
+        return super().plan(q, dq, qt + dqt * s.model.p.delay * s.model.p.dt, dqt, hist)
+
+
+class ClassicPlus(E2.Classic):
+    """L4 (PD + kompensacja grawitacji + predyktor Smitha za opóźnieniem) z odwróconym modelem napędu ActArm i celem
+    przesuniętym na chwilę przyłożenia (q* + dq*·d·dt): polecenie działa dopiero po d krokach, więc celuje w cel z tej chwili
+    (zmiana po pierwszym pilocie: bez przesunięcia klasyka ma na zdrowym ramieniu J 0,109, z przesunięciem 0,076 — jak wyrocznia)."""
+
+    def plan(s, q, dq, qt, dqt, hist):
+        return super().plan(q, dq, qt + dqt * s.model.p.delay * s.model.p.dt, dqt, hist)
+
+    def _pd(s, q, dq, qt, dqt):
+        qg = torch.stack([qt[:, 0], q[:, 1]], 1) if s.model.locked else qt  # zablokowany staw 2: grawitacja przy jego kącie
+        return s.model.inverse(s.kp * (qt - q) + s.kd * (dqt - dq) + s.model.gravity(qg))
+
+
+def identify_act(rec, W=5, dz_grid=tuple(0.025 * i for i in range(13))):
+    """Napęd z prób po usterce, ciało sztywne nominalne: moment potrzebny do zaobserwowanego ruchu (te same okna co sysid)
+    wobec średniej z dz(polecenie sprzed `delay` kroków); na każdy staw siatka dz + najmniejsze kwadraty dla k."""
+    from src.learning.sysid import _rows, true_theta
+    nom = Arm()
+    q, dq, u = (torch.stack([r[i] for r in rec]).double() for i in (0, 1, 3))
+    T, d, dt = q.shape[0], nom.p.delay, nom.p.dt
+    starts = range(0, T - W, W)
+    th = torch.tensor(list(true_theta(nom).values()), dtype=torch.float64)
+    tau = torch.cat([_rows(q[t : t + W], dq[t : t + W], (dq[t + W] - dq[t]) / (W * dt), W) for t in starts]) @ th  # (okna·n, 2)
+    up = torch.cat([torch.zeros(d, *u.shape[1:], dtype=u.dtype), u])[:T]
+    locked = dq[..., 1].abs().mean().item() < 0.05
+    k, dz = [1.0, 1.0], [0.0, 0.0]
+    for j in (0,) if locked else (0, 1):
+        best = None
+        for z in dz_grid:
+            x = torch.cat([(torch.sign(up[t : t + W, :, j]) * (up[t : t + W, :, j].abs() - z).clamp(min=0)).mean(0) for t in starts])
+            kj = ((x * tau[:, j]).sum() / (x * x).sum().clamp(min=1e-9)).item()
+            res = ((tau[:, j] - kj * x) ** 2).mean().item()
+            if best is None or res < best[0]:
+                best = (res, z, kj)
+        dz[j], k[j] = best[1], min(max(best[2], 0.1), 3.0)
+    return ActArm(k, dz, locked), {"k": [round(x, 3) for x in k], "dz": dz, "zablokowany_2": locked}
 
 
 def rollout(arm, ctrl, q0, tgt, gen, act_noise=0.0):
@@ -194,14 +256,14 @@ def trials_after(curve, thr):
 def run_learner(name, fault, seed, thr):
     world, gen = FaultArm(fault), torch.Generator().manual_seed(70_000 + 97 * seed + FAULTS.index(fault))
     test_b, t0, info = E2.moving_tasks(), time.perf_counter(), {}
-    if name == "L4":
-        tune_task = task_b(10, torch.Generator().manual_seed(556))
+    if name in ("L4", "L4v", "L4p"):
+        tune_task, cls = task_b(10, torch.Generator().manual_seed(556)), {"L4": E2.Classic, "L4v": ClassicV, "L4p": ClassicPlus}[name]
 
         def tuned(model, start=None):
             """Siatka domknięta w modelu; po próbach: 3 × 3 wokół poprzedniego optimum (×½, ×1, ×2), rozszerzana do wnętrza."""
             g = {} if start is None else {"kps": [start[0] / 2, start[0], start[0] * 2], "kds": [start[1] / 2, start[1], start[1] * 2]}
-            (kp, kd), _, _ = E2.tune_classic("za", [model], lambda a_: a_, tune_task, **g)
-            return E2.Classic(kp, kd, model, "za")
+            (kp, kd), _, _ = E2.tune_classic("za", [model], lambda a_: a_, tune_task, cls=cls, **g)
+            return cls(kp, kd, model, "za")
 
         fn = OUT / "L4_nominal.json"  # przed pierwszą próbą: model nominalny (zdrowe ciało) — to samo dla ziaren i usterek
         if not fn.exists():
@@ -210,7 +272,7 @@ def run_learner(name, fault, seed, thr):
             json.dump({"kp": C.kp, "kd": C.kd}, open(tmp, "w"))
             tmp.replace(fn)
         k = json.load(open(fn))
-        L = E2.Classic(k["kp"], k["kd"], Arm(), "za")
+        L = ClassicPlus(k["kp"], k["kd"], ActArm(), "za") if name == "L4p" else cls(k["kp"], k["kd"], Arm(), "za")
     else:
         L = E2.make("NN", seed)  # ta sama polityka co NN w E2: MLP 64, historia 10 akcji, moment za opóźnieniem
         ens = Ensemble(seed)
@@ -232,9 +294,12 @@ def run_learner(name, fault, seed, thr):
         _, rec = rollout(world, ctrl_of(L), q0, tgt, gen)
         data.extend(rec)
         if trial in UPDATES:
-            if name == "L4":
+            if name in ("L4", "L4v"):
                 arm_id, inf = identify(data, world.p)
                 L, info[trial] = tuned(arm_id, (L.kp, L.kd)), {"delay": inf["delay"], "reszta": inf["reszta"]}
+            elif name == "L4p":
+                arm_id, info[trial] = identify_act(data)
+                L = tuned(arm_id, (L.kp, L.kd))
             else:
                 Dn = to_data(data)
                 D = Dn if D0 is None else {k: torch.cat([Dn[k]] * 4 + [D0[k]]) for k in Dn}

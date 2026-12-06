@@ -39,3 +39,22 @@ def test_flag_runs():
     L = E5.make5("FLAGA_przed_M10", 0)
     J = E5.E2.J_of(L, E5.Arm(), E2orig.static_tasks())
     assert torch.isfinite(J).all()
+
+
+def test_ct_reference_only_at_plan_time():
+    """_ct: przy M = 1 albo celu nieruchomym koszt jak przy strumieniu celu; przy M > 1 i celu ruchomym inny."""
+    arm, z = E5.Arm(E5.ArmParams(delay=5)), torch.zeros(30, 8 * E5.HIST)
+
+    def J(M, ct, task):
+        L = E5.Learner5("imp", "przed", 64, M=M, ct=ct)
+        torch.manual_seed(0)
+        for p in L.parameters():
+            p.data.normal_(0, 0.1)
+        q0, tgt = task
+        with torch.no_grad():
+            return E5.run5(L, arm, q0, torch.zeros_like(q0), tgt, 120, z, gen=torch.Generator().manual_seed(1), noise=1.0)[0]
+
+    mov, sta = E2orig.moving_tasks(), E2orig.static_tasks()
+    assert torch.allclose(J(1, True, mov), J(1, False, mov), atol=1e-6)
+    assert torch.allclose(J(25, True, sta), J(25, False, sta), atol=1e-6)
+    assert not torch.allclose(J(25, True, mov), J(25, False, mov), atol=1e-4)

@@ -256,13 +256,13 @@ def decoys(L, arm, task):
 
 
 # ---------- klasyka: strojenie siatką domkniętą ----------
-def tune_classic(side, arms, model_of, task, kps=None, kds=None, max_ext=4):
+def tune_classic(side, arms, model_of, task, kps=None, kds=None, max_ext=4, cls=None):
     """Siatka (K_P, K_D); jeśli optimum na krawędzi, siatka rozszerzana (×2 / ÷2) aż optimum jest wewnątrz (maks. max_ext)."""
     kps, kds, cache = list(kps or KP_GRID), list(kds or KD_GRID), {}
 
     def cost(kp, kd):
         if (kp, kd) not in cache:
-            cache[(kp, kd)] = sum(J_of(Classic(kp, kd, model_of(a), side), a, task).mean().item() for a in arms) / len(arms)
+            cache[(kp, kd)] = sum(J_of((cls or Classic)(kp, kd, model_of(a), side), a, task).mean().item() for a in arms) / len(arms)
         return cache[(kp, kd)]
 
     for _ in range(max_ext + 1):

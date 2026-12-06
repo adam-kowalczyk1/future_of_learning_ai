@@ -36,3 +36,17 @@ def test_scrambled_code_is_discontinuous():
     c = L.code(p)
     assert torch.allclose(c[0], c[1])  # to samo pole → ten sam kod
     assert (c[0] - c[2]).abs().sum() > 0.5 * (E3.pop_code(p[:1]) - E3.pop_code(p[2:])).abs().sum()  # sąsiednie pole → kod daleki
+
+
+def test_rff_code_smooth_like_population_but_global():
+    """R_rff: 72 wejścia, podobieństwo kodów maleje z odległością jak w populacji (to samo jądro), ale cechy są globalne."""
+    L = E3.Learner("R_rff", 0)
+    gen = torch.Generator().manual_seed(3)
+    p = torch.stack([E3.BOX[0] + 0.66 * torch.rand(400, generator=gen), E3.BOX[2] + 0.36 * torch.rand(400, generator=gen)], 1)
+    for dist in (0.03, 0.15):
+        q = p + dist * torch.nn.functional.normalize(torch.randn(400, 2, generator=gen), dim=1)
+        k_rff = (L.code(p) * L.code(q)).sum(1).mean() / (L.code(p) ** 2).sum(1).mean()
+        k_th = math.exp(-dist**2 / (4 * E3.SIGMA**2))  # jądro populacji o szerokości σ√2
+        assert abs(k_rff - k_th) < 0.12, (dist, k_rff, k_th)
+    assert (L.code(p).abs() > 0.5).float().mean() > 0.4  # większość cech aktywna wszędzie
+    assert (E3.pop_code(p) > 0.5).float().mean() < 0.1  # komórki miejsca: aktywne nieliczne
