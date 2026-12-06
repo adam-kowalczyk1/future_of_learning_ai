@@ -20,7 +20,7 @@ case $1 in
     for s in $SEEDS; do for L in $LEARNERS; do echo "$L $s $(lr_of $L)"; done; done |
       xargs -P "$P" -L 1 sh -c '$PY scripts/E3.py train --learner $0 --seed $1 --lr $2'
     { for s in $SEEDS; do for c in A0 G1 G2 D1 C; do for L in $LEARNERS; do echo "$L $s $(lr_of $L) $c"; done; echo "KLASYKA $s 0 $c"; done; done; } |
-      xargs -P "$P" -L 1 sh -c '$PY scripts/E3.py adapt --learner $0 --seed $1 --lr $2 --cond $3'
+      xargs -P "$P" -L 1 sh -c '$PY scripts/E3.py adapt --learner $0 --seed $1 --lr ${ADAPT_LR:-1e-3} --cond $3'
     if [ "$1" = main ]; then $PY scripts/E3_analyze.py main; fi
     ;;
   *) echo "etap: prep | pilot | main"; exit 2 ;;
