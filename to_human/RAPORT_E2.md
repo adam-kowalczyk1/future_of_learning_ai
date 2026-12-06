@@ -1,5 +1,7 @@
 # E2 — szybka pętla przy silniku czy w komputerze? (Iteracja 91, 2026-12-06 01:41 UTC)
 
+> **Korekta po przeglądzie (2026-12-06 10:20 UTC).** Werdykt bez zmian, ale co do znaczenia: to wynik o **miejscu pętli** — świeży odczyt przy napędzie pozwala skorygować ruch mimo spóźnionego polecenia. Nie pokazuje szczególnej przewagi dwóch **uczących się** modeli: szybka część „pary” to ręcznie zapisane prawo bez parametrów, a dostrojona klasyka przy napędzie ma prawie ten sam przyrost kosztu (0,0078 wobec 0,0071) i tę samą liczbę prób. Liczba prób po ziarnach (dwie zmiany dzielą te same ziarna): para przy napędzie lepsza od jednego modelu i od pary w komputerze w 12 z 12 ziaren, p = 1/4096.
+
 **Co sprawdzaliśmy:** czy prosty odruch (regulator), który liczy przy silniku na świeżym odczycie, sprawia, że robot mniej traci, gdy rozkazy docierają z większym opóźnieniem — i czy tę samą przewagę daje ten sam odruch liczony w komputerze albo jeden większy model tej samej wielkości co para „planista + odruch”.
 
 Wszystko w symulacji. Ramię 2-członowe (uczniowie uczeni, 12 ziaren) i SO-ARM100 w MuJoCo (tylko regulatory klasyczne, 12 nowych zestawów zadań). Kryteria zapisane przed pomiarem (PREREG.md, commit 787dd0d).
@@ -49,7 +51,7 @@ Co z tego wynika:
 ## Czego to nie mówi
 
 - To symulacja: proste ramię 2-członowe (uczniowie) i SO-ARM100 w MuJoCo (tylko klasyka). Prawdziwe serwo ma luz, nasycenie i własny profil prędkości.
-- Liczba prób po zmianie jest zgrubna: różnice wynoszą najwyżej 1 próbę, bo przy dokładnie znanej budowie modelu i znanym opóźnieniu jedna próba wystarcza do rozpoznania fizyki. Formalnie warunek przeszedł (p = 0,00005), ale główny dowód to przyrost kosztu, nie liczba prób.
+- Liczba prób po zmianie jest zgrubna: różnice wynoszą najwyżej 1 próbę, bo przy dokładnie znanej budowie modelu i znanym opóźnieniu jedna próba wystarcza do rozpoznania fizyki. Formalnie warunek przeszedł (12 z 12 ziaren, p = 1/4096 przy liczeniu po ziarnach), ale główny dowód to przyrost kosztu, nie liczba prób.
 - „Para” to planista + prawo impedancji bez własnych parametrów, liczone 100 razy na sekundę — nie dwie duże sieci jak w modelach VLA.
 - Dostrojony klasyczny regulator przy silniku ma ten sam przyrost kosztu co para na celu nieruchomym; para wygrywa poziomem kosztu i na celu ruchomym. Nowością jest pomiar i rozdzielenie świeżości od podziału pracy, nie sam mechanizm (pętla w serwie jest stara).
 

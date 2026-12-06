@@ -1,5 +1,7 @@
 # E1 — czy robot, który najpierw „poznał swoje ciało”, szybciej wraca do formy po usterce? (Iteracja 92, 2026-12-06 03:35 UTC)
 
+> **Korekta po przeglądzie (2026-12-06 10:20 UTC).** Werdykt według progów z prerejestracji się nie zmienia, ale znaczy mniej, niż napisałem. (1) To przewaga **lepszego startu**, nie szybszego uczenia się po usterce: przez 20 prób model ciała poprawia swój koszt tyle samo co klasyka (o 0,016 / −0,018 / 0,001 wobec 0,016 / −0,010 / 0,003 przy trzech usterkach). (2) Trzy usterki dzielą te same 12 ziaren, więc p liczę teraz po ziarnach: przewaga we wszystkich 12 ziarnach, p = 1/4096 ≈ 0,00024 (wcześniej podałem p z 36 par, jakby były niezależne). (3) „29 wobec 2” dotyczy klasyki bez osobnego wzmocnienia stawu i bez martwej strefy we wzorze — z klasyką o poprawnej budowie jeszcze nie porównałem.
+
 **Co sprawdzaliśmy:** robot najpierw przez 50 krótkich epizodów rusza się swobodnie, bez żadnego zadania („gaworzenie”), i buduje z tego model własnego ciała. Potem psuje mu się napęd (słabszy silnik w jednym stawie, zablokowany staw albo „martwa strefa” silnika) i dostaje nowe zadanie, którego wcześniej nie robił: śledzić ruchomy cel. Liczyliśmy, ile prawdziwych prób potrzebuje do kryterium — wobec robota bez tej wiedzy, wobec klasycznej metody (identyfikacja parametrów najmniejszymi kwadratami + regulator) i wobec kontroli z modelem zbudowanym z pomieszanych danych.
 
 Symulacja, ramię 2-członowe, 12 ziaren × 3 usterki. Kryteria zapisane przed pomiarem (PREREG.md, commit 7aa0405).
@@ -21,10 +23,10 @@ Koszt z góry modelu ciała: 50 prawdziwych epizodów swobodnego ruchu (2,5 min 
 
 ## Werdykt: POTWIERDZONE
 
-Model ciała potrzebuje średnio o 13,8 próby mniej niż robot od zera (p = 0,00005) i o 12 mniej niż klasyka przy usterkach spoza jej wzoru (p = 0,00015). Kontrola z pomieszanymi danymi wypada jak robot od zera — przewaga nie pochodzi z samej ilości obliczeń.
+Model ciała potrzebuje średnio o 13,8 próby mniej niż robot od zera i o 12 mniej niż klasyka przy usterkach spoza jej wzoru — w obu porównaniach we wszystkich 12 ziarnach (p = 1/4096, liczone po ziarnach, bo trzy usterki dzielą te same ziarna). Kontrola z pomieszanymi danymi wypada jak robot od zera — przewaga nie pochodzi z samej ilości obliczeń.
 
 Co z tego wynika:
-- **Największy zysk jest jeszcze przed pierwszą próbą.** Robot z modelem ciała planuje nowe zadanie „w głowie” i od razu ma błąd 0,14, a robot od zera 1,69. Douczanie po usterce poprawia już niewiele (0,141 → 0,124).
+- **Największy zysk jest jeszcze przed pierwszą próbą.** Robot z modelem ciała planuje nowe zadanie „w głowie” i od razu ma błąd 0,14, a robot od zera 1,69. Douczanie po usterce poprawia już niewiele (0,141 → 0,124). To przewaga lepszego startu, nie szybszej nauki.
 - **Wiedza o ciele musi siedzieć w modelu, z którego robot korzysta przy decyzjach.** Ten sam model użyty tylko do wstępnego wyuczenia ruchów gubi się przy pierwszym douczaniu (5 z 36 wobec 29 z 36).
 - **Wybieranie prób tam, gdzie modele się kłócą, nie pomogło** (22 z 36 wobec 29) — przewidywałem odwrotnie (z niską pewnością).
 - **Klasyka przegrała nawet przy słabszym silniku** — przewidywałem odwrotnie. Jej wzór nie ma osobnego wzmocnienia każdego stawu, więc ta usterka też jest dla niej „spoza wzoru”.
