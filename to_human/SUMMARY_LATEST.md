@@ -1,4 +1,11 @@
-# Podsumowanie dla człowieka — stan na 2026-12-05 14:04 UTC
+# Podsumowanie dla człowieka — stan na 2026-12-06 06:30 UTC
+
+## Pomiary na laptopie (gałąź pomiary-lokalne): E2 i E1 POTWIERDZONE, E3–E5 w toku
+
+- **E2 (Iteracja 91) — POTWIERDZONE.** Odruch (regulator) liczony przy silniku sprawia, że opóźnienie szkodzi 5–6 razy mniej: przyrost kosztu na krok opóźnienia 0,0071 dla pary „planista + odruch przy silniku” wobec 0,0338 dla jednego modelu tej samej wielkości i 0,0429 dla tej samej pary z odruchem w komputerze (12 ziaren, p = 1/4096). Przewaga „dwóch modeli” to świeżość informacji, nie podział pracy. Na SO-ARM100: 0,0037 (przy silniku) wobec 0,0228 (w komputerze). Raport: `to_human/RAPORT_E2.md`.
+- **E1 (Iteracja 92) — POTWIERDZONE.** Robot, który najpierw przez 50 epizodów ruszał się bez zadania i zbudował model ciała, wraca do formy po usterce na nowym zadaniu w 29 z 36 przypadków; od zera 1, klasyczna identyfikacja 2, kontrola z pomieszanymi danymi 0. Przewaga głównie stąd, że model pozwala zaplanować nowe zadanie bez żadnej próby; wiedza musi być w modelu używanym przy decyzjach, nie tylko w polityce. Raport: `to_human/RAPORT_E1.md`.
+- **E3 (zapis położenia), E4 (czy polityka „zna” ciało z historii), E5 (jak rzadko planista może wysyłać plan)** — prerejestracje zapisane, biegi główne liczą się. Z pilotów (2 ziarna, nie wynik): komórki miejsca przenoszą się na nowy rejon celów lepiej niż współrzędne i wektor względny; historia ruchu niesie informację o ciele nawet przy treningu na stałym ciele; planista co 10 kroków przy odruchu przy silniku traci tylko 1,5%, a jeden model liczony co 10 kroków 33%.
+- **Lekcje techniczne:** procesy z aplikacji Claude są dławione do ok. 5% rdzenia, gdy okno jest schowane — długie biegi idą przez launchd; tempo uczenia wybrane na krótkim treningu potrafi się rozjechać na długim (E3); miara „liczba prób” ma efekt podłogi, gdy model ma dokładną budowę (E2) — zawsze obok miara bez progu.
 
 *Uwaga o godzinach: w zapiskach z 3 grudnia od ok. 08:00 godziny w nagłówkach szacowałem zamiast odczytywać z zegara i odjechały do przodu nawet o 3 godziny. Kolejność i treść są poprawne; wiarygodne czasy są w historii commitów.*
 
