@@ -3696,6 +3696,27 @@ Co to znaczy `[INFERRED]`: (1) przewaga układu „szybka pętla + wolny uczeń�
 Przewidywania (p z góry → wynik): P1 0,85 → tak; P2 0,65 → tak; P3 0,55 → nie (para nieświeża o 27% gorsza od jednego modelu); P4 0,7 → tak; P5 0,6 → nie (przewaga nad JEDEN względnie większa na celu nieruchomym: 0,15 wobec 0,27); P6 0,55 → tak (różnica ≤ 1 próby); P7 0,5 → tak dla nachylenia na celu nieruchomym, poziom klasyki wyższy; P8 0,8 → tak; P9 0,6 → tak (+81%); P10 0,6 → w połowie; P11 (MALY_przed) — nie uruchomiony (poza rdzeniem).
 Ograniczenia: tylko symulacja; uczeni tylko na ramieniu 2-członowym (C2 tylko klasyka); „para” = planista + prawo impedancji bez parametrów; szybka część liczy z częstotliwością sterowania; miara 1 jest zgrubna (identyfikacja z jednej próby przy dokładnej budowie modelu i znanym opóźnieniu); przeprowadzka biegu na launchd w trakcie (41 z 72 treningów policzonych przed przerwą, reszta po wznowieniu — biegi wznawialne, żaden wynik nie był liczony dwa razy).
 
+### 1za. Iteracja 92 — E1: wiedza o ciele bez zadania a powrót po nieprzewidzianej usterce na nowym zadaniu (2026-12-06 03:35 UTC) — POTWIERDZONE
+
+Kryteria: PREREG.md (Iteracja 92), commit 7aa0405; analiza `scripts/E1_analyze.py main`. Wyniki `[VERIFIED: logs/E1/{L0,L2,L3,L4,L2pom,L2init}_{U1,U2,U6}_s{0–11}.json, logs/E1/analysis_main.json]`; M1 Max, 12 ziaren, ramię 2-członowe (C1), zadanie po usterce: śledzenie celu ruchomego (nieobecne w gaworzeniu).
+Progi (wyrocznia + 0,25 × wyrocznia na zdrowym ciele 0,07669): U1 0,12627; U2 0,63391; U6 0,1036.
+
+**Miara główna — próby po usterce do kryterium** (budżet 20, sustain 3; 0 = zerowy strzał; „—” = nie osiągnął):
+| uczeń | U1 osłabiony napęd stawu 1 | U2 zablokowany staw 2 | U6 martwa strefa 0,15 N·m | osiągnęło |
+|---|---|---|---|---|
+| L2 model z gaworzenia (50 epizodów bez zadania) | 12/12, mediana 4 [CI 2; 6] | 5/12 | 12/12, mediana 0 | 29/36 |
+| L3 jak L2 + cele prób po niezgodzie zespołu | 6/12 | 4/12 | 12/12, mediana 0 | 22/36 |
+| L2init model tylko do wstępnego treningu polityki | 3/12 | 1/12 | 1/12 | 5/36 |
+| L4 klasyka: identyfikacja LS + PD, kompensacja, predyktor | 0/12 | 2/12 | 0/12 | 2/36 |
+| L0 od zera (ten sam łączny koszt obliczeń co L2) | 0/12 | 1/12 | 0/12 | 1/36 |
+| L2pom model z gaworzenia o pomieszanych wejściach | 0/12 | 0/12 | 0/12 | 0/36 |
+Testy (Monte Carlo 20 000 z poprawką +1, powyżej 16 par; dokładny do 16): L2 < L0: średnio 13,8 próby, p = 5 · 10⁻⁵ (36 par); L2 < L4 na U2 + U6: 12,0 próby, p = 1,5 · 10⁻⁴ (24 pary); L2 < L4 na U1: 16,0 próby, p = 1/4096 (dokładny); L2 < L2init: 12,1 próby, p = 5 · 10⁻⁵; L2 < L2pom: 13,9 próby, p = 5 · 10⁻⁵; L3 < L2: −2,8 próby (L3 GORSZY), p = 0,94; L2pom ≈ L0: −0,14 próby.
+**Miary bez progu** (mediana kosztu J po 0 / 1 / 4 / 16 próbach): L2 — U1 0,141 / 0,129 / 0,124 / 0,124; U2 0,629 / 0,640 / 0,688 / 0,647; U6 0,097 / 0,095 / 0,096 / 0,096. L4 — U1 0,148 / 0,134 / 0,132 / 0,131; U2 0,633 / 0,706 / 0,654 / 0,643; U6 0,117 / 0,113 / 0,113 / 0,113. L0 — U1 1,69 / 2,08 / 0,84 / 0,23; U2 1,68 / 1,40 / 0,71 / 0,71; U6 1,65 / 5,15 / 1,71 / 0,71. L2init — U1 0,141 / 0,161 / 0,239 / 0,211. L2pom — zerowy strzał 3,9–7,1. Pole pod krzywą kosztu: L2 < L0 o 1,20 (p = 5 · 10⁻⁵); L2 < L4 o 0,049 (wszystkie usterki, p = 5,5 · 10⁻⁴) i o 0,070 (U2 + U6, p = 0,0028); L2 < L2init o 0,118 (p = 5 · 10⁻⁵).
+Werdykt według progów: (i) TAK (13,8 ≥ 1 próba, p = 5 · 10⁻⁵); (ii) TAK (p = 1,5 · 10⁻⁴); (a) NIE; (b) NIE. **POTWIERDZONE.**
+Przewidywania (p z góry → wynik): P1 0,55 → NIE (klasyka przegrywa także na U1 — wzór identyfikacji ma wspólne parametry stawów i nie ma osobnego wzmocnienia napędu, więc U1 też jest dla niej „złą budową”); P2 0,35 → NIE (wybór prób po niezgodzie zespołu szkodzi: 22/36 wobec 29/36); P4 0,5 → TAK (L4 cenzurowany na U2 10/12, na U6 12/12); P0 0,5 → TAK (mediana 4 wobec 21 na U1); Pk 0,7 → TAK; P-B7 0,6 → TAK (L2 < L2init, p = 5 · 10⁻⁵); ryzyko „L2 przegrywa z L4 wszędzie” 0,25 → NIE.
+Co to znaczy `[INFERRED]`: (1) przewaga modelu ciała z gaworzenia bierze się głównie stąd, że pozwala zaplanować NOWE zadanie bez żadnej próby (zerowy strzał 0,14 wobec 1,69 od zera i 4–7 przy modelu z pomieszanych danych); po usterce douczanie poprawia już niewiele (U1: 0,141 → 0,124); (2) wiedza o ciele pomaga, gdy siedzi w modelu używanym przy decyzji — ten sam model użyty tylko do wstępnego treningu polityki (L2init) traci ją przy pierwszym douczeniu w modelu z kilku prób po usterce (U1: 0,141 → 0,239 po 4 próbach) — zgodnie z tezą B7 syntezy B; (3) wybór prób według niezgody zespołu modeli (L3) nie pomógł — cele „najbardziej sporne” bywają trudne i mało pouczające dla zadania; (4) klasyka z identyfikacją najmniejszymi kwadratami jest blisko pod względem kosztu (pole pod krzywą o 0,05 wyżej), ale nie przekracza progu na żadnej usterce, bo jej wzór nie ma budowy żadnej z trzech usterek — ramienia L4+ (klasyka z poprawną budową) nie liczyłem, więc nie wiadomo, ile z przewagi L2 to „uczenie”, a ile „zła budowa klasyki” (teza T-3).
+Ograniczenia: tylko C1 (SO-ARM100 nie w tym biegu); chwila usterki znana; progi blisko asymptoty L2 i L4 (U1: L2 kończy przy 0,124, L4 przy 0,131, próg 0,126) — liczba prób wyolbrzymia różnice w koszcie, dlatego podane pole pod krzywą; U2 (zablokowany staw) trudna dla wszystkich; małe budżety obliczeń na aktualizację (800 kroków modelu, 150 kroków polityki).
+
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
 ### 2.1 LLM od zera: algorytmika i dane — `llm_algorytmika_dane.md`
