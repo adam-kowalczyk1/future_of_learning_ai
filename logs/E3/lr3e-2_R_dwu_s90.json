@@ -1,0 +1,9 @@
+{
+ "learner": "R_dwu",
+ "seed": 90,
+ "lr": 0.03,
+ "steps": 600,
+ "params": 7364,
+ "val": 0.01695,
+ "czas_s": 326.2
+}

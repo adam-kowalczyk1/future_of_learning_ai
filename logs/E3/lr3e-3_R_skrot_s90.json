@@ -1,0 +1,9 @@
+{
+ "learner": "R_skrot",
+ "seed": 90,
+ "lr": 0.003,
+ "steps": 600,
+ "params": 6402,
+ "val": 0.01721,
+ "czas_s": 459.2
+}

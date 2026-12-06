@@ -1,0 +1,9 @@
+{
+ "learner": "R_pop_pom",
+ "seed": 91,
+ "lr": 0.003,
+ "steps": 600,
+ "params": 10626,
+ "val": 0.05089,
+ "czas_s": 340.6
+}

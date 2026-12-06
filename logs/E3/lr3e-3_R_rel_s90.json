@@ -1,0 +1,9 @@
+{
+ "learner": "R_rel",
+ "seed": 90,
+ "lr": 0.003,
+ "steps": 600,
+ "params": 6146,
+ "val": 0.01859,
+ "czas_s": 490.7
+}
