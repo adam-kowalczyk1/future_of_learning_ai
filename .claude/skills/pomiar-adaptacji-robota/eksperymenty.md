@@ -6,6 +6,7 @@
 - E3 — zapis przestrzeni: XY, względny, populacja „komórek miejsca” (T30, T30b)
 - E4 — różne drogi do 100% a przenoszenie na zadania podobne (T29, T28)
 - E5 — dwa systemy w robocie: wolny planista + szybka polityka wobec jednego modelu (T26 w wersji robotycznej)
+- E5b — trzy sposoby łączenia planisty z wykonawcą: osobno / razem z pełnym sprzężeniem / razem z odciętym gradientem (wybór użytkownika: „razem”, dopisane 2026-12-06 11:25 UTC)
 
 Projekty są punktem wyjścia; szczegóły (progi, budżety, liczby) ustalasz w `plans/<id>.json` i w prerejestracji.
 
@@ -88,3 +89,26 @@ Drogi do plateau na zadaniu A: poprawka między powtórzeniami, naśladowanie, u
 ## E5 — Dwa systemy w robocie (T26)
 
 Wolny planista (niska częstotliwość, wysyła podcel lub wektor) + szybka polityka; wobec jednego modelu tej samej łącznej wielkości i budżetu, pary z przeciętym kanałem i pary z wiadomościami-atrapami; wariant, w którym szybka polityka może odsyłać planiście sygnał (postęp, niepewność). Miara: próby do kryterium na nowym zadaniu i po zmianie dynamiki. Literatura: przy równym budżecie jeden agent zwykle dorównuje wielu (modele językowe) — przewiduj ostrożnie. Z notatki `vla_dwa_systemy.md`: nikt nie porównał robota dwusystemowego z jednym modelem tej samej wielkości z kontrolami kanału i atrap; szybka część często ignoruje wiadomość (czułość wykonawcy na plan 0,6%, po wymuszeniu 42,6%; arXiv 2609.30833); pełne sprzężenie gradientów szkodzi, odcięcie gradientu pomaga (arXiv 2505.23705); polityka trenowana synchronicznie spada z 97,5% do 61,4% przy odświeżaniu planu co 2 s, a z wiekiem wiadomości na wejściu wraca do 95,5% (arXiv 2611.01011). Kontrola obowiązkowa: wymazanie wiadomości w czasie testu.
+
+## E5b — Trzy sposoby łączenia wolnego planisty z szybkim wykonawcą (wybór użytkownika: „dwa moduły trenowane razem”)
+
+**Pytanie:** która z trzech rodzin z literatury (`research_notes/Pytania integracja i myślenie/vla_dwa_systemy.md`) daje najmniej prób po zmianie i najlepiej znosi rzadkiego planistę: (a) dwa moduły trenowane osobno, połączone stałym, czytelnym łączem; (b) dwa moduły trenowane razem, połączone uczonym wektorem; (c) jeden model. Użytkownik obstawia (b) — to jest hipoteza do obalenia, nie założenie.
+
+**Co już wiadomo:** pełne sprzężenie gradientów szkodzi — odcięcie gradientu z części ruchowej do części rozumiejącej działa lepiej (Knowledge Insulation, arXiv 2505.23705), odmrożenie obu części naraz rozwala trening (OpenHelix), ściśle zgrane pary tworzą „prywatny język” i tracą przy zmianie partnera (Hanabi: 23,97 z własnym partnerem wobec 2,52 z obcym); Helix deklaruje przepływ gradientów z części szybkiej do wolnej tylko na blogu firmy. Z E2 i E5: o odporności decyduje świeża pętla przy napędzie; dobrze zrobiona klasyka przy napędzie jest prawie tak dobra jak uczona para.
+
+**Uczniowie** (wszyscy z szybką częścią przy napędzie; RÓWNA informacja: szybka część zna cel tylko z chwili planowania — błąd wykryty w E5):
+| Uczeń | Rola | Opis |
+|---|---|---|
+| OSOBNO | badany | wykonawca: mała sieć przy napędzie, trenowana najpierw sama na losowych poleceniach (q_ref, K_P, K_D, moment wyprzedzający); potem planista trenowany przy zamrożonym wykonawcy |
+| RAZEM_pelne | badany | planista i wykonawca trenowane razem od początku, łącze = uczony wektor (np. 8 liczb), gradient płynie przez całość |
+| RAZEM_odciete | badany | jak wyżej, ale gradient z wykonawcy nie płynie do planisty; planista uczy się z własnego celu pomocniczego (przewidzieć q_ref) |
+| JEDEN | jeden_model_tej_samej_wielkosci | jak w E5, przy tym samym budżecie obliczeń na sekundę |
+| klasyka | klasyka | PD przy napędzie z celem z chwili przyłożenia (jak L4v z dokładki E1) |
+| przecięty kanał / atrapy | przeciety_kanal / atrapy | dla każdej pary, tylko w teście |
+| ZAMIANA_PARTNERA | inny | planista z jednego ziarna + wykonawca z innego (dla każdej pary) — miara przenośności łącza |
+
+**Siatka:** planista co M ∈ {10, 25, 100} kroków (100 ms, 250 ms, 1 s); C1 i `So100Torque`; cel nieruchomy i ruchomy; zmiany: opóźnienie 5 → 8, słabszy silnik.
+
+**Miary:** koszt w zakresie; nachylenie względem opóźnienia; próby po zmianie (z czulszym kryterium niż w E2 — ustalonym przed pilotem); kara za zamianę partnera = J(ZAMIANA) / J(własny partner).
+
+**Przewidywania (wpisz prawdopodobieństwa):** RAZEM_pelne najlepsze na ćwiczonym zadaniu przy częstym planiście, ale z największą karą za zamianę partnera; RAZEM_odciete ≈ RAZEM_pelne na ćwiczonym i z wyraźnie mniejszą karą; OSOBNO najbardziej przenośne; przewaga par nad JEDEN rośnie, gdy planista jest rzadszy; wszystkie pary ≈ klasyka na celu nieruchomym. **Obalenie wyboru użytkownika:** RAZEM_pelne nie bije OSOBNO ani RAZEM_odciete w żadnej komórce siatki o próg z prerejestracji.
