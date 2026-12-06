@@ -124,7 +124,7 @@ class Learner(nn.Module):
         prop = torch.cat([torch.sin(q), torch.cos(q), dq / 5, hist], 1)
         rel, k = (tgt - hand) / 0.25, s.kind
         if k == "R_dwu":
-            v = torch.tanh(s.task(rel))
+            v = s.task(rel)  # kanał 2 liczb bez nasycenia (z tanh 1 z 2 ziaren pilota się nie uczyło)
             return UMAX * torch.tanh(s.body(torch.cat([prop, v], 1)))
         f = {"R_abs": lambda: torch.cat([tgt, hand], 1) / 0.25, "R_rel": lambda: rel,
              "R_skrot": lambda: torch.cat([rel, tgt / 0.25, hand / 0.25], 1),
