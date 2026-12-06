@@ -1,0 +1,9 @@
+{
+ "learner": "PARA_przed_M10_ct",
+ "seed": 90,
+ "steps": 600,
+ "lr": 0.001,
+ "params": 10760,
+ "val_in": 0.08014,
+ "total_s": 287.8
+}

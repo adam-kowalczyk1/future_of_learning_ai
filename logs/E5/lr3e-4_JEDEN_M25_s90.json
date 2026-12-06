@@ -1,0 +1,9 @@
+{
+ "learner": "JEDEN_M25",
+ "seed": 90,
+ "steps": 600,
+ "lr": 0.0003,
+ "params": 10877,
+ "val_in": 0.12886,
+ "total_s": 252.8
+}
