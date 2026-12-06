@@ -7,6 +7,7 @@
 - E4 — różne drogi do 100% a przenoszenie na zadania podobne (T29, T28)
 - E5 — dwa systemy w robocie: wolny planista + szybka polityka wobec jednego modelu (T26 w wersji robotycznej)
 - E5b — trzy sposoby łączenia planisty z wykonawcą: osobno / razem z pełnym sprzężeniem / razem z odciętym gradientem (wybór użytkownika: „razem”, dopisane 2026-12-06 11:25 UTC)
+- E6 — obraz dwiema drogami: świeże „gdzie” w szybkiej pętli, „co” dla wolnego planisty (T32; tylko po zgodzie użytkownika; dopisane 2026-12-06 11:35 UTC)
 
 Projekty są punktem wyjścia; szczegóły (progi, budżety, liczby) ustalasz w `plans/<id>.json` i w prerejestracji.
 
@@ -112,3 +113,31 @@ Wolny planista (niska częstotliwość, wysyła podcel lub wektor) + szybka poli
 **Miary:** koszt w zakresie; nachylenie względem opóźnienia; próby po zmianie (z czulszym kryterium niż w E2 — ustalonym przed pilotem); kara za zamianę partnera = J(ZAMIANA) / J(własny partner).
 
 **Przewidywania (wpisz prawdopodobieństwa):** RAZEM_pelne najlepsze na ćwiczonym zadaniu przy częstym planiście, ale z największą karą za zamianę partnera; RAZEM_odciete ≈ RAZEM_pelne na ćwiczonym i z wyraźnie mniejszą karą; OSOBNO najbardziej przenośne; przewaga par nad JEDEN rośnie, gdy planista jest rzadszy; wszystkie pary ≈ klasyka na celu nieruchomym. **Obalenie wyboru użytkownika:** RAZEM_pelne nie bije OSOBNO ani RAZEM_odciete w żadnej komórce siatki o próg z prerejestracji.
+
+## E6 — Obraz dwiema drogami: świeże „gdzie” w szybkiej pętli, „co” tylko dla wolnego planisty (T32; TYLKO PO ZGODZIE UŻYTKOWNIKA)
+
+**Źródło:** `research_notes/Pytania integracja i myślenie/wizja_bez_tokenow.md` (tezy TW1 i TW6; weryfikacja liczb: `weryfikacja_wizja.md`). Dopisane 2026-12-06 11:35 UTC.
+
+**Pytanie:** czy szybka pętla, która w każdym kroku dostaje świeży, mały sygnał z obrazu (różnicę cel − chwytak w pikselach), znosi opóźnienie kamery i modelu wyraźnie lepiej niż sieć tej samej wielkości licząca wszystko z pełnego obrazu za opóźnieniem — czyli czy wynik E2 przenosi się na wzrok.
+
+**Co już wiadomo:** π0 bierze nowy obraz co 0,5–0,8 s i między nimi wykonuje kawałek ruchów bez patrzenia; 87,5–94% tokenów obrazu da się wyciąć bez dużej straty; najważniejszy jest wycinek wokół chwytaka (Oat-VLA). Udane układy (DexGraspVLA, SVM, RoboDual, FiS-VLA) dają szybkiej części własny, świeży sygnał przestrzenny, ale żadna praca nie oddziela „świeży sygnał przy napędzie” od „ta sama informacja za opóźnieniem”. Biologia: automatyczna korekta ręki reaguje na zmianę położenia celu po ok. 110 ms, nie na zmianę koloru (spór o niezależność dwóch dróg — zob. notatki).
+
+**Kamera (do zbudowania, poza `src/eval/`):** rasteryzacja stanu do obrazu 32×32 lub 64×64 (cel, chwytak, opcjonalnie plamy-rozpraszacze, szum, jasność), z OSOBNYM opóźnieniem kamery {0, 2, 5, 10} kroków, oprócz opóźnienia napędu. Najpierw test, że obraz poprawnie odwzorowuje stan.
+
+**Uczniowie:**
+| Uczeń | Rola | Opis |
+|---|---|---|
+| DWIE_DROGI | badany | wolny planista widzi pełny obraz rzadko i wybiera cel; szybka pętla przy napędzie dostaje co krok różnicę cel − chwytak z najświeższej klatki |
+| CAŁOŚĆ_ZA_OPÓŹNIENIEM | bez_mechanizmu | ta sama łączna sieć, pełny obraz, wszystko liczone za opóźnieniem |
+| JEDEN | jeden_model_tej_samej_wielkosci | jeden model, pełny obraz co krok, ten sam budżet obliczeń na sekundę |
+| IBVS | klasyka | klasyczne serwo wizualne (błąd w obrazie × dostrojone wzmocnienie), przy so100 także „wyślij cel” |
+| przecięty kanał szybki / przecięty kanał wolny / atrapy | przeciety_kanal / atrapy | zero zamiast sygnału; sygnał z innego epizodu |
+| cel nieruchomy | kontrola_negatywna | przewaga ma zniknąć |
+
+**Zadanie i zmiany:** dojście do jednego z 3 celów wskazanego symbolem; zmiana = skok celu w trakcie epizodu, dryf celu, nowe opóźnienie kamery; C1 i `So100Torque`.
+
+**Miary:** próby do kryterium po zmianie; nachylenie kosztu względem opóźnienia kamery; osobno: o ile rośnie koszt po przecięciu kanału wolnego, a o ile po przecięciu szybkiego.
+
+**Przewidywania (wpisz p):** DWIE_DROGI traci ≥ 3× mniej przy rosnącym opóźnieniu kamery niż CAŁOŚĆ_ZA_OPÓŹNIENIEM; przecięcie kanału wolnego po wyborze celu zwiększa koszt o < 10%, przecięcie szybkiego ≥ 2×; IBVS dorównuje DWIE_DROGI przy celu nieruchomym. **ODRZUCONE**, jeśli stosunek szkód < 1,5× albo IBVS dorównuje badanemu we wszystkich komórkach.
+
+**Kolejne tezy z tego wątku (bez projektu, do kolejki):** TW2 małe „gdzie” od zera kontra zamrożone tokeny (zmiana położenia vs zmiana wyglądu); TW3 wycinek wokół chwytaka wystarcza; TW4 różnica w obrazie przenosi się na nowe ustawienie kamery; TW5 sygnał „zmian” jak siatkówka przy tym samym budżecie bitów.
