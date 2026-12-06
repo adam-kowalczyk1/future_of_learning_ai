@@ -5,6 +5,15 @@ Ostatnia aktualizacja: 2026-12-03 09:35 (cel v4: priorytet nowości). Zakończon
 
 Warunki stałe: (a) bramka nowości PRZED prerejestracją — `ZNANE` / `CZĘŚCIOWO ZNANE` / `NIE ZNALAZŁEM`, szukać też pod nazwą zjawiska ogólnego; `ZNANE` tylko jako kontrola; (b) punkt odniesienia obejmuje najlepszą tanią metodę klasyczną (kompresory dla bpb; n-gram klasowy 59,6% dla gramatyki); (c) każda strona strojona z optimum wewnątrz siatki; (d) ENERGIA ≠ FLOPs; (e) czas zmierzony zegarem na spokojnej maszynie; (f) pierwszy test tani i zabójczy; (g) src/eval/ nietykalne po zapisaniu sumy.
 
+## STAN 2026-12-06 01:41 UTC: E2 POTWIERDZONE (Iteracja 91, findings 1z) — kolejka pomiarów lokalnych
+1. **E1 (Iteracja 92, w toku)** — model ciała z gaworzenia a powrót po usterce na nowym zadaniu (L0, L2, L3, L4, L2pom, L2init × U1, U2, U6 × 12 ziaren).
+2. **E3 (plan PLAN OK, przygotowanie w toku)** — zapis położenia × zmiana geometrii / napędu; uczeń uczy się tylko na celach z przebytych prób.
+3. **E2-dokładka: odporność a tempo wiadomości planisty.** E2 miał planistę liczonego co krok. Hipoteza z wyniku E2 (kanał przecięty +81% kosztu, nachylenie bez zmian; atrapy z tym samym celem nieszkodliwe, przetasowanie w czasie +31–37%): planista może wysyłać plan rzadko (co M = 5, 10, 25 kroków) bez utraty odporności na opóźnienie, jeśli szybka pętla jest przy napędzie; za opóźnieniem rzadki planista traci. Test: M × położenie pętli × opóźnienie; koszt: ponowny trening PARA (12 ziaren × 4 M × 2 położenia).
+4. **E2-dokładka: MALY_przed** (sama mała sieć przy napędzie, bez planisty) — czy „odruch” wystarcza; lr na krawędzi (3e-2), dokończyć siatkę i 12 ziaren.
+5. **E2 na prawdziwym SO-101 (tylko za zgodą użytkownika na konkretny eksperyment):** serwo pozycyjne = pętla przy napędzie; pytanie, czy nachylenie kosztu względem sztucznie dodanego opóźnienia magistrali jest u serwa tak płaskie jak w symulacji (0,0036 / krok).
+6. **E4′** — kanał historii i termometr wewnętrzny (karta T-4); **E5′** — para z flagą (T-6, T-7).
+7. **E1a w pełnej wersji** — L4+ (klasyka z poprawną budową usterki), monitor chwili usterki (T-6), oś „wynik / pełny zapis próby”.
+
 ## STAN 2026-12-05 14:04 UTC: pomiary przejęte przez lokalnego agenta
 Raport `reports/Pytania integracja i myślenie.md`: tezy T-1 (przewaga pary = świeżość informacji, szybka część przed opóźnieniem) … T-7, scalone z dwóch niezależnych syntez. Eksperymenty w skillu `pomiar-adaptacji-robota` (`eksperymenty.md`); kolejność E2 → E1a → E1b → E3′ → E4′ → E5′; prompt dla agenta użytkownika: `to_human/PROMPT_POMIARY_LOKALNE.md`; wyniki na gałęzi `pomiary-lokalne`.
 

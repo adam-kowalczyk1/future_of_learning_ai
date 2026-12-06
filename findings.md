@@ -3657,6 +3657,45 @@ Dlaczego niepełne: kontener chmurowy był czterokrotnie zamrażany w trakcie bi
 
 Koszt: t_train ok. 3650 s na bieg (0,20 s/krok, 4 rdzenie); szybkości wnioskowania nie mierzyłem. Nie zastępuje Iteracji 88 (25 M parametrów), która czeka na maszynę z GPU.
 
+### 1z. Iteracja 91 — E2: szybka pętla przed opóźnieniem czy za nim; para wobec jednego modelu (2026-12-06 01:41 UTC) — POTWIERDZONE
+
+Kryteria: PREREG.md (Iteracja 91), commit 787dd0d; analiza `scripts/E2_analyze.py main` (dokładny test ze zmianą znaku `sign_flip_p`, zmiana z commitu 6b0efb9 na prośbę użytkownika: p Monte Carlo 0,00015 było poniżej osiągalnego minimum 1/4096). Wyniki `[VERIFIED: logs/E2/E2_*_s{0–11}.json, logs/E2/adapt_*_s{0–11}.json, logs/E2/so100_main.json, logs/E2/analysis_main.json]`; M1 Max, 12 ziaren 0–11.
+
+**Miara 2 — nachylenie kosztu J względem opóźnienia d ∈ {4…9}** (mediana po ziarnach; średnia zadań nieruchomego i ruchomego; p jednostronne, dokładne, 12 par):
+| uczeń | nachylenie | nieruchomy | ruchomy |
+|---|---|---|---|
+| PARA_przed | 0,00711 | 0,00502 | 0,00922 |
+| PD_przed | 0,00755 | 0,00724 | 0,00778 |
+| JEDEN (10 877 par.) | 0,03378 | 0,03341 | 0,03420 |
+| NN | 0,03594 | 0,03563 | 0,03625 |
+| PD_za | 0,03610 | 0,03625 | 0,03594 |
+| PARA_za | 0,04288 | 0,04149 | 0,04405 |
+| KLASYKA_przed (PD + kompensacja przed opóźnieniem; wzmocnienia wspólne dla ziaren) | 0,00782 | 0,00488 | 0,01077 |
+| KLASYKA_za_predyktor (PD + kompensacja + predyktor Smitha z modelu nominalnego, d = 5) | 0,03446 | 0,03678 | 0,03214 |
+PARA_przed / PARA_za = 0,166 (p = 1/4096 ≈ 0,00024); PARA_przed / JEDEN = 0,211 (p = 0,00024); PD_przed / PD_za = 0,209 (p = 0,00024); PARA_za / JEDEN = 1,269 (para nieświeża GORSZA od jednego modelu; p, że mniejsza: 0,99976). Przy 12 ziarnach 0,00024 to najmniejsze osiągalne p: wszystkie ziarna w tym samym kierunku.
+Koszt J (mediana, średnia tarć i zadań) przy d = 0 / 5 / 8 / 9: PARA_przed 0,086 / 0,094 / 0,116 / 0,124; PD_przed 0,079 / 0,098 / 0,121 / 0,130; JEDEN 0,085 / 0,105 / 0,209 / 0,268; NN 0,085 / 0,105 / 0,216 / 0,278; PD_za 0,082 / 0,102 / 0,218 / 0,281; PARA_za 0,082 / 0,100 / 0,243 / 0,298 (PARA_za przy d = 2: 0,167 — para nieświeża psuje się także przy KRÓTSZYM opóźnieniu niż w treningu).
+Interakcja (iii): różnica PARA_za − PARA_przed przy d = 0: −0,0044, przy d = 8: +0,1267.
+Komórka „d = 8 × tarcie × 0,45” (zadanie nieruchome / ruchome): PD_przed 0,122 / 0,100; PARA_przed 0,105 / 0,095; KLASYKA_przed 0,102 / 0,134; NN 0,376 / 0,359; PD_za 0,352 / 0,341; JEDEN 0,351 / 0,340; KLASYKA_za_predyktor 0,387 / 0,364. Rusztowanie PD przy napędzie nie przegrywa z samą siecią; PD za opóźnieniem tu też nie przegrywa z NN (0,352 wobec 0,376) — przy tym opóźnieniu obie są już daleko za granicą, więc P10 tylko w połowie.
+Kontrole pary (zarejestrowane, tylko w teście; mediana kosztu): w zakresie d 4–6: normalnie 0,0946, kanał przecięty 0,1714 (+81%), atrapy 0,0957 (+1%); poza zakresem d 7–9: 0,1164 / 0,1934 / 0,1170. Nachylenie przy przeciętym kanale 0,0073 ≈ normalne 0,0071: planista ustala POZIOM kosztu (dokładność), a odporność na opóźnienie daje wyłącznie pętla przy napędzie.
+Analiza dodatkowa NIEZAREJESTROWANA (`scripts/E2_extra_shuffle.py`, `logs/E2/extra_atrapy_czas.json`): własne wiadomości planisty przetasowane w czasie w obrębie epizodu: w zakresie 0,0946 → 0,1298 (+37%), poza 0,1164 → 0,1528 (+31%). Wniosek [INFERRED]: wiadomość planisty to plan rozpisany w czasie dla danego celu (zależny od fazy ruchu), prawie niezależny od stanu startowego — atrapy z tym samym celem są wymienne, przetasowanie w czasie nie.
+**Miara 1 — próby po zmianie do kryterium** (U4a: d 5 → 8; U4b: d 5 → 8 i tarcie × 0,45; budżet 10, sustain 3; 0 = zerowy strzał; próg U4a 0,14468, U4b 0,12684):
+| uczeń | U4a (12 ziaren) | U4b (12 ziaren) | mediana razem [CI 95%] |
+|---|---|---|---|
+| PARA_przed | 0 × 12 | 0 × 12 | 0 [0; 0] |
+| PD_przed | 0 × 12 | 0 × 11, 1 × 1 | 0 [0; 0] |
+| KLASYKA_przed | 0 × 12 | 0 × 12 | 0 [0; 0] |
+| KLASYKA_za_predyktor | 0 × 12 | 1 × 12 | 0,5 |
+| JEDEN | 0 × 7, 1 × 5 | 1 × 12 | 1 [0,5; 1] |
+| NN | 0 × 6, 1 × 6 | 1 × 12 | 1 [1; 1] |
+| PARA_za | 1 × 12 | 1 × 12 | 1 [1; 1] |
+| PD_za (lr dostrajania 1e-3) | 1 × 11, brak × 1 | brak × 12 | 11 (cenzurowane) |
+Testy (24 pary, Monte Carlo 20 000 z poprawką +1 — przy n > 16 par najmniejsze p tej metody to 5 · 10⁻⁵): PARA_przed < JEDEN: średnio 0,71 próby, p = 5 · 10⁻⁵; PARA_przed < PARA_za: 1,0 próby, p = 5 · 10⁻⁵; PD_przed < PD_za: 6,4 próby, p = 5 · 10⁻⁵; PD_przed < NN: 0,71 próby, p = 1 · 10⁻⁴. **Różnice wynoszą najwyżej jedną próbę**, poza PD_za przy U4b: stały PD za opóźnieniem 8 kroków przy małym tarciu nie osiąga kryterium w żadnym ziarnie także po identyfikacji fizyki i dostrajaniu sieci w modelu (koszt końcowy 0,14–0,15 przy progu 0,127). Miara 1 jest zgrubna (identyfikacja z jednej próby przy dokładnej budowie modelu i znanym opóźnieniu wystarcza uczniom za opóźnieniem) — liczy się, że uczniowie z pętlą przy napędzie nie potrzebują ani jednej próby.
+**C2 — SO-ARM100** (12 nowych zestawów: zadania z ziarna 20000 + s, szum z ziarna 30000 + s; wzmocnienia z pilota: PD_przed K_P 8, K_D 0,8; PD_za K_P 2, K_D 0,4): nachylenie (mediana) PD przed opóźnieniem 0,0037, serwo pozycyjne „wyślij cel” 0,0036, PD za opóźnieniem 0,0228; PD_przed < PD_za w 12/12 zestawach, p = 1/4096 (dokładny). Koszt przy d = 0 / 5 / 8 / 9: PD_przed 0,088 / 0,106 / 0,117 / 0,121; serwo 0,090 / 0,108 / 0,119 / 0,123; PD_za 0,100 / 0,112 / 0,166 / 0,236. Pętla sprzętowa serwa zachowuje się jak PD liczone przy napędzie.
+Werdykt według progów (`logs/E2/analysis_main.json`): (i) TAK — PARA_przed ≤ 0,8 × PARA_za (0,166) i ≤ 0,8 × JEDEN (0,211), p = 0,00024 oba; (ii) TAK — PD_przed / PD_za = 0,209, p = 0,00024, a w C2 PD przed < PD za; (iii) TAK — 0,0044 < 0,1267 / 3; (iv) TAK — p = 5 · 10⁻⁵ oba, przy różnicy ≤ 1 próby; (a), (b), (c) — NIE. **POTWIERDZONE.**
+Co to znaczy `[INFERRED]`: (1) przewaga układu „szybka pętla + wolny uczeń” nad jednym modelem tej samej wielkości to w tym układzie wyłącznie świeżość informacji przy napędzie: ta sama para przeniesiona za opóźnienie jest gorsza od jednego modelu (podział pracy sam nie pomaga, A3 = B6 zgodnie z syntezami); (2) wynik biegów 83–86 („rusztowanie PD szkodzi poza zakresem”) opisuje regulator za opóźnieniem — przy napędzie to samo PD daje 5× mniejsze nachylenie i w komórce krytycznej koszt 0,12 zamiast 0,35; (3) dostrojona klasyka przed opóźnieniem (PD + kompensacja grawitacji) dorównuje parze na celu nieruchomym, a para wygrywa na celu ruchomym — nachylenie KLASYKA_przed 0,0049 (nieruchomy) / 0,0108 (ruchomy) wobec PARA_przed 0,0050 / 0,0092; poziom kosztu klasyki wyższy (przy d = 5: 0,110 wobec 0,094).
+Przewidywania (p z góry → wynik): P1 0,85 → tak; P2 0,65 → tak; P3 0,55 → nie (para nieświeża o 27% gorsza od jednego modelu); P4 0,7 → tak; P5 0,6 → nie (przewaga nad JEDEN względnie większa na celu nieruchomym: 0,15 wobec 0,27); P6 0,55 → tak (różnica ≤ 1 próby); P7 0,5 → tak dla nachylenia na celu nieruchomym, poziom klasyki wyższy; P8 0,8 → tak; P9 0,6 → tak (+81%); P10 0,6 → w połowie; P11 (MALY_przed) — nie uruchomiony (poza rdzeniem).
+Ograniczenia: tylko symulacja; uczeni tylko na ramieniu 2-członowym (C2 tylko klasyka); „para” = planista + prawo impedancji bez parametrów; szybka część liczy z częstotliwością sterowania; miara 1 jest zgrubna (identyfikacja z jednej próby przy dokładnej budowie modelu i znanym opóźnieniu); przeprowadzka biegu na launchd w trakcie (41 z 72 treningów policzonych przed przerwą, reszta po wznowieniu — biegi wznawialne, żaden wynik nie był liczony dwa razy).
+
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
 ### 2.1 LLM od zera: algorytmika i dane — `llm_algorytmika_dane.md`
