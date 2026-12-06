@@ -1,0 +1,48 @@
+H_stale 91 0.001 0.08041 None None
+H_stale 90 0.001 0.08074 None None
+H_stale 91 0.003 0.07802 None None
+H_stale 90 0.003 0.07826 None None
+H_stale 91 0.01 0.07685 None None
+H_stale 90 0.01 0.07688 None None
+H_wzm 90 0.001 0.08275 None None
+H 0.08925
+H_wzm 91 0.001 0.0842 None None
+H_wzm 90 0.003 0.07904 None None
+H_wzm 91 0.003 0.08062 None None
+H_wzm 90 0.01 0.07725 None None
+H_wzm 91 0.01 0.0793 None None
+H_opozn 90 0.001 0.08672 None None
+H_opozn 91 0.001 0.08263 None None
+H_opozn 90 0.003 0.08387 None None
+H_opozn 91 0.003 0.08447 None None
+U1 0.12679
+H_opozn 90 0.01 0.08378 None None
+H_opozn 91 0.01 0.0822 None None
+H_szeroko 90 0.001 0.08797 None None
+H_szeroko 91 0.001 0.086 None None
+H_szeroko 91 0.003 0.08154 None None
+H_szeroko 90 0.003 0.08748 None None
+H_szeroko 91 0.01 0.08313 None None
+H_szeroko 90 0.01 0.08234 None None
+BEZ_wzm 91 0.001 0.08466 None None
+BEZ_wzm 90 0.001 0.08237 None None
+U4 0.10513
+BEZ_wzm 91 0.003 0.08152 None None
+BEZ_wzm 90 0.003 0.08333 None None
+BEZ_wzm 90 0.01 0.08283 None None
+BEZ_wzm 91 0.01 0.07986 None None
+POM_wzm 91 0.001 0.08515 None None
+POM_wzm 90 0.001 0.08349 None None
+U2 0.68843
+POM_wzm 90 0.003 0.07984 None None
+POM_wzm 91 0.003 0.08149 None None
+POM_wzm 90 0.01 0.08118 None None
+POM_wzm 91 0.01 0.07856 None None
+OBCA_wzm 90 0.001 0.08062 None None
+OBCA_wzm 91 0.001 0.07958 None None
+OBCA_wzm 91 0.003 0.07863 None None
+OBCA_wzm 90 0.003 0.0788 None None
+U3 0.10379
+OBCA_wzm 90 0.01 0.07783 None None
+OBCA_wzm 91 0.01 0.07673 None None
+U5 0.09035

@@ -1,0 +1,9 @@
+{
+ "learner": "H_opozn",
+ "seed": 90,
+ "lr": 0.003,
+ "steps": 600,
+ "params": 9090,
+ "val": 0.08387,
+ "czas_s": 264.9
+}

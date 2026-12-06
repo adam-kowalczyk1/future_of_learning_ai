@@ -1,0 +1,9 @@
+{
+ "learner": "OBCA_wzm",
+ "seed": 91,
+ "lr": 0.01,
+ "steps": 600,
+ "params": 9154,
+ "val": 0.07673,
+ "czas_s": 206.3
+}

@@ -1,0 +1,9 @@
+{
+ "learner": "BEZ_wzm",
+ "seed": 91,
+ "lr": 0.001,
+ "steps": 600,
+ "params": 9245,
+ "val": 0.08466,
+ "czas_s": 164.5
+}

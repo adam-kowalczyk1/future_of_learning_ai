@@ -1,0 +1,9 @@
+{
+ "learner": "POM_wzm",
+ "seed": 91,
+ "lr": 0.003,
+ "steps": 600,
+ "params": 9090,
+ "val": 0.08149,
+ "czas_s": 260.4
+}

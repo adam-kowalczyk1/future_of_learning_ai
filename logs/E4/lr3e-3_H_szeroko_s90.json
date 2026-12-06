@@ -1,0 +1,9 @@
+{
+ "learner": "H_szeroko",
+ "seed": 90,
+ "lr": 0.003,
+ "steps": 600,
+ "params": 9090,
+ "val": 0.08748,
+ "czas_s": 324.2
+}

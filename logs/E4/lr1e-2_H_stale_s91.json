@@ -1,0 +1,9 @@
+{
+ "learner": "H_stale",
+ "seed": 91,
+ "lr": 0.01,
+ "steps": 600,
+ "params": 9090,
+ "val": 0.07685,
+ "czas_s": 201.6
+}

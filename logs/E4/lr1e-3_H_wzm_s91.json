@@ -1,0 +1,9 @@
+{
+ "learner": "H_wzm",
+ "seed": 91,
+ "lr": 0.001,
+ "steps": 600,
+ "params": 9090,
+ "val": 0.0842,
+ "czas_s": 325.2
+}
