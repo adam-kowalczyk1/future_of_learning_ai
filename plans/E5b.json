@@ -1,0 +1,211 @@
+{
+  "id": "E5b",
+  "teza": [
+    "wybór użytkownika (2026-12-06 11:25 UTC): planista i wykonawca trenowani razem — HIPOTEZA DO OBALENIA, nie założenie",
+    "T26 (dwa systemy w robocie)",
+    "T-1 (przewaga pary = świeżość informacji przy napędzie; E2)",
+    "zastrzeżenie E5: nierówny dostęp do celu"
+  ],
+  "pytanie": "Który z trzech sposobów łączenia wolnego planisty z szybkim wykonawcą przy napędzie — (a) OSOBNO: osobny trening, stałe czytelne łącze; (b) RAZEM_pelne: wspólny trening, uczony wektor, pełny gradient; RAZEM_odciete: wspólny trening, uczony wektor, gradient odcięty na łączu — daje najniższy koszt i najmniej prób po zmianie przy rzadkim planiście, wobec jednego modelu o tej samej wielkości i tym samym budżecie obliczeń na sekundę, wobec wykonawcy bez planisty i wobec klasyki; i ile kosztuje zamiana partnera?",
+  "para_modeli": true,
+  "bramka_nowosci": {
+    "werdykt": "CZĘŚCIOWO ZNANE: wspólne odmrożenie części wolnej i szybkiej rozwala trening (OpenHelix, arXiv 2505.03912), odcięcie gradientu pomaga (Knowledge Insulation, arXiv 2505.23705), niezgodność rozkładów podcelów planisty i sterownika (ORCHID, arXiv 2603.05291), trening razem a łączenie osobno trenowanych ekspertów przez wspólne łącze (PolicyWeave, arXiv 2609.33125), łącze ukryte psuje się po wymianie modelu (LatBridge, arXiv 2610.27813, agenci językowi), prywatne konwencje (Hanabi); porównania trzech sposobów łączenia przy równej wielkości i równym budżecie obliczeń na sekundę, z wykonawcą przy napędzie, zamianą partnera, przeciętym kanałem, atrapami i liczeniem prób po zmianie NIE ZNALAZŁEM (notatka vla_dwa_systemy.md; 2 zapytania Lacuna 2026-12-06; streszczenia — [REPORTED])",
+    "najblizsze": [
+      "Knowledge Insulation arXiv 2505.23705",
+      "OpenHelix arXiv 2505.03912",
+      "ORCHID arXiv 2603.05291",
+      "PolicyWeave arXiv 2609.33125",
+      "LatBridge arXiv 2610.27813",
+      "Leap-VLA arXiv 2611.01011 (wiek wiadomości na wejściu)",
+      "Hi Robot arXiv 2502.19417 (osobno, łącze językowe)"
+    ],
+    "zapytania": [
+      "vla_dwa_systemy.md",
+      "Lacuna: hierarchical planner/controller trained jointly vs separately, stop-gradient, swapping controller",
+      "Lacuna: emergent communication partner swap cross-play"
+    ]
+  },
+  "ciala": [
+    "C1: ramię 2-członowe sterowane momentem (src/sim/arm.py), fizyka losowana jak w E2; trening gradientem przez prawdziwy symulator",
+    "C2: So100Torque (src/sim/so100.py: SO-ARM100 w MuJoCo, 6 stawów, moment); symulator nieróżniczkowalny — wszyscy uczniowie danego ziarna uczeni przez ten sam nauczony model świata (zespół MLP z 60 epizodów eksploracji na prawdziwym So100Torque, koszt z góry), ocena i próby po zmianie w prawdziwym MuJoCo"
+  ],
+  "zadanie_przed": "nadążanie za celem w przestrzeni stawów: mieszanka celu nieruchomego i ruchomego jak w E2 (cel ruchomy: sinus 0,2–1 Hz); opóźnienie nominalne 5 kroków (50 ms), zakres treningowy C1: 4–6 kroków",
+  "zadanie_po": "siatka zerowego strzału: opóźnienie 0–9 kroków × zadanie (cel ruchomy główny, nieruchomy jako kontrola negatywna); zmiana po treningu: opóźnienie 5 → 8 (rdzeń), słabszy silnik stawu 1 × 0,5 (pełna wersja)",
+  "odleglosc_zadan": {
+    "definicja": "Δd = opóźnienie − zakres treningowy (kroki); dla słabszego silnika — współczynnik wzmocnienia; M = przerwa planisty (kroki)",
+    "przez_liczbe_prob": false
+  },
+  "zmiany": [
+    {
+      "nazwa": "opóźnienie 5 → 8 (rdzeń)",
+      "przewidziana": false
+    },
+    {
+      "nazwa": "słabszy silnik stawu 1 × 0,5 (pełna wersja)",
+      "przewidziana": false
+    },
+    {
+      "nazwa": "siatka opóźnień 0–9 (zerowy strzał)",
+      "przewidziana": false
+    }
+  ],
+  "rowna_informacja": "cel (q*, dq*) powstaje w komputerze tylko w chwilach planowania t_k = co M kroków; do napędu dociera po opóźnieniu d. Wykonawca, wykonawca bez planisty i klasyka przy napędzie znają cel tylko z ostatniej chwili planowania (klasyka i wykonawca bez planisty: ekstrapolacja liniowa do chwili przyłożenia; wykonawca w parze: przez łącze i wiek wiadomości). JEDEN dostaje (q*_k, dq*_k, wiek) przy każdym swoim wywołaniu. Planista i JEDEN widzą stan przy wywołaniu.",
+  "budzet_obliczen": "mnożenia na sekundę: para = (100/M)·P_plan + 100·P_wyk; JEDEN ma tę samą liczbę parametrów (P_plan + P_wyk) i ten sam budżet na sekundę, więc jest wywoływany co M1 = round(100·(P_plan + P_wyk) / ((100/M)·P_plan + 100·P_wyk)) kroków i trzyma moment między wywołaniami (za opóźnieniem, jak w E5). Klasyka i prawo czytelne liczą kilkadziesiąt mnożeń na krok — podane osobno.",
+  "uczniowie": [
+    {
+      "nazwa": "OSOBNO",
+      "rola": "badany",
+      "opis": "rodzina (a): wykonawca = mała sieć przy napędzie (MLP 2 × 32; wejście: świeże q, dq, łącze, wiek wiadomości) uczona najpierw sama, nadzorem, na losowych stanach i losowych poleceniach czytelnych (na staw: q_ref, dq_ref, log K_P, log K_D, moment wyprzedzający) — naśladuje prawo impedancji u = K_P(q_ref + dq_ref·wiek − q) − K_D(dq − dq_ref) + τ_ff; potem planista (MLP 2 × 64) uczony zadaniem przez zamrożonego wykonawcę (wagi wykonawcy stoją, gradient przez niego płynie); start planisty: q_ref = q*, dq_ref = dq*",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "RAZEM_pelne",
+      "rola": "badany",
+      "opis": "rodzina (b), wybór użytkownika: ta sama budowa planisty i wykonawcy, łącze = uczony wektor tej samej szerokości (5 liczb na staw), trening wspólny od początku jednym gradientem zadania",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "RAZEM_odciete",
+      "rola": "badany",
+      "opis": "rodzina (b) z odciętym gradientem: jak RAZEM_pelne, ale gradient z wykonawcy nie płynie do planisty; planista uczy się celem pomocniczym — łącze = przewidywany cel w 5 chwilach okna trzymania (t_k + d + j·M/4, j = 0…4) na staw; wykonawca uczony zadaniem",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "WYKONAWCA_SAM",
+      "rola": "bez_mechanizmu",
+      "opis": "wykonawca tej samej budowy przy napędzie bez planisty: wejście świeże q, dq + cel z ostatniej chwili planowania (q*_k, dq*_k) + wiek — czy wolny planista cokolwiek dodaje",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "JEDEN",
+      "rola": "jeden_model_tej_samej_wielkosci",
+      "opis": "jeden MLP o liczbie parametrów pary, za opóźnieniem, wywoływany co M1 kroków (ten sam budżet obliczeń na sekundę), moment trzymany między wywołaniami; cel z ostatniej chwili planowania + wiek",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "KLASYKA",
+      "rola": "klasyka",
+      "opis": "PD + kompensacja grawitacji przy napędzie z celem z ostatniej chwili planowania ekstrapolowanym do chwili przyłożenia (jak L4v z dokładki E1); wzmocnienia z siatki domkniętej (C1: model nominalny; C2: model z identyfikacji sysid6 z danych eksploracji); po zmianie: siatka 3 × 3 wokół optimum",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "PRZECIETY_KANAL",
+      "rola": "przeciety_kanal",
+      "opis": "dla każdej pary, tylko w teście: łącze zastąpione zerami (wiek bez zmian)",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "ATRAPY",
+      "rola": "atrapy",
+      "opis": "dla każdej pary, tylko w teście: wiadomości planisty z innego epizodu z tym samym celem (start z sąsiedniego zadania), jak w E2",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "ZAMIANA_PARTNERA",
+      "rola": "inny",
+      "opis": "dla każdej pary: planista z ziarna i + wykonawca z ziarna i+1 (mod 12), ten sam sposób łączenia; kara = J(zamiana) / J(własny partner)",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "CEL_NIERUCHOMY",
+      "rola": "kontrola_negatywna",
+      "opis": "świat bez zjawiska: cel nieruchomy (plan rozpisany w czasie nie jest potrzebny); różnice między sposobami łączenia mają tam zniknąć (≤ 5%)",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    }
+  ],
+  "miara": {
+    "kryterium": "GŁÓWNA bez progu: koszt J w zakresie (d 4–6) na celu ruchomym w zerowym strzale; drugorzędne: nachylenie J względem opóźnienia (d 4–9), kara za zamianę partnera, przecięty kanał, atrapy; PRÓBY PO ZMIANIE (opóźnienie 5 → 8, cel ruchomy, epizod 3 s): kryterium CZULSZE niż w E2 (tam 1,25 × klasyka na celu nieruchomym, podłoga 0–1 próby): J ≤ 1,10 × J_ref(ciało, M), gdzie J_ref = KLASYKA z równą informacją przy tym samym M, strojona siatką domkniętą w PRAWDZIWYM świecie po zmianie, cel ruchomy (policzone przed pilotem); sustain 3, budżet 10; obok: J po 1 próbie i pole pod krzywą prób 0–10; po próbach 1, 2, 3, 4, 6, 8 dostrajanie w modelu z nowym, znanym opóźnieniem (C1: model zidentyfikowany jak E2; C2: ten sam model świata) — OSOBNO stroi tylko planistę, RAZEM_odciete: wykonawca zadaniem, planista celem pomocniczym",
+    "sustain": 3,
+    "budzet_po_zmianie": 10
+  },
+  "siatka": {
+    "pelna": "M ∈ {10, 25, 100}; C1 i C2; cel nieruchomy i ruchomy; zmiany: opóźnienie 5 → 8, słabszy silnik",
+    "rdzen": "M ∈ {10, 100}; C1 i C2; cel ruchomy (+ zerowy strzał na nieruchomym jako kontrola negatywna); zmiana opóźnienie 5 → 8; 12 ziaren"
+  },
+  "ziarna": {
+    "pilot": 2,
+    "glowne": 12,
+    "pary": "po ziarnie (te same 12 ziaren dla wszystkich uczniów i obu ciał); zamiana partnera: ziarno i z i+1 mod 12"
+  },
+  "statystyka": "pary po ziarnie, sign_flip_p dokładny (12 par, minimum p = 1/4096); próby: brak kryterium → 11",
+  "werdykt": {
+    "komorki": "rdzeń: 4 komórki = {C1, C2} × {M = 10, M = 100}, cel ruchomy, J w zakresie (zerowy strzał)",
+    "bije_o_prog": "stosunek median J ≤ 0,90 i p < 0,01 (jednostronne, 12 par)",
+    "potwierdzone": "wybór użytkownika się broni: RAZEM_pelne bije o próg OSOBNO, RAZEM_odciete i JEDEN w co najmniej 3 z 4 komórek rdzenia",
+    "odrzucone": "RAZEM_pelne nie bije o próg ani OSOBNO, ani RAZEM_odciete w żadnej komórce rdzenia (sformułowanie z eksperymenty.md)",
+    "inaczej": "NIEROZSTRZYGNIĘTE",
+    "opisowo": "rodzina (b) jako całość: lepszy z RAZEM_pelne / RAZEM_odciete wobec OSOBNO i JEDEN (bez korekty — opisowo); zwycięzca każdej komórki; kara za zamianę partnera; próby po zmianie; przecięty kanał i atrapy (czy wykonawca słucha planisty); WYKONAWCA_SAM (czy planista coś dodaje)"
+  },
+  "przewidywania": [
+    {
+      "tekst": "D1: RAZEM_pelne bije o próg OSOBNO w ≥ 1 komórce rdzenia",
+      "p": 0.35
+    },
+    {
+      "tekst": "D2: kara za zamianę partnera RAZEM_pelne > 1,5, a OSOBNO < 1,1 (C1, M = 10)",
+      "p": 0.65
+    },
+    {
+      "tekst": "D3: RAZEM_odciete w granicach 10% od RAZEM_pelne i z mniejszą karą za zamianę",
+      "p": 0.5
+    },
+    {
+      "tekst": "D4: przewaga najlepszej pary nad JEDEN większa przy M = 100 niż przy M = 10",
+      "p": 0.6
+    },
+    {
+      "tekst": "D5: na celu nieruchomym wszystkie pary w granicach 5% od siebie i od klasyki",
+      "p": 0.55
+    },
+    {
+      "tekst": "D6: WYKONAWCA_SAM w granicach 10% od najlepszej pary przy M = 10 (planista prawie nic nie dodaje, gdy cel ruchomy znany z chwili planowania)",
+      "p": 0.45
+    },
+    {
+      "tekst": "D7: werdykt ODRZUCONE",
+      "p": 0.55
+    }
+  ],
+  "rdzen_jesli_za_dlugo": "M ∈ {10, 100}, cel ruchomy, jedna zmiana (opóźnienie 5 → 8), 12 ziaren, oba ciała (polecenie użytkownika 2026-12-06)",
+  "ograniczenia_z_gory": "C2 uczony przez nauczony model świata (błąd modelu obciąża wszystkich tak samo, ale może zmienić ranking); „czytelne łącze” OSOBNO koduje budowę prawa impedancji (wiedza wstępna — to cecha rodziny (a)); JEDEN trzyma moment między wywołaniami (jak E5), bez paczek akcji; zadanie w przestrzeni stawów, bez obrazu; liczba parametrów małych sieci (kilka–kilkanaście tysięcy) daleka od VLA"
+}
