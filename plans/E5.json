@@ -1,0 +1,180 @@
+{
+  "id": "E5",
+  "teza": [
+    "T26 (dwa systemy w robocie)",
+    "T-7 (para wygrywa tylko w szczególnych warunkach)",
+    "T-6 (para z flagą)",
+    "wynik E2 (Iteracja 91)"
+  ],
+  "pytanie": "Jak rzadko wolny planista może wysyłać plan, gdy szybka pętla liczy przy napędzie — i czy para z rzadkim planistą bije jeden model tej samej wielkości przy TYM SAMYM budżecie obliczeń na sekundę; czy sygnał zwrotny od szybkiej części do planisty (flaga: błąd nadążania mierzony przy napędzie) coś dodaje?",
+  "para_modeli": true,
+  "bramka_nowosci": {
+    "werdykt": "CZĘŚCIOWO ZNANE (Leap-VLA arXiv 2611.01011: plan co 2 s 97,5% → 61,4%, z wiekiem wiadomości 95,5%; Tran i Kiela 2026 — jeden agent ≥ wielu przy równym budżecie, LLM); porównania pary z jednym modelem przy równym budżecie obliczeń na sekundę, z położeniem szybkiej części względem opóźnienia i z kanałem zwrotnym NIE ZNALAZŁEM (notatki vla_dwa_systemy.md, co_juz_istnieje J2, J3)",
+    "najblizsze": [
+      "Leap-VLA arXiv 2611.01011",
+      "Tran i Kiela arXiv 2604.02460",
+      "FPFA arXiv 2609.30833 (czułość wykonawcy na plan 0,6% → 42,6%)",
+      "arXiv 2505.23705 (odcięcie gradientu między częściami pomaga)"
+    ],
+    "zapytania": [
+      "notatki vla_dwa_systemy.md, co_juz_istnieje_pytania_pary_przenoszenie.md J2/J3; raport rundy, karty T-6, T-7"
+    ]
+  },
+  "ciala": [
+    "C1: ramię 2-członowe sterowane momentem, losowana fizyka jak w E2 (src/sim/arm.py, src/sim/arm_dr.py)",
+    "zadania dwóch rodzajów: cel nieruchomy i cel ruchomy (jak E2)"
+  ],
+  "zadanie_przed": "jak E2: zakres treningowy opóźnienia 4–6 kroków, cele nieruchome i ruchome",
+  "zadanie_po": "jak E2: siatka zerowego strzału opóźnienie 0–9 × tarcie × zadanie; zmiana U4a (5 → 8)",
+  "odleglosc_zadan": {
+    "definicja": "jak E2: Δd względem zakresu 4–6 i tarcie lepkie",
+    "przez_liczbe_prob": false
+  },
+  "zmiany": [
+    {
+      "nazwa": "siatka opóźnień 0–9 × tarcie (zerowy strzał)",
+      "przewidziana": false
+    },
+    {
+      "nazwa": "U4a opóźnienie 5 → 8",
+      "przewidziana": false
+    }
+  ],
+  "uczniowie": [
+    {
+      "nazwa": "PARA_przed_M10",
+      "rola": "badany",
+      "opis": "planista E2 (MLP 64) liczy co 10 kroków (wiadomość trzymana), prawo impedancji co krok przy napędzie",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "FLAGA_przed_M10",
+      "rola": "badany",
+      "opis": "jak PARA_przed_M10, a do planisty wraca (z opóźnieniem) błąd nadążania mierzony przy napędzie: q_ref − q",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "PARA_za_M10",
+      "rola": "inny",
+      "opis": "planista co 10 kroków, prawo impedancji co krok, ale za opóźnieniem",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "JEDEN_M10",
+      "rola": "jeden_model_tej_samej_wielkosci",
+      "opis": "jeden model (MLP 87, jak JEDEN w E2) liczony co 10 kroków, moment trzymany — ten sam budżet obliczeń na sekundę co planista pary",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "NN (z E2, M = 1)",
+      "rola": "bez_mechanizmu",
+      "opis": "sama sieć za opóźnieniem, liczona co krok (wynik z Iteracji 91, te same ziarna) — bez pętli przy napędzie i bez planisty",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "E2: PARA_przed, PARA_za, JEDEN (M = 1)",
+      "rola": "inny",
+      "opis": "wyniki z Iteracji 91 (te same ziarna 0–11): planista i jeden model co krok — punkt odniesienia dla spowolnienia",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "PARA_przed_M10_kanal_przeciety",
+      "rola": "przeciety_kanal",
+      "opis": "tylko w teście: wiadomość stała (q_ref = cel, K_P = 4, K_D = 0,2, moment 0)",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "PARA_przed_M10_atrapy",
+      "rola": "atrapy",
+      "opis": "tylko w teście: wiadomości z innego epizodu z tym samym celem",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "KLASYKA_przed (z E2)",
+      "rola": "klasyka",
+      "opis": "PD + kompensacja przed opóźnieniem, bez planisty (wynik z Iteracji 91)",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "opóźnienie zerowe",
+      "rola": "kontrola_negatywna",
+      "opis": "d = 0: położenie prawa nie ma znaczenia — różnica PARA_przed_M10 − PARA_za_M10 ma tam zniknąć",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    }
+  ],
+  "miara": {
+    "kryterium": "jak E2 (U4a: J ≤ 0,14468, sustain 3, budżet 10); główne miary bez progu: koszt w zakresie (d 4–6) i nachylenie kosztu względem opóźnienia d 4–9",
+    "sustain": 3,
+    "budzet_po_zmianie": 10
+  },
+  "ziarna": {
+    "pilot": 2,
+    "glowne": 12,
+    "pary": "po ziarnie (te same ziarna 0–11 co E2)"
+  },
+  "werdykt": {
+    "potwierdzone": "wszystkie: (i) spowolnienie planisty 10× przy pętli przy napędzie kosztuje mało: J w zakresie PARA_przed_M10 ≤ 1,15 × PARA_przed (M = 1, E2), mediany; (ii) przy tym samym budżecie obliczeń na sekundę para bije jeden model: J w zakresie PARA_przed_M10 ≤ 0,8 × JEDEN_M10 (p < 0,01) i nachylenie ≤ 0,8 × JEDEN_M10 (p < 0,01); (iii) za opóźnieniem spowolnienie kosztuje więcej: J(PARA_za_M10) / J(PARA_za) > J(PARA_przed_M10) / J(PARA_przed)",
+    "odrzucone": "którekolwiek: (a) JEDEN_M10 ma J w zakresie ≤ PARA_przed_M10; (b) PARA_przed_M10 traci > 50% względem PARA_przed (M = 1) w zakresie",
+    "inaczej": "NIEROZSTRZYGNIĘTE"
+  },
+  "przewidywania": [
+    {
+      "tekst": "P1: PARA_przed_M10 traci w zakresie < 15% względem M = 1",
+      "p": 0.55
+    },
+    {
+      "tekst": "P2: JEDEN_M10 traci w zakresie > 30% względem JEDEN (M = 1)",
+      "p": 0.8
+    },
+    {
+      "tekst": "P3: flaga (błąd nadążania do planisty) obniża koszt PARA_przed_M10 o ≥ 5%",
+      "p": 0.35
+    },
+    {
+      "tekst": "P4: PARA_za_M10 traci więcej niż PARA_przed_M10",
+      "p": 0.7
+    }
+  ],
+  "rdzen_jesli_za_dlugo": "bez FLAGA; 12 ziaren",
+  "ograniczenia_z_gory": "jedno ciało; „para” = planista + prawo impedancji bez parametrów (flaga to 2 liczby); M = 10 kroków = 100 ms (wolny planista VLA bywa wolniejszy); wyniki M = 1 z E2 z tych samych ziaren i tej samej procedury"
+}
