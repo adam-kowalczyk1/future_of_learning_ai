@@ -3747,6 +3747,27 @@ Przegląd zewnętrzny (wklejony przez użytkownika) podważył trzy wnioski i dw
 - **E4 (w toku).** R² sondy to odczytywalność, nie użycie: siła silnika zostawia ślad w przebiegu ruchu, więc sonda może go wykryć, choć sterownik go nie wykorzystuje. W pilocie koszt przed usterką był silniej związany z kosztem po usterce niż R² (|ρ| 0,548 wobec 0,238). Mocne „tylko” z tezy T-4 w pilocie się nie broni (R² 0,123 przy stałym ciele wobec 0,136 przy dawce).
 Podsumowanie po korekcie: w symulowanym ramieniu wcześniejsza eksploracja dała lepszy start na nowym zadaniu po usterce, a szybki lokalny regulator ograniczył wpływ opóźnienia i pozwolił wysyłać plan co 100 ms z małą stratą. Szybsze uczenie się po awarii, szczególna rola zapisu „komórek miejsca”, używanie przez sieć wiedzy o sile silnika i graniczna częstotliwość planisty są osobnymi, otwartymi pytaniami.
 
+### 1zd. Iteracja 93 — E3: zapis położenia × zmiana geometrii i napędu (2026-12-06 13:25 UTC) — NIEROZSTRZYGNIĘTE
+
+Kryteria: PREREG.md (Iteracja 93), commit 61aa776; analiza `scripts/E3_analyze.py main` (testy jak zarejestrowane; obok testy po ziarnach z `scripts/E3b_analyze.py main` jako analiza dodatkowa — warunki dzielą ziarna). Wyniki `[VERIFIED: logs/E3/adapt_{R_abs,R_rel,R_skrot,R_pop,R_pop_pom,R_dwu,KLASYKA}_{A0,G1,G2,D1,C}_s{0–11}.json, logs/E3/analysis_main.json, logs/E3/analysis_dok96_main.json]`; M1 Max, 12 ziaren, ramię 2-członowe, sięganie do celu w XY, budżet 10, sustain 3.
+
+**Mediana prób do kryterium (osiągnęło / 12) i pole pod krzywą kosztu (próby 0–10):**
+| zapis | A0 bez zmiany | G1 nowy rejon | G2 baza +6 cm | D1 napęd stawu 1 × 0,5 | C = G1 + D1 |
+|---|---|---|---|---|---|
+| R_abs (XY świata) | 2 (11) / 0,0155 | — (1) / 0,0357 | 3 (12) / 0,0179 | — (4) / 0,0231 | — (0) / 0,0509 |
+| R_rel (wektor do celu) | 0 (11) / 0,0146 | — (4) / 0,0396 | 0 (11) / 0,0147 | 6 (9) / 0,0215 | — (0) / 0,0566 |
+| R_skrot (R_rel + XY) | 0 (12) / 0,0140 | — (4) / 0,0338 | 0,5 (12) / 0,0147 | 4 (12) / 0,0205 | — (1) / 0,0525 |
+| R_pop (36 komórek miejsca) | 0 (12) / 0,0143 | 7 (8) / **0,0257** | 3 (11) / 0,0186 | 6,5 (9) / 0,0218 | — (2) / **0,0342** |
+| R_pop_pom (kod bez ciągłości) | — (0) / 0,0694 | — (0) / 0,159 | — (0) / 0,108 | — (0) / 0,0731 | — (0) / 0,166 |
+| R_dwu (zadanie → 2 liczby → mapa ciała) | 0 (12) / 0,0141 | 7,5 (7) / 0,0336 | 0 (12) / 0,0142 | 4 (11) / 0,0207 | — (0) / 0,0522 |
+| KLASYKA (IK + PD + predyktor, zna bazę) | 0 (12) / 0,0145 | **0 (12)** / 0,0194 | **0 (12)** / 0,0145 | — (0) / 0,0235 | — (0) / 0,0333 |
+Zerowy strzał na G1 (mediana J): R_pop 0,0262, R_abs 0,0421, R_skrot 0,0624, R_rel 0,0690, R_dwu 0,0706, KLASYKA 0,0194 (wyrocznia 0,0192).
+Testy zarejestrowane (pary po ziarnie i warunku): R_rel < R_abs na G1 + G2: 1,75 próby, p = 0,0077 (24 pary; po ziarnach p = 0,019), ale pole pod krzywą odwrotnie (−0,012, p = 0,90 — R_rel lepszy na G2, gorszy na G1); R_dwu < R_abs na G1 + G2: 2,96 próby, p = 5 · 10⁻⁵ (po ziarnach 12/12, p = 1/4096); R_dwu < R_rel na D1: 1,58 próby, p = 0,062 (pole: p = 0,012); R_pop < R_abs na G1: 3,5 próby, p = 0,0039 (pole p = 0,0005); R_skrot < R_abs na G2: 2,75, p = 0,001; R_dwu wobec klasyki (G1 + G2 + D1 + C): klasyka lepsza o 0,52 próby.
+Werdykt według progów: (i) NIE (R_dwu < R_rel na D1: p = 0,062 > 0,05); (ii) NIE (na C wszyscy uczeni bez kryterium; R_dwu 11 > 4 + 1); (a) NIE (żaden zapis jednopiętrowy nie ma mediany ≤ R_dwu na wszystkich czterech zmianach); (b) NIE (R_pop_pom ma pole 6× większe niż R_pop). **NIEROZSTRZYGNIĘTE.**
+Przewidywania (p z góry → wynik): P1 0,7 → CZĘŚCIOWO (na G2 R_rel = R_dwu = 0 < R_abs 3; na G1 R_rel nie lepszy od R_abs); P2 0,4 → kierunek TAK, istotność NIE (p = 0,062); P3 0,5 → NIE (R_skrot na G2 jak R_rel, nie jak R_abs); P4 0,6 → NIE (R_pop wyraźnie lepszy od R_abs na G1); P5 0,6 → TAK (klasyka od razu na G1 i G2); P6 0,7 → NIE (R_abs na A0 potrzebuje 2 prób, reszta 0; R_pop_pom wszędzie bez kryterium).
+Co to znaczy `[INFERRED]`: (1) zmiana GEOMETRII to domena klasyki, która zna kinematykę i położenie bazy (przewaga zapisana z góry): od razu 12/12 na G1 i G2. (2) Z uczonych zapisów zapis względny (R_rel, R_skrot, R_dwu) jest niezmienniczy względem przesunięcia bazy (G2: 0 prób), a populacja komórek miejsca najlepiej przenosi się na NOWY REJON (G1: zerowy strzał 0,026 wobec 0,042–0,071 innych; pole 0,0257 wobec ≥ 0,0336). Czy decyduje lokalność komórek, czy sama płynność kodu — rozstrzyga dokładka 96b (kod Fouriera R_rff; pilot: remis z R_pop). (3) Zmiana NAPĘDU (D1, C) jest trudna dla wszystkich; klasyka bez osobnego wzmocnienia stawu w modelu zawodzi (0/12) — ta sama wada budowy co L4 w E1; zapis dwupiętrowy jest najlepszy na D1 pod względem pola (0,0207), ale nie istotnie pod względem prób. (4) Kontrola R_pop_pom (kod bez ciągłości) psuje uczenie nawet bez zmiany (A0: pole 0,069 wobec 0,014) — pokazuje tylko, że ciągłość kodu jest potrzebna.
+Ograniczenia: jedno ciało; cele nieruchome (klasyka nie ma tu problemu opóźnienia celu z E1/E2); próby po zmianie przez model z identyfikacji o dokładnej budowie poza D1/C; klasyka zna położenie bazy z pomiaru; R_dwu w obecnej postaci (bez nasycenia) zmieniona po pilocie.
+
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
 ### 2.1 LLM od zera: algorytmika i dane — `llm_algorytmika_dane.md`
