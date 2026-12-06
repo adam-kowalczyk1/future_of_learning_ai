@@ -19,9 +19,9 @@ Symulacja, ramię 2-członowe, 12 ziaren (te same co w E2). Kryteria zapisane pr
 
 Koszt z góry: 0 prawdziwych prób; trening w symulatorze, procesor laptopa.
 
-## Werdykt: ZAWIESZONY (według progów z prerejestracji: POTWIERDZONE)
+## Werdykt: POTWIERDZONE (był zawieszony, odwieszony po dokładce 96c)
 
-Zawieszam go do dokładki z równym dostępem do celu (Iteracja 96c): w tym biegu prawo przy napędzie dostawało cel z zadania w każdym kroku, a jeden model nie. Liczby niżej są poprawne, ale porównanie pary z jednym modelem nie było równe.
+W tym biegu prawo przy napędzie dostawało cel z zadania w każdym kroku, a jeden model nie, więc werdykt zawiesiłem. Dokładka 96c (12 ziaren) dała obu ten sam dostęp do celu: wykonawca zna go tylko z chwili planowania. Wynik się utrzymał. Planista co 100 ms traci 1,4%, a para jest o 34% lepsza od jednego modelu (p = 1/4096). Granica leży między 100 a 250 ms: przy 250 ms strata 18%, przy 1 s koszt ×3. Jeden model traci odpowiednio 36%, ×2,2 i ×9,4.
 
 - **Planista może myśleć 10 razy rzadziej prawie bez straty** (+1,1% błędu), o ile odruch działa przy silniku. Sprawdziłem tylko ten jeden rytm. Gdy odruch jest w komputerze, to samo spowolnienie kosztuje +9,5%, a jeden model spowolniony 10 razy traci 36%.
 - **Przy tej samej liczbie wywołań sieci para wygrywa z jednym modelem**: błąd o 34% niższy, przyrost błędu z opóźnieniem 6 razy mniejszy (we wszystkich 12 ziarnach, p = 1/4096), po zmianie opóźnienia o 0,67 próby mniej (p = 0,004).
@@ -36,6 +36,6 @@ Zawieszam go do dokładki z równym dostępem do celu (Iteracja 96c): w tym bieg
 
 ## Co dalej
 
-Jedna propozycja: wydłużyć przerwę planisty do 25 i 100 kroków (250 ms–1 s), żeby znaleźć granicę, poniżej której odruch przy silniku przestaje wystarczać — to jest wprost pytanie, jak wolny może być VLA przy dobrym serwie.
+Zrobione w dokładce 96c: granica między 100 a 250 ms przy celu ruchomym i liniowej ekstrapolacji celu. Następne pytanie (E5b): czy szybka część może być uczoną siecią i jak ją łączyć z planistą.
 
 Pliki: `findings.md` (sekcja 1zb), `logs/E5/analysis_main.json`, `PREREG.md` (Iteracja 94), `plans/E5.json`, `scripts/E5.py`, `scripts/E5_analyze.py`.

@@ -48,21 +48,20 @@ Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny tes
 - **Zmiany po prerejestracji:** brak w regułach. Zatrzymałem 3 zdublowane biegi; ich wyniki były już zapisane przez drugiego wykonawcę.
 
 ## E5 — rzadki planista przy napędzie (Iteracja 94)
-- **Stan:** skończony; **werdykt ZAWIESZONY** (decyzja użytkownika) do dokładki 96c.
+- **Stan:** skończony; werdykt był zawieszony (decyzja użytkownika), **odwieszony** po dokładce 96c (POTWIERDZONE).
 - **Werdykt według progów: POTWIERDZONE.** Planista co 10 kroków: +1,1% kosztu; para / jeden model przy tej samej liczbie wywołań sieci: koszt 0,662, nachylenie 0,166 (p = 1/4096).
 - **Liczby** (`logs/E5/analysis_main.json`), J w zakresie: PARA_przed_M10 0,0957; PARA_przed (M = 1) 0,0946; JEDEN_M10 0,1445; PARA_za_M10 0,1116.
 - **Zmiany po prerejestracji:** zawieszenie werdyktu. Znalazłem, że prawo przy napędzie dostawało cel z zadania w każdym kroku, a jeden model nie.
 
 ## Dokładka 96c — E5: planista co 25 / 100 kroków i cel tylko z chwili planowania
-- **Stan:** w toku. Treningi 84/84, próby 18/84 (ok. 60% całości), zostało ok. 20–30 min.
-- **Werdykt:** jeszcze nie ma.
-- **Liczby z pilota** (2 ziarna, `logs/E5/analysis_dok96_pilot.json`), J w zakresie względem planisty co krok:
-  - cel tylko z chwili planowania: M10 1,01; M25 1,18; M100 3,10;
-  - jeden model: M10 1,33; M25 2,26; M100 9,6.
-- **Zmiany po prerejestracji:** brak. Przed rejestracją:
-  - plik analizy przemianowany na `scripts/E5_dok96_analyze.py` (kolizja nazw z E5b; treść bez zmian);
-  - siatka lr rozszerzona o 1e-2 dla dwóch uczniów (optimum na krawędzi);
-  - horyzont treningu max(60, M).
+- **Stan:** skończony (2026-12-06 16:50 UTC).
+- **Werdykt: POTWIERDZONE.** Przy celu znanym tylko z chwili planowania planista co 100 ms kosztuje +1,4% wobec planisty co krok; para / jeden model 0,664 (nachylenie 0,167), p = 1/4096. Werdykt E5 odwieszony.
+- **Liczby** (`logs/E5/analysis_dok96_main.json`), J w zakresie / M = 1:
+  - cel tylko z chwili planowania: M10 1,014; M25 1,185; M100 3,10;
+  - cel z zadania co krok: 1,011 / 1,100 / 1,265;
+  - jeden model: 1,36 / 2,22 / 9,4;
+  - para / jeden model: 0,664 / 0,477 / 0,295.
+- **Zmiany po prerejestracji:** brak.
 
 ## E5b — trzy sposoby łączenia planisty i wykonawcy
 - **Stan:** nie zaczęty (decyzja użytkownika: osobno, nie łączyć z pick and place).
@@ -105,5 +104,5 @@ ab7c555 Korekta po przeglądzie (E1, E2, E5)
 - **Dławienie przez macOS:** procesy z aplikacji są dławione, gdy okno jest schowane, więc biegi idą przez launchd z ProcessType Interactive.
 
 ## Co liczę teraz i co dalej
-- **Teraz:** próby dokładki 96c (launchd `pl.future.e5dokmain`), potem jej analiza. Ona rozstrzyga zawieszony werdykt E5.
+- **Teraz:** pilot E5b (launchd `pl.future.e5bpilot`, od 16:49 UTC).
 - **Dalej:** wpisy i raport 96c. Potem pilot E5b: ziarna 100 i 101, C1 i So100Torque, planista co 10 i co 100 kroków, tymczasowe lr 1e-3. Po pilocie szacunek czasu; jeśli całość > 6 h — propozycja rdzenia i pytanie do użytkownika. Dopiero potem strojenie lr, prerejestracja i bieg.

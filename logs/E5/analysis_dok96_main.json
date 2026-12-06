@@ -17,44 +17,121 @@
  "J_w_zakresie": {
   "PARA_przed": 0.09462,
   "PARA_przed_M10": 0.09566,
+  "PARA_przed_M25": 0.10409,
+  "PARA_przed_M100": 0.1197,
+  "PARA_przed_M10_ct": 0.09599,
+  "PARA_przed_M25_ct": 0.11209,
+  "PARA_przed_M100_ct": 0.29349,
   "JEDEN": 0.10605,
-  "JEDEN_M10": 0.14449
+  "JEDEN_M10": 0.14449,
+  "JEDEN_M25": 0.23499,
+  "JEDEN_M100": 0.99586
  },
  "J_w_zakresie_cel_ruchomy": {
   "PARA_przed": 0.08067,
   "PARA_przed_M10": 0.08186,
+  "PARA_przed_M25": 0.09809,
+  "PARA_przed_M100": 0.12901,
+  "PARA_przed_M10_ct": 0.08281,
+  "PARA_przed_M25_ct": 0.11416,
+  "PARA_przed_M100_ct": 0.47195,
   "JEDEN": 0.09569,
-  "JEDEN_M10": 0.1413
+  "JEDEN_M10": 0.1413,
+  "JEDEN_M25": 0.25309,
+  "JEDEN_M100": 1.04141
  },
  "nachylenie": {
   "PARA_przed": 0.00711,
   "PARA_przed_M10": 0.0073,
+  "PARA_przed_M25": 0.00762,
+  "PARA_przed_M100": 0.00768,
+  "PARA_przed_M10_ct": 0.00734,
+  "PARA_przed_M25_ct": 0.00709,
+  "PARA_przed_M100_ct": 0.0059,
   "JEDEN": 0.03378,
-  "JEDEN_M10": 0.04385
+  "JEDEN_M10": 0.04385,
+  "JEDEN_M25": 0.04637,
+  "JEDEN_M100": -0.01313
  },
  "testy": {
+  "PARA_przed_M10_ct<JEDEN_M10": {
+   "J_stosunek": 0.664,
+   "p_J": 0.000244140625,
+   "nachylenie_stosunek": 0.167,
+   "p_nachylenie": 0.000244140625
+  },
+  "PARA_przed_M10<PARA_przed_M10_ct": {
+   "J_stosunek": 0.997,
+   "p_J": 0.063720703125,
+   "nachylenie_stosunek": 0.995,
+   "p_nachylenie": 0.394775390625
+  },
   "PARA_przed_M10<JEDEN_M10": {
    "J_stosunek": 0.662,
    "p_J": 0.000244140625,
    "nachylenie_stosunek": 0.166,
    "p_nachylenie": 0.000244140625
+  },
+  "PARA_przed_M25_ct<JEDEN_M25": {
+   "J_stosunek": 0.477,
+   "p_J": 0.000244140625,
+   "nachylenie_stosunek": 0.153,
+   "p_nachylenie": 0.000244140625
+  },
+  "PARA_przed_M25<PARA_przed_M25_ct": {
+   "J_stosunek": 0.929,
+   "p_J": 0.000244140625,
+   "nachylenie_stosunek": 1.075,
+   "p_nachylenie": 1.0
+  },
+  "PARA_przed_M25<JEDEN_M25": {
+   "J_stosunek": 0.443,
+   "p_J": 0.000244140625,
+   "nachylenie_stosunek": 0.164,
+   "p_nachylenie": 0.000244140625
+  },
+  "PARA_przed_M100_ct<JEDEN_M100": {
+   "J_stosunek": 0.295,
+   "p_J": 0.000244140625,
+   "nachylenie_stosunek": -0.449,
+   "p_nachylenie": 1.0
+  },
+  "PARA_przed_M100<PARA_przed_M100_ct": {
+   "J_stosunek": 0.408,
+   "p_J": 0.000244140625,
+   "nachylenie_stosunek": 1.301,
+   "p_nachylenie": 1.0
+  },
+  "PARA_przed_M100<JEDEN_M100": {
+   "J_stosunek": 0.12,
+   "p_J": 0.000244140625,
+   "nachylenie_stosunek": -0.585,
+   "p_nachylenie": 1.0
   }
  },
  "granica_M": {
   "a": {
-   "M_gwiazdka": 10,
+   "M_gwiazdka": 25,
    "stosunek_do_M1": {
-    "10": 1.011
+    "10": 1.011,
+    "25": 1.1,
+    "100": 1.265
    }
   },
   "b": {
-   "M_gwiazdka": null,
-   "stosunek_do_M1": {}
+   "M_gwiazdka": 10,
+   "stosunek_do_M1": {
+    "10": 1.014,
+    "25": 1.185,
+    "100": 3.102
+   }
   },
   "c": {
    "M_gwiazdka": null,
    "stosunek_do_M1": {
-    "10": 1.362
+    "10": 1.362,
+    "25": 2.216,
+    "100": 9.39
    }
   }
  },
@@ -67,6 +144,41 @@
    "mediana_cenzurowana": false
   },
   "PARA_przed_M10": {
+   "n": 12,
+   "osiagnelo": 12,
+   "odsetek": 1.0,
+   "mediana": 0.0,
+   "mediana_cenzurowana": false
+  },
+  "PARA_przed_M25": {
+   "n": 12,
+   "osiagnelo": 12,
+   "odsetek": 1.0,
+   "mediana": 0.0,
+   "mediana_cenzurowana": false
+  },
+  "PARA_przed_M100": {
+   "n": 12,
+   "osiagnelo": 12,
+   "odsetek": 1.0,
+   "mediana": 0.0,
+   "mediana_cenzurowana": false
+  },
+  "PARA_przed_M10_ct": {
+   "n": 12,
+   "osiagnelo": 12,
+   "odsetek": 1.0,
+   "mediana": 0.0,
+   "mediana_cenzurowana": false
+  },
+  "PARA_przed_M25_ct": {
+   "n": 12,
+   "osiagnelo": 12,
+   "odsetek": 1.0,
+   "mediana": 0.0,
+   "mediana_cenzurowana": false
+  },
+  "PARA_przed_M100_ct": {
    "n": 12,
    "osiagnelo": 12,
    "odsetek": 1.0,
@@ -86,7 +198,28 @@
    "odsetek": 1.0,
    "mediana": 1.0,
    "mediana_cenzurowana": false
+  },
+  "JEDEN_M25": {
+   "n": 12,
+   "osiagnelo": 1,
+   "odsetek": 0.08333333333333333,
+   "mediana": 11.0,
+   "mediana_cenzurowana": true
+  },
+  "JEDEN_M100": {
+   "n": 12,
+   "osiagnelo": 0,
+   "odsetek": 0.0,
+   "mediana": 11.0,
+   "mediana_cenzurowana": true
   }
  },
- "werdykt": {}
+ "werdykt": {
+  "i": true,
+  "ii": true,
+  "a": false,
+  "b": false,
+  "stosunek_do_M1": 1.014,
+  "werdykt": "POTWIERDZONE"
+ }
 }
