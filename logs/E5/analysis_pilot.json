@@ -1,0 +1,129 @@
+{
+ "etap": "pilot",
+ "ziarna": [
+  100,
+  101
+ ],
+ "J_w_zakresie": {
+  "PARA_przed_M10": 0.09606,
+  "FLAGA_przed_M10": 0.0953,
+  "PARA_za_M10": 0.11271,
+  "JEDEN_M10": 0.14264,
+  "PARA_przed": 0.09457,
+  "PARA_za": 0.10179,
+  "JEDEN": 0.10756,
+  "NN": 0.10665
+ },
+ "nachylenie": {
+  "PARA_przed_M10": 0.00747,
+  "FLAGA_przed_M10": 0.00733,
+  "PARA_za_M10": 0.03513,
+  "JEDEN_M10": 0.04206,
+  "PARA_przed": 0.00674,
+  "PARA_za": 0.04481,
+  "JEDEN": 0.02797,
+  "NN": 0.0381
+ },
+ "testy": {
+  "PARA_przed_M10<JEDEN_M10": {
+   "J_stosunek_median": 0.673,
+   "p_J": 0.25,
+   "nachylenie_stosunek": 0.178,
+   "p_nachylenie": 0.25
+  },
+  "FLAGA_przed_M10<PARA_przed_M10": {
+   "J_stosunek_median": 0.992,
+   "p_J": 0.25,
+   "nachylenie_stosunek": 0.982,
+   "p_nachylenie": 0.25
+  },
+  "PARA_przed_M10<PARA_za_M10": {
+   "J_stosunek_median": 0.852,
+   "p_J": 0.25,
+   "nachylenie_stosunek": 0.213,
+   "p_nachylenie": 0.25
+  },
+  "JEDEN<JEDEN_M10": {
+   "J_stosunek_median": 0.754,
+   "p_J": 0.25,
+   "nachylenie_stosunek": 0.665,
+   "p_nachylenie": 0.25
+  },
+  "PARA_przed<PARA_przed_M10": {
+   "J_stosunek_median": 0.985,
+   "p_J": 0.25,
+   "nachylenie_stosunek": 0.903,
+   "p_nachylenie": 0.25
+  }
+ },
+ "kontrole_pary": {
+  "normalnie": 0.09606,
+  "_ciety": 0.17139,
+  "_atrapy": 0.09699
+ },
+ "proby_U4a": {
+  "PARA_przed_M10": {
+   "n": 2,
+   "osiagnelo": 2,
+   "odsetek": 1.0,
+   "mediana": 0.0,
+   "mediana_cenzurowana": false,
+   "surowe": [
+    0,
+    0
+   ]
+  },
+  "PARA_za_M10": {
+   "n": 2,
+   "osiagnelo": 2,
+   "odsetek": 1.0,
+   "mediana": 0.0,
+   "mediana_cenzurowana": false,
+   "surowe": [
+    0,
+    0
+   ]
+  },
+  "PARA_przed": {
+   "n": 2,
+   "osiagnelo": 2,
+   "odsetek": 1.0,
+   "mediana": 0.0,
+   "mediana_cenzurowana": false,
+   "surowe": [
+    0,
+    0
+   ]
+  },
+  "PARA_za": {
+   "n": 2,
+   "osiagnelo": 2,
+   "odsetek": 1.0,
+   "mediana": 1.0,
+   "mediana_cenzurowana": false,
+   "surowe": [
+    1,
+    1
+   ]
+  },
+  "JEDEN": {
+   "n": 2,
+   "osiagnelo": 2,
+   "odsetek": 1.0,
+   "mediana": 0.0,
+   "mediana_cenzurowana": false,
+   "surowe": [
+    0,
+    0
+   ]
+  }
+ },
+ "werdykt": {
+  "i": true,
+  "ii": false,
+  "iii": true,
+  "a": false,
+  "b": false,
+  "werdykt": "NIEROZSTRZYGNIĘTE"
+ }
+}

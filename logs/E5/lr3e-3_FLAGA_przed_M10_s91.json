@@ -1,0 +1,9 @@
+{
+ "learner": "FLAGA_przed_M10",
+ "seed": 91,
+ "steps": 600,
+ "lr": 0.003,
+ "params": 10888,
+ "val_in": 0.08002,
+ "total_s": 108.2
+}
