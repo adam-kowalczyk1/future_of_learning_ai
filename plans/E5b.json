@@ -105,7 +105,7 @@
     {
       "nazwa": "KLASYKA",
       "rola": "klasyka",
-      "opis": "PD + kompensacja grawitacji przy napędzie z celem z ostatniej chwili planowania ekstrapolowanym do chwili przyłożenia (jak L4v z dokładki E1); wzmocnienia z siatki domkniętej (C1: model nominalny; C2: model z identyfikacji sysid6 z danych eksploracji); po zmianie: siatka 3 × 3 wokół optimum",
+      "opis": "PD + kompensacja grawitacji przy napędzie z celem z ostatniej chwili planowania ekstrapolowanym do chwili przyłożenia (jak L4v z dokładki E1); wzmocnienia z siatki domkniętej przy tym samym M (C1: model nominalny, znany z konstrukcji; C2: ten sam model świata co uczniowie, grawitacja z modelu CAD); po zmianie: siatka 3 × 3 wokół optimum w modelu z nowym opóźnieniem",
       "koszt_z_gory": {
         "proby": 0,
         "kroki_symulacji": 0,
@@ -207,5 +207,13 @@
     }
   ],
   "rdzen_jesli_za_dlugo": "M ∈ {10, 100}, cel ruchomy, jedna zmiana (opóźnienie 5 → 8), 12 ziaren, oba ciała (polecenie użytkownika 2026-12-06)",
-  "ograniczenia_z_gory": "C2 uczony przez nauczony model świata (błąd modelu obciąża wszystkich tak samo, ale może zmienić ranking); „czytelne łącze” OSOBNO koduje budowę prawa impedancji (wiedza wstępna — to cecha rodziny (a)); JEDEN trzyma moment między wywołaniami (jak E5), bez paczek akcji; zadanie w przestrzeni stawów, bez obrazu; liczba parametrów małych sieci (kilka–kilkanaście tysięcy) daleka od VLA"
+  "ograniczenia_z_gory": "C2 uczony przez nauczony model świata (błąd modelu obciąża wszystkich tak samo, ale może zmienić ranking); „czytelne łącze” OSOBNO koduje budowę prawa impedancji (wiedza wstępna — to cecha rodziny (a)); JEDEN trzyma moment między wywołaniami (jak E5), bez paczek akcji; zadanie w przestrzeni stawów, bez obrazu; liczba parametrów małych sieci (kilka–kilkanaście tysięcy) daleka od VLA",
+  "szczegoly_przed_pilotem": {
+    "rozmiary": "planista MLP 2 × 64 (C1 5 770 parametrów, C2 8 862), wykonawca MLP 2 × 32 (C1 1 634, C2 2 662); para C1 7 404, C2 11 524; JEDEN: C1 7 394 (szerokość 77), C2 11 346; WYKONAWCA_SAM = sam wykonawca",
+    "M1_jeden": "C1: M = 10 → co 3 kroki, M = 25 → 4, M = 100 → 4; C2: M = 10 → 3, M = 100 → 4 (wykonawca przy napędzie liczy co krok, więc ten sam budżet daje JEDEN częste wywołania)",
+    "trening": "2400 kroków Adam, partia 256, horyzont max(60, M + 10), strata jak E2 (smooth L1 do celu + kara za zmiany momentu 1e-2 + kara 1e-3 na surowe wyjście planisty, bez niej w RAZEM_odciete); OSOBNO: najpierw 3000 kroków nadzoru wykonawcy (partia 1024), potem 2400 kroków planisty; lr: siatka {3e-4, 1e-3, 3e-3}, ziarna 90, 91, 600 kroków, każdy uczeń, M i ciało osobno; reguła wyboru jak w E3/E4 (środkowe, chyba że inne lepsze o > 3% i optimum wewnątrz)",
+    "model_swiata_C2": "60 epizodów eksploracji 3 s na prawdziwym So100Torque bez opóźnienia (PD o losowych wzmocnieniach do celów nieruchomych i ruchomych + szum akcji AR(1)), zespół 3 × MLP 2 × 128, 3000 kroków na model; ten sam model dla wszystkich uczniów i klasyki danego ziarna; koszt z góry: 60 epizodów",
+    "proby_po_zmianie": "po próbach 1, 2, 3, 4, 6, 8 dostrajanie 200 kroków z lr treningu: C1 w modelu z identyfikacji (sysid, jak E2), C2 w tym samym modelu świata (zmiana opóźnienia nie zmienia obiektu); opóźnienie po zmianie znane (numeracja pakietów)",
+    "test_jednostkowe": "tests/test_E5b.py: równa informacja i opóźnienie przy napędzie, budżet i trzymanie momentu JEDEN, odcięty gradient tylko w RAZEM_odciete, czytelne łącze OSOBNO i naśladowanie prawa"
+  }
 }
