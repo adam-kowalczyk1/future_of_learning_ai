@@ -8,6 +8,7 @@
 - E5 — dwa systemy w robocie: wolny planista + szybka polityka wobec jednego modelu (T26 w wersji robotycznej)
 - E5b — trzy sposoby łączenia planisty z wykonawcą: osobno / razem z pełnym sprzężeniem / razem z odciętym gradientem (wybór użytkownika: „razem”, dopisane 2026-12-06 11:25 UTC)
 - E6 — obraz dwiema drogami: świeże „gdzie” w szybkiej pętli, „co” dla wolnego planisty (T32; tylko po zgodzie użytkownika; dopisane 2026-12-06 11:35 UTC)
+- E7 — przestawiona kamera: odzyskać kilka liczb zamiast całej umiejętności (prośba użytkownika; tylko po zgodzie; dopisane 2026-12-06 12:22 UTC)
 
 Projekty są punktem wyjścia; szczegóły (progi, budżety, liczby) ustalasz w `plans/<id>.json` i w prerejestracji.
 
@@ -141,3 +142,30 @@ Wolny planista (niska częstotliwość, wysyła podcel lub wektor) + szybka poli
 **Przewidywania (wpisz p):** DWIE_DROGI traci ≥ 3× mniej przy rosnącym opóźnieniu kamery niż CAŁOŚĆ_ZA_OPÓŹNIENIEM; przecięcie kanału wolnego po wyborze celu zwiększa koszt o < 10%, przecięcie szybkiego ≥ 2×; IBVS dorównuje DWIE_DROGI przy celu nieruchomym. **ODRZUCONE**, jeśli stosunek szkód < 1,5× albo IBVS dorównuje badanemu we wszystkich komórkach.
 
 **Kolejne tezy z tego wątku (bez projektu, do kolejki):** TW2 małe „gdzie” od zera kontra zamrożone tokeny (zmiana położenia vs zmiana wyglądu); TW3 wycinek wokół chwytaka wystarcza; TW4 różnica w obrazie przenosi się na nowe ustawienie kamery; TW5 sygnał „zmian” jak siatkówka przy tym samym budżecie bitów.
+
+## E7 — Przestawiona kamera: odzyskać kilka liczb zamiast całej umiejętności (prośba użytkownika; TYLKO PO ZGODZIE UŻYTKOWNIKA)
+
+**Źródło:** `reports/Odporność robota na zmianę kamery.md` (tezy TK1–TK5, tabela poprawek) i notatki w `research_notes/Odporność robota na zmianę kamery/`. Dopisane 2026-12-06 12:22 UTC. Wymaga tej samej syntetycznej kamery co E6 (rzut punktów ciała i celu kamerą otworkową na obraz 32×32 lub 64×64, z kanałem głębi); cel tylko w obrazie, nie w stanie; tło losowe; wielkość ruchu kamery w pikselach.
+
+**Pytanie:** ile prób po nieznanym przestawieniu kamery potrzebuje robot, który po zmianie dopasowuje tylko mały wektor kamery (8 liczb homografii na `arm.py`, 6 ekstrynsyk na `so100.py`) z kilku póz własnego ciała porównanych z kinematyką prostą — wobec tej samej sieci douczanej w całości i wobec klasycznej kalibracji. W literaturze nikt nie liczy prób do kryterium po ruchu kamery (wszyscy podają skuteczność przy stałym budżecie).
+
+**Co już wiadomo:** OpenVLA 76,5% → 1,1% po ruchu kamery (LIBERO-Plus, sprawdzone u źródła); poprawki bez prób dają 70–95% (wiele widoków, geometria w ramie robota, przerobienie obrazu do widoku z treningu); po zmianie wystarczy przestroić ok. 4 tys. parametrów (48,5% → 87,1% z jedną demonstracją), a pełne douczanie szkodzi; ruch-pytanie 30 kroków: 42,8% → 76,3% (losowy ruch: 60,5%); tolerancja kalibracji 1–3 cm i 1–3°; biologia: znana zmiana 0 prób, nieznane małe przesunięcie (pryzmaty) 10–30 prób, widok ręki i celu naraz — prawie bez błędu, ale bez trwałego przestrojenia.
+
+**Rdzeń (TK1 + TK2), uczniowie:**
+| Uczeń | Rola | Opis |
+|---|---|---|
+| WEKTOR_KAMERY | badany | polityka w ramie robota zamrożona; po zmianie dopasowany tylko wektor kamery z K ∈ {2, 3, 5, 10} póz sondy (pozy wliczone w próby) |
+| RÓŻNICA_W_OBRAZIE | badany (2) | sterowanie na różnicy pikseli „cel − chwytak”, jakobian obrazu z n ruchów próbnych + poprawki Broydena |
+| CAŁA_SIEĆ | bez_mechanizmu | ta sama sieć bez wektora kamery, po zmianie douczana w całości; wariant równego kosztu dostaje K dodatkowych prób |
+| KALIBRACJA | klasyka | najmniejsze kwadraty: homografia z ≥ 4 położeń końcówki (`arm.py`), DLT/PnP (`so100.py`), potem przerobienie obrazu do widoku z treningu; na so100 także „wyślij cel” |
+| IBVS_STARY_JAKOBIAN | klasyka (2) | klasyczne serwo z jakobianem sprzed zmiany |
+| kamera bez ruchu; klatki sondy sparowane z kątami z innej chwili; cel jako obraz ze starej kamery | kontrola_negatywna | przewaga ma zniknąć / RÓŻNICA_W_OBRAZIE ma zawieść |
+| wektor kamery z innego ustawienia | atrapy | ma szkodzić |
+
+**Zmiany:** obrót, pochylenie, przesunięcie, zbliżenie; 4 wielkości w pikselach. **Uwaga:** na `arm.py` (płaskie ramię) każdy ruch kamery to dokładna homografia, więc wynik pozytywny jest tam górną granicą, a mocny jest dopiero wynik negatywny; na `so100.py` test musi zawierać PRZESUNIĘCIE kamery (sam obrót też daje dokładną homografię). Sprawdź, po której stronie opóźnienia działa PD w `arm.py`.
+
+**Miary:** próby do kryterium po zmianie (np. ≥ 90% sięgnięć z błędem < 1 cm w oknie 20 epizodów — ustal przed pilotem); błąd kamery w funkcji K; wynik na starym widoku po powrocie; dla RÓŻNICA_W_OBRAZIE także celność ruchu bez obrazu po 1, 5 i 20 próbach.
+
+**Przewidywania (wpisz p):** WEKTOR_KAMERY ≤ K + 3 prób i ≥ 3× szybciej niż CAŁA_SIEĆ; KALIBRACJA dorównuje WEKTOR_KAMERY na `arm.py` (klasyka jest pierwszym sędzią — wtedy wniosek brzmi „wystarczy klasyczna kalibracja”); RÓŻNICA_W_OBRAZIE trafia w 1. próbie po przesunięciu, ale jej ruch na ślepo się nie poprawia. **ODRZUCONE**, jeśli WEKTOR_KAMERY nie jest ≥ 3× szybszy od CAŁA_SIEĆ na obu ciałach.
+
+**Dalsze tezy z raportu (bez projektu):** TK3 liczba widoków w treningu i kanały z położeniem piksela; TK4 wycinek wokół chwytaka (para kanałów: działa tylko w zadaniach lokalnych); TK5 pamięć dawnych kalibracji i małe kroki (powrót do znanej kamery w 1. próbie).
