@@ -3783,6 +3783,26 @@ Przewidywania (po pilocie, słabe jako test): D1 0,9 → TAK; D2 0,9 → TAK; D3
 Co to znaczy `[INFERRED]`: w tym symulowanym ramieniu, przy znanej rodzinie usterek, poprawnie zbudowana klasyka (identyfikacja z jednej próby + odwrócenie modelu napędu + cel z chwili przyłożenia) wraca do formy od razu i kończy z niższym kosztem niż model ciała z 50 epizodów gaworzenia. Z E1 zostaje: model ciała daje dużo lepszy START niż nauka od zera (L0) i działa bez wiedzy o rodzinie usterek; przewagi nad klasyką o poprawnej budowie nie ma. Pytanie otwarte: usterka spoza rodziny znanej klasyce (np. odwrócony napęd, nieliniowe tarcie) — tam klasyka nie ma gotowej budowy.
 Ograniczenia: jedno ciało; usterki z rodziny, którą zna budowa L4p (to był cel dokładki); klasyka zna chwilę usterki i opóźnienie; cel ruchomy o znanej prędkości.
 
+### 1zf. Iteracja 95 — E4: kanał ciała (historia komend i odczytów), dawka zmienności w treningu i termometr wewnętrzny (2026-12-06 13:54 UTC) — ODRZUCONE
+
+Kryteria: PREREG.md (Iteracja 95), commit c934e5e; analiza `scripts/E4_analyze.py main`. Wyniki `[VERIFIED: logs/E4/E4_{H_stale,H_wzm,H_opozn,H_szeroko,BEZ_wzm,POM_wzm,OBCA_wzm}_s{0–11}.json, logs/E4/analysis_main.json]`; M1 Max, 12 ziaren, ramię 2-członowe, cel nieruchomy i ruchomy, zerowy strzał po usterce (polityka zamrożona).
+**Koszt zerowego strzału po usterce (mediana J; wyrocznia w nawiasie) i R² sondy (wzmocnienie / opóźnienie):**
+| polityka | U1 napęd × 0,5 (0,127) | U4 opóźnienie 8 (0,105) | U2 zablokowany staw (0,688) | U3 ładunek (0,104) | R² wzm. | R² opóźn. |
+|---|---|---|---|---|---|---|
+| H_stale (stałe ciało) | 0,1424 | 0,1782 | 0,708 | 0,1171 | 0,158 | 0,420 |
+| H_wzm (dawka wzmocnień) | **0,1378** | 0,1626 | **0,695** | **0,1148** | 0,088 | 0,382 |
+| H_opozn (dawka opóźnień) | 0,1543 | **0,1202** | 0,707 | 0,1292 | 0,153 | 0,230 |
+| H_szeroko (wszystko) | 0,1453 | 0,1517 | 0,704 | 0,1206 | 0,121 | 0,381 |
+| BEZ_wzm (bez historii odczytów) | 0,1412 | 0,1706 | 0,700 | 0,1186 | 0,050 | 0,415 |
+| POM_wzm (historia przetasowana w czasie) | 0,1392 | 0,1625 | 0,696 | 0,1162 | 0,078 | 0,296 |
+| OBCA_wzm („kolor celu” zamiast zmiany ciała) | 0,1426 | 0,1801 | 0,707 | 0,1176 | 0,131 | 0,431 |
+U5 (odwrócony napęd) katastrofalny dla wszystkich (J ≈ 5,6–5,7 wobec 0,090). Próg z POM_wzm (95. percentyl R² wzmocnienia): 0,106.
+Testy (pary po ziarnie, dokładne): H_wzm < H_stale na U1 o 0,0043 (−3,0%, p = 1/4096), < BEZ_wzm o 0,0029 (−2,1%, p = 0,013), < OBCA_wzm p = 1/4096, ale H_wzm ≈ POM_wzm (0,0009, p = 0,10); H_opozn < H_stale na U4 o 0,058 (−33%, p = 1/4096), < BEZ_wzm o 0,044 (p = 1/4096); poza rodziną H_wzm < H_stale na U2 (−1,7%, p = 0,0007) i U3 (−2,6%, p = 0,0005). Spearman (n = 48): R² wzmocnienia ↔ koszt po usterce ρ = −0,058; czułość ↔ koszt po ρ = 0,31; koszt przed ↔ koszt po ρ = −0,305.
+Werdykt według progów: (i) NIE (R² H_stale 0,158 POWYŻEJ progu 0,106, H_wzm 0,088 PONIŻEJ — odwrotnie niż teza o skrócie); (ii) TAK (U1: H_wzm lepszy od H_stale i BEZ_wzm; U4: H_opozn lepszy od obu); (iii) NIE (|ρ| = 0,058 < 0,3); (b) TAK (|ρ| < 0,3) i (c) TAK (H_wzm − BEZ_wzm na U1 = 2,1% < 5%) → **ODRZUCONE**.
+Przewidywania (p z góry → wynik): P1 0,55 → NIE (H_stale czyta wzmocnienie: R² 0,158, czułość 1,65); P2 0,75 → NIE (R² H_wzm 0,088, poniżej progu z POM); P3 0,35 → TAK (poza rodziną przewaga mniejsza, ale > 0: U2 −1,7%, U3 −2,6% wobec U1 −3,0%; U5 bez przewagi); P4 0,45 → NIE; P5 0,65 → TAK (OBCA_wzm jak H_stale); P6 0,4 → CZĘŚCIOWO (H_stale czyta opóźnienie, R² 0,42, ale skrótu dla wzmocnienia też nie ma).
+Co to znaczy `[INFERRED]`: (1) dawka zmienności w treningu pomaga po usterce z tej samej rodziny — dużo przy opóźnieniu (−33%), mało przy napędzie (−3%); (2) zysk nie bierze się z czytania ciała z porządku czasowego historii: polityka z historią przetasowaną w czasie (POM_wzm) jest równie dobra jak H_wzm — działa odporność wyuczona na zmienności, nie „termometr”; (3) liniowa sonda nie jest termometrem: jej R² nie przewiduje kosztu po usterce (ρ = −0,06), a koszt przed usterką przewiduje go ujemnie (ρ = −0,31: lepsze przed ↔ gorsze po — echo zagadki r = −0,85 z Iteracji 85, tu słabsze); (4) R² mierzy, czy informację da się odczytać, nie czy sieć jej używa (zastrzeżenie z przeglądu) — tu nawet odczytywalność idzie w odwrotną stronę niż teza. Próba z dostrajaniem w modelu z identyfikacji po 1 próbie POGARSZA U2 (0,70 → 1,18–1,25): model identyfikacji nie ma budowy zablokowanego stawu.
+Ograniczenia: jedno ciało; sonda liniowa na ostatniej warstwie; POM tasuje kolejność, nie wartości; klasyka E4 (E2.Classic) celowała w cel sprzed opóźnienia (wada z 1zc) — nie wchodzi do werdyktu.
+
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
 ### 2.1 LLM od zera: algorytmika i dane — `llm_algorytmika_dane.md`

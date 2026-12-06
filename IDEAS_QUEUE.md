@@ -5,6 +5,10 @@ Ostatnia aktualizacja: 2026-12-03 09:35 (cel v4: priorytet nowości). Zakończon
 
 Warunki stałe: (a) bramka nowości PRZED prerejestracją — `ZNANE` / `CZĘŚCIOWO ZNANE` / `NIE ZNALAZŁEM`, szukać też pod nazwą zjawiska ogólnego; `ZNANE` tylko jako kontrola; (b) punkt odniesienia obejmuje najlepszą tanią metodę klasyczną (kompresory dla bpb; n-gram klasowy 59,6% dla gramatyki); (c) każda strona strojona z optimum wewnątrz siatki; (d) ENERGIA ≠ FLOPs; (e) czas zmierzony zegarem na spokojnej maszynie; (f) pierwszy test tani i zabójczy; (g) src/eval/ nietykalne po zapisaniu sumy.
 
+## STAN 2026-12-06 14:10 UTC: E4 ODRZUCONE (Iteracja 95, findings 1zf), dokładka E1 96a ODRZUCONE (1ze)
+- E4: zysk z dawki zmienności to odporność, nie czytanie historii (POM ≈ H_wzm); sonda R² nie jest termometrem. Do kolejki: termometr behawioralny (podmiana historii na tę samą trajektorię przy innej sile; interwencja wzdłuż kierunku sondy) i polityka z dawką opóźnień BEZ historii (brak w projekcie — porównanie H_opozn ma tylko kontrolę z dawką wzmocnień).
+- E1: dobra klasyka (cel z chwili przyłożenia + budowa usterek) od razu 36/36. Pytanie otwarte: usterki spoza rodziny znanej klasyce (odwrócony napęd, nieliniowe tarcie) — tam model ciała z gaworzenia może mieć sens.
+
 ## STAN 2026-12-06 13:30 UTC: E3 NIEROZSTRZYGNIĘTE (Iteracja 93, findings 1zd)
 - Geometria = domena klasyki (0 prób); z uczonych komórki miejsca najlepsze na nowym rejonie, zapis względny niezmienniczy wobec bazy; napęd trudny dla wszystkich. Dokładka 96b (R_rff) w toku. Do kolejki: klasyka E3 z osobnym wzmocnieniem stawu na D1/C (jak L4p w E1) — czy „napęd trudny dla wszystkich” to znów wada budowy klasyki.
 

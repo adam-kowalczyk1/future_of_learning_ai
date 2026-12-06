@@ -1,0 +1,24 @@
+H_opozn 11 0.003 0.079 {'wzm': 0.61112, 'opozn': 1.17267} {'wzm': 0.1678, 'opozn': 0.2833}
+H_wzm 11 0.003 0.07883 {'wzm': 0.98926, 'opozn': 2.51222} {'wzm': 0.0967, 'opozn': 0.4333}
+H_stale 11 0.003 0.07685 {'wzm': 1.15418, 'opozn': 2.48102} {'wzm': 0.2029, 'opozn': 0.4532}
+H_szeroko 11 0.003 0.07954 {'wzm': 0.76749, 'opozn': 2.21193} {'wzm': 0.1343, 'opozn': 0.3997}
+BEZ_wzm 11 0.003 0.07908 {'wzm': 0.0, 'opozn': 0.0} {'wzm': 0.0627, 'opozn': 0.4712}
+POM_wzm 11 0.003 0.07977 {'wzm': 0.36322, 'opozn': 1.03163} {'wzm': 0.0926, 'opozn': 0.3013}
+H_stale 10 0.003 0.07669 {'wzm': 0.96982, 'opozn': 2.22952} {'wzm': 0.1513, 'opozn': 0.402}
+OBCA_wzm 11 0.003 0.07677 {'wzm': 0.94099, 'opozn': 2.41179} {'wzm': 0.1243, 'opozn': 0.4095}
+H_wzm 10 0.003 0.07918 {'wzm': 1.06455, 'opozn': 2.38338} {'wzm': 0.0763, 'opozn': 0.3658}
+H_opozn 10 0.003 0.07739 {'wzm': 0.69242, 'opozn': 1.55576} {'wzm': 0.1134, 'opozn': 0.293}
+H_szeroko 10 0.003 0.08295 {'wzm': 0.71433, 'opozn': 2.01011} {'wzm': 0.1264, 'opozn': 0.3724}
+BEZ_wzm 10 0.003 0.07957 {'wzm': 0.0, 'opozn': 0.0} {'wzm': 0.0135, 'opozn': 0.4077}
+POM_wzm 10 0.003 0.07701 {'wzm': 0.46524, 'opozn': 1.14217} {'wzm': 0.0364, 'opozn': 0.2968}
+OBCA_wzm 10 0.003 0.07686 {'wzm': 0.91079, 'opozn': 2.17317} {'wzm': 0.1564, 'opozn': 0.4306}
+H_stale 9 0.003 0.07663 {'wzm': 0.88342, 'opozn': 2.23884} {'wzm': 0.1609, 'opozn': 0.4656}
+H_wzm 9 0.003 0.0807 {'wzm': 1.13932, 'opozn': 2.61086} {'wzm': 0.1524, 'opozn': 0.4089}
+H_szeroko 9 0.003 0.0824 {'wzm': 0.75164, 'opozn': 2.18826} {'wzm': 0.1183, 'opozn': 0.427}
+H_opozn 9 0.003 0.0779 {'wzm': 0.74456, 'opozn': 1.47257} {'wzm': 0.1417, 'opozn': 0.2979}
+BEZ_wzm 9 0.003 0.07868 {'wzm': 0.0, 'opozn': 0.0} {'wzm': 0.0768, 'opozn': 0.3901}
+POM_wzm 9 0.003 0.07659 {'wzm': 0.49024, 'opozn': 1.17486} {'wzm': 0.0617, 'opozn': 0.2462}
+OBCA_wzm 9 0.003 0.07759 {'wzm': 0.86988, 'opozn': 2.11038} {'wzm': 0.1743, 'opozn': 0.432}
+BEZ_wzm 8 0.003 0.07961 {'wzm': 0.0, 'opozn': 0.0} {'wzm': 0.0362, 'opozn': 0.3989}
+xargs: sh: terminated with signal 15; aborting
+xargs: sh: terminated with signal 15; aborting
