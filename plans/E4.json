@@ -1,12 +1,25 @@
 {
   "id": "E4",
-  "teza": ["T-4 (kanał ciała działa tylko, gdy trening łamie skrót)", "T29", "T28", "zagadka r = −0,85 z Iteracji 85"],
+  "teza": [
+    "T-4 (kanał ciała działa tylko, gdy trening łamie skrót)",
+    "T29",
+    "T28",
+    "zagadka r = −0,85 z Iteracji 85"
+  ],
   "pytanie": "Czy polityka z historią własnych komend i odczytów (kanał ciała) korzysta z niej dopiero wtedy, gdy w treningu ciało zmieniało się niewidocznie dla bieżącej obserwacji — i czy miara wewnętrzna zmierzona przed usterką (czułość na podmianę historii, czytelność parametrów ciała w sieci) przewiduje koszt po usterce lepiej niż wynik przed usterką?",
   "struktura_pomaga": true,
   "bramka_nowosci": {
     "werdykt": "CZĘŚCIOWO ZNANE (skrót i czułość pod interwencją znane dla języka i planu: FPFA 0,6% → 42,6%, LIBERO bez języka 92–100%; CAPABLE arXiv 2610.11971 niewidziany napęd 24,8% → 59,3%); sondowania stanów polityki pod kątem parametrów ciała z pomiarem kosztu po usterce NIE ZNALAZŁEM (raport rundy, karta T-4, zapytanie q10; dowód braku słaby)",
-    "najblizsze": ["CAPABLE arXiv 2610.11971 (historia lokalna wobec globalnej, ta sama liczba parametrów)", "RMA (adaptacja z historii, rodzina zmian w treningu)", "PEA (losowanie fizyki nie pomaga na niewidziane zmiany napędu)", "Braun i in. 2009 (nauka struktury u ludzi — przeciw przenoszeniu poza rodzinę)"],
-    "zapytania": ["raport „Pytania integracja i myślenie”, karta T-4 (q10)", "co_juz_istnieje_pytania_pary_przenoszenie.md J6 (LoCA)"]
+    "najblizsze": [
+      "CAPABLE arXiv 2610.11971 (historia lokalna wobec globalnej, ta sama liczba parametrów)",
+      "RMA (adaptacja z historii, rodzina zmian w treningu)",
+      "PEA (losowanie fizyki nie pomaga na niewidziane zmiany napędu)",
+      "Braun i in. 2009 (nauka struktury u ludzi — przeciw przenoszeniu poza rodzinę)"
+    ],
+    "zapytania": [
+      "raport „Pytania integracja i myślenie”, karta T-4 (q10)",
+      "co_juz_istnieje_pytania_pary_przenoszenie.md J6 (LoCA)"
+    ]
   },
   "ciala": [
     "C1: ramię 2-członowe sterowane momentem (src/sim/arm.py), opóźnienie 5 kroków; usterki z scripts/E1.py (FaultArm) i nowe (U3, U5)",
@@ -14,44 +27,156 @@
   ],
   "zadanie_przed": "sięganie i śledzenie (mieszanka jak w E2) na ciałach z reżimu treningowego",
   "zadanie_po": "to samo zadanie po usterce w rodzinie (U1 napęd stawu 1 × 0,5; U4 opóźnienie +3) i poza nią (U2 zablokowany staw 2; U3 ładunek: masa członu 2 × 2; U5 odwrócony napęd stawu 1)",
-  "odleglosc_zadan": {"definicja": "usterka w rodzinie losowanej w treningu (wzmocnienie, opóźnienie) albo spoza niej; wielkość: U1 0,5 wobec dawki ±30%, U4 +3 kroki wobec dawki ±2", "przez_liczbe_prob": false},
+  "odleglosc_zadan": {
+    "definicja": "usterka w rodzinie losowanej w treningu (wzmocnienie, opóźnienie) albo spoza niej; wielkość: U1 0,5 wobec dawki ±30%, U4 +3 kroki wobec dawki ±2",
+    "przez_liczbe_prob": false
+  },
   "zmiany": [
-    {"nazwa": "U1 napęd stawu 1 × 0,5 (w rodzinie wzmocnień, poza dawką)", "przewidziana": true},
-    {"nazwa": "U4 opóźnienie +3 (w rodzinie opóźnień, poza dawką)", "przewidziana": true},
-    {"nazwa": "U2 zablokowany staw 2", "przewidziana": false},
-    {"nazwa": "U3 ładunek: masa członu 2 × 2", "przewidziana": false},
-    {"nazwa": "U5 odwrócony napęd stawu 1", "przewidziana": false}
+    {
+      "nazwa": "U1 napęd stawu 1 × 0,5 (w rodzinie wzmocnień, poza dawką)",
+      "przewidziana": true
+    },
+    {
+      "nazwa": "U4 opóźnienie +3 (w rodzinie opóźnień, poza dawką)",
+      "przewidziana": true
+    },
+    {
+      "nazwa": "U2 zablokowany staw 2",
+      "przewidziana": false
+    },
+    {
+      "nazwa": "U3 ładunek: masa członu 2 × 2",
+      "przewidziana": false
+    },
+    {
+      "nazwa": "U5 odwrócony napęd stawu 1",
+      "przewidziana": false
+    }
   ],
   "uczniowie": [
-    {"nazwa": "H_stale", "rola": "inny", "opis": "polityka z kanałem ciała (historia 10 kroków: komendy + odczyty q, q̇), trening na jednym, stałym ciele", "koszt_z_gory": {"proby": 0, "kroki_symulacji": 36864000, "godziny_gpu": 0}},
-    {"nazwa": "H_wzm", "rola": "badany", "opis": "ta sama polityka, trening z dawką losowych wzmocnień napędu na staw (× 0,7–1,3)", "koszt_z_gory": {"proby": 0, "kroki_symulacji": 36864000, "godziny_gpu": 0}},
-    {"nazwa": "H_opozn", "rola": "badany", "opis": "ta sama polityka, trening z dawką losowych opóźnień (3–7 kroków)", "koszt_z_gory": {"proby": 0, "kroki_symulacji": 36864000, "godziny_gpu": 0}},
-    {"nazwa": "H_szeroko", "rola": "inny", "opis": "ta sama polityka, szerokie losowanie wszystkiego (masy, tarcia, opóźnienia 4–6 jak src/sim/arm_dr.py, wzmocnienia ±30%)", "koszt_z_gory": {"proby": 0, "kroki_symulacji": 36864000, "godziny_gpu": 0}},
-    {"nazwa": "BEZ_wzm", "rola": "bez_mechanizmu", "opis": "polityka BEZ historii odczytów (tylko bieżący stan i historia komend), szersza dla wyrównania liczby parametrów, ta sama dawka wzmocnień", "koszt_z_gory": {"proby": 0, "kroki_symulacji": 36864000, "godziny_gpu": 0}},
-    {"nazwa": "POM_wzm", "rola": "kontrola_negatywna", "opis": "H_wzm z historią odczytów przetasowaną w czasie w obrębie okna (te same liczby, zniszczony porządek) — w treningu i w teście", "koszt_z_gory": {"proby": 0, "kroki_symulacji": 36864000, "godziny_gpu": 0}},
-    {"nazwa": "OBCA_wzm", "rola": "obca_struktura", "opis": "polityka z kanałem ciała, trening z dawką zmiennej, której kanał nie widzi i która nie wpływa na dynamikę (losowy „kolor celu” podawany na wejście, ta sama skala) — sprawdza, czy sama zmienność w treningu wystarcza", "koszt_z_gory": {"proby": 0, "kroki_symulacji": 36864000, "godziny_gpu": 0}},
-    {"nazwa": "KLASYKA", "rola": "klasyka", "opis": "PD + kompensacja grawitacji + predyktor (scripts/E2.py: Classic) z identyfikacji najmniejszymi kwadratami z jednej próby po usterce", "koszt_z_gory": {"proby": 0, "kroki_symulacji": 0, "godziny_gpu": 0}}
+    {
+      "nazwa": "H_stale",
+      "rola": "inny",
+      "opis": "polityka z kanałem ciała (historia 10 kroków: komendy + odczyty q, q̇), trening na jednym, stałym ciele",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "H_wzm",
+      "rola": "badany",
+      "opis": "ta sama polityka, trening z dawką losowych wzmocnień napędu na staw (× 0,7–1,3)",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "H_opozn",
+      "rola": "badany",
+      "opis": "ta sama polityka, trening z dawką losowych opóźnień (3–7 kroków)",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "H_szeroko",
+      "rola": "inny",
+      "opis": "ta sama polityka, szerokie losowanie wszystkiego (masy, tarcia, opóźnienia 4–6 jak src/sim/arm_dr.py, wzmocnienia ±30%)",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "BEZ_wzm",
+      "rola": "bez_mechanizmu",
+      "opis": "polityka BEZ historii odczytów (tylko bieżący stan i historia komend), szersza dla wyrównania liczby parametrów, ta sama dawka wzmocnień",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "POM_wzm",
+      "rola": "kontrola_negatywna",
+      "opis": "H_wzm z historią odczytów przetasowaną w czasie w obrębie okna (te same liczby, zniszczony porządek) — w treningu i w teście",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "OBCA_wzm",
+      "rola": "obca_struktura",
+      "opis": "polityka z kanałem ciała, trening z dawką zmiennej, której kanał nie widzi i która nie wpływa na dynamikę (losowy „kolor celu” podawany na wejście, ta sama skala) — sprawdza, czy sama zmienność w treningu wystarcza",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 36864000,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "KLASYKA",
+      "rola": "klasyka",
+      "opis": "PD + kompensacja grawitacji + predyktor (scripts/E2.py: Classic) z identyfikacji najmniejszymi kwadratami z jednej próby po usterce",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    }
   ],
   "miara": {
     "kryterium": "główna miara bez progu: koszt J w zerowym strzale po usterce (polityka zamrożona; adaptacja tylko z historii w trakcie epizodu) i koszt po 1 próbie z dostrajaniem w modelu zidentyfikowanym; próby do kryterium J ≤ J_ref(usterka) + 0,25 × J_ref(zdrowe) jako miara drugorzędna (efekt podłogi z E2)",
     "sustain": 3,
     "budzet_po_zmianie": 5,
-    "miary_wewnetrzne": "czułość = średnia |Δakcji| po podmianie historii odczytów na historię z ciała o innym wzmocnieniu / opóźnieniu (ta sama komenda bieżąca), w stosunku do |akcji|; czytelność = R² sondy liniowej (grzbietowej) odczytującej wzmocnienie stawu 1 i opóźnienie z ostatniej warstwy ukrytej, walidacja krzyżowa; obie mierzone PRZED usterką",
+    "miary_wewnetrzne": "GŁÓWNA: czytelność = R² sondy liniowej (grzbietowej) odczytującej wzmocnienie stawu 1 z ostatniej warstwy ukrytej, 24 ciała, walidacja krzyżowa po ciałach; drugorzędne: R² dla opóźnienia i czułość na podmianę historii odczytów na historię z ciała o innym wzmocnieniu / opóźnieniu (zmiana przed prerejestracją: pilot pokazał, że czułość z innego przebiegu mierzy różnicę trajektorii, nie ciała — H_stale 0,98 / 2,52 ≈ H_wzm 1,00 / 2,44)",
     "korelacja": "Spearman między ziarnami × reżimami: miara wewnętrzna przed usterką ↔ koszt po usterce, wobec: koszt przed usterką ↔ koszt po usterce"
   },
-  "ziarna": {"pilot": 2, "glowne": 12, "pary": "po ziarnie i usterce"},
+  "ziarna": {
+    "pilot": 2,
+    "glowne": 12,
+    "pary": "po ziarnie i usterce"
+  },
   "werdykt": {
-    "potwierdzone": "wszystkie: (i) skrót: czułość i R² dla H_stale poniżej progu z kontroli POM_wzm (95. percentyl), a dla H_wzm powyżej; (ii) w rodzinie (U1, U4): koszt zerowego strzału H_wzm lub H_opozn niższy niż H_stale i BEZ_wzm (p < 0,05, pary po ziarnie); (iii) |ρ(miara wewnętrzna, koszt po usterce)| > |ρ(koszt przed, koszt po usterce)| i |ρ| ≥ 0,3",
-    "odrzucone": "którekolwiek: (a) H_stale czyta kanał tak samo jak H_wzm (czułość różni się o < 20%); (b) |ρ(miara wewnętrzna, koszt po usterce)| < 0,3; (c) H_wzm nie lepszy od BEZ_wzm w rodzinie (różnica < 5%)",
+    "potwierdzone": "wszystkie: (i) skrót: R² wzmocnienia dla H_stale poniżej progu z kontroli POM_wzm (95. percentyl), a dla H_wzm powyżej; (ii) w rodzinie (U1 dla H_wzm, U4 dla H_opozn): koszt zerowego strzału niższy niż H_stale i BEZ_wzm (p < 0,05, pary po ziarnie); (iii) |ρ(R² wzmocnienia, koszt po usterce)| > |ρ(koszt przed, koszt po usterce)| i ≥ 0,3",
+    "odrzucone": "którekolwiek: (a) R² wzmocnienia H_stale różni się od H_wzm o < 20%; (b) |ρ(R², koszt po usterce)| < 0,3; (c) H_wzm nie lepszy od BEZ_wzm na U1 (różnica < 5%)",
     "inaczej": "NIEROZSTRZYGNIĘTE"
   },
   "przewidywania": [
-    {"tekst": "P1: H_stale: czułość ≈ 0, R² ≈ 0 (skrót)", "p": 0.55},
-    {"tekst": "P2: H_wzm: czułość i R² wzmocnienia wyraźnie > 0", "p": 0.75},
-    {"tekst": "P3: poza rodziną (U2, U3, U5) przewaga H_wzm nad H_stale mniejsza niż w rodzinie, ale > 0 (synteza A)", "p": 0.35},
-    {"tekst": "P4: miara wewnętrzna przewiduje koszt po usterce lepiej niż koszt przed usterką", "p": 0.45},
-    {"tekst": "P5: OBCA_wzm zachowuje się jak H_stale (sama zmienność w treningu nie wystarcza)", "p": 0.65},
-    {"tekst": "P6: w C1 opóźnienie jest widoczne w historii także przy stałym ciele, więc H_stale czyta kanał opóźnienia — skrót tylko dla wzmocnienia", "p": 0.4}
+    {
+      "tekst": "P1: H_stale: czułość ≈ 0, R² ≈ 0 (skrót)",
+      "p": 0.55
+    },
+    {
+      "tekst": "P2: H_wzm: czułość i R² wzmocnienia wyraźnie > 0",
+      "p": 0.75
+    },
+    {
+      "tekst": "P3: poza rodziną (U2, U3, U5) przewaga H_wzm nad H_stale mniejsza niż w rodzinie, ale > 0 (synteza A)",
+      "p": 0.35
+    },
+    {
+      "tekst": "P4: miara wewnętrzna przewiduje koszt po usterce lepiej niż koszt przed usterką",
+      "p": 0.45
+    },
+    {
+      "tekst": "P5: OBCA_wzm zachowuje się jak H_stale (sama zmienność w treningu nie wystarcza)",
+      "p": 0.65
+    },
+    {
+      "tekst": "P6: w C1 opóźnienie jest widoczne w historii także przy stałym ciele, więc H_stale czyta kanał opóźnienia — skrót tylko dla wzmocnienia",
+      "p": 0.4
+    }
   ],
   "rdzen_jesli_za_dlugo": "bez H_szeroko i U3; 12 ziaren",
   "ograniczenia_z_gory": "jedno ciało (C1); C2 nie w rdzeniu; sonda liniowa tylko na ostatniej warstwie; „kolor celu” jako obca struktura to wejście bez wpływu na dynamikę"

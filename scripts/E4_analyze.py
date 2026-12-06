@@ -1,7 +1,8 @@
 """Analiza E4 według plans/E4.json i prerejestracji. Użycie: E4_analyze.py [pilot|main] → logs/E4/analysis_<etap>.json
 
-Miara wewnętrzna główna: czułość na podmianę historii odczytów (średnia z podmian „wzmocnienie” i „opóźnienie”), mierzona
-przed usterką; drugorzędna: R² sondy liniowej. Koszt po usterce: J w zerowym strzale, średnia z 5 usterek.
+Miara wewnętrzna główna: R² sondy liniowej odczytującej wzmocnienie stawu 1 z ostatniej warstwy ukrytej (zmiana przed
+prerejestracją: pilot pokazał, że czułość na podmianę historii z INNEGO przebiegu mierzy różnicę trajektorii, nie ciała —
+H_stale 0,98 / 2,52 ≈ H_wzm 1,00 / 2,44); czułość raportowana jako drugorzędna. Koszt po usterce: J w zerowym strzale, średnia z 5 usterek.
 Korelacje Spearmana po ziarnach × reżimach z kanałem (H_stale, H_wzm, H_opozn, H_szeroko).
 """
 import json
@@ -57,23 +58,23 @@ def main(stage="main"):
     corr = None
     if all(L in R for L in H_REG):
         x_in = np.concatenate([sens[L] for L in H_REG])
-        x_r2 = np.concatenate([(r2[L]["wzm"] + r2[L]["opozn"]) / 2 for L in H_REG])
+        x_r2 = np.concatenate([r2[L]["wzm"] for L in H_REG])
         x_pre = np.concatenate([jp[L] for L in H_REG])
         y = np.concatenate([np.mean([j0[L][f] for f in FAULTS], 0) for L in H_REG])
         corr = {"rho_czulosc": round(spearman(x_in, y), 3), "rho_r2": round(spearman(x_r2, y), 3), "rho_J_przed": round(spearman(x_pre, y), 3), "n": len(y)}
     out["korelacje"] = corr
     v = {}
     if all(L in R for L in ("H_stale", "H_wzm", "H_opozn", "BEZ_wzm", "POM_wzm")) and corr:
-        floor_s, floor_r = float(np.quantile(sens["POM_wzm"], 0.95)), float(np.quantile(r2["POM_wzm"]["wzm"], 0.95))
-        out["progi_z_POM"] = {"czulosc_95": round(floor_s, 4), "r2_wzm_95": round(floor_r, 4)}
+        floor_r = float(np.quantile(r2["POM_wzm"]["wzm"], 0.95))
+        out["progi_z_POM"] = {"r2_wzm_95": round(floor_r, 4)}
         m = out["mediany"]
-        v["i"] = m["H_stale"]["czulosc"] < floor_s and m["H_stale"]["r2_wzm"] < floor_r and m["H_wzm"]["czulosc"] > floor_s and m["H_wzm"]["r2_wzm"] > floor_r
+        v["i"] = m["H_stale"]["r2_wzm"] < floor_r and m["H_wzm"]["r2_wzm"] > floor_r
         fam_w = tests["H_wzm<H_stale|U1"]["p"] < 0.05 and tests["H_wzm<BEZ_wzm|U1"]["p"] < 0.05
         fam_o = tests["H_opozn<H_stale|U4"]["p"] < 0.05 and tests["H_opozn<BEZ_wzm|U4"]["p"] < 0.05
         v["ii"] = bool(fam_w or fam_o)
-        v["iii"] = abs(corr["rho_czulosc"]) > abs(corr["rho_J_przed"]) and abs(corr["rho_czulosc"]) >= 0.3
-        v["a"] = abs(m["H_stale"]["czulosc_wzm"] - m["H_wzm"]["czulosc_wzm"]) < 0.2 * abs(m["H_wzm"]["czulosc_wzm"])
-        v["b"] = abs(corr["rho_czulosc"]) < 0.3
+        v["iii"] = abs(corr["rho_r2"]) > abs(corr["rho_J_przed"]) and abs(corr["rho_r2"]) >= 0.3
+        v["a"] = abs(m["H_stale"]["r2_wzm"] - m["H_wzm"]["r2_wzm"]) < 0.2 * abs(m["H_wzm"]["r2_wzm"])
+        v["b"] = abs(corr["rho_r2"]) < 0.3
         v["c"] = m["H_wzm"]["J_zero"]["U1"] > 0.95 * m["BEZ_wzm"]["J_zero"]["U1"]
         v["werdykt"] = "POTWIERDZONE" if v["i"] and v["ii"] and v["iii"] else "ODRZUCONE" if v["a"] or v["b"] or v["c"] else "NIEROZSTRZYGNIĘTE"
     out["werdykt"] = v
