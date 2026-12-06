@@ -1,0 +1,37 @@
+# E5 — jak rzadko może „myśleć” wolny mózg robota, gdy szybki odruch działa przy silniku? (Iteracja 94, 2026-12-06 10:00 UTC)
+
+**Co sprawdzaliśmy:** w E2 wyszło, że para „planista + odruch” wygrywa dzięki temu, że odruch liczy przy silniku na świeżym odczycie. Teraz planista (odpowiednik wolnego modelu VLA) wysyła plan tylko co 10 kroków (co 100 ms), a nie co krok. Pytania: ile to kosztuje, czy taka para wygrywa z jednym modelem tej samej wielkości, który przy tym samym koszcie obliczeń też może liczyć tylko co 10 kroków, i czy pomaga, gdy odruch odsyła planiście swój błąd („flaga”).
+
+Symulacja, ramię 2-członowe, 12 ziaren (te same co w E2). Kryteria zapisane przed pomiarem (PREREG.md, commit 93db154).
+
+## Wynik
+
+| uczeń | błąd w zakresie treningowym | przyrost błędu na krok opóźnienia | próby po zmianie opóźnienia (0 / 1) |
+|---|---|---|---|
+| **para: planista co 10 kroków, odruch przy silniku** | **0,0957** | **0,0073** | 12 / 0 |
+| to samo + odruch odsyła planiście swój błąd | 0,0956 | 0,0074 | 12 / 0 |
+| para: planista co 10 kroków, odruch w komputerze | 0,1116 | 0,0353 | 11 / 1 |
+| jeden model co 10 kroków (ten sam koszt obliczeń) | 0,1445 | 0,0439 | 4 / 8 |
+| dla porównania (E2): para co krok, odruch przy silniku | 0,0946 | 0,0071 | 12 / 0 |
+| dla porównania (E2): jeden model co krok | 0,1061 | 0,0338 | 7 / 5 |
+
+Koszt z góry: 0 prawdziwych prób; trening w symulatorze, procesor laptopa.
+
+## Werdykt: POTWIERDZONE
+
+- **Planista może myśleć 10 razy rzadziej prawie bez straty** (+1,1% błędu), o ile odruch działa przy silniku. Gdy odruch jest w komputerze, to samo spowolnienie kosztuje +9,5%, a jeden model spowolniony 10 razy traci 36%.
+- **Przy tym samym koszcie obliczeń para wygrywa z jednym modelem**: błąd o 34% niższy, przyrost błędu z opóźnieniem 6 razy mniejszy (we wszystkich 12 ziarnach, p = 1/4096), po zmianie opóźnienia o 0,67 próby mniej (p = 0,004).
+- **Sygnał zwrotny od odruchu do planisty nic nie dał** (różnica 0,0%).
+- Odcięcie planisty podnosi błąd o 79%, a wiadomości z innego przebiegu z tym samym celem tylko o 1% — planista wysyła plan ruchu rozpisany w czasie, odruch dba o chwilę.
+
+## Czego to nie mówi
+
+- To symulacja prostego ramienia; 100 ms to wciąż szybki planista jak na prawdziwe modele VLA (te liczą raz na kilkaset ms do kilku sekund).
+- „Para” to planista + prosty odruch bez własnej sieci, a „flaga” to tylko 2 liczby — bogatszy kanał zwrotny mógłby coś dać.
+- Zmieniało się tylko opóźnienie i tarcie.
+
+## Co dalej
+
+Jedna propozycja: wydłużyć przerwę planisty do 25 i 100 kroków (250 ms–1 s), żeby znaleźć granicę, poniżej której odruch przy silniku przestaje wystarczać — to jest wprost pytanie, jak wolny może być VLA przy dobrym serwie.
+
+Pliki: `findings.md` (sekcja 1zb), `logs/E5/analysis_main.json`, `PREREG.md` (Iteracja 94), `plans/E5.json`, `scripts/E5.py`, `scripts/E5_analyze.py`.

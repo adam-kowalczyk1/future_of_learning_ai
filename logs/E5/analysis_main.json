@@ -1,0 +1,238 @@
+{
+ "etap": "main",
+ "ziarna": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11
+ ],
+ "J_w_zakresie": {
+  "PARA_przed_M10": 0.09566,
+  "FLAGA_przed_M10": 0.09562,
+  "PARA_za_M10": 0.11164,
+  "JEDEN_M10": 0.14449,
+  "PARA_przed": 0.09462,
+  "PARA_za": 0.10198,
+  "JEDEN": 0.10605,
+  "NN": 0.10709
+ },
+ "nachylenie": {
+  "PARA_przed_M10": 0.0073,
+  "FLAGA_przed_M10": 0.00737,
+  "PARA_za_M10": 0.03533,
+  "JEDEN_M10": 0.04385,
+  "PARA_przed": 0.00711,
+  "PARA_za": 0.04288,
+  "JEDEN": 0.03378,
+  "NN": 0.03594
+ },
+ "testy": {
+  "PARA_przed_M10<JEDEN_M10": {
+   "J_stosunek_median": 0.662,
+   "p_J": 0.000244140625,
+   "nachylenie_stosunek": 0.166,
+   "p_nachylenie": 0.000244140625
+  },
+  "FLAGA_przed_M10<PARA_przed_M10": {
+   "J_stosunek_median": 1.0,
+   "p_J": 0.4892578125,
+   "nachylenie_stosunek": 1.009,
+   "p_nachylenie": 0.61962890625
+  },
+  "PARA_przed_M10<PARA_za_M10": {
+   "J_stosunek_median": 0.857,
+   "p_J": 0.000244140625,
+   "nachylenie_stosunek": 0.207,
+   "p_nachylenie": 0.000244140625
+  },
+  "JEDEN<JEDEN_M10": {
+   "J_stosunek_median": 0.734,
+   "p_J": 0.000244140625,
+   "nachylenie_stosunek": 0.77,
+   "p_nachylenie": 0.00146484375
+  },
+  "PARA_przed<PARA_przed_M10": {
+   "J_stosunek_median": 0.989,
+   "p_J": 0.000732421875,
+   "nachylenie_stosunek": 0.975,
+   "p_nachylenie": 0.003173828125
+  }
+ },
+ "kontrole_pary": {
+  "normalnie": 0.09566,
+  "_ciety": 0.17139,
+  "_atrapy": 0.09655
+ },
+ "proby_U4a": {
+  "PARA_przed_M10": {
+   "n": 12,
+   "osiagnelo": 12,
+   "odsetek": 1.0,
+   "mediana": 0.0,
+   "mediana_cenzurowana": false,
+   "surowe": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "FLAGA_przed_M10": {
+   "n": 12,
+   "osiagnelo": 12,
+   "odsetek": 1.0,
+   "mediana": 0.0,
+   "mediana_cenzurowana": false,
+   "surowe": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "PARA_za_M10": {
+   "n": 12,
+   "osiagnelo": 12,
+   "odsetek": 1.0,
+   "mediana": 0.0,
+   "mediana_cenzurowana": false,
+   "surowe": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "JEDEN_M10": {
+   "n": 12,
+   "osiagnelo": 12,
+   "odsetek": 1.0,
+   "mediana": 1.0,
+   "mediana_cenzurowana": false,
+   "surowe": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "PARA_przed": {
+   "n": 12,
+   "osiagnelo": 12,
+   "odsetek": 1.0,
+   "mediana": 0.0,
+   "mediana_cenzurowana": false,
+   "surowe": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "PARA_za": {
+   "n": 12,
+   "osiagnelo": 12,
+   "odsetek": 1.0,
+   "mediana": 1.0,
+   "mediana_cenzurowana": false,
+   "surowe": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "JEDEN": {
+   "n": 12,
+   "osiagnelo": 12,
+   "odsetek": 1.0,
+   "mediana": 0.0,
+   "mediana_cenzurowana": false,
+   "surowe": [
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0
+   ]
+  }
+ },
+ "proby_test": {
+  "srednia_roznica_b_minus_a": 0.6666666666666666,
+  "p_dwustronne": 0.0078125,
+  "p_a_lepsze": 0.00390625,
+  "n_par": 12,
+  "metoda": "dokladny"
+ },
+ "werdykt": {
+  "i": true,
+  "ii": true,
+  "iii": true,
+  "a": false,
+  "b": false,
+  "werdykt": "POTWIERDZONE"
+ }
+}

@@ -12,6 +12,7 @@ Warunki stałe: (a) bramka nowości PRZED prerejestracją — `ZNANE` / `CZĘŚC
 4. **E2-dokładka: MALY_przed** (sama mała sieć przy napędzie, bez planisty) — czy „odruch” wystarcza; lr na krawędzi (3e-2), dokończyć siatkę i 12 ziaren.
 5. **E2 na prawdziwym SO-101 (tylko za zgodą użytkownika na konkretny eksperyment):** serwo pozycyjne = pętla przy napędzie; pytanie, czy nachylenie kosztu względem sztucznie dodanego opóźnienia magistrali jest u serwa tak płaskie jak w symulacji (0,0036 / krok).
 6. **E4′** — kanał historii i termometr wewnętrzny (karta T-4); **E5′** — para z flagą (T-6, T-7).
+8. **E5 (Iteracja 94) — POTWIERDZONE** (findings 1zb). Dokładka: przerwa planisty 25 i 100 kroków (250 ms – 1 s) — granica, poniżej której odruch przy napędzie przestaje wystarczać (pytanie: jak wolny może być VLA przy dobrym serwie).
 7. **E1a w pełnej wersji** — L4+ (klasyka z poprawną budową usterki), monitor chwili usterki (T-6), oś „wynik / pełny zapis próby”.
 
 ## STAN 2026-12-05 14:04 UTC: pomiary przejęte przez lokalnego agenta

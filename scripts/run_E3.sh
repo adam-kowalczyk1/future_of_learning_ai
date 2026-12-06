@@ -23,5 +23,9 @@ case $1 in
       xargs -P "$P" -L 1 sh -c '$PY scripts/E3.py adapt --learner $0 --seed $1 --lr ${ADAPT_LR:-1e-3} --cond $3'
     if [ "$1" = main ]; then $PY scripts/E3_analyze.py main; fi
     ;;
-  *) echo "etap: prep | pilot | main"; exit 2 ;;
+  adapt_extra)  # dodatkowy wykonawca prób biegu głównego: ziarna od końca (pomija gotowe pliki), bez analizy
+    { for s in $(seq 11 -1 0); do for c in C D1 G2 G1 A0; do for L in $LEARNERS; do echo "$L $s $(lr_of $L) $c"; done; echo "KLASYKA $s 0 $c"; done; done; } |
+      xargs -P "$P" -L 1 sh -c '$PY scripts/E3.py adapt --learner $0 --seed $1 --lr ${ADAPT_LR:-1e-3} --cond $3'
+    ;;
+  *) echo "etap: prep | pilot | main | adapt_extra"; exit 2 ;;
 esac

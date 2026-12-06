@@ -21,5 +21,9 @@ case $1 in
       xargs -P "$P" -L 1 sh -c '$PY scripts/E4.py train --learner $0 --seed $1 --lr $2'
     if [ "$1" = main ]; then $PY scripts/E4_analyze.py main; fi
     ;;
-  *) echo "etap: prep | pilot | main"; exit 2 ;;
+  extra)  # dodatkowy wykonawca biegu głównego: ziarna od końca (pomija gotowe pliki), bez analizy
+    for s in $(seq 11 -1 0); do for L in $LEARNERS; do echo "$L $s $(lr_of $L)"; done; done |
+      xargs -P "$P" -L 1 sh -c '$PY scripts/E4.py train --learner $0 --seed $1 --lr $2'
+    ;;
+  *) echo "etap: prep | pilot | main | extra"; exit 2 ;;
 esac

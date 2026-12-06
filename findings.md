@@ -3717,6 +3717,26 @@ Przewidywania (p z góry → wynik): P1 0,55 → NIE (klasyka przegrywa także n
 Co to znaczy `[INFERRED]`: (1) przewaga modelu ciała z gaworzenia bierze się głównie stąd, że pozwala zaplanować NOWE zadanie bez żadnej próby (zerowy strzał 0,14 wobec 1,69 od zera i 4–7 przy modelu z pomieszanych danych); po usterce douczanie poprawia już niewiele (U1: 0,141 → 0,124); (2) wiedza o ciele pomaga, gdy siedzi w modelu używanym przy decyzji — ten sam model użyty tylko do wstępnego treningu polityki (L2init) traci ją przy pierwszym douczeniu w modelu z kilku prób po usterce (U1: 0,141 → 0,239 po 4 próbach) — zgodnie z tezą B7 syntezy B; (3) wybór prób według niezgody zespołu modeli (L3) nie pomógł — cele „najbardziej sporne” bywają trudne i mało pouczające dla zadania; (4) klasyka z identyfikacją najmniejszymi kwadratami jest blisko pod względem kosztu (pole pod krzywą o 0,05 wyżej), ale nie przekracza progu na żadnej usterce, bo jej wzór nie ma budowy żadnej z trzech usterek — ramienia L4+ (klasyka z poprawną budową) nie liczyłem, więc nie wiadomo, ile z przewagi L2 to „uczenie”, a ile „zła budowa klasyki” (teza T-3).
 Ograniczenia: tylko C1 (SO-ARM100 nie w tym biegu); chwila usterki znana; progi blisko asymptoty L2 i L4 (U1: L2 kończy przy 0,124, L4 przy 0,131, próg 0,126) — liczba prób wyolbrzymia różnice w koszcie, dlatego podane pole pod krzywą; U2 (zablokowany staw) trudna dla wszystkich; małe budżety obliczeń na aktualizację (800 kroków modelu, 150 kroków polityki).
 
+### 1zb. Iteracja 94 — E5: para z rzadkim planistą przy równym budżecie obliczeń na sekundę (2026-12-06 10:00 UTC) — POTWIERDZONE
+
+Kryteria: PREREG.md (Iteracja 94), commit 93db154; analiza `scripts/E5_analyze.py main` (p dokładne, `sign_flip_p`, 12 par). Wyniki `[VERIFIED: logs/E5/E5_*_s{0–11}.json, logs/E5/adapt_*_U4a_s{0–11}.json, logs/E5/analysis_main.json]`; punkty M = 1 z E2 (te same ziarna, `logs/E2/`). Ramię 2-członowe, planista co M = 10 kroków (100 ms), wiadomość trzymana.
+
+| uczeń | koszt w zakresie (d 4–6) | nachylenie (d 4–9) | próby U4a (0 / 1) |
+|---|---|---|---|
+| PARA_przed_M10 (planista co 10 kroków, prawo przy napędzie) | 0,0957 | 0,0073 | 12 / 0 |
+| FLAGA_przed_M10 (+ błąd nadążania wraca do planisty) | 0,0956 | 0,0074 | 12 / 0 |
+| PARA_za_M10 (prawo za opóźnieniem) | 0,1116 | 0,0353 | 11 / 1 |
+| JEDEN_M10 (jeden model co 10 kroków, ten sam budżet obliczeń/s) | 0,1445 | 0,0439 | 4 / 8 |
+| PARA_przed (E2, M = 1) | 0,0946 | 0,0071 | 12 / 0 |
+| PARA_za (E2, M = 1) | 0,1020 | 0,0429 | 0 / 12 |
+| JEDEN (E2, M = 1) | 0,1061 | 0,0338 | 7 / 5 |
+| NN (E2, M = 1) | 0,1071 | 0,0359 | — |
+Spowolnienie planisty 10×: przy napędzie +1,1% kosztu (PARA_przed / PARA_przed_M10 = 0,989, p = 0,0007 — mierzalne, ale małe); za opóźnieniem +9,5%; jeden model +36% (JEDEN / JEDEN_M10 = 0,734, p = 0,00024). Przy tym samym budżecie obliczeń na sekundę: PARA_przed_M10 / JEDEN_M10 — koszt 0,662, nachylenie 0,166, oba p = 1/4096 (12/12 ziaren); próby po U4a: 0,67 próby mniej, p = 0,0039 (dokładny). Flaga (sygnał zwrotny 2 liczb): koszt 1,000 × PARA_przed_M10, p = 0,49 — bez efektu. Kontrole pary (w zakresie): kanał przecięty 0,0957 → 0,1714 (+79%), atrapy 0,0966 (+1%).
+Werdykt według progów: (i) TAK (0,0957 ≤ 1,15 × 0,0946); (ii) TAK (0,662 i 0,166, p = 0,00024 oba); (iii) TAK (1,095 > 1,011); (a), (b) NIE. **POTWIERDZONE.**
+Przewidywania (p z góry → wynik): P1 0,55 → TAK (+1,1%); P2 0,8 → TAK (+36%); P3 0,35 → NIE (flaga bez efektu); P4 0,7 → TAK (+9,5% wobec +1,1%).
+Co to znaczy `[INFERRED]`: (1) gdy szybka pętla liczy przy napędzie, planista może wysyłać plan 10× rzadziej prawie bez straty — wiadomość niesie plan rozpisany w czasie (zob. atrapy w E2 i E5), a dokładność „w chwili” daje pętla przy napędzie; (2) przy tym samym budżecie obliczeń na sekundę para wygrywa z jednym modelem o 34% kosztu i 6× mniejszym wzrostem kosztu z opóźnieniem — to warunek, w którym „dwa systemy” mają przewagę (T-7): wolne myślenie + świeży odruch; (3) sygnał zwrotny od odruchu do planisty nic nie dodał w tym zadaniu (jedno ciało, znana struktura zadania).
+Ograniczenia: jedno ciało; M = 10 kroków (100 ms) to nadal szybki planista jak na VLA; „para” = planista + prawo impedancji bez parametrów; flaga to tylko 2 liczby; zmiana tylko opóźnienia i tarcia.
+
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
 ### 2.1 LLM od zera: algorytmika i dane — `llm_algorytmika_dane.md`
