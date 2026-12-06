@@ -3803,6 +3803,19 @@ Przewidywania (p z góry → wynik): P1 0,55 → NIE (H_stale czyta wzmocnienie:
 Co to znaczy `[INFERRED]`: (1) dawka zmienności w treningu pomaga po usterce z tej samej rodziny — dużo przy opóźnieniu (−33%), mało przy napędzie (−3%); (2) zysk nie bierze się z czytania ciała z porządku czasowego historii: polityka z historią przetasowaną w czasie (POM_wzm) jest równie dobra jak H_wzm — działa odporność wyuczona na zmienności, nie „termometr”; (3) liniowa sonda nie jest termometrem: jej R² nie przewiduje kosztu po usterce (ρ = −0,06), a koszt przed usterką przewiduje go ujemnie (ρ = −0,31: lepsze przed ↔ gorsze po — echo zagadki r = −0,85 z Iteracji 85, tu słabsze); (4) R² mierzy, czy informację da się odczytać, nie czy sieć jej używa (zastrzeżenie z przeglądu) — tu nawet odczytywalność idzie w odwrotną stronę niż teza. Próba z dostrajaniem w modelu z identyfikacji po 1 próbie POGARSZA U2 (0,70 → 1,18–1,25): model identyfikacji nie ma budowy zablokowanego stawu.
 Ograniczenia: jedno ciało; sonda liniowa na ostatniej warstwie; POM tasuje kolejność, nie wartości; klasyka E4 (E2.Classic) celowała w cel sprzed opóźnienia (wada z 1zc) — nie wchodzi do werdyktu.
 
+### 1zg. Iteracja 96b — dokładka E3: lokalność komórek miejsca czy sama płynność kodu (2026-12-06 14:21 UTC) — NIEROZSTRZYGNIĘTE
+
+Kryteria: PREREG.md (Iteracja 96b), commit 9ce81b7; analiza `scripts/E3b_analyze.py main`. Wyniki `[VERIFIED: logs/E3/E3_R_rff_s{0–11}.json, logs/E3/adapt_R_rff_{A0,G1,G2,D1,C}_s{0–11}.json, logs/E3/analysis_dok96_main.json]`; ziarna 0–11, warunki i progi jak w Iteracji 93.
+| | A0 | G1 nowy rejon | G2 baza | D1 napęd | C |
+|---|---|---|---|---|---|
+| pole: R_pop / R_rff / R_abs | 0,0143 / 0,0149 / 0,0155 | **0,0258 / 0,0289** / 0,0357 | 0,0186 / 0,0176 / 0,0179 | 0,0218 / 0,0210 / 0,0231 | 0,0342 / 0,0390 / 0,0509 |
+| zerowy strzał J0: R_pop / R_rff / R_abs | 0,0140 / 0,0145 / 0,0149 | **0,0262 / 0,0420** / 0,0421 | 0,0280 / 0,0226 / 0,0282 | 0,0264 / 0,0252 / 0,0275 | 0,0436 / 0,0689 / 0,0661 |
+Testy (12 par, dokładne): R_pop < R_rff na G1 — pole stosunek 0,892, p = 0,099; J0 p = 0,011; na C — pole 0,877, p = 0,079; J0 p = 0,010; na G2 i D1 R_rff nieznacznie lepszy (1,06 / 1,04). R_rff < R_pop_pom wszędzie (stosunek pola 0,16–0,29, p = 1/4096). R_rff a R_abs na G1: pole 0,81, p = 0,29; J0 bez różnicy (0,0420 / 0,0421).
+Werdykt według progów: stosunek 0,892 ≤ 0,95, ale p = 0,099 ≥ 0,05; R_rff nie ≤ R_pop → **NIEROZSTRZYGNIĘTE**.
+Przewidywania (p z góry → wynik): D1 0,55 → kierunek TAK, istotność NIE; D2 0,6 → TAK (A0: 3,7%); D3 0,65 → TAK.
+Co to znaczy `[INFERRED]`: (1) płynność kodu jest konieczna (kod bez ciągłości psuje wszystko), ale nie wystarcza do PRZENIESIENIA na nowy rejon bez prób: płynny kod globalny w nowym rejonie startuje jak XY (0,042), komórki miejsca — 0,026 (p = 0,011, miara drugorzędna). Zgodne z mechanizmem „komórki nowego rejonu są w treningu nieaktywne, więc nie wnoszą wyuczonych błędów”. (2) Po douczeniu na próbach różnica maleje (pole −11%, p = 0,10) — lokalność daje głównie lepszy START, jak model ciała w E1. (3) Pilot na 2 ziarnach sugerował remis — przykład, że pilot nie mówi o kierunku.
+Ograniczenia: jedno ciało; jedna szerokość jądra; cechy R_rff losowane per ziarno; miara główna (pole) nieistotna — wniosek o starcie oparty na mierze drugorzędnej.
+
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
 ### 2.1 LLM od zera: algorytmika i dane — `llm_algorytmika_dane.md`

@@ -1,0 +1,9 @@
+{
+ "learner": "R_rff",
+ "seed": 91,
+ "lr": 0.001,
+ "steps": 600,
+ "params": 10626,
+ "val": 0.01686,
+ "czas_s": 385.4
+}

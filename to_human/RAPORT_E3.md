@@ -45,12 +45,12 @@ Co z tego wynika:
 
 ## Czego to nie mówi
 
-- To nie dowodzi, że pomaga sama „lokalność” komórek miejsca. Kontrola niszczyła też płynność kodu. Dokładka (Iteracja 96b, w toku) porównuje komórki miejsca z równie płynnym kodem bez lokalności. Pilot na 2 ziarnach: prawie remis (0,985).
+- Dokładka 96b porównała komórki miejsca z równie płynnym kodem bez lokalności (12 ziaren). Werdykt: **NIEROZSTRZYGNIĘTE**. Bez żadnej próby w nowym rejonie komórki miejsca są wyraźnie lepsze: koszt 0,026 wobec 0,042 (p = 0,011). Kod płynny startuje tam jak zwykłe XY. Po 10 próbach różnica maleje do 11% (p = 0,10). Lokalność daje więc głównie lepszy start. Pilot na 2 ziarnach sugerował remis i się mylił.
 - Jedno proste ramię i cele nieruchome. Klasyka miała przewagę wiedzy o podstawie.
 - Wynik „klasyka 0 z 12 przy słabszym silniku” dotyczy klasyki bez osobnej siły stawu. Z poprawną budową mogłaby wypaść tak jak w dokładce E1.
 
 ## Co dalej
 
-Jedna propozycja: dokończyć dokładkę 96b (już liczy się na 12 ziarnach). Ona rozstrzygnie, czy z komórek miejsca warto wynieść coś więcej niż „używaj płynnego kodu”.
+Jedna propozycja: sprawdzić lepszy start komórek miejsca na drugim ciele (SO-ARM100). Tam przestrzeń robocza jest większa względem szerokości pól, więc efekt lokalności powinien być wyraźniejszy, jeśli jest prawdziwy.
 
 Pliki: `findings.md` (sekcja 1zd), `logs/E3/analysis_main.json`, `PREREG.md` (Iteracja 93), `plans/E3.json`, `scripts/E3.py`, `scripts/E3_analyze.py`.

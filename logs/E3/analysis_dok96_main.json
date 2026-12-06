@@ -20,6 +20,11 @@
   "R_pop|G2": 0.01861,
   "R_pop|D1": 0.02184,
   "R_pop|C": 0.03424,
+  "R_rff|A0": 0.01487,
+  "R_rff|G1": 0.02887,
+  "R_rff|G2": 0.01761,
+  "R_rff|D1": 0.02104,
+  "R_rff|C": 0.03904,
   "R_pop_pom|A0": 0.06941,
   "R_pop_pom|G1": 0.15898,
   "R_pop_pom|G2": 0.10841,
@@ -42,6 +47,11 @@
   "R_pop|G2": 0.02796,
   "R_pop|D1": 0.02643,
   "R_pop|C": 0.04364,
+  "R_rff|A0": 0.01449,
+  "R_rff|G1": 0.04196,
+  "R_rff|G2": 0.02263,
+  "R_rff|D1": 0.02515,
+  "R_rff|C": 0.06893,
   "R_pop_pom|A0": 0.05342,
   "R_pop_pom|G1": 0.23093,
   "R_pop_pom|G2": 0.09463,
@@ -91,6 +101,41 @@
    "n": 12,
    "osiagnelo": 2,
    "odsetek": 0.16666666666666666,
+   "mediana": 11.0,
+   "mediana_cenzurowana": true
+  },
+  "R_rff|A0": {
+   "n": 12,
+   "osiagnelo": 11,
+   "odsetek": 0.9166666666666666,
+   "mediana": 0.0,
+   "mediana_cenzurowana": false
+  },
+  "R_rff|G1": {
+   "n": 12,
+   "osiagnelo": 8,
+   "odsetek": 0.6666666666666666,
+   "mediana": 6.5,
+   "mediana_cenzurowana": false
+  },
+  "R_rff|G2": {
+   "n": 12,
+   "osiagnelo": 12,
+   "odsetek": 1.0,
+   "mediana": 3.5,
+   "mediana_cenzurowana": false
+  },
+  "R_rff|D1": {
+   "n": 12,
+   "osiagnelo": 10,
+   "odsetek": 0.8333333333333334,
+   "mediana": 5.5,
+   "mediana_cenzurowana": false
+  },
+  "R_rff|C": {
+   "n": 12,
+   "osiagnelo": 3,
+   "odsetek": 0.25,
    "mediana": 11.0,
    "mediana_cenzurowana": true
   },
@@ -200,8 +245,88 @@
    "mediana_cenzurowana": true
   }
  },
- "testy": {},
- "werdykt": {},
+ "testy": {
+  "R_pop<R_rff|A0": {
+   "stosunek_median_pola": 0.9632,
+   "p_pole": 0.1220703125,
+   "p_J0": 0.10986328125
+  },
+  "R_pop<R_rff|G1": {
+   "stosunek_median_pola": 0.8918,
+   "p_pole": 0.0986328125,
+   "p_J0": 0.010986328125
+  },
+  "R_pop<R_rff|G2": {
+   "stosunek_median_pola": 1.0568,
+   "p_pole": 0.87158203125,
+   "p_J0": 0.99853515625
+  },
+  "R_pop<R_rff|D1": {
+   "stosunek_median_pola": 1.038,
+   "p_pole": 0.857177734375,
+   "p_J0": 0.53759765625
+  },
+  "R_pop<R_rff|C": {
+   "stosunek_median_pola": 0.8769,
+   "p_pole": 0.078857421875,
+   "p_J0": 0.01025390625
+  },
+  "R_rff<R_pop_pom|A0": {
+   "stosunek_median_pola": 0.2143,
+   "p_pole": 0.000244140625,
+   "p_J0": 0.000244140625
+  },
+  "R_rff<R_pop_pom|G1": {
+   "stosunek_median_pola": 0.1816,
+   "p_pole": 0.000244140625,
+   "p_J0": 0.000244140625
+  },
+  "R_rff<R_pop_pom|G2": {
+   "stosunek_median_pola": 0.1624,
+   "p_pole": 0.000244140625,
+   "p_J0": 0.000244140625
+  },
+  "R_rff<R_pop_pom|D1": {
+   "stosunek_median_pola": 0.2878,
+   "p_pole": 0.000244140625,
+   "p_J0": 0.000244140625
+  },
+  "R_rff<R_pop_pom|C": {
+   "stosunek_median_pola": 0.2351,
+   "p_pole": 0.000244140625,
+   "p_J0": 0.000244140625
+  },
+  "R_rff<R_abs|A0": {
+   "stosunek_median_pola": 0.9585,
+   "p_pole": 0.304931640625,
+   "p_J0": 0.437255859375
+  },
+  "R_rff<R_abs|G1": {
+   "stosunek_median_pola": 0.8081,
+   "p_pole": 0.2861328125,
+   "p_J0": 0.653564453125
+  },
+  "R_rff<R_abs|G2": {
+   "stosunek_median_pola": 0.9825,
+   "p_pole": 0.587158203125,
+   "p_J0": 0.000732421875
+  },
+  "R_rff<R_abs|D1": {
+   "stosunek_median_pola": 0.9105,
+   "p_pole": 0.0166015625,
+   "p_J0": 0.0595703125
+  },
+  "R_rff<R_abs|C": {
+   "stosunek_median_pola": 0.7671,
+   "p_pole": 0.009521484375,
+   "p_J0": 0.409912109375
+  }
+ },
+ "werdykt": {
+  "stosunek_G1": 0.8918,
+  "p_G1": 0.0986328125,
+  "werdykt": "NIEROZSTRZYGNIĘTE"
+ },
  "po_ziarnach_iteracja_93": {
   "R_rel<R_abs|G1+G2": {
    "proby_srednia_roznica": 1.75,

@@ -2,3 +2,94 @@ R_rff 2 0.003 0.01621 {'A0': 0.0143, 'G1': 0.02267, 'G2': 0.02042, 'D1': 0.02623
 R_rff 0 0.003 0.01657 {'A0': 0.01481, 'G1': 0.0859, 'G2': 0.02269, 'D1': 0.02491, 'C': 0.10509}
 R_rff 1 0.003 0.01605 {'A0': 0.01344, 'G1': 0.02323, 'G2': 0.0284, 'D1': 0.02454, 'C': 0.04244}
 R_rff 5 0.003 0.02298 {'A0': 0.02111, 'G1': 0.06951, 'G2': 0.02704, 'D1': 0.02706, 'C': 0.08466}
+R_rff 3 0.003 0.0172 {'A0': 0.01525, 'G1': 0.04645, 'G2': 0.02426, 'D1': 0.02739, 'C': 0.09808}
+R_rff 4 0.003 0.01615 {'A0': 0.01365, 'G1': 0.07455, 'G2': 0.02547, 'D1': 0.02422, 'C': 0.08266}
+R_rff 6 0.003 0.01523 {'A0': 0.01318, 'G1': 0.10652, 'G2': 0.01684, 'D1': 0.02413, 'C': 0.11931}
+R_rff 7 0.003 0.01701 {'A0': 0.0157, 'G1': 0.07885, 'G2': 0.02021, 'D1': 0.02552, 'C': 0.09609}
+R_rff 8 0.003 0.01611 {'A0': 0.01382, 'G1': 0.02123, 'G2': 0.02132, 'D1': 0.02496, 'C': 0.03446}
+R_rff 9 0.003 0.02498 {'A0': 0.02188, 'G1': 0.03747, 'G2': 0.02577, 'D1': 0.03408, 'C': 0.05519}
+R_rff 10 0.003 0.01718 {'A0': 0.01467, 'G1': 0.02674, 'G2': 0.02257, 'D1': 0.02419, 'C': 0.05065}
+R_rff 11 0.003 0.01593 {'A0': 0.01396, 'G1': 0.02113, 'G2': 0.0182, 'D1': 0.02533, 'C': 0.03682}
+R_rff G1 0 3 [0.0859, 0.03656, 0.03016] 0.01958 68.6
+R_rff G2 0 7 [0.02269, 0.02137, 0.02232] 0.01392 86.3
+R_rff A0 0 0 [0.01481, 0.01709, 0.01522] 0.01368 86.5
+R_rff D1 0 2 [0.02491, 0.02084, 0.01966] 0.01946 78.2
+R_rff A0 1 0 [0.01344, 0.01632, 0.01401] 0.01364 78.8
+R_rff C 0 None [0.10509, 0.09786, 0.09139] 0.02884 79.3
+R_rff G1 1 8 [0.02323, 0.03115, 0.02504] 0.02094 74.8
+R_rff D1 1 7 [0.02454, 0.02274, 0.0224] 0.01989 73.1
+R_rff G2 1 2 [0.0284, 0.02382, 0.01814] 0.01353 74.8
+R_rff C 1 None [0.04244, 0.05316, 0.0542] 0.02781 73.0
+R_rff A0 2 3 [0.0143, 0.0166, 0.01865] 0.01376 70.6
+R_rff G1 2 3 [0.02267, 0.02618, 0.02621] 0.02111 72.6
+R_rff G2 2 3 [0.02042, 0.01919, 0.01966] 0.01412 67.4
+R_rff D1 2 6 [0.02623, 0.02197, 0.02095] 0.01934 67.4
+R_rff C 2 7 [0.03746, 0.03508, 0.03341] 0.02745 67.4
+R_rff A0 3 0 [0.01525, 0.01557, 0.01544] 0.01385 67.6
+R_rff G1 3 None [0.04645, 0.04003, 0.03018] 0.02471 68.8
+R_rff G2 3 2 [0.02426, 0.01965, 0.01806] 0.01539 67.6
+R_rff D1 3 6 [0.02739, 0.02584, 0.02363] 0.01884 67.1
+R_rff C 3 None [0.09808, 0.0817, 0.04376] 0.03057 75.5
+R_rff A0 4 0 [0.01365, 0.01441, 0.01457] 0.01457 73.7
+R_rff G1 4 7 [0.07455, 0.04979, 0.028] 0.02106 87.1
+R_rff G2 4 5 [0.02547, 0.02305, 0.01878] 0.01691 90.6
+R_rff D1 4 4 [0.02422, 0.02635, 0.02318] 0.01846 91.7
+R_rff C 4 None [0.08266, 0.03712, 0.03297] 0.02689 130.4
+R_rff A0 5 1 [0.02111, 0.01577, 0.01528] 0.01398 164.3
+R_rff G1 5 5 [0.06951, 0.05463, 0.03442] 0.02205 163.1
+R_rff G2 5 5 [0.02704, 0.02057, 0.02181] 0.0148 137.1
+R_rff D1 5 3 [0.02706, 0.02298, 0.02102] 0.01882 157.0
+R_rff C 5 None [0.08466, 0.07731, 0.05178] 0.02806 157.1
+R_rff A0 6 0 [0.01318, 0.01567, 0.01505] 0.01376 149.0
+R_rff G1 6 6 [0.10652, 0.10929, 0.10943] 0.02018 127.5
+R_rff G2 6 0 [0.01684, 0.01666, 0.01591] 0.01389 128.1
+R_abs|A0       pole 0.01552 J0 0.01486 próby 2.0
+R_abs|C        pole 0.0509 J0 0.0661 próby 11.0
+R_abs|D1       pole 0.02311 J0 0.02746 próby 11.0
+R_abs|G1       pole 0.03573 J0 0.04205 próby 11.0
+R_abs|G2       pole 0.01792 J0 0.02815 próby 3.0
+R_pop_pom|A0   pole 0.06941 J0 0.05342 próby 11.0
+R_pop_pom|C    pole 0.16607 J0 0.25196 próby 11.0
+R_pop_pom|D1   pole 0.07311 J0 0.06361 próby 11.0
+R_pop_pom|G1   pole 0.15898 J0 0.23093 próby 11.0
+R_pop_pom|G2   pole 0.10841 J0 0.09463 próby 11.0
+R_pop|A0       pole 0.01433 J0 0.01404 próby 0.0
+R_pop|C        pole 0.03424 J0 0.04364 próby 11.0
+R_pop|D1       pole 0.02184 J0 0.02643 próby 6.5
+R_pop|G1       pole 0.02575 J0 0.02621 próby 7.0
+R_pop|G2       pole 0.01861 J0 0.02796 próby 3.0
+R_rel|A0       pole 0.01464 J0 0.01482 próby 0.0
+R_rel|C        pole 0.05661 J0 0.10726 próby 11.0
+R_rel|D1       pole 0.02146 J0 0.02637 próby 6.0
+R_rel|G1       pole 0.03965 J0 0.06901 próby 11.0
+R_rel|G2       pole 0.01468 J0 0.01482 próby 0.0
+R_rff|A0       pole 0.01487 J0 0.01449 próby 0.0
+R_rff|C        pole 0.03904 J0 0.06893 próby 11.0
+R_rff|D1       pole 0.02104 J0 0.02515 próby 5.5
+R_rff|G1       pole 0.02887 J0 0.04196 próby 6.5
+R_rff|G2       pole 0.01761 J0 0.02263 próby 3.5
+R_pop<R_rff|A0         {'stosunek_median_pola': 0.9632, 'p_pole': 0.1220703125, 'p_J0': 0.10986328125}
+R_pop<R_rff|G1         {'stosunek_median_pola': 0.8918, 'p_pole': 0.0986328125, 'p_J0': 0.010986328125}
+R_pop<R_rff|G2         {'stosunek_median_pola': 1.0568, 'p_pole': 0.87158203125, 'p_J0': 0.99853515625}
+R_pop<R_rff|D1         {'stosunek_median_pola': 1.038, 'p_pole': 0.857177734375, 'p_J0': 0.53759765625}
+R_pop<R_rff|C          {'stosunek_median_pola': 0.8769, 'p_pole': 0.078857421875, 'p_J0': 0.01025390625}
+R_rff<R_pop_pom|A0     {'stosunek_median_pola': 0.2143, 'p_pole': 0.000244140625, 'p_J0': 0.000244140625}
+R_rff<R_pop_pom|G1     {'stosunek_median_pola': 0.1816, 'p_pole': 0.000244140625, 'p_J0': 0.000244140625}
+R_rff<R_pop_pom|G2     {'stosunek_median_pola': 0.1624, 'p_pole': 0.000244140625, 'p_J0': 0.000244140625}
+R_rff<R_pop_pom|D1     {'stosunek_median_pola': 0.2878, 'p_pole': 0.000244140625, 'p_J0': 0.000244140625}
+R_rff<R_pop_pom|C      {'stosunek_median_pola': 0.2351, 'p_pole': 0.000244140625, 'p_J0': 0.000244140625}
+R_rff<R_abs|A0         {'stosunek_median_pola': 0.9585, 'p_pole': 0.304931640625, 'p_J0': 0.437255859375}
+R_rff<R_abs|G1         {'stosunek_median_pola': 0.8081, 'p_pole': 0.2861328125, 'p_J0': 0.653564453125}
+R_rff<R_abs|G2         {'stosunek_median_pola': 0.9825, 'p_pole': 0.587158203125, 'p_J0': 0.000732421875}
+R_rff<R_abs|D1         {'stosunek_median_pola': 0.9105, 'p_pole': 0.0166015625, 'p_J0': 0.0595703125}
+R_rff<R_abs|C          {'stosunek_median_pola': 0.7671, 'p_pole': 0.009521484375, 'p_J0': 0.409912109375}
+werdykt {'stosunek_G1': 0.8918, 'p_G1': 0.0986328125, 'werdykt': 'NIEROZSTRZYGNIĘTE'}
+po ziarnach R_rel<R_abs|G1+G2              {'proby_srednia_roznica': 1.75, 'proby_p': 0.018798828125, 'pole_srednia_roznica': -0.01238, 'pole_p': 0.81005859375}
+po ziarnach R_dwu<R_abs|G1+G2              {'proby_srednia_roznica': 2.958, 'proby_p': 0.000244140625, 'pole_srednia_roznica': 0.00233, 'pole_p': 0.031494140625}
+po ziarnach R_dwu<R_rel|D1                 {'proby_srednia_roznica': 1.583, 'proby_p': 0.06201171875, 'pole_srednia_roznica': 0.0145, 'pole_p': 0.011962890625}
+po ziarnach R_dwu<R_rel|C                  {'proby_srednia_roznica': 0.0, 'proby_p': 1.0, 'pole_srednia_roznica': 0.01514, 'pole_p': 0.162353515625}
+po ziarnach R_skrot<R_abs|G2               {'proby_srednia_roznica': 2.75, 'proby_p': 0.0009765625, 'pole_srednia_roznica': 0.00298, 'pole_p': 0.00048828125}
+po ziarnach R_pop<R_abs|G1                 {'proby_srednia_roznica': 3.5, 'proby_p': 0.00390625, 'pole_srednia_roznica': 0.00949, 'pole_p': 0.00048828125}
+po ziarnach R_rel<R_abs|A0                 {'proby_srednia_roznica': 1.0, 'proby_p': 0.25, 'pole_srednia_roznica': -0.00603, 'pole_p': 0.5146484375}
+po ziarnach R_dwu<KLASYKA|G1+G2+D1+C       {'proby_srednia_roznica': -0.521, 'proby_p': 0.99609375, 'pole_srednia_roznica': -0.00885, 'pole_p': 1.0}
+po ziarnach R_pop<R_pop_pom|G1+G2          {'proby_srednia_roznica': 5.208, 'proby_p': 0.000244140625, 'pole_srednia_roznica': 0.11146, 'pole_p': 0.000244140625}
