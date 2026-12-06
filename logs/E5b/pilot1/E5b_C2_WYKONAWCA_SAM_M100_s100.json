@@ -1,0 +1,30 @@
+{
+ "learner": "WYKONAWCA_SAM",
+ "body": "C2",
+ "M": 100,
+ "M1_jeden": 4,
+ "seed": 100,
+ "lr": 0.001,
+ "steps": 2400,
+ "params": 2662,
+ "J_walidacja": 0.2068,
+ "grid": {
+  "d0_b1.0_static": 0.09863,
+  "d0_b1.0_moving": 0.27402,
+  "d2_b1.0_static": 0.10621,
+  "d2_b1.0_moving": 0.28292,
+  "d4_b1.0_static": 0.1138,
+  "d4_b1.0_moving": 0.29168,
+  "d5_b1.0_static": 0.1176,
+  "d5_b1.0_moving": 0.296,
+  "d6_b1.0_static": 0.12141,
+  "d6_b1.0_moving": 0.30027,
+  "d7_b1.0_static": 0.12522,
+  "d7_b1.0_moving": 0.30451,
+  "d8_b1.0_static": 0.12904,
+  "d8_b1.0_moving": 0.30871,
+  "d9_b1.0_static": 0.13286,
+  "d9_b1.0_moving": 0.31287
+ },
+ "czas_s": 1112.9
+}

@@ -1,0 +1,529 @@
+{
+ "etap": "pilot",
+ "ziarna": [
+  100,
+  101
+ ],
+ "komorki": {
+  "C1_M10": {
+   "J_ruchomy": {
+    "OSOBNO": 0.0923,
+    "RAZEM_pelne": 0.09599,
+    "RAZEM_odciete": 0.09779,
+    "WYKONAWCA_SAM": 0.09631,
+    "JEDEN": 0.14275,
+    "KLASYKA": 0.09314
+   },
+   "J_nieruchomy": {
+    "OSOBNO": 0.10868,
+    "RAZEM_pelne": 0.11241,
+    "RAZEM_odciete": 0.12294,
+    "WYKONAWCA_SAM": 0.11179,
+    "JEDEN": 0.14632,
+    "KLASYKA": 0.10989
+   },
+   "nachylenie": {
+    "OSOBNO": 0.00678,
+    "RAZEM_pelne": 0.0085,
+    "RAZEM_odciete": 0.00718,
+    "WYKONAWCA_SAM": 0.00893,
+    "JEDEN": 0.04025,
+    "KLASYKA": 0.00681
+   },
+   "testy": {
+    "RAZEM_pelne<OSOBNO": {
+     "stosunek": 1.04,
+     "p": 1.0,
+     "bije_o_prog": false,
+     "nachylenie_stosunek": 1.2538,
+     "p_nachylenie": 1.0
+    },
+    "RAZEM_pelne<RAZEM_odciete": {
+     "stosunek": 0.9815,
+     "p": 0.25,
+     "bije_o_prog": false,
+     "nachylenie_stosunek": 1.1833,
+     "p_nachylenie": 1.0
+    },
+    "RAZEM_pelne<WYKONAWCA_SAM": {
+     "stosunek": 0.9966,
+     "p": 0.5,
+     "bije_o_prog": false,
+     "nachylenie_stosunek": 0.9525,
+     "p_nachylenie": 0.25
+    },
+    "RAZEM_pelne<JEDEN": {
+     "stosunek": 0.6724,
+     "p": 0.25,
+     "bije_o_prog": false,
+     "nachylenie_stosunek": 0.2112,
+     "p_nachylenie": 0.25
+    },
+    "RAZEM_pelne<KLASYKA": {
+     "stosunek": 1.0306,
+     "p": 1.0,
+     "bije_o_prog": false,
+     "nachylenie_stosunek": 1.2491,
+     "p_nachylenie": 1.0
+    },
+    "RAZEM_odciete<OSOBNO": {
+     "stosunek": 1.0595,
+     "p": 1.0,
+     "bije_o_prog": false,
+     "nachylenie_stosunek": 1.0596,
+     "p_nachylenie": 0.75
+    },
+    "RAZEM_odciete<RAZEM_pelne": {
+     "stosunek": 1.0188,
+     "p": 1.0,
+     "bije_o_prog": false,
+     "nachylenie_stosunek": 0.8451,
+     "p_nachylenie": 0.25
+    },
+    "RAZEM_odciete<WYKONAWCA_SAM": {
+     "stosunek": 1.0154,
+     "p": 0.75,
+     "bije_o_prog": false,
+     "nachylenie_stosunek": 0.805,
+     "p_nachylenie": 0.25
+    },
+    "RAZEM_odciete<JEDEN": {
+     "stosunek": 0.6851,
+     "p": 0.25,
+     "bije_o_prog": false,
+     "nachylenie_stosunek": 0.1785,
+     "p_nachylenie": 0.25
+    },
+    "RAZEM_odciete<KLASYKA": {
+     "stosunek": 1.05,
+     "p": 1.0,
+     "bije_o_prog": false,
+     "nachylenie_stosunek": 1.0557,
+     "p_nachylenie": 0.75
+    },
+    "OSOBNO<RAZEM_pelne": {
+     "stosunek": 0.9616,
+     "p": 0.25,
+     "bije_o_prog": false,
+     "nachylenie_stosunek": 0.7976,
+     "p_nachylenie": 0.25
+    },
+    "OSOBNO<RAZEM_odciete": {
+     "stosunek": 0.9438,
+     "p": 0.25,
+     "bije_o_prog": false,
+     "nachylenie_stosunek": 0.9438,
+     "p_nachylenie": 0.5
+    },
+    "OSOBNO<WYKONAWCA_SAM": {
+     "stosunek": 0.9583,
+     "p": 0.25,
+     "bije_o_prog": false,
+     "nachylenie_stosunek": 0.7597,
+     "p_nachylenie": 0.25
+    },
+    "OSOBNO<JEDEN": {
+     "stosunek": 0.6466,
+     "p": 0.25,
+     "bije_o_prog": false,
+     "nachylenie_stosunek": 0.1685,
+     "p_nachylenie": 0.25
+    },
+    "OSOBNO<KLASYKA": {
+     "stosunek": 0.991,
+     "p": 0.25,
+     "bije_o_prog": false,
+     "nachylenie_stosunek": 0.9963,
+     "p_nachylenie": 0.5
+    }
+   },
+   "kontrola_negatywna_rozrzut_par": 1.1312,
+   "kanal_przeciety_i_atrapy_stosunek": {
+    "OSOBNO": {
+     "ciety": 12.9581,
+     "atrapy": 1.0289
+    },
+    "RAZEM_pelne": {
+     "ciety": 10.3548,
+     "atrapy": 1.0076
+    },
+    "RAZEM_odciete": {
+     "ciety": 11.7581,
+     "atrapy": 0.9998
+    }
+   },
+   "zamiana_partnera": {
+    "OSOBNO": {
+     "kara_mediana": 1.0258,
+     "kary": [
+      1.0481,
+      1.0034
+     ]
+    },
+    "RAZEM_pelne": {
+     "kara_mediana": 16.1413,
+     "kary": [
+      13.8641,
+      18.4185
+     ]
+    },
+    "RAZEM_odciete": {
+     "kara_mediana": 0.9622,
+     "kary": [
+      0.9493,
+      0.9751
+     ]
+    }
+   },
+   "proby_po_zmianie": {
+    "OSOBNO": {
+     "n": 2,
+     "osiagnelo": 2,
+     "odsetek": 1.0,
+     "mediana": 0.0,
+     "mediana_cenzurowana": false,
+     "J1_mediana": 0.10937,
+     "pole_mediana": 0.10894
+    },
+    "RAZEM_pelne": {
+     "n": 2,
+     "osiagnelo": 2,
+     "odsetek": 1.0,
+     "mediana": 0.0,
+     "mediana_cenzurowana": false,
+     "J1_mediana": 0.11214,
+     "pole_mediana": 0.11238
+    },
+    "RAZEM_odciete": {
+     "n": 2,
+     "osiagnelo": 2,
+     "odsetek": 1.0,
+     "mediana": 0.0,
+     "mediana_cenzurowana": false,
+     "J1_mediana": 0.1117,
+     "pole_mediana": 0.11215
+    },
+    "WYKONAWCA_SAM": {
+     "n": 2,
+     "osiagnelo": 2,
+     "odsetek": 1.0,
+     "mediana": 0.5,
+     "mediana_cenzurowana": false,
+     "J1_mediana": 0.11142,
+     "pole_mediana": 0.11221
+    },
+    "JEDEN": {
+     "n": 2,
+     "osiagnelo": 0,
+     "odsetek": 0.0,
+     "mediana": 11.0,
+     "mediana_cenzurowana": true,
+     "J1_mediana": 0.14093,
+     "pole_mediana": 0.14673
+    },
+    "KLASYKA": {
+     "n": 2,
+     "osiagnelo": 2,
+     "odsetek": 1.0,
+     "mediana": 0.0,
+     "mediana_cenzurowana": false,
+     "J1_mediana": 0.10834,
+     "pole_mediana": 0.10833
+    }
+   },
+   "proby_testy": {
+    "RAZEM_pelne<OSOBNO": {
+     "proby_srednia_roznica": 0.0,
+     "p_proby": 1.0,
+     "p_pole": 1.0
+    },
+    "RAZEM_pelne<RAZEM_odciete": {
+     "proby_srednia_roznica": 0.0,
+     "p_proby": 1.0,
+     "p_pole": 0.75
+    },
+    "RAZEM_pelne<WYKONAWCA_SAM": {
+     "proby_srednia_roznica": 0.5,
+     "p_proby": 0.5,
+     "p_pole": 1.0
+    },
+    "RAZEM_pelne<JEDEN": {
+     "proby_srednia_roznica": 11.0,
+     "p_proby": 0.25,
+     "p_pole": 0.25
+    },
+    "RAZEM_pelne<KLASYKA": {
+     "proby_srednia_roznica": 0.0,
+     "p_proby": 1.0,
+     "p_pole": 1.0
+    }
+   }
+  },
+  "C2_M10": {
+   "J_ruchomy": {
+    "OSOBNO": 0.10831,
+    "RAZEM_pelne": 0.10968,
+    "RAZEM_odciete": 0.11222,
+    "WYKONAWCA_SAM": 0.11558,
+    "JEDEN": 0.12843,
+    "KLASYKA": 0.11437
+   },
+   "J_nieruchomy": {
+    "OSOBNO": 0.10853,
+    "RAZEM_pelne": 0.11701,
+    "RAZEM_odciete": 0.1228,
+    "WYKONAWCA_SAM": 0.11438,
+    "JEDEN": 0.12962,
+    "KLASYKA": 0.11014
+   },
+   "nachylenie": {
+    "OSOBNO": 0.00553,
+    "RAZEM_pelne": 0.00641,
+    "RAZEM_odciete": 0.00601,
+    "WYKONAWCA_SAM": 0.007,
+    "JEDEN": 0.04097,
+    "KLASYKA": 0.00609
+   },
+   "testy": {
+    "RAZEM_pelne<OSOBNO": {
+     "stosunek": 1.0126,
+     "p": 1.0,
+     "bije_o_prog": false,
+     "nachylenie_stosunek": 1.1583,
+     "p_nachylenie": 1.0
+    },
+    "RAZEM_pelne<RAZEM_odciete": {
+     "stosunek": 0.9774,
+     "p": 0.25,
+     "bije_o_prog": false,
+     "nachylenie_stosunek": 1.0652,
+     "p_nachylenie": 1.0
+    },
+    "RAZEM_pelne<WYKONAWCA_SAM": {
+     "stosunek": 0.949,
+     "p": 0.25,
+     "bije_o_prog": false,
+     "nachylenie_stosunek": 0.9155,
+     "p_nachylenie": 0.25
+    },
+    "RAZEM_pelne<JEDEN": {
+     "stosunek": 0.854,
+     "p": 0.25,
+     "bije_o_prog": false,
+     "nachylenie_stosunek": 0.1564,
+     "p_nachylenie": 0.25
+    },
+    "RAZEM_pelne<KLASYKA": {
+     "stosunek": 0.959,
+     "p": 0.25,
+     "bije_o_prog": false,
+     "nachylenie_stosunek": 1.0514,
+     "p_nachylenie": 1.0
+    },
+    "RAZEM_odciete<OSOBNO": {
+     "stosunek": 1.036,
+     "p": 1.0,
+     "bije_o_prog": false,
+     "nachylenie_stosunek": 1.0874,
+     "p_nachylenie": 1.0
+    },
+    "RAZEM_odciete<RAZEM_pelne": {
+     "stosunek": 1.0231,
+     "p": 1.0,
+     "bije_o_prog": false,
+     "nachylenie_stosunek": 0.9388,
+     "p_nachylenie": 0.25
+    },
+    "RAZEM_odciete<WYKONAWCA_SAM": {
+     "stosunek": 0.9709,
+     "p": 0.25,
+     "bije_o_prog": false,
+     "nachylenie_stosunek": 0.8594,
+     "p_nachylenie": 0.25
+    },
+    "RAZEM_odciete<JEDEN": {
+     "stosunek": 0.8737,
+     "p": 0.25,
+     "bije_o_prog": false,
+     "nachylenie_stosunek": 0.1468,
+     "p_nachylenie": 0.25
+    },
+    "RAZEM_odciete<KLASYKA": {
+     "stosunek": 0.9812,
+     "p": 0.25,
+     "bije_o_prog": false,
+     "nachylenie_stosunek": 0.9871,
+     "p_nachylenie": 0.25
+    },
+    "OSOBNO<RAZEM_pelne": {
+     "stosunek": 0.9875,
+     "p": 0.25,
+     "bije_o_prog": false,
+     "nachylenie_stosunek": 0.8633,
+     "p_nachylenie": 0.25
+    },
+    "OSOBNO<RAZEM_odciete": {
+     "stosunek": 0.9652,
+     "p": 0.25,
+     "bije_o_prog": false,
+     "nachylenie_stosunek": 0.9196,
+     "p_nachylenie": 0.25
+    },
+    "OSOBNO<WYKONAWCA_SAM": {
+     "stosunek": 0.9371,
+     "p": 0.25,
+     "bije_o_prog": false,
+     "nachylenie_stosunek": 0.7903,
+     "p_nachylenie": 0.25
+    },
+    "OSOBNO<JEDEN": {
+     "stosunek": 0.8433,
+     "p": 0.25,
+     "bije_o_prog": false,
+     "nachylenie_stosunek": 0.135,
+     "p_nachylenie": 0.25
+    },
+    "OSOBNO<KLASYKA": {
+     "stosunek": 0.9471,
+     "p": 0.25,
+     "bije_o_prog": false,
+     "nachylenie_stosunek": 0.9077,
+     "p_nachylenie": 0.25
+    }
+   },
+   "kontrola_negatywna_rozrzut_par": 1.1314,
+   "kanal_przeciety_i_atrapy_stosunek": {
+    "OSOBNO": {
+     "ciety": 9.6397,
+     "atrapy": 1.0308
+    },
+    "RAZEM_pelne": {
+     "ciety": 8.131,
+     "atrapy": 1.3258
+    },
+    "RAZEM_odciete": {
+     "ciety": 9.4431,
+     "atrapy": 1.0009
+    }
+   },
+   "zamiana_partnera": {
+    "OSOBNO": {
+     "kara_mediana": 1.0578,
+     "kary": [
+      1.0336,
+      1.082
+     ]
+    },
+    "RAZEM_pelne": {
+     "kara_mediana": 8.3122,
+     "kary": [
+      7.7927,
+      8.8316
+     ]
+    },
+    "RAZEM_odciete": {
+     "kara_mediana": 0.9811,
+     "kary": [
+      0.9696,
+      0.9925
+     ]
+    }
+   },
+   "proby_po_zmianie": {
+    "OSOBNO": {
+     "n": 2,
+     "osiagnelo": 2,
+     "odsetek": 1.0,
+     "mediana": 0.0,
+     "mediana_cenzurowana": false,
+     "J1_mediana": 0.12655,
+     "pole_mediana": 0.12616
+    },
+    "RAZEM_pelne": {
+     "n": 2,
+     "osiagnelo": 2,
+     "odsetek": 1.0,
+     "mediana": 0.0,
+     "mediana_cenzurowana": false,
+     "J1_mediana": 0.12868,
+     "pole_mediana": 0.12845
+    },
+    "RAZEM_odciete": {
+     "n": 2,
+     "osiagnelo": 2,
+     "odsetek": 1.0,
+     "mediana": 0.0,
+     "mediana_cenzurowana": false,
+     "J1_mediana": 0.12438,
+     "pole_mediana": 0.12589
+    },
+    "WYKONAWCA_SAM": {
+     "n": 2,
+     "osiagnelo": 2,
+     "odsetek": 1.0,
+     "mediana": 0.0,
+     "mediana_cenzurowana": false,
+     "J1_mediana": 0.13383,
+     "pole_mediana": 0.13388
+    },
+    "JEDEN": {
+     "n": 2,
+     "osiagnelo": 0,
+     "odsetek": 0.0,
+     "mediana": 11.0,
+     "mediana_cenzurowana": true,
+     "J1_mediana": 0.17196,
+     "pole_mediana": 0.17454
+    },
+    "KLASYKA": {
+     "n": 2,
+     "osiagnelo": 2,
+     "odsetek": 1.0,
+     "mediana": 0.0,
+     "mediana_cenzurowana": false,
+     "J1_mediana": 0.13261,
+     "pole_mediana": 0.13261
+    }
+   },
+   "proby_testy": {
+    "RAZEM_pelne<OSOBNO": {
+     "proby_srednia_roznica": 0.0,
+     "p_proby": 1.0,
+     "p_pole": 1.0
+    },
+    "RAZEM_pelne<RAZEM_odciete": {
+     "proby_srednia_roznica": 0.0,
+     "p_proby": 1.0,
+     "p_pole": 1.0
+    },
+    "RAZEM_pelne<WYKONAWCA_SAM": {
+     "proby_srednia_roznica": 0.0,
+     "p_proby": 1.0,
+     "p_pole": 0.25
+    },
+    "RAZEM_pelne<JEDEN": {
+     "proby_srednia_roznica": 11.0,
+     "p_proby": 0.25,
+     "p_pole": 0.25
+    },
+    "RAZEM_pelne<KLASYKA": {
+     "proby_srednia_roznica": 0.0,
+     "p_proby": 1.0,
+     "p_pole": 0.25
+    }
+   }
+  }
+ },
+ "werdykt": {
+  "komorki_rdzenia": {
+   "C1_M10": {
+    "bije_wszystkie_trzy": false,
+    "bije_OSOBNO_lub_odciete": false
+   },
+   "C2_M10": {
+    "bije_wszystkie_trzy": false,
+    "bije_OSOBNO_lub_odciete": false
+   }
+  }
+ }
+}

@@ -21,6 +21,7 @@ import argparse
 import importlib.util
 import json
 import math
+import os
 import sys
 import time
 from dataclasses import replace
@@ -61,6 +62,7 @@ def n_params(m):
 class BodyC1:
     name, nj, umax, kp0, kd0, lo, hi, frics = "C1", 2, ArmParams().umax, E2.KP, E2.KD, LO, HI, (0.45, 1.0, 1.8)
     kp_grid, kd_grid = (12.0, 24.0, 48.0, 96.0, 192.0), (0.4, 0.8, 1.6, 3.2, 6.4)
+    w_exec = 32  # szerokość wykonawcy, ta sama we wszystkich rodzinach (pilot: naśladowanie prawa 0,002 po 20 000 krokach)
 
     def train_plants(s, seed):
         return sample_arms(16, 100)  # jak E2 i E5: te same ramiona treningowe (masy, tarcia, opóźnienie 4–6)
@@ -129,6 +131,7 @@ class BodyC2:
     uczniów ziarna); ocena, próby i strojenie klasyki: prawdziwe MuJoCo (opóźnienie w pętli rollout, obiekt bez opóźnienia)."""
     name, nj, umax, kp0, kd0, frics = "C2", 6, 1.0, 2.8, 0.6, (1.0,)
     kp_grid, kd_grid = (0.7, 1.4, 2.8, 5.6, 11.2), (0.15, 0.3, 0.6, 1.2, 2.4)
+    w_exec = 64  # zmiana po pilocie: przy 32 naśladowanie prawa dla 6 stawów 0,038, przy 64 0,0045 (20 000 kroków); równa we wszystkich rodzinach
     N_EXPLORE = 60
 
     def __init__(s):
@@ -254,7 +257,7 @@ class Pair(nn.Module):
         s.kind, s.nj, s.umax, s.kp0, s.kd0 = kind, body.nj, body.umax, body.kp0, body.kd0
         nj = body.nj
         s.planner = None if kind == "WYKONAWCA_SAM" else mlp(7 * nj, W_PLAN, 5 * nj)
-        s.executor = mlp(7 * nj + 1, W_EXEC, nj)
+        s.executor = mlp(7 * nj + 1, body.w_exec, nj)
         if kind == "OSOBNO":  # start planisty: q_ref = q*, dq_ref = dq*, K_P, K_D nominalne, bez momentu wyprzedzającego
             nn.init.zeros_(s.planner[-1].weight)
             nn.init.zeros_(s.planner[-1].bias)
@@ -391,10 +394,20 @@ def trainable(L, stage="all"):
     return [p for p in L.parameters()]
 
 
-def train5b(L, body, plants, steps, lr, gen, M, M1, B=256, params=None):
+def train5b(L, body, plants, steps, lr, gen, M, M1, B=256, params=None, ckpt=None, evals=(), on_eval=None, val=None):
+    """ckpt: punkt kontrolny co 600 kroków (model, optymalizator, generator, dotychczasowe oceny) — wznowienie po przerwie.
+    evals / on_eval(k): ocena po k krokach (strojenie długości uczenia); wyniki w słowniku val."""
     params = params if params is not None else trainable(L)
     opt = torch.optim.Adam(params, lr)
-    for _ in range(steps):
+    start, val = 0, ({} if val is None else val)
+    if ckpt is not None and ckpt.exists():
+        c = torch.load(ckpt)
+        L.load_state_dict(c["model"])
+        opt.load_state_dict(c["opt"])
+        gen.set_state(c["gen"])
+        start = c["step"]
+        val.update(c["val"])
+    for i in range(start, steps):
         arm = plants[torch.randint(0, len(plants), (), generator=gen).item()]
         q, dq, tgt = batch_tasks(body, B, gen)
         _, loss = rollout(L, body.plant(arm), q, dq, tgt, horizon(M), body.delay_of(arm), M, M1, train=True)
@@ -402,10 +415,17 @@ def train5b(L, body, plants, steps, lr, gen, M, M1, B=256, params=None):
         loss.backward()
         nn.utils.clip_grad_norm_(params, 1.0)
         opt.step()
+        k = i + 1
+        if on_eval is not None and k in evals:
+            val[k] = on_eval()
+        if ckpt is not None and k % 600 == 0 and k < steps:
+            tmp = ckpt.with_suffix(".tmp")
+            torch.save({"step": k, "model": L.state_dict(), "opt": opt.state_dict(), "gen": gen.get_state(), "val": val}, tmp)
+            os.replace(tmp, ckpt)
     return L
 
 
-def pretrain_executor(L, body, gen, steps=3000, B=1024, lr=3e-3):
+def pretrain_executor(L, body, gen, steps=20000, B=1024, lr=3e-3):
     """OSOBNO, etap 1: wykonawca uczy się nadzorem wykonywać losowe polecenia czytelne (naśladuje prawo impedancji)."""
     nj, lo, hi = body.nj, body.lo, body.hi
     opt = torch.optim.Adam(L.executor.parameters(), lr)
@@ -539,6 +559,7 @@ def main():
     ap.add_argument("--steps", type=int, default=2400)
     ap.add_argument("--tag", default="E5b")
     ap.add_argument("--no_eval", action="store_true")
+    ap.add_argument("--evals", default="", help="np. 2400,4800: walidacja po tylu krokach (strojenie długości uczenia)")
     a = ap.parse_args()
     torch.set_num_threads(1)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -580,15 +601,24 @@ def main():
         else:
             L = make(a.learner, body, a.seed, M)
             out["params"] = n_params(L)
+            ck = OUT / f"ckpt_{stem}.pt"
             if a.learner == "OSOBNO":
-                t1 = time.perf_counter()
-                out["blad_nasladowania_prawa"] = round(pretrain_executor(L, body, gen), 6)
-                out["czas_wykonawcy_s"] = round(time.perf_counter() - t1, 1)
+                if not ck.exists():  # po wznowieniu wykonawca jest w punkcie kontrolnym
+                    t1 = time.perf_counter()
+                    out["blad_nasladowania_prawa"] = round(pretrain_executor(L, body, gen), 6)
+                    out["czas_wykonawcy_s"] = round(time.perf_counter() - t1, 1)
                 for p in L.executor.parameters():
                     p.requires_grad_(False)
-            train5b(L, body, body.train_plants(a.seed), a.steps, a.lr, gen, M, M1)
+            w, val = body.world(5, 1.0), {}
+            validate = lambda: round(sum(J_of(L, body, w, t, M, M1).mean().item() for t in body.eval_tasks().values()) / 2, 5)
+            evals = tuple(int(x) for x in a.evals.split(",") if x)
+            train5b(L, body, body.train_plants(a.seed), a.steps, a.lr, gen, M, M1, ckpt=ck, evals=evals, on_eval=validate, val=val)
             for p in L.parameters():
                 p.requires_grad_(True)
+            out["J_walidacja_po_krokach"] = val
+            out["koszt_z_gory"] = {"kroki_treningu": a.steps, "partia": 256, "horyzont": horizon(M), "kroki_symulacji": a.steps * 256 * horizon(M),
+                                   "kroki_nadzoru_wykonawcy": 20000 if a.learner == "OSOBNO" else 0,
+                                   "epizody_eksploracji_prawdziwe": BodyC2.N_EXPLORE if a.body == "C2" else 0}
         w = body.world(5, 1.0)
         out["J_walidacja"] = round(sum(J_of(L, body, w, t, M, M1).mean().item() for t in body.eval_tasks().values()) / 2, 5)
         if not a.no_eval:
@@ -599,6 +629,7 @@ def main():
                 torch.save(L.state_dict(), OUT / f"{stem}.pt")
         out["czas_s"] = round(time.perf_counter() - t0, 1)
         json.dump(out, open(f, "w"), indent=1)
+        (OUT / f"ckpt_{stem}.pt").unlink(missing_ok=True)  # bieg zakończony: punkt kontrolny niepotrzebny
         print(stem, out.get("J_walidacja"), out["czas_s"], flush=True)
         return
     if a.cmd in ("adapt", "swap"):

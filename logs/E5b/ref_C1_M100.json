@@ -1,0 +1,10 @@
+{
+ "kp": 12.0,
+ "kd": 3.2,
+ "J_strojenia": 0.62883,
+ "krawedz": false,
+ "J_ref": 0.5195,
+ "prog": 0.57145,
+ "M": 100,
+ "cialo": "C1"
+}

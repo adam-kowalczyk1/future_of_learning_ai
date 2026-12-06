@@ -1,0 +1,21 @@
+{
+ "learner": "JEDEN",
+ "body": "C2",
+ "M": 10,
+ "M1_jeden": 2,
+ "seed": 91,
+ "lr": 0.001,
+ "steps": 600,
+ "params": 16126,
+ "J_walidacja_po_krokach": {},
+ "koszt_z_gory": {
+  "kroki_treningu": 600,
+  "partia": 256,
+  "horyzont": 60,
+  "kroki_symulacji": 9216000,
+  "kroki_nadzoru_wykonawcy": 0,
+  "epizody_eksploracji_prawdziwe": 60
+ },
+ "J_walidacja": 0.12464,
+ "czas_s": 125.4
+}
