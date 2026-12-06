@@ -624,14 +624,15 @@ def main():
         if f.exists() or a.learner not in PAIRS:
             return
         other = make(a.learner, body, a.seed, M)
-        other.load_state_dict(torch.load(OUT / f"{a.tag}_{a.body}_{a.learner}_M{M}_s{(a.seed + 1) % 12}.pt"))
+        partner = 201 - a.seed if a.seed >= 100 else (a.seed + 1) % 12  # pilot: 100 ↔ 101; bieg główny: z+1 mod 12
+        other.load_state_dict(torch.load(OUT / f"{a.tag}_{a.body}_{a.learner}_M{M}_s{partner}.pt"))
         L.executor.load_state_dict(other.executor.state_dict())
         res = {}
         for d in (4, 5, 6):
             for b in body.frics:
                 for tn, task in body.eval_tasks().items():
                     res[f"d{d}_b{b}_{tn}"] = round(J_of(L, body, body.world(d, b), task, M, M1).mean().item(), 5)
-        json.dump({"learner": a.learner, "body": a.body, "M": M, "planista_z": a.seed, "wykonawca_z": (a.seed + 1) % 12, "grid": res}, open(f, "w"), indent=1)
+        json.dump({"learner": a.learner, "body": a.body, "M": M, "planista_z": a.seed, "wykonawca_z": partner, "grid": res}, open(f, "w"), indent=1)
         return
 
 

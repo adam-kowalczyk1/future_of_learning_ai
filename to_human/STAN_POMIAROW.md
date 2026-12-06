@@ -1,0 +1,109 @@
+# Stan pomiarów — gałąź `pomiary-lokalne` (2026-12-06 16:15 UTC)
+
+Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny test ze zmianą znaku po ziarnach (12 ziaren → minimum 1/4096), chyba że napisano inaczej. Szczegóły i pełne liczby: `findings.md` (sekcje 1z–1zg), raporty `to_human/RAPORT_E*.md`.
+
+## E2 — szybka pętla przy napędzie czy w komputerze (Iteracja 91)
+- **Stan:** skończony.
+- **Werdykt: POTWIERDZONE.** Para przy napędzie traci na opóźnieniu 0,0071 kosztu na krok wobec 0,0338 jednego modelu i 0,0429 tej samej pary w komputerze (12/12 ziaren, p = 1/4096).
+- **Liczby** (`logs/E2/analysis_main.json`), nachylenie J / krok opóźnienia: PARA_przed 0,0071; PD_przed 0,0076; KLASYKA_przed 0,0078; JEDEN 0,0338; KLASYKA_za 0,0345; NN 0,0359; PD_za 0,0361; PARA_za 0,0429. Próby po zmianie opóźnienia 5 → 8: PARA_przed 24/24 od razu, JEDEN 7 od razu + 17 po 1 próbie. SO-ARM100 (tylko klasyka, `logs/E2/so100_main.json`): PD przy napędzie 0,0037 wobec 0,0228.
+- **Analiza dodatkowa, niezarejestrowana** (`logs/E2/extra_klasyka_cel.json`): klasyka z celem z chwili przyłożenia, cel ruchomy: 0,0836 wobec pary 0,0807 — praktycznie remis.
+- **Zmiany po prerejestracji:** test zmieniony na dokładny `sign_flip_p` (prośba użytkownika; p Monte Carlo było poniżej osiągalnego minimum). Wniosek zawężony po przeglądzie: wynik dotyczy miejsca pętli, nie dwóch uczących się modeli.
+
+## E1 — model ciała z gaworzenia a powrót po usterce (Iteracja 92)
+- **Stan:** skończony.
+- **Werdykt: POTWIERDZONE** (wobec nauki od zera). L2 potrzebuje o 13,8 próby mniej niż L0 (12/12 ziaren, p = 1/4096).
+- **Liczby** (`logs/E1/analysis_main.json`), osiągnęło kryterium z 12 (U1 / U2 / U6): L2 12 / 5 / 12; L3 6 / 4 / 12; L2init 3 / 1 / 1; L4 0 / 2 / 0; L0 0 / 1 / 0; L2pom 0 / 0 / 0. Start (koszt przed pierwszą próbą): L2 0,141, L0 1,686.
+- **Zmiany po prerejestracji:** reguły bez zmian. Dodany test po ziarnach (usterki dzielą ziarna). Wniosek zawężony: to lepszy START, nie szybsza nauka. Przewaga nad klasyką okazała się wadą klasyki (zob. 96a).
+
+## Dokładka 96a — E1 wobec klasyki z poprawną budową
+- **Stan:** skończony.
+- **Werdykt: ODRZUCONE.** Klasyka z celem z chwili przyłożenia i budową usterek (L4p) osiąga kryterium od razu w 36/36 przypadków, model ciała (L2) w 29/36; L4p lepsza we wszystkich 12 ziarnach.
+- **Liczby** (`logs/E1/analysis_dok96_main.json`), koszt końcowy U1 / U2 / U6: L4p 0,106 / 0,616 / 0,081; L2 0,124 / 0,647 / 0,096; L4v (sam przesunięty cel) 30/36.
+- **Zmiany po prerejestracji:** brak. Przed rejestracją: po pierwszym pilocie dodałem do L4p przesunięcie celu (stary pilot w `logs/E1/pilot_L4p_bez_przesuniecia/`) i dołożyłem L4v, żeby rozdzielić dwie przyczyny.
+
+## E3 — zapis położenia × zmiana geometrii i napędu (Iteracja 93)
+- **Stan:** skończony.
+- **Werdykt: NIEROZSTRZYGNIĘTE.** Warunek o zapisie dwupiętrowym nie przeszedł: R_dwu < R_rel na słabszym silniku o 1,6 próby, p = 0,062.
+- **Liczby** (`logs/E3/analysis_main.json`), mediana prób (osiągnęło / 12):
+  - nowy rejon G1: KLASYKA 0 (12), R_pop 7 (8), R_dwu 7,5 (7), XY / wektor bez kryterium;
+  - przesunięta baza G2: wektor 0, R_dwu 0, XY 3;
+  - słabszy silnik D1: R_dwu 4 (11), KLASYKA 0/12;
+  - R_pop < XY na G1: 3,5 próby, p = 0,0039.
+- **Zmiany po prerejestracji:** brak w regułach. Dopisany uczeń R_rff na końcu listy (zarejestrowani bez zmian). Dodatkowo testy po ziarnach — te same wnioski.
+
+## Dokładka 96b — E3: komórki miejsca a płynny kod bez lokalności (R_rff)
+- **Stan:** skończony.
+- **Werdykt: NIEROZSTRZYGNIĘTE.** Pole pod krzywą na G1: R_pop / R_rff = 0,892, p = 0,099. Zerowy strzał (miara drugorzędna): 0,026 wobec 0,042, p = 0,011.
+- **Liczby** (`logs/E3/analysis_dok96_main.json`): R_rff startuje w nowym rejonie jak XY (0,0420 / 0,0421); R_rff jest dużo lepszy od kodu pomieszanego (p = 1/4096).
+- **Zmiany po prerejestracji:** brak.
+
+## E4 — kanał ciała i termometr wewnętrzny (Iteracja 95)
+- **Stan:** skończony.
+- **Werdykt: ODRZUCONE.** R² sondy nie przewiduje kosztu po usterce (ρ = −0,058). H_wzm jest lepszy od BEZ_wzm na U1 tylko o 2,1% (p = 0,013; próg odrzucenia < 5%).
+- **Liczby** (`logs/E4/analysis_main.json`), koszt zaraz po usterce:
+  - dłuższe opóźnienie U4: H_opozn 0,120 wobec H_stale 0,178 (−33%, p = 1/4096);
+  - słabszy silnik U1: H_wzm 0,1378 wobec H_stale 0,1424 (p = 1/4096);
+  - historia pomieszana w czasie (POM_wzm) jest tak samo dobra jak H_wzm (p = 0,10);
+  - R² wzmocnienia: stałe ciało 0,158, dawka wzmocnień 0,088.
+- **Zmiany po prerejestracji:** brak w regułach. Zatrzymałem 3 zdublowane biegi; ich wyniki były już zapisane przez drugiego wykonawcę.
+
+## E5 — rzadki planista przy napędzie (Iteracja 94)
+- **Stan:** skończony; **werdykt ZAWIESZONY** (decyzja użytkownika) do dokładki 96c.
+- **Werdykt według progów: POTWIERDZONE.** Planista co 10 kroków: +1,1% kosztu; para / jeden model przy tej samej liczbie wywołań sieci: koszt 0,662, nachylenie 0,166 (p = 1/4096).
+- **Liczby** (`logs/E5/analysis_main.json`), J w zakresie: PARA_przed_M10 0,0957; PARA_przed (M = 1) 0,0946; JEDEN_M10 0,1445; PARA_za_M10 0,1116.
+- **Zmiany po prerejestracji:** zawieszenie werdyktu. Znalazłem, że prawo przy napędzie dostawało cel z zadania w każdym kroku, a jeden model nie.
+
+## Dokładka 96c — E5: planista co 25 / 100 kroków i cel tylko z chwili planowania
+- **Stan:** w toku. Treningi 84/84, próby 18/84 (ok. 60% całości), zostało ok. 20–30 min.
+- **Werdykt:** jeszcze nie ma.
+- **Liczby z pilota** (2 ziarna, `logs/E5/analysis_dok96_pilot.json`), J w zakresie względem planisty co krok:
+  - cel tylko z chwili planowania: M10 1,01; M25 1,18; M100 3,10;
+  - jeden model: M10 1,33; M25 2,26; M100 9,6.
+- **Zmiany po prerejestracji:** brak. Przed rejestracją:
+  - plik analizy przemianowany na `scripts/E5_dok96_analyze.py` (kolizja nazw z E5b; treść bez zmian);
+  - siatka lr rozszerzona o 1e-2 dla dwóch uczniów (optimum na krawędzi);
+  - horyzont treningu max(60, M).
+
+## E5b — trzy sposoby łączenia planisty i wykonawcy
+- **Stan:** nie zaczęty (decyzja użytkownika: osobno, nie łączyć z pick and place).
+- **Gotowe:**
+  - plan `plans/E5b.json` (PLAN OK);
+  - kod `scripts/E5b.py` (C1 i So100Torque) i 4 testy;
+  - analiza `scripts/E5b_analyze.py`;
+  - kryterium prób zapisane przed pilotem: 1,10 × klasyka z równą informacją.
+- **Zmiany przed pilotem:** klasyka C2 strojona w modelu świata zamiast sysid6; dopisane rozmiary sieci; dziś poprawiony numer ziarna partnera w zamianie dla ziaren pilota (bez uruchamiania).
+
+## Commity od ostatniego raportu (`git log --oneline 49d4022..HEAD`, przed tym commitem)
+```
+2828d2d research(protocol): Iteracja 96c — dokładka E5
+ad2917a Iteracja 96b (dokładka E3): NIEROZSTRZYGNIĘTE
+10105cc Iteracja 95 (E4): ODRZUCONE
+ee894dc Iteracja 96a (dokładka E1): ODRZUCONE
+319a9ca E5 (dokładka 96c): wybór lr nowych uczniów
+109bcd2 Iteracja 93 (E3): NIEROZSTRZYGNIĘTE
+0e8ac36 Podgląd: SO-ARM100 w MuJoCo
+9ce81b7 research(protocol): Iteracja 96b
+0080b85 Analizy: dokładka E5 (96c) pod nazwą scripts/E5_dok96_analyze.py
+f1e3cf2 E5b: kod, testy, szczegóły planu przed pilotem
+2000147 E5b: plan (PLAN OK)
+945c945 Raporty według uwag użytkownika (E1, E2, E5)
+42dae27 Merge origin/main-h49min
+d45391a / 96c23b0 / 49df342 / 1b078d3 / 0700c3a  (notatki z main-h49min, w tym projekt E5b)
+946016c research(protocol): Iteracja 96a
+1ced04d Dokładki po przeglądzie (kod, plany, analizy)
+ab7c555 Korekta po przeglądzie (E1, E2, E5)
+1f37298 Iteracja 94 (E5): POTWIERDZONE
+```
+
+## Błędy i problemy
+- **Test zależny od czasu.** `tests/test_lm.py::test_time_budget_stops_on_measured_time_and_anneals_by_time` nie przechodzi przy pełnym obciążeniu procesora (4 kroki w 0,6 s zamiast > 5). Pozostałe 111 testów przechodzi.
+- **Wada klasyki** (`E2.Classic`): celowała w cel sprzed opóźnienia. Dotyczy E1, E2 i E4 (w E4 tylko ramię odniesienia). Klasyka w E1 i E3 nie miała osobnego wzmocnienia stawu.
+- **Skrypty uruchomieniowe zmienione w trakcie biegu.** `run_E3.sh` i `run_E4.sh` zgłosiły błąd składni po kroku analizy. Analizy policzyły się; powtórzyłem je ręcznie, werdykty te same.
+- **Podwójne liczenie.** Dwóch wykonawców biegu liczyło czasem ten sam element. Wyniki są te same, strata tylko na czasie.
+- **Pomyłki w raportowaniu:** postęp E3 liczony razem z plikami pilota (zawyżony, poprawiony); godziny w części wpisów szacowane zamiast z zegara (poprawione).
+- **Kolizja nazw:** nadpisałem plik analizy 96c; przywróciłem go z gita pod nową nazwą.
+- **Dławienie przez macOS:** procesy z aplikacji są dławione, gdy okno jest schowane, więc biegi idą przez launchd z ProcessType Interactive.
+
+## Co liczę teraz i co dalej
+- **Teraz:** próby dokładki 96c (launchd `pl.future.e5dokmain`), potem jej analiza. Ona rozstrzyga zawieszony werdykt E5.
+- **Dalej:** wpisy i raport 96c. Potem pilot E5b: ziarna 100 i 101, C1 i So100Torque, planista co 10 i co 100 kroków, tymczasowe lr 1e-3. Po pilocie szacunek czasu; jeśli całość > 6 h — propozycja rdzenia i pytanie do użytkownika. Dopiero potem strojenie lr, prerejestracja i bieg.

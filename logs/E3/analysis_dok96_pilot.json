@@ -1,0 +1,376 @@
+{
+ "etap": "pilot",
+ "ziarna": [
+  100,
+  101
+ ],
+ "pole_mediana": {
+  "R_pop|A0": 0.01504,
+  "R_pop|G1": 0.02218,
+  "R_pop|G2": 0.01952,
+  "R_pop|D1": 0.02143,
+  "R_pop|C": 0.03013,
+  "R_rff|A0": 0.01544,
+  "R_rff|G1": 0.02252,
+  "R_rff|G2": 0.01983,
+  "R_rff|D1": 0.02154,
+  "R_rff|C": 0.03271,
+  "R_pop_pom|A0": 0.06815,
+  "R_pop_pom|G1": 0.1552,
+  "R_pop_pom|G2": 0.10035,
+  "R_pop_pom|D1": 0.08418,
+  "R_pop_pom|C": 0.16255,
+  "R_abs|A0": 0.01498,
+  "R_abs|G1": 0.04665,
+  "R_abs|G2": 0.01792,
+  "R_abs|D1": 0.02708,
+  "R_abs|C": 0.05752,
+  "R_rel|A0": 0.0151,
+  "R_rel|G1": 0.03349,
+  "R_rel|G2": 0.01521,
+  "R_rel|D1": 0.02312,
+  "R_rel|C": 0.0568
+ },
+ "J0_mediana": {
+  "R_pop|A0": 0.01475,
+  "R_pop|G1": 0.02359,
+  "R_pop|G2": 0.02786,
+  "R_pop|D1": 0.02702,
+  "R_pop|C": 0.03967,
+  "R_rff|A0": 0.01509,
+  "R_rff|G1": 0.02753,
+  "R_rff|G2": 0.02465,
+  "R_rff|D1": 0.02429,
+  "R_rff|C": 0.04543,
+  "R_pop_pom|A0": 0.06107,
+  "R_pop_pom|G1": 0.22778,
+  "R_pop_pom|G2": 0.11131,
+  "R_pop_pom|D1": 0.07131,
+  "R_pop_pom|C": 0.24494,
+  "R_abs|A0": 0.01637,
+  "R_abs|G1": 0.07159,
+  "R_abs|G2": 0.02612,
+  "R_abs|D1": 0.02858,
+  "R_abs|C": 0.1046,
+  "R_rel|A0": 0.02,
+  "R_rel|G1": 0.07248,
+  "R_rel|G2": 0.02,
+  "R_rel|D1": 0.03859,
+  "R_rel|C": 0.12066
+ },
+ "proby": {
+  "R_pop|A0": {
+   "n": 2,
+   "osiagnelo": 2,
+   "odsetek": 1.0,
+   "mediana": 2.0,
+   "mediana_cenzurowana": false
+  },
+  "R_pop|G1": {
+   "n": 2,
+   "osiagnelo": 2,
+   "odsetek": 1.0,
+   "mediana": 5.0,
+   "mediana_cenzurowana": false
+  },
+  "R_pop|G2": {
+   "n": 2,
+   "osiagnelo": 2,
+   "odsetek": 1.0,
+   "mediana": 6.5,
+   "mediana_cenzurowana": false
+  },
+  "R_pop|D1": {
+   "n": 2,
+   "osiagnelo": 2,
+   "odsetek": 1.0,
+   "mediana": 3.5,
+   "mediana_cenzurowana": false
+  },
+  "R_pop|C": {
+   "n": 2,
+   "osiagnelo": 2,
+   "odsetek": 1.0,
+   "mediana": 5.5,
+   "mediana_cenzurowana": false
+  },
+  "R_rff|A0": {
+   "n": 2,
+   "osiagnelo": 2,
+   "odsetek": 1.0,
+   "mediana": 0.0,
+   "mediana_cenzurowana": false
+  },
+  "R_rff|G1": {
+   "n": 2,
+   "osiagnelo": 2,
+   "odsetek": 1.0,
+   "mediana": 2.5,
+   "mediana_cenzurowana": false
+  },
+  "R_rff|G2": {
+   "n": 2,
+   "osiagnelo": 1,
+   "odsetek": 0.5,
+   "mediana": 8.0,
+   "mediana_cenzurowana": false
+  },
+  "R_rff|D1": {
+   "n": 2,
+   "osiagnelo": 1,
+   "odsetek": 0.5,
+   "mediana": 7.0,
+   "mediana_cenzurowana": false
+  },
+  "R_rff|C": {
+   "n": 2,
+   "osiagnelo": 1,
+   "odsetek": 0.5,
+   "mediana": 8.0,
+   "mediana_cenzurowana": false
+  },
+  "R_pop_pom|A0": {
+   "n": 2,
+   "osiagnelo": 0,
+   "odsetek": 0.0,
+   "mediana": 11.0,
+   "mediana_cenzurowana": true
+  },
+  "R_pop_pom|G1": {
+   "n": 2,
+   "osiagnelo": 0,
+   "odsetek": 0.0,
+   "mediana": 11.0,
+   "mediana_cenzurowana": true
+  },
+  "R_pop_pom|G2": {
+   "n": 2,
+   "osiagnelo": 0,
+   "odsetek": 0.0,
+   "mediana": 11.0,
+   "mediana_cenzurowana": true
+  },
+  "R_pop_pom|D1": {
+   "n": 2,
+   "osiagnelo": 0,
+   "odsetek": 0.0,
+   "mediana": 11.0,
+   "mediana_cenzurowana": true
+  },
+  "R_pop_pom|C": {
+   "n": 2,
+   "osiagnelo": 0,
+   "odsetek": 0.0,
+   "mediana": 11.0,
+   "mediana_cenzurowana": true
+  },
+  "R_abs|A0": {
+   "n": 2,
+   "osiagnelo": 2,
+   "odsetek": 1.0,
+   "mediana": 1.0,
+   "mediana_cenzurowana": false
+  },
+  "R_abs|G1": {
+   "n": 2,
+   "osiagnelo": 0,
+   "odsetek": 0.0,
+   "mediana": 11.0,
+   "mediana_cenzurowana": true
+  },
+  "R_abs|G2": {
+   "n": 2,
+   "osiagnelo": 2,
+   "odsetek": 1.0,
+   "mediana": 2.5,
+   "mediana_cenzurowana": false
+  },
+  "R_abs|D1": {
+   "n": 2,
+   "osiagnelo": 0,
+   "odsetek": 0.0,
+   "mediana": 11.0,
+   "mediana_cenzurowana": true
+  },
+  "R_abs|C": {
+   "n": 2,
+   "osiagnelo": 0,
+   "odsetek": 0.0,
+   "mediana": 11.0,
+   "mediana_cenzurowana": true
+  },
+  "R_rel|A0": {
+   "n": 2,
+   "osiagnelo": 2,
+   "odsetek": 1.0,
+   "mediana": 1.5,
+   "mediana_cenzurowana": false
+  },
+  "R_rel|G1": {
+   "n": 2,
+   "osiagnelo": 0,
+   "odsetek": 0.0,
+   "mediana": 11.0,
+   "mediana_cenzurowana": true
+  },
+  "R_rel|G2": {
+   "n": 2,
+   "osiagnelo": 2,
+   "odsetek": 1.0,
+   "mediana": 1.5,
+   "mediana_cenzurowana": false
+  },
+  "R_rel|D1": {
+   "n": 2,
+   "osiagnelo": 2,
+   "odsetek": 1.0,
+   "mediana": 5.0,
+   "mediana_cenzurowana": false
+  },
+  "R_rel|C": {
+   "n": 2,
+   "osiagnelo": 0,
+   "odsetek": 0.0,
+   "mediana": 11.0,
+   "mediana_cenzurowana": true
+  }
+ },
+ "testy": {
+  "R_pop<R_rff|A0": {
+   "stosunek_median_pola": 0.9737,
+   "p_pole": 0.25,
+   "p_J0": 0.5
+  },
+  "R_pop<R_rff|G1": {
+   "stosunek_median_pola": 0.9846,
+   "p_pole": 0.5,
+   "p_J0": 0.25
+  },
+  "R_pop<R_rff|G2": {
+   "stosunek_median_pola": 0.9841,
+   "p_pole": 0.5,
+   "p_J0": 0.75
+  },
+  "R_pop<R_rff|D1": {
+   "stosunek_median_pola": 0.995,
+   "p_pole": 0.5,
+   "p_J0": 1.0
+  },
+  "R_pop<R_rff|C": {
+   "stosunek_median_pola": 0.9211,
+   "p_pole": 0.25,
+   "p_J0": 0.25
+  },
+  "R_rff<R_pop_pom|A0": {
+   "stosunek_median_pola": 0.2266,
+   "p_pole": 0.25,
+   "p_J0": 0.25
+  },
+  "R_rff<R_pop_pom|G1": {
+   "stosunek_median_pola": 0.1451,
+   "p_pole": 0.25,
+   "p_J0": 0.25
+  },
+  "R_rff<R_pop_pom|G2": {
+   "stosunek_median_pola": 0.1976,
+   "p_pole": 0.25,
+   "p_J0": 0.25
+  },
+  "R_rff<R_pop_pom|D1": {
+   "stosunek_median_pola": 0.2559,
+   "p_pole": 0.25,
+   "p_J0": 0.25
+  },
+  "R_rff<R_pop_pom|C": {
+   "stosunek_median_pola": 0.2013,
+   "p_pole": 0.25,
+   "p_J0": 0.25
+  },
+  "R_rff<R_abs|A0": {
+   "stosunek_median_pola": 1.0313,
+   "p_pole": 0.75,
+   "p_J0": 0.5
+  },
+  "R_rff<R_abs|G1": {
+   "stosunek_median_pola": 0.4828,
+   "p_pole": 0.25,
+   "p_J0": 0.25
+  },
+  "R_rff<R_abs|G2": {
+   "stosunek_median_pola": 1.1069,
+   "p_pole": 1.0,
+   "p_J0": 0.5
+  },
+  "R_rff<R_abs|D1": {
+   "stosunek_median_pola": 0.7955,
+   "p_pole": 0.25,
+   "p_J0": 0.25
+  },
+  "R_rff<R_abs|C": {
+   "stosunek_median_pola": 0.5687,
+   "p_pole": 0.25,
+   "p_J0": 0.25
+  }
+ },
+ "werdykt": {
+  "stosunek_G1": 0.9846,
+  "p_G1": 0.5,
+  "werdykt": "NIEROZSTRZYGNIĘTE"
+ },
+ "po_ziarnach_iteracja_93": {
+  "R_rel<R_abs|G1+G2": {
+   "proby_srednia_roznica": 0.5,
+   "proby_p": 0.5,
+   "pole_srednia_roznica": 0.00793,
+   "pole_p": 0.25
+  },
+  "R_dwu<R_abs|G1+G2": {
+   "proby_srednia_roznica": 3.0,
+   "proby_p": 0.25,
+   "pole_srednia_roznica": 0.00977,
+   "pole_p": 0.25
+  },
+  "R_dwu<R_rel|D1": {
+   "proby_srednia_roznica": 0.5,
+   "proby_p": 0.5,
+   "pole_srednia_roznica": 0.0009,
+   "pole_p": 0.5
+  },
+  "R_dwu<R_rel|C": {
+   "proby_srednia_roznica": 0.0,
+   "proby_p": 1.0,
+   "pole_srednia_roznica": 0.0115,
+   "pole_p": 0.25
+  },
+  "R_skrot<R_abs|G2": {
+   "proby_srednia_roznica": 2.0,
+   "proby_p": 0.25,
+   "pole_srednia_roznica": 0.00299,
+   "pole_p": 0.25
+  },
+  "R_pop<R_abs|G1": {
+   "proby_srednia_roznica": 6.0,
+   "proby_p": 0.25,
+   "pole_srednia_roznica": 0.02448,
+   "pole_p": 0.25
+  },
+  "R_rel<R_abs|A0": {
+   "proby_srednia_roznica": -0.5,
+   "proby_p": 1.0,
+   "pole_srednia_roznica": -0.00013,
+   "pole_p": 0.75
+  },
+  "R_dwu<KLASYKA|G1+G2+D1+C": {
+   "proby_srednia_roznica": -0.25,
+   "proby_p": 0.75,
+   "pole_srednia_roznica": -0.00558,
+   "pole_p": 1.0
+  },
+  "R_pop<R_pop_pom|G1+G2": {
+   "proby_srednia_roznica": 5.25,
+   "proby_p": 0.25,
+   "pole_srednia_roznica": 0.10693,
+   "pole_p": 0.25
+  }
+ }
+}

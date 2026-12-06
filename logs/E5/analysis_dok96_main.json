@@ -1,0 +1,92 @@
+{
+ "etap": "main",
+ "ziarna": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11
+ ],
+ "J_w_zakresie": {
+  "PARA_przed": 0.09462,
+  "PARA_przed_M10": 0.09566,
+  "JEDEN": 0.10605,
+  "JEDEN_M10": 0.14449
+ },
+ "J_w_zakresie_cel_ruchomy": {
+  "PARA_przed": 0.08067,
+  "PARA_przed_M10": 0.08186,
+  "JEDEN": 0.09569,
+  "JEDEN_M10": 0.1413
+ },
+ "nachylenie": {
+  "PARA_przed": 0.00711,
+  "PARA_przed_M10": 0.0073,
+  "JEDEN": 0.03378,
+  "JEDEN_M10": 0.04385
+ },
+ "testy": {
+  "PARA_przed_M10<JEDEN_M10": {
+   "J_stosunek": 0.662,
+   "p_J": 0.000244140625,
+   "nachylenie_stosunek": 0.166,
+   "p_nachylenie": 0.000244140625
+  }
+ },
+ "granica_M": {
+  "a": {
+   "M_gwiazdka": 10,
+   "stosunek_do_M1": {
+    "10": 1.011
+   }
+  },
+  "b": {
+   "M_gwiazdka": null,
+   "stosunek_do_M1": {}
+  },
+  "c": {
+   "M_gwiazdka": null,
+   "stosunek_do_M1": {
+    "10": 1.362
+   }
+  }
+ },
+ "proby_U4a": {
+  "PARA_przed": {
+   "n": 12,
+   "osiagnelo": 12,
+   "odsetek": 1.0,
+   "mediana": 0.0,
+   "mediana_cenzurowana": false
+  },
+  "PARA_przed_M10": {
+   "n": 12,
+   "osiagnelo": 12,
+   "odsetek": 1.0,
+   "mediana": 0.0,
+   "mediana_cenzurowana": false
+  },
+  "JEDEN": {
+   "n": 12,
+   "osiagnelo": 12,
+   "odsetek": 1.0,
+   "mediana": 0.0,
+   "mediana_cenzurowana": false
+  },
+  "JEDEN_M10": {
+   "n": 12,
+   "osiagnelo": 12,
+   "odsetek": 1.0,
+   "mediana": 1.0,
+   "mediana_cenzurowana": false
+  }
+ },
+ "werdykt": {}
+}
