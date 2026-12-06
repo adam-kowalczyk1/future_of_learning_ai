@@ -1,6 +1,6 @@
 # E5 — jak rzadko może „myśleć” wolny mózg robota, gdy szybki odruch działa przy silniku? (Iteracja 94, 2026-12-06 10:00 UTC)
 
-> **Korekta po przeglądzie (2026-12-06 10:34 UTC).** Werdykt bez zmian, ale węższy. (1) Zmierzyłem **jeden** wolniejszy rytm: plan co 100 ms zamiast co 10 ms kosztuje +1,1%. Jak rzadko planista może działać, nadal nie wiadomo. (2) „Ten sam koszt obliczeń” znaczy tu: tyle samo wywołań sieci tej samej wielkości na sekundę. Przy napędzie para i tak co 10 ms liczy prawo impedancji (kilka mnożeń, nie wliczone), a jeden model przez 100 ms trzyma stały moment. Porównanie mierzy więc wartość tych lokalnych korekt przy rzadko wywoływanej sieci, nie czas procesora ani energię. (3) Znalazłem sam przy projektowaniu dokładki: prawo przy napędzie dostawało w każdym kroku aktualny cel z zadania, a jeden model nie. Planista nie musiał więc sam wyznaczać trajektorii. Dla modelu VLA, który sam jest źródłem celu, +1,1% jest zbyt optymistyczne. Sprawdzę to w dokładce: tam prawo przy napędzie zna cel tylko z chwili planowania.
+> **Korekta po przeglądzie (2026-12-06 10:34 UTC).** Werdykt zawieszony (zob. niżej), a wniosek węższy. (1) Zmierzyłem **jeden** wolniejszy rytm: plan co 100 ms zamiast co 10 ms kosztuje +1,1%. Jak rzadko planista może działać, nadal nie wiadomo. (2) „Ten sam koszt obliczeń” znaczy tu: tyle samo wywołań sieci tej samej wielkości na sekundę. Przy napędzie para i tak co 10 ms liczy prawo impedancji (kilka mnożeń, nie wliczone), a jeden model przez 100 ms trzyma stały moment. Porównanie mierzy więc wartość tych lokalnych korekt przy rzadko wywoływanej sieci, nie czas procesora ani energię. (3) Znalazłem sam przy projektowaniu dokładki: prawo przy napędzie dostawało w każdym kroku aktualny cel z zadania, a jeden model nie. Planista nie musiał więc sam wyznaczać trajektorii. Dla modelu VLA, który sam jest źródłem celu, +1,1% jest zbyt optymistyczne. Sprawdzę to w dokładce: tam prawo przy napędzie zna cel tylko z chwili planowania.
 
 **Co sprawdzaliśmy:** w E2 wyszło, że para „planista + odruch” wygrywa dzięki temu, że odruch liczy przy silniku na świeżym odczycie. Teraz planista (odpowiednik wolnego modelu VLA) wysyła plan tylko co 10 kroków (co 100 ms), a nie co krok. Pytania: ile to kosztuje, czy taka para wygrywa z jednym modelem tej samej wielkości, który przy tej samej liczbie wywołań sieci też może liczyć tylko co 10 kroków (między wywołaniami trzyma stały moment), i czy pomaga, gdy odruch odsyła planiście swój błąd („flaga”).
 
@@ -19,7 +19,9 @@ Symulacja, ramię 2-członowe, 12 ziaren (te same co w E2). Kryteria zapisane pr
 
 Koszt z góry: 0 prawdziwych prób; trening w symulatorze, procesor laptopa.
 
-## Werdykt: POTWIERDZONE
+## Werdykt: ZAWIESZONY (według progów z prerejestracji: POTWIERDZONE)
+
+Zawieszam go do dokładki z równym dostępem do celu (Iteracja 96c): w tym biegu prawo przy napędzie dostawało cel z zadania w każdym kroku, a jeden model nie. Liczby niżej są poprawne, ale porównanie pary z jednym modelem nie było równe.
 
 - **Planista może myśleć 10 razy rzadziej prawie bez straty** (+1,1% błędu), o ile odruch działa przy silniku. Sprawdziłem tylko ten jeden rytm. Gdy odruch jest w komputerze, to samo spowolnienie kosztuje +9,5%, a jeden model spowolniony 10 razy traci 36%.
 - **Przy tej samej liczbie wywołań sieci para wygrywa z jednym modelem**: błąd o 34% niższy, przyrost błędu z opóźnieniem 6 razy mniejszy (we wszystkich 12 ziarnach, p = 1/4096), po zmianie opóźnienia o 0,67 próby mniej (p = 0,004).
