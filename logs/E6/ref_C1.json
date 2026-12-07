@@ -1,0 +1,15 @@
+{
+ "J_KLAS_ruchomy": 0.03538,
+ "J_KLAS_po_zmianie": 0.04863,
+ "J_KLAS_PLAN_ruchomy": 0.38172,
+ "jeden": [
+  65,
+  64,
+  {
+   "PLAN": 136720,
+   "SZYBKA": 1602,
+   "JEDEN": 138921
+  }
+ ],
+ "prog": 0.0535
+}

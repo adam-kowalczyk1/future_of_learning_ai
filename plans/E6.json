@@ -1,0 +1,69 @@
+{
+ "id": "E6",
+ "teza": [
+  "T32 (wizja dwiema drogami): obraz dla wolnego planisty, świeży, tani sygnał wzrokowy dla szybkiej pętli",
+  "E2/E5: o odporności decyduje świeżość informacji w szybkiej pętli; E5c: plan co 1 s z 8 punktów śledzony pętlą przy napędzie",
+  "cel użytkownika: SO-101 z kamerą tylko na nadgarstku (pick-and-place później) — uczyć skuteczniej, nie dłużej"
+ ],
+ "pytanie": "Czy przy planiście widzącym obraz z kamery na nadgarstku co 1 s dodanie taniej szybkiej drogi wzrokowej (położenie celu w obrazie z każdej klatki → poprawka celu dla serwa) daje mniejszy błąd niż sam planista i niż jeden model tej samej wielkości wywoływany częściej przy tym samym budżecie obliczeń na sekundę — i jak to wypada wobec klasycznego serwowania wizyjnego?",
+ "para_modeli": true,
+ "bramka_nowosci": {
+  "werdykt": "CZĘŚCIOWO ZNANE: wolny VLM + szybka droga punktów kluczowych (PEACH arXiv 2612.05027: VLM 10 Hz, punkty 500 Hz, chwytanie ruchomych obiektów 15% → 87–89% w symulacji), wysoka częstość sterowania z wolnego VLM (Leap-VLA 2611.01011), strategie wykonania i reaktywność VLA (2611.15491: najlepszy horyzont ok. 1 s, asynchroniczność), πR² 2607.26055; porównania przy równej wielkości i budżecie obliczeń na sekundę (jeden model wywoływany częściej), z klasycznym serwowaniem wizyjnym (detektor + przewidywanie + kinematyka odwrotna) jako punktem odniesienia, z kamerą wyłącznie na nadgarstku, kanałem przeciętym, atrapami i próbami po zmianie NIE ZNALAZŁEM (2 zapytania Lacuna 2026-12-07; streszczenia — [REPORTED])",
+  "najblizsze": ["PEACH arXiv 2612.05027", "Leap-VLA arXiv 2611.01011", "What Makes a VLA Reactive? arXiv 2611.15491", "πR² arXiv 2607.26055", "E5c (Iteracja 98)", "wątek C5 research_notes/Pytania integracja i myślenie/wizja_bez_tokenow.md"],
+  "zapytania": ["Lacuna: VLA with fast visual servoing low-level loop", "Lacuna: learned visual servoing keypoints versus image tokens policy closed-loop high frequency"]
+ },
+ "ciala": [
+  "C1: ramię 2-członowe (src/sim/arm.py, l1 0,12 m, l2 0,14 m), kamera na końcu ramienia patrząca prostopadle do płaszczyzny ruchu (obraz obrócony o q1 + q2), trening przez prawdziwy symulator, fizyka losowana jak w E2",
+  "C2: So100Torque (MuJoCo, 6 stawów), kamera na stałej szczęce chwytaka patrząca na punkt narzędzia 9 cm przed nią (kinematyka z modelu MuJoCo), trening przez model świata z E5b (60 prawdziwych epizodów), ocena w MuJoCo"
+ ],
+ "zadanie_przed": "utrzymać punkt narzędzia na ruchomym obiekcie widzianym tylko kamerą na nadgarstku: obiekt = punkt narzędzia w ruchomej konfiguracji q*(t) (sinus na staw, 0,5 Hz w ocenie, 0,2–1 Hz w treningu), start q0 = q*(0) ± 0,1 rad (obiekt w polu widzenia); kamera 16 × 16 pikseli, klatka co 2 kroki (50 Hz), dostępna 2 kroki po naświetleniu; polecenie do serwa dociera po d krokach (4–6); błąd J = średnia odległość punktu narzędzia od obiektu (w długościach ramienia: C1 / 0,26 m, C2 / 0,2 m)",
+ "zadanie_po": "zmiana: obiekt zmienia kierunek ruchu w losowych chwilach (średnio co 1 s; ruchu nie da się przewidzieć z klipu); próby po zmianie; obok zerowy strzał przy kamerze obróconej o 15° wokół osi optycznej (zsunięte mocowanie, bez dostrajania)",
+ "rowna_informacja": "wszyscy dostają ten sam strumień klatek (50 Hz, opóźnienie 2 kroki) i ten sam świeży stan stawów; rodziny różnią się tym, kiedy i czym ten strumień przetwarzają, przy tym samym budżecie obliczeń na sekundę (mnożenia ≈ parametry × wywołania): planista (MLP 2 × 64 na 8 klatkach co 100 ms + stan) co M = 100 kroków; szybka droga (MLP 2 × 32 na położeniu celu w obrazie z bieżącej i poprzedniej klatki + stan + cel z planu) co klatkę; JEDEN = jedna sieć o sumie parametrów obu, wywoływana co M_J kroków tak, by mnożenia na sekundę były równe",
+ "plan": "planista wysyła K = 8 punktów w przestrzeni stawów (przesunięcia od bieżącego q) w chwilach t_k + d + j·M/7; wykonawca PD + grawitacja przy napędzie (wzmocnienia z E5c, logs/E5c/ref_*_M100.json) śledzi liniową interpolację; szybka droga dodaje do celu serwa poprawkę Δq (wysyłaną co klatkę, dociera po d krokach, trzymaną do następnej)",
+ "odleglosc_zadan": {"definicja": "nieprzewidywalność ruchu obiektu: średni odstęp między zmianami kierunku (∞ przed zmianą, 1 s po zmianie); obrót kamery w stopniach; opóźnienie d", "przez_liczbe_prob": false},
+ "zmiany": [
+  {"nazwa": "ruch obiektu ze zmianami kierunku (średnio co 1 s)", "przewidziana": false},
+  {"nazwa": "kamera obrócona o 15° wokół osi optycznej (zerowy strzał)", "przewidziana": false},
+  {"nazwa": "siatka opóźnień 4–6 (zerowy strzał)", "przewidziana": false}
+ ],
+ "uczniowie": [
+  {"nazwa": "DWIE", "rola": "badany", "opis": "PLAN (zamrożony po treningu) + szybka droga wzrokowa: MLP 2 × 32, co klatkę, wejście = położenie celu w obrazie z detektora (bieżące i poprzednie), stan, cel z planu; wyjście poprawka celu serwa Δq; uczona zadaniem przez wykonawcę i symulator / model świata (etapami, jak OSOBNO w E5b)", "koszt_z_gory": {"proby": 0, "kroki_symulacji": "kroki PLAN + kroki etapu szybkiego (z pliku wyniku)", "godziny_gpu": 0}},
+  {"nazwa": "PLAN", "rola": "bez_mechanizmu", "opis": "sam planista z obrazem (MLP 2 × 64 na 8 klatkach co 100 ms + stan), co 1 s, K = 8 punktów, bez szybkiej drogi — jak VLA z kawałkiem planu bez świeżego widzenia", "koszt_z_gory": {"proby": 0, "kroki_symulacji": "z pliku wyniku", "godziny_gpu": 0}},
+  {"nazwa": "JEDEN", "rola": "jeden_model_tej_samej_wielkosci", "opis": "jedna sieć z obrazem o liczbie parametrów PLAN + szybka droga, wywoływana co M_J kroków (równe mnożenia na sekundę; ok. 70 kroków), K = 8 punktów, ten sam wykonawca", "koszt_z_gory": {"proby": 0, "kroki_symulacji": "z pliku wyniku", "godziny_gpu": 0}},
+  {"nazwa": "PLAN_PKT", "rola": "inny", "opis": "planista co 1 s z położeniami celu w obrazie (8 klatek z detektora) zamiast pikseli — rozdziela „reprezentację” od „świeżości”", "koszt_z_gory": {"proby": 0, "kroki_symulacji": "z pliku wyniku", "godziny_gpu": 0}},
+  {"nazwa": "SZYBKA_SAMA", "rola": "inny", "opis": "sama szybka droga bez planisty (cel serwa = q z chwili klatki + Δq) — uczone serwowanie wizyjne", "koszt_z_gory": {"proby": 0, "kroki_symulacji": "z pliku wyniku", "godziny_gpu": 0}},
+  {"nazwa": "KLAS", "rola": "klasyka", "opis": "klasyczne serwowanie wizyjne co klatkę: detektor (środek jasności powyżej progu), stała głębokość, położenie obiektu w układzie bazy z kinematyki w chwili klatki, prędkość z dopasowania prostej do 4 ostatnich klatek, przewidywanie na chwilę przyłożenia (+ d + 2 kroki), kinematyka odwrotna (C1 analitycznie, C2 tłumione najmniejsze kwadraty), cel i prędkość dla tego samego wykonawcy PD", "koszt_z_gory": {"proby": 0, "kroki_symulacji": 0, "godziny_gpu": 0}},
+  {"nazwa": "KLAS_PLAN", "rola": "klasyka", "opis": "opisowo: ta sama klasyka tylko co 1 s — dopasowanie sinusoidy do 8 klatek w układzie bazy, 8 punktów planu przez kinematykę odwrotną", "koszt_z_gory": {"proby": 0, "kroki_symulacji": 0, "godziny_gpu": 0}},
+  {"nazwa": "PRZECIETY", "rola": "przeciety_kanal", "opis": "DWIE w teście z wejściem szybkiej drogi zamrożonym na klatce z chwili planowania", "koszt_z_gory": {"proby": 0, "kroki_symulacji": 0, "godziny_gpu": 0}},
+  {"nazwa": "ATRAPY", "rola": "atrapy", "opis": "DWIE w teście z położeniami celu w obrazie z innego epizodu (ten sam plan)", "koszt_z_gory": {"proby": 0, "kroki_symulacji": 0, "godziny_gpu": 0}},
+  {"nazwa": "CEL_NIERUCHOMY", "rola": "kontrola_negatywna", "opis": "obiekt nieruchomy: przewaga DWIE nad PLAN powinna zmaleć (stosunek ≥ 0,9)", "koszt_z_gory": {"proby": 0, "kroki_symulacji": 0, "godziny_gpu": 0}}
+ ],
+ "miara": {
+  "kryterium": "GŁÓWNA bez progu: J w zakresie (d 4–6, tarcia C1) na obiekcie ruchomym 0,5 Hz, zerowy strzał; pary po ziarnie, sign_flip_p jednostronne. Próby po zmianie (zmiany kierunku, d = 5): J ≤ 1,10 × J(KLAS po zmianie), sustain 3, budżet 10; dostrajanie uczonych po próbach 1, 2, 3, 4, 6, 8 (200 kroków) na ruchu ze zmianami kierunku (C1 symulator, C2 model świata), KLAS bez dostrajania; J po 1 próbie i pole pod krzywą obok (opisowo — werdykt z J)",
+  "sustain": 3,
+  "budzet_po_zmianie": 10
+ },
+ "siatka": {"pelna": "M = 100; C1 i C2; 12 ziaren; rodziny DWIE, PLAN, JEDEN, PLAN_PKT, SZYBKA_SAMA, KLAS, KLAS_PLAN", "rdzen": "M = 100; C1 i C2; 12 ziaren; DWIE, PLAN, JEDEN, KLAS"},
+ "ziarna": {"pilot": 2, "glowne": 12, "pary": "po ziarnie (te same ziarna dla wszystkich rodzin)"},
+ "werdykt": {
+  "potwierdzone": "na obu ciałach: J(DWIE) ≤ 0,80 × J(PLAN) (p < 0,01) i J(DWIE) ≤ 0,80 × J(JEDEN) (p < 0,01)",
+  "odrzucone": "na obu ciałach J(DWIE) ≥ 0,95 × J(PLAN) (szybka droga nie pomaga) albo na obu ciałach J(JEDEN) ≤ J(DWIE) (ten sam budżet w jednym modelu równie dobry)",
+  "inaczej": "NIEROZSTRZYGNIĘTE",
+  "opisowo": "DWIE wobec KLAS i KLAS_PLAN; PLAN_PKT wobec PLAN (reprezentacja); SZYBKA_SAMA; kanał przecięty i atrapy; obiekt nieruchomy; nachylenie J względem d; kamera obrócona o 15°; próby po zmianie"
+ },
+ "przewidywania": [
+  {"tekst": "D1: J(DWIE) ≤ 0,80 × J(PLAN) na obu ciałach", "p": 0.7},
+  {"tekst": "D2: J(DWIE) ≤ 0,80 × J(JEDEN) na obu ciałach", "p": 0.6},
+  {"tekst": "D3: KLAS (serwowanie wizyjne co klatkę) nie gorszy od DWIE na obu ciałach", "p": 0.55},
+  {"tekst": "D4: PLAN_PKT w granicach 10% od PLAN (o wyniku decyduje świeżość, nie reprezentacja)", "p": 0.5},
+  {"tekst": "D5: PRZECIETY w granicach 10% od PLAN, ATRAPY gorsze od PLAN", "p": 0.7},
+  {"tekst": "D6: na obiekcie nieruchomym J(DWIE) / J(PLAN) ≥ 0,9", "p": 0.55},
+  {"tekst": "D7: po zmianie (zmiany kierunku) DWIE w J po 1 próbie lepszy od PLAN o ≥ 20%", "p": 0.6},
+  {"tekst": "D8: werdykt POTWIERDZONE", "p": 0.5}
+ ],
+ "rdzen_jesli_za_dlugo": "DWIE, PLAN, JEDEN, KLAS; oba ciała; 12 ziaren; bez PLAN_PKT, SZYBKA_SAMA i prób po zmianie",
+ "ograniczenia_z_gory": "obraz syntetyczny (jeden jasny punkt na ciemnym tle, szum pikseli), bez głębi (D415 nie mierzy z 9 cm), bez przesłaniania; obiekt = punkt; kamera idealnie skalibrowana poza zmianą; C2 uczony przez model świata; wykonawca stały (PD); jeden rytm planisty (M = 100)",
+ "zmiany_przed_pilotem": {
+  "strojenie": "lr: siatka {3e-4, 1e-3, 3e-3}, rozszerzana przy krawędzi (do 3e-2), ziarna 90, 91, 600 kroków, osobno dla rodziny × ciała (DWIE: etap szybki przy zamrożonym PLAN z tego samego ziarna); długość: 4800 kroków z oceną po 2400 i 4800 na pilocie, ta sama reguła dla wszystkich (> 3% poprawy → 4800) — jak w E5b i E5c"
+ }
+}
