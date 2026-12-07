@@ -1,0 +1,33 @@
+lr1e-2_C1_UCZ_K4_M100_s91 0.16476 159.5
+lr1e-2_C1_JEDEN_K1_M100_s91 0.43496 183.7
+lr1e-2_C1_JEDEN_K1_M100_s90 0.4294 183.7
+lr1e-2_C1_JEDEN_K8_M100_s90 0.29764 187.8
+lr1e-2_C1_UCZ_K4_M100_s90 0.15891 200.0
+lr1e-2_C1_UCZ_K2_M100_s90 0.15703 200.8
+lr1e-2_C1_UCZ_K2_M100_s91 0.17245 202.0
+lr1e-2_C1_UCZ_K8_M100_s91 0.15932 202.1
+lr1e-2_C1_UCZ_K8_M100_s90 0.1598 203.5
+lr1e-2_C1_JEDEN_K8_M100_s91 0.274 158.8
+lr1e-2_C2_JEDEN_K2_M100_s90 0.55139 158.2
+lr1e-2_C2_JEDEN_K8_M100_s91 0.35767 155.8
+lr1e-2_C2_JEDEN_K2_M100_s91 0.53099 160.0
+lr1e-2_C2_JEDEN_K8_M100_s90 0.3717 162.2
+lr1e-2_C2_UCZ_K8_M100_s91 0.12661 193.6
+lr1e-2_C2_UCZ_K8_M100_s90 0.12344 199.2
+C1 UCZ_K1    {'steps': 2400, 'lr': 0.001, 'lr_uwaga': 'krawędź, przewaga 0.4% < 3% → sąsiad'}
+C1 UCZ_K2    {'steps': 2400, 'lr': 0.01, 'lr_uwaga': 'rozszerz siatkę'}
+C1 UCZ_K4    {'steps': 2400, 'lr': 0.01, 'lr_uwaga': 'rozszerz siatkę'}
+C1 UCZ_K8    {'steps': 2400, 'lr': 0.01, 'lr_uwaga': 'rozszerz siatkę'}
+C1 JEDEN_K1  {'steps': 2400, 'lr': 0.003}
+C1 JEDEN_K2  {'steps': 2400, 'lr': 0.001}
+C1 JEDEN_K4  {'steps': 2400, 'lr': 0.001, 'lr_uwaga': 'krawędź, przewaga 2.3% < 3% → sąsiad'}
+C1 JEDEN_K8  {'steps': 2400, 'lr': 0.01, 'lr_uwaga': 'rozszerz siatkę'}
+C2 UCZ_K1    {'steps': 2400, 'lr': 0.001}
+C2 UCZ_K2    {'steps': 2400, 'lr': 0.001, 'lr_uwaga': 'krawędź, przewaga 2.2% < 3% → sąsiad'}
+C2 UCZ_K4    {'steps': 2400, 'lr': 0.001, 'lr_uwaga': 'krawędź, przewaga 2.1% < 3% → sąsiad'}
+C2 UCZ_K8    {'steps': 2400, 'lr': 0.01, 'lr_uwaga': 'rozszerz siatkę'}
+C2 JEDEN_K1  {'steps': 2400, 'lr': 0.001}
+C2 JEDEN_K2  {'steps': 2400, 'lr': 0.003, 'lr_uwaga': 'krawędź, przewaga 2.6% < 3% → sąsiad'}
+C2 JEDEN_K4  {'steps': 2400, 'lr': 0.001}
+C2 JEDEN_K8  {'steps': 2400, 'lr': 0.003}
+koniec 07:12:52

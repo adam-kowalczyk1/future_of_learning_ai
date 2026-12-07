@@ -1,0 +1,20 @@
+{
+ "learner": "UCZ",
+ "body": "C1",
+ "K": 2,
+ "M": 100,
+ "seed": 91,
+ "lr": 0.01,
+ "steps": 600,
+ "params": 5892,
+ "J_walidacja_po_krokach": {},
+ "koszt_z_gory": {
+  "kroki_treningu": 600,
+  "partia": 256,
+  "horyzont": 110,
+  "kroki_symulacji": 16896000,
+  "epizody_eksploracji_prawdziwe": 0
+ },
+ "J_walidacja": 0.17245,
+ "czas_s": 202.0
+}

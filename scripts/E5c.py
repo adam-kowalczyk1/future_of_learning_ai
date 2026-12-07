@@ -249,9 +249,39 @@ def train_c(L, body, plants, steps, lr, gen, M, ex, B=256, ckpt=None, evals=(), 
     return L
 
 
+def gravity_c(body):
+    """C1: grawitacja z modelu (różniczkowalna). C2: mała sieć dopasowana do grawitacji z modelu MuJoCo (gravity_ff liczy po
+    jednym mj_forward na próbkę i nie przepuszcza gradientu) — ta sama dla wszystkich rodzin i dla klasyki."""
+    if body.name == "C1":
+        return body.gravity()
+    f = OUT / "grawitacja_C2.pt"
+    net = mlp(12, 64, 6)
+    if f.exists():
+        net.load_state_dict(torch.load(f))
+    else:
+        g = torch.Generator().manual_seed(123)
+        q = body.lo + (body.hi - body.lo) * torch.rand(30000, 6, generator=g)
+        y = body.sim.gravity_ff(q)
+        feats = lambda q: torch.cat([torch.sin(q), torch.cos(q)], 1)
+        opt = torch.optim.Adam(net.parameters(), 3e-3)
+        for i in range(6000):
+            j = torch.randint(0, 30000, (1024,), generator=g)
+            loss = F.mse_loss(net(feats(q[j])), y[j])
+            opt.zero_grad()
+            loss.backward()
+            opt.step()
+            if i == 4000:
+                opt.param_groups[0]["lr"] = 1e-3
+        OUT.mkdir(parents=True, exist_ok=True)
+        torch.save(net.state_dict(), f)
+    for p in net.parameters():
+        p.requires_grad_(False)
+    return lambda q: net(torch.cat([torch.sin(q), torch.cos(q)], 1))
+
+
 def executor(body, M):
     k = json.load(open(OUT / f"ref_{body.name}_M{M}.json"))
-    return k["kp"], k["kd"], body.gravity(), body.umax
+    return k["kp"], k["kd"], gravity_c(body), body.umax
 
 
 def eval_set(L, body, M, ex, extra=False):
@@ -315,7 +345,7 @@ def main():
         if a.body == "C2":  # model świata ziarna 0 E5b (ten sam proces co w E5b)
             body = E5b.body_of("C2", 0)
         like = body.world(5, 1.0) if a.body == "C1" else E5b.WMPlant(body.wm, 5)
-        grav, L = body.gravity(), KlasSin(8)
+        grav, L = gravity_c(body), KlasSin(8)
         tt = [tasks_c(body, 10, 555), tasks_c(body, 10, 556, moving=False)]
         cost = lambda kp, kd: sum(J_of(L, body, like, t, M, (kp, kd, grav, body.umax)).mean().item() for t in tt) / len(tt)
         (kp, kd), J, edge = E5b.tune(cost, body.kp_grid, body.kd_grid)

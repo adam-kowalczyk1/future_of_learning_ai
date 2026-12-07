@@ -1,0 +1,52 @@
+{
+ "learner": "UCZ",
+ "body": "C1",
+ "K": 4,
+ "M": 100,
+ "seed": 100,
+ "lr": 0.03,
+ "steps": 4800,
+ "params": 6152,
+ "J_walidacja_po_krokach": {
+  "2400": 0.11778,
+  "4800": 0.11482
+ },
+ "koszt_z_gory": {
+  "kroki_treningu": 4800,
+  "partia": 256,
+  "horyzont": 110,
+  "kroki_symulacji": 135168000,
+  "epizody_eksploracji_prawdziwe": 0
+ },
+ "J_walidacja": 0.11482,
+ "oceny": {
+  "d4_b0.45_moving": 0.12739,
+  "d4_b0.45_moving_atrapy": 0.12741,
+  "d4_b0.45_static": 0.06786,
+  "d4_b1.0_moving": 0.13436,
+  "d4_b1.0_moving_atrapy": 0.13429,
+  "d4_b1.0_static": 0.07742,
+  "d4_b1.8_moving": 0.15105,
+  "d4_b1.8_moving_atrapy": 0.15103,
+  "d4_b1.8_static": 0.09953,
+  "d5_b0.45_moving": 0.12867,
+  "d5_b0.45_moving_atrapy": 0.12857,
+  "d5_b0.45_static": 0.07208,
+  "d5_b1.0_moving": 0.13564,
+  "d5_b1.0_moving_atrapy": 0.13538,
+  "d5_b1.0_static": 0.08135,
+  "d5_b1.8_moving": 0.15254,
+  "d5_b1.8_moving_atrapy": 0.15234,
+  "d5_b1.8_static": 0.10342,
+  "d6_b0.45_moving": 0.13086,
+  "d6_b0.45_moving_atrapy": 0.1304,
+  "d6_b0.45_static": 0.0761,
+  "d6_b1.0_moving": 0.13783,
+  "d6_b1.0_moving_atrapy": 0.13736,
+  "d6_b1.0_static": 0.08533,
+  "d6_b1.8_moving": 0.15491,
+  "d6_b1.8_moving_atrapy": 0.15451,
+  "d6_b1.8_static": 0.10733
+ },
+ "czas_s": 1517.9
+}

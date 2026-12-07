@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 D = Path(__file__).resolve().parents[1] / "logs" / "E5c"
-LRS, M = ("1e-4", "3e-4", "1e-3", "3e-3", "1e-2"), 100
+LRS, M = ("1e-4", "3e-4", "1e-3", "3e-3", "1e-2", "3e-2"), 100
 
 
 def main(stage):

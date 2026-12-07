@@ -1,180 +1,187 @@
 {
-  "id": "E5c",
-  "teza": [
-    "wynik E5b: przy planie co 1 s uczone pary biją klasykę o 12–33% — część zysku to przewidywanie ruchu celu",
-    "E5/96c: granica rytmu planisty między 100 a 250 ms przy planie z jednego punktu i liniowej ekstrapolacji",
-    "T26 (dwa systemy w robocie)"
+ "id": "E5c",
+ "teza": [
+  "wynik E5b: przy planie co 1 s uczone pary biją klasykę o 12–33% — część zysku to przewidywanie ruchu celu",
+  "E5/96c: granica rytmu planisty między 100 a 250 ms przy planie z jednego punktu i liniowej ekstrapolacji",
+  "T26 (dwa systemy w robocie)"
+ ],
+ "pytanie": "Ile punktów musi mieć plan rzadkiego planisty (co 1 s), żeby szybka pętla przy napędzie śledziła ruchomy cel, gdy planista zna cel tylko z krótkiego „klipu” przeszłych położeń — i czy plan śledzony pętlą przy napędzie jest lepszy od kawałka akcji (momentów) wykonywanego bez pętli, przy tej samej wielkości sieci i liczbie wywołań?",
+ "para_modeli": true,
+ "bramka_nowosci": {
+  "werdykt": "CZĘŚCIOWO ZNANE: długość wykonywanego kawałka akcji a częstość planowania (PACE NeurIPS 2026, ChunkTrust arXiv 2609.39754, AnyH 2612.04360 — sukces zależy niemonotonicznie od horyzontu), plany jako krzywe (SplineWAM 2609.39873, B-spline Policy 2607.09648); porównania liczby punktów planu przy rzadkim planiście z pętlą przy napędzie, równą informacją (cel tylko z klipu), klasycznym predyktorem i jednym modelem wykonującym kawałek momentów bez pętli NIE ZNALAZŁEM (1 zapytanie Lacuna 2026-12-07; streszczenia — [REPORTED])",
+  "najblizsze": [
+   "PACE (NeurIPS 2026)",
+   "ChunkTrust arXiv 2609.39754",
+   "SplineWAM arXiv 2609.39873",
+   "B-spline Policy arXiv 2607.09648",
+   "Leap-VLA arXiv 2611.01011",
+   "E5b (Iteracja 97)"
   ],
-  "pytanie": "Ile punktów musi mieć plan rzadkiego planisty (co 1 s), żeby szybka pętla przy napędzie śledziła ruchomy cel, gdy planista zna cel tylko z krótkiego „klipu” przeszłych położeń — i czy plan śledzony pętlą przy napędzie jest lepszy od kawałka akcji (momentów) wykonywanego bez pętli, przy tej samej wielkości sieci i liczbie wywołań?",
-  "para_modeli": true,
-  "bramka_nowosci": {
-    "werdykt": "CZĘŚCIOWO ZNANE: długość wykonywanego kawałka akcji a częstość planowania (PACE NeurIPS 2026, ChunkTrust arXiv 2609.39754, AnyH 2612.04360 — sukces zależy niemonotonicznie od horyzontu), plany jako krzywe (SplineWAM 2609.39873, B-spline Policy 2607.09648); porównania liczby punktów planu przy rzadkim planiście z pętlą przy napędzie, równą informacją (cel tylko z klipu), klasycznym predyktorem i jednym modelem wykonującym kawałek momentów bez pętli NIE ZNALAZŁEM (1 zapytanie Lacuna 2026-12-07; streszczenia — [REPORTED])",
-    "najblizsze": [
-      "PACE (NeurIPS 2026)",
-      "ChunkTrust arXiv 2609.39754",
-      "SplineWAM arXiv 2609.39873",
-      "B-spline Policy arXiv 2607.09648",
-      "Leap-VLA arXiv 2611.01011",
-      "E5b (Iteracja 97)"
-    ],
-    "zapytania": [
-      "Lacuna: action chunk length vs replanning frequency, real-time chunking, waypoints interpolation low-level controller"
-    ]
+  "zapytania": [
+   "Lacuna: action chunk length vs replanning frequency, real-time chunking, waypoints interpolation low-level controller"
+  ]
+ },
+ "ciala": [
+  "C1: ramię 2-członowe (src/sim/arm.py), trening przez prawdziwy symulator, fizyka losowana jak w E2",
+  "C2: So100Torque (MuJoCo, 6 stawów), trening przez model świata z 60 prawdziwych epizodów (jak E5b), ocena w MuJoCo"
+ ],
+ "zadanie_przed": "śledzenie celu ruchomego w przestrzeni stawów (sinus na staw, 0,2–1 Hz w treningu; ocena 0,5 Hz), opóźnienie wiadomości 5 kroków; planista co M = 100 kroków (1 s)",
+ "zadanie_po": "zmiana: cel szybszy (1,5 Hz, poza zakresem treningu); próby po zmianie; zerowy strzał na siatce opóźnień 4–6",
+ "rowna_informacja": "w chwili planowania planista (i jeden model) dostaje stan ramienia i „klip” 8 przeszłych położeń celu co 100 ms (t_k, t_k − 10, …, t_k − 70); nic więcej o celu do następnego planowania",
+ "plan": "K punktów: przewidywane położenia celu w chwilach t_k + d + j·M/(K − 1), j = 0…K − 1 (K = 1: jeden punkt w t_k + d); wykonawca przy napędzie interpoluje liniowo (K = 1: stały punkt) i liczy PD + grawitacja na interpolowanym celu i jego prędkości — ten sam stały, klasyczny wykonawca dla wszystkich planistów",
+ "zmiany": [
+  {
+   "nazwa": "cel szybszy: 0,5 → 1,5 Hz",
+   "przewidziana": false
   },
-  "ciala": [
-    "C1: ramię 2-członowe (src/sim/arm.py), trening przez prawdziwy symulator, fizyka losowana jak w E2",
-    "C2: So100Torque (MuJoCo, 6 stawów), trening przez model świata z 60 prawdziwych epizodów (jak E5b), ocena w MuJoCo"
-  ],
-  "zadanie_przed": "śledzenie celu ruchomego w przestrzeni stawów (sinus na staw, 0,2–1 Hz w treningu; ocena 0,5 Hz), opóźnienie wiadomości 5 kroków; planista co M = 100 kroków (1 s)",
-  "zadanie_po": "zmiana: cel szybszy (1,5 Hz, poza zakresem treningu); próby po zmianie; zerowy strzał na siatce opóźnień 4–6",
-  "rowna_informacja": "w chwili planowania planista (i jeden model) dostaje stan ramienia i „klip” 8 przeszłych położeń celu co 100 ms (t_k, t_k − 10, …, t_k − 70); nic więcej o celu do następnego planowania",
-  "plan": "K punktów: przewidywane położenia celu w chwilach t_k + d + j·M/(K − 1), j = 0…K − 1 (K = 1: jeden punkt w t_k + d); wykonawca przy napędzie interpoluje liniowo (K = 1: stały punkt) i liczy PD + grawitacja na interpolowanym celu i jego prędkości — ten sam stały, klasyczny wykonawca dla wszystkich planistów",
-  "zmiany": [
-    {
-      "nazwa": "cel szybszy: 0,5 → 1,5 Hz",
-      "przewidziana": false
-    },
-    {
-      "nazwa": "siatka opóźnień 4–6 (zerowy strzał)",
-      "przewidziana": false
-    }
-  ],
-  "uczniowie": [
-    {
-      "nazwa": "UCZ_K",
-      "rola": "badany",
-      "opis": "uczony planista (MLP 2 × 64; wejście: stan + klip) wysyła K punktów (przesunięcia względem ostatniego widzianego położenia celu), uczony zadaniem przez stałego wykonawcę PD i symulator; K ∈ {1, 2, 4, 8}",
-      "koszt_z_gory": {
-        "proby": 0,
-        "kroki_symulacji": 36864000,
-        "godziny_gpu": 0
-      }
-    },
-    {
-      "nazwa": "KLAS_K",
-      "rola": "klasyka",
-      "opis": "planista klasyczny znający rodzaj ruchu celu: dopasowanie sinusoidy c + a·sin(ωτ) + b·cos(ωτ) do klipu (każdy staw osobno, ω z siatki 0–2 Hz co 0,01 Hz, najmniejsze kwadraty), K punktów z dopasowania; ten sam wykonawca PD; bez uczenia (zmiana przed pilotem: predyktor o stałym przyspieszeniu rozjeżdża się na horyzoncie 1 s — przy K ≥ 2 błąd ok. 1,0 — zostaje jako KLAS_KW, opisowo)",
-      "koszt_z_gory": {
-        "proby": 0,
-        "kroki_symulacji": 0,
-        "godziny_gpu": 0
-      }
-    },
-    {
-      "nazwa": "JEDEN_K",
-      "rola": "jeden_model_tej_samej_wielkosci",
-      "opis": "jedna sieć tej samej wielkości co planista, w komputerze, wywoływana co M kroków z tym samym wejściem, wysyła K momentów na okno (trzymanych po M/K kroków) — kawałek akcji bez pętli przy napędzie; K ∈ {1, 2, 4, 8}",
-      "koszt_z_gory": {
-        "proby": 0,
-        "kroki_symulacji": 36864000,
-        "godziny_gpu": 0
-      }
-    },
-    {
-      "nazwa": "BEZ_PLANU",
-      "rola": "bez_mechanizmu",
-      "opis": "wykonawca PD na ostatnim widzianym położeniu celu (plan = klip[0], bez przewidywania)",
-      "koszt_z_gory": {
-        "proby": 0,
-        "kroki_symulacji": 0,
-        "godziny_gpu": 0
-      }
-    },
-    {
-      "nazwa": "PRZECIETY",
-      "rola": "przeciety_kanal",
-      "opis": "UCZ_K w teście z planem zastąpionym klipem[0] (wymazane przewidywanie)",
-      "koszt_z_gory": {
-        "proby": 0,
-        "kroki_symulacji": 0,
-        "godziny_gpu": 0
-      }
-    },
-    {
-      "nazwa": "ATRAPY",
-      "rola": "atrapy",
-      "opis": "UCZ_K w teście z planem z innego epizodu o tym samym celu (start z sąsiedniego zadania)",
-      "koszt_z_gory": {
-        "proby": 0,
-        "kroki_symulacji": 0,
-        "godziny_gpu": 0
-      }
-    },
-    {
-      "nazwa": "CEL_NIERUCHOMY",
-      "rola": "kontrola_negatywna",
-      "opis": "cel nieruchomy: przewidywanie ruchu i liczba punktów nie powinny mieć znaczenia (rozrzut K ≤ 5%)",
-      "koszt_z_gory": {
-        "proby": 0,
-        "kroki_symulacji": 0,
-        "godziny_gpu": 0
-      }
-    },
-    {
-      "nazwa": "KLAS_KW_K",
-      "rola": "klasyka",
-      "opis": "opisowo: dopasowanie kwadratowe (stałe przyspieszenie) do klipu — ogólny predyktor bez wiedzy o rodzaju ruchu",
-      "koszt_z_gory": {
-        "proby": 0,
-        "kroki_symulacji": 0,
-        "godziny_gpu": 0
-      }
-    }
-  ],
-  "miara": {
-    "kryterium": "GŁÓWNA bez progu: J w zakresie (d 4–6) na celu ruchomym 0,5 Hz, zerowy strzał, M = 100; próby po zmianie (cel 1,5 Hz): J ≤ 1,10 × J(KLAS_8 w świecie po zmianie), sustain 3, budżet 10; dostrajanie po próbach 1, 2, 3, 4, 6, 8 (200 kroków) na celach o częstotliwości z prób (1,5 Hz ± 0,3) — KLAS bez dostrajania; obok J po 1 próbie i pole pod krzywą",
-    "sustain": 3,
-    "budzet_po_zmianie": 10
-  },
-  "siatka": {
-    "pelna": "M ∈ {25, 100}; K ∈ {1, 2, 4, 8}; C1 i C2; 12 ziaren",
-    "rdzen": "M = 100; K ∈ {1, 2, 4, 8}; C1 i C2; 12 ziaren"
-  },
-  "ziarna": {
-    "pilot": 2,
-    "glowne": 12,
-    "pary": "po ziarnie (te same ziarna dla wszystkich K i rodzin)"
-  },
-  "werdykt": {
-    "potwierdzone": "na obu ciałach: J(UCZ_8) ≤ 0,80 × J(UCZ_1) (p < 0,01) i J(UCZ_8) ≤ 0,80 × J(JEDEN_8) (p < 0,01)",
-    "odrzucone": "na obu ciałach J(UCZ_8) ≥ 0,95 × J(UCZ_1) (bogatszy plan nie pomaga) albo na obu ciałach J(JEDEN_8) ≤ J(UCZ_8) (kawałek momentów bez pętli równie dobry)",
-    "inaczej": "NIEROZSTRZYGNIĘTE",
-    "opisowo": "K* = najmniejsze K, przy którym J ≤ 1,05 × J(K = 8), osobno dla UCZ, KLAS, JEDEN; UCZ_K wobec KLAS_K przy każdym K; kanał przecięty i atrapy; próby po zmianie"
-  },
-  "przewidywania": [
-    {
-      "tekst": "D1: J(UCZ_8) ≤ 0,80 × J(UCZ_1) na obu ciałach",
-      "p": 0.75
-    },
-    {
-      "tekst": "D2: J(UCZ_8) ≤ 0,80 × J(JEDEN_8) na obu ciałach",
-      "p": 0.7
-    },
-    {
-      "tekst": "D3: K* dla UCZ ≤ 4",
-      "p": 0.6
-    },
-    {
-      "tekst": "D4: UCZ_8 lepszy od KLAS_8 (predyktor o stałym przyspieszeniu słaby na horyzoncie 1 s)",
-      "p": 0.6
-    },
-    {
-      "tekst": "D5: po zmianie na cel 1,5 Hz UCZ_8 potrzebuje mniej prób niż JEDEN_8",
-      "p": 0.55
-    },
-    {
-      "tekst": "D6: werdykt POTWIERDZONE",
-      "p": 0.55
-    }
-  ],
-  "rdzen_jesli_za_dlugo": "M = 100, K ∈ {1, 2, 4, 8}, oba ciała, 12 ziaren; bez M = 25",
-  "ograniczenia_z_gory": "cel to sinus bez szumu, klip bez szumu (kamera idealna); wykonawca stały (PD), więc pytanie dotyczy tylko planu; C2 uczony przez model świata; JEDEN wykonuje momenty bez pętli — tak jak kawałki akcji VLA bez szybkiego serwa",
-  "odleglosc_zadan": {
-    "definicja": "częstotliwość celu względem zakresu treningowego 0,2–1 Hz (1,5 Hz = poza zakresem); M = przerwa planisty; K = liczba punktów planu",
-    "przez_liczbe_prob": false
-  },
-  "zmiany_przed_pilotem": {
-    "klasyka": "diagnostyka C1, M = 100, wzmocnienia 48 / 1,6: predyktor kwadratowy K = 1 / 2 / 4 / 8 → J 0,45 / 1,06 / 1,02 / 1,02 (rozjeżdża się); dopasowanie sinusoidy → 0,437 / 0,228 / 0,091 / 0,076, przewidywanie z błędem 2·10⁻⁶ → KLAS = sinusoida, KLAS_KW = kwadratowe (opisowo)",
-    "strojenie": "lr: siatka {3e-4, 1e-3, 3e-3}, ziarna 90, 91, 600 kroków, osobno dla rodziny × K × ciała; długość: 4800 kroków z oceną po 2400 i 4800 na pilocie, ta sama reguła dla wszystkich (> 3% poprawy → 4800) — jak w E5b"
+  {
+   "nazwa": "siatka opóźnień 4–6 (zerowy strzał)",
+   "przewidziana": false
   }
+ ],
+ "uczniowie": [
+  {
+   "nazwa": "UCZ_K",
+   "rola": "badany",
+   "opis": "uczony planista (MLP 2 × 64; wejście: stan + klip) wysyła K punktów (przesunięcia względem ostatniego widzianego położenia celu), uczony zadaniem przez stałego wykonawcę PD i symulator; K ∈ {1, 2, 4, 8}",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 36864000,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "KLAS_K",
+   "rola": "klasyka",
+   "opis": "planista klasyczny znający rodzaj ruchu celu: dopasowanie sinusoidy c + a·sin(ωτ) + b·cos(ωτ) do klipu (każdy staw osobno, ω z siatki 0–2 Hz co 0,01 Hz, najmniejsze kwadraty), K punktów z dopasowania; ten sam wykonawca PD; bez uczenia (zmiana przed pilotem: predyktor o stałym przyspieszeniu rozjeżdża się na horyzoncie 1 s — przy K ≥ 2 błąd ok. 1,0 — zostaje jako KLAS_KW, opisowo)",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "JEDEN_K",
+   "rola": "jeden_model_tej_samej_wielkosci",
+   "opis": "jedna sieć tej samej wielkości co planista, w komputerze, wywoływana co M kroków z tym samym wejściem, wysyła K momentów na okno (trzymanych po M/K kroków) — kawałek akcji bez pętli przy napędzie; K ∈ {1, 2, 4, 8}",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 36864000,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "BEZ_PLANU",
+   "rola": "bez_mechanizmu",
+   "opis": "wykonawca PD na ostatnim widzianym położeniu celu (plan = klip[0], bez przewidywania)",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "PRZECIETY",
+   "rola": "przeciety_kanal",
+   "opis": "UCZ_K w teście z planem zastąpionym klipem[0] (wymazane przewidywanie)",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "ATRAPY",
+   "rola": "atrapy",
+   "opis": "UCZ_K w teście z planem z innego epizodu o tym samym celu (start z sąsiedniego zadania)",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "CEL_NIERUCHOMY",
+   "rola": "kontrola_negatywna",
+   "opis": "cel nieruchomy: przewidywanie ruchu i liczba punktów nie powinny mieć znaczenia (rozrzut K ≤ 5%)",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "KLAS_KW_K",
+   "rola": "klasyka",
+   "opis": "opisowo: dopasowanie kwadratowe (stałe przyspieszenie) do klipu — ogólny predyktor bez wiedzy o rodzaju ruchu",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  }
+ ],
+ "miara": {
+  "kryterium": "GŁÓWNA bez progu: J w zakresie (d 4–6) na celu ruchomym 0,5 Hz, zerowy strzał, M = 100; próby po zmianie (cel 1,5 Hz): J ≤ 1,10 × J(KLAS_8 w świecie po zmianie), sustain 3, budżet 10; dostrajanie po próbach 1, 2, 3, 4, 6, 8 (200 kroków) na celach o częstotliwości z prób (1,5 Hz ± 0,3) — KLAS bez dostrajania; obok J po 1 próbie i pole pod krzywą",
+  "sustain": 3,
+  "budzet_po_zmianie": 10
+ },
+ "siatka": {
+  "pelna": "M ∈ {25, 100}; K ∈ {1, 2, 4, 8}; C1 i C2; 12 ziaren",
+  "rdzen": "M = 100; K ∈ {1, 2, 4, 8}; C1 i C2; 12 ziaren"
+ },
+ "ziarna": {
+  "pilot": 2,
+  "glowne": 12,
+  "pary": "po ziarnie (te same ziarna dla wszystkich K i rodzin)"
+ },
+ "werdykt": {
+  "potwierdzone": "na obu ciałach: J(UCZ_8) ≤ 0,80 × J(UCZ_1) (p < 0,01) i J(UCZ_8) ≤ 0,80 × J(JEDEN_8) (p < 0,01)",
+  "odrzucone": "na obu ciałach J(UCZ_8) ≥ 0,95 × J(UCZ_1) (bogatszy plan nie pomaga) albo na obu ciałach J(JEDEN_8) ≤ J(UCZ_8) (kawałek momentów bez pętli równie dobry)",
+  "inaczej": "NIEROZSTRZYGNIĘTE",
+  "opisowo": "K* = najmniejsze K, przy którym J ≤ 1,05 × J(K = 8), osobno dla UCZ, KLAS, JEDEN; UCZ_K wobec KLAS_K przy każdym K; kanał przecięty i atrapy; próby po zmianie"
+ },
+ "przewidywania": [
+  {
+   "tekst": "D1: J(UCZ_8) ≤ 0,80 × J(UCZ_1) na obu ciałach",
+   "p": 0.75
+  },
+  {
+   "tekst": "D2: J(UCZ_8) ≤ 0,80 × J(JEDEN_8) na obu ciałach",
+   "p": 0.7
+  },
+  {
+   "tekst": "D3: K* dla UCZ ≤ 4",
+   "p": 0.6
+  },
+  {
+   "tekst": "D4: UCZ_8 lepszy od KLAS_8 (predyktor o stałym przyspieszeniu słaby na horyzoncie 1 s)",
+   "p": 0.6
+  },
+  {
+   "tekst": "D5: po zmianie na cel 1,5 Hz UCZ_8 potrzebuje mniej prób niż JEDEN_8",
+   "p": 0.55
+  },
+  {
+   "tekst": "D6: werdykt POTWIERDZONE",
+   "p": 0.55
+  }
+ ],
+ "rdzen_jesli_za_dlugo": "M = 100, K ∈ {1, 2, 4, 8}, oba ciała, 12 ziaren; bez M = 25",
+ "ograniczenia_z_gory": "cel to sinus bez szumu, klip bez szumu (kamera idealna); wykonawca stały (PD), więc pytanie dotyczy tylko planu; C2 uczony przez model świata; JEDEN wykonuje momenty bez pętli — tak jak kawałki akcji VLA bez szybkiego serwa",
+ "odleglosc_zadan": {
+  "definicja": "częstotliwość celu względem zakresu treningowego 0,2–1 Hz (1,5 Hz = poza zakresem); M = przerwa planisty; K = liczba punktów planu",
+  "przez_liczbe_prob": false
+ },
+ "zmiany_przed_pilotem": {
+  "klasyka": "diagnostyka C1, M = 100, wzmocnienia 48 / 1,6: predyktor kwadratowy K = 1 / 2 / 4 / 8 → J 0,45 / 1,06 / 1,02 / 1,02 (rozjeżdża się); dopasowanie sinusoidy → 0,437 / 0,228 / 0,091 / 0,076, przewidywanie z błędem 2·10⁻⁶ → KLAS = sinusoida, KLAS_KW = kwadratowe (opisowo)",
+  "strojenie": "lr: siatka {3e-4, 1e-3, 3e-3}, ziarna 90, 91, 600 kroków, osobno dla rodziny × K × ciała; długość: 4800 kroków z oceną po 2400 i 4800 na pilocie, ta sama reguła dla wszystkich (> 3% poprawy → 4800) — jak w E5b"
+ },
+ "zmiany_po_pilocie": {
+  "lr": "siatka rozszerzana przy krawędzi dwa razy (1e-2, potem 3e-2); C1 UCZ_K2/K4/K8 nadal na krawędzi przy 3e-2 — zostaje 3e-2 jako górna granica (lekcja z E3: lr z 600 kroków może się rozjechać w długim treningu); w pilocie 4800 kroków nie gorsze od 2400 (−3,7%, −4,1%, +1,2%)",
+  "dlugosc": "reguła jak w E5b (> 3% poprawy mediany walidacji między 2400 a 4800 → 4800), wynik w logs/E5c/wybor.json",
+  "proby_po_zmianie": "w pilocie kryterium (1,10 × KLAS_8 po zmianie) osiągają tylko UCZ_8 i KLAS_8; pozostali cenzurowani w budżecie 10 — liczba prób opisowa, werdykt z J bez zmian",
+  "D4": "przewidywanie D4 napisane, gdy KLAS był predyktorem kwadratowym; KLAS zmieniony na sinusoidę przed pilotem — D4 oceniam bez zmiany treści (UCZ_8 lepszy od KLAS_8)",
+  "siatka": "rdzeń (M = 100), bieg w nocy 2026-12-07/08 na polecenie użytkownika; M = 25 nie biegnie"
+ }
 }
