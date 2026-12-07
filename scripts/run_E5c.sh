@@ -1,0 +1,37 @@
+#!/bin/bash
+# E5c (TYLKO symulacja). Każdy bieg osobnym procesem, pomijany, gdy jest plik wyniku w logs/E5c/; trening z punktami
+# kontrolnymi co 600 kroków. Uruchamiać przez launchd.
+#   bash scripts/run_E5c.sh lr     — wzmocnienia wykonawcy i próg (ref), strojenie lr: UCZ, JEDEN × K × ciało, ziarna 90, 91, 600 kroków
+#   bash scripts/run_E5c.sh pilot  — ziarna 100, 101: 4800 kroków z oceną po 2400 i 4800 (długość uczenia), próby po zmianie, analiza
+#   bash scripts/run_E5c.sh main   — ziarna 0–11, lr i kroki z logs/E5c/wybor.json, potem analiza
+cd "$(dirname "$0")/.." || exit 1
+P=${P:-9}
+PY=.venv/bin/python
+M=${M:-100}
+KS="1 2 4 8"
+pick() { $PY -c "import json; print(json.load(open('logs/E5c/wybor.json'))['$1']['$2_K$3']['$4'])"; }
+date -u +"start $1 %H:%M:%S"
+for b in C1 C2; do echo "ref $b"; done | xargs -P 2 -L 1 sh -c "$PY scripts/E5c.py \$0 --body \$1 --M $M"
+case $1 in
+  lr)
+    for b in C1 C2; do for L in UCZ JEDEN; do for K in $KS; do for lr in 3e-4 1e-3 3e-3 ${EXTRA_LR:-}; do for s in 90 91; do echo "$b $L $K $lr $s"; done; done; done; done; done |
+      xargs -P "$P" -L 1 sh -c "$PY scripts/E5c.py train --body \$0 --learner \$1 --K \$2 --M $M --seed \$4 --lr \$3 --steps 600 --no_eval --tag lr\$3"
+    ;;
+  pilot|main)
+    if [ "$1" = pilot ]; then SEEDS="100 101"; else SEEDS=$(seq 0 11); fi
+    { for s in $SEEDS; do for b in C1 C2; do for K in $KS; do
+        for L in KLAS KLAS_KW; do echo "$b $L $K $s 0 --steps 0"; done
+        for L in UCZ JEDEN; do
+          if [ "$1" = pilot ]; then echo "$b $L $K $s $(pick $b $L $K lr) --steps 4800 --evals 2400,4800"; else echo "$b $L $K $s $(pick $b $L $K lr) --steps $(pick $b $L $K steps)"; fi
+        done; done; echo "$b BEZ_PLANU 1 $s 0 --steps 0"; done; done; } |
+      xargs -P "$P" -L 1 sh -c "$PY scripts/E5c.py train --body \$0 --learner \$1 --K \$2 --M $M --seed \$3 --lr \$4 \$5 \$6 \$7 \$8"
+    date -u +"trening %H:%M:%S"
+    { for s in $SEEDS; do for b in C1 C2; do for K in $KS; do
+        for L in KLAS UCZ JEDEN; do echo "$b $L $K $s $( [ $L = KLAS ] && echo 0 || pick $b $L $K lr)"; done; done; done; done; } |
+      xargs -P "$P" -L 1 sh -c "$PY scripts/E5c.py adapt --body \$0 --learner \$1 --K \$2 --M $M --seed \$3 --lr \$4"
+    date -u +"próby %H:%M:%S"
+    $PY scripts/E5c_analyze.py "$1"
+    ;;
+  *) echo "etap: lr | pilot | main"; exit 2 ;;
+esac
+date -u +"koniec $1 %H:%M:%S"

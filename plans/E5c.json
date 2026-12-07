@@ -53,7 +53,7 @@
     {
       "nazwa": "KLAS_K",
       "rola": "klasyka",
-      "opis": "planista klasyczny: dopasowanie kwadratowe (stałe przyspieszenie) do klipu najmniejszymi kwadratami, K punktów z dopasowania; ten sam wykonawca PD; K ∈ {1, 2, 4, 8}; bez uczenia",
+      "opis": "planista klasyczny znający rodzaj ruchu celu: dopasowanie sinusoidy c + a·sin(ωτ) + b·cos(ωτ) do klipu (każdy staw osobno, ω z siatki 0–2 Hz co 0,01 Hz, najmniejsze kwadraty), K punktów z dopasowania; ten sam wykonawca PD; bez uczenia (zmiana przed pilotem: predyktor o stałym przyspieszeniu rozjeżdża się na horyzoncie 1 s — przy K ≥ 2 błąd ok. 1,0 — zostaje jako KLAS_KW, opisowo)",
       "koszt_z_gory": {
         "proby": 0,
         "kroki_symulacji": 0,
@@ -104,6 +104,16 @@
       "nazwa": "CEL_NIERUCHOMY",
       "rola": "kontrola_negatywna",
       "opis": "cel nieruchomy: przewidywanie ruchu i liczba punktów nie powinny mieć znaczenia (rozrzut K ≤ 5%)",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "KLAS_KW_K",
+      "rola": "klasyka",
+      "opis": "opisowo: dopasowanie kwadratowe (stałe przyspieszenie) do klipu — ogólny predyktor bez wiedzy o rodzaju ruchu",
       "koszt_z_gory": {
         "proby": 0,
         "kroki_symulacji": 0,
@@ -162,5 +172,9 @@
   "odleglosc_zadan": {
     "definicja": "częstotliwość celu względem zakresu treningowego 0,2–1 Hz (1,5 Hz = poza zakresem); M = przerwa planisty; K = liczba punktów planu",
     "przez_liczbe_prob": false
+  },
+  "zmiany_przed_pilotem": {
+    "klasyka": "diagnostyka C1, M = 100, wzmocnienia 48 / 1,6: predyktor kwadratowy K = 1 / 2 / 4 / 8 → J 0,45 / 1,06 / 1,02 / 1,02 (rozjeżdża się); dopasowanie sinusoidy → 0,437 / 0,228 / 0,091 / 0,076, przewidywanie z błędem 2·10⁻⁶ → KLAS = sinusoida, KLAS_KW = kwadratowe (opisowo)",
+    "strojenie": "lr: siatka {3e-4, 1e-3, 3e-3}, ziarna 90, 91, 600 kroków, osobno dla rodziny × K × ciała; długość: 4800 kroków z oceną po 2400 i 4800 na pilocie, ta sama reguła dla wszystkich (> 3% poprawy → 4800) — jak w E5b"
   }
 }
