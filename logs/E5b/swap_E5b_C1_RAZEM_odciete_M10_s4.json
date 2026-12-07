@@ -1,0 +1,27 @@
+{
+ "learner": "RAZEM_odciete",
+ "body": "C1",
+ "M": 10,
+ "planista_z": 4,
+ "wykonawca_z": 5,
+ "grid": {
+  "d4_b0.45_static": 0.09227,
+  "d4_b0.45_moving": 0.08107,
+  "d4_b1.0_static": 0.10601,
+  "d4_b1.0_moving": 0.08791,
+  "d4_b1.8_static": 0.13892,
+  "d4_b1.8_moving": 0.10752,
+  "d5_b0.45_static": 0.09709,
+  "d5_b0.45_moving": 0.08792,
+  "d5_b1.0_static": 0.11075,
+  "d5_b1.0_moving": 0.09544,
+  "d5_b1.8_static": 0.14361,
+  "d5_b1.8_moving": 0.11588,
+  "d6_b0.45_static": 0.10198,
+  "d6_b0.45_moving": 0.09641,
+  "d6_b1.0_static": 0.11553,
+  "d6_b1.0_moving": 0.10441,
+  "d6_b1.8_static": 0.14831,
+  "d6_b1.8_moving": 0.12513
+ }
+}

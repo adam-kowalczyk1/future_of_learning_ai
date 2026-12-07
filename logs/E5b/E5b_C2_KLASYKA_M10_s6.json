@@ -1,0 +1,35 @@
+{
+ "learner": "KLASYKA",
+ "body": "C2",
+ "M": 10,
+ "M1_jeden": 2,
+ "seed": 6,
+ "lr": 0.0,
+ "steps": 0,
+ "strojenie": {
+  "kp": 22.4,
+  "kd": 2.4,
+  "J_strojenia": 0.1191,
+  "krawedz": false
+ },
+ "J_walidacja": 0.11225,
+ "grid": {
+  "d0_b1.0_static": 0.09105,
+  "d0_b1.0_moving": 0.08638,
+  "d2_b1.0_static": 0.09865,
+  "d2_b1.0_moving": 0.0971,
+  "d4_b1.0_static": 0.10632,
+  "d4_b1.0_moving": 0.10844,
+  "d5_b1.0_static": 0.11015,
+  "d5_b1.0_moving": 0.11434,
+  "d6_b1.0_static": 0.11394,
+  "d6_b1.0_moving": 0.12032,
+  "d7_b1.0_static": 0.11779,
+  "d7_b1.0_moving": 0.12639,
+  "d8_b1.0_static": 0.12165,
+  "d8_b1.0_moving": 0.13261,
+  "d9_b1.0_static": 0.12554,
+  "d9_b1.0_moving": 0.13892
+ },
+ "czas_s": 29.5
+}

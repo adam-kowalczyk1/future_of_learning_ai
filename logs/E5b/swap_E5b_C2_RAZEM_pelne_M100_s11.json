@@ -1,0 +1,15 @@
+{
+ "learner": "RAZEM_pelne",
+ "body": "C2",
+ "M": 100,
+ "planista_z": 11,
+ "wykonawca_z": 0,
+ "grid": {
+  "d4_b1.0_static": 1.16763,
+  "d4_b1.0_moving": 1.02961,
+  "d5_b1.0_static": 1.16742,
+  "d5_b1.0_moving": 1.02954,
+  "d6_b1.0_static": 1.16723,
+  "d6_b1.0_moving": 1.02949
+ }
+}

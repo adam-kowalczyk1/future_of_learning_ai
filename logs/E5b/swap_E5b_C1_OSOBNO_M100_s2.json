@@ -1,0 +1,27 @@
+{
+ "learner": "OSOBNO",
+ "body": "C1",
+ "M": 100,
+ "planista_z": 2,
+ "wykonawca_z": 3,
+ "grid": {
+  "d4_b0.45_static": 0.08676,
+  "d4_b0.45_moving": 0.41093,
+  "d4_b1.0_static": 0.10159,
+  "d4_b1.0_moving": 0.41993,
+  "d4_b1.8_static": 0.13436,
+  "d4_b1.8_moving": 0.436,
+  "d5_b0.45_static": 0.09163,
+  "d5_b0.45_moving": 0.41712,
+  "d5_b1.0_static": 0.10636,
+  "d5_b1.0_moving": 0.42578,
+  "d5_b1.8_static": 0.13908,
+  "d5_b1.8_moving": 0.44135,
+  "d6_b0.45_static": 0.09655,
+  "d6_b0.45_moving": 0.42333,
+  "d6_b1.0_static": 0.11115,
+  "d6_b1.0_moving": 0.43161,
+  "d6_b1.8_static": 0.14381,
+  "d6_b1.8_moving": 0.44666
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "learner": "OSOBNO",
+ "body": "C2",
+ "M": 10,
+ "planista_z": 5,
+ "wykonawca_z": 6,
+ "grid": {
+  "d4_b1.0_static": 0.11792,
+  "d4_b1.0_moving": 0.11006,
+  "d5_b1.0_static": 0.12213,
+  "d5_b1.0_moving": 0.11481,
+  "d6_b1.0_static": 0.12638,
+  "d6_b1.0_moving": 0.11972
+ }
+}

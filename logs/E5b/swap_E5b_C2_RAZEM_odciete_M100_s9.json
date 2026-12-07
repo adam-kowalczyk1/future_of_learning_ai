@@ -1,0 +1,15 @@
+{
+ "learner": "RAZEM_odciete",
+ "body": "C2",
+ "M": 100,
+ "planista_z": 9,
+ "wykonawca_z": 10,
+ "grid": {
+  "d4_b1.0_static": 0.13526,
+  "d4_b1.0_moving": 0.26283,
+  "d5_b1.0_static": 0.13898,
+  "d5_b1.0_moving": 0.26753,
+  "d6_b1.0_static": 0.1427,
+  "d6_b1.0_moving": 0.27222
+ }
+}

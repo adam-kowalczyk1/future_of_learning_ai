@@ -64,9 +64,14 @@ Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny tes
 - **Zmiany po prerejestracji:** brak.
 
 ## E5b — trzy sposoby łączenia planisty i wykonawcy (Iteracja 97)
-- **Stan:** w toku — bieg rdzenia od 2026-12-06 19:00 UTC (launchd `pl.future.e5bmain`, log `logs/E5b/main.log`), szacunek 8–9 h; punkty kontrolne co 600 kroków (po restarcie komputera: `bash scripts/run_E5b.sh main` przez launchd — pomija gotowe pliki i wznawia trening).
-- **Rdzeń:** C1 i So100Torque, planista co 10 i co 100 kroków, cel ruchomy, zmiana opóźnienia 5 → 8, 12 ziaren. Prerejestracja: PREREG.md (Iteracja 97, commit d205711).
-- **Zmiany po pilocie:** wykonawca C2 2 × 64 we wszystkich rodzinach (przy 2 × 32 słabo naśladował prawo impedancji); nadzór wykonawcy OSOBNO 20 000 kroków; lr i długość uczenia jedną regułą dla wszystkich rodzin (4800 kroków: C1 RAZEM_pelne, C2 RAZEM_odciete; reszta 2400); punkty kontrolne. Pilot v1 w archiwum `logs/E5b/pilot1/`, pilot v2 w `logs/E5b/analysis_pilot.json` (2 ziarna, bez interpretacji).
+- **Stan:** skończony (bieg 2026-12-06 19:00 – 2026-12-07 04:40 UTC).
+- **Werdykt: ODRZUCONE.** RAZEM_pelne nie bije o próg (≤ 0,90, p < 0,01) ani OSOBNO, ani RAZEM_odciete w żadnej z 4 komórek.
+- **Liczby** (`logs/E5b/analysis_main.json`), J ruchomy:
+  - M10: OSOBNO najlepsze (C1 0,0929, C2 0,1097);
+  - M100: RAZEM_odciete najlepsze (C1 0,401, C2 0,269);
+  - pary / klasyka przy M100: 0,67–0,88 (p = 1/4096);
+  - kara za zamianę partnera: RAZEM_pelne 2,8–12,3, OSOBNO 1,00–1,05, RAZEM_odciete ≈ 1,00.
+- **Zmiany po prerejestracji:** brak.
 
 ## Commity od ostatniego raportu (`git log --oneline 49d4022..HEAD`, przed tym commitem)
 ```
@@ -100,5 +105,5 @@ ab7c555 Korekta po przeglądzie (E1, E2, E5)
 - **Dławienie przez macOS:** procesy z aplikacji są dławione, gdy okno jest schowane, więc biegi idą przez launchd z ProcessType Interactive.
 
 ## Co liczę teraz i co dalej
-- **Teraz:** bieg rdzenia E5b (od 19:00 UTC, ok. 8–9 h).
+- **Teraz:** nic się nie liczy; wszystkie zaplanowane pomiary skończone.
 - **Dalej:** wpisy i raport 96c. Potem pilot E5b: ziarna 100 i 101, C1 i So100Torque, planista co 10 i co 100 kroków, tymczasowe lr 1e-3. Po pilocie szacunek czasu; jeśli całość > 6 h — propozycja rdzenia i pytanie do użytkownika. Dopiero potem strojenie lr, prerejestracja i bieg.

@@ -1,0 +1,27 @@
+{
+ "learner": "RAZEM_pelne",
+ "body": "C1",
+ "M": 10,
+ "planista_z": 6,
+ "wykonawca_z": 7,
+ "grid": {
+  "d4_b0.45_static": 1.68066,
+  "d4_b0.45_moving": 1.65032,
+  "d4_b1.0_static": 1.66413,
+  "d4_b1.0_moving": 1.62367,
+  "d4_b1.8_static": 1.64628,
+  "d4_b1.8_moving": 1.58491,
+  "d5_b0.45_static": 1.67922,
+  "d5_b0.45_moving": 1.64796,
+  "d5_b1.0_static": 1.66257,
+  "d5_b1.0_moving": 1.62117,
+  "d5_b1.8_static": 1.64468,
+  "d5_b1.8_moving": 1.58222,
+  "d6_b0.45_static": 1.6778,
+  "d6_b0.45_moving": 1.64565,
+  "d6_b1.0_static": 1.66101,
+  "d6_b1.0_moving": 1.61865,
+  "d6_b1.8_static": 1.64308,
+  "d6_b1.8_moving": 1.57951
+ }
+}

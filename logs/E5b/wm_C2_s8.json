@@ -1,0 +1,8 @@
+{
+ "epizody_eksploracji": 60,
+ "strata_konc": 0.0609,
+ "blad_1_kroku_q": 0.002295,
+ "blad_1_kroku_dq": 0.02552,
+ "zmiennosc_dq": 0.07923,
+ "czas_s": 12.7
+}
