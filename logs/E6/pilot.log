@@ -1,0 +1,119 @@
+start lrext2 01:29:01
+C2 SZYBKA 3e-2 90 3e-3
+C2 SZYBKA 3e-2 91 3e-3
+C2 DWIE 3e-2 90 3e-3
+C2 DWIE 3e-2 91 3e-3
+lr3e-2_C2_DWIE_s91 0.03106 570.4
+lr3e-2_C2_SZYBKA_s90 0.06243 570.9
+lr3e-2_C2_SZYBKA_s91 0.02462 573.0
+lr3e-2_C2_DWIE_s90 0.0368 616.9
+C1 PLAN      {'steps': 2400, 'lr': 0.003}
+C1 PLAN_PKT  {'steps': 2400, 'lr': 0.0003}
+C1 JEDEN     {'steps': 2400, 'lr': 0.003}
+C1 SZYBKA    {'steps': 2400, 'lr': 0.003}
+C1 DWIE      {'steps': 2400, 'lr': 0.003}
+C2 PLAN      {'steps': 2400, 'lr': 0.003}
+C2 PLAN_PKT  {'steps': 2400, 'lr': 0.0003}
+C2 JEDEN     {'steps': 2400, 'lr': 0.003}
+C2 SZYBKA    {'steps': 2400, 'lr': 0.01}
+C2 DWIE      {'steps': 2400, 'lr': 0.01}
+koniec lrext2 01:39:19
+start pilot 01:39:19
+E6_C1_KLAS_PLAN_s100 0.18583 6.1
+E6_C1_KLAS_s100 0.01833 7.0
+E6_C2_KLAS_PLAN_s100 0.19388 8.3
+E6_C2_KLAS_s100 0.04559 27.9
+E6_C1_KLAS_s101 0.01833 6.9
+E6_C1_KLAS_PLAN_s101 0.18583 5.9
+E6_C1_JEDEN_s100 0.11825 2432.8
+E6_C1_PLAN_PKT_s100 0.13928 2435.5
+E6_C1_PLAN_s100 0.1368 2528.8
+E6_C1_SZYBKA_s100 0.03196 2760.9
+E6_C2_KLAS_s101 0.04559 32.0
+E6_C2_KLAS_PLAN_s101 0.19388 9.3
+E6_C1_PLAN_s101 0.1507 2862.5
+E6_C1_PLAN_PKT_s101 0.14037 2497.1
+E6_C1_JEDEN_s101 0.11968 2554.1
+E6_C1_SZYBKA_s101 0.03214 2735.0
+E6_C2_PLAN_s100 0.12622 5306.3
+E6_C2_PLAN_PKT_s100 0.14055 5362.2
+E6_C2_JEDEN_s100 0.09227 5570.6
+E6_C2_SZYBKA_s100 0.01721 6098.7
+E6_C2_PLAN_s101 0.11816 4560.1
+E6_C2_PLAN_PKT_s101 0.14695 5132.1
+E6_C2_JEDEN_s101 0.08609 3721.7
+E6_C2_SZYBKA_s101 0.01697 4658.3
+etap 1 04:20:13
+E6_C1_DWIE_s100 0.02974 1956.7
+E6_C1_DWIE_s101 0.03043 1966.0
+E6_C2_DWIE_s101 0.03126 3995.7
+E6_C2_DWIE_s100 0.02286 4155.1
+trening 05:29:29
+adapt E6_C1_KLAS_s100 0 [0.04863, 0.04863, 0.04863]
+adapt E6_C2_KLAS_s100 0 [0.05655, 0.05655, 0.05655]
+adapt E6_C1_JEDEN_s100 None [0.25365, 0.20476, 0.21995]
+adapt E6_C1_PLAN_s100 None [0.2822, 0.26405, 0.2632]
+adapt E6_C1_KLAS_s101 0 [0.04863, 0.04863, 0.04863]
+adapt E6_C1_PLAN_PKT_s100 None [0.30045, 0.30476, 0.29088]
+adapt E6_C1_SZYBKA_s100 None [0.05643, 0.05461, 0.05434]
+adapt E6_C1_DWIE_s100 2 [0.08145, 0.05414, 0.0526]
+adapt E6_C1_PLAN_s101 None [0.28029, 0.25852, 0.2713]
+adapt E6_C1_PLAN_PKT_s101 None [0.34236, 0.28868, 0.30089]
+adapt E6_C1_DWIE_s101 3 [0.07021, 0.05373, 0.05524]
+adapt E6_C2_JEDEN_s100 None [0.21293, 0.17154, 0.1749]
+adapt E6_C2_PLAN_PKT_s100 None [0.26478, 0.2295, 0.22935]
+adapt E6_C2_KLAS_s101 0 [0.05655, 0.05655, 0.05655]
+adapt E6_C2_PLAN_s100 None [0.25214, 0.22178, 0.23307]
+adapt E6_C1_JEDEN_s101 None [0.25514, 0.23038, 0.22023]
+adapt E6_C2_DWIE_s100 1 [0.07845, 0.04291, 0.04222]
+adapt E6_C1_SZYBKA_s101 None [0.05733, 0.05523, 0.05453]
+adapt E6_C2_SZYBKA_s100 1 [0.15873, 0.03656, 0.03681]
+adapt E6_C2_PLAN_s101 None [0.25163, 0.22083, 0.22414]
+adapt E6_C2_JEDEN_s101 None [0.20674, 0.18935, 0.16638]
+adapt E6_C2_DWIE_s101 0 [0.06084, 0.04058, 0.04377]
+adapt E6_C2_PLAN_PKT_s101 None [0.27084, 0.24431, 0.23516]
+adapt E6_C2_SZYBKA_s101 0 [0.05541, 0.03621, 0.03547]
+próby 06:14:40
+C1 J ruchomy {'DWIE': 0.05945, 'PLAN': 0.31417, 'JEDEN': 0.2379, 'PLAN_PKT': 0.29849, 'SZYBKA': 0.05984, 'KLAS': 0.03738, 'KLAS_PLAN': 0.37782, 'PRZECIETY': 0.73702, 'ATRAPY': 0.50802}
+   nieruchomy {'DWIE': 0.00639, 'PLAN': 0.00995, 'JEDEN': 0.01206, 'PLAN_PKT': 0.01339, 'SZYBKA': 0.00642, 'KLAS': 0.00634, 'KLAS_PLAN': 0.00632} | obrót 15° {'DWIE': 0.06776, 'PLAN': 0.32474, 'JEDEN': 0.25141, 'PLAN_PKT': 0.30697, 'SZYBKA': 0.06213, 'KLAS': 0.04748, 'KLAS_PLAN': 0.39628}
+   nachylenie d6−d4 {'DWIE': 0.01106, 'PLAN': 0.00273, 'JEDEN': -0.01831, 'PLAN_PKT': 0.01302, 'SZYBKA': 0.01068, 'KLAS': 0.01075, 'KLAS_PLAN': -0.00723} | DWIE/PLAN nieruchomy 0.6419
+   DWIE<PLAN            {'stosunek': 0.1892, 'p': 0.25}
+   DWIE<JEDEN           {'stosunek': 0.2499, 'p': 0.25}
+   DWIE<KLAS            {'stosunek': 1.5903, 'p': 1.0}
+   KLAS<DWIE            {'stosunek': 0.6288, 'p': 0.25}
+   PLAN_PKT<PLAN        {'stosunek': 0.9501, 'p': 0.25}
+   PLAN<PLAN_PKT        {'stosunek': 1.0525, 'p': 1.0}
+   DWIE<SZYBKA          {'stosunek': 0.9934, 'p': 0.5}
+   JEDEN<PLAN           {'stosunek': 0.7572, 'p': 0.25}
+   PLAN<PRZECIETY       {'stosunek': 0.4263, 'p': 0.25}
+   PLAN<ATRAPY          {'stosunek': 0.6184, 'p': 0.25}
+   KLAS<KLAS_PLAN       {'stosunek': 0.0989, 'p': 0.25}
+   próby {'KLAS': (0.0, 2, 0.04863), 'DWIE': (2.5, 2, 0.05393), 'PLAN': (11.0, 0, 0.26128), 'JEDEN': (11.0, 0, 0.21757), 'PLAN_PKT': (11.0, 0, 0.29672), 'SZYBKA': (11.0, 0, 0.05492)}
+C2 J ruchomy {'DWIE': 0.04725, 'PLAN': 0.22439, 'JEDEN': 0.16637, 'PLAN_PKT': 0.24308, 'SZYBKA': 0.08192, 'KLAS': 0.03972, 'KLAS_PLAN': 0.36598, 'PRZECIETY': 0.70607, 'ATRAPY': 0.35349}
+   nieruchomy {'DWIE': 0.01274, 'PLAN': 0.02044, 'JEDEN': 0.01597, 'PLAN_PKT': 0.03026, 'SZYBKA': 0.01101, 'KLAS': 0.01833, 'KLAS_PLAN': 0.02132} | obrót 15° {'DWIE': 0.07225, 'PLAN': 0.24436, 'JEDEN': 0.17902, 'PLAN_PKT': 0.25389, 'SZYBKA': 0.26447, 'KLAS': 0.04193, 'KLAS_PLAN': 0.33667}
+   nachylenie d6−d4 {'DWIE': 0.00598, 'PLAN': -0.00239, 'JEDEN': 0.00725, 'PLAN_PKT': -0.00775, 'SZYBKA': 0.00188, 'KLAS': 0.008, 'KLAS_PLAN': -0.02937} | DWIE/PLAN nieruchomy 0.6235
+   DWIE<PLAN            {'stosunek': 0.2106, 'p': 0.25}
+   DWIE<JEDEN           {'stosunek': 0.284, 'p': 0.25}
+   DWIE<KLAS            {'stosunek': 1.1897, 'p': 1.0}
+   KLAS<DWIE            {'stosunek': 0.8406, 'p': 0.25}
+   PLAN_PKT<PLAN        {'stosunek': 1.0833, 'p': 1.0}
+   PLAN<PLAN_PKT        {'stosunek': 0.9231, 'p': 0.25}
+   DWIE<SZYBKA          {'stosunek': 0.5767, 'p': 0.25}
+   JEDEN<PLAN           {'stosunek': 0.7415, 'p': 0.25}
+   PLAN<PRZECIETY       {'stosunek': 0.3178, 'p': 0.25}
+   PLAN<ATRAPY          {'stosunek': 0.6348, 'p': 0.25}
+   KLAS<KLAS_PLAN       {'stosunek': 0.1085, 'p': 0.25}
+   próby {'KLAS': (0.0, 2, 0.05655), 'DWIE': (0.5, 2, 0.04174), 'PLAN': (11.0, 0, 0.22131), 'JEDEN': (11.0, 0, 0.18044), 'PLAN_PKT': (11.0, 0, 0.23691), 'SZYBKA': (0.5, 2, 0.03639)}
+werdykt {'C1': {'szybka_droga_pomaga': False, 'lepsza_od_jednego': False, 'szybka_nie_pomaga': False, 'jeden_rowny': False}, 'C2': {'szybka_droga_pomaga': False, 'lepsza_od_jednego': False, 'szybka_nie_pomaga': False, 'jeden_rowny': False}, 'werdykt': 'NIEROZSTRZYGNIĘTE'}
+koniec pilot 06:14:40
+C1 PLAN      {'steps': 2400, 'lr': 0.003, 'dlugosc': {'2400': 0.14304, '4800': 0.14375}}
+C1 PLAN_PKT  {'steps': 4800, 'lr': 0.0003, 'dlugosc': {'2400': 0.14441, '4800': 0.13982}}
+C1 JEDEN     {'steps': 2400, 'lr': 0.003, 'dlugosc': {'2400': 0.11258, '4800': 0.11896}}
+C1 SZYBKA    {'steps': 2400, 'lr': 0.003, 'dlugosc': {'2400': 0.03237, '4800': 0.03205}}
+C1 DWIE      {'steps': 4800, 'lr': 0.003, 'dlugosc': {'2400': 0.03142, '4800': 0.03009}}
+C2 PLAN      {'steps': 4800, 'lr': 0.003, 'dlugosc': {'2400': 0.13511, '4800': 0.12219}}
+C2 PLAN_PKT  {'steps': 2400, 'lr': 0.0003, 'dlugosc': {'2400': 0.1433, '4800': 0.14375}}
+C2 JEDEN     {'steps': 4800, 'lr': 0.003, 'dlugosc': {'2400': 0.0922, '4800': 0.08918}}
+C2 SZYBKA    {'steps': 2400, 'lr': 0.01, 'dlugosc': {'2400': 0.01657, '4800': 0.01709}}
+C2 DWIE      {'steps': 4800, 'lr': 0.01, 'dlugosc': {'2400': 0.03049, '4800': 0.02706}}
+koniec chain 06:14:40

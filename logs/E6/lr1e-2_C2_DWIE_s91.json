@@ -1,0 +1,20 @@
+{
+ "learner": "DWIE",
+ "body": "C2",
+ "seed": 91,
+ "lr": 0.01,
+ "steps": 600,
+ "params": 141814,
+ "Mp": 100,
+ "J_walidacja_po_krokach": {},
+ "koszt_z_gory": {
+  "kroki_treningu": 600,
+  "partia": 256,
+  "horyzont": 110,
+  "kroki_symulacji": 16896000,
+  "epizody_eksploracji_prawdziwe": 60,
+  "uwaga": "DWIE: doliczy\u0107 koszt PLAN tego samego ziarna (etap 1)"
+ },
+ "J_walidacja": 0.02656,
+ "czas_s": 491.4
+}

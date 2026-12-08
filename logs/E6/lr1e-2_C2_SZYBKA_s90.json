@@ -1,0 +1,20 @@
+{
+ "learner": "SZYBKA",
+ "body": "C2",
+ "seed": 90,
+ "lr": 0.01,
+ "steps": 600,
+ "params": 2246,
+ "Mp": null,
+ "J_walidacja_po_krokach": {},
+ "koszt_z_gory": {
+  "kroki_treningu": 600,
+  "partia": 256,
+  "horyzont": 110,
+  "kroki_symulacji": 16896000,
+  "epizody_eksploracji_prawdziwe": 60,
+  "uwaga": ""
+ },
+ "J_walidacja": 0.02432,
+ "czas_s": 891.4
+}

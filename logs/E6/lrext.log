@@ -1,0 +1,42 @@
+start lrext 00:13:41
+lr1e-2_C1_JEDEN_s90 0.12031 397.5
+lr1e-2_C1_SZYBKA_s90 0.03657 433.8
+lr1e-2_C1_PLAN_s90 0.15234 449.1
+lr1e-4_C1_PLAN_PKT_s90 0.16525 387.6
+lr1e-2_C1_JEDEN_s91 0.12065 379.7
+lr1e-2_C1_PLAN_s91 0.14828 453.0
+lr1e-4_C1_PLAN_PKT_s91 0.16707 373.3
+lr1e-2_C1_SZYBKA_s91 0.94573 420.0
+lr1e-2_C2_PLAN_s90 0.13598 774.1
+lr1e-2_C2_JEDEN_s90 0.12844 850.9
+lr1e-2_C2_SZYBKA_s90 0.02432 891.4
+lr1e-4_C2_PLAN_PKT_s90 0.14642 790.3
+lr1e-2_C2_PLAN_s91 0.13844 777.2
+lr1e-2_C2_JEDEN_s91 0.11945 810.2
+lr1e-2_C2_SZYBKA_s91 0.02707 840.1
+lr1e-4_C2_PLAN_PKT_s91 0.14944 716.3
+C1 PLAN      {'steps': 2400, 'lr': 0.003}
+C1 PLAN_PKT  {'steps': 2400, 'lr': 0.0003}
+C1 JEDEN     {'steps': 2400, 'lr': 0.003}
+C1 SZYBKA    {'steps': 2400, 'lr': 0.003}
+C1 DWIE      {'steps': 2400, 'lr': 0.003, 'lr_uwaga': 'rozszerz siatkę'}
+C2 PLAN      {'steps': 2400, 'lr': 0.003}
+C2 PLAN_PKT  {'steps': 2400, 'lr': 0.0003}
+C2 JEDEN     {'steps': 2400, 'lr': 0.003}
+C2 SZYBKA    {'steps': 2400, 'lr': 0.01, 'lr_uwaga': 'rozszerz siatkę'}
+C2 DWIE      {'steps': 2400, 'lr': 0.003, 'lr_uwaga': 'rozszerz siatkę'}
+lr1e-2_C1_DWIE_s90 0.03179 272.5
+lr1e-2_C1_DWIE_s91 0.03754 279.4
+lr1e-2_C2_DWIE_s90 0.02505 544.1
+lr1e-2_C2_DWIE_s91 0.02656 491.4
+C1 PLAN      {'steps': 2400, 'lr': 0.003}
+C1 PLAN_PKT  {'steps': 2400, 'lr': 0.0003}
+C1 JEDEN     {'steps': 2400, 'lr': 0.003}
+C1 SZYBKA    {'steps': 2400, 'lr': 0.003}
+C1 DWIE      {'steps': 2400, 'lr': 0.003}
+C2 PLAN      {'steps': 2400, 'lr': 0.003}
+C2 PLAN_PKT  {'steps': 2400, 'lr': 0.0003}
+C2 JEDEN     {'steps': 2400, 'lr': 0.003}
+C2 SZYBKA    {'steps': 2400, 'lr': 0.01, 'lr_uwaga': 'rozszerz siatkę'}
+C2 DWIE      {'steps': 2400, 'lr': 0.01, 'lr_uwaga': 'rozszerz siatkę'}
+koniec lrext 01:25:47

@@ -64,6 +64,14 @@
  "rdzen_jesli_za_dlugo": "DWIE, PLAN, JEDEN, KLAS; oba ciała; 12 ziaren; bez PLAN_PKT, SZYBKA_SAMA i prób po zmianie",
  "ograniczenia_z_gory": "obraz syntetyczny (jeden jasny punkt na ciemnym tle, szum pikseli), bez głębi (D415 nie mierzy z 9 cm), bez przesłaniania; obiekt = punkt; kamera idealnie skalibrowana poza zmianą; C2 uczony przez model świata; wykonawca stały (PD); jeden rytm planisty (M = 100)",
  "zmiany_przed_pilotem": {
-  "strojenie": "lr: siatka {3e-4, 1e-3, 3e-3}, rozszerzana przy krawędzi (do 3e-2), ziarna 90, 91, 600 kroków, osobno dla rodziny × ciała (DWIE: etap szybki przy zamrożonym PLAN z tego samego ziarna); długość: 4800 kroków z oceną po 2400 i 4800 na pilocie, ta sama reguła dla wszystkich (> 3% poprawy → 4800) — jak w E5b i E5c"
+  "strojenie": "lr: siatka {3e-4, 1e-3, 3e-3}, rozszerzana przy krawędzi (do 3e-2), ziarna 90, 91, 600 kroków, osobno dla rodziny × ciała (DWIE: etap szybki przy zamrożonym PLAN z tego samego ziarna); długość: 4800 kroków z oceną po 2400 i 4800 na pilocie, ta sama reguła dla wszystkich (> 3% poprawy → 4800) — jak w E5b i E5c",
+  "C2_obiekt_na_stole": "C2: obiekt nie jest punktem narzędzia w ruchomej konfiguracji, tylko punktem na stole (z = 0,02 m) poruszanym sinusem w x i y (amplituda 4 cm w ocenie, 0–6 cm w treningu) wokół środka w zasięgu; start z kinematyki odwrotnej (stawy 0–2) do punktu ± 1,5 cm nad obiektem, chwytak w dół, nadgarstek losowy 0,7–1,2 rad; starty odrzucane, gdy kinematyka nie trafia albo obiekt poza kadrem. Powód (przed pilotem, przy budowie klasyki): z jednego punktu w obrazie nie ma głębi — klasyka na obiekcie w przestrzeni 3D nie śledziła (J 0,45); kinematyka odwrotna na 4 stawach dryfowała w przestrzeni zerowej (wyrocznia J 0,124). Na stole głębia wynika z przecięcia promienia kamery ze stołem (KLAS 0,038). Dotyczy wszystkich rodzin jednakowo; C1 bez zmian.",
+  "nazwy_w_kodzie": "SZYBKA_SAMA = SZYBKA w scripts/E6.py; CEL_NIERUCHOMY = ocena 'static'"
+ },
+ "zmiany_po_pilocie": {
+  "lr": "siatka rozszerzona dwa razy (1e-2 dla PLAN, JEDEN, SZYBKA, DWIE; 1e-4 dla PLAN_PKT; 3e-2 dla C2 SZYBKA i C2 DWIE) — każda rodzina ma optimum wewnątrz siatki (logs/E6/wybor.json)",
+  "dlugosc": "z pilota (reguła > 3%): 4800 — C1 PLAN_PKT, C1 DWIE, C2 PLAN, C2 JEDEN, C2 DWIE; 2400 — pozostali. W pilocie DWIE uczył się na planiście po 4800 krokach; w biegu głównym planista DWIE ma długość wybraną dla PLAN (C1 2400, C2 4800)",
+  "proby": "w pilocie kryterium prób osiągają KLAS, DWIE i (C2) SZYBKA; PLAN, JEDEN, PLAN_PKT cenzurowani — liczba prób opisowa, werdykt z J bez zmian",
+  "zakres": "bieg pełny (decyzja użytkownika po pilocie): wszystkie rodziny, oba ciała, 12 ziaren, próby po zmianie"
  }
 }

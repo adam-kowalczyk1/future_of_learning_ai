@@ -18,7 +18,7 @@ case $1 in
     $PY scripts/E6_wybor.py lr
     for b in C1 C2; do pl=$(pick $b PLAN lr); for lr in 3e-4 1e-3 3e-3 ${EXTRA_LR:-}; do for s in 90 91; do
       $PY -c "import sys; sys.exit(0 if __import__('pathlib').Path('logs/E6/lr${pl}_${b}_PLAN_s${s}.pt').exists() else 1)" ||
-        $PY scripts/E6.py train --body $b --learner PLAN --seed $s --lr $pl --steps 600 --no_eval --tag lr$pl
+        $PY scripts/E6.py train --body $b --learner PLAN --seed $s --lr $pl --steps 600 --no_eval --tag lr$pl >&2  # wydruk nie może trafić do xargs
       echo "$b DWIE $lr $s $pl"; done; done; done |
       xargs -P "$P" -L 1 sh -c "$PY scripts/E6.py train --body \$0 --learner \$1 --seed \$3 --lr \$2 --steps 600 --no_eval --tag lr\$2 --plan_tag lr\$4"
     $PY scripts/E6_wybor.py lr
