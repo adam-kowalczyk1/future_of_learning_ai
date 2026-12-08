@@ -3846,6 +3846,32 @@ Przewidywania (p z góry → wynik): D1 0,35 → NIE; D2 0,65 → TAK (12,3 wobe
 Co to znaczy `[INFERRED]`: (1) wspólny trening z pełnym gradientem nie daje przewagi nad osobnym treningiem z czytelnym łączem ani nad treningiem z odciętym gradientem — za to tworzy PRYWATNE łącze: planista z innego ziarna psuje parę 3–12 razy (zgodne z Hanabi/LatBridge, tu zmierzone w kontrolowanym porównaniu); odcięcie gradientu (planista uczy się przewidywać cel) daje łącze wymienne jak czytelne; (2) przy częstym planiście (100 ms) wygrywa łącze czytelne (OSOBNO), przy rzadkim (1 s) — odcięty gradient, a WSZYSTKIE pary biją wtedy klasykę z liniową ekstrapolacją celu o 12–33%: przy rzadkim planie uczona część dokłada przewidywanie celu; (3) przy planiście co 100 ms klasyka przy napędzie jest praktycznie tak dobra jak najlepsza para (C1) albo gorsza o 2–4% (C2); (4) kontrola negatywna nie wyszła: rodziny różnią się też na celu nieruchomym, więc różnice nie wynikają tylko z planu rozpisanego w czasie.
 Ograniczenia: C2 uczony przez model świata (wspólny dla uczniów ziarna); długość uczenia wybrana na M = 10 i zastosowana do M = 100; JEDEN trzyma moment; zadanie w przestrzeni stawów bez obrazu; próby po zmianie przy M = 100 nie różnicują (próg od słabej klasyki).
 
+### 1zj. Iteracja 98 — E5c: bogatszy plan rzadkiego planisty — K punktów na 1 s śledzonych pętlą przy napędzie (2026-12-08 01:17 UTC) — POTWIERDZONE
+
+Kryteria: PREREG.md (Iteracja 98), commit d766dc7; analiza `scripts/E5c_analyze.py main`. Wyniki `[VERIFIED: logs/E5c/E5c_{C1,C2}_{UCZ,JEDEN,KLAS,KLAS_KW}_K{1,2,4,8}_M100_s{0–11}.json, logs/E5c/E5c_{C1,C2}_BEZ_PLANU_K1_M100_s*.json, logs/E5c/adapt_*, logs/E5c/analysis_main.json]`; rdzeń: M = 100 (plan co 1 s), K ∈ {1, 2, 4, 8}, C1 (ramię 2-członowe) i C2 (So100Torque w MuJoCo, uczony przez model świata z E5b), 12 ziaren; bieg 2026-12-07 13:06 – 2026-12-08 01:17 UTC (12 h 10 min, 9 procesów).
+**J w zakresie (d 4–6), cel ruchomy 0,5 Hz, zerowy strzał (mediany):**
+| ciało, rodzina | K = 1 | K = 2 | K = 4 | K = 8 |
+|---|---|---|---|---|
+| C1 UCZ (badany) | 0,2561 | 0,1722 | 0,1391 | 0,1373 |
+| C1 JEDEN (kawałek momentów bez pętli) | 0,8197 | 0,7815 | 0,7836 | 0,7668 |
+| C1 KLAS (sinusoida + ten sam wykonawca) | 0,4398 | 0,2305 | **0,0950** | **0,0795** |
+| C1 KLAS_KW (predyktor kwadratowy, opisowo) | 0,4526 | 1,0442 | 0,9910 | 0,9878 |
+| C2 UCZ | 0,2763 | 0,2523 | 0,2547 | 0,1520 |
+| C2 JEDEN | 0,6785 | 0,5411 | 0,3902 | 0,3197 |
+| C2 KLAS | 0,2932 | 0,1919 | **0,1042** | **0,0965** |
+| C2 KLAS_KW | 0,2993 | 0,7652 | 0,7284 | 0,7277 |
+BEZ_PLANU (wykonawca na klip[0]): C1 0,4616, C2 0,3039.
+Główne porównania (stosunek median, p dokładne, 12 par): UCZ_8 / UCZ_1 — C1 0,536, C2 0,550 (p = 1/4096); UCZ_8 / JEDEN_8 — C1 0,179, C2 0,475 (p = 1/4096); UCZ_8 / BEZ_PLANU — C1 0,297, C2 0,500.
+UCZ wobec KLAS przy każdym K (stosunek; < 1 = UCZ lepszy): C1 K1 0,582, K2 0,747 (p = 1/4096), K4 1,463, K8 1,726 (KLAS lepsza we wszystkich ziarnach, p jednostronne = 1); C2 K1 0,942 (p = 1/4096), K2 1,315, K4 2,444, K8 1,574 (KLAS lepsza).
+UCZ wobec JEDEN: 0,18–0,31 (C1), 0,41–0,65 (C2), p = 1/4096 przy każdym K. JEDEN zyskuje na K słabo na C1 (K8 / K1 0,936) i mocno na C2 (0,471).
+K* (najmniejsze K w granicach 5% od K = 8): UCZ C1 4, C2 8; JEDEN C1 2, C2 8; KLAS 8 / 8.
+Kontrole: cel nieruchomy — rozrzut UCZ po K 2,1% (C1) i 2,5% (C2) (≤ 5%, kontrola negatywna przeszła); UCZ na celu nieruchomym ≈ KLAS (0,086–0,088 wobec 0,081 na C1; 0,113–0,116 wobec 0,110 na C2), JEDEN 0,67–0,72 (C1) i 0,30–0,68 (C2) — kawałek momentów bez pętli nie trzyma też stałego położenia; atrapy (plan z epizodu o tym samym celu, start z sąsiedniego zadania) 1,00–1,04 — plan zależy prawie wyłącznie od klipu celu.
+Próby po zmianie (cel 1,5 Hz, d = 5; próg 1,10 × J(KLAS_8 po zmianie); budżet 10; opisowo): kryterium osiągają tylko UCZ_8 (12/12, mediana 1 próba, na obu ciałach) i KLAS_8 (0 prób — próg od niej); pozostali cenzurowani (0/12). J po 1 próbie: UCZ_8 0,112 (C1) / 0,150 (C2) wobec KLAS_8 0,109 / 0,145; JEDEN_8 0,249 / 0,344.
+Werdykt według progów: na obu ciałach J(UCZ_8) ≤ 0,80 × J(UCZ_1) i ≤ 0,80 × J(JEDEN_8), każde p < 0,01 → **POTWIERDZONE**.
+Przewidywania (p z góry → wynik): D1 0,75 → TAK (0,54 / 0,55); D2 0,7 → TAK (0,18 / 0,48); D3 0,6 → CZĘŚCIOWO (K* = 4 na C1, 8 na C2); D4 0,6 → NIE (UCZ_8 gorszy od KLAS_8 o 57–73%; D4 pisane przy klasyce kwadratowej — wobec niej TAK: KLAS_KW_8 0,99 / 0,73); D5 0,55 → TAK (opisowo: UCZ_8 1 próba, JEDEN_8 cenzurowany); D6 0,55 → TAK.
+Co to znaczy `[INFERRED]`: (1) przy planie co 1 s więcej punktów planu prawie połowi błąd uczonego planisty (K = 1 → 8: −46% C1, −45% C2); na C1 nasyca się przy K = 4, na C2 skok dopiero przy K = 8; (2) plan śledzony pętlą przy napędzie bije kawałek momentów bez pętli tej samej wielkości 1,5–5,6×, także na celu nieruchomym — główna przewaga to pętla przy napędzie, nie sam plan; (3) przewaga uczonego planisty nad klasyką z E5b (12–33%) NIE przetrwała klasyki, która zna rodzaj ruchu (sinusoida): przy K ≥ 4 klasyka jest lepsza o 46–144%; uczony planista wygrywa tylko przy K = 1 (C1, C2) i K = 2 (C1) — wybiera lepszy pojedynczy punkt niż dopasowanie; (4) predyktor kwadratowy przy K ≥ 2 rozjeżdża się (×2–4 gorszy od K = 1) — wydłużanie ekstrapolacji na 1 s szkodzi bez modelu ruchu.
+Ograniczenia: KLAS zna rodzaj ruchu celu (sinusoida, uczciwie wobec zadania, ale cel bez sinusoidy byłby inny test); C1 UCZ_K2/K4/K8 z lr 3e-2 na górnej granicy siatki; C2 uczony przez model świata; zadanie w przestrzeni stawów bez obrazu; małe sieci (MLP 2 × 64); jeden rytm planisty (M = 100); próby po zmianie opisowe (próg od klasyki).
+
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
 ### 2.1 LLM od zera: algorytmika i dane — `llm_algorytmika_dane.md`

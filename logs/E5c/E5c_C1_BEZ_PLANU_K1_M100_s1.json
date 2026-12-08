@@ -1,0 +1,31 @@
+{
+ "learner": "BEZ_PLANU",
+ "body": "C1",
+ "K": 1,
+ "M": 100,
+ "seed": 1,
+ "lr": 0.0,
+ "steps": 0,
+ "J_walidacja": 0.26173,
+ "oceny": {
+  "d4_b0.45_moving": 0.44843,
+  "d4_b0.45_static": 0.06285,
+  "d4_b1.0_moving": 0.45408,
+  "d4_b1.0_static": 0.07267,
+  "d4_b1.8_moving": 0.46663,
+  "d4_b1.8_static": 0.09498,
+  "d5_b0.45_moving": 0.45423,
+  "d5_b0.45_static": 0.0672,
+  "d5_b1.0_moving": 0.45943,
+  "d5_b1.0_static": 0.07664,
+  "d5_b1.8_moving": 0.47143,
+  "d5_b1.8_static": 0.09889,
+  "d6_b0.45_moving": 0.4598,
+  "d6_b0.45_static": 0.07102,
+  "d6_b1.0_moving": 0.46467,
+  "d6_b1.0_static": 0.08063,
+  "d6_b1.8_moving": 0.4761,
+  "d6_b1.8_static": 0.10282
+ },
+ "czas_s": 5.7
+}

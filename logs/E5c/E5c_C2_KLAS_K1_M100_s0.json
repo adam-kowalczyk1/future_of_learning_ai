@@ -1,0 +1,19 @@
+{
+ "learner": "KLAS",
+ "body": "C2",
+ "K": 1,
+ "M": 100,
+ "seed": 0,
+ "lr": 0.0,
+ "steps": 0,
+ "J_walidacja": 0.19188,
+ "oceny": {
+  "d4_b1.0_moving": 0.29106,
+  "d4_b1.0_static": 0.10569,
+  "d5_b1.0_moving": 0.29316,
+  "d5_b1.0_static": 0.10954,
+  "d6_b1.0_moving": 0.29528,
+  "d6_b1.0_static": 0.11336
+ },
+ "czas_s": 2.0
+}

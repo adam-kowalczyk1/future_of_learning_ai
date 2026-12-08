@@ -1,0 +1,31 @@
+{
+ "learner": "UCZ",
+ "body": "C2",
+ "K": 8,
+ "M": 100,
+ "seed": 7,
+ "lr": 0.01,
+ "steps": 2400,
+ "params": 11568,
+ "J_walidacja_po_krokach": {},
+ "koszt_z_gory": {
+  "kroki_treningu": 2400,
+  "partia": 256,
+  "horyzont": 110,
+  "kroki_symulacji": 67584000,
+  "epizody_eksploracji_prawdziwe": 60
+ },
+ "J_walidacja": 0.12694,
+ "oceny": {
+  "d4_b1.0_moving": 0.15051,
+  "d4_b1.0_moving_atrapy": 0.15531,
+  "d4_b1.0_static": 0.11246,
+  "d5_b1.0_moving": 0.15514,
+  "d5_b1.0_moving_atrapy": 0.15993,
+  "d5_b1.0_static": 0.11627,
+  "d6_b1.0_moving": 0.16008,
+  "d6_b1.0_moving_atrapy": 0.16482,
+  "d6_b1.0_static": 0.12008
+ },
+ "czas_s": 1187.7
+}

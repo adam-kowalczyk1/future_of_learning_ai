@@ -1,4 +1,4 @@
-# Stan pomiarów — gałąź `pomiary-lokalne` (2026-12-06 16:15 UTC)
+# Stan pomiarów — gałąź `pomiary-lokalne` (2026-12-08 01:45 UTC)
 
 Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny test ze zmianą znaku po ziarnach (12 ziaren → minimum 1/4096), chyba że napisano inaczej. Szczegóły i pełne liczby: `findings.md` (sekcje 1z–1zg), raporty `to_human/RAPORT_E*.md`.
 
@@ -73,6 +73,16 @@ Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny tes
   - kara za zamianę partnera: RAZEM_pelne 2,8–12,3, OSOBNO 1,00–1,05, RAZEM_odciete ≈ 1,00.
 - **Zmiany po prerejestracji:** brak.
 
+## E5c — liczba punktów planu rzadkiego planisty (Iteracja 98)
+- **Stan:** skończony (bieg 2026-12-07 13:06 – 2026-12-08 01:17 UTC).
+- **Werdykt: POTWIERDZONE.** Na obu ciałach UCZ_8 ≤ 0,80 × UCZ_1 i ≤ 0,80 × JEDEN_8 (p = 1/4096).
+- **Liczby** (`logs/E5c/analysis_main.json`), J ruchomy:
+  - UCZ K1 → K8: C1 0,256 → 0,137, C2 0,276 → 0,152;
+  - UCZ_8 / JEDEN_8: C1 0,18, C2 0,48;
+  - UCZ / KLAS (sinusoida): K1 0,58 / 0,94 (UCZ lepszy), K4–K8 1,46–2,44 (KLAS lepsza);
+  - kontrola negatywna (cel nieruchomy): rozrzut 2,1% / 2,5%.
+- **Zmiany po prerejestracji:** brak (zmiany po pilocie zapisane w prerejestracji).
+
 ## Commity od ostatniego raportu (`git log --oneline 49d4022..HEAD`, przed tym commitem)
 ```
 2828d2d research(protocol): Iteracja 96c — dokładka E5
@@ -105,5 +115,5 @@ ab7c555 Korekta po przeglądzie (E1, E2, E5)
 - **Dławienie przez macOS:** procesy z aplikacji są dławione, gdy okno jest schowane, więc biegi idą przez launchd z ProcessType Interactive.
 
 ## Co liczę teraz i co dalej
-- **Teraz:** nic się nie liczy; wszystkie zaplanowane pomiary skończone.
-- **Dalej:** wpisy i raport 96c. Potem pilot E5b: ziarna 100 i 101, C1 i So100Torque, planista co 10 i co 100 kroków, tymczasowe lr 1e-3. Po pilocie szacunek czasu; jeśli całość > 6 h — propozycja rdzenia i pytanie do użytkownika. Dopiero potem strojenie lr, prerejestracja i bieg.
+- **Teraz:** E6 (wizja dwiema drogami) — strojenie tempa uczenia, rozszerzone przy krawędzi siatki.
+- **Dalej:** pilot E6 (ziarna 100 i 101), szacunek czasu; jeśli całość > 6 h — propozycja rdzenia i pytanie do użytkownika. Potem prerejestracja (Iteracja 99) i bieg.

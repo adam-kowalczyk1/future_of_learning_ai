@@ -1,0 +1,28 @@
+{
+ "learner": "JEDEN",
+ "body": "C2",
+ "K": 2,
+ "M": 100,
+ "seed": 3,
+ "lr": 0.003,
+ "steps": 2400,
+ "params": 9228,
+ "J_walidacja_po_krokach": {},
+ "koszt_z_gory": {
+  "kroki_treningu": 2400,
+  "partia": 256,
+  "horyzont": 110,
+  "kroki_symulacji": 67584000,
+  "epizody_eksploracji_prawdziwe": 60
+ },
+ "J_walidacja": 0.51382,
+ "oceny": {
+  "d4_b1.0_moving": 0.50535,
+  "d4_b1.0_static": 0.53416,
+  "d5_b1.0_moving": 0.52709,
+  "d5_b1.0_static": 0.56411,
+  "d6_b1.0_moving": 0.54955,
+  "d6_b1.0_static": 0.59161
+ },
+ "czas_s": 941.7
+}
