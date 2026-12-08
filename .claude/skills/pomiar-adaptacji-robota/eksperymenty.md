@@ -9,6 +9,8 @@
 - E5b — trzy sposoby łączenia planisty z wykonawcą: osobno / razem z pełnym sprzężeniem / razem z odciętym gradientem (wybór użytkownika: „razem”, dopisane 2026-12-06 11:25 UTC)
 - E6 — obraz dwiema drogami: świeże „gdzie” w szybkiej pętli, „co” dla wolnego planisty (T32; tylko po zgodzie użytkownika; dopisane 2026-12-06 11:35 UTC)
 - E7 — przestawiona kamera: odzyskać kilka liczb zamiast całej umiejętności (prośba użytkownika; tylko po zgodzie; dopisane 2026-12-06 12:22 UTC)
+- E8 — uczenie na żywo z poprawkami nauczyciela: pierwsze zadanie, drugie podobne, powrót po zmianie (symulacja; dopisane 2026-12-08 21:43 UTC)
+- R0–R3 — tor prawdziwego ramienia (KAŻDY etap tylko za zgodą użytkownika; dopisane 2026-12-08 21:43 UTC)
 
 Projekty są punktem wyjścia; szczegóły (progi, budżety, liczby) ustalasz w `plans/<id>.json` i w prerejestracji.
 
@@ -169,3 +171,35 @@ Wolny planista (niska częstotliwość, wysyła podcel lub wektor) + szybka poli
 **Przewidywania (wpisz p):** WEKTOR_KAMERY ≤ K + 3 prób i ≥ 3× szybciej niż CAŁA_SIEĆ; KALIBRACJA dorównuje WEKTOR_KAMERY na `arm.py` (klasyka jest pierwszym sędzią — wtedy wniosek brzmi „wystarczy klasyczna kalibracja”); RÓŻNICA_W_OBRAZIE trafia w 1. próbie po przesunięciu, ale jej ruch na ślepo się nie poprawia. **ODRZUCONE**, jeśli WEKTOR_KAMERY nie jest ≥ 3× szybszy od CAŁA_SIEĆ na obu ciałach.
 
 **Dalsze tezy z raportu (bez projektu):** TK3 liczba widoków w treningu i kanały z położeniem piksela; TK4 wycinek wokół chwytaka (para kanałów: działa tylko w zadaniach lokalnych); TK5 pamięć dawnych kalibracji i małe kroki (powrót do znanej kamery w 1. próbie).
+
+
+## E8 — Uczenie na żywo z poprawkami nauczyciela (symulacja; dopisane 2026-12-08 21:43 UTC)
+
+**Źródło:** `research_notes/Pytania integracja i myślenie/live_imitation.md` (Live Imitation: 88–100% w 17–40 min od zera na 7 z 9 zadań — liczby autorów, niesprawdzone u źródła); HIL-SERL w notatkach z rundy 1 (`research_notes/Tani trening robotów mapa i tezy/rl_od_zera_na_prawdziwym_robocie.md`, `…/imitacja_male_polityki_tanie_ramiona.md`). PROTOCOL v9.
+
+**Pytanie:** ile prób robota i ile przejęć sterowania przez nauczyciela potrzeba do kryterium, gdy uczeń uczy się od zera na żywo (nowe wagi przy każdym zapytaniu, uczy się tylko z kroków nauczyciela w udanych epizodach), wobec tej samej sieci uczonej offline na tej samej liczbie kroków nauczyciela — i czy DRUGIE, podobne zadanie oraz powrót po zmianie idą szybciej. Tej ostatniej części nikt nie mierzył.
+
+**Nauczyciel w symulacji:** klasyczny regulator z celem z chwili przyłożenia (jak L4p z dokładki 96a); przejmuje sterowanie, gdy błąd ucznia przekroczy próg ustalony przed pilotem; każde przejęcie i każdy krok nauczyciela liczone w koszcie. Ograniczenie: nauczyciel symulowany jest doskonały i niezmordowany, człowiek nie — wynik to górna granica.
+
+| Uczeń | Rola | Opis |
+|---|---|---|
+| NA_ŻYWO | z_nauczycielem (badany) | od losowych wag; przejęcia jak HG-DAgger; wagi aktualizowane w trakcie epizodu |
+| NA_ŻYWO_PO_EPIZODZIE | bez_mechanizmu | to samo, ale wagi aktualizowane dopiero po epizodzie |
+| OFFLINE | bez_mechanizmu (2) | najpierw N pokazów nauczyciela, potem uczenie offline; N = liczba kroków nauczyciela zużyta przez NA_ŻYWO (równy koszt) |
+| KLASYKA | klasyka | sam nauczyciel (pokazuje sufit) |
+| NA_ŻYWO z nauczycielem psującym (losowe przejęcia) | kontrola_negatywna | przewaga ma zniknąć |
+
+**Zadania:** A — dojście do celu; B — podobne (inny obszar celu albo ruchomy cel); zmiany po nauczeniu: opóźnienie 5 → 8, słabszy silnik, a po zbudowaniu kamery (E6/E7) przestawiona kamera. Ciała: C1 i `So100Torque`.
+
+**Miary:** próby robota do kryterium; przejęcia i kroki nauczyciela do kryterium; to samo dla zadania B (przenoszenie) i po zmianie (powrót). **ODRZUCONE**, jeśli NA_ŻYWO nie potrzebuje ≥ 2× mniej kroków nauczyciela niż OFFLINE do tego samego kryterium.
+
+## R0–R3 — Tor prawdziwego ramienia (KAŻDY etap tylko za wyraźną zgodą użytkownika; dopisane 2026-12-08 21:43 UTC)
+
+Zasady bez zmian: bez zgody na konkretny etap — żadnych komend do portów szeregowych ani USB. Przed R0: od użytkownika model ramienia i serw, kamera, czy jest ramię-lider, czy działa LeRobot. Bezpieczeństwo: limity kątów i prędkości, niski moment, pusty stół, człowiek przy zasilaniu, pierwszy ruch jednym stawem o kilka stopni.
+
+| Etap | Co | Miara |
+|---|---|---|
+| R0 | pomiar opóźnień kamery i serw (bez ruchu albo małe wolne ruchy jednym stawem) | opóźnienie w krokach; dopasowanie parametrów symulacji |
+| R1 | kamera z własnego ciała (E7, klasycznie): 4–6 póz z naklejką na chwytaku; potem przestawiona kamera | błąd trafienia; ruchy do ponownej kalibracji |
+| R2 | pętla na obrazie „cel − chwytak” (E6/TK2) wobec jednego spojrzenia przed ruchem | błąd i czas dojścia |
+| R3 | uczenie zadania z poprawkami człowieka (HIL-SERL z LeRobot albo Live Imitation; ramię-lider do przejęć) | minuty robota, minuty człowieka, przejęcia do kryterium — dla zadania 1, zadania podobnego 2 i po przestawieniu kamery |

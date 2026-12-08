@@ -150,3 +150,20 @@ Polecenie użytkownika: „My tutaj mieliśmy sprawdzać future of machine learn
 
 ### Uzupełnienie v7 (2026-12-05 13:17 UTC): robotyka i VLA
 Polecenie użytkownika: „Raczej skup się na właśnie robotyce, na tych VLA-ach niż na LLM-ach”. Dziedziną jest uczenie robotów, w szczególności modele vision-language-action; wyniki z modeli językowych tylko jako analogie. Środowiska testowe: symulatory manipulacji, tanie ramię opcjonalnie. Wcześniejsze uzupełnienie (zasady ogólne, nie pisanie robotem, ≥ 2 rodzaje środowisk) obowiązuje w obrębie robotyki: ≥ 2 różne rodzaje zadań lub ciał robota.
+
+
+## Aktualizacja v9 (2026-12-08 21:43 UTC, gałąź main-h49min) — ślepa plamka: nauczyciel w pętli i prawdziwe ramię
+
+Użytkownik zapytał, czemu sesja sama nie zaproponowała uczenia z poprawkami człowieka (Live Imitation, Stanford IRIS 2026: zadanie od zera w 17–40 min; HIL-SERL: 1–2,5 h; HIL-SERL działa w LeRobot na SO-100/SO-101 — oba były w notatkach z pierwszej rundy). Przyczyny (własna diagnoza):
+1. Zakaz „tylko symulacja” potraktowałem jak granicę pomysłów, a nie tylko działań. Tymczasem nauczyciela da się zasymulować (klasyczny regulator przejmujący sterowanie, liczba przejęć jako koszt).
+2. Szukałem mechanizmu wewnątrz ucznia (model ciała, dwa moduły, ruchy-pytania); dźwignia „tani nauczyciel” wypadła z pola widzenia.
+3. Bramka nowości odsiewała rzeczy istniejące; nie pytałem, czy istniejące już rozwiązuje cel użytkownika.
+4. Miara i rejestr kosztów nie miały miejsca na czas człowieka — czego nie liczymy, tego nie rozważamy.
+5. Przy pytaniu użytkownika o pierwszy test na prawdziwym ramieniu zaproponowałem tylko pomiary i klasykę, bez najkrótszej znanej drogi do nauki zadania.
+
+Zmiany (obowiązują od teraz):
+- **Bramka celu** przed bramką nowości (skill, krok 0): najtańsza znana droga do celu, także z człowiekiem, prawdziwym ramieniem albo klasyką, wchodzi do planu jako uczeń do pobicia albo zalecenie. Co rundę literatury: jedno zdanie „co dziś najszybciej dowozi cel użytkownika”.
+- **Rejestr kosztów** zawiera minuty nauczyciela, liczbę przejęć sterowania i pokazów, minuty robota.
+- **Nowa rola** w planach: `z_nauczycielem` (`src/analysis/plan_check.py`).
+- **E8** (symulacja): uczenie na żywo z poprawkami nauczyciela — pierwsze zadanie, drugie podobne, powrót po zmianie (`eksperymenty.md`).
+- **Tor prawdziwego ramienia R0–R3** (`eksperymenty.md`): R0 opóźnienia, R1 kamera z ciała, R2 pętla na obrazie, R3 uczenie z poprawkami człowieka (HIL-SERL z LeRobot albo Live Imitation). KAŻDY etap tylko za wyraźną zgodą użytkownika na ten konkretny etap; zasady bezpieczeństwa bez zmian.

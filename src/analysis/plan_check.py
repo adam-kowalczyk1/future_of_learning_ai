@@ -9,7 +9,7 @@ import json
 import sys
 
 ROLE = {"bez_mechanizmu", "badany", "klasyka", "kontrola_negatywna", "jeden_model_tej_samej_wielkosci",
-        "przeciety_kanal", "atrapy", "obca_struktura", "inny"}
+        "przeciety_kanal", "atrapy", "obca_struktura", "z_nauczycielem", "inny"}
 
 
 def check(plan: dict) -> list[str]:
