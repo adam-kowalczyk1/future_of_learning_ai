@@ -1,0 +1,99 @@
+{
+  "port": "/dev/cu.usbmodem-USUNIĘTO",
+  "id": "so101_follower",
+  "zatwierdzone_stanowisko": false,
+  "polecenie": "przenieś klocek do pojemnika",
+  "pozy": {
+    "park": {
+      "shoulder_pan": 2046,
+      "shoulder_lift": 1559,
+      "elbow_flex": 2266,
+      "wrist_flex": 2871,
+      "wrist_roll": 2038
+    },
+    "obserwacja": {
+      "shoulder_pan": 2027,
+      "shoulder_lift": 1614,
+      "elbow_flex": 2116,
+      "wrist_flex": 2894,
+      "wrist_roll": 2038
+    },
+    "nad_pobraniem": null,
+    "pobranie": null,
+    "nad_celem": null,
+    "odłożenie": null,
+    "spoczynek": {
+      "shoulder_pan": 2024,
+      "shoulder_lift": 721,
+      "elbow_flex": 3121,
+      "wrist_flex": 2887,
+      "wrist_roll": 2042,
+      "gripper": 2041
+    }
+  },
+  "chwytak": {
+    "otwarty": null,
+    "chwyt": null
+  },
+  "limity": {
+    "shoulder_pan": [
+      1707,
+      2389
+    ],
+    "shoulder_lift": null,
+    "elbow_flex": null,
+    "wrist_flex": null,
+    "wrist_roll": null,
+    "gripper": null
+  },
+  "kamera": {
+    "nazwa": "USB Camera",
+    "indeks": 0,
+    "szerokość": 1280,
+    "wysokość": 800,
+    "aruco_id": 7
+  },
+  "kamera_górna": {
+    "nazwa": "iPhone (Continuity Camera)",
+    "indeks": 1,
+    "szerokość": 1920,
+    "wysokość": 1440,
+    "pobranie": null,
+    "cel": null,
+    "kadr_modelu": [
+      440,
+      220,
+      760,
+      1080
+    ]
+  },
+  "geometria": {
+    "minimalne_z_mm": 0,
+    "promień_podstawy_mm": null
+  },
+  "detekcja": {
+    "tryb": "puste-tło",
+    "tło": "puste-pole.png",
+    "obszar": [
+      677,
+      665,
+      266,
+      299
+    ],
+    "pole_min_px": 140,
+    "pole_max_px": 4200,
+    "szerokość_min_px": 12,
+    "wysokość_min_px": 12,
+    "pole_przy_szczękach": null
+  },
+  "park_podparty": false,
+  "plan_z_kadru": null,
+  "opis_stanowiska": "Kadr z góry: podstawa ramienia jest u góry obrazu, +x (do przodu) biegnie w dół obrazu, +y w prawo obrazu. Pole pracy to mata przed ramieniem. Po stronie +y obok podstawy stoją szklanka i kubek, a dalej leżą kable i zasilacz: nie zbliżaj się do nich. Obrót podstawy jest ograniczony do ±30°. Mata leży mniej więcej na nominalnym z = 10–18 mm (model zawyża wysokość). Przy płaskich przedmiotach schodź krokami po 5 mm; gdy odczytane z przestaje maleć mimo niższego celu, końcówka dotyka maty i niżej nie schodź. Kadr z boku (kamera MacBooka) stoi nisko na końcu maty naprzeciw ramienia i patrzy w stronę podstawy, czyli wzdłuż −x: podstawa jest w głębi, bliżej kamery znaczy większe x, prawa strona obrazu to +y (szklanka). Widać na nim wprost wysokość chwytaka nad matą i to, czy chwytak trzyma przedmiot.",
+  "katalog_timelapse": "~/Desktop",
+  "kamera_boczna": {
+    "nazwa": "FaceTime HD Camera",
+    "indeks": 2,
+    "szerokość": 1280,
+    "wysokość": 720
+  }
+}

@@ -1,0 +1,257 @@
+[
+ {
+  "start": "2026-12-08T20:58:53+01:00",
+  "polecenie": "Na macie leżą płytki z literami. Ułóż z nich napis OPUS: weź płytki O, P, U i S i ustaw je obok siebie w jednej linii w ",
+  "czas_s": 391.0,
+  "wywołania_modelu": 21,
+  "ruchy_wykonane": {
+   "gripper": 4,
+   "move_xyz": 16
+  },
+  "ruchy_odrzucone_przez_kontroler": 0,
+  "zatrzymane_ręcznie": true,
+  "kadr_wspomniany_w_turach": {
+   "z góry": 16,
+   "z boku": 0,
+   "z nadgarstka": 13
+  },
+  "opóźnienie_modelu_s": {
+   "mediana": 8.0,
+   "maks": 30.0,
+   "średnia": 9.7
+  },
+  "obserwacja_s_mediana": 4.0,
+  "tury_czekania_na_ludzi_lub_obraz": 1,
+  "tury_z_problemem_obrazu": 0
+ },
+ {
+  "start": "2026-12-08T21:07:41+01:00",
+  "polecenie": "Test połączenia bez ruchu. Odpowiedz jednym zdaniem i zakończ akcją done.",
+  "czas_s": 10.0,
+  "wywołania_modelu": 1,
+  "ruchy_wykonane": {},
+  "ruchy_odrzucone_przez_kontroler": 0,
+  "zatrzymane_ręcznie": false,
+  "kadr_wspomniany_w_turach": {
+   "z góry": 0,
+   "z boku": 0,
+   "z nadgarstka": 0
+  },
+  "opóźnienie_modelu_s": {
+   "mediana": 2.0,
+   "maks": 2.0,
+   "średnia": 2.0
+  },
+  "obserwacja_s_mediana": 8.0,
+  "tury_czekania_na_ludzi_lub_obraz": 0,
+  "tury_z_problemem_obrazu": 0
+ },
+ {
+  "start": "2026-12-08T21:11:39+01:00",
+  "polecenie": "Na macie leżą płytki z literami. Ułóż z nich napis OPUS: płytki O, P, U i S obok siebie w jednej linii w wolnym miejscu ",
+  "czas_s": 106.0,
+  "wywołania_modelu": 6,
+  "ruchy_wykonane": {
+   "move_xyz": 1,
+   "rest": 1
+  },
+  "ruchy_odrzucone_przez_kontroler": 0,
+  "zatrzymane_ręcznie": false,
+  "kadr_wspomniany_w_turach": {
+   "z góry": 1,
+   "z boku": 2,
+   "z nadgarstka": 2
+  },
+  "opóźnienie_modelu_s": {
+   "mediana": 7.5,
+   "maks": 14.0,
+   "średnia": 8.3
+  },
+  "obserwacja_s_mediana": 6.0,
+  "tury_czekania_na_ludzi_lub_obraz": 2,
+  "tury_z_problemem_obrazu": 0
+ },
+ {
+  "start": "2026-12-08T21:14:26+01:00",
+  "polecenie": "Na macie leżą płytki z literami. Ułóż z nich napis OPUS: płytki O, P, U i S obok siebie w jednej linii w wolnym miejscu ",
+  "czas_s": 1928.0,
+  "wywołania_modelu": 114,
+  "ruchy_wykonane": {
+   "move_xyz": 93,
+   "rest": 1
+  },
+  "ruchy_odrzucone_przez_kontroler": 1,
+  "zatrzymane_ręcznie": false,
+  "kadr_wspomniany_w_turach": {
+   "z góry": 27,
+   "z boku": 28,
+   "z nadgarstka": 10
+  },
+  "opóźnienie_modelu_s": {
+   "mediana": 6.0,
+   "maks": 115.0,
+   "średnia": 10.0
+  },
+  "obserwacja_s_mediana": 5.0,
+  "tury_czekania_na_ludzi_lub_obraz": 11,
+  "tury_z_problemem_obrazu": 12
+ },
+ {
+  "start": "2026-12-08T21:55:27+01:00",
+  "polecenie": "ramie ma poskładać ładnie te gacie",
+  "czas_s": 127.0,
+  "wywołania_modelu": 7,
+  "ruchy_wykonane": {
+   "gripper": 1,
+   "move_xyz": 3
+  },
+  "ruchy_odrzucone_przez_kontroler": 1,
+  "zatrzymane_ręcznie": false,
+  "kadr_wspomniany_w_turach": {
+   "z góry": 0,
+   "z boku": 1,
+   "z nadgarstka": 0
+  },
+  "opóźnienie_modelu_s": {
+   "mediana": 9.0,
+   "maks": 16.0,
+   "średnia": 9.1
+  },
+  "obserwacja_s_mediana": 5.0,
+  "tury_czekania_na_ludzi_lub_obraz": 2,
+  "tury_z_problemem_obrazu": 0
+ },
+ {
+  "start": "2026-12-08T21:58:42+01:00",
+  "polecenie": "dawaj dalej",
+  "czas_s": 18.0,
+  "wywołania_modelu": 1,
+  "ruchy_wykonane": {},
+  "ruchy_odrzucone_przez_kontroler": 0,
+  "zatrzymane_ręcznie": false,
+  "kadr_wspomniany_w_turach": {
+   "z góry": 1,
+   "z boku": 0,
+   "z nadgarstka": 0
+  },
+  "opóźnienie_modelu_s": {
+   "mediana": 12.0,
+   "maks": 12.0,
+   "średnia": 12.0
+  },
+  "obserwacja_s_mediana": 6.0,
+  "tury_czekania_na_ludzi_lub_obraz": 1,
+  "tury_z_problemem_obrazu": 0
+ },
+ {
+  "start": "2026-12-08T22:00:13+01:00",
+  "polecenie": "ramie ma poskładać ładnie te gacie",
+  "czas_s": 648.0,
+  "wywołania_modelu": 42,
+  "ruchy_wykonane": {
+   "gripper": 8,
+   "move_xyz": 32,
+   "rest": 1
+  },
+  "ruchy_odrzucone_przez_kontroler": 0,
+  "zatrzymane_ręcznie": false,
+  "kadr_wspomniany_w_turach": {
+   "z góry": 5,
+   "z boku": 4,
+   "z nadgarstka": 7
+  },
+  "opóźnienie_modelu_s": {
+   "mediana": 5.5,
+   "maks": 27.0,
+   "średnia": 6.4
+  },
+  "obserwacja_s_mediana": 5.0,
+  "tury_czekania_na_ludzi_lub_obraz": 0,
+  "tury_z_problemem_obrazu": 2
+ },
+ {
+  "start": "2026-12-08T22:14:57+01:00",
+  "polecenie": "jest złóż bokserki ponownie ładnie",
+  "czas_s": 186.0,
+  "wywołania_modelu": 0,
+  "ruchy_wykonane": {},
+  "ruchy_odrzucone_przez_kontroler": 0,
+  "zatrzymane_ręcznie": true,
+  "kadr_wspomniany_w_turach": {
+   "z góry": 0,
+   "z boku": 0,
+   "z nadgarstka": 0
+  },
+  "opóźnienie_modelu_s": [],
+  "obserwacja_s_mediana": 9.0,
+  "tury_czekania_na_ludzi_lub_obraz": 0,
+  "tury_z_problemem_obrazu": 0
+ },
+ {
+  "start": "2026-12-08T22:18:55+01:00",
+  "polecenie": "złóż bokserki ponownie ładnie w kostkę",
+  "czas_s": 39.0,
+  "wywołania_modelu": 0,
+  "ruchy_wykonane": {},
+  "ruchy_odrzucone_przez_kontroler": 0,
+  "zatrzymane_ręcznie": true,
+  "kadr_wspomniany_w_turach": {
+   "z góry": 0,
+   "z boku": 0,
+   "z nadgarstka": 0
+  },
+  "opóźnienie_modelu_s": [],
+  "obserwacja_s_mediana": 10.0,
+  "tury_czekania_na_ludzi_lub_obraz": 0,
+  "tury_z_problemem_obrazu": 0
+ },
+ {
+  "start": "2026-12-08T22:20:01+01:00",
+  "polecenie": "Test trybu maksymalnego, bez ruchu: opisz w dwóch zdaniach, co leży na macie, i zakończ akcją done.",
+  "czas_s": 15.0,
+  "wywołania_modelu": 1,
+  "ruchy_wykonane": {},
+  "ruchy_odrzucone_przez_kontroler": 0,
+  "zatrzymane_ręcznie": false,
+  "kadr_wspomniany_w_turach": {
+   "z góry": 0,
+   "z boku": 0,
+   "z nadgarstka": 0
+  },
+  "opóźnienie_modelu_s": {
+   "mediana": 11.0,
+   "maks": 11.0,
+   "średnia": 11.0
+  },
+  "obserwacja_s_mediana": 4.0,
+  "tury_czekania_na_ludzi_lub_obraz": 0,
+  "tury_z_problemem_obrazu": 0
+ },
+ {
+  "start": "2026-12-08T22:27:37+01:00",
+  "polecenie": "Złóż bokserki ponownie ładnie w kostkę. Wnioski z poprzedniej próby: materiał dało się chwycić dopiero po zejściu do oko",
+  "czas_s": 1128.0,
+  "wywołania_modelu": 66,
+  "ruchy_wykonane": {
+   "gripper": 11,
+   "move_joints": 2,
+   "move_xyz": 25,
+   "rest": 1
+  },
+  "ruchy_odrzucone_przez_kontroler": 3,
+  "zatrzymane_ręcznie": false,
+  "kadr_wspomniany_w_turach": {
+   "z góry": 14,
+   "z boku": 13,
+   "z nadgarstka": 11
+  },
+  "opóźnienie_modelu_s": {
+   "mediana": 4.0,
+   "maks": 70.0,
+   "średnia": 7.8
+  },
+  "obserwacja_s_mediana": 6.0,
+  "tury_czekania_na_ludzi_lub_obraz": 17,
+  "tury_z_problemem_obrazu": 9
+ }
+]
