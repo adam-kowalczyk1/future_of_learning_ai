@@ -105,6 +105,13 @@ Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny tes
 - **Zmiany po prerejestracji:** brak.
 - **Raport:** `to_human/RAPORT_E6_kamera.md`.
 
+## E9 — pchanie klocka bez oceny „udało się”: czy ciekawość pomaga? (Iteracja 101)
+- **Werdykt: NIEROZSTRZYGNIĘTE.** Uczeń, który sam wybiera pchnięcia tam, gdzie jego 5 modeli się nie zgadza (D), jest tylko trochę lepszy od losowych pchnięć: średni sukces w trakcie nauki 0,70 wobec 0,68 (kwadrat) i 0,64 wobec 0,62 (prostokąt); różnica nie przechodzi zapisanego progu pewności.
+- **Najlepiej wypadł uczeń, który sam wybiera cele według własnego postępu (LP):** 0,71 i 0,68; do poziomu 60% trafień potrzebował 450 i 400 pchnięć wobec 500 i 700 przy losowych. Pewne na prostokącie, na kwadracie za mało.
+- **Sama „ciekawość” bez zabezpieczeń (D0) jest gorsza od losowych pchnięć** na obu klockach (0,60 i 0,58) — także bez śliskiego rogu, więc to nie wina szumu, tylko marnowania pchnięć na skrajne ruchy.
+- Wszyscy uczniowie biją regułę wpisaną ręcznie przy dokładności 5 mm (0,61 na kwadracie, 0,32 na prostokącie); przy 15 mm reguła ręczna jest prawie tak dobra (0,89 i 0,82 wobec 0,93–0,97).
+- **Analiza dodatkowa (niezarejestrowana): 5 modeli często myli się zgodnie.** Od 18% do 45% dużych błędów poprzedzała niska rozbieżność modeli (0,50 = brak ostrzegania). Raport: `to_human/RAPORT_E9.md`.
+
 ## Commity od ostatniego raportu (`git log --oneline 49d4022..HEAD`, przed tym commitem)
 ```
 2828d2d research(protocol): Iteracja 96c — dokładka E5
@@ -139,7 +146,6 @@ ab7c555 Korekta po przeglądzie (E1, E2, E5)
 - **Dławienie przez macOS:** procesy z aplikacji są dławione, gdy okno jest schowane, więc biegi idą przez launchd z ProcessType Interactive.
 
 ## Co liczę teraz i co dalej
-- **WSTRZYMANE na polecenie użytkownika (2026-12-09 15:05 UTC): nic się nie liczy.** E9 — bieg główny zatrzymany przy 180 z 312 wyników (122 z 216 biegów uczenia); 9 biegów przerwanych w trakcie policzy się od nowa, gotowe wyniki zostają. E6b — rdzeń na SO-100 zatrzymany przy 9 z 24 biegów; 9 przerwanych ma punkty kontrolne (krok 1800–2400 z 6000) i wznowi się od nich. Wyników nie analizowałem. Wznowienie po 45 minutach (ok. 15:52 UTC), zgodnie z poleceniem użytkownika: `bash scripts/run_E9.sh main` i rdzeń E6b na C2 (oba przez launchd, pomijają gotowe wyniki).
-- **Teraz (2026-12-09 12:40 UTC): dwa biegi naraz.** (1) **E9 — bieg główny** (robot uczy się pchać klocek bez oceny „udało się” i sam wybiera ćwiczenia): ruszył 12:12 UTC po zgodzie użytkownika, 216 biegów uczenia, ok. 5–6 h przy dzielonym procesorze; kryteria zapisane (Iteracja 101 z dopiskiem, commit 9cbb95d). Czas wyboru pchnięcia z tego biegu jest nieporównywalny — zmierzę go osobno po biegu. (2) **E6b — rdzeń na SO-100**: liczy od 11:12 UTC, ok. 5 h; część wspólna na ramieniu 2-członowym skończona, jeszcze nieanalizowana. Dodatki E6b tylko po zgodzie użytkownika.
-- **Po werdykcie E9: E10 — trzy rundy samodoskonalenia.** Kod, testy, analiza i plan gotowe (PLAN OK), bez pomiaru. Decyzje użytkownika z 2026-12-09: runda 0 = uczeń E9 po ok. 250 pchnięciach; sufit = najlepszy uczeń po ok. 10 tys. pchnięć; kryteria rund jako odsetek zamkniętej luki do sufitu (R1 ≥ 30%, R2 ≥ 15%, R3 bez spadku); alarm pokrycia = spadek większy niż 2× rozrzut między ziarnami w wariancie D; punkt odniesienia „więcej losowych pchnięć” zostaje. Ostateczne progi po pilocie E10, potem pytanie o bieg.
+- **Teraz (2026-12-09 19:15 UTC):** (1) **E10 — pilot** trzech rund samodoskonalenia liczy się od 19:09 UTC (runda 0 = uczeń LP z E9 po 250 pchnięciach; po pilocie ustalam progi alarmów i sufit, zapisuję prerejestrację i pytam o bieg główny). (2) **E6b — rdzeń na SO-100:** 18 z 24 biegów; po końcu analiza i raport. (3) E9: został osobny pomiar czasu wyboru pchnięcia na wolnym procesorze. Biegi E9 i E6b były wstrzymane na polecenie użytkownika 15:05–15:52 UTC; gotowe wyniki zostały, przerwane biegi policzyły się od nowa albo od punktów kontrolnych.
+- **Potem: R4 w symulacji** (polecenie użytkownika po recenzji architektury): zmiana tarcia podkładki przy pchaniu; prosta korekta o ostatni błąd wobec jednego modelu wobec pięciu modeli; pełna lista kroków (plan, kod, testy, pilot, prerejestracja, bieg, raport). SmolVLA, EEG, E11b, E11c — nie teraz.
 - **Dalej:** zadanie, w którym planista jest potrzebny (obiekt znika z kadru), E8 (uczenie z poprawkami nauczyciela). Dla sprzętu: pomiar opóźnienia toru kamery OV9281 (z Terminala użytkownika).

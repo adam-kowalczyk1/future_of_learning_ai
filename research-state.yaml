@@ -1,7 +1,8 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: POMIARY (gałąź pomiary-lokalne, M1 Max)
-ostatni_zapis: "2026-12-09 03:10 UTC"
+ostatni_zapis: "2026-12-09 19:15 UTC"
 iteracje_zakonczone:
+  101: "NIEROZSTRZYGNIĘTE (E9, 12 ziaren, SO-ARM100 w MuJoCo, pchanie klocka bez sędziego, próg 5 mm / 5°) — pole pod krzywą sukcesu D − L +0,021 (KW, p = 0,029) i +0,025 (PR, p = 0,014), mediana pchnięć do 0,6: D 500 / 600 wobec L 500 / 700; LP − L +0,029 (p = 0,0076) i +0,065 (p = 0,0002), mediana 450 / 400; surowa rozbieżność D0 gorsza od losowych (−0,085 / −0,041), także bez łaty szumu; wszyscy nad klasyką HEUR (0,607 / 0,322); kontrola POMIESZANE 0,05 / 0,03. Analiza dodatkowa niezarejestrowana: 18–45% dużych błędów poprzedzała niska rozbieżność 5 modeli (logs/E9/zgodnosc_modeli.json). Runda 0 dla E10: LP po ok. 250 pchnięciach (0,53)."
   korekta_po_przegladzie: "2026-12-06 10:34 UTC, findings 1zc: E1 = lepszy START po usterce (nie szybsze uczenie; test po ziarnach p = 1/4096; klasyka bez poprawnej budowy); E2 = świeży odczyt przy napędzie (para = planista + ręczne prawo, nie dwa uczące się modele; klasyka przy napędzie 0,0078 ≈ para 0,0071); E5 = jeden rytm 100 ms (+1,1%), „ten sam budżet” = te same wywołania sieci; E3 kontrola R_pop_pom niszczy też ciągłość; E4 R² sondy to odczytywalność, nie użycie"
   96b: "NIEROZSTRZYGNIĘTE (dokładka E3, 12 ziaren) — G1: pole R_pop/R_rff 0,892, p = 0,099; zerowy strzał 0,026 wobec 0,042 (p = 0,011): lokalność daje lepszy start w nowym rejonie, płynny kod globalny startuje jak XY; findings 1zg"
   95: "ODRZUCONE (E4, 12 ziaren) — dawka zmienności w treningu pomaga po usterce z rodziny (U4 −33%, U1 −3%), ale historia przetasowana w czasie działa tak samo (POM_wzm ≈ H_wzm), R² sondy wzmocnienia nie przewiduje kosztu po usterce (ρ = −0,06) i jest wyższe przy stałym ciele (0,158) niż przy dawce (0,088); koszt przed ↔ po ρ = −0,31; findings 1zf"
