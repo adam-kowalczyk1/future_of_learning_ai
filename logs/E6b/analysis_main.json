@@ -1,0 +1,1252 @@
+{
+ "etap": "main",
+ "ziarna": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11
+ ],
+ "ciala": {
+  "C1": {
+   "J": {
+    "DWIE_LOS": [
+     0.08414,
+     0.08859,
+     0.10458,
+     0.13928
+    ],
+    "DWIE_ZN": [
+     0.06109,
+     0.06983,
+     0.07897,
+     0.09301
+    ],
+    "ZN_PRZECIETY": [
+     0.0668,
+     0.13947,
+     0.24601,
+     0.31063
+    ],
+    "DWIE_20": [
+     0.05572,
+     0.10475,
+     0.21709,
+     0.30404
+    ],
+    "PLAN": [
+     0.30139,
+     0.30797,
+     0.30556,
+     0.30216
+    ],
+    "JEDEN": [
+     0.2284,
+     0.22353,
+     0.22774,
+     0.24224
+    ],
+    "KLAS": [
+     0.03626,
+     0.04903,
+     0.05961,
+     0.07299
+    ],
+    "SZYBKA": [
+     0.06034,
+     0.09512,
+     0.2567,
+     0.39664
+    ],
+    "KLAS_STR": [
+     0.03556,
+     0.04627,
+     0.05772,
+     0.06945
+    ]
+   },
+   "J_srednie": {
+    "DWIE_LOS": 0.10407,
+    "DWIE_ZN": 0.07666,
+    "ZN_PRZECIETY": 0.19121,
+    "DWIE_20": 0.17205,
+    "PLAN": 0.30425,
+    "JEDEN": 0.23246,
+    "KLAS": 0.05447,
+    "SZYBKA": 0.20208,
+    "KLAS_STR": 0.05225
+   },
+   "J_nieruchomy": {
+    "DWIE_LOS": [
+     0.0076,
+     0.00841,
+     0.00977,
+     0.01236
+    ],
+    "DWIE_ZN": [
+     0.00776,
+     0.00779,
+     0.00811,
+     0.00896
+    ],
+    "DWIE_20": [
+     0.0067,
+     0.01099,
+     0.05655,
+     0.11582
+    ],
+    "PLAN": [
+     0.00981,
+     0.01004,
+     0.01046,
+     0.01086
+    ],
+    "JEDEN": [
+     0.01343,
+     0.01489,
+     0.01579,
+     0.01757
+    ],
+    "KLAS": [
+     0.00634,
+     0.00846,
+     0.01032,
+     0.01159
+    ],
+    "SZYBKA": [
+     0.00911,
+     0.01922,
+     0.12113,
+     0.20684
+    ]
+   },
+   "przewaga": {
+    "DWIE_20": {
+     "punkty": [
+      {
+       "LAT": 2,
+       "wobec_PLAN": {
+        "stosunek": 0.1849,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "wobec_JEDEN": {
+        "stosunek": 0.244,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "przechodzi": true
+      },
+      {
+       "LAT": 4,
+       "wobec_PLAN": {
+        "stosunek": 0.3401,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "wobec_JEDEN": {
+        "stosunek": 0.4686,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "przechodzi": true
+      },
+      {
+       "LAT": 6,
+       "wobec_PLAN": {
+        "stosunek": 0.7105,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "wobec_JEDEN": {
+        "stosunek": 0.9532,
+        "p": 0.2607421875,
+        "lepszy_w": 7
+       },
+       "przechodzi": false
+      },
+      {
+       "LAT": 8,
+       "wobec_PLAN": {
+        "stosunek": 1.0062,
+        "p": 0.71435546875,
+        "lepszy_w": 5
+       },
+       "wobec_JEDEN": {
+        "stosunek": 1.2551,
+        "p": 1.0,
+        "lepszy_w": 0
+       },
+       "przechodzi": false
+      }
+     ],
+     "ile_przechodzi": 2
+    },
+    "DWIE_LOS": {
+     "punkty": [
+      {
+       "LAT": 2,
+       "wobec_PLAN": {
+        "stosunek": 0.2792,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "wobec_JEDEN": {
+        "stosunek": 0.3684,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "przechodzi": true
+      },
+      {
+       "LAT": 4,
+       "wobec_PLAN": {
+        "stosunek": 0.2876,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "wobec_JEDEN": {
+        "stosunek": 0.3963,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "przechodzi": true
+      },
+      {
+       "LAT": 6,
+       "wobec_PLAN": {
+        "stosunek": 0.3423,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "wobec_JEDEN": {
+        "stosunek": 0.4592,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "przechodzi": true
+      },
+      {
+       "LAT": 8,
+       "wobec_PLAN": {
+        "stosunek": 0.461,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "wobec_JEDEN": {
+        "stosunek": 0.575,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "przechodzi": true
+      }
+     ],
+     "ile_przechodzi": 4
+    },
+    "DWIE_ZN": {
+     "punkty": [
+      {
+       "LAT": 2,
+       "wobec_PLAN": {
+        "stosunek": 0.2027,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "wobec_JEDEN": {
+        "stosunek": 0.2675,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "przechodzi": true
+      },
+      {
+       "LAT": 4,
+       "wobec_PLAN": {
+        "stosunek": 0.2267,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "wobec_JEDEN": {
+        "stosunek": 0.3124,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "przechodzi": true
+      },
+      {
+       "LAT": 6,
+       "wobec_PLAN": {
+        "stosunek": 0.2584,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "wobec_JEDEN": {
+        "stosunek": 0.3467,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "przechodzi": true
+      },
+      {
+       "LAT": 8,
+       "wobec_PLAN": {
+        "stosunek": 0.3078,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "wobec_JEDEN": {
+        "stosunek": 0.3839,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "przechodzi": true
+      }
+     ],
+     "ile_przechodzi": 4
+    }
+   },
+   "testy": {
+    "srednie_DWIE_ZN<DWIE_LOS": {
+     "stosunek": 0.7366,
+     "p": 0.000244140625,
+     "lepszy_w": 12
+    },
+    "LAT_DWIE_ZN<DWIE_LOS": [
+     {
+      "stosunek": 0.7261,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.7883,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.7551,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.6677,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     }
+    ],
+    "srednie_DWIE_LOS<DWIE_20": {
+     "stosunek": 0.6049,
+     "p": 0.000244140625,
+     "lepszy_w": 12
+    },
+    "LAT_DWIE_LOS<DWIE_20": [
+     {
+      "stosunek": 1.5101,
+      "p": 1.0,
+      "lepszy_w": 0
+     },
+     {
+      "stosunek": 0.8457,
+      "p": 0.0029296875,
+      "lepszy_w": 9
+     },
+     {
+      "stosunek": 0.4817,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.4581,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     }
+    ],
+    "srednie_DWIE_ZN<DWIE_20": {
+     "stosunek": 0.4455,
+     "p": 0.000244140625,
+     "lepszy_w": 12
+    },
+    "LAT_DWIE_ZN<DWIE_20": [
+     {
+      "stosunek": 1.0964,
+      "p": 0.996337890625,
+      "lepszy_w": 2
+     },
+     {
+      "stosunek": 0.6666,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.3637,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.3059,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     }
+    ],
+    "srednie_DWIE_LOS<ZN_PRZECIETY": {
+     "stosunek": 0.5443,
+     "p": 0.000244140625,
+     "lepszy_w": 12
+    },
+    "LAT_DWIE_LOS<ZN_PRZECIETY": [
+     {
+      "stosunek": 1.2595,
+      "p": 0.996337890625,
+      "lepszy_w": 2
+     },
+     {
+      "stosunek": 0.6351,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.4251,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.4484,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     }
+    ],
+    "srednie_DWIE_ZN<ZN_PRZECIETY": {
+     "stosunek": 0.4009,
+     "p": 0.000244140625,
+     "lepszy_w": 12
+    },
+    "LAT_DWIE_ZN<ZN_PRZECIETY": [
+     {
+      "stosunek": 0.9145,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.5007,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.321,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.2994,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     }
+    ],
+    "srednie_KLAS<DWIE_ZN": {
+     "stosunek": 0.7106,
+     "p": 0.000244140625,
+     "lepszy_w": 12
+    },
+    "LAT_KLAS<DWIE_ZN": [
+     {
+      "stosunek": 0.5935,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.7022,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.7548,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.7848,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     }
+    ],
+    "srednie_DWIE_ZN<KLAS": {
+     "stosunek": 1.4072,
+     "p": 1.0,
+     "lepszy_w": 0
+    },
+    "LAT_DWIE_ZN<KLAS": [
+     {
+      "stosunek": 1.6849,
+      "p": 1.0,
+      "lepszy_w": 0
+     },
+     {
+      "stosunek": 1.4242,
+      "p": 1.0,
+      "lepszy_w": 0
+     },
+     {
+      "stosunek": 1.3248,
+      "p": 1.0,
+      "lepszy_w": 0
+     },
+     {
+      "stosunek": 1.2741,
+      "p": 1.0,
+      "lepszy_w": 0
+     }
+    ],
+    "srednie_KLAS_STR<DWIE_ZN": {
+     "stosunek": 0.6816,
+     "p": 0.000244140625,
+     "lepszy_w": 12
+    },
+    "LAT_KLAS_STR<DWIE_ZN": [
+     {
+      "stosunek": 0.582,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.6626,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.731,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.7468,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     }
+    ],
+    "srednie_DWIE_ZN<KLAS_STR": {
+     "stosunek": 1.4671,
+     "p": 1.0,
+     "lepszy_w": 0
+    },
+    "LAT_DWIE_ZN<KLAS_STR": [
+     {
+      "stosunek": 1.7181,
+      "p": 1.0,
+      "lepszy_w": 0
+     },
+     {
+      "stosunek": 1.5093,
+      "p": 1.0,
+      "lepszy_w": 0
+     },
+     {
+      "stosunek": 1.368,
+      "p": 1.0,
+      "lepszy_w": 0
+     },
+     {
+      "stosunek": 1.3391,
+      "p": 1.0,
+      "lepszy_w": 0
+     }
+    ],
+    "srednie_KLAS_STR<DWIE_LOS": {
+     "stosunek": 0.5021,
+     "p": 0.000244140625,
+     "lepszy_w": 12
+    },
+    "LAT_KLAS_STR<DWIE_LOS": [
+     {
+      "stosunek": 0.4226,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.5223,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.552,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.4986,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     }
+    ],
+    "srednie_KLAS<DWIE_LOS": {
+     "stosunek": 0.5234,
+     "p": 0.000244140625,
+     "lepszy_w": 12
+    },
+    "LAT_KLAS<DWIE_LOS": [
+     {
+      "stosunek": 0.4309,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.5535,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.57,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.5241,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     }
+    ]
+   },
+   "kontrola_20ms": {
+    "stosunek_ZN_do_20": 1.0964,
+    "przechodzi": true
+   },
+   "koszt_z_gory": {
+    "DWIE_LOS": {
+     "kroki_treningu": 4800,
+     "lr": 0.003,
+     "params_szybka": 1602,
+     "czas_s_mediana": 3373.2
+    },
+    "DWIE_ZN": {
+     "kroki_treningu": 4800,
+     "lr": 0.003,
+     "params_szybka": 1698,
+     "czas_s_mediana": 3248.6
+    }
+   },
+   "proby_po_zmianie": {}
+  },
+  "C2": {
+   "J": {
+    "DWIE_LOS": [
+     0.05188,
+     0.05036,
+     0.05498,
+     0.07217
+    ],
+    "DWIE_ZN": [
+     0.03844,
+     0.04336,
+     0.05377,
+     0.06174
+    ],
+    "ZN_PRZECIETY": [
+     0.09893,
+     0.22646,
+     0.32092,
+     0.38077
+    ],
+    "DWIE_20": [
+     0.03394,
+     0.14295,
+     0.3006,
+     0.4146
+    ],
+    "PLAN": [
+     0.22157,
+     0.22576,
+     0.2298,
+     0.23458
+    ],
+    "JEDEN": [
+     0.15921,
+     0.16818,
+     0.18128,
+     0.19247
+    ],
+    "KLAS": [
+     0.03898,
+     0.04836,
+     0.05718,
+     0.06976
+    ],
+    "SZYBKA": [
+     0.03344,
+     0.39548,
+     0.51043,
+     0.54017
+    ],
+    "KLAS_STR": [
+     0.03743,
+     0.04531,
+     0.05481,
+     0.06352
+    ]
+   },
+   "J_srednie": {
+    "DWIE_LOS": 0.05732,
+    "DWIE_ZN": 0.04959,
+    "ZN_PRZECIETY": 0.25659,
+    "DWIE_20": 0.22435,
+    "PLAN": 0.22803,
+    "JEDEN": 0.17535,
+    "KLAS": 0.05357,
+    "SZYBKA": 0.38416,
+    "KLAS_STR": 0.05027
+   },
+   "J_nieruchomy": {
+    "DWIE_LOS": [
+     0.01401,
+     0.01393,
+     0.01492,
+     0.01711
+    ],
+    "DWIE_ZN": [
+     0.01397,
+     0.01513,
+     0.01658,
+     0.01701
+    ],
+    "DWIE_20": [
+     0.01181,
+     0.05513,
+     0.20016,
+     0.30766
+    ],
+    "PLAN": [
+     0.02302,
+     0.02257,
+     0.02234,
+     0.0223
+    ],
+    "JEDEN": [
+     0.01639,
+     0.01656,
+     0.01738,
+     0.0183
+    ],
+    "KLAS": [
+     0.01833,
+     0.0187,
+     0.01958,
+     0.02038
+    ],
+    "SZYBKA": [
+     0.01304,
+     0.32597,
+     0.44034,
+     0.52865
+    ]
+   },
+   "przewaga": {
+    "DWIE_20": {
+     "punkty": [
+      {
+       "LAT": 2,
+       "wobec_PLAN": {
+        "stosunek": 0.1532,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "wobec_JEDEN": {
+        "stosunek": 0.2132,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "przechodzi": true
+      },
+      {
+       "LAT": 4,
+       "wobec_PLAN": {
+        "stosunek": 0.6332,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "wobec_JEDEN": {
+        "stosunek": 0.85,
+        "p": 0.037353515625,
+        "lepszy_w": 9
+       },
+       "przechodzi": false
+      },
+      {
+       "LAT": 6,
+       "wobec_PLAN": {
+        "stosunek": 1.3081,
+        "p": 1.0,
+        "lepszy_w": 0
+       },
+       "wobec_JEDEN": {
+        "stosunek": 1.6581,
+        "p": 1.0,
+        "lepszy_w": 0
+       },
+       "przechodzi": false
+      },
+      {
+       "LAT": 8,
+       "wobec_PLAN": {
+        "stosunek": 1.7674,
+        "p": 1.0,
+        "lepszy_w": 0
+       },
+       "wobec_JEDEN": {
+        "stosunek": 2.1541,
+        "p": 1.0,
+        "lepszy_w": 0
+       },
+       "przechodzi": false
+      }
+     ],
+     "ile_przechodzi": 1
+    },
+    "DWIE_LOS": {
+     "punkty": [
+      {
+       "LAT": 2,
+       "wobec_PLAN": {
+        "stosunek": 0.2341,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "wobec_JEDEN": {
+        "stosunek": 0.3258,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "przechodzi": true
+      },
+      {
+       "LAT": 4,
+       "wobec_PLAN": {
+        "stosunek": 0.223,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "wobec_JEDEN": {
+        "stosunek": 0.2994,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "przechodzi": true
+      },
+      {
+       "LAT": 6,
+       "wobec_PLAN": {
+        "stosunek": 0.2393,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "wobec_JEDEN": {
+        "stosunek": 0.3033,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "przechodzi": true
+      },
+      {
+       "LAT": 8,
+       "wobec_PLAN": {
+        "stosunek": 0.3077,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "wobec_JEDEN": {
+        "stosunek": 0.375,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "przechodzi": true
+      }
+     ],
+     "ile_przechodzi": 4
+    },
+    "DWIE_ZN": {
+     "punkty": [
+      {
+       "LAT": 2,
+       "wobec_PLAN": {
+        "stosunek": 0.1735,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "wobec_JEDEN": {
+        "stosunek": 0.2415,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "przechodzi": true
+      },
+      {
+       "LAT": 4,
+       "wobec_PLAN": {
+        "stosunek": 0.1921,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "wobec_JEDEN": {
+        "stosunek": 0.2578,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "przechodzi": true
+      },
+      {
+       "LAT": 6,
+       "wobec_PLAN": {
+        "stosunek": 0.234,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "wobec_JEDEN": {
+        "stosunek": 0.2966,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "przechodzi": true
+      },
+      {
+       "LAT": 8,
+       "wobec_PLAN": {
+        "stosunek": 0.2632,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "wobec_JEDEN": {
+        "stosunek": 0.3208,
+        "p": 0.000244140625,
+        "lepszy_w": 12
+       },
+       "przechodzi": true
+      }
+     ],
+     "ile_przechodzi": 4
+    }
+   },
+   "testy": {
+    "srednie_DWIE_ZN<DWIE_LOS": {
+     "stosunek": 0.8651,
+     "p": 0.001953125,
+     "lepszy_w": 10
+    },
+    "LAT_DWIE_ZN<DWIE_LOS": [
+     {
+      "stosunek": 0.7411,
+      "p": 0.00048828125,
+      "lepszy_w": 11
+     },
+     {
+      "stosunek": 0.8611,
+      "p": 0.086181640625,
+      "lepszy_w": 8
+     },
+     {
+      "stosunek": 0.978,
+      "p": 0.370361328125,
+      "lepszy_w": 6
+     },
+     {
+      "stosunek": 0.8555,
+      "p": 0.013916015625,
+      "lepszy_w": 10
+     }
+    ],
+    "srednie_DWIE_LOS<DWIE_20": {
+     "stosunek": 0.2555,
+     "p": 0.000244140625,
+     "lepszy_w": 12
+    },
+    "LAT_DWIE_LOS<DWIE_20": [
+     {
+      "stosunek": 1.5286,
+      "p": 0.9912109375,
+      "lepszy_w": 2
+     },
+     {
+      "stosunek": 0.3523,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.1829,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.1741,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     }
+    ],
+    "srednie_DWIE_ZN<DWIE_20": {
+     "stosunek": 0.221,
+     "p": 0.000244140625,
+     "lepszy_w": 12
+    },
+    "LAT_DWIE_ZN<DWIE_20": [
+     {
+      "stosunek": 1.1328,
+      "p": 0.4921875,
+      "lepszy_w": 5
+     },
+     {
+      "stosunek": 0.3033,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.1789,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.1489,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     }
+    ],
+    "srednie_DWIE_LOS<ZN_PRZECIETY": {
+     "stosunek": 0.2234,
+     "p": 0.000244140625,
+     "lepszy_w": 12
+    },
+    "LAT_DWIE_LOS<ZN_PRZECIETY": [
+     {
+      "stosunek": 0.5244,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.2224,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.1713,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.1895,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     }
+    ],
+    "srednie_DWIE_ZN<ZN_PRZECIETY": {
+     "stosunek": 0.1933,
+     "p": 0.000244140625,
+     "lepszy_w": 12
+    },
+    "LAT_DWIE_ZN<ZN_PRZECIETY": [
+     {
+      "stosunek": 0.3886,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.1915,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.1676,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.1621,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     }
+    ],
+    "srednie_KLAS<DWIE_ZN": {
+     "stosunek": 1.0803,
+     "p": 0.503173828125,
+     "lepszy_w": 5
+    },
+    "LAT_KLAS<DWIE_ZN": [
+     {
+      "stosunek": 1.0139,
+      "p": 0.194580078125,
+      "lepszy_w": 5
+     },
+     {
+      "stosunek": 1.1153,
+      "p": 0.482177734375,
+      "lepszy_w": 5
+     },
+     {
+      "stosunek": 1.0634,
+      "p": 0.48486328125,
+      "lepszy_w": 5
+     },
+     {
+      "stosunek": 1.13,
+      "p": 0.6513671875,
+      "lepszy_w": 5
+     }
+    ],
+    "srednie_DWIE_ZN<KLAS": {
+     "stosunek": 0.9257,
+     "p": 0.4970703125,
+     "lepszy_w": 7
+    },
+    "LAT_DWIE_ZN<KLAS": [
+     {
+      "stosunek": 0.9863,
+      "p": 0.8056640625,
+      "lepszy_w": 7
+     },
+     {
+      "stosunek": 0.8966,
+      "p": 0.51806640625,
+      "lepszy_w": 7
+     },
+     {
+      "stosunek": 0.9404,
+      "p": 0.515380859375,
+      "lepszy_w": 7
+     },
+     {
+      "stosunek": 0.885,
+      "p": 0.348876953125,
+      "lepszy_w": 7
+     }
+    ],
+    "srednie_KLAS_STR<DWIE_ZN": {
+     "stosunek": 1.0137,
+     "p": 0.1552734375,
+     "lepszy_w": 6
+    },
+    "LAT_KLAS_STR<DWIE_ZN": [
+     {
+      "stosunek": 0.9737,
+      "p": 0.045166015625,
+      "lepszy_w": 7
+     },
+     {
+      "stosunek": 1.0449,
+      "p": 0.14892578125,
+      "lepszy_w": 5
+     },
+     {
+      "stosunek": 1.0193,
+      "p": 0.255126953125,
+      "lepszy_w": 5
+     },
+     {
+      "stosunek": 1.0288,
+      "p": 0.182373046875,
+      "lepszy_w": 5
+     }
+    ],
+    "srednie_DWIE_ZN<KLAS_STR": {
+     "stosunek": 0.9865,
+     "p": 0.844970703125,
+     "lepszy_w": 6
+    },
+    "LAT_DWIE_ZN<KLAS_STR": [
+     {
+      "stosunek": 1.027,
+      "p": 0.955322265625,
+      "lepszy_w": 5
+     },
+     {
+      "stosunek": 0.957,
+      "p": 0.851318359375,
+      "lepszy_w": 7
+     },
+     {
+      "stosunek": 0.981,
+      "p": 0.7451171875,
+      "lepszy_w": 7
+     },
+     {
+      "stosunek": 0.972,
+      "p": 0.81787109375,
+      "lepszy_w": 7
+     }
+    ],
+    "srednie_KLAS_STR<DWIE_LOS": {
+     "stosunek": 0.8769,
+     "p": 0.000244140625,
+     "lepszy_w": 12
+    },
+    "LAT_KLAS_STR<DWIE_LOS": [
+     {
+      "stosunek": 0.7216,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.8998,
+      "p": 0.00048828125,
+      "lepszy_w": 11
+     },
+     {
+      "stosunek": 0.9969,
+      "p": 0.132080078125,
+      "lepszy_w": 6
+     },
+     {
+      "stosunek": 0.8801,
+      "p": 0.0009765625,
+      "lepszy_w": 10
+     }
+    ],
+    "srednie_KLAS<DWIE_LOS": {
+     "stosunek": 0.9345,
+     "p": 0.0009765625,
+     "lepszy_w": 10
+    },
+    "LAT_KLAS<DWIE_LOS": [
+     {
+      "stosunek": 0.7513,
+      "p": 0.000244140625,
+      "lepszy_w": 12
+     },
+     {
+      "stosunek": 0.9603,
+      "p": 0.02490234375,
+      "lepszy_w": 8
+     },
+     {
+      "stosunek": 1.04,
+      "p": 0.351806640625,
+      "lepszy_w": 4
+     },
+     {
+      "stosunek": 0.9666,
+      "p": 0.079345703125,
+      "lepszy_w": 7
+     }
+    ]
+   },
+   "kontrola_20ms": {
+    "stosunek_ZN_do_20": 1.1328,
+    "przechodzi": true
+   },
+   "koszt_z_gory": {
+    "DWIE_LOS": {
+     "kroki_treningu": 4800,
+     "lr": 0.01,
+     "params_szybka": 2246,
+     "czas_s_mediana": 9531.4
+    },
+    "DWIE_ZN": {
+     "kroki_treningu": 4800,
+     "lr": 0.01,
+     "params_szybka": 2470,
+     "czas_s_mediana": 9727.9
+    }
+   },
+   "proby_po_zmianie": {}
+  }
+ },
+ "werdykt": "POTWIERDZONE"
+}

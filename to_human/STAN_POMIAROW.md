@@ -1,4 +1,4 @@
-# Stan pomiarów — gałąź `pomiary-lokalne` (2026-12-09 03:15 UTC)
+# Stan pomiarów — gałąź `pomiary-lokalne` (2026-12-09 21:55 UTC)
 
 Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny test ze zmianą znaku po ziarnach (12 ziaren → minimum 1/4096), chyba że napisano inaczej. Szczegóły i pełne liczby: `findings.md` (sekcje 1z–1zg), raporty `to_human/RAPORT_E*.md`.
 
@@ -105,6 +105,19 @@ Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny tes
 - **Zmiany po prerejestracji:** brak.
 - **Raport:** `to_human/RAPORT_E6_kamera.md`.
 
+## E6b — jak uodpornić szybką drogę na opóźnienie klatki (Iteracja 100)
+- **Stan:** skończony 2026-12-09 21:44 UTC (rdzeń: dwa warianty uczenia, dwa ciała, 12 ziaren; 88 godzin pracy procesów).
+- **Werdykt: POTWIERDZONE.** Szybka droga uczona z losowanym opóźnieniem klatki, która dostaje też kąty stawów z chwili klatki i wiek klatki (DWIE_ZN), utrzymuje przewagę nad planistą i jedną siecią przy 20, 40, 60 i 80 ms na obu ciałach i jest lepsza od samego losowania.
+- **Liczby** (`logs/E6b/analysis_main.json`), błąd przy 20 / 40 / 60 / 80 ms:
+  - C1: DWIE_ZN 0,061 / 0,070 / 0,079 / 0,093; DWIE_LOS 0,084 / 0,089 / 0,105 / 0,139; sieć z E6 0,056 / 0,105 / 0,217 / 0,304; klasyka 0,036 / 0,049 / 0,060 / 0,073;
+  - C2: DWIE_ZN 0,038 / 0,043 / 0,054 / 0,062; DWIE_LOS 0,052 / 0,050 / 0,055 / 0,072; sieć z E6 0,034 / 0,143 / 0,301 / 0,415; klasyka 0,039 / 0,048 / 0,057 / 0,070;
+  - DWIE_ZN / PLAN 0,20–0,31 (C1), 0,17–0,26 (C2), p = 1/4096; średnia DWIE_ZN / DWIE_LOS 0,737 (p = 1/4096) i 0,865 (p = 0,0020);
+  - samo losowanie też spełnia regułę przewagi (4 z 4 na obu ciałach); koszt odporności przy 20 ms: +10% / +13%;
+  - klasyka lepsza na C1 o 29%, na C2 bez różnicy.
+- **Niezmierzone (poza rdzeniem, tylko po zgodzie):** uczenie przy jednym opóźnieniu 60 ms; próby po zmianie opóźnienia.
+- **Zmiany po prerejestracji:** brak; bieg przerwany na 47 min na polecenie użytkownika i wznowiony.
+- **Raport:** `to_human/RAPORT_E6b.md`.
+
 ## E9 — pchanie klocka bez oceny „udało się”: czy ciekawość pomaga? (Iteracja 101)
 - **Werdykt: NIEROZSTRZYGNIĘTE.** Uczeń, który sam wybiera pchnięcia tam, gdzie jego 5 modeli się nie zgadza (D), jest tylko trochę lepszy od losowych pchnięć: średni sukces w trakcie nauki 0,70 wobec 0,68 (kwadrat) i 0,64 wobec 0,62 (prostokąt); różnica nie przechodzi zapisanego progu pewności.
 - **Najlepiej wypadł uczeń, który sam wybiera cele według własnego postępu (LP):** 0,71 i 0,68; do poziomu 60% trafień potrzebował 450 i 400 pchnięć wobec 500 i 700 przy losowych. Pewne na prostokącie, na kwadracie za mało.
@@ -146,7 +159,7 @@ ab7c555 Korekta po przeglądzie (E1, E2, E5)
 - **Dławienie przez macOS:** procesy z aplikacji są dławione, gdy okno jest schowane, więc biegi idą przez launchd z ProcessType Interactive.
 
 ## Co liczę teraz i co dalej
-- **Teraz (2026-12-09 19:15 UTC):** (1) **E10 — pilot** trzech rund samodoskonalenia liczy się od 19:09 UTC (runda 0 = uczeń LP z E9 po 250 pchnięciach; po pilocie ustalam progi alarmów i sufit, zapisuję prerejestrację i pytam o bieg główny). (2) **E6b — rdzeń na SO-100:** 18 z 24 biegów; po końcu analiza i raport. (3) E9: został osobny pomiar czasu wyboru pchnięcia na wolnym procesorze. Biegi E9 i E6b były wstrzymane na polecenie użytkownika 15:05–15:52 UTC; gotowe wyniki zostały, przerwane biegi policzyły się od nowa albo od punktów kontrolnych.
-- **Potem: R4 w symulacji** (polecenie użytkownika po recenzji architektury): zmiana tarcia podkładki przy pchaniu; prosta korekta o ostatni błąd wobec jednego modelu wobec pięciu modeli; pełna lista kroków (plan, kod, testy, pilot, prerejestracja, bieg, raport). SmolVLA, EEG, E11b, E11c — nie teraz.
-- **Po werdykcie R4: R4b** (polecenie użytkownika 2026-12-09) — ukryta przyczyna zmiany losowana z czterech (tarcie, cięższy klocek, błąd kalibracji kamery, opóźnienie napędu); uczniowie bez diagnozy (A, C), diagnoza klasyczna (BAYES) i dialog z hipotezami modelu językowego (H i jego kontrole), pytania także po sukcesie. Pilot z kosztem modelu → pytanie do użytkownika przed biegiem głównym.
+- **Teraz (2026-12-09 21:55 UTC):** (1) **R4 — strojenie** (ziarna 90, 91) kończy się; potem wybór ustawień, pilot, prerejestracja i bieg główny. (2) **E10 — bieg główny** rusza po końcu strojenia R4 (decyzja użytkownika; pilot i prerejestracja Iteracja 102 gotowe; ok. 3–5 h). (3) **E6b skończony — POTWIERDZONE** (sekcja wyżej). (4) E9: został osobny pomiar czasu wyboru pchnięcia na wolnym procesorze.
+- **R4 w symulacji** (polecenie użytkownika po recenzji architektury): zmiana tarcia podkładki przy pchaniu; prosta korekta o ostatni błąd wobec jednego modelu wobec pięciu modeli; pełna lista kroków (plan, kod, testy, pilot, prerejestracja, bieg, raport). SmolVLA, EEG, E11b, E11c — nie teraz.
+- **Po werdykcie R4: R4b** (polecenie użytkownika 2026-12-09) — ukryta przyczyna zmiany losowana z czterech (tarcie, błąd kalibracji kamery, niedojazd napędu, niewinne opóźnienie); uczniowie bez diagnozy (A, C), diagnoza klasyczna (BAYES, IDENT) i dialog z hipotezami modelu językowego (H i jego kontrole), pytania także po sukcesie. Pilot z kosztem modelu → pytanie do użytkownika przed biegiem głównym.
 - **Dalej:** zadanie, w którym planista jest potrzebny (obiekt znika z kadru), E8 (uczenie z poprawkami nauczyciela). Dla sprzętu: pomiar opóźnienia toru kamery OV9281 (z Terminala użytkownika).

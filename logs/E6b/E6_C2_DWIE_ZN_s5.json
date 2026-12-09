@@ -1,0 +1,101 @@
+{
+ "learner": "DWIE_ZN",
+ "body": "C2",
+ "seed": 5,
+ "lr": 0.01,
+ "steps": 4800,
+ "lats": [
+  2,
+  4,
+  6,
+  8
+ ],
+ "params_szybka": 2470,
+ "J_walidacja_po_krokach": {},
+ "J_walidacja": 0.0317,
+ "koszt_z_gory": {
+  "kroki_treningu": 4800,
+  "partia": 256,
+  "horyzont": 110,
+  "kroki_symulacji": 135168000,
+  "epizody_eksploracji_prawdziwe": 60,
+  "uwaga": "doliczy\u0107 koszt PLAN tego samego ziarna (Iteracja 99)"
+ },
+ "oceny": {
+  "LAT2": {
+   "d4_b1.0_moving": 0.03296,
+   "d4_b1.0_static": 0.01392,
+   "d5_b1.0_moving": 0.03538,
+   "d5_b1.0_static": 0.01464,
+   "d6_b1.0_moving": 0.04038,
+   "d6_b1.0_static": 0.01585,
+   "d5_obrot15_moving": 0.09501
+  },
+  "LAT4": {
+   "d4_b1.0_moving": 0.0386,
+   "d4_b1.0_static": 0.01428,
+   "d5_b1.0_moving": 0.04067,
+   "d5_b1.0_static": 0.01491,
+   "d6_b1.0_moving": 0.04722,
+   "d6_b1.0_static": 0.01574,
+   "d5_obrot15_moving": 0.12122
+  },
+  "LAT6": {
+   "d4_b1.0_moving": 0.04398,
+   "d4_b1.0_static": 0.01464,
+   "d5_b1.0_moving": 0.04761,
+   "d5_b1.0_static": 0.01511,
+   "d6_b1.0_moving": 0.05152,
+   "d6_b1.0_static": 0.01564,
+   "d5_obrot15_moving": 0.1562
+  },
+  "LAT8": {
+   "d4_b1.0_moving": 0.05622,
+   "d4_b1.0_static": 0.01575,
+   "d5_b1.0_moving": 0.06036,
+   "d5_b1.0_static": 0.01577,
+   "d6_b1.0_moving": 0.06102,
+   "d6_b1.0_static": 0.0159,
+   "d5_obrot15_moving": 0.14878
+  }
+ },
+ "oceny_przeciety": {
+  "LAT2": {
+   "d4_b1.0_moving": 0.09488,
+   "d4_b1.0_static": 0.04438,
+   "d5_b1.0_moving": 0.09347,
+   "d5_b1.0_static": 0.03514,
+   "d6_b1.0_moving": 0.1406,
+   "d6_b1.0_static": 0.05005,
+   "d5_obrot15_moving": 0.22576
+  },
+  "LAT4": {
+   "d4_b1.0_moving": 0.23209,
+   "d4_b1.0_static": 0.15063,
+   "d5_b1.0_moving": 0.22962,
+   "d5_b1.0_static": 0.15126,
+   "d6_b1.0_moving": 0.25783,
+   "d6_b1.0_static": 0.13515,
+   "d5_obrot15_moving": 0.35699
+  },
+  "LAT6": {
+   "d4_b1.0_moving": 0.31089,
+   "d4_b1.0_static": 0.31911,
+   "d5_b1.0_moving": 0.33826,
+   "d5_b1.0_static": 0.31254,
+   "d6_b1.0_moving": 0.34307,
+   "d6_b1.0_static": 0.29008,
+   "d5_obrot15_moving": 0.37533
+  },
+  "LAT8": {
+   "d4_b1.0_moving": 0.33623,
+   "d4_b1.0_static": 0.2851,
+   "d5_b1.0_moving": 0.35023,
+   "d5_b1.0_static": 0.27669,
+   "d6_b1.0_moving": 0.36053,
+   "d6_b1.0_static": 0.27853,
+   "d5_obrot15_moving": 0.39376
+  }
+ },
+ "czas_s": 9403.8
+}
