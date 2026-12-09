@@ -126,6 +126,7 @@ Przed startem: tolerancja trafienia z **zmierzonej** dokładności stanowiska (k
 ## Wynik testu zgodnych pomyłek (E9, analiza dodatkowa, 2026-12-09 19:27 UTC)
 
 Źródło: `to_human/RAPORT_E9.md` na gałęzi `pomiary-lokalne` (48 biegów D0 i D, modele odtworzone przez powtórzenie uczenia; zgodność wag sprawdzona).
+Dodatkowe sprawdzenie (po błędzie znalezionym w strojeniu R4, gdzie ze starych plików pchnięć model uczył się na niczym): we wszystkich 48 biegach do odtworzenia weszły wszystkie zapisane pchnięcia (razem 95 884, 1991–2000 na bieg); dwa biegi powtórzone w całości z nową blokadą dały różnicę wag 0. Liczby poniżej zostają bez zmian (`logs/E9/zgodnosc_blokada.json` na `pomiary-lokalne`).
 - **Recenzja miała rację: modele często mylą się zgodnie.** 16–45% dużych błędów zdarzyło się przy niskiej rozbieżności (0,5 = rozbieżność nic nie mówi).
 - **Rozbieżność ostrzega dopiero w najwyższym przedziale** (D, kwadrat: 3,8 / 4,2 / 4,6 / 5,4 / 8,7 mm średniego błędu w 5 przedziałach rozbieżności); korelacja z błędem 0,13–0,49.
 - **Przewidziany przez model szum ostrzega lepiej:** pod koniec nauki korelacja z błędem 0,43–0,63.
