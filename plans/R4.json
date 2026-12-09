@@ -3,7 +3,7 @@
  "teza": [
   "R4 — reports/Jedna architektura uczącego się SO101.md, sekcja „Po recenzji”; eksperymenty.md, sekcja R4"
  ],
- "pytanie": "Po zmianie tarcia podkładki przy pchaniu klocka: czy pięć modeli z wyborem prób po rozbieżności (C_PIEC) odzyskuje skuteczność wyraźnie lepiej niż prosta korekta o ostatni zmierzony błąd (A_KOREKTA) i niż jeden model (B_JEDEN), przy tym samym budżecie prawdziwych pchnięć po zmianie?",
+ "pytanie": "Po zmianie tarcia podkładki przy pchaniu klocka: czy pięć modeli z wyborem prób po rozbieżności (C_PIEC) odzyskuje skuteczność wyraźnie lepiej niż prosta korekta o ostatni zmierzony błąd na zamrożonym modelu (BK_ZAMR — główny prosty punkt odniesienia) i niż jeden model (B_JEDEN), przy tym samym budżecie prawdziwych pchnięć po zmianie? Obok: wobec reguły z korektą (A_KOREKTA) i czy wybór prób po przewidzianym szumie (C_SZUM) daje coś więcej niż po rozbieżności.",
  "bramka_celu": "Cel użytkownika: tanie ramię, które po zmianie podkładki dalej trafia klockiem w cel. Najtańsze znane drogi: (1) nic nie zmieniać — pętla i tak planuje każde pchnięcie od nowa z obserwacji (sprzężenie zwrotne na położeniu), reguła analityczna HEUR z E9 (A0_HEUR); (2) prosta korekta kolejnego pchnięcia o ostatni zmierzony błąd, bez modelu (A_KOREKTA; klasyka, typ: sterowanie iteracyjne / kompensacja odchyłki); (3) ta sama korekta na zamrożonym modelu sprzed zmiany (BK_ZAMR — bez uczenia po zmianie). Wszystkie trzy są w planie: C_PIEC musi je pobić, inaczej zalecenie brzmi „tanie ramię potrzebuje przede wszystkim dobrego pomiaru i korekty”.",
  "bramka_nowosci": {
   "status": "CZĘŚCIOWO ZNANE",
@@ -62,6 +62,16 @@
    }
   },
   {
+   "nazwa": "C_SZUM",
+   "rola": "inny",
+   "opis": "ramię pomocnicze (polecenie użytkownika): jak C_PIEC, ale pchnięcia ćwiczebne wybierane po samym przewidzianym szumie (wariancja z głowy modelu) zamiast po rozbieżności; te same zabezpieczenia (25% losowych, bramka postępu, odrzut pod krawędź) i to samo f",
+   "koszt_z_gory": {
+    "proby": 2000,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
    "nazwa": "B_JEDEN",
    "rola": "jeden_model_tej_samej_wielkosci",
    "opis": "jedna sieć 2×64 (wielkość jednego członka zespołu) polecenie → przesunięcie, te same dane sprzed zmiany, pchnięcia ćwiczebne losowe, to samo uczenie co 5 pchnięć (f strojone osobno)",
@@ -74,7 +84,7 @@
   {
    "nazwa": "A_KOREKTA",
    "rola": "klasyka",
-   "opis": "bez modelu: reguła analityczna HEUR z E9 (klocek jedzie o d wzdłuż pchnięcia, obrót −k·s·d) plus poprawka kolejnego pchnięcia o ostatni zmierzony błąd (wzmocnienie K i postać: stała albo proporcjonalna do długości — z siatki); nie korzysta z pchnięć ćwiczebnych",
+   "opis": "bez modelu: reguła analityczna HEUR z E9 (klocek jedzie o d wzdłuż pchnięcia, obrót −k·s·d) plus poprawka kolejnego pchnięcia o ostatni zmierzony błąd (wzmocnienie K i postać: stała albo proporcjonalna do długości — z siatki); nie korzysta z pchnięć ćwiczebnych; raportowana obok (ma słabszy poziom wyjściowy przy 5 mm)",
    "koszt_z_gory": {
     "proby": 0,
     "kroki_symulacji": 0,
@@ -93,8 +103,8 @@
   },
   {
    "nazwa": "BK_ZAMR",
-   "rola": "inny",
-   "opis": "zamrożony jeden model sprzed zmiany (jak B w chwili zmiany) plus ta sama korekta o ostatni błąd co w A; bez uczenia po zmianie — rozdziela „korekta” od „słabsza reguła”",
+   "rola": "klasyka",
+   "opis": "GŁÓWNY PROSTY PUNKT ODNIESIENIA (decyzja użytkownika): zamrożony jeden model sprzed zmiany (jak B w chwili zmiany) plus korekta o ostatni zmierzony błąd (K i postać strojone osobno dla BK); bez uczenia po zmianie — ten sam poziom wyjściowy co modele, więc różnica C − BK mierzy adaptację, a nie jakość reguły",
    "koszt_z_gory": {
     "proby": 2000,
     "kroki_symulacji": 0,
@@ -120,7 +130,7 @@
   "prog_sukcesu": "5 mm i 5° (dokładność pomiaru w symulacji: szum stanu 1,5 mm i 1°), jak próg główny E9; próg dla prawdziwego ramienia dopiero po pomiarze błędu kalibracji"
  },
  "siatka": {
-  "strojenie": "ta sama procedura dla każdej rodziny na obu ciałach: ziarna strojenia 90 i 91 (dane L ze strojenia E9), obie zmiany, wybór po polu pod krzywą sukcesu po zmianie; zamknięta siatka, sprawdzenie, czy optimum nie leży na brzegu. A_KOREKTA: K ∈ {0,25; 0,5; 0,75; 1,0} × postać {stała, proporcjonalna} (BK_ZAMR dziedziczy wybór A). B_JEDEN i C_PIEC osobno: udział nowych danych we wsadzie f ∈ {bez wyróżnienia; 0,25; 0,5; 0,75; 1,0} (C_LOS i POMIESZANE dziedziczą f od C_PIEC). Krok uczenia, liczba kroków (60 na 5 pchnięć = 300 na 25, jak w E9) i k reguły z logs/E9/wybor.json."
+  "strojenie": "ta sama procedura dla każdej rodziny na obu ciałach: ziarna strojenia 90 i 91 (dane L ze strojenia E9), obie zmiany, wybór po polu pod krzywą sukcesu po zmianie; zamknięta siatka, sprawdzenie, czy optimum nie leży na brzegu. A_KOREKTA i BK_ZAMR osobno: K ∈ {0,25; 0,5; 0,75; 1,0} × postać {stała, proporcjonalna}. B_JEDEN i C_PIEC osobno: udział nowych danych we wsadzie f ∈ {bez wyróżnienia; 0,25; 0,5; 0,75; 1,0} (C_LOS, C_SZUM i POMIESZANE dziedziczą f od C_PIEC). Krok uczenia, liczba kroków (60 na 5 pchnięć = 300 na 25, jak w E9) i k reguły z logs/E9/wybor.json."
  },
  "ziarna": {
   "strojenie": 2,
@@ -128,14 +138,14 @@
   "glowne": 12
  },
  "werdykt": {
-  "potwierdzone": "na OBU ciałach pole pod krzywą sukcesu po zmianie: C_PIEC − A_KOREKTA ≥ 0,05 oraz C_PIEC − B_JEDEN ≥ 0,03, każde z p < 0,01 (12 par po ziarnie, średnia z obu zmian)",
-  "odrzucone": "na OBU ciałach C_PIEC − A_KOREKTA ≤ 0,02 (prosta korekta dorównuje) ALBO na OBU ciałach C_PIEC − B_JEDEN ≤ 0 (pięć modeli z wyborem nie jest lepsze od jednego)",
-  "nierozstrzygniete": "każdy inny układ; osobno raportowane: C_PIEC − BK_ZAMR tymi samymi progami (wersja ostrzejsza: korekta na tym samym poziomie wyjściowym) i C_PIEC − C_LOS (czy sam wybór po rozbieżności oszczędza ruchy)"
+  "potwierdzone": "na OBU ciałach pole pod krzywą sukcesu po zmianie: C_PIEC − BK_ZAMR ≥ 0,05 oraz C_PIEC − B_JEDEN ≥ 0,03, każde z p < 0,01 (12 par po ziarnie, średnia z obu zmian)",
+  "odrzucone": "na OBU ciałach C_PIEC − BK_ZAMR ≤ 0,02 (prosta korekta na zamrożonym modelu dorównuje) ALBO na OBU ciałach C_PIEC − B_JEDEN ≤ 0 (pięć modeli z wyborem nie jest lepsze od jednego)",
+  "nierozstrzygniete": "każdy inny układ; osobno raportowane: C_PIEC − A_KOREKTA tymi samymi progami (wobec reguły bez modelu), C_PIEC − C_LOS (czy wybór po rozbieżności oszczędza ruchy) oraz C_SZUM − C_PIEC i C_SZUM − C_LOS (czy wybór po przewidzianym szumie daje coś więcej)"
  },
  "przewidywania": [
   {
    "tekst": "P1: werdykt POTWIERDZONE",
-   "p": 0.1
+   "p": 0.07
   },
   {
    "tekst": "P2: C_PIEC − A_KOREKTA ≥ 0,05 pola (p < 0,01) na obu ciałach (głównie przez słabszy poziom reguły przy 5 mm)",
@@ -180,9 +190,21 @@
   {
    "tekst": "P12: przewidziany szum koreluje z błędem po zmianie mocniej niż rozbieżność (Spearman, C_LOS) na obu ciałach",
    "p": 0.6
+  },
+  {
+   "tekst": "P13: C_SZUM − C_PIEC > 0 z p < 0,01 na obu ciałach (wybór po szumie lepszy niż po rozbieżności)",
+   "p": 0.07
+  },
+  {
+   "tekst": "P14: C_SZUM − C_LOS > 0 z p < 0,01 na obu ciałach",
+   "p": 0.07
+  },
+  {
+   "tekst": "P15: werdykt ODRZUCONE (BK_ZAMR dorównuje C_PIEC albo C_PIEC nie jest lepszy od B_JEDEN, na obu ciałach)",
+   "p": 0.4
   }
  ],
- "rdzen_jesli_za_dlugo": "A_KOREKTA, B_JEDEN, C_PIEC, POMIESZANE, oba ciała, obie zmiany, 12 ziaren; A0_HEUR, BK_ZAMR i C_LOS jako dokładka (szacunek wstępny: pełny układ 7 uczniów × 2 ciała × 2 zmiany × 12 ziaren = 336 krótkich biegów, ok. 2–3 h — rdzeń raczej niepotrzebny; ostatecznie po pilocie)",
+ "rdzen_jesli_za_dlugo": "BK_ZAMR, B_JEDEN, C_PIEC, POMIESZANE, oba ciała, obie zmiany, 12 ziaren; A_KOREKTA, A0_HEUR, C_LOS i C_SZUM jako dokładka (pełny układ 8 uczniów × 2 ciała × 2 zmiany × 12 ziaren = 384 krótkie biegi; ostatecznie po pilocie)",
  "ograniczenia_z_gory": [
   "tylko symulacja MuJoCo; stan klocka z szumem jak z kamery, bez obrazu; SmolVLA jako czwarty wariant dopiero na prawdziwym ramieniu",
   "zmiana podkładki = mnożnik współczynnika tarcia klocka; przy KW ×2 (1,2) rośnie też tarcie klocka o szczęki (1,0 → 1,2); łata szumu z E9 zostaje bez zmian",
@@ -192,5 +214,5 @@
   "dodatkowy test C z 3 i 10 modelami: jedno ziarno, opis bez wniosków o tendencji",
   "minuty obsługi, reset stanowiska i fałszywe sukcesy automatu wg audytu człowieka — niemierzalne w symulacji, zostają na etap ze sprzętem"
  ],
- "decyzje_uzytkownika_2026-12-09": "R4 w symulacji po werdykcie E9; świat jak w E9; zmiana = inne tarcie podkładki (np. ×0,5 i ×2), dwa klocki; uczniowie A_KOREKTA, B_JEDEN, C_PIĘĆ, POMIESZANE; ten sam budżet pchnięć po zmianie; mały test na jednym ziarnie C z 3 i 10 modelami; decyzja uczona przez model: długość i kierunek kolejnego pchnięcia; cele testowe wylosowane przed startem i identyczne dla wszystkich; miary: próby do odzyskania skuteczności (5 mm i 5°), błąd na celach testowych, wynik po powrocie, dla C odsetek dużych błędów poprzedzonych zgodą; pilot → szacunek czasu → pytanie, jeśli > 6 h; SmolVLA, EEG, E11b, E11c nie teraz; tylko symulacja. Dodane przeze mnie (do odwołania przez użytkownika): A0_HEUR, BK_ZAMR i C_LOS jako ramiona pomocnicze."
+ "decyzje_uzytkownika_2026-12-09": "R4 w symulacji po werdykcie E9; świat jak w E9; zmiana = inne tarcie podkładki (np. ×0,5 i ×2), dwa klocki; uczniowie A_KOREKTA, B_JEDEN, C_PIĘĆ, POMIESZANE; ten sam budżet pchnięć po zmianie; mały test na jednym ziarnie C z 3 i 10 modelami; decyzja uczona przez model: długość i kierunek kolejnego pchnięcia; cele testowe wylosowane przed startem i identyczne dla wszystkich; miary: próby do odzyskania skuteczności (5 mm i 5°), błąd na celach testowych, wynik po powrocie, dla C odsetek dużych błędów poprzedzonych zgodą; pilot → szacunek czasu → pytanie, jeśli > 6 h; SmolVLA, EEG, E11b, E11c nie teraz; tylko symulacja. Dodane przeze mnie (do odwołania przez użytkownika): A0_HEUR, BK_ZAMR i C_LOS jako ramiona pomocnicze. DECYZJA UŻYTKOWNIKA ok. 19:40 UTC: trzy ramiona pomocnicze zostają; za główny prosty punkt odniesienia uznać korektę na zamrożonym modelu (BK_ZAMR) — werdykt liczony wobec BK_ZAMR i B_JEDEN, A_KOREKTA obok; w raporcie podać osobno, czy wybór prób według przewidzianego szumu (zamiast rozbieżności) daje coś więcej — stąd ramię C_SZUM."
 }

@@ -1,0 +1,248 @@
+{
+ "KW": {
+  "naped kp x0.5": {
+   "n": 81,
+   "nieudane": 18,
+   "nieudane_w_bazie": 18,
+   "mm_srednia": 4.38,
+   "mm_q90": 5.84,
+   "deg_srednia": 8.38,
+   "ponad_5mm_lub_5deg": 0.444,
+   "przesuniecie_mm": 32.1,
+   "przesuniecie_mm_baza": 36.0
+  },
+  "naped kp x0.3": {
+   "n": 79,
+   "nieudane": 16,
+   "nieudane_w_bazie": 18,
+   "mm_srednia": 9.93,
+   "mm_q90": 16.89,
+   "deg_srednia": 15.71,
+   "ponad_5mm_lub_5deg": 0.823,
+   "przesuniecie_mm": 29.5,
+   "przesuniecie_mm_baza": 36.2
+  },
+  "naped kp x0.2": {
+   "n": 79,
+   "nieudane": 13,
+   "nieudane_w_bazie": 18,
+   "mm_srednia": 16.44,
+   "mm_q90": 34.13,
+   "deg_srednia": 18.13,
+   "ponad_5mm_lub_5deg": 0.911,
+   "przesuniecie_mm": 22.5,
+   "przesuniecie_mm_baza": 35.7
+  },
+  "naped kp x0.1": {
+   "n": 80,
+   "nieudane": 6,
+   "nieudane_w_bazie": 18,
+   "mm_srednia": 27.26,
+   "mm_q90": 52.03,
+   "deg_srednia": 18.21,
+   "ponad_5mm_lub_5deg": 0.963,
+   "przesuniecie_mm": 10.5,
+   "przesuniecie_mm_baza": 35.3
+  },
+  "ruch stawow x0.98": {
+   "n": 81,
+   "nieudane": 19,
+   "nieudane_w_bazie": 18,
+   "mm_srednia": 2.38,
+   "mm_q90": 3.09,
+   "deg_srednia": 5.18,
+   "ponad_5mm_lub_5deg": 0.123,
+   "przesuniecie_mm": 35.7,
+   "przesuniecie_mm_baza": 36.3
+  },
+  "ruch stawow x0.95": {
+   "n": 81,
+   "nieudane": 18,
+   "nieudane_w_bazie": 18,
+   "mm_srednia": 6.01,
+   "mm_q90": 9.63,
+   "deg_srednia": 9.1,
+   "ponad_5mm_lub_5deg": 0.481,
+   "przesuniecie_mm": 34.5,
+   "przesuniecie_mm_baza": 36.3
+  },
+  "ruch stawow x0.9": {
+   "n": 79,
+   "nieudane": 15,
+   "nieudane_w_bazie": 18,
+   "mm_srednia": 10.61,
+   "mm_q90": 19.97,
+   "deg_srednia": 14.96,
+   "ponad_5mm_lub_5deg": 0.797,
+   "przesuniecie_mm": 33.5,
+   "przesuniecie_mm_baza": 35.9
+  },
+  "obraz obrot 3 st.": {
+   "n": 80,
+   "nieudane": 18,
+   "nieudane_w_bazie": 18,
+   "mm_srednia": 4.2,
+   "mm_q90": 7.04,
+   "deg_srednia": 9.87,
+   "ponad_5mm_lub_5deg": 0.375,
+   "przesuniecie_mm": 35.9,
+   "przesuniecie_mm_baza": 36.1
+  },
+  "obraz obrot 5 st.": {
+   "n": 80,
+   "nieudane": 17,
+   "nieudane_w_bazie": 18,
+   "mm_srednia": 7.41,
+   "mm_q90": 11.72,
+   "deg_srednia": 13.34,
+   "ponad_5mm_lub_5deg": 0.637,
+   "przesuniecie_mm": 35.4,
+   "przesuniecie_mm_baza": 36.1
+  },
+  "obraz +5 mm": {
+   "n": 81,
+   "nieudane": 16,
+   "nieudane_w_bazie": 18,
+   "mm_srednia": 4.92,
+   "mm_q90": 8.29,
+   "deg_srednia": 9.69,
+   "ponad_5mm_lub_5deg": 0.519,
+   "przesuniecie_mm": 35.5,
+   "przesuniecie_mm_baza": 36.0
+  },
+  "obraz +10 mm": {
+   "n": 77,
+   "nieudane": 19,
+   "nieudane_w_bazie": 18,
+   "mm_srednia": 8.71,
+   "mm_q90": 18.05,
+   "deg_srednia": 13.66,
+   "ponad_5mm_lub_5deg": 0.766,
+   "przesuniecie_mm": 34.8,
+   "przesuniecie_mm_baza": 35.9
+  }
+ },
+ "PR": {
+  "naped kp x0.5": {
+   "n": 75,
+   "nieudane": 21,
+   "nieudane_w_bazie": 25,
+   "mm_srednia": 3.76,
+   "mm_q90": 5.82,
+   "deg_srednia": 2.44,
+   "ponad_5mm_lub_5deg": 0.293,
+   "przesuniecie_mm": 31.0,
+   "przesuniecie_mm_baza": 34.4
+  },
+  "naped kp x0.3": {
+   "n": 74,
+   "nieudane": 18,
+   "nieudane_w_bazie": 25,
+   "mm_srednia": 8.27,
+   "mm_q90": 15.44,
+   "deg_srednia": 6.84,
+   "ponad_5mm_lub_5deg": 0.703,
+   "przesuniecie_mm": 26.9,
+   "przesuniecie_mm_baza": 33.8
+  },
+  "naped kp x0.2": {
+   "n": 74,
+   "nieudane": 17,
+   "nieudane_w_bazie": 25,
+   "mm_srednia": 14.39,
+   "mm_q90": 34.81,
+   "deg_srednia": 10.42,
+   "ponad_5mm_lub_5deg": 0.878,
+   "przesuniecie_mm": 22.2,
+   "przesuniecie_mm_baza": 33.9
+  },
+  "naped kp x0.1": {
+   "n": 74,
+   "nieudane": 6,
+   "nieudane_w_bazie": 25,
+   "mm_srednia": 26.05,
+   "mm_q90": 52.61,
+   "deg_srednia": 15.36,
+   "ponad_5mm_lub_5deg": 0.932,
+   "przesuniecie_mm": 11.4,
+   "przesuniecie_mm_baza": 33.9
+  },
+  "ruch stawow x0.98": {
+   "n": 75,
+   "nieudane": 23,
+   "nieudane_w_bazie": 25,
+   "mm_srednia": 1.7,
+   "mm_q90": 3.3,
+   "deg_srednia": 1.52,
+   "ponad_5mm_lub_5deg": 0.08,
+   "przesuniecie_mm": 34.3,
+   "przesuniecie_mm_baza": 34.4
+  },
+  "ruch stawow x0.95": {
+   "n": 74,
+   "nieudane": 24,
+   "nieudane_w_bazie": 25,
+   "mm_srednia": 3.86,
+   "mm_q90": 7.42,
+   "deg_srednia": 3.36,
+   "ponad_5mm_lub_5deg": 0.419,
+   "przesuniecie_mm": 33.5,
+   "przesuniecie_mm_baza": 33.8
+  },
+  "ruch stawow x0.9": {
+   "n": 73,
+   "nieudane": 20,
+   "nieudane_w_bazie": 25,
+   "mm_srednia": 9.1,
+   "mm_q90": 15.86,
+   "deg_srednia": 6.49,
+   "ponad_5mm_lub_5deg": 0.767,
+   "przesuniecie_mm": 31.6,
+   "przesuniecie_mm_baza": 33.9
+  },
+  "obraz obrot 3 st.": {
+   "n": 74,
+   "nieudane": 24,
+   "nieudane_w_bazie": 25,
+   "mm_srednia": 3.88,
+   "mm_q90": 6.28,
+   "deg_srednia": 3.31,
+   "ponad_5mm_lub_5deg": 0.311,
+   "przesuniecie_mm": 33.9,
+   "przesuniecie_mm_baza": 34.4
+  },
+  "obraz obrot 5 st.": {
+   "n": 74,
+   "nieudane": 19,
+   "nieudane_w_bazie": 25,
+   "mm_srednia": 6.41,
+   "mm_q90": 11.25,
+   "deg_srednia": 4.68,
+   "ponad_5mm_lub_5deg": 0.581,
+   "przesuniecie_mm": 33.9,
+   "przesuniecie_mm_baza": 34.4
+  },
+  "obraz +5 mm": {
+   "n": 75,
+   "nieudane": 23,
+   "nieudane_w_bazie": 25,
+   "mm_srednia": 4.21,
+   "mm_q90": 8.57,
+   "deg_srednia": 3.85,
+   "ponad_5mm_lub_5deg": 0.453,
+   "przesuniecie_mm": 34.4,
+   "przesuniecie_mm_baza": 34.4
+  },
+  "obraz +10 mm": {
+   "n": 75,
+   "nieudane": 23,
+   "nieudane_w_bazie": 25,
+   "mm_srednia": 8.24,
+   "mm_q90": 15.81,
+   "deg_srednia": 6.08,
+   "ponad_5mm_lub_5deg": 0.747,
+   "przesuniecie_mm": 34.6,
+   "przesuniecie_mm_baza": 34.4
+  }
+ }
+}

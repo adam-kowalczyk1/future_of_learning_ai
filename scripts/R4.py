@@ -9,6 +9,7 @@ o podkładkę każdy uczeń ma ten sam budżet prawdziwych pchnięć; potem powr
   B_JEDEN     jedna sieć polecenie → przesunięcie, pchnięcia ćwiczebne losowe, uczy się po zmianie
   C_PIEC      pięć sieci, pchnięcia ćwiczebne wybierane po rozbieżności (reguła D z E9), uczy się po zmianie
   C_LOS       pięć sieci, pchnięcia ćwiczebne losowe
+  C_SZUM      pięć sieci, pchnięcia ćwiczebne wybierane po przewidzianym szumie (zamiast rozbieżności); ramię pomocnicze
   POMIESZANE  jak C_PIEC, ale skutki pchnięć po zmianie przypisane innym pchnięciom (kontrola negatywna)
 Decyzja, którą podejmuje uczeń: długość i kierunek kolejnego pchnięcia (wybór spośród 512 kandydatów według przewidywanego skutku).
 Cele testowe są losowane PRZED startem (etap „cele”), zapisane w logs/R4/ i identyczne dla wszystkich wariantów.
@@ -34,9 +35,9 @@ E9 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(E9)
 
 OUT, SRC = Path("logs/R4"), Path("logs/E9")
-UCZNIOWIE = ("A_KOREKTA", "A0_HEUR", "BK_ZAMR", "B_JEDEN", "C_PIEC", "C_LOS", "POMIESZANE")
-Z_MODELEM = ("BK_ZAMR", "B_JEDEN", "C_PIEC", "C_LOS", "POMIESZANE")
-UCZY_SIE = ("B_JEDEN", "C_PIEC", "C_LOS", "POMIESZANE")
+UCZNIOWIE = ("A_KOREKTA", "A0_HEUR", "BK_ZAMR", "B_JEDEN", "C_PIEC", "C_LOS", "C_SZUM", "POMIESZANE")
+Z_MODELEM = ("BK_ZAMR", "B_JEDEN", "C_PIEC", "C_LOS", "C_SZUM", "POMIESZANE")
+UCZY_SIE = ("B_JEDEN", "C_PIEC", "C_LOS", "C_SZUM", "POMIESZANE")
 ZMIANY = (0.5, 2.0)  # mnożniki tarcia klocka o podkładkę
 N_PO, N_POWROT, CO_UCZ = 300, 50, 5  # budżet pchnięć po zmianie, pchnięcia po powrocie, uczenie co tyle pchnięć
 OCENY = (0, 5, 10, 25, 50, 75, 100, 150, 200, 300)  # po tylu pchnięciach od zmiany ocena na celach testowych
@@ -209,7 +210,7 @@ def bieg(uczen, body, seed, zmiana, zrodlo="main", f=None, K=1.0, forma="stala",
         return ocen(przew, we, zad, rng_o, sym, po=None if kor is None else kor.po)
 
     log = dict(przed=ocena(), po={}, powrot={}, pchniecia=[])
-    uczy, wybiera, n_ucz = uczen in UCZY_SIE, uczen in ("C_PIEC", "POMIESZANE"), 0
+    uczy, wybiera, n_ucz = uczen in UCZY_SIE, uczen in ("C_PIEC", "C_SZUM", "POMIESZANE"), 0
     for okres, mnoznik, n, kiedy in ((1, zmiana, n_po, oceny), (2, 1.0, n_powrot, (0, n_powrot))):
         podkladka(w, k, mnoznik); podkladka(we, k, mnoznik)
         if uczy:
@@ -231,7 +232,8 @@ def bieg(uczen, body, seed, zmiana, zrodlo="main", f=None, K=1.0, forma="stala",
                     mu, U, V = M(E9.cechy(st, phi, s, d, sym))
                     nxt = E9.nastepny(st, phi, mu)
                     ok = w_prostokacie(nxt[:, :2], STOL, 0.03) & (bramka[E9.rejon(nxt, sym)] <= t)
-                    i = int(np.argmax(np.where(ok, U - V, -np.inf) if ok.any() else U - V))
+                    wynik = V if uczen == "C_SZUM" else U - V  # C_SZUM: sam przewidziany szum zamiast rozbieżności
+                    i = int(np.argmax(np.where(ok, wynik, -np.inf) if ok.any() else wynik))
                 r = w.pchnij(phi[i], s[i], d[i], przed=st)
                 if r["wykonane"]:
                     x, y = E9.cechy(st, phi[i], s[i], d[i], sym), E9.skutek(st, r["po"], phi[i], sym)
@@ -278,7 +280,8 @@ if __name__ == "__main__":
     else:
         wyb = json.loads((OUT / "wybor.json").read_text())[a.body] if (OUT / "wybor.json").exists() else {}
         f = wyb.get("f_B" if a.uczen == "B_JEDEN" else "f_C") if a.f is None else (None if a.f == "brak" else float(a.f))
-        K, forma = (wyb.get("K", 1.0) if a.K is None else a.K), (wyb.get("forma", "stala") if a.forma is None else a.forma)
+        kk = "_BK" if a.uczen == "BK_ZAMR" else ""  # korekta strojona osobno dla reguły i dla zamrożonego modelu
+        K, forma = (wyb.get("K" + kk, 1.0) if a.K is None else a.K), (wyb.get("forma" + kk, "stala") if a.forma is None else a.forma)
         if a.uczen == "A0_HEUR":
             K = 0.0
         o = bieg(a.uczen, a.body, a.seed, a.zmiana, a.zrodlo, f, K, forma, a.E, a.tag)
