@@ -40,6 +40,9 @@ Na prawdziwych robotach pokazano **najwyżej 5 dyskretnych rund** samodoskonalen
 - **NeuRobot** (2026) [ABS]: jeden VLM proponuje zadania i ocenia wykonanie, „without human assistance”; prawdziwy robot: **+34,5% względnie** średniego sukcesu π0.5 na 8 zadaniach — [arXiv 2612.10197](https://arxiv.org/abs/2612.10197)
 - **PLD** (2025) [ABS]: rezydualne RL szuka obszarów porażek VLA, zbiera dane, destyluje je z powrotem; LIBERO **99%**, prawdziwe Franka i YAM **100%** — [arXiv 2511.00091](https://arxiv.org/abs/2511.00091)
 - **RISE** (2026) [ABS]: RL „w wyobraźni” (model świata + model postępu): prawdziwe **+35 pkt** (sortowanie), **+45** (pakowanie plecaka), **+35** (zamykanie pudełka) — [arXiv 2602.11075](https://arxiv.org/abs/2602.11075)
+- **PlayWorld** (2026) [ABS]: model świata uczony z autonomicznej zabawy (bez nadzoru), potem RL **w modelu świata** → **+65%** sukcesu po wdrożeniu na prawdziwym robocie; ocena polityk/predykcja porażek do 40% lepsza niż z danymi od ludzi; liczby rund NIE ZNALAZŁEM (skala zbierania: notatka o ciekawości) — [arXiv 2603.09030](https://arxiv.org/abs/2603.09030)
+- **VLAC** (2025) [ABS]: krytyk-postęp + polityka w jednym modelu; liczby (ok. 30 → 90% w 200 epizodach) w notatce o sędziach; rund nie wyodrębniono — [arXiv 2509.15937](https://arxiv.org/abs/2509.15937)
+- **AutoRT** (2024): to zbieranie danych (77 tys. epizodów), nie pętla douczania z rundami — szczegóły w notatce o ciekawości.
 - **MT-Opt** (2021) [ABS]: 7 robotów, 12 zadań, nowe zadania „continuously instantiated from previously learned tasks”, detektory sukcesu z przykładów od użytkownika — [arXiv 2104.08212](https://arxiv.org/abs/2104.08212)
 
 **C. Samodoskonalenie percepcji (nie ruchu)**
