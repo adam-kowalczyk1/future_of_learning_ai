@@ -35,4 +35,11 @@ Słowniczek (raz): **ErrP** (error-related potential) = potencjał związany z b
 - Bez kalibracji, między osobami i między zbiorami (cursor/robot → inny zbiór): trafność **72,5–80,1%** (klasyfikatory na 14 cechach), ale przy recall ok. 96–99% — klasyfikator mocno skłania się ku „błąd”, a zbiór jest niezrównoważony; trafności zbalansowanej nie podano wprost. [PEŁNY] — [Sci Rep 2025, PMC12508437](https://pmc.ncbi.nlm.nih.gov/articles/PMC12508437/)
 
 ## 4. Publiczne zbiory ErrP i modele fundamentowe EEG
-(w toku)
+
+### Cited Findings (wstępne)
+- **OmniEEG-Bench** (arXiv 2606.00815, maj 2026): 10 modeli fundamentowych na 58 zadaniach, w tym jedno zadanie ErrP — „Monitoring ErrP” (6 osób, 64 kanały, okna 1 s, 2 klasy). Autorzy wymieniają wykrywanie ErrP (Monitoring-Errp) wśród **szczególnie trudnych** zadań. Wyniki (bACC, średnia z 3 przebiegów; 0,500 = przypadek) [PEŁNY]:
+  - transfer na nowe osoby, sonda liniowa (Supl. Tab. 5): BrainOmni 0,532; LaBraM 0,518; EEGMamba 0,510; BENDR 0,500; CBraMod 0,498; BIOT 0,498; REVE 0,497; FEMBA 0,493; NeuroLM 0,487; NeuroGPT 0,482;
+  - pełne dostrojenie, nowe osoby (Supl. Tab. 7): **EEGConformer 0,542** (model zadaniowy, nie fundamentowy); CBraMod 0,527; NeuroGPT 0,515; **EEGNet 0,513**; FEMBA 0,510; NeuroLM 0,509; REVE 0,507; EEGMamba 0,502; BIOT 0,501; BENDR 0,500; BrainOmni 0,493; LaBraM 0,491;
+  - te same osoby, podział na próby (Supl. Tab. 6): CBraMod 0,540; LaBraM 0,519; BrainOmni 0,509; NeuroLM 0,509; EEGMamba 0,507; REVE 0,503; FEMBA 0,502; NeuroGPT 0,501; BENDR 0,500; BIOT 0,480.
+  — [OmniEEG-Bench, arXiv 2606.00815](https://arxiv.org/html/2606.00815)
+- Przegląd EEG-FM-Compass (arXiv 2601.17883, 2026): tabela zbiorów używanych przez modele fundamentowe pokazuje, że **KaggleERN** (zbiór BCI Challenge @ NER 2015) jest zadaniem dalszym m.in. w EEGPT, CoMET, BioCodec i jeszcze jednym modelu; BENDR używał Margaux2012 (to ten sam eksperyment co BCI Challenge) jako „ERN/ERP”; **LaBraM miał „Inria BCI Challenge” w danych pretreningowych** (czyli ten zbiór ErrP nie nadaje się do czystego testu LaBraM). REVE: zadania dalsze „MOABB ERN/ERP” (z kontekstu — raczej P300, nie ErrP; niepewne). [PEŁNY, tabela] — [EEG-FM-Compass, arXiv 2601.17883](https://arxiv.org/html/2601.17883); LaBraM w danych pretreningowych potwierdza też tabela w [OmniEEG-Bench](https://arxiv.org/html/2606.00815)
