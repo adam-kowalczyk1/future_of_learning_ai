@@ -1,6 +1,6 @@
 # Lokalizacja metryczna dla modelu językowego sterującego SO-101 — rejestr tanich poprawek
 
-Data: 2026-12-09. Status: W TOKU (zapis przyrostowy).
+Data: 2026-12-09. Status: ZAKOŃCZONY (ok. 33 wywołań narzędzi).
 Kontekst: test użytkownika 2026-12-08 (zob. `analiza_testu_uzytkownika.md` w tym katalogu). Główna porażka: model sam przeliczał piksele na mm — błędy głębi wzdłuż osi ramienia ~2,5 cm, zła wysokość maty (naprawdę z = 11–18 mm w modelu nominalnym, model zakładał 0), zła skala piksel→mm, nadgarstek zasłania cel w chwili chwytu.
 Czego tu NIE powtarzam (jest w `../Sterowanie ramieniem przez modele językowe/literatura_ogolna.md`): Tabela 19 Gemini Robotics 1.5 (Point-Bench, Where2Place, RoboSpatial-Pointing dla GR-ER 1.5 / Gemini 2.5 Pro / GPT-5), EmbodiedBench (ramki YOLO +8–12 pkt), Auriga (narzędzia geometrii 30/50 → 46/50), SO-101 Bench (35% → 67% → 85%), RoboPoint (+21,8% / +30,5% z abstraktu).
 
@@ -74,3 +74,69 @@ Słowniczek (raz):
 - Mobile-LIO 2611.30166 [ABS]: głębia iPhone do 3 m różni się od skanu laserowego o medianę 1.8–2.3 cm; 20–54 cm błędu przy 5–7 m.
 - Depth Anything 3 (2511.10647) [ABS]: geometria z dowolnej liczby widoków, lepsza od DA2 w głębi monokularnej i od VGGT (+25.1% dokładności geometrii) — liczb dla bliskiego zasięgu brak.
 - MoGe-2 2507.02546 [ABS]: metryczna mapa punktów z jednego obrazu; liczby nieczytane.
+
+### L8. Detektory / segmentatory jako narzędzia; opóźnienia na laptopie [ABS / SNIPPET]
+- Moondream 3.1: 5.0 ms na każdy kolejny punkt (wg 2612.06627 [ABS]; sprzęt nie podany w abstrakcie, prawdopodobnie GPU, NIE Mac).
+- Grounded SAM 2 (Grounding DINO + SAM 2): średnio 510 ms vs 210 ms FastSAM + YOLOE — strona projektu RTSM [SNIPPET]; sprzęt nie podany (instalacja pod CUDA) — to NIE jest wynik dla Apple Silicon.
+- Florence-2-Edge FP16: 70.2 ms p50 na Neural Engine M4 (Core ML) — nieformalna tabela [SNIPPET], nie recenzowane.
+- MacBook Air M2: operacje nieobsługiwane przez MPS spadają na CPU i dramatycznie zwiększają opóźnienie (badanie YOLO/RT-DETR) [SNIPPET].
+- Zmierzone opóźnienia Grounding DINO, OWLv2, SAM 2/3 na M1–M4 w recenzowanym źródle — NIE ZNALAZŁEM. Trzeba zmierzyć samemu (stały rozmiar wejścia, rozgrzewka, p50/p95).
+- Jak to podłączyć do agenta (z L2, L3, poprzednich notatek): narzędzie przyjmuje tekst/ID/piksel, ZWRACA LICZBY (mm, etykieta), nie kolorowy obraz. Anthropic: nakładki segmentacji ≈ neutralne, kursor zwracający obiekt + odległość = duży zysk. EmbodiedBench (poprzednie notatki): numerowane ramki +8–12 pkt.
+- Wskazówka z PointArena (L1): krótkie polecenie z jasno zdefiniowanym układem współrzędnych; bez łańcucha myśli przy samym wskazywaniu.
+
+### L9. Tania kalibracja dla SO-101 [PEŁNY / SNIPPET]
+- FidEx (L6): najlepszy znaleziony pomiar dla taniego ramienia: kamera–podstawa 5.3 mm / 0.21° z jednego zdjęcia; chwyt 9/10 vs 4/10 przy ręcznej kalibracji stawów LeRobot.
+- LeRobot: kalibracja = mapowanie zakresów enkoderów stawów (przesuwanie każdego stawu przez zakres); kalibracji kamera–robot ani wysokości stołu w dokumentacji NIE ZNALAZŁEM [SNIPPET z learn.arm.com i huggingface.co/docs/lerobot/so101].
+- Forum OpenCV „Eye To Hand Calibration Using LeRobot” [SNIPPET]: SO-101 + nieruchomy RealSense + funkcja hand-eye z OpenCV; błąd reprojekcji ~0.025 (jednostka niepodana), dokładności fizycznej w mm NIE podano; autor narzeka, że mała liczba stopni swobody SO-101 utrudnia zebranie zróżnicowanych póz (klasyczna kalibracja ręka–oko potrzebuje obrotów wokół różnych osi).
+- VLA-REPLICA 2605.20774 [SNIPPET]: kamery ustawiane ręcznie aż nakładka zgadza się z obrazem wzorcowym — powtarzalność, nie pomiar metryczny.
+- „Touch-off” wysokości stołu przez obciążenie / błąd pozycji serwa STS3215 — publikacji z liczbami NIE ZNALAZŁEM. W układzie użytkownika jest już „zatrzymanie przy oporze” — to wystarcza jako czujnik dotyku (mój wniosek, niezmierzony).
+- Dokumentacji OpenCV (calibrateHandEye) i strony NVIDIA „Calibrating the SO-101” nie udało się pobrać z tej sieci — nieczytane.
+
+### L10. Głębia z iPhone — dokładność na krótkim dystansie [SNIPPET]
+- TrueDepth (przedni, iPhone X): w publikacjach dokładność „below a millimeter in a close measuring range”, zasięg roboczy do ~40–50 cm (Breitbarth i in., SPIE 2019; preprint Zeiss 2201.10865 krytykuje powtarzalność wcześniejszych pomiarów) [SNIPPET]. Tabeli błędu dla 30 / 50 cm NIE ZNALAZŁEM.
+- LiDAR iPad Pro 2020: odchylenie standardowe < 0.5 cm w zakresie 0.2–5 m [SNIPPET].
+- ARKitScenes (L7): surowa głębia iPhone LiDAR L1 ≈ 2.5 cm w skali pokoju.
+
+---
+# SYNTEZA
+
+## 0. Najważniejsze (krótko)
+1. „Wskaż, nie szacuj” ma bezpośredni dowód dla Claude: narzędzie-kursor zwracające obiekt i ODLEGŁOŚĆ w miejscu wskazanym przez model podniosło sukces Claude Mythos Preview na 10 zadaniach LIBERO z 6% do 32% (Anthropic, VII.2026). Nakładki „do oglądania” (mapa głębi, kolorowa segmentacja, celownik) były ≈ neutralne. => Liczby z narzędzia, nie obrazki.
+2. Surowe wskazywanie pikseli przez ogólne modele jest średnie: Claude (3.x) „consistently underperform” na Point-Bench; wyspecjalizowane systemy 2026 ~77% trafień w maskę; małe modele (Molmo, Moondream, Qwen3.5) wskazują w milisekundach. Liczb dla Claude 4.x/5.x na benchmarkach wskazywania — NIE ZNALAZŁEM. Bezpieczniej: model wybiera NUMER (ID kandydata z detektora / pole siatki), a geometrię liczy narzędzie (MOKA: „VLMs are better at multiple-choice problems”).
+3. Interfejs 3D „wskaż i ustaw” (VIA) daje Fable 5.1 +6.8 pkt (36.8 → 43.6%) przy +67% kosztu (RoboARCade). Modele same rozpoznają chybienia o 3–15 mm — brakuje im narzędzia, które zamieni to na korektę.
+4. Kalibracja taniego ramienia ma największy zmierzony efekt bez żadnego LLM: FidEx na SO-100 — chwyt 9/10 vs 4/10, kamera–podstawa 5.3 mm z jednego zdjęcia.
+5. Głębia z jednego obrazu (Depth Anything V2, Depth Pro, Metric3D v2) NIE da centymetrów na 30–60 cm (miara δ1 = błąd < 25%: 60–96% pikseli). iPhone LiDAR ≈ 2.5 cm średnio (sceny pokojowe), TrueDepth sub-mm z bliska [SNIPPET]. Dla płaskiego blatu homografia z kamery z góry jest prostsza i dokładniejsza niż jakakolwiek głębia.
+
+## 1. Rejestr poprawek (co, dowód, koszt)
+| # | Poprawka | Dowód (liczby) | Koszt | Uwagi dla SO-101 użytkownika |
+|---|---|---|---|---|
+| A | Homografia blatu z kamery iPhone z góry + narzędzie `pixel_to_xyz(u,v, wysokość_obiektu)` | pośredni: PointArena Point-Act (piksel + głębia → chwyt), MOKA (top-down), Auriga narzędzia geometrii 30→46/50 (poprzednie notatki) | 4 znaczniki ArUco na rogach maty (lub arkusz ChArUco), ~1–2 h | rozwiązuje skalę piksel→mm i oś „wzdłuż ramienia” (z góry ta oś jest w płaszczyźnie obrazu, nie w głębi). Uwaga paralaksa: punkt na wierzchu obiektu o wysokości h, w odległości r od punktu pod kamerą na wysokości H przesuwa się o r·h/H (np. H=600 mm, r=200 mm, h=20 mm → 6.7 mm — MOJE WYLICZENIE) — rzutować na płaszczyznę z = wysokość wierzchu, nie z = 0. |
+| B | „Touch-off”: końcówką chwytaka dotknąć 4–9 punktów maty (powolne zejście, stop przy oporze), zapisać z i (x,y) z modelu nominalnego → mapa korekt | FidEx: lepsza kalibracja stawów → chwyt 4/10 → 9/10, błąd sterowania −40% / −45%; publikacji o dotyku przez obciążenie serwa NIE ZNALAZŁEM | 30–60 min, zero sprzętu | ustala z maty (11–18 mm) i lokalne przesunięcia IK 1–3 cm; te same dotknięcia wiążą układ maty (A) z układem podstawy. |
+| C | Kursor / sonda: model wskazuje miejsce na obrazie z góry (lub nadgarstka), narzędzie odsyła tekstem etykietę + (x,y,z) mm + odległość od chwytaka | Anthropic: kursor 6% → 32% (Mythos Preview, LIBERO-10), głębia/segmentacja ≈ 0 | mały, jeśli jest A | najbliższe literalnemu „point, don't estimate” zmierzonemu na Claude. |
+| D | Detektor open-vocabulary (OWLv2 / Grounding DINO / Moondream / Florence-2) → numerowane kandydaty (Set-of-Mark) na obrazie z góry; model zwraca ID; narzędzie zwraca środek w mm | EmbodiedBench: numerowane ramki +8.3 do +12.5 pkt (Claude-3.5-Sonnet 29.2 → 37.5%); MOKA; Claude słaby w surowym wskazywaniu (PointArena) | pół dnia; opóźnienie na Macu NIEZMIERZONE w literaturze (setki ms dla Grounded SAM 2 na nieznanym sprzęcie) | płaskie płytki i tkanina — sprawdzić, czy detektor je w ogóle widzi; jeśli nie, zostaje A+C. |
+| E | Znacznik ArUco na chwytaku (lub FidEx) + korekta „delta”: po ruchu do pozycji nad celem (zanim nadgarstek zasłoni cel) zmierzyć rzeczywiste xy chwytaka kamerą z góry i dopchnąć o różnicę | FidEx: kamera–podstawa 5.3 mm; korekta delta dodatkowe −5% błędu; Auriga: stop przy rozbieżności 34 → 36/50 | wydruk znacznika, 2–4 h | rozwiązuje zasłanianie: cel zapamiętany w mm PRZED podejściem, ostatnie centymetry pionowo w dół na skalibrowanym IK. |
+| F | Głębia: iPhone LiDAR/TrueDepth lub model monokularny | LiDAR ~2.5 cm (pokój), TrueDepth sub-mm z bliska [SNIPPET]; monokular δ1 tylko 60–96% | średni (aplikacja do strumienia głębi) | potrzebne dopiero przy obiektach na obiektach; dla blatu A+B wystarczają. |
+| G | Interfejs typu VIA (chmura punktów + wirtualny chwytak + podgląd) | Fable 5.1 +6.8 pkt, koszt +67% (RoboARCade) | duży | za drogi na teraz. |
+| — | Siatka / linijka / osie narysowane na obrazie dla Claude | pomiarów dla Claude w sterowaniu NIE ZNALAZŁEM; celownik ≈ neutralny (Anthropic); siatka 9×9 IoU 0.27 → 0.56 tylko dla modelu trenowanego (2411.18270) | bardzo mały | tanie do przetestowania, ale literatura nie obiecuje zysku dla Claude; lepiej siatka z NAZWANYMI polami (a–e × 1–5, MOKA) jako wybór wielokrotny niż „odczytaj mm z linijki”. |
+
+## 2. Ranking dla tego układu (koszt vs oczekiwany zysk) i jak zmierzyć
+1. **A + B razem: homografia maty z kamery z góry + touch-off z maty** (najtańsze, usuwa trzy zaobserwowane błędy: skalę, wysokość maty, głębię wzdłuż osi). Pomiar bez ruchu ramienia: 20 statycznych zdjęć z obiektami / kostką ArUco w znanych miejscach (linijka) — błąd w mm (a) gdy model sam podaje mm (obecnie), (b) gdy model podaje piksel, a homografia liczy mm; cel: mediana < 5 mm. Touch-off: dotknąć 5 NOWYCH punktów i zmierzyć błąd z (mm) przed/po korekcie.
+2. **C: kursor/sonda zwracająca liczby** (jedyny pomiar na Claude: 6% → 32%). Pomiar statyczny: ten sam zestaw zdjęć — po ilu zapytaniach kursora model trafia w obiekt i z jakim błędem mm; potem na ramieniu: odsetek podejść, w których chwytak kończy ≤ 5 mm od środka celu.
+3. **E: ArUco na chwytaku + korekta delta przed ostatnim zejściem** (zasłanianie i błąd IK 1–3 cm). Pomiar bez LLM: 20 poleceń `move_xyz` nad matą — zadane vs zmierzone kamerą xy (mm), przed i po jednej korekcie delta.
+4. **D: detektor → numerowane kandydaty, model wybiera ID** (zamiast surowego piksela). Pomiar statyczny: na 30 zdjęciach odsetek poprawnych ID i błąd środka w mm vs surowe wskazanie piksela przez Claude; plus zmierzone p50/p95 opóźnienia detektora na Macu użytkownika.
+5. **F: głębia z iPhone** tylko jeśli A–E nie wystarczą (obiekty piętrowe). Pomiar: głębia w 10 punktach na 30–60 cm vs linijka.
+(G — interfejs VIA — odłożyć: +6.8 pkt przy +67% kosztu.)
+
+## 3. Ograniczenia
+- Brak liczb dla Claude 4.x/5.x na Point-Bench/PointArena/RefSpatial/Where2Place — NIE ZNALAZŁEM. Wynik kursora (Anthropic) to symulacja Franka, Mythos Preview; dla Opus 5.5 / Fable 5.2 na SO-101 nie zmierzono.
+- Liczby głębi z iPhone dla 30–60 cm tylko ze snippetów. Opóźnienia detektorów na Apple Silicon — brak wiarygodnych źródeł.
+- Strony OpenCV, NVIDIA (SO-101), forum OpenCV nie dały się pobrać z tej sieci; x.com, HN pominięte.
+- Paralaksa (r·h/H) i rozdzielczość mm/piksel — moje wyliczenia, nie źródła.
+
+## Źródła
+- Anthropic, „Claude plays robotics” (9.07.2026): https://www.anthropic.com/research/claude-plays-robotics
+- RoboARCade 2611.08209; VIA 2607.11119; PointArena 2505.09990; RoboRefer 2506.04308; 2612.06627; 2608.25299; 2606.29850; 2611.38866
+- MOKA 2403.03174; Grid-Augmented Vision 2411.18270; Scaffold 2402.12058
+- FidEx 2601.08034; VLA-REPLICA 2605.20774; forum.opencv.org/t/eye-to-hand-calibration-using-lerobot/24195 [SNIPPET]; huggingface.co/docs/lerobot/so101 [SNIPPET]
+- Depth Pro 2410.02073; Prompt Depth Anything 2412.14015; Depth Anything V2 2406.09414; Metric3D v2 2404.15506; Depth Anything 3 2511.10647; MoGe-2 2507.02546; Mobile-LIO 2611.30166; TrueDepth: arXiv 2201.10865 i SPIE 11144 [SNIPPET]
+- RTSM benchmarks (calabi-inc.github.io/rtsm/benchmarks) [SNIPPET]
