@@ -1,4 +1,4 @@
-# Stan pomiarów — gałąź `pomiary-lokalne` (2026-12-09 21:55 UTC)
+# Stan pomiarów — gałąź `pomiary-lokalne` (2026-12-09 21:47 UTC)
 
 Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny test ze zmianą znaku po ziarnach (12 ziaren → minimum 1/4096), chyba że napisano inaczej. Szczegóły i pełne liczby: `findings.md` (sekcje 1z–1zg), raporty `to_human/RAPORT_E*.md`.
 
@@ -159,7 +159,7 @@ ab7c555 Korekta po przeglądzie (E1, E2, E5)
 - **Dławienie przez macOS:** procesy z aplikacji są dławione, gdy okno jest schowane, więc biegi idą przez launchd z ProcessType Interactive.
 
 ## Co liczę teraz i co dalej
-- **Teraz (2026-12-09 21:55 UTC):** (1) **R4 — strojenie** (ziarna 90, 91) kończy się; potem wybór ustawień, pilot, prerejestracja i bieg główny. (2) **E10 — bieg główny** rusza po końcu strojenia R4 (decyzja użytkownika; pilot i prerejestracja Iteracja 102 gotowe; ok. 3–5 h). (3) **E6b skończony — POTWIERDZONE** (sekcja wyżej). (4) E9: został osobny pomiar czasu wyboru pchnięcia na wolnym procesorze.
+- **Teraz (2026-12-09 21:47 UTC):** (1) **R4 — strojenie** (ziarna 90, 91) kończy się; potem wybór ustawień, pilot, prerejestracja i bieg główny. (2) **E10 — bieg główny** rusza po końcu strojenia R4 (decyzja użytkownika; pilot i prerejestracja Iteracja 102 gotowe; ok. 3–5 h). (3) **E6b skończony — POTWIERDZONE** (sekcja wyżej). (4) E9: został osobny pomiar czasu wyboru pchnięcia na wolnym procesorze.
 - **R4 w symulacji** (polecenie użytkownika po recenzji architektury): zmiana tarcia podkładki przy pchaniu; prosta korekta o ostatni błąd wobec jednego modelu wobec pięciu modeli; pełna lista kroków (plan, kod, testy, pilot, prerejestracja, bieg, raport). SmolVLA, EEG, E11b, E11c — nie teraz.
 - **Po werdykcie R4: R4b** (polecenie użytkownika 2026-12-09) — ukryta przyczyna zmiany losowana z czterech (tarcie, błąd kalibracji kamery, niedojazd napędu, niewinne opóźnienie); uczniowie bez diagnozy (A, C), diagnoza klasyczna (BAYES, IDENT) i dialog z hipotezami modelu językowego (H i jego kontrole), pytania także po sukcesie. Pilot z kosztem modelu → pytanie do użytkownika przed biegiem głównym.
 - **Dalej:** zadanie, w którym planista jest potrzebny (obiekt znika z kadru), E8 (uczenie z poprawkami nauczyciela). Dla sprzętu: pomiar opóźnienia toru kamery OV9281 (z Terminala użytkownika).

@@ -19,12 +19,14 @@ Błąd śledzenia ruchomego obiektu (mniej = lepiej, mediana z 12 ziaren):
 | C1 sam planista | 0,301 | 0,308 | 0,306 | 0,302 |
 | C1 jedna sieć | 0,228 | 0,224 | 0,228 | 0,242 |
 | C1 klasyka | **0,036** | **0,049** | **0,060** | **0,073** |
-| C2 losowanie + znaczniki | 0,038 | **0,043** | **0,054** | **0,062** |
+| C2 losowanie + znaczniki | 0,038 | 0,043 | 0,054 | 0,062 |
 | C2 samo losowanie | 0,052 | 0,050 | 0,055 | 0,072 |
-| C2 sieć z E6 (uczona przy 20 ms) | **0,034** | 0,143 | 0,301 | 0,415 |
+| C2 sieć z E6 (uczona przy 20 ms) | 0,034 | 0,143 | 0,301 | 0,415 |
 | C2 sam planista | 0,222 | 0,226 | 0,230 | 0,235 |
 | C2 jedna sieć | 0,159 | 0,168 | 0,181 | 0,192 |
 | C2 klasyka | 0,039 | 0,048 | 0,057 | 0,070 |
+
+Pogrubione: klasyka na C1, lepsza od każdej sieci we wszystkich ziarnach. Na C2 różnice między klasyką a siecią ze znacznikami nie są rozstrzygnięte.
 
 Koszt: 0 nowych prób na ramieniu; uczenie szybkiej drogi 4800 kroków na ziarno (C1 ok. 55 min, C2 ok. 2 h 40 min na bieg), razem 88 godzin pracy procesów.
 
@@ -34,7 +36,7 @@ Sieć z losowaniem i znacznikami **utrzymuje przewagę w całym zakresie 20–80
 
 - **Wobec planisty i jednej sieci:** jej błąd to 17–31% błędu planisty i 24–38% błędu jednej sieci, przy każdym opóźnieniu, we wszystkich 12 ziarnach (próg: najwyżej 80%).
 - **Wobec samego losowania:** średni błąd jest niższy o 26% na C1 (12 z 12 ziaren) i o 13% na C2 (10 z 12 ziaren; próg: co najmniej 10%). Na C2 przewaga jest wyraźna tylko przy 20 ms.
-- **Pętla jest znów stabilna:** przy stojącym obiekcie błąd prawie nie rośnie z opóźnieniem. U sieci z E6 rósł 17–26 razy.
+- **Pętla jest znów stabilna:** przy stojącym obiekcie błąd rośnie od 20 do 80 ms tylko o 15–21%. U sieci z E6 rósł 17–26 razy.
 
 Trzy rzeczy, które warto wiedzieć obok werdyktu:
 
