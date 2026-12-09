@@ -13,6 +13,7 @@
 - R0–R3 — tor prawdziwego ramienia (KAŻDY etap tylko za zgodą użytkownika; dopisane 2026-12-08 21:43 UTC)
 - E9 — rozwój bez sędziego: pchanie z przypisaniem z perspektywy czasu, potem ciekawość (najpierw symulacja; dopisane 2026-12-09 06:56 UTC)
 - E10 — trzy rundy samodoskonalenia pchania (po E9; symulacja; dopisane 2026-12-09 07:47 UTC)
+- MAPA CAŁOŚCI — `reports/Jedna architektura uczącego się SO101.md`: warstwy L0–L5 według czasu, umowy między nimi, drabina eskalacji, jeden sygnał (zespół modeli) do ciekawości, marzeń i wzrostu; kolejność E9 → E10 → E11 → E11b → E11c (dopisane 2026-12-09 18:38 UTC)
 
 Projekty są punktem wyjścia; szczegóły (progi, budżety, liczby) ustalasz w `plans/<id>.json` i w prerejestracji.
 
