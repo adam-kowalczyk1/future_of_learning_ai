@@ -13,7 +13,7 @@ mkdir -p $L
 etap=$1
 echo "start $etap $(date -u +%H:%M:%S)"
 job() {  # plik_wyniku, potem argumenty R4.py; pomija bieg, którego wynik już jest
-  [ -f "$L/$1" ] || $PY scripts/R4.py "${@:2}" 2>&1 | grep -E "^koniec|Error|Traceback"
+  [ -f "$L/$1" ] || $PY scripts/R4.py "${@:2}" 2>&1 | grep -E "^koniec|[Ee]rror|Traceback"
 }
 export -f job
 run() { xargs -P $P -L 1 bash -c 'job "$@"' _; }
@@ -23,7 +23,7 @@ przygotuj() {  # zrodlo, ziarna, liczby sieci
 }
 biegi() {  # tag, zrodlo, ziarna, uczniowie, dodatkowe argumenty
   for b in $BODIES; do for z in $ZM; do for s in $3; do for u in $4; do
-    echo "$1_${b}_z${z}_${u}_s$s.json --tag $1 --zrodlo $2 --body $b --zmiana $z --seed $s --uczen $u $5"
+    echo "$1_${b}_z${z}_${u}_s$s.json --tag $1 --zrodlo $2 --body $b --zmiana $z --seed $s --uczen $u${5:+ $5}"  # bez spacji na końcu: xargs -L 1 skleja wiersz zakończony spacją z następnym
   done; done; done; done
 }
 case $etap in
