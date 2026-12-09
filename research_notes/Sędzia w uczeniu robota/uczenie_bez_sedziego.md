@@ -6,7 +6,6 @@ Stan wiedzy: grudzień 2026. Notatka badawcza (tylko literatura, nic nie urucham
 
 **Etykiety.** [PEŁNY] = czytany pełny tekst lub właściwa tabela; [ABS] = samo streszczenie; [SNIPPET] = fragment z wyszukiwarki, niesprawdzony; [NOTATKA] = liczba przejęta z wcześniejszej notatki projektu (tam sprawdzona u źródła); [WNIOSEK] = moje rozumowanie; [PROPOZYCJA] = plan/próg wymyślony tu, nie z literatury; NIE ZNALAZŁEM = szukano, nie znaleziono.
 
-*(Notatka zapisywana przyrostowo — sekcje uzupełniane w trakcie.)*
 
 ## 0. Punkt wyjścia z projektu
 
@@ -134,3 +133,49 @@ Kryterium praktyczne: **czy polityka może podnieść mierzony wynik, nie robią
 - Uczenie „z użycia” (powtarzaj własne niedawne ruchy) to biologiczny odpowiednik GCSL / samonaśladowania — też bez sędziego, ale tylko utrwala to, co już jest.
 - U człowieka *cel* daje świadoma intencja („trafić w tarczę”), a sam rachunek błędu robi móżdżek. U robota cel daje planista językowy albo użytkownik — to podanie zadania, nie ocena.
 
+## 7. Uczciwa odpowiedź: czy model może się rozwijać bez sędziego?
+
+**Tak, ale tylko w jednym kierunku: coraz lepiej robi to, co już umie nazwać jako stan.** Bez żadnego sędziego robot może poprawiać trzy rzeczy.
+
+1. **Model siebie i skutków własnych ruchów** — błąd przewidywania sprawdza rzeczywistość, za darmo, przy każdym ruchu (poking: >100 tys. szturchnięć bez etykiet; DINO-WM: PushT 0,90 z celem-obrazem; biologia: móżdżek, Izawa & Shadmehr 2011) [PEŁNY/ABS].
+2. **Docieranie do stanów, które już kiedyś osiągnął** — relabeling po fakcie zamienia każdą próbę w udaną demonstrację (RIG: sięganie ~1 h; Skew-Fit: drzwi 5,5 h; Actionable Models: 92/74/66% z >800 tys. epizodów; Act2Goal: 0,30 → 0,90 w minutach, i to nawet z samych nieudanych prób) [PEŁNY].
+3. **Pokrycie przestrzeni** — ciekawość/niezgoda modeli prowadzą do nowych stanów (Disagreement: 67% vs 17% akcji z interakcją; ALAN: <150 trajektorii) [PEŁNY].
+
+**Czego nie nauczy się bez sędziego.**
+- *Co jest pożądane.* Model świata i polityka warunkowana celem nie wybierają celu. Ktoś musi go podać (obraz, współrzędne, zdanie). Podanie celu to jeszcze nie ocena, ale bez niego nie ma zadania.
+- *Celów niewidocznych w stanie.* „Trzyma pewnie”, „nie zgniótł”, „ładnie złożone” — tego nie da się porównać z ostatnią klatką; potrzebny test (poziom 2) albo krytyk (poziom 4).
+- *Wyjścia poza własny rozkład.* CoachSI: dostrojenie na własnym doświadczeniu +4,5 pkt, z podpowiedzią z zewnątrz +11,9 pkt; „experience collected by the policy alone … reproduces what it can already do” [PEŁNY częściowo].
+- *Wykrycia własnych fałszywych sukcesów.* Reguły fizyczne i krytycy dają się oszukać (cienkie obiekty u Levine'a; ok. 3 na 10 porażek uznanych przez VLM za sukces [NOTATKA]).
+- *Wyboru i utrwalenia „lepszego” ruchu.* U ludzi to robi nagroda (dopamina) i daje lepszą retencję (Therrien 2016) [ABS]; bez oceny zostaje tylko „powtarzaj to, co zrobiłeś” (uczenie z użycia, GCSL).
+
+**Wniosek dla architektury SO-101** [WNIOSEK]: podział ról już jest w raporcie projektu. Wolny planista językowy podaje **cel jako liczby** („klocek nr 2 → x = 120 mm, y = 80 mm, θ = 0°”). Umiejętność „przesuń do (x, y, θ)” uczy się **bez sędziego** z własnych pchnięć przeetykietowanych po fakcie. Kod liczy odległość od celu tylko do *oceny* postępów (poziom 1), nie do treningu. Sędziowie poziomu 2–4 są potrzebni dopiero dla celów, których nie da się zapisać liczbami.
+
+## 8. Najtańszy pierwszy eksperyment bez sędziego na SO-101 [PROPOZYCJA]
+
+**„Pchanie z przeetykietowaniem po fakcie”** — odpowiednik „learning to poke by poking” w skali jednego ramienia.
+
+- **Sprzęt i percepcja:** SO-101, kamera z góry, mata z 4 znacznikami ArUco (homografia → mm), jeden płaski kolorowy klocek. Położenie i kąt klocka (x, y, θ) z progowania koloru albo z maski EdgeTAM + PCA. To pomiar, nie sędzia.
+- **Zabawa (dane):** losowe pchnięcie = losowy punkt styku na krawędzi maski, kierunek w zakresie ±45° od „do środka klocka”, długość 2–8 cm, ruch po prostej na wysokości ~1 cm nad matą z kalibrowanej IK. Zapis: stan przed, parametry pchnięcia, stan po. Gdy klocek jest < 3 cm od krawędzi pola, skryptowe pchnięcie do środka (też zapisywane jako dane). **Nigdzie żadnej etykiety sukcesu.**
+- **Relabeling:** każde pchnięcie jest poprawnym przykładem dla przesunięcia, które *faktycznie* spowodowało. Uczymy (a) model odwrotny: (stan, żądane Δx, Δy, Δθ) → parametry pchnięcia; (b) model w przód: (stan, pchnięcie) → Δ. Małe MLP na liczbach, nie na obrazach — trening w sekundach na CPU Maca.
+- **Ewaluacja (kod liczy odległość — poziom 1, tylko do oceny):** 50 losowych celów 5–15 cm od startu; pętla chciwa do 10 pchnięć; sukces = błąd położenia ≤ 15 mm i kąta ≤ 15°. Porównania: pchnięcia losowe i ręczna heurystyka „blob” (pchaj od tyłu wzdłuż wektora do celu), jak u Agrawala 2016.
+- **Kamień milowy:** po **2000 pchnięć** model odwrotny + w przód osiąga **≥ 60% sukcesu** na 50 celach i bije heurystykę „blob” o **≥ 15 pkt proc.** w sukcesie z warunkiem kąta. Krzywa po 250 / 500 / 1000 / 2000 pchnięciach ma **rosnąć bez jakiejkolwiek etykiety sukcesu** — to jest bezpośrednia odpowiedź na pytanie użytkownika. Dodatkowa miara czysto bez sędziego: błąd modelu w przód w mm na odłożonych pchnięciach.
+- **Koszt czasu [SZACUNEK]:** Agrawal: >100 tys. szturchnięć w >400 h, czyli ~14 s na szturchnięcie; przy 6–14 s na pchnięcie 2000 pchnięć to ok. **3,5–8 h** pracy ramienia, bez człowieka poza nadzorem bezpieczeństwa.
+- **Rozszerzenie (drugi krok):** zespół 5 modeli w przód; następne pchnięcie wybierane tam, gdzie modele najbardziej się nie zgadzają (Disagreement). Test: czy przy tym samym budżecie 1000 pchnięć daje wyższy sukces niż pchnięcia losowe.
+- **Prerejestracja:** progi 15 mm / 15° / 60% / 15 pkt są wymyślone tutaj — zapisać przed pomiarem. Warto najpierw przejść ten sam protokół w symulowanym bliźniaku MuJoCo (skill `pomiar-adaptacji-robota` w projekcie mierzy właśnie liczbę prób do kryterium).
+
+**Dlaczego pchanie, a nie chwyt:** w pchaniu cel i wynik są liczbami z kamery, więc nie trzeba żadnej reguły „dobrze/źle”. Chwyt wymaga przynajmniej sędziego trywialnego (prąd i pozycja szczęki, poziom 2) — dobry drugi eksperyment, ale już nie „bez sędziego”.
+
+## 9. Luki i NIE ZNALAZŁEM
+
+- NIE ZNALAZŁEM pracy z relabelingiem po fakcie, autonomiczną zabawą ani ciekawością na SO-100 / SO-101 / LeRobot (zapytanie arXiv po streszczeniach: SO-101/SO-100/LeRobot/low-cost arm × hindsight/self-supervised/autonomous play/curiosity — zero trafnych wyników). Notatka projektu: z 34 prac z „SO-101” żadna nie uczy od zera na robocie [NOTATKA].
+- NIE ZNALAZŁEM pomiaru, jak często opis VLM w relabelingu językowym jest błędny na prawdziwym robocie (LfH ma ablacje relabeling instrukcji vs nagrody, ale w przeczytanych fragmentach brak trafności VLM).
+- Act2Goal: liczby prób ewaluacyjnych i czasu w minutach dla zadania Plug-In NIE ZNALAZŁEM w przeczytanych fragmentach.
+- Learning to poke: dokładne błędy (cm, stopnie) tylko na wykresach.
+- Ciekawość z błędu przewidywania (Pathak 2017) na prawdziwym robocie — nie sprawdzałem; jedyny pomiar na robocie w tej notatce to Disagreement 2019 (tam wersja REINFORCE z błędem przewidywania „collapses” do 1%).
+- Biologia: tylko streszczenia (Europe PMC) i liczby z wcześniejszych notatek projektu.
+
+## 10. Głębokość lektury
+
+- [PEŁNY] lub [PEŁNY częściowo] (pełny tekst, czytane właściwe sekcje/tabele): HER, Play-LMP, Learning to poke, Disagreement, Skew-Fit, RIG, Actionable Models, ALAN (częściowo), Visual Foresight (Tab. 2), DINO-WM (Tab. 1, 10), PlayWorld (częściowo), Act2Goal, LfH, CoachSI, Self-Improving EFMs, Data Scaling Laws, DAgger (teoria), Pinto & Gupta, Levine 2016 (metoda etykiet).
+- [ABS]: GCSL, Plan2Explore, DIAL, NILS, HG-DAgger, Izawa & Shadmehr 2011, Morehead 2017, Mazzoni & Krakauer 2006, Therrien 2016, Schultz 1997.
+- [NOTATKA]: V-JEPA 2-AC, AgentRoboCritic, RaC, Holland 2018, Shmuelof 2012, Diedrichsen 2010, Doya/Hull, Tseng 2007, przegląd motywacji wewnętrznej 2023.

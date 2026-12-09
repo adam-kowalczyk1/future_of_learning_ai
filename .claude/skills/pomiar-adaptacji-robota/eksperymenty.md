@@ -11,6 +11,7 @@
 - E7 — przestawiona kamera: odzyskać kilka liczb zamiast całej umiejętności (prośba użytkownika; tylko po zgodzie; dopisane 2026-12-06 12:22 UTC)
 - E8 — uczenie na żywo z poprawkami nauczyciela: pierwsze zadanie, drugie podobne, powrót po zmianie (symulacja; dopisane 2026-12-08 21:43 UTC)
 - R0–R3 — tor prawdziwego ramienia (KAŻDY etap tylko za zgodą użytkownika; dopisane 2026-12-08 21:43 UTC)
+- E9 — rozwój bez sędziego: pchanie z przypisaniem z perspektywy czasu, potem ciekawość (najpierw symulacja; dopisane 2026-12-09 06:56 UTC)
 
 Projekty są punktem wyjścia; szczegóły (progi, budżety, liczby) ustalasz w `plans/<id>.json` i w prerejestracji.
 
@@ -203,3 +204,24 @@ Zasady bez zmian: bez zgody na konkretny etap — żadnych komend do portów sze
 | R1 | kamera z własnego ciała (E7, klasycznie): 4–6 póz z naklejką na chwytaku; potem przestawiona kamera | błąd trafienia; ruchy do ponownej kalibracji |
 | R2 | pętla na obrazie „cel − chwytak” (E6/TK2) wobec jednego spojrzenia przed ruchem | błąd i czas dojścia |
 | R3 | uczenie zadania z poprawkami człowieka (HIL-SERL z LeRobot albo Live Imitation; ramię-lider do przejęć) | minuty robota, minuty człowieka, przejęcia do kryterium — dla zadania 1, zadania podobnego 2 i po przestawieniu kamery |
+
+
+## E9 — Rozwój bez sędziego: pchanie z przypisaniem z perspektywy czasu, potem ciekawość (dopisane 2026-12-09 06:56 UTC)
+
+**Źródło:** `research_notes/Sędzia w uczeniu robota/uczenie_bez_sedziego.md` i `sedziowie_i_oplacalnosc.md`. Pytanie użytkownika: czy model może się rozwijać bez sędziego (i czy „zamiłowanie do nauki” da się mierzyć).
+
+**Pytanie:** ile pchnięć potrzebuje robot, który NIE ma żadnej etykiety sukcesu, żeby przesuwać klocek do zadanego położenia (≤ 15 mm, ≤ 15°), jeśli każde pchnięcie traktuje jako poprawny przykład przesunięcia, które faktycznie spowodował (przypisanie z perspektywy czasu, jak HER) — i czy wybieranie pchnięć tam, gdzie zespół modeli przewidujących najbardziej się nie zgadza (ciekawość), skraca tę drogę.
+
+**Co już wiadomo:** HER: 0 → prawie 100% w symulacji, na prawdziwym Fetch 2/5 → 5/5 po dodaniu szumu; Act2Goal: 0,30 → 0,90 „w minutach” bez nagrody, ale na dużym modelu wstępnie wytrenowanym; ciekawość z niezgodności: 67% akcji dotykało nowych obiektów wobec 17% losowych, ale daje pokrycie, nie umiejętność; uczenie na własnych sukcesach odtwarza to, co już umie (CoachSI: +4,5 p.p. wobec +11,9 z podpowiedzią z zewnątrz). Nikt nie robił tego na SO-100/101.
+
+| Uczeń | Rola | Opis |
+|---|---|---|
+| PRZYPISANIE | badany | małe modele odwrotny i w przód na liczbach (x, y, kąt klocka z kalibrowanej kamery); każde pchnięcie = przykład jego skutku; żadnej etykiety sukcesu |
+| PRZYPISANIE+CIEKAWOŚĆ | badany (2) | jak wyżej, ale kolejne pchnięcie wybierane tam, gdzie 5 modeli w przód najbardziej się nie zgadza |
+| LOSOWE | bez_mechanizmu | losowe pchnięcia, bez uczenia |
+| HEURYSTYKA | klasyka | „pchnij od tyłu w kierunku celu” + prosty model analityczny |
+| ETYKIETY_POMIESZANE | kontrola_negatywna | skutki pchnięć przypisane losowo innym pchnięciom — przewaga ma zniknąć |
+
+**Kolejność:** najpierw symulacja (SO-ARM100 w MuJoCo + klocek na stole — wymaga dodania klocka do sceny), potem prawdziwe ramię jako etap R za zgodą użytkownika (mata z ArUco, kolorowy klocek, kalibracja z R1).
+
+**Miary:** sukces na 50 losowych celach (≤ 10 pchnięć na cel) po 250 / 500 / 1000 / 2000 pchnięć uczenia; pchnięcia do kryterium. **Przewidywanie [WNIOSEK]:** PRZYPISANIE ≥ 60% i ≥ 15 p.p. ponad HEURYSTYKĘ po 2000 pchnięć (na prawdziwym ramieniu ok. 3,5–8 h — szacunek); CIEKAWOŚĆ dochodzi do tego samego progu w mniej pchnięć. **ODRZUCONE**, jeśli krzywa bez etykiet nie rośnie albo HEURYSTYKA dorównuje.
