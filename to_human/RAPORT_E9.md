@@ -46,6 +46,8 @@ Zrobiona po recenzji, bez nowych biegów. Nie zmienia werdyktu.
 
 **Jak policzone:** dzienniki nie miały przewidywań 5 modeli przy każdym pchnięciu. Odtworzyłem je przez powtórzenie uczenia na zapisanych pchnięciach (48 biegów D0 i D). Zgodność wag z zapisanymi w biegu sprawdziłem po 250, 500 i 2000 pchnięciach: największa różnica wynosi 0.
 
+**Dopisek 2026-12-09 (dodatkowa blokada po błędzie znalezionym w strojeniu R4):** sprawdziłem, czy do powtórzonego uczenia weszły wszystkie zapisane pchnięcia. We wszystkich 48 biegach weszły (razem 95 884 pchnięcia, 1991–2000 na bieg), a odtworzenie ma wiersz dla każdego zapisanego pchnięcia od 25. w górę. Dwa biegi powtórzyłem w całości z tą blokadą w kodzie: wynik identyczny z wcześniejszym, różnica wag 0. Liczby z analizy zgodności zostają bez zmian. Plik: `logs/E9/zgodnosc_blokada.json`.
+
 **Jak często duży błąd poprzedzała niska rozbieżność modeli (dolna połowa).** 0,50 = rozbieżność nic nie mówi; 0 = zawsze ostrzega.
 
 | Uczeń, klocek | górne 10% błędu | błąd > 10 mm | błąd > 20 mm |

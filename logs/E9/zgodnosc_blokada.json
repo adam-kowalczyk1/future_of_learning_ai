@@ -1,0 +1,414 @@
+{
+ "biegi": {
+  "main_KW_lata1_D0_s0": {
+   "zapisanych": 1997,
+   "weszlo": 1997,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1972,
+   "oczekiwanych": 1972,
+   "te_same_pchniecia": true
+  },
+  "main_KW_lata1_D0_s1": {
+   "zapisanych": 1997,
+   "weszlo": 1997,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1972,
+   "oczekiwanych": 1972,
+   "te_same_pchniecia": true
+  },
+  "main_KW_lata1_D0_s10": {
+   "zapisanych": 1997,
+   "weszlo": 1997,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1972,
+   "oczekiwanych": 1972,
+   "te_same_pchniecia": true
+  },
+  "main_KW_lata1_D0_s11": {
+   "zapisanych": 1996,
+   "weszlo": 1996,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1972,
+   "oczekiwanych": 1972,
+   "te_same_pchniecia": true
+  },
+  "main_KW_lata1_D0_s2": {
+   "zapisanych": 1995,
+   "weszlo": 1995,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1970,
+   "oczekiwanych": 1970,
+   "te_same_pchniecia": true
+  },
+  "main_KW_lata1_D0_s3": {
+   "zapisanych": 1995,
+   "weszlo": 1995,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1970,
+   "oczekiwanych": 1970,
+   "te_same_pchniecia": true
+  },
+  "main_KW_lata1_D0_s4": {
+   "zapisanych": 1991,
+   "weszlo": 1991,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1967,
+   "oczekiwanych": 1967,
+   "te_same_pchniecia": true
+  },
+  "main_KW_lata1_D0_s5": {
+   "zapisanych": 1997,
+   "weszlo": 1997,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1972,
+   "oczekiwanych": 1972,
+   "te_same_pchniecia": true
+  },
+  "main_KW_lata1_D0_s6": {
+   "zapisanych": 1999,
+   "weszlo": 1999,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1974,
+   "oczekiwanych": 1974,
+   "te_same_pchniecia": true
+  },
+  "main_KW_lata1_D0_s7": {
+   "zapisanych": 1996,
+   "weszlo": 1996,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1971,
+   "oczekiwanych": 1971,
+   "te_same_pchniecia": true
+  },
+  "main_KW_lata1_D0_s8": {
+   "zapisanych": 1994,
+   "weszlo": 1994,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1969,
+   "oczekiwanych": 1969,
+   "te_same_pchniecia": true
+  },
+  "main_KW_lata1_D0_s9": {
+   "zapisanych": 1997,
+   "weszlo": 1997,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1973,
+   "oczekiwanych": 1973,
+   "te_same_pchniecia": true
+  },
+  "main_KW_lata1_D_s0": {
+   "zapisanych": 1998,
+   "weszlo": 1998,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1973,
+   "oczekiwanych": 1973,
+   "te_same_pchniecia": true
+  },
+  "main_KW_lata1_D_s1": {
+   "zapisanych": 1999,
+   "weszlo": 1999,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1974,
+   "oczekiwanych": 1974,
+   "te_same_pchniecia": true
+  },
+  "main_KW_lata1_D_s10": {
+   "zapisanych": 1999,
+   "weszlo": 1999,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1974,
+   "oczekiwanych": 1974,
+   "te_same_pchniecia": true
+  },
+  "main_KW_lata1_D_s11": {
+   "zapisanych": 1999,
+   "weszlo": 1999,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1975,
+   "oczekiwanych": 1975,
+   "te_same_pchniecia": true
+  },
+  "main_KW_lata1_D_s2": {
+   "zapisanych": 1998,
+   "weszlo": 1998,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1973,
+   "oczekiwanych": 1973,
+   "te_same_pchniecia": true
+  },
+  "main_KW_lata1_D_s3": {
+   "zapisanych": 1999,
+   "weszlo": 1999,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1974,
+   "oczekiwanych": 1974,
+   "te_same_pchniecia": true
+  },
+  "main_KW_lata1_D_s4": {
+   "zapisanych": 1997,
+   "weszlo": 1997,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1972,
+   "oczekiwanych": 1972,
+   "te_same_pchniecia": true
+  },
+  "main_KW_lata1_D_s5": {
+   "zapisanych": 2000,
+   "weszlo": 2000,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1975,
+   "oczekiwanych": 1975,
+   "te_same_pchniecia": true
+  },
+  "main_KW_lata1_D_s6": {
+   "zapisanych": 2000,
+   "weszlo": 2000,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1975,
+   "oczekiwanych": 1975,
+   "te_same_pchniecia": true
+  },
+  "main_KW_lata1_D_s7": {
+   "zapisanych": 1999,
+   "weszlo": 1999,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1974,
+   "oczekiwanych": 1974,
+   "te_same_pchniecia": true
+  },
+  "main_KW_lata1_D_s8": {
+   "zapisanych": 1997,
+   "weszlo": 1997,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1972,
+   "oczekiwanych": 1972,
+   "te_same_pchniecia": true
+  },
+  "main_KW_lata1_D_s9": {
+   "zapisanych": 2000,
+   "weszlo": 2000,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1975,
+   "oczekiwanych": 1975,
+   "te_same_pchniecia": true
+  },
+  "main_PR_lata1_D0_s0": {
+   "zapisanych": 1995,
+   "weszlo": 1995,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1970,
+   "oczekiwanych": 1970,
+   "te_same_pchniecia": true
+  },
+  "main_PR_lata1_D0_s1": {
+   "zapisanych": 1998,
+   "weszlo": 1998,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1973,
+   "oczekiwanych": 1973,
+   "te_same_pchniecia": true
+  },
+  "main_PR_lata1_D0_s10": {
+   "zapisanych": 1997,
+   "weszlo": 1997,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1972,
+   "oczekiwanych": 1972,
+   "te_same_pchniecia": true
+  },
+  "main_PR_lata1_D0_s11": {
+   "zapisanych": 1997,
+   "weszlo": 1997,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1972,
+   "oczekiwanych": 1972,
+   "te_same_pchniecia": true
+  },
+  "main_PR_lata1_D0_s2": {
+   "zapisanych": 1997,
+   "weszlo": 1997,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1972,
+   "oczekiwanych": 1972,
+   "te_same_pchniecia": true
+  },
+  "main_PR_lata1_D0_s3": {
+   "zapisanych": 1997,
+   "weszlo": 1997,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1972,
+   "oczekiwanych": 1972,
+   "te_same_pchniecia": true
+  },
+  "main_PR_lata1_D0_s4": {
+   "zapisanych": 1997,
+   "weszlo": 1997,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1972,
+   "oczekiwanych": 1972,
+   "te_same_pchniecia": true
+  },
+  "main_PR_lata1_D0_s5": {
+   "zapisanych": 1996,
+   "weszlo": 1996,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1971,
+   "oczekiwanych": 1971,
+   "te_same_pchniecia": true
+  },
+  "main_PR_lata1_D0_s6": {
+   "zapisanych": 1997,
+   "weszlo": 1997,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1972,
+   "oczekiwanych": 1972,
+   "te_same_pchniecia": true
+  },
+  "main_PR_lata1_D0_s7": {
+   "zapisanych": 1997,
+   "weszlo": 1997,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1972,
+   "oczekiwanych": 1972,
+   "te_same_pchniecia": true
+  },
+  "main_PR_lata1_D0_s8": {
+   "zapisanych": 1996,
+   "weszlo": 1996,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1971,
+   "oczekiwanych": 1971,
+   "te_same_pchniecia": true
+  },
+  "main_PR_lata1_D0_s9": {
+   "zapisanych": 1997,
+   "weszlo": 1997,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1972,
+   "oczekiwanych": 1972,
+   "te_same_pchniecia": true
+  },
+  "main_PR_lata1_D_s0": {
+   "zapisanych": 1999,
+   "weszlo": 1999,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1974,
+   "oczekiwanych": 1974,
+   "te_same_pchniecia": true
+  },
+  "main_PR_lata1_D_s1": {
+   "zapisanych": 1999,
+   "weszlo": 1999,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1974,
+   "oczekiwanych": 1974,
+   "te_same_pchniecia": true
+  },
+  "main_PR_lata1_D_s10": {
+   "zapisanych": 2000,
+   "weszlo": 2000,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1975,
+   "oczekiwanych": 1975,
+   "te_same_pchniecia": true
+  },
+  "main_PR_lata1_D_s11": {
+   "zapisanych": 1999,
+   "weszlo": 1999,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1974,
+   "oczekiwanych": 1974,
+   "te_same_pchniecia": true
+  },
+  "main_PR_lata1_D_s2": {
+   "zapisanych": 2000,
+   "weszlo": 2000,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1975,
+   "oczekiwanych": 1975,
+   "te_same_pchniecia": true
+  },
+  "main_PR_lata1_D_s3": {
+   "zapisanych": 1999,
+   "weszlo": 1999,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1974,
+   "oczekiwanych": 1974,
+   "te_same_pchniecia": true
+  },
+  "main_PR_lata1_D_s4": {
+   "zapisanych": 2000,
+   "weszlo": 2000,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1975,
+   "oczekiwanych": 1975,
+   "te_same_pchniecia": true
+  },
+  "main_PR_lata1_D_s5": {
+   "zapisanych": 1997,
+   "weszlo": 1997,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1972,
+   "oczekiwanych": 1972,
+   "te_same_pchniecia": true
+  },
+  "main_PR_lata1_D_s6": {
+   "zapisanych": 2000,
+   "weszlo": 2000,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1975,
+   "oczekiwanych": 1975,
+   "te_same_pchniecia": true
+  },
+  "main_PR_lata1_D_s7": {
+   "zapisanych": 1999,
+   "weszlo": 1999,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1974,
+   "oczekiwanych": 1974,
+   "te_same_pchniecia": true
+  },
+  "main_PR_lata1_D_s8": {
+   "zapisanych": 1996,
+   "weszlo": 1996,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1971,
+   "oczekiwanych": 1971,
+   "te_same_pchniecia": true
+  },
+  "main_PR_lata1_D_s9": {
+   "zapisanych": 1999,
+   "weszlo": 1999,
+   "wszystkie": true,
+   "wierszy_odtworzenia": 1974,
+   "oczekiwanych": 1974,
+   "te_same_pchniecia": true
+  }
+ },
+ "pelne_powtorzenie": {
+  "main_KW_lata1_D0_s0": {
+   "blokada_przeszla": true,
+   "roznica_wag": {
+    "250": 0.0,
+    "500": 0.0,
+    "2000": 0.0
+   },
+   "max_roznica_wobec_zapisanego_odtworzenia": 0.0
+  },
+  "main_PR_lata1_D_s5": {
+   "blokada_przeszla": true,
+   "roznica_wag": {
+    "250": 0.0,
+    "500": 0.0,
+    "2000": 0.0
+   },
+   "max_roznica_wobec_zapisanego_odtworzenia": 0.0
+  }
+ },
+ "podsumowanie": {
+  "biegow": 48,
+  "wszystkie_pchniecia_weszly": 48,
+  "odtworzenie_kompletne": 48,
+  "zapisanych_pchniec_razem": 95884
+ }
+}

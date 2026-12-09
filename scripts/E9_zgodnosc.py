@@ -49,7 +49,34 @@ def odtworz(nazwa):
             if t + 1 == k and (D / f).exists():
                 zap = torch.load(D / f)
                 roznica[str(k)] = float(max((zap[n] - p).abs().max() for n, p in M.Z.state_dict().items()))
+    assert i == len(dane), f"{nazwa}: do uczenia weszło {i} z {len(dane)} zapisanych pchnięć"
     return np.array(rows, float), roznica
+
+
+def blokada(pelne=("main_KW_lata1_D0_s0", "main_PR_lata1_D_s5")):
+    """Sprawdzenie „do uczenia weszły wszystkie zapisane pchnięcia” (dopisane po błędzie znalezionym w strojeniu R4).
+    Dla każdego biegu: (1) ten sam warunek co w odtworz(), liczony na numerach pchnięć bez uczenia; (2) czy zapisane wcześniej odtworzenie
+    ma wiersz dla każdego zapisanego pchnięcia od 25. i te same numery pchnięć. Dla biegów `pelne`: całe odtworzenie od nowa z blokadą."""
+    out = dict(biegi={}, pelne_powtorzenie={})
+    for f in sorted(OUT.glob("main_*.npz")):
+        nazwa = f.stem
+        o, t = json.loads((D / f"{nazwa}.json").read_text()), np.load(D / f"dane_{nazwa}.npz")["dane"][:, 0]
+        i = 0
+        for tt in range(o["n_push"]):
+            while i < len(t) and t[i] == tt:
+                i += 1
+        rows = np.load(f)["rows"]
+        out["biegi"][nazwa] = dict(zapisanych=len(t), weszlo=i, wszystkie=bool(i == len(t)), wierszy_odtworzenia=len(rows), oczekiwanych=int((t >= 25).sum()),
+                                   te_same_pchniecia=bool(len(rows) == (t >= 25).sum() and (rows[:, 0] == t[t >= 25]).all()))
+    for nazwa in pelne:
+        rows, roznica = odtworz(nazwa)
+        stare = np.load(OUT / f"{nazwa}.npz")["rows"]
+        out["pelne_powtorzenie"][nazwa] = dict(blokada_przeszla=True, roznica_wag=roznica, max_roznica_wobec_zapisanego_odtworzenia=float(np.abs(rows - stare).max()))
+    b = out["biegi"].values()
+    out["podsumowanie"] = dict(biegow=len(b), wszystkie_pchniecia_weszly=sum(x["wszystkie"] for x in b), odtworzenie_kompletne=sum(x["te_same_pchniecia"] for x in b),
+                               zapisanych_pchniec_razem=sum(x["zapisanych"] for x in b))
+    (D / "zgodnosc_blokada.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    print(out["podsumowanie"], out["pelne_powtorzenie"])
 
 
 def jeden(nazwa):
@@ -157,6 +184,8 @@ def zbierz():
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
+    if sys.argv[1:] == ["blokada"]:
+        sys.exit(blokada())
     nazwy = [f"main_{b}_lata{LATA}_{u}_s{s}" for b in BODIES for u in UCZ for s in SEEDS]
     nazwy = [n for n in nazwy if (D / f"{n}.json").exists() and (D / f"dane_{n}.npz").exists()]
     with Pool(int(sys.argv[1]) if len(sys.argv) > 1 else 4) as p:
