@@ -154,7 +154,7 @@ Polecenie użytkownika: „Raczej skup się na właśnie robotyce, na tych VLA-a
 
 ## Aktualizacja v9 (2026-12-08 21:43 UTC, gałąź main-h49min) — ślepa plamka: nauczyciel w pętli i prawdziwe ramię
 
-Użytkownik zapytał, czemu sesja sama nie zaproponowała uczenia z poprawkami człowieka (Live Imitation, Stanford IRIS 2026: zadanie od zera w 17–40 min; HIL-SERL: 1–2,5 h; HIL-SERL działa w LeRobot na SO-100/SO-101 — oba były w notatkach z pierwszej rundy). Przyczyny (własna diagnoza):
+Użytkownik zapytał, czemu sesja sama nie zaproponowała uczenia z poprawkami człowieka (Live Imitation, Stanford IRIS 2026: zadanie od zera w 17–40 min — [SNIPPET], niesprawdzone u źródła, pracy nie znaleziono na arXiv; HIL-SERL: 1–2,5 h wg pracy Luo i in. 2024, dokumentacja LeRobot mówi tylko „a few hours”; HIL-SERL działa w LeRobot na SO-100/SO-101 — oba były w notatkach z pierwszej rundy). Przyczyny (własna diagnoza):
 1. Zakaz „tylko symulacja” potraktowałem jak granicę pomysłów, a nie tylko działań. Tymczasem nauczyciela da się zasymulować (klasyczny regulator przejmujący sterowanie, liczba przejęć jako koszt).
 2. Szukałem mechanizmu wewnątrz ucznia (model ciała, dwa moduły, ruchy-pytania); dźwignia „tani nauczyciel” wypadła z pola widzenia.
 3. Bramka nowości odsiewała rzeczy istniejące; nie pytałem, czy istniejące już rozwiązuje cel użytkownika.
