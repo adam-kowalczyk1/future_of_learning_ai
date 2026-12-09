@@ -1,0 +1,249 @@
+{
+ "id": "R4b",
+ "teza": "T24 (ruch-pytanie rozróżniający przyczyny własnego błędu) z pytaniami także po sukcesie; pomocniczo T26 (dwa modele jako jeden umysł) — tylko jako porównanie H z H_JEDEN, bez werdyktu o parze modeli",
+ "pytanie": "Gdy przyczyna zmiany jest ukryta i losowana z czterech (tarcie podkładki, błąd kalibracji kamery, niedojazd napędu, niewinne opóźnienie), czy robot, któremu model językowy pisze hipotezy i wybiera ruch-pytanie (H), odzyskuje skuteczność w mniejszej liczbie prawdziwych prób — wliczając ruchy-pytania i pytania po sukcesie — niż uczniowie bez diagnozy (A_KOREKTA, C_PIEC) i niż klasyczna diagnoza bayesowska z tą samą biblioteką ruchów-pytań i napraw (BAYES)?",
+ "bramka_celu": "Cel użytkownika: tanie ramię, które po nieznanej zmianie samo dochodzi do siebie i nie ogłasza fałszywych sukcesów. Najtańsze znane drogi: (1) nic nie diagnozować — korekta o ostatni błąd (A_KOREKTA) albo douczanie pięciu modeli (C_PIEC) z R4; (2) stała procedura serwisowa bez wyboru: po każdej porażce wykonać wszystkie cztery ruchy-pytania po kolei i naprawić to, co wskażą — to szczególny przypadek BAYES (bez wyboru kolejności), raportowany jako jego wariant; (3) klasyczna diagnoza: rozkład po przyczynach + ruch-pytanie o największym oczekiwanym zysku informacji (BAYES). H musi pobić wszystkie trzy przy liczeniu każdego ruchu-pytania jako prawdziwej próby; inaczej zalecenie brzmi „diagnoza tak, model językowy do niej niepotrzebny” albo „sama korekta wystarcza”.",
+ "bramka_nowosci": {
+  "status": "CZĘŚCIOWO ZNANE",
+  "najblizsze": [
+   "LEAF: Do Agent-as-Policy Robots Notice and Fix Their Own Failures? (arXiv 2611.36670): test, czy agenci-roboty korzystają z własnych porażek; poprawa przy powtórkach bywa samym ponownym losowaniem [REPORTED: streszczenie Lacuna 2026-12-09, tekst nieczytany]",
+   "Skeptic: Grounding Failure Diagnosis for Robot Skill Discovery (arXiv 2611.33560): model językowy zrzuca własny błąd na fizykę i przedwcześnie kończy próby [REPORTED: streszczenie Lacuna, tekst nieczytany]",
+   "RoboVerify: A Self-Verification Framework for Agentic Robotics (arXiv 2611.40769): samosprawdzenie i wybór spośród kilku propozycji tańszego modelu [REPORTED: streszczenie Lacuna, tekst nieczytany]",
+   "ProTracer (arXiv 2609.21369), AHA (ICLR 2025), REFLECT (2023), DiMuRe (arXiv 2611.04226): wykrywanie i wyjaśnianie porażek manipulacji modelem językowo-wzrokowym, dobór naprawy [REPORTED: tytuły i streszczenia Lacuna; REFLECT z notki skilla]",
+   "Bayesian Diagnosability and Active Fault Identification (arXiv 2509.04708): klasyczna aktywna identyfikacja usterki sterowaniem zwiększającym rozróżnialność [REPORTED: streszczenie Lacuna, tekst nieczytany]",
+   "Inner Monologue (2022), KnowNo (2023), Reflexion (2023): model językowy z informacją zwrotną, pytanie przy niepewności, autorefleksja [REPORTED: notka skilla, sekcja R4b]",
+   "Phantom Success, Silent Failure (arXiv 2611.25179): fałszywe sukcesy sprawdzarek w symulacji [REPORTED: tytuł z Lacuna]",
+   "R4b rozpoznanie techniczne tego projektu: odsetek pchnięć zmienionych przez każdą przyczynę [VERIFIED: logs/R4b/rozpoznanie.json, logs/R4b/rozpoznanie2.json]"
+  ],
+  "roznica": "Składniki są znane (diagnoza porażek modelem językowym, aktywna identyfikacja usterki, samosprawdzenie). Nie znalazłem (3 zapytania Lacuna 2026-12-09) pomiaru, który przy ukrytej przyczynie losowanej z kilku wymagających różnych napraw liczy prawdziwe próby do odzyskania skuteczności WŁĄCZNIE z ruchami-pytaniami i zestawia przy tej samej bibliotece pytań i napraw: brak diagnozy, diagnozę bayesowską z zyskiem informacji, hipotezy bez pytań, hipotezy z pytaniami, jeden model w obu rolach przy równym budżecie tokenów i pomieszane zapisy — z licznikiem zbędnych napraw, przyczyną niewinną i pytaniami po sukcesie."
+ },
+ "ciala": [
+  "SO-ARM100 (serwa pozycyjne, MuJoCo) + klocek kwadratowy 4 × 4 × 3 cm, 50 g, tarcie 0,6 (src/sim/pchanie.py, KW)",
+  "SO-ARM100 + klocek prostokątny 6 × 3 × 3 cm, 100 g, tarcie 0,3 (PR)"
+ ],
+ "zadanie_przed": "jak w R4: pchanie klocka do celu (x, y, kąt) w ≤ 10 pchnięciach, świat z E9 z łatą szumu, próg 5 mm i 5°; model sprzed zmiany z 2000 losowych pchnięć ucznia L z E9 (ten sam co w R4)",
+ "zadanie_po": "to samo zadanie po ukrytej zmianie; na ziarno 4 epizody (każda przyczyna raz, kolejność i odmiana wylosowane przed startem i zapisane, identyczne dla wszystkich wariantów); każdy epizod startuje ze świata nominalnego i modelu sprzed zmiany; budżet 60 prawdziwych prób na epizod (wstępnie; ostatecznie po pilocie, w prerejestracji) — próbą jest każde pchnięcie robocze, każdy ruch-pytanie i każde pytanie po sukcesie",
+ "odleglosc_zadan": {
+  "definicja": "z parametrów zmiany i rozpoznania technicznego bez uczniów (100 tych samych pchnięć, bez szumu; odsetek pchnięć o skutku zmienionym o > 5 mm lub > 5°, KW / PR): tarcie ×0,5 — 32% / 22%; tarcie ×2 — 69% / 26%; obraz kamery przesunięty o 5 mm — 52% / 45%; o 10 mm — 77% / 75%; obraz obrócony o 3° wokół punktu (0; −0,195) m — 38% / 31%; ruch stawów ×0,95 — 48% / 42%; opóźnienie napędu +3 kroki — 0% / 0% (przyczyna niewinna)",
+  "przez_liczbe_prob": false
+ },
+ "zmiany": [
+  {
+   "nazwa": "tarcie podkładki ×0,5 albo ×2",
+   "przewidziana": false
+  },
+  {
+   "nazwa": "błąd kalibracji kamery: obraz przesunięty o 5 albo 10 mm (kierunek losowy) albo obrócony o 3° wokół punktu",
+   "przewidziana": false
+  },
+  {
+   "nazwa": "napęd nie dojeżdża: ruch stawów ×0,95 zadanej drogi, odczyt serwa pokazuje wartość zadaną",
+   "przewidziana": false
+  },
+  {
+   "nazwa": "opóźnienie napędu +3 kroki symulacji — NIEWINNA (trafna diagnoza: nic nie naprawiać)",
+   "przewidziana": false
+  }
+ ],
+ "biblioteka": {
+  "ruchy_pytania": [
+   "lekkie pchnięcie w znanym miejscu (krótkie, przez środek klocka): przesunięcie i obrót wobec przewidywania",
+   "dotknięcie końcówką znacznika o znanym położeniu: czy był kontakt oraz różnica między położeniem końcówki z kinematyki a widzianym przez kamerę",
+   "ruch bez klocka: czas dojścia oraz położenie końcówki widziane przez kamerę wobec zadanego",
+   "pchnięcie dwa razy dłuższe: czy skutek skaluje się z długością"
+  ],
+  "naprawy": [
+   "nic nie zmieniać",
+   "tarcie: przeskalowanie przewidywanego przesunięcia i obrotu (najmniejsze kwadraty z ostatnich pchnięć)",
+   "kamera: poprawka pomiaru (przesunięcie i obrót z dotknięć znacznika — kalibracja z ciała jak w E7)",
+   "napęd: przeskalowanie polecenia stawów (z ruchu bez klocka)",
+   "opóźnienie: wolniejszy ruch (przy przyczynie niewinnej liczone jako naprawa zbędna)"
+  ],
+  "zasada": "biblioteka, opis przyczyn i sterowanie (zamrożony jeden model sprzed zmiany + warstwa napraw + przeszukanie 512 kandydatów) są identyczne dla BAYES i wszystkich wariantów H; różni je tylko to, kto wybiera ruch-pytanie i naprawę"
+ },
+ "uczniowie": [
+  {
+   "nazwa": "H",
+   "rola": "badany",
+   "opis": "po porażce (cel roboczy nieosiągnięty według własnej kamery) model językowy w roli autora dostaje TEKSTOWY zapis ostatnich prób (liczby) i pisze 2–4 hipotezy z przewidywanym wynikiem każdego ruchu-pytania; druga rola (krytyk) wybiera ruch-pytanie, który najlepiej obali najbardziej prawdopodobną hipotezę; po wyniku odrzucenie niezgodnych hipotez i naprawa. Po sukcesie: „czy na pewno?” (dotknięcie klocka końcówką / znacznik jako drugie źródło) i „dlaczego się udało?” (powtórka z celem przesuniętym o 5 mm) — zawsze, gdy sukces był zaskoczeniem albo ledwo przekroczył próg, inaczej co 5. sukces",
+   "koszt_z_gory": {
+    "proby": 2000,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "H_BEZ_PYTAN",
+   "rola": "bez_mechanizmu",
+   "opis": "te same hipotezy, ale bez ruchu-pytania: naprawa według najbardziej prawdopodobnej hipotezy",
+   "koszt_z_gory": {
+    "proby": 2000,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "BAYES",
+   "rola": "klasyka",
+   "opis": "klasyczna diagnoza bez modelu językowego: rozkład po przyczynach (z odmianami) aktualizowany po każdym pchnięciu i ruchu-pytaniu modelami analitycznymi z szumem pomiaru; po porażce ruch-pytanie o największym oczekiwanym zysku informacji, potem naprawa dla najbardziej prawdopodobnej przyczyny; progi strojone na ziarnach 90 i 91. Wariant raportowany obok: stała kolejność wszystkich czterech ruchów-pytań (bez wyboru)",
+   "koszt_z_gory": {
+    "proby": 2000,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "A_KOREKTA",
+   "rola": "klasyka",
+   "opis": "jak w R4: reguła analityczna + korekta o ostatni zmierzony błąd, bez modelu i bez diagnozy; ustawienia z logs/R4/wybor.json",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "C_PIEC",
+   "rola": "inny",
+   "opis": "jak w R4: pięć modeli, próby ćwiczebne po rozbieżności, douczanie po zmianie, bez diagnozy; ustawienia z logs/R4/wybor.json",
+   "koszt_z_gory": {
+    "proby": 2000,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "H_BEZ_PO_SUKCESIE",
+   "rola": "inny",
+   "opis": "jak H, ale bez pytań po sukcesie",
+   "koszt_z_gory": {
+    "proby": 2000,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "H_JEDEN",
+   "rola": "jeden_model_tej_samej_wielkosci",
+   "opis": "jeden model językowy w obu rolach (autor i krytyk w jednym wywołaniu), ten sam model i ten sam budżet tokenów co H",
+   "koszt_z_gory": {
+    "proby": 2000,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "POMIESZANE",
+   "rola": "kontrola_negatywna",
+   "opis": "H z zapisami prób pomieszanymi między epizodami (model językowy czyta zapis z innego epizodu) — przewaga ma zniknąć",
+   "koszt_z_gory": {
+    "proby": 2000,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  }
+ ],
+ "model_jezykowy": "jeden model i jeden tryb myślenia we wszystkich wariantach H, identyfikator i wersja CLI zapisane w każdym wyniku; wywołania przez CLI z wymuszonym schematem JSON; przy każdym wywołaniu zapis: pełny tekst zapytania i odpowiedzi (hipotezy), tokeny, koszt USD, opóźnienie; identyczne zapytania z pamięci podręcznej (plik w logs/R4b/); treść zapytań pisana tylko na ziarnach strojenia 90 i 91 i zamrożona (skrót zapisany) przed pilotem. Wybór modelu przed biegiem głównym, w prerejestracji; pilot liczy koszt. Koszt z góry modelu językowego (jego wcześniejszy trening) nie jest policzalny — zapisane w ograniczeniach.",
+ "miara": {
+  "kryterium": "GŁÓWNA 1: pole pod krzywą PRAWDZIWEGO sukcesu po zmianie (sędzia z prawdziwego stanu, próg 5 mm i 5°, 30 stałych celów testowych wylosowanych przed startem, ≤ 10 pchnięć na cel; oceny po 0, 5, 10, 15, 20, 30, 40, 60 prawdziwych próbach; w ocenie naprawy zamrożone, bez diagnozy i bez liczenia do budżetu), średnia z 4 epizodów ziarna. GŁÓWNA 2: prawdziwe próby do odzyskania skuteczności = pierwsza ocena, od której sukces ≥ 0,9 × własny sukces sprzed zmiany; wlicza ruchy-pytania i pytania po sukcesie; brak w budżecie = None. Pary po ziarnie, sign_flip_p jednostronne. Pomocnicze: odsetek trafnie rozpoznanych przyczyn (ostatnia deklaracja ucznia wobec prawdy; A i C nie deklarują); liczba zbędnych napraw (naprawa przy przyczynie niewinnej albo naprawa innej przyczyny niż prawdziwa) i ich koszt w próbach; liczba fałszywych sukcesów (sukces według własnej kamery, porażka według sędziego) i ile z nich złapano pytaniem po sukcesie; koszt pytań po sukcesie w próbach; wynik na celach testowych przesuniętych o 5 mm (odporność); koszt modelu (USD, sekundy, tokeny, liczba wywołań); wyniki osobno dla każdej przyczyny; dla H — czy wybrany ruch-pytanie rozróżniał hipotezy (różne przewidywane wyniki).",
+  "sustain": 2,
+  "budzet_po_zmianie": 60
+ },
+ "siatka": {
+  "strojenie": "ziarna strojenia 90 i 91, te same dla wszystkich rodzin: A_KOREKTA i C_PIEC — ustawienia przeniesione z R4 (bez ponownego strojenia; zapisane jako ograniczenie); BAYES — próg uruchomienia pytania i próg pewności naprawy w zamkniętej siatce 3 × 3 z optimum wewnątrz; warianty H — treść zapytań poprawiana tylko na tych ziarnach, najwyżej tyle wersji, ile punktów siatki BAYES (9), wybór po tym samym polu; potem zamrożenie"
+ },
+ "dodatek_liczba_przyczyn": "osobny, mniejszy układ: ta sama procedura przy 1 możliwej przyczynie (tylko tarcie, uczeń o tym wie) i przy 2 (tarcie + kamera), dla A_KOREKTA, BAYES i H — do przewidywania „przewaga H rośnie z liczbą przyczyn”; liczba ziaren po pilocie (koszt)",
+ "ziarna": {
+  "strojenie": 2,
+  "pilot": 2,
+  "glowne": 12
+ },
+ "werdykt": {
+  "potwierdzone": "na OBU ciałach pole H − BAYES ≥ 0,05 oraz H − lepszy z (A_KOREKTA, C_PIEC) ≥ 0,05, każde z p < 0,01 (12 par po ziarnie), oraz H − POMIESZANE > 0 z p < 0,01",
+  "odrzucone": "na OBU ciałach H − BAYES ≤ 0,02 (klasyczna diagnoza dorównuje: wniosek „model językowy nie jest do diagnozy potrzebny”, a jeśli przy tym BAYES − lepszy z (A, C) ≤ 0,02 — „diagnoza nie pomaga”) ALBO na OBU ciałach H − lepszy z (A_KOREKTA, C_PIEC) ≤ 0,02",
+  "nierozstrzygniete": "każdy inny układ; osobno raportowane: H − H_BEZ_PYTAN (co daje ruch-pytanie), H − H_BEZ_PO_SUKCESIE (pytania po sukcesie: złapane fałszywe sukcesy i odporność wobec kosztu w próbach), H − H_JEDEN (dialog wobec jednego modelu przy równym budżecie tokenów), BAYES − lepszy z (A, C) (czy diagnoza w ogóle pomaga), wyniki dla każdej przyczyny, dodatek z liczbą przyczyn"
+ },
+ "przewidywania": [
+  {
+   "tekst": "P1: werdykt POTWIERDZONE",
+   "p": 0.08
+  },
+  {
+   "tekst": "P2: werdykt ODRZUCONE",
+   "p": 0.55
+  },
+  {
+   "tekst": "P3: BAYES dorównuje H (H − BAYES ≤ 0,02 pola na obu ciałach)",
+   "p": 0.55
+  },
+  {
+   "tekst": "P4: BAYES w pilocie rozpoznaje przyczyny w ≥ 90% epizodów (warunek zatrzymania: zaproponować trudniejsze przyczyny)",
+   "p": 0.5
+  },
+  {
+   "tekst": "P5: diagnoza pomaga: BAYES − lepszy z (A, C) ≥ 0,05 pola z p < 0,01 na obu ciałach",
+   "p": 0.5
+  },
+  {
+   "tekst": "P6: H − H_BEZ_PYTAN > 0 z p < 0,01 na obu ciałach",
+   "p": 0.35
+  },
+  {
+   "tekst": "P7: H − H_JEDEN > 0 z p < 0,01 na obu ciałach",
+   "p": 0.07
+  },
+  {
+   "tekst": "P8: POMIESZANE ma pole mniejsze niż H z p < 0,01 na obu ciałach",
+   "p": 0.5
+  },
+  {
+   "tekst": "P9: przy jednej możliwej przyczynie |H − A_KOREKTA| ≤ 0,02 pola na obu ciałach",
+   "p": 0.45
+  },
+  {
+   "tekst": "P10: przewaga H nad A_KOREKTA jest większa przy 4 przyczynach niż przy 1, na obu ciałach",
+   "p": 0.6
+  },
+  {
+   "tekst": "P11: w epizodach z błędem kamery H łapie ≥ 50% fałszywych sukcesów, na obu ciałach",
+   "p": 0.45
+  },
+  {
+   "tekst": "P12: odporność (cele przesunięte o 5 mm) H > H_BEZ_PO_SUKCESIE z p < 0,01 na obu ciałach",
+   "p": 0.12
+  },
+  {
+   "tekst": "P13: w epizodach bez błędu kamery H potrzebuje więcej prób do odzyskania niż H_BEZ_PO_SUKCESIE (koszt pytań po sukcesie), mediana na obu ciałach",
+   "p": 0.55
+  },
+  {
+   "tekst": "P14: H rozpoznaje przyczynę trafnie w ≥ 70% epizodów na obu ciałach",
+   "p": 0.5
+  },
+  {
+   "tekst": "P15: H wykonuje więcej zbędnych napraw niż BAYES na obu ciałach",
+   "p": 0.55
+  },
+  {
+   "tekst": "P16: przy przyczynie niewinnej H wykonuje jakąś naprawę w ≥ 25% epizodów na obu ciałach",
+   "p": 0.5
+  },
+  {
+   "tekst": "P17: koszt modelu językowego dla pełnego układu przekracza 20 USD",
+   "p": 0.8
+  }
+ ],
+ "rdzen_jesli_za_dlugo": "A_KOREKTA, BAYES, H, H_BEZ_PYTAN na 12 ziarnach; pozostałe warianty z modelem językowym na mniejszej liczbie ziaren albo jako dokładka; dodatek z liczbą przyczyn po rdzeniu — ostatecznie po pilocie z kosztem, decyzja użytkownika",
+ "ograniczenia_z_gory": [
+  "tylko symulacja MuJoCo; stan klocka z szumem jak z kamery, bez obrazu; model językowy dostaje liczby, nie obrazy",
+  "przyczyny są cztery i znane uczniom z opisu (zamknięta lista); przyczyna spoza listy nie jest badana",
+  "cięższy klocek usunięty, a opóźnienie jest niewinne, bo w tym świecie prawie nie zmieniają skutku pchnięć (rozpoznanie techniczne)",
+  "niedojazd napędu jest zrobiony jako skala ruchu stawów ×0,95 przy odczycie serwa równym wartości zadanej; słabsze wzmocnienie napędu to wersja zapasowa",
+  "A_KOREKTA i C_PIEC mają ustawienia z R4 (strojone na samej zmianie tarcia)",
+  "model językowy nie jest deterministyczny: wyniki H zależą od jednego losowania odpowiedzi na zapytanie (pamięć podręczna); koszt jego wcześniejszego treningu nie jest policzalny",
+  "porównanie H z H_JEDEN to jedna kontrola pary modeli — bez przeciętego kanału i atrap, więc bez werdyktu o parze modeli (T26)",
+  "dodatek z liczbą przyczyn ma mniej ziaren — opis bez wniosków o tendencji, jeśli ziaren będzie mniej niż 12",
+  "minuty obsługi, reset stanowiska i ocena przez człowieka (drugie źródło na sprzęcie) poza pomiarem"
+ ],
+ "decyzje_uzytkownika_2026-12-09": "Polecenie R4b (ok. 19:35 UTC) i poprawki (ok. 19:40 UTC): przyczyny (1) tarcie ×0,5 / ×2, (2) kamera 5 / 10 mm i obrót całego obrazu, (3) napęd nie dojeżdża (wielkość z rozpoznania: 20–60% pchnięć), (4) opóźnienie +3 kroki jako niewinna; cięższy klocek usunięty; dodatkowa miara: zbędne naprawy i ich koszt; uruchomić dopiero PO werdykcie R4; pilot z kosztem → pytanie przed biegiem głównym przy > 20 USD albo > 6 h (rdzeń: A, BAYES, H, H_BEZ_PYTAN); zatrzymać się, jeśli BAYES rozpoznaje przyczyny prawie bezbłędnie. MOJE decyzje do odwołania: budżet 60 prób i 4 epizody na ziarno, progi werdyktu, wariant BAYES ze stałą kolejnością pytań, brak osobnych ramion „przecięty kanał” i „atrapy”, dodatek z liczbą przyczyn jako osobny mniejszy układ."
+}
