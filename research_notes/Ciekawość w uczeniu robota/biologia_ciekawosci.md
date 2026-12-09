@@ -24,3 +24,13 @@ Słowniczek (raz): *learning progress (LP, postęp w uczeniu)* — o ile poprawi
 
 ### Gaps
 (uzupełniane)
+
+<!-- ROBOCZE: sekcje 2–3 dopisane w trakcie; zostaną scalone -->
+## 2. (robocze) Mechanizmy w mózgu
+- Bromberg-Martin & Hikosaka 2009 [PEŁNY]: 2 makaki; małpa Z wybiera cel informacyjny ok. 80% razy, małpa V blisko 100%; informacja NIE zmienia ilości wody (0,04 ml vs 0,88/1,05 ml, równe szanse); 108 neuronów → 84 dopaminowych → 47 w analizie; ROC 0,58–0,62 dla bodźca zapowiadającego informację; u małpy Z siła preferencji neuronalnej rośnie z behawioralną (rho = 0,44, p = 0,02). https://pmc.ncbi.nlm.nih.gov/articles/PMC2723053/
+- Gruber, Gelman & Ranganath 2014 [PEŁNY]: odpowiedzi na pytania wysokiej ciekawości 70,6% vs 54,1% (od razu, t(17) = 5,64), 45,9% vs 28,1% po dobie; twarze incydentalne Pr 42,4% vs 38,2%, t(18) = 1,97, p = 0,032 (jednostronnie; dwustronnie ok. 0,06); po dobie tylko dla twarzy rozpoznanych pewnie (35,2 vs 31,2%), ogółem n.s. (39,6 vs 38,0, p = 0,173); SN/VTA–korzyść r = 0,618. https://pmc.ncbi.nlm.nih.gov/articles/PMC4252494/
+- Keller i in. 2024 npj Sci Learn [ABS]: wysoka ciekawość POGARSZA pamięć faktów szkolnych podanych obok pytania (3 wersje zadania) — sprzeczne z Gruber 2014.
+- Meliss i in. 2024 [ABS]: sztuczki magiczne, N1 = 77, N2 = 78, fMRI N = 50; ciekawość poprawia tylko pamięć wysokiej pewności po tygodniu; efektu nie ma w „sieci nagrody”.
+- Ballarini i in. 2009 PNAS [ABS]: szczury, nowe (nie znane) doświadczenie w krytycznym oknie wokół słabego treningu zamienia pamięć krótkotrwałą w długotrwałą (behavioral tagging) — wymaga syntezy białek.
+## 3. (robocze) Kontyngencja
+- Merz i in. 2017 Dev Psychobiol (PMC5716629) [PEŁNY]: 42 niemowlęta 3,6–5,0 mies.; 3 min linii bazowej, 3 bloki po 3 min; linia bazowa 4,84 kopnięcia/min (SD 4,80; 1–21); bloki 7,68 / 11,32 / 11,79 kopn./min; kryterium uczenia ≥ 1,5 × linia bazowa: 57% / 71% / 71% dzieci w blokach 1/2/3; retencja 24 h: 69% z ilorazem > 1.
