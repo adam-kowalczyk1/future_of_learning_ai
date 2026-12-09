@@ -99,7 +99,9 @@ def baza(zrodlo, body, seed, E=5):
     Po zmianie każdy model startuje ze świeżym stanem optymalizatora i własnymi generatorami — wynik nie zależy od pamięci podręcznej."""
     naz = nazwa_zrodla(zrodlo, body, seed)
     o, z = json.loads((SRC / f"{naz}.json").read_text()), np.load(SRC / f"dane_{naz}.npz")
-    X, Y, t = z["X"], z["Y"] * E9.SK, z["dane"][:, 0]
+    X, Y, d = z["X"], z["Y"] * E9.SK, z["dane"]
+    # dane ze strojenia E9 (11 kolumn) nie mają numeru pchnięcia: przykład i liczony jako pchnięcie i (rozkład uczenia prawie ten sam)
+    t = d[:, 0] if d.shape[1] == 12 else np.arange(len(X))
     M, f = ModelE(seed, o["lr"], E), OUT / f"baza_{naz}_E{E}.pt"
     if f.exists():
         for x, y in zip(X, Y):
@@ -112,6 +114,7 @@ def baza(zrodlo, body, seed, E=5):
                 M.dodaj(X[i], Y[i]); i += 1
             if (tt + 1) % 25 == 0 and len(M.X) >= 8:
                 M.ucz(o["kroki"])
+        assert i == len(t), f"{naz}: do uczenia weszło {i} z {len(t)} zapisanych pchnięć"
         OUT.mkdir(parents=True, exist_ok=True)
         _zapisz(f, lambda p: torch.save(M.Z.state_dict(), p))
     M.opt = torch.optim.Adam(M.Z.parameters(), lr=o["lr"])
