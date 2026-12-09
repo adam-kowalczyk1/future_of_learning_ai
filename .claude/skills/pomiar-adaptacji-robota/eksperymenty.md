@@ -225,3 +225,25 @@ Zasady bez zmian: bez zgody na konkretny etap — żadnych komend do portów sze
 **Kolejność:** najpierw symulacja (SO-ARM100 w MuJoCo + klocek na stole — wymaga dodania klocka do sceny), potem prawdziwe ramię jako etap R za zgodą użytkownika (mata z ArUco, kolorowy klocek, kalibracja z R1).
 
 **Miary:** sukces na 50 losowych celach (≤ 10 pchnięć na cel) po 250 / 500 / 1000 / 2000 pchnięć uczenia; pchnięcia do kryterium. **Przewidywanie [WNIOSEK]:** PRZYPISANIE ≥ 60% i ≥ 15 p.p. ponad HEURYSTYKĘ po 2000 pchnięć (na prawdziwym ramieniu ok. 3,5–8 h — szacunek); CIEKAWOŚĆ dochodzi do tego samego progu w mniej pchnięć. **ODRZUCONE**, jeśli krzywa bez etykiet nie rośnie albo HEURYSTYKA dorównuje.
+
+### E9 — doprecyzowanie po przeglądzie ciekawości (2026-12-09 07:20 UTC)
+
+Źródła: `research_notes/Ciekawość w uczeniu robota/` (algorytmy, prawdziwe roboty, biologia, `interpretacja_zasad_nagradzania.md`), raport `reports/Ciekawość w uczeniu robota.md`. Zastępuje tabelę uczniów E9 powyżej.
+
+**Świat (symulacja):** SO-ARM100 w MuJoCo (sterowanie pozycyjne) + klocek na stole z tarciem; stan klocka (x, y, θ) z symulatora z szumem pomiaru jak z kamery (σ ≈ 1–2 mm, 1°). Pchnięcie względem klocka: kąt podejścia φ, punkt styku s, długość d; wykonanie przez IK. **Łata szumu:** jeden róg stołu z tarciem losowanym przy każdym pchnięciu (tam nie da się nic nauczyć). Klocek poza stołem / poza zasięgiem = reset i pchnięcie zmarnowane.
+
+| Uczeń | Rola | Opis |
+|---|---|---|
+| L | bez_mechanizmu | losowe pchnięcia spośród osiągalnych |
+| D0 | inny | niezgoda 5 modeli w przód, bez odjęcia szumu i bez bramki postępu |
+| D | badany | niezgoda 5 modeli probabilistycznych (rozrzut średnich − przewidziana wariancja), 256–1024 kandydatów, 25% losowych, bramka postępu (rejon wyłączany, gdy błąd przestał spadać), odrzut pchnięć kończących się < 3 cm od krawędzi |
+| LP | badany (2) | wybór rejonu wg postępu uczenia + kompetencji (dwa osobne sygnały, jak u ludzi w Ten 2021); cele (x, y, θ) losowane w wybranym rejonie, 20% równomiernie; odległość od celu użyta do wyboru celów = sędzia geometryczny poziomu 1 — zapisać w prerejestracji |
+| HEUR | klasyka | „pchnij od tyłu w kierunku celu” + prosty model analityczny |
+| POMIESZANE | kontrola_negatywna | skutki pchnięć przypisane losowo innym pchnięciom |
+| L_abs, D_abs | inny | jak L i D, ale pchnięcie może zacząć się gdziekolwiek na stole (pokazuje, ile zysku ciekawości to samo trafianie w klocek) |
+
+Uczenie wszystkich: tylko przypisanie z perspektywy czasu (każde pchnięcie = przykład jego skutku); model odwrotny = przeszukanie modelu w przód.
+
+**Miary:** pchnięcia do kryterium (≥ 60% na 50 celach, ≤ 10 pchnięć na cel, ≤ 15 mm i ≤ 15°) po 250 / 500 / 1000 / 2000; błąd modelu w przód na stałym odłożonym zbiorze (osobno rzadkie skutki: |Δθ| > 30°, |Δ| > 8 cm); pokrycie stołu (komórki 2×2 cm × 8 przedziałów kąta); pchnięcia zmarnowane; **odsetek pchnięć w łacie szumu**; krzywe udziału rejonów w czasie; czas obliczeń na wybór.
+
+**Przewidywania do prerejestracji [WNIOSEK]:** w łacie szumu po 250 pchnięciach: LP ≤ 1/K pchnięć (K = liczba rejonów), D0 wyraźnie więcej niż L, D blisko L; błąd modelu D < LP < L; pokrycie LP > D > L; pchnięcia do kryterium LP ≈ D < L, różnica najwyżej ok. 1,5× (przewaga może być mała, bo pchnięcia zaczynają się przy klocku); L_abs → D_abs duża różnica. **Główna przewidywana interakcja:** przewaga D i LP nad L rośnie z obecnością łaty szumu.
