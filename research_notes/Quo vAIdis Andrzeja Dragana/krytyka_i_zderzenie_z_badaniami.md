@@ -1,6 +1,6 @@
 # Dragan i „Quo vAIdis” — krytyka, poparcie i zderzenie tez z badaniami
 
-Stan: W TOKU (wersja robocza). Data pracy: 2026-12-09.
+Stan: zakończone (wersja 1). Data pracy: 2026-12-09.
 
 Zasady: tylko legalne źródła (recenzje, wywiady, strony wydawcy, artykuły naukowe w otwartym dostępie). Żadnych pirackich kopii książki.
 Etykiety: [KRYTYKA], [POPARCIE], [BADANIA: PEŁNY] (przeczytany pełny tekst lub właściwa tabela), [BADANIA: ABS] (tylko streszczenie), [BADANIA: SNIPPET] (tylko wyciąg z wyszukiwarki, niezweryfikowany), [WNIOSEK] (moje rozumowanie, nie pomiar).
@@ -125,7 +125,80 @@ Najpierw sprawdzam, czy Dragan daną tezę rzeczywiście wygłosił (źródło),
 - **Ocena:** NIE DO SPRAWDZENIA. Rozdzielenie inteligencji i świadomości jest jednak zgodne z praktyką badawczą (mierzy się zachowanie, nie przeżycia) [WNIOSEK].
 
 ## 3. Znaczenie dla projektu taniego uczenia robota (SO-101)
-(w toku)
 
-## 4. Tabela: teza → badania → ocena
-(w toku)
+### 3.1 Które tezy Dragana dotyczą robotów i ciała
+- **Robot na rowerze** (książka, wg recenzji): da się wytrenować umiejętność bez rozumienia mechanizmu.
+- **AlphaGo Zero / „uczenie bez nauczyciela”** (książka wg relacji czytelnika; temat wykładu „Nauka bez nauczyciela” na konferencji SMART EdTech 2025 — treści nie znam) i „modele muszą uczyć się dalej bez człowieka” (bank.pl).
+- **Inteligencja = analogia/kompresja** — w robotyce to wprost pytanie o uczenie z kilku przykładów (kto widzi analogię starego i nowego zadania, potrzebuje mniej prób).
+- **„Ludzie uczą się w bardzo podobny sposób”** (Rzeszów, parafraza).
+- **Paradoks Moraveca** (dla komputera trudne jest to, co dla człowieka łatwe: chwyt, czucie, równowaga): wypowiedzi Dragana na ten temat NIE ZNALAZŁEM. [WNIOSEK] Wszystkie jego koronne przykłady — szachy, Go, olimpiady, zadanie z teorii względności, ARC — leżą po stronie „trudne dla ludzi, łatwe dla komputera”. Jedyny ślad drugiej strony to jego własna anegdota: publiczny GPT‑5 pomylił się, która z dwóch linii jest dłuższa.
+
+### 3.2 Co mówią własne wyniki projektu
+- **Semantyka działa, milimetry i kontakt nie** (raport „Modele językowe na SO101 po teście”, test 8.12.2026): 260 odpowiedzi bez błędu formatu, 0 pomyłek obiektu, 0 fałszywych „zrobione”; jednocześnie chwyt płaskiej płytki 0/5, bokserki 0/5, głębia mylona o ok. 2,5 cm. Z literatury cytowanej w raporcie: błąd „wyboru obiektu” to 0,2% błędów w 12 844 akcjach z 12 benchmarków; najczęstszy błąd to chwyt. → [WNIOSEK] To paradoks Moraveca w miniaturze: tezy Dragana o „rozumieniu” znajdują potwierdzenie w warstwie znaczeń, ale nic nie mówią o warstwie, w której projekt naprawdę się zacina.
+- **Rusztowanie > model**: ten sam model 22,5% → 57,7% (Auriga) albo 35% → 67% → 85% (symulowany SO‑101) zależnie od programu wokół niego; na prawdziwym SO‑101 64% vs 53% przy n=45, różnica nieistotna (wg raportu). → [WNIOSEK] Pytanie „czy model jest inteligentny” jest dla robota mniej ważne niż „kto liczy milimetry i kto czuje kontakt”.
+- **Mało przykładów to wciąż dużo** (ten sam raport): ACT na SO‑101 — 1/40 chwytów przy 12 pokazach, 37/40 przy 100; π0.5 — 16/40 przy 12 pokazach, sufit ok. 75%; SmolVLA po 50 pokazach — 90% w znanych pozycjach, 50% w nowych. → [WNIOSEK] Teza „uczymy się podobnie jak maszyny” może być prawdziwa co do zasady (dopasowanie do danych), ale w świecie fizycznym różnica w liczbie potrzebnych prób jest rzędu dziesiątek–setek pokazów kontra kilka.
+- **Ciekawość i samouczenie** (raport „Ciekawość w uczeniu robota”): maszynowa ciekawość to zaprojektowana nagroda; nagroda za postęp uczenia unika pułapki szumu (niezgoda modeli wpadła w szum w 7 z 8 zachowań, postęp w 0 z 8 — γ‑Progress), duże zyski tylko tam, gdzie losowe działanie nic nie znajduje (Montezuma: 15 pokoi zamiast 2; ramię Sawyer dotyka obiektu w 67% ruchów zamiast 17%); na prawdziwych robotach mierzono głównie pokrycie, a na SO‑100/101 nikt jeszcze nie mierzył. → [WNIOSEK] AlphaGo Zero to samouczenie z doskonałym symulatorem i darmowym sędzią. Tanie ramię nie ma ani jednego, ani drugiego: każda próba kosztuje czas, zużycie i przerwy na chłodzenie serw. Teza Dragana „muszą uczyć się bez człowieka” jest dla projektu raczej celem badawczym niż opisem stanu.
+- **„Miłość do nauki”**: w ujęciu Dragana (cele nadaje człowiek; modele nie mają celu) ciekawość robota to funkcja celu, a nie przeżycie — to zgodne z tym, jak projekt ją buduje. Brak nudy, metapoznania i własnych pytań u maszyn (raport o ciekawości) to luka inżynierska, nie dowód nieprzekraczalnej granicy [WNIOSEK].
+
+### 3.3 Co projekt może wziąć z tej dyskusji [WNIOSEK]
+1. **Rozumienie sprawdzać eksperymentem kontrfaktycznym**, jak sam proponuje Dragan („można robić eksperymenty, czy model rozumuje”): zmienić coś, czego nie było w treningu (kamera, masa, opóźnienie, uszkodzenie) i liczyć próby do kryterium — to dokładnie metoda skilla `pomiar-adaptacji-robota`.
+2. **Kompresja jako miara, ale nie jedyna**: błąd przewidywania modelu własnego ciała przed i po zmianie to rozsądna miara „inteligencji” w sensie Huttera; Vafa i in. 2025 ostrzegają jednak, że dobre przewidywanie nie gwarantuje właściwej struktury — trzeba mierzyć **przeniesienie**, nie samo dopasowanie.
+3. **Uważać na „wyniki, które nie przetrwały wykonania”**: lekcja z Erdősa, z „Ideation‑Execution Gap” i z wycofanej pracy Toner‑Rodgersa — wynik bez niezależnej weryfikacji to anegdota. Dla projektu: prerejestracja i parowane porównania (jak w protokole Opus/Fable).
+
+
+## 4. Tabela: teza Dragana → co mówią badania → ocena
+
+| Teza Dragana (czy potwierdzona w źródle) | Co mówią badania (rodzaj dowodu) | Ocena |
+|---|---|---|
+| LLM są naprawdę inteligentne, nie „stochastyczne papugi” (TAK: książka wg recenzji, Forum Teleinformatyki, wpis na X) | Wewnętrzne reprezentacje świata i planowanie zmierzone (Othello‑GPT, reprezentacje liniowe, przestrzeń/czas, grafy atrybucji); ale modele świata niespójne, spadki na wariantach kontrfaktycznych, wrażliwość na zmianę liczb (fakty zmierzone) | **sporne** (przechył w stronę „to nie papuga”; „rozumie jak człowiek” — nierozstrzygnięte) |
+| Inteligencja = dostrzeganie analogii, mierzona kompresją (TAK: 3 recenzje) | Definicja, nie fakt; dobra predykcja ≠ właściwe prawo (orbity bez Newtona) | **nie do sprawdzenia** (wybór definicji) |
+| Modele rozumują; ARC‑AGI‑1 >75% (TAK: wpis na X) | IMO 2025 na poziomie złota (35/42); „Illusion of Thinking” vs komentarz — spór o metodę pomiaru; ARC‑AGI‑2 trudny dla AI | **sporne** |
+| LLM bardziej kreatywne niż większość ludzi (CZĘŚCIOWO: parafrazy recenzji; jedna recenzja mówi o „otwartym temacie”) | Lepsze od przeciętnego człowieka w testach dywergencyjnych; gorsze od najbardziej kreatywnych; indeks oryginalności tekstu zawodowych autorów o 66% wyższy niż LLM; przewaga nowości pomysłów znika po wykonaniu | **zgodne** w wąskiej wersji, **sporne** w szerokiej |
+| Brak specjalnej ludzkiej przewagi („umysł, miłość do nauki”) (NIE ZNALAZŁEM w tym brzmieniu; sam przyznaje, że modele nie mają uczuć ani celu) | Brak testu; maszynowa ciekawość to zaprojektowana nagroda o skromnych zyskach | **nie do sprawdzenia** (i nieścisłe przypisanie) |
+| AGI / przewyższenie ludzi — bez daty; „trudno przewidzieć”, „nie ma pomyślnego scenariusza” (TAK, ale bez terminów) | Ankieta 2 778 badaczy: 50% do 2047; METR: horyzont zadań rośnie wykładniczo (7 mies. → ok. 3,6 mies. podwojenia), ale 50% skuteczności i spowolnienie ekspertów o 19% w RCT | **nie do sprawdzenia** (prognoza) |
+| AI automatyzuje łatwiejszą część pracy; zmienia, a nie zabiera (TAK, wypowiedzi niespójne w czasie) | −13% względnie dla 22–25‑latków w narażonych zawodach; zero wpływu na zarobki i godziny w Danii; brak zakłóceń w skali gospodarki (USA) | **zgodne** (na dziś); „żaden zawód nieodporny” — **nie do sprawdzenia** |
+| Fizycy i matematycy skończą jak arcymistrzowie szachowi; modele lepsze niż złoci medaliści (TAK: media VIII 2025; w 2024 był sceptyczny) | Realne wyniki tam, gdzie jest automatyczny weryfikator (AlphaEvolve 48 mnożeń, IMO); przesadzone sukcesy (Erdős), wycofana praca o materiałach, luka pomysł–wykonanie | **sporne** (kierunek tak, skala i tempo — prognoza) |
+| Umiemy trenować AI, nie rozumiejąc jej (TAK: KUL, wywiady, robot na rowerze) | Interpretowalność częściowa: zadowalający wgląd w ok. 1/4 przypadków | **zgodne** |
+| Modele muszą uczyć się bez człowieka; samouczenie jak AlphaGo Zero (TAK: bank.pl, wyciąg) | Działa przy tanim, nieomylnym sędzi (gry, kod, dowody); bez sędziego ciekawość wpada w szum; na SO‑101 brak pomiarów | **zgodne** dla gier/matematyki, **nie do sprawdzenia** dla robotów |
+| Obecne modele nie mają świadomości, uczuć, celu (TAK: TVN24, FXMAG) | Brak przyjętego testu świadomości | **nie do sprawdzenia** |
+| (dla projektu) „rozumienie” wystarcza do działania w świecie — Dragan tego NIE twierdzi wprost | Test SO‑101: 0 pomyłek obiektu, ale chwyt płytki 0/5; rusztowanie zmienia wynik bardziej niż model | — (luka w jego obrazie: paradoks Moraveca nieomówiony) |
+
+## 5. Źródła
+
+Recenzje i wypowiedzi (większość znana tylko z wyciągów wyszukiwarki — patrz 1.0):
+- hAI Magazine, Z. Rzepkowski — https://haimagazine.com/pl/ai_branza/kultura_media/inteligencja-na-wlasnych-warunkach/ (host zablokowany w sesji)
+- humanistyka.dev, J. Mańko — https://blog.humanistyka.dev/2026/01/hurr-durr-sztuczna-inteligencja-andrzej-dragan-quo-vaidis-2025 (host zablokowany w sesji)
+- PTI, J. Zalewski — https://pti.org.pl/wp-content/uploads/2025/12/14_Quo-vAIdis.pdf
+- nakanapie — https://nakanapie.pl/recenzje/to-tylko-stochastyczna-papuga-quo-vaidis ; https://nakanapie.pl/recenzje/nadzieja-czy-przeklenstwo-quo-vaidis
+- moznaprzeczytac — https://moznaprzeczytac.pl/quo-vaidis-andrzej-dragan/ ; kotkawaiksiazki — https://kotkawaiksiazki.pl/quo-vaidis-dragan-andrzej-recenzja/ ; lubimyczytac — https://lubimyczytac.pl/ksiazka/opinie/5210052/quo-vaidis ; Goodreads — https://www.goodreads.com/book/show/243301603-quo-vaidis
+- XXXII Forum Teleinformatyki — https://itreseller.pl/xxxii-forum-teleinformatyki-suwerennosc-i-sztuczna-inteligencja/ ; https://spolecznosc.payload.pl/xxxii-forum-teleinformatyki-suwerennosc-i-sztuczna-inteligencja-43562926.html
+- Lepsza Edukacja 2026 — https://edunews.pl/badania-i-debaty/dyskusje/7375-lepsza-edukacja-ze-sztuczna-inteligencja-czy-bez
+- Włocławek XII 2025 — https://www.cyfrowa-szkola.info/uczen-ery-cyfryzacji-w-drodze-do-zawodow-przyszlosci-konferencja-centrum-ksztalcenia-zawodowego-i-ustawicznego-we-wloclawku-oraz-smart-technologies-17-grudnia-2025-r/ ; https://www.radiopik.pl/2,134961,prof-andrzej-dragan-we-wloclawku-czy-cyfryzacja-i-sztuczna-inteligencja-ulatwiaja-prace
+- Rzeszów — https://czytajrzeszow.pl/?id=52771&idd=29
+- IDEAS NCBR / OpenAI Warszawa (sceptycyzm wobec AI w fizyce, 2024) — https://android.com.pl/tech/764268-openai-warszawa-dyskusja-ai-w-nauce/
+- bank.pl — https://bank.pl/?p=529376 ; https://bank.pl/?p=479429
+- WP Didaskalia — https://wiadomosci.wp.pl/dragan-o-sztucznej-inteligencji-bedzie-po-nas-nie-ma-pomyslnego-scenariusza-6889788022762080a
+- Debata z J. Dukajem (streszczenia stron trzecich, niepewne) — https://tubegraph.vercel.app/mk_thisisit/science_and_philosophy_of_physics
+- devstockacademy (retrospektywa) — https://devstockacademy.pl/blog/branza-it-i-nowe-technologie/sztuczna-inteligencja-zagrozenie-dragan-konopczynski/
+
+Badania (arXiv — streszczenia odczytane w tej sesji):
+- Othello‑GPT 2210.13382; reprezentacje liniowe 2309.00941; przestrzeń i czas 2310.02207; Vafa 2024 2406.03689; Vafa 2025 2507.06952; Reasoning or Reciting 2307.02477; GSM‑Symbolic 2410.05229; Illusion of Thinking 2506.06941 i komentarz 2506.09250; Kambhampati 2402.01817; ARC‑AGI‑2 2505.11831
+- Kreatywność: 2405.13012 (100 000 ludzi); 2410.04265 (Salieri); 2409.04109 i 2506.20803 (pomysły badawcze: ocena i wykonanie)
+- METR 2503.14499; METR RCT 2507.09089; ankieta Grace i in. 2401.02843; AlphaEvolve 2506.13131; Toner‑Rodgers 2412.17866 (wycofana)
+Badania (tylko wyciągi wyszukiwarki):
+- Anthropic, „On the Biology of a Large Language Model” — https://transformer-circuits.pub/2025/attribution-graphs/biology.html
+- Hubert i in. 2024, Sci Rep — https://www.nature.com/articles/s41598-024-53303-w
+- METR Q4 2026 — https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+- Canaries — https://siepr.stanford.edu/publications/working-paper/canaries-coal-mine-six-facts-about-recent-employment-effects-artificial
+- Humlum i Vestergaard — https://www.nber.org/papers/w33777
+- IMO 2025 — https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/
+- Erdős — https://physicsworld.com/a/ai-led-solutions-of-erdos-problems-spark-debate-over-the-future-of-mathematics/ ; https://www.eweek.com/news/openai-math-hype/
+- AlphaEvolve blog — https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/
+
+## 6. Luki
+- Pełnych tekstów recenzji hAI Magazine i humanistyka.dev nie odczytano (host zablokowany) — cytaty z nich to wyciągi wyszukiwarki; do sprawdzenia.
+- Nie znaleziono pisemnej polemiki naukowca z książką ani opinii zagranicznej.
+- Teza o „braku ludzkiej przewagi (umysł, miłość do nauki)” nie ma źródła w tym brzmieniu.
+- Nie sprawdzano w tej sesji: Koivisto i Grassini 2023, Doshi i Hauser 2024, Brynjolfsson i in. „Generative AI at Work”, literatury o wskaźnikach świadomości AI, źródła AlphaGo Zero i AlphaFold (fakty powszechnie znane).
+- Plik `poglady_autora_poza_ksiazka.md` nie istniał w chwili pracy — po jego powstaniu warto porównać listę tez (§2) z jego ustaleniami.
+
