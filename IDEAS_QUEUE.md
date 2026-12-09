@@ -33,6 +33,8 @@ Raport `reports/Pytania integracja i myślenie.md`: tezy T-1 (przewaga pary = ś
 
 - **Kandydat T35 (2026-12-09 06:56 UTC): sędzia i rozwój bez sędziego.** Sędzia opłaca się, gdy jest dobry (SOAR 0,33 → 0,65; samodzielna poprawa 45% → 75% przy +10% czasu robota), szkodzi, gdy zły (reward hacking: złe obiekty 20% → 69%). Bez sędziego robot uczy się osiągać stany (przypisanie z perspektywy czasu), ale nie wie, który stan jest pożądany. E9 w skillu: pchanie bez etykiet + ciekawość z niezgodności modeli.
 
+- **Kandydat T36 (2026-12-09 07:47 UTC): samodoskonalenie w rundach (RSI).** Literatura: zysk głównie w 1–2 rundzie; długie serie tylko z twardą kotwicą (gra, testy, fizyka); na prawdziwych robotach maks. 5 rund, zwykle 1–2, sędzią zwykle człowiek. E10 w skillu: 3 rundy pchania po E9 z wariantami A/B/C/D.
+
 ## W toku / prerejestrowane (kryteria w `PREREG.md`)
 - **Iteracja 88 [LLM | test skali własnego wyniku] — PRZERWANA, do powtórzenia na serwerze.** Pułapka gotowej podpowiedzi przy 25 M parametrów i 30 000 kroków. Lokalnie ramię P0 doszło do 15 000 kroków i zginęło przy uśpieniu / restarcie laptopa (2026-12-03 ok. 13:20–14:17); PA i B nie zaczęte. Na maszynie z GPU: `DEVICE=cuda bash deploy/prior_order/run.sh` (3 ramiona × 3 seedy), progi z prerejestracji bez zmian. **2026-12-03 19:00 UTC: maszyna docelowa nie ma GPU (4 rdzenie CPU, 4,8 s/krok) — tu niewykonalna; czeka na sprzęt.**
 - **Iteracja 90 — ZAKOŃCZONA, NIEROZSTRZYGNIĘTE:** przy 18 000 kroków (d = 96) różnica P0 − PA = 0,1016 na jednym seedzie, przestaje rosnąć po ok. 6000 kroków; drugi seed niepełny (zamrożenia kontenera).

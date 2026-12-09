@@ -12,6 +12,7 @@
 - E8 — uczenie na żywo z poprawkami nauczyciela: pierwsze zadanie, drugie podobne, powrót po zmianie (symulacja; dopisane 2026-12-08 21:43 UTC)
 - R0–R3 — tor prawdziwego ramienia (KAŻDY etap tylko za zgodą użytkownika; dopisane 2026-12-08 21:43 UTC)
 - E9 — rozwój bez sędziego: pchanie z przypisaniem z perspektywy czasu, potem ciekawość (najpierw symulacja; dopisane 2026-12-09 06:56 UTC)
+- E10 — trzy rundy samodoskonalenia pchania (po E9; symulacja; dopisane 2026-12-09 07:47 UTC)
 
 Projekty są punktem wyjścia; szczegóły (progi, budżety, liczby) ustalasz w `plans/<id>.json` i w prerejestracji.
 
@@ -249,3 +250,21 @@ Poprawki po raporcie `reports/Ciekawość w uczeniu robota.md`: (1) L uczy się 
 **Miary:** pchnięcia do kryterium (≥ 60% na 50 celach, ≤ 10 pchnięć na cel, ≤ 15 mm i ≤ 15°) po 250 / 500 / 1000 / 2000; błąd modelu w przód na stałym odłożonym zbiorze (osobno rzadkie skutki: |Δθ| > 30°, |Δ| > 8 cm); pokrycie stołu (komórki 2×2 cm × 8 przedziałów kąta); pchnięcia zmarnowane; **odsetek pchnięć w łacie szumu**; krzywe udziału rejonów w czasie; czas obliczeń na wybór.
 
 **Przewidywania do prerejestracji [WNIOSEK]:** w łacie szumu po 250 pchnięciach: LP ≤ 1/K pchnięć (K = liczba rejonów), D0 wyraźnie więcej niż L, D blisko L; błąd modelu D < LP < L; pokrycie LP > D > L; pchnięcia do kryterium LP ≈ D < L, różnica najwyżej ok. 1,5× (przewaga może być mała, bo pchnięcia zaczynają się przy klocku); L_abs → D_abs duża różnica. **Główna przewidywana interakcja:** przewaga D i LP nad L rośnie z obecnością łaty szumu.
+
+
+## E10 — Trzy rundy samodoskonalenia (RSI w miniaturze) (dopisane 2026-12-09 07:47 UTC)
+
+**Źródło:** `reports/Rekurencyjne samodoskonalenie AI i robotów.md` (sekcja z propozycją dla SO-101) i notatki w `research_notes/Rekurencyjne samodoskonalenie AI i robotów/`. Uruchamiać PO E9 (runda 0 = uczeń po E9).
+
+**Pytanie:** czy pętla „ćwicz → kotwica z czujnika → douczaj → przyjmij tylko, jeśli nie gorzej” daje zysk w rundzie 2 i 3, czy — jak prawie wszędzie w literaturze — staje po 1–2 rundach; ile kosztują błędy sędziego i uczenie tylko na sukcesach.
+
+**Zasady z literatury (wbudowane):** dane się dokłada, nie zastępuje; kotwica = położenie klocka z symulatora (na sprzęcie z ArUco), nie model; bramka jakości na stałym zbiorze walidacyjnym + archiwum wersji z powrotem do najlepszej; w każdej rundzie mierzone pokrycie stanów (zawężanie) i regresja na łatwym rejonie; kod oceny poza zasięgiem uczonego systemu.
+
+| Wariant | Rola | Opis |
+|---|---|---|
+| A | badany | pełna pętla: wszystkie próby (także porażki) z celem przepisanym na osiągnięty skutek |
+| B | inny | tylko własne sukcesy |
+| C | inny | jak B + 28% fałszywych sukcesów wybranych spośród porażek prawie udanych (B − C = koszt błędów sędziego) |
+| D | bez_mechanizmu | te same dane, ale model zamrożony w stanie startowym |
+
+Runda: 300 celów; ocena na 50 nietkniętych celach (na sprzęcie ok. 20). **Kryteria [PROPOZYCJA, kalibrować w pilocie]:** R1 ≥ +10 p.p. i A > D; R2 ≥ +5 p.p., pokrycie ≥ 90% pokrycia z R1, regresja ≤ 5 p.p.; R3 bez spadku (< 2 p.p. = plateau); A − C ≥ 5 p.p.; A − B ≥ 10 p.p. Alarm: własna miara rośnie, a wynik kontrolny spada, albo ruchy stają się jednakowe niezależnie od sceny.
