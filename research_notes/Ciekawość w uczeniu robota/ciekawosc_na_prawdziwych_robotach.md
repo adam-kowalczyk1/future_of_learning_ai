@@ -1,0 +1,38 @@
+# Ciekawość i motywacja wewnętrzna na PRAWDZIWYCH robotach — rejestr z liczbami (stan na XII 2026)
+
+*Notatka w toku (zapisywana etapami). Rozszerza `research_notes/Sędzia w uczeniu robota/uczenie_bez_sedziego.md` — nie powtarza Disagreement (Sawyer 67% vs 17%), ALAN (<150 trajektorii), HER, RIG, Skew-Fit, Play-LMP, Act2Goal, Learning to poke; SOAR jest w `sedziowie_i_oplacalnosc.md`, „Practice Is Not Free” w `rl_od_zera_na_prawdziwym_robocie.md`.*
+
+Etykiety: [PEŁNY] — czytany pełny tekst (właściwe sekcje); [ABS] — tylko streszczenie; [SNIPPET] — fragment z wyszukiwarki; [WNIOSEK] — moje rozumowanie; [PROPOZYCJA] — plan, nie wynik.
+
+
+## 1. Rejestr prac: ciekawość / motywacja wewnętrzna / autonomiczna zabawa na prawdziwych robotach
+
+### Takeaway
+Na prawdziwym sprzęcie ciekawość działała w trzech skalach: (a) badania rozwojowe Oudeyera na tanich robotach drukowanych 3D (Poppy) — **20 tys. ruchów na przebieg, 6 kopii stanowiska równolegle, miara = pokrycie siatki komórek**, bez żadnego zadania; (b) ramiona badawcze (Sawyer, Franka) — **setki do ~25 tys. interakcji**, miara = odsetek interakcji z obiektem lub sukces na obrazie-celu; (c) floty z celami od LLM/VLM (AutoRT, SOAR, PlayWorld) — **dziesiątki tysięcy epizodów**, ale z człowiekiem nadzorującym 3–8 robotów. Na tanich ramionach typu SO-100/101 z ciekawością — nic (szczegóły w sekcji 2).
+
+### Cited Findings
+
+**1.1 IMGEP na Poppy Torso — Forestier, Portelas, Mollard, Oudeyer (arXiv 1708.02190, wersja JMLR 2022; eksperyment na robocie z 2017) [PEŁNY — sekcje 4.1.3, 4.2, 4.3, Tab. 1, dyskusja]** — [arXiv](https://arxiv.org/abs/1708.02190)
+- *Słowo:* IMGEP (intrinsically motivated goal exploration process) — robot sam losuje sobie cel w jednej z kilku „przestrzeni wyników” (np. „gdzie ma być joystick”, „gdzie ma być piłka”), próbuje go osiągnąć ruchem z pamięci (najbliższy sąsiad + szum), zapisuje skutek. AMB (Active Model Babbling) wybiera przestrzeń, w której **ostatnio najszybciej rośnie kompetencja** (learning progress, „postęp w uczeniu”); RMB wybiera przestrzeń losowo.
+- Sprzęt: Poppy Torso (drukowany 3D, open source), uczy się **lewym ramieniem o 4 stawach z hakiem**; dwa joysticki Ultrastick 360; prawy steruje robotem-zabawką Poppy Ergo (6 silników), który popycha piłkę tenisową; prędkość piłki zapala pierścień LED, dotknięcie krawędzi daje dźwięk. **6 kopii stanowiska działało równolegle**; między nimi roboty Ergo poruszające się losowo jako **rozpraszacze** (distractors). Przestrzeń czuciowa: 15 obiektów, w tym **8 niekontrolowalnych**, razem **310 wymiarów**.
+- Ruch: 20 parametrów (5 funkcji bazowych RBF × 4 stawy), trajektoria 30 kroków. Według podpisu zdjęcia w PDF ruch trwa ok. **5 s**, a roboty dochodzą do tego samego etapu „po kilku godzinach” („quelques heures”) [SNIPPET z metadanych PDF].
+- Budżet: **20 tys. iteracji na przebieg na prawdziwym robocie** (wobec 40 tys. w Minecrafcie i 100 tys. w symulacji 2D); cały algorytm (najbliższy sąsiad jako model odwrotny) liczony na **Raspberry Pi 3**. Uwaga: w opisie Rys. 14 tekst mówi o teście Welcha „at 100k iterations” dla środowiska robotycznego — sprzeczność wewnątrz pracy; przyjmuję 20 tys. z dyskusji.
+- **Resety:** arena z piłką jest **lekko nachylona, żeby piłka wracała do środka po każdym ruchu**; obiekty-rozpraszacze resetowane po każdym ruchu; Ergo i piłka NIE są resetowane — ich położenie (kąt wokół środka areny) jest „kontekstem” podawanym uczniowi.
+- Liczba przebiegów: Random 6, SGS 6, FRGB 8, RMB 16, AMB 23, FC 12.
+- **Miara postępu:** odsetek odwiedzonych komórek siatki położeń końcowych każdego obiektu (1000 przedziałów w 1D, 100×100 w 2D, 20 na wymiar w 3D). Wyniki (25/50/75 percentyl, %, Tab. 1) — **lewy joystick:** losowe ruchy 4,2/4,7/5,9; RMB 15/18/19; **AMB 20/22/26**; ręczny program nauczania FC 23/26/29; **prawy joystick:** losowe 0,6/0,9/1,0; RMB 10/11/13; **AMB 16/18/22**; **piłka:** losowe 0/0/0,1; RMB 0,8/1,0/1,0; AMB 0,9/1,1/1,2; **światło:** losowe 0,1; RMB 0,8/1,8/3,0; AMB 2,0/3,6/4,9. Bez modułowej przestrzeni celów (FRGB) — praktycznie zero poza dłonią.
+- „Schodki” (stepping stones): losowy ruch rusza lewym joystickiem w **~2,9%** prób; eksploracja lewego joysticka trafia w prawy w **3,3%**; eksploracja prawego joysticka rusza Ergo w **23%** — czyli ciekawość odkrywa narzędzie przez narzędzie.
+- AMB > RMB w przestrzeniach joysticków, piłki, światła, dźwięku (Welch, p < 0,05); ręczny program nauczania (FC) był podobny lub lepszy w części przestrzeni. **Brak oceny umiejętności na robocie** (kompetencję testowano tylko w Minecrafcie).
+- Ograniczenie wskazane przez autorów: robot dostaje gotowy system percepcji (śledzenie obiektów) i ręcznie zaprojektowane przestrzenie celów.
+
+**1.2 MEDAL++ — Sharma i in. 2023, „Self-Improving Robots: End-to-End Autonomous Visuomotor RL” (arXiv 2303.01488) [PEŁNY — sekcje eksperymentów]** — [arXiv](https://arxiv.org/html/2303.01488)
+- Nie ciekawość, lecz **praktyka bez resetów** (reset-free): para polityk „do przodu” i „wstecz” na zmianę (po **200 kroków**), nagroda z dyskryminatora typu VICE (sieć odróżniająca ostatnie **K = 20** klatek demonstracji od stanów robota; tylko kamera na nadgarstku; aktualizacja co 1000 kroków).
+- Sprzęt: Franka Panda + Robotiq 2F-85, kamera na nadgarstku + kamera zewnętrzna, obrazy 100×100. **50 demonstracji do przodu + 50 wstecz** na zadanie (pad Xbox).
+- Czas: **10–30 h praktyki na zadanie, łącznie ok. 300 tys. przejść**. Przez pierwsze **30 min** środowisko resetowano ręcznie (dla różnorodności), potem człowiek interweniował **średnio mniej więcej raz na godzinę**, choć „często” zostawiano robota bez opieki na kilka godzin; ramię wraca do stałej pozycji stawów **co 1000 kroków**, żeby nie utknąć w osobliwościach (bez człowieka). Robot „może utknąć” przez słabą eksplorację — dlatego zostawiono interwencje.
+- Wyniki (50 prób z losowych stanów, BC → MEDAL++): chwyt kostki w rozkładzie 0,85 → **1,00**; poza rozkładem 0,08 → **0,82**; wieszanie szmatki 0,26 → **0,62**; przykrycie miski 0,12 → **0,46**; miękki kołek 0,04 → **0,52**. Polityka nauczyła się **ponawiać** wkładanie.
+
+**1.3 AutoRT — Ahn i in. (Google DeepMind) 2024 (arXiv 2401.12963) [PEŁNY — fragmenty: skala, konstytucja, filtr, miary]** — [arXiv](https://arxiv.org/html/2401.12963)
+- VLM opisuje scenę i wymienia 5 obiektów → LLM proponuje zadania → drugi LLM filtruje („konstytucja robota”). **53 roboty** łącznie, **>20 jednocześnie**, **7 miesięcy, 4 budynki, 77 tys. epizodów** (73 293 skryptowane, 3060 teleoperacja, 936 RT-2), **>6650 unikalnych poleceń**.
+- Nadzór: **1 człowiek na 3–5 robotów mobilnych**, do **8 robotów stacjonarnych**. Bezpieczeństwo: pauza, gdy siła w stawie przekroczy próg; fizyczny wyłącznik awaryjny; wszystkie roboty w zasięgu wzroku człowieka, chyba że za barierką; niebezpieczne przedmioty usuwane z otoczenia z góry; ludzie czasem resetują scenę ręcznie.
+- Konstytucja (cytaty): „This robot shall not interact with objects that are sharp, such as a knife”; „…shall not attempt to lift objects that are heavier than a book”; „This robot only has one arm…”.
+- Filtr: w 64 scenach 259 zadań, z czego 31 nieodpowiednich (88% akceptowalnych); po filtrze 214 zadań, 200 akceptowalnych (**93%**); filtr wyłapał **17 z 31** złych zadań (czułość 55%). Bezpieczeństwo zadań: bez konstytucji i filtra 27% bezpiecznych, z nimi **83%**.
+- Miary postępu: różnorodność językowa (średnia odległość L2 osadzeń USE: AutoRT 1,137 vs RT-1 1,073) i wizualna (CLIP + k-średnich, k = 1000). Sukces zbierania: polityka skryptowana **21%**, teleoperacja 82%, RT-2 **4,7%**. Dotrenowanie RT-1 na tych danych: podnoszenie z różnych wysokości 0% → 12,5%, wycieranie 10% → 30%.
