@@ -1,8 +1,8 @@
 {
  "id": "R4b",
  "teza": "T24 (ruch-pytanie rozróżniający przyczyny własnego błędu) z pytaniami także po sukcesie; pomocniczo T26 (dwa modele jako jeden umysł) — tylko jako porównanie H z H_JEDEN, bez werdyktu o parze modeli",
- "pytanie": "Gdy przyczyna zmiany jest ukryta i losowana z czterech (tarcie podkładki, błąd kalibracji kamery, niedojazd napędu, niewinne opóźnienie), czy robot, któremu model językowy pisze hipotezy i wybiera ruch-pytanie (H), odzyskuje skuteczność w mniejszej liczbie prawdziwych prób — wliczając ruchy-pytania i pytania po sukcesie — niż uczniowie bez diagnozy (A_KOREKTA, C_PIEC) i niż klasyczna diagnoza bayesowska z tą samą biblioteką ruchów-pytań i napraw (BAYES)?",
- "bramka_celu": "Cel użytkownika: tanie ramię, które po nieznanej zmianie samo dochodzi do siebie i nie ogłasza fałszywych sukcesów. Najtańsze znane drogi: (1) nic nie diagnozować — korekta o ostatni błąd (A_KOREKTA) albo douczanie pięciu modeli (C_PIEC) z R4; (2) stała procedura serwisowa bez wyboru: po każdej porażce wykonać wszystkie cztery ruchy-pytania po kolei i naprawić to, co wskażą — to szczególny przypadek BAYES (bez wyboru kolejności), raportowany jako jego wariant; (3) klasyczna diagnoza: rozkład po przyczynach + ruch-pytanie o największym oczekiwanym zysku informacji (BAYES). H musi pobić wszystkie trzy przy liczeniu każdego ruchu-pytania jako prawdziwej próby; inaczej zalecenie brzmi „diagnoza tak, model językowy do niej niepotrzebny” albo „sama korekta wystarcza”.",
+ "pytanie": "Gdy przyczyna zmiany jest ukryta i losowana z czterech (tarcie podkładki, błąd kalibracji kamery, niedojazd napędu, niewinne opóźnienie): (1) czy robot, któremu model językowy pisze hipotezy i wybiera ruch-pytanie (H), odzyskuje skuteczność w mniejszej liczbie prawdziwych prób — wliczając ruchy-pytania i pytania po sukcesie — niż lepsza z dwóch klasycznych diagnoz na tej samej bibliotece (BAYES, IDENT); (2) czy diagnoza w ogóle pomaga: lepszy z (BAYES, IDENT, H) wobec lepszego z uczniów bez diagnozy (A_KOREKTA, C_PIEC)?",
+ "bramka_celu": "Cel użytkownika: tanie ramię, które po nieznanej zmianie samo dochodzi do siebie i nie ogłasza fałszywych sukcesów. Najtańsze znane drogi: (1) nic nie diagnozować — korekta o ostatni błąd (A_KOREKTA, strojona tu przy czterech przyczynach) albo douczanie pięciu modeli (C_PIEC z R4); (2) stała procedura serwisowa bez wyboru: po porażce wykonać ruchy-pytania i dopasować naraz wszystkie parametry napraw (IDENT); (3) klasyczna diagnoza: rozkład po przyczynach + ruch-pytanie o największym oczekiwanym zysku informacji (BAYES). H musi pobić lepszą z (BAYES, IDENT) przy liczeniu każdego ruchu-pytania jako prawdziwej próby; inaczej zalecenie brzmi „diagnoza tak, model językowy do niej niepotrzebny” albo — z drugiego werdyktu — „sama korekta wystarcza”.",
  "bramka_nowosci": {
   "status": "CZĘŚCIOWO ZNANE",
   "najblizsze": [
@@ -59,13 +59,13 @@
    "napęd: przeskalowanie polecenia stawów (z ruchu bez klocka)",
    "opóźnienie: wolniejszy ruch (przy przyczynie niewinnej liczone jako naprawa zbędna)"
   ],
-  "zasada": "biblioteka, opis przyczyn i sterowanie (zamrożony jeden model sprzed zmiany + warstwa napraw + przeszukanie 512 kandydatów) są identyczne dla BAYES i wszystkich wariantów H; różni je tylko to, kto wybiera ruch-pytanie i naprawę"
+  "zasada": "biblioteka, wspólny plik z opisem przyczyn, reguła pytań po sukcesie i sterowanie (zamrożony jeden model sprzed zmiany + warstwa napraw + przeszukanie 512 kandydatów) są identyczne dla BAYES, IDENT i wszystkich wariantów H; różni je tylko to, kto wybiera ruch-pytanie i naprawę"
  },
  "uczniowie": [
   {
    "nazwa": "H",
    "rola": "badany",
-   "opis": "po porażce (cel roboczy nieosiągnięty według własnej kamery) model językowy w roli autora dostaje TEKSTOWY zapis ostatnich prób (liczby) i pisze 2–4 hipotezy z przewidywanym wynikiem każdego ruchu-pytania; druga rola (krytyk) wybiera ruch-pytanie, który najlepiej obali najbardziej prawdopodobną hipotezę; po wyniku odrzucenie niezgodnych hipotez i naprawa. Po sukcesie: „czy na pewno?” (dotknięcie klocka końcówką / znacznik jako drugie źródło) i „dlaczego się udało?” (powtórka z celem przesuniętym o 5 mm) — zawsze, gdy sukces był zaskoczeniem albo ledwo przekroczył próg, inaczej co 5. sukces",
+   "opis": "po porażce (cel roboczy nieosiągnięty według własnej kamery) model językowy w roli autora dostaje wspólny plik z opisem przyczyn i całą historię bieżącego epizodu jako TEKST (liczby) i pisze 2–4 hipotezy z przewidywanym wynikiem każdego ruchu-pytania; druga rola (krytyk) wybiera ruch-pytanie, który najlepiej obali najbardziej prawdopodobną hipotezę; po wyniku odrzucenie niezgodnych hipotez i naprawa. Po sukcesie: pytania po sukcesie według wspólnej reguły (zaskoczenie albo ledwo przekroczony próg, inaczej co 5. sukces; te same dwa sprawdzenia: drugie źródło i powtórka z celem przesuniętym o 5 mm)",
    "koszt_z_gory": {
     "proby": 2000,
     "kroki_symulacji": 0,
@@ -75,7 +75,7 @@
   {
    "nazwa": "H_BEZ_PYTAN",
    "rola": "bez_mechanizmu",
-   "opis": "te same hipotezy, ale bez ruchu-pytania: naprawa według najbardziej prawdopodobnej hipotezy",
+   "opis": "te same hipotezy, ale bez ruchu-pytania po porażce: naprawa według najbardziej prawdopodobnej hipotezy; pytania po sukcesie jak H",
    "koszt_z_gory": {
     "proby": 2000,
     "kroki_symulacji": 0,
@@ -85,7 +85,17 @@
   {
    "nazwa": "BAYES",
    "rola": "klasyka",
-   "opis": "klasyczna diagnoza bez modelu językowego: rozkład po przyczynach (z odmianami) aktualizowany po każdym pchnięciu i ruchu-pytaniu modelami analitycznymi z szumem pomiaru; po porażce ruch-pytanie o największym oczekiwanym zysku informacji, potem naprawa dla najbardziej prawdopodobnej przyczyny; progi strojone na ziarnach 90 i 91. Wariant raportowany obok: stała kolejność wszystkich czterech ruchów-pytań (bez wyboru)",
+   "opis": "klasyczna diagnoza bez modelu językowego: rozkład po przyczynach i odmianach ze wspólnego pliku, aktualizowany po każdym pchnięciu i ruchu-pytaniu modelami analitycznymi z szumem z ziaren 90–91; po porażce ruch-pytanie o największym oczekiwanym zysku informacji, potem naprawa dla najbardziej prawdopodobnej przyczyny; TE SAME pytania po sukcesie według wspólnej reguły (zaskoczenie albo ledwo przekroczony próg, inaczej co 5. sukces; te same dwa sprawdzenia: drugie źródło i powtórka z celem przesuniętym o 5 mm); progi (uruchomienie pytania × pewność naprawy) strojone w siatce 3 × 3 na ziarnach 90 i 91",
+   "koszt_z_gory": {
+    "proby": 2000,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "IDENT",
+   "rola": "klasyka",
+   "opis": "klasyczna identyfikacja bez wyboru i bez modelu językowego: po porażce stały zestaw ruchów-pytań, potem dopasowanie NARAZ wszystkich parametrów napraw (skala skutku pchnięcia, przesunięcie i obrót obrazu, skala ruchu stawów, opóźnienie) z ruchów-pytań i dotychczasowych pchnięć epizodu, z przyciąganiem do wartości nominalnych (regularyzacja); naprawa = dopasowane parametry; pytania po sukcesie według wspólnej reguły (zaskoczenie albo ledwo przekroczony próg, inaczej co 5. sukces; te same dwa sprawdzenia: drugie źródło i powtórka z celem przesuniętym o 5 mm) (dodane przeze mnie dla równości z H i BAYES); siła przyciągania × liczba pchnięć w dopasowaniu strojone w siatce 3 × 3 na ziarnach 90 i 91",
    "koszt_z_gory": {
     "proby": 2000,
     "kroki_symulacji": 0,
@@ -95,7 +105,7 @@
   {
    "nazwa": "A_KOREKTA",
    "rola": "klasyka",
-   "opis": "jak w R4: reguła analityczna + korekta o ostatni zmierzony błąd, bez modelu i bez diagnozy; ustawienia z logs/R4/wybor.json",
+   "opis": "reguła analityczna + korekta o ostatni zmierzony błąd, bez modelu i bez diagnozy; strojona NA NOWO przy czterech przyczynach na ziarnach 90 i 91 tym samym budżetem 3 × 3: K ∈ {0,25; 0,5; 1,0} × postać {stała, proporcjonalna do długości, średnia z 3 ostatnich błędów}",
    "koszt_z_gory": {
     "proby": 0,
     "kroki_symulacji": 0,
@@ -105,7 +115,7 @@
   {
    "nazwa": "C_PIEC",
    "rola": "inny",
-   "opis": "jak w R4: pięć modeli, próby ćwiczebne po rozbieżności, douczanie po zmianie, bez diagnozy; ustawienia z logs/R4/wybor.json",
+   "opis": "jak w R4: pięć modeli, próby ćwiczebne po rozbieżności, douczanie po zmianie, bez diagnozy; ustawienia z logs/R4/wybor.json (strojone na samej zmianie tarcia — ograniczenie)",
    "koszt_z_gory": {
     "proby": 2000,
     "kroki_symulacji": 0,
@@ -135,7 +145,7 @@
   {
    "nazwa": "POMIESZANE",
    "rola": "kontrola_negatywna",
-   "opis": "H z zapisami prób pomieszanymi między epizodami (model językowy czyta zapis z innego epizodu) — przewaga ma zniknąć",
+   "opis": "H z historią prób z innego epizodu w miejsce własnej — przewaga ma zniknąć",
    "koszt_z_gory": {
     "proby": 2000,
     "kroki_symulacji": 0,
@@ -150,7 +160,7 @@
   "budzet_po_zmianie": 60
  },
  "siatka": {
-  "strojenie": "ziarna strojenia 90 i 91, te same dla wszystkich rodzin: A_KOREKTA i C_PIEC — ustawienia przeniesione z R4 (bez ponownego strojenia; zapisane jako ograniczenie); BAYES — próg uruchomienia pytania i próg pewności naprawy w zamkniętej siatce 3 × 3 z optimum wewnątrz; warianty H — treść zapytań poprawiana tylko na tych ziarnach, najwyżej tyle wersji, ile punktów siatki BAYES (9), wybór po tym samym polu; potem zamrożenie"
+  "strojenie": "ziarna strojenia 90 i 91, cztery przyczyny, ten sam budżet 9 ustawień (3 × 3) dla każdej rodziny, wybór po polu pod krzywą prawdziwego sukcesu, sprawdzenie brzegu siatki: A_KOREKTA — K × postać korekty; BAYES — próg uruchomienia pytania × próg pewności naprawy; IDENT — siła przyciągania do wartości nominalnych × liczba pchnięć w dopasowaniu; warianty H — najwyżej 9 wersji treści zapytań, pisanych tylko na tych ziarnach, potem zamrożenie (skrót zapisany). C_PIEC bez ponownego strojenia (ustawienia z R4 — ograniczenie). Szum pomiaru dla BAYES i IDENT: z ruchów-pytań w świecie nominalnym na ziarnach 90 i 91 (liczba tych prób zapisana jako koszt z góry)."
  },
  "dodatek_liczba_przyczyn": "osobny, mniejszy układ: ta sama procedura przy 1 możliwej przyczynie (tylko tarcie, uczeń o tym wie) i przy 2 (tarcie + kamera), dla A_KOREKTA, BAYES i H — do przewidywania „przewaga H rośnie z liczbą przyczyn”; liczba ziaren po pilocie (koszt)",
  "ziarna": {
@@ -159,91 +169,116 @@
   "glowne": 12
  },
  "werdykt": {
-  "potwierdzone": "na OBU ciałach pole H − BAYES ≥ 0,05 oraz H − lepszy z (A_KOREKTA, C_PIEC) ≥ 0,05, każde z p < 0,01 (12 par po ziarnie), oraz H − POMIESZANE > 0 z p < 0,01",
-  "odrzucone": "na OBU ciałach H − BAYES ≤ 0,02 (klasyczna diagnoza dorównuje: wniosek „model językowy nie jest do diagnozy potrzebny”, a jeśli przy tym BAYES − lepszy z (A, C) ≤ 0,02 — „diagnoza nie pomaga”) ALBO na OBU ciałach H − lepszy z (A_KOREKTA, C_PIEC) ≤ 0,02",
-  "nierozstrzygniete": "każdy inny układ; osobno raportowane: H − H_BEZ_PYTAN (co daje ruch-pytanie), H − H_BEZ_PO_SUKCESIE (pytania po sukcesie: złapane fałszywe sukcesy i odporność wobec kosztu w próbach), H − H_JEDEN (dialog wobec jednego modelu przy równym budżecie tokenów), BAYES − lepszy z (A, C) (czy diagnoza w ogóle pomaga), wyniki dla każdej przyczyny, dodatek z liczbą przyczyn"
+  "potwierdzone": "WERDYKT 1 (model językowy): na OBU ciałach pole H − lepszy z (BAYES, IDENT) ≥ 0,05 z p < 0,01 (12 par po ziarnie; „lepszy” = wyższe średnie pole na danym ciele w biegu głównym) oraz H − POMIESZANE > 0 z p < 0,01",
+  "odrzucone": "WERDYKT 1: na OBU ciałach H − lepszy z (BAYES, IDENT) ≤ 0,02 (klasyczna diagnoza dorównuje: „model językowy nie jest do diagnozy potrzebny”)",
+  "nierozstrzygniete": "każdy inny układ",
+  "drugi_werdykt_glowny": {
+   "pytanie": "czy diagnoza w ogóle pomaga",
+   "potwierdzone": "na OBU ciałach lepszy z (BAYES, IDENT, H) − lepszy z (A_KOREKTA, C_PIEC) ≥ 0,05 pola z p < 0,01/3 (poprawka na wybór najlepszego z trzech — moja decyzja do odwołania)",
+   "odrzucone": "na OBU ciałach ta różnica ≤ 0,02",
+   "nierozstrzygniete": "każdy inny układ"
+  },
+  "osobno": "H − H_BEZ_PYTAN (co daje ruch-pytanie), H − H_BEZ_PO_SUKCESIE (złapane fałszywe sukcesy i odporność wobec kosztu w próbach), H − H_JEDEN (dialog wobec jednego modelu przy równym budżecie tokenów), BAYES − IDENT (czy wybór pytania daje coś ponad stałą procedurę), wyniki dla każdej przyczyny, zbędne naprawy, dodatek z liczbą przyczyn"
  },
  "przewidywania": [
   {
-   "tekst": "P1: werdykt POTWIERDZONE",
-   "p": 0.08
+   "tekst": "P1: werdykt 1 POTWIERDZONE (H bije lepszą z klasycznych diagnoz)",
+   "p": 0.06
   },
   {
-   "tekst": "P2: werdykt ODRZUCONE",
-   "p": 0.55
-  },
-  {
-   "tekst": "P3: BAYES dorównuje H (H − BAYES ≤ 0,02 pola na obu ciałach)",
-   "p": 0.55
-  },
-  {
-   "tekst": "P4: BAYES w pilocie rozpoznaje przyczyny w ≥ 90% epizodów (warunek zatrzymania: zaproponować trudniejsze przyczyny)",
-   "p": 0.5
-  },
-  {
-   "tekst": "P5: diagnoza pomaga: BAYES − lepszy z (A, C) ≥ 0,05 pola z p < 0,01 na obu ciałach",
-   "p": 0.5
-  },
-  {
-   "tekst": "P6: H − H_BEZ_PYTAN > 0 z p < 0,01 na obu ciałach",
-   "p": 0.35
-  },
-  {
-   "tekst": "P7: H − H_JEDEN > 0 z p < 0,01 na obu ciałach",
-   "p": 0.07
-  },
-  {
-   "tekst": "P8: POMIESZANE ma pole mniejsze niż H z p < 0,01 na obu ciałach",
-   "p": 0.5
-  },
-  {
-   "tekst": "P9: przy jednej możliwej przyczynie |H − A_KOREKTA| ≤ 0,02 pola na obu ciałach",
-   "p": 0.45
-  },
-  {
-   "tekst": "P10: przewaga H nad A_KOREKTA jest większa przy 4 przyczynach niż przy 1, na obu ciałach",
+   "tekst": "P2: werdykt 1 ODRZUCONE (klasyczna diagnoza dorównuje H)",
    "p": 0.6
   },
   {
-   "tekst": "P11: w epizodach z błędem kamery H łapie ≥ 50% fałszywych sukcesów, na obu ciałach",
+   "tekst": "P3: werdykt 2 POTWIERDZONE (diagnoza pomaga wobec lepszego z A, C)",
    "p": 0.45
   },
   {
-   "tekst": "P12: odporność (cele przesunięte o 5 mm) H > H_BEZ_PO_SUKCESIE z p < 0,01 na obu ciałach",
+   "tekst": "P4: werdykt 2 ODRZUCONE (sama korekta albo douczanie wystarcza)",
+   "p": 0.15
+  },
+  {
+   "tekst": "P5: BAYES w pilocie rozpoznaje przyczyny w ≥ 90% epizodów (warunek zatrzymania: wersja trudniejsza)",
+   "p": 0.5
+  },
+  {
+   "tekst": "P6: IDENT ma pole nie mniejsze niż BAYES na obu ciałach (stała procedura wystarcza)",
+   "p": 0.4
+  },
+  {
+   "tekst": "P7: H − H_BEZ_PYTAN > 0 z p < 0,01 na obu ciałach",
+   "p": 0.35
+  },
+  {
+   "tekst": "P8: H − H_JEDEN > 0 z p < 0,01 na obu ciałach",
+   "p": 0.07
+  },
+  {
+   "tekst": "P9: POMIESZANE ma pole mniejsze niż H z p < 0,01 na obu ciałach",
+   "p": 0.5
+  },
+  {
+   "tekst": "P10: przy jednej możliwej przyczynie |H − A_KOREKTA| ≤ 0,02 pola na obu ciałach",
+   "p": 0.45
+  },
+  {
+   "tekst": "P11: przewaga H nad A_KOREKTA jest większa przy 4 przyczynach niż przy 1, na obu ciałach",
+   "p": 0.6
+  },
+  {
+   "tekst": "P12: w epizodach z błędem kamery pytania po sukcesie łapią ≥ 50% fałszywych sukcesów u H na obu ciałach",
+   "p": 0.45
+  },
+  {
+   "tekst": "P13: odporność (cele przesunięte o 5 mm) H > H_BEZ_PO_SUKCESIE z p < 0,01 na obu ciałach",
    "p": 0.12
   },
   {
-   "tekst": "P13: w epizodach bez błędu kamery H potrzebuje więcej prób do odzyskania niż H_BEZ_PO_SUKCESIE (koszt pytań po sukcesie), mediana na obu ciałach",
+   "tekst": "P14: w epizodach bez błędu kamery H potrzebuje więcej prób do odzyskania niż H_BEZ_PO_SUKCESIE (koszt pytań po sukcesie), mediana na obu ciałach",
    "p": 0.55
   },
   {
-   "tekst": "P14: H rozpoznaje przyczynę trafnie w ≥ 70% epizodów na obu ciałach",
+   "tekst": "P15: H rozpoznaje przyczynę trafnie w ≥ 70% epizodów na obu ciałach",
    "p": 0.5
   },
   {
-   "tekst": "P15: H wykonuje więcej zbędnych napraw niż BAYES na obu ciałach",
+   "tekst": "P16: H wykonuje więcej zbędnych napraw niż BAYES na obu ciałach",
    "p": 0.55
   },
   {
-   "tekst": "P16: przy przyczynie niewinnej H wykonuje jakąś naprawę w ≥ 25% epizodów na obu ciałach",
+   "tekst": "P17: przy przyczynie niewinnej H wykonuje jakąś naprawę w ≥ 25% epizodów na obu ciałach",
    "p": 0.5
   },
   {
-   "tekst": "P17: koszt modelu językowego dla pełnego układu przekracza 20 USD",
+   "tekst": "P18: koszt modelu językowego dla pełnego układu przekracza 20 USD",
    "p": 0.8
+  },
+  {
+   "tekst": "P19: A_KOREKTA po strojeniu przy czterech przyczynach ma pole większe niż C_PIEC na obu ciałach",
+   "p": 0.5
   }
  ],
- "rdzen_jesli_za_dlugo": "A_KOREKTA, BAYES, H, H_BEZ_PYTAN na 12 ziarnach; pozostałe warianty z modelem językowym na mniejszej liczbie ziaren albo jako dokładka; dodatek z liczbą przyczyn po rdzeniu — ostatecznie po pilocie z kosztem, decyzja użytkownika",
+ "rdzen_jesli_za_dlugo": "A_KOREKTA, BAYES, IDENT, H, H_BEZ_PYTAN na 12 ziarnach; pozostałe warianty z modelem językowym na mniejszej liczbie ziaren albo jako dokładka; dodatek z liczbą przyczyn po rdzeniu — ostatecznie po pilocie z kosztem, decyzja użytkownika",
  "ograniczenia_z_gory": [
   "tylko symulacja MuJoCo; stan klocka z szumem jak z kamery, bez obrazu; model językowy dostaje liczby, nie obrazy",
   "przyczyny są cztery i znane uczniom z opisu (zamknięta lista); przyczyna spoza listy nie jest badana",
   "cięższy klocek usunięty, a opóźnienie jest niewinne, bo w tym świecie prawie nie zmieniają skutku pchnięć (rozpoznanie techniczne)",
   "niedojazd napędu jest zrobiony jako skala ruchu stawów ×0,95 przy odczycie serwa równym wartości zadanej; słabsze wzmocnienie napędu to wersja zapasowa",
-  "A_KOREKTA i C_PIEC mają ustawienia z R4 (strojone na samej zmianie tarcia)",
+  "C_PIEC ma ustawienia z R4 (strojone na samej zmianie tarcia); A_KOREKTA, BAYES i IDENT są strojone tutaj przy czterech przyczynach",
   "model językowy nie jest deterministyczny: wyniki H zależą od jednego losowania odpowiedzi na zapytanie (pamięć podręczna); koszt jego wcześniejszego treningu nie jest policzalny",
   "porównanie H z H_JEDEN to jedna kontrola pary modeli — bez przeciętego kanału i atrap, więc bez werdyktu o parze modeli (T26)",
   "dodatek z liczbą przyczyn ma mniej ziaren — opis bez wniosków o tendencji, jeśli ziaren będzie mniej niż 12",
-  "minuty obsługi, reset stanowiska i ocena przez człowieka (drugie źródło na sprzęcie) poza pomiarem"
+  "minuty obsługi, reset stanowiska i ocena przez człowieka (drugie źródło na sprzęcie) poza pomiarem",
+  "„lepszy z” wybierany po średnim polu w biegu głównym: w werdykcie 1 działa to na niekorzyść H (ostrożnie), w werdykcie 2 na korzyść diagnozy — stąd próg p < 0,01/3"
  ],
- "decyzje_uzytkownika_2026-12-09": "Polecenie R4b (ok. 19:35 UTC) i poprawki (ok. 19:40 UTC): przyczyny (1) tarcie ×0,5 / ×2, (2) kamera 5 / 10 mm i obrót całego obrazu, (3) napęd nie dojeżdża (wielkość z rozpoznania: 20–60% pchnięć), (4) opóźnienie +3 kroki jako niewinna; cięższy klocek usunięty; dodatkowa miara: zbędne naprawy i ich koszt; uruchomić dopiero PO werdykcie R4; pilot z kosztem → pytanie przed biegiem głównym przy > 20 USD albo > 6 h (rdzeń: A, BAYES, H, H_BEZ_PYTAN); zatrzymać się, jeśli BAYES rozpoznaje przyczyny prawie bezbłędnie. MOJE decyzje do odwołania: budżet 60 prób i 4 epizody na ziarno, progi werdyktu, wariant BAYES ze stałą kolejnością pytań, brak osobnych ramion „przecięty kanał” i „atrapy”, dodatek z liczbą przyczyn jako osobny mniejszy układ."
+ "decyzje_uzytkownika_2026-12-09": "Polecenie R4b (ok. 19:35 UTC) i poprawki (ok. 19:40 UTC): przyczyny (1) tarcie ×0,5 / ×2, (2) kamera 5 / 10 mm i obrót całego obrazu, (3) napęd nie dojeżdża (wielkość z rozpoznania: 20–60% pchnięć), (4) opóźnienie +3 kroki jako niewinna; cięższy klocek usunięty; dodatkowa miara: zbędne naprawy i ich koszt; uruchomić dopiero PO werdykcie R4; pilot z kosztem → pytanie przed biegiem głównym przy > 20 USD albo > 6 h (rdzeń: A, BAYES, H, H_BEZ_PYTAN); zatrzymać się, jeśli BAYES rozpoznaje przyczyny prawie bezbłędnie. MOJE decyzje do odwołania: budżet 60 prób i 4 epizody na ziarno, progi werdyktu, wariant BAYES ze stałą kolejnością pytań, brak osobnych ramion „przecięty kanał” i „atrapy”, dodatek z liczbą przyczyn jako osobny mniejszy układ. POPRAWKI UŻYTKOWNIKA do planu przed kodem (ok. 21:10 UTC): (1) BAYES dostaje te same pytania po sukcesie co H; (2) jeden wspólny plik z opisem przyczyn i odmian — BAYES tylko z niego i z szumu z ziaren 90–91, H dostaje ten sam plik i całą historię epizodu, skrót w prerejestracji; (3) zero pamięci między epizodami + test; (4) nowy klasyk IDENT, w werdykcie H ma pobić lepszego z (BAYES, IDENT); (5) A_KOREKTA strojona na 90–91 budżetem 3 × 3 przy czterech przyczynach, C_PIEC z R4 jako ograniczenie; (6) drugi werdykt główny: lepszy z (BAYES, IDENT, H) wobec lepszego z (A, C); (7) wersja trudniejsza przygotowana z góry (dwie przyczyny naraz; przyczyna spoza listy z deklaracją „żadna z listy”). Użytkownik PRZYJĄŁ moje decyzje: 60 prób, 4 epizody, progi 0,05 / 0,02, tylko H_JEDEN, dodatek z liczbą przyczyn na końcu. Moje nowe decyzje do odwołania: IDENT też dostaje pytania po sukcesie; trzecia postać korekty A (średnia z 3 ostatnich błędów) dla siatki 3 × 3; próg p < 0,01/3 w werdykcie 2; przyczyna spoza listy = pochylony stół (luz nadgarstka zapasowo).",
+ "wspolny_opis_przyczyn": "JEDEN plik (scripts/R4b_przyczyny.json) z opisem czterech przyczyn, ich odmian i zakresów parametrów, ruchów-pytań i napraw. BAYES korzysta wyłącznie z tego pliku i z szumu pomiaru wyznaczonego w świecie nominalnym na ziarnach 90–91; każdy wariant H dostaje w zapytaniu ten sam plik i całą historię bieżącego epizodu. Skrót (sha256) pliku zapisany w każdym wyniku i w prerejestracji.",
+ "pamiec_miedzy_epizodami": "ZERO: każdy epizod zaczyna się od równego rozkładu po przyczynach (BAYES), parametrów nominalnych (IDENT, naprawy) i świeżego kontekstu modelu językowego (H: w zapytaniu tylko wspólny plik i historia bieżącego epizodu; pamięć podręczna tylko dla identycznych zapytań). Test w tests/: wynik epizodu nie zależy od tego, które epizody były przed nim ani od ich kolejności (stan ucznia po resecie równy stanowi początkowemu; zapytania H nie zawierają niczego z innych epizodów) — inaczej czwartą przyczynę dałoby się zgadnąć przez eliminację. POMIESZANE dostaje cudzą historię celowo, w miejsce własnej.",
+ "wersja_trudniejsza_na_wypadek_zatrzymania": {
+  "kiedy": "jeśli w pilocie BAYES rozpoznaje przyczyny prawie bezbłędnie (≥ 90% epizodów) — zatrzymać się i zaproponować użytkownikowi",
+  "a": "dwie przyczyny naraz: tarcie (×0,5 albo ×2) + błąd kamery (5 / 10 mm albo obrót 3°); trafne rozpoznanie = obie; naprawa jednej liczona jako połowiczna",
+  "b": "jedna przyczyna SPOZA listy: pochylony stół (kierunek grawitacji o kilka stopni; wielkość z rozpoznania technicznego bez uczniów, cel 20–60% zmienionych pchnięć) albo luz w stawie nadgarstka (wersja zapasowa); BAYES i H mogą zadeklarować „żadna z listy” (BAYES: gdy najlepsze dopasowanie z listy ma wiarygodność poniżej progu ze strojenia; IDENT: gdy reszta dopasowania pozostaje ponad progiem)",
+  "miary": "czy uczeń zauważył, że nic z listy nie pasuje (odsetek epizodów z deklaracją „żadna z listy” przy przyczynie spoza listy i odsetek fałszywych takich deklaracji przy przyczynach z listy) oraz liczba zbędnych napraw i ich koszt w próbach",
+  "stan": "opis gotowy z góry; rozpoznanie techniczne wielkości pochylenia stołu i kod — przed pilotem R4b, żeby po zatrzymaniu nie projektować pod wynik"
+ }
 }
