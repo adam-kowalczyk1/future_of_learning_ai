@@ -99,3 +99,26 @@ Dla każdego dołożonego mechanizmu to samo pytanie: **ile prawdziwych prób (i
 ## Skąd każda część
 
 E2, E5, E1 i wyniki lokalne (`pomiary-lokalne`); raporty w `reports/`: „Modele językowe na SO101 po teście”, „Szybki model rozumienia otoczenia robota”, „Odporność robota na zmianę kamery”, „Ciekawość w uczeniu robota”, „Rekurencyjne samodoskonalenie AI i robotów”, „Ruch z tekstu dla ramienia SO101”, „Universal Brain Model od Meta”, „Quo vAIdis Andrzeja Dragana”; notatki: `research_notes/Pytania integracja i myślenie/forget_me_not.md`, `sen_marzenia_wzrost_sieci.md`, `ardy_nvidia.md` (w folderze szybkiego modelu), `live_imitation.md`; skill: `.claude/skills/pomiar-adaptacji-robota/eksperymenty.md` (E6–E11c, R0–R3).
+
+## Po recenzji (2026-12-09 18:46 UTC) — co zostaje, co odkładam
+
+Użytkownik wkleił recenzję tej syntezy jako swój werdykt: „krok w górę jako projekt eksperymentu, krok w dół jako plan budowy całego robota naraz”. Przyjmuję ją w całości. Poprawki:
+
+1. **„Z dwóch liczb robot wie trzy rzeczy” — za mocne; teraz to hipoteza do sprawdzenia.** Pięć modeli może się zgodnie mylić (wszystkie uczone na starej podkładce przewidują 30 mm, a klocek jedzie 8 mm). Zgoda modeli nie jest więc przepustką do marzeń, a trwała rozbieżność nie jest dowodem braku pojemności (może to być mało prób albo punkt kontaktu niewidoczny dla kamery). Test: **jak często modele były zgodne tuż przed dużym błędem fizycznym** — da się to policzyć z dzienników E9 (agent zapisuje przewidywania 5 modeli przy każdym pchnięciu), bez nowych biegów.
+2. **„Jedna prawda z czujnika” może być jednym wspólnym błędem.** Ta sama kamera wskazuje cel i ocenia trafienie; prąd chwytaka rośnie i przy chwycie, i przy zakleszczeniu. Od pierwszej sesji: człowiek sprawdza losową część prób (podniesiony? przeniesiony? został na celu po otwarciu?). **Pierwsza liczba do pokazania: ile fizycznych porażek automat zaliczył jako sukces.**
+3. **Robot może tylko wyglądać na uczący się.** Reguły pick/push/place, korekta o zmierzony błąd i eskalacja to praca programisty. Trzeba wskazać jedną konkretną decyzję, którą zmienia uczony model — np. po zmianie tarcia dobór długości kolejnego pchnięcia na podstawie poprzednich — i porównać z prostą korektą.
+4. **Koszt przy stole.** Liczyć minuty resetowania stanowiska. Cele egzaminacyjne losowane z góry i identyczne dla wszystkich wariantów (ciekawość może omijać trudny róg w treningu, egzamin nie).
+5. **Częstotliwości.** Wynik E5 (planista co 100 ms w symulacji) nie uzasadnia zakresu 4–20 s dla modelu językowego — to inne zadania. Zamiast tego zmierzyć na sprzęcie **czas od zmiany widzianej przez kamerę do faktycznej korekty ruchu**, także w najwolniejszych próbach, i ile razy pętla przetwarza tę samą klatkę.
+6. **Nowość:** składniki mają precedensy (SayCan, HER, PETS, MBPO, CEE-US). Wartość to rzetelny pomiar na tanim sprzęcie, nie nowy algorytm.
+
+**Teraz budujemy tylko:** szybką pętlę ruchu (L1), pomiar skutku z audytem człowieka i jeden mechanizm adaptacji — eksperyment R4 poniżej. **Odłożone do wyniku R4:** noc (E11b), wzrost sieci (E11c), Alicja/Bob (E11), EEG jako sędzia (przegląd literatury kończy się, ale bez budowy).
+
+### R4 — zmiana podkładki (tarcia) przy pchaniu: prosta korekta vs jeden model vs pięć modeli
+
+| Wariant | Po zmianie podkładki | Pytanie |
+|---|---|---|
+| A. Prosta korekta | koryguje kolejne pchnięcie o ostatni zmierzony błąd | ile daje sama informacja zwrotna |
+| B. Jeden model | uczy się zależności polecenie → przesunięcie | czy pamięć wielu prób bije ostatnią obserwację |
+| C. Pięć modeli | jak B, ale wybiera próby według rozbieżności przewidywań | czy rozbieżność oszczędza prawdziwe ruchy |
+
+Przed startem: tolerancja trafienia z **zmierzonej** dokładności stanowiska (kalibracja ArUco + linijka), nie z góry. Miary: próby do odzyskania skuteczności; błąd na identycznych, wcześniej wylosowanych celach testowych; minuty obsługi i resetów; wynik po powrocie na starą podkładkę; odsetek fałszywych sukcesów automatu (audyt człowieka); dla C — zgodność modeli tuż przed dużymi błędami. Najpierw w symulacji (zmiana tarcia w MuJoCo), potem na ramieniu za zgodą użytkownika. **Jeśli C wyraźnie wygra z A i B — jest powód rozwijać architekturę; jeśli A dorówna C — wniosek: tanie ramię potrzebuje przede wszystkim dobrego pomiaru i korekty.**

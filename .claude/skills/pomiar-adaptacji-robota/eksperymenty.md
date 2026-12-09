@@ -14,6 +14,7 @@
 - E9 — rozwój bez sędziego: pchanie z przypisaniem z perspektywy czasu, potem ciekawość (najpierw symulacja; dopisane 2026-12-09 06:56 UTC)
 - E10 — trzy rundy samodoskonalenia pchania (po E9; symulacja; dopisane 2026-12-09 07:47 UTC)
 - MAPA CAŁOŚCI — `reports/Jedna architektura uczącego się SO101.md`: warstwy L0–L5 według czasu, umowy między nimi, drabina eskalacji, jeden sygnał (zespół modeli) do ciekawości, marzeń i wzrostu; kolejność E9 → E10 → E11 → E11b → E11c (dopisane 2026-12-09 18:38 UTC)
+- R4 — zmiana tarcia przy pchaniu: A prosta korekta / B jeden model / C pięć modeli; audyt człowieka sędziego-czujnika; najpierw symulacja (po recenzji użytkownika; E11, E11b, E11c i EEG odłożone do wyniku R4; dopisane 2026-12-09 18:46 UTC)
 
 Projekty są punktem wyjścia; szczegóły (progi, budżety, liczby) ustalasz w `plans/<id>.json` i w prerejestracji.
 
@@ -299,3 +300,8 @@ Pomysły użytkownika: pętla imagine → try → fail/succeed → try again →
 Zasady, żeby się nie gryzło: (a) **kolejność** — najpierw utrwalenie w nocy, dopiero potem czyszczenie bufora (inaczej to, co wybrane, przepada); (b) **znaczniki położenia w układzie stołu (mm), nie kamery** — po przestawieniu kamery (E7) wspomnienia w pikselach przestają pasować, a w mm zostają ważne; (c) **pomiar oddziela poziomy** — układ 2×2: z/bez bufora z wyborem × z/bez nocy, ta sama sieć; inaczej nie wiadomo, który mechanizm dał zysk; (d) na SO-101 mała wersja bufora (kilkadziesiąt wpisów, np. „gdzie leżała płytka, zanim nadgarstek ją zasłonił”), nie 25 mld kroków jak u autorów Forget-Me-Not.
 
 **Kontrole kluczowe:** BEZ_NOCY (tylko dzień); NOC_BEZ_RZECZYWISTOŚCI (sen bez danych z dnia — model ma dryfować; kontrola_negatywna); MAŁA_STAŁA i DUŻA_STAŁA sieć o rozmiarze końcowym sieci rosnącej (czy liczy się sam wzrost, czy tylko pojemność); klasyka (HEUR). **Miary:** prawdziwe pchnięcia do kryterium; zapominanie starych celów (regresja); rozmiar sieci w czasie; ile „snu” (kroków obliczeń) na jedno zaoszczędzone prawdziwe pchnięcie. **Kolejność:** E11 → E11b → E11c, każde z osobną prerejestracją, najpierw w symulacji.
+
+
+## R4 — zmiana tarcia przy pchaniu: prosta korekta vs jeden model vs pięć modeli (dopisane 2026-12-09 18:46 UTC)
+
+Źródło: recenzja architektury wklejona przez użytkownika jako jego werdykt; szczegóły w `reports/Jedna architektura uczącego się SO101.md`, sekcja „Po recenzji”. Uczniowie: A_KOREKTA (klasyka: kolejne pchnięcie korygowane o ostatni zmierzony błąd), B_JEDEN (bez_mechanizmu: jeden model polecenie → przesunięcie), C_PIĘĆ (badany: pięć modeli, wybór próby po rozbieżności), POMIESZANE (kontrola_negatywna). Zmiana: podkładka o innym tarciu (symulacja: zmiana tarcia w MuJoCo; sprzęt: inna podkładka). Dwa ciała/zadania: dwa klocki. Miary: próby do odzyskania skuteczności; błąd na identycznych celach testowych wylosowanych przed startem; minuty obsługi i resetów (na sprzęcie); wynik po powrocie na starą podkładkę; odsetek fałszywych sukcesów automatu wg audytu człowieka (losowa część prób); dla C_PIĘĆ — odsetek dużych błędów poprzedzonych zgodą modeli. Tolerancja trafienia z ZMIERZONEJ dokładności stanowiska. Dodatkowo bez nowych biegów: z dzienników E9 policzyć, jak często 5 modeli było zgodnych tuż przed dużym błędem.
