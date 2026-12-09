@@ -37,7 +37,7 @@ Percepcja „bez znajomości obiektu” (segmentacja nieznanych obiektów, punkt
 - Nie znalazłem pracy, która mierzy sim-to-real dla **punktów kluczowych niezależnych od obiektu** (keypoints) na tanim ramieniu typu SO-100/SO-101 (NIE ZNALAZŁEM w tej rundzie).
 - Nie mam liczby obiektów w pracy Tobina 2018 (abstrakt mówi tylko „miliony”) ani wyniku na konkretnym zbiorze YCB.
 - Prędkości metod UOIS na Apple Silicon — NIE ZNALAZŁEM pomiarów.
-- MetaGraspNet i GraspNet-1Billion — opisane w sekcji 3, jeśli znajdę dane.
+- MetaGraspNet i GraspNet-1Billion opisano w sekcji 3 (tylko abstrakt/fragment, bez wyników sim-to-real).
 
 ## 2. Symulatory i renderery na jednej maszynie dla SO-100/SO-101
 
