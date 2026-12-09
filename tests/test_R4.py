@@ -103,3 +103,18 @@ def test_bieg_kazdego_ucznia(kat, uczen):
     else:
         assert z["pchniecia_cwiczebne"] == 0 and z["kroki_uczenia_po_zmianie"] == 0
     assert z["E"] == dict(A_KOREKTA=0, A0_HEUR=0, BK_ZAMR=1, B_JEDEN=1).get(uczen, 5) and o["czas_s"] > 0
+
+
+def test_analiza_pole_i_odzyskanie():
+    spec = importlib.util.spec_from_file_location("R4a", Path(__file__).resolve().parents[1] / "scripts/R4_analyze.py")
+    A = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(A)
+    o = dict(oceny=[0, 10, 30], przed=dict(sukces=0.8), po={"0": dict(sukces=0.4), "10": dict(sukces=0.8), "30": dict(sukces=0.6)})
+    assert np.isclose(A.pole(o), (0.6 * 10 + 0.7 * 20) / 30)
+    assert A.odzyskanie(o) is None  # próg 0,72: tylko jedna ocena powyżej, potrzeba dwóch z rzędu
+    o["po"]["30"]["sukces"] = 0.75
+    assert A.odzyskanie(o) == 10
+    assert A.mediana_cenz([10, None, 30]) == 30 and A.mediana_cenz([None, None, 30]) is None
+    w = [[1, t, 0.1 + 0.01 * t, 0.2, float(t), float(t), 1.0, 0.0, 0.0] for t in range(60)]
+    z = A.zgodnosc(dict(pchniecia=w))
+    assert z["caly"]["zgodna_pomylka_10proc"] == 0.0 and z["caly"]["spearman_U"] > 0.99  # rozbieżność rośnie razem z błędem
