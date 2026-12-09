@@ -1,0 +1,166 @@
+{
+ "KW": {
+  "stol pochylony 2 st. wokol osi x": {
+   "n": 82,
+   "nieudane": 18,
+   "nieudane_w_bazie": 18,
+   "mm_srednia": 0.87,
+   "mm_q90": 1.9,
+   "deg_srednia": 2.69,
+   "ponad_5mm_lub_5deg": 0.098,
+   "zjazd_przed_pchnieciem_mm_max": 0.0
+  },
+  "stol pochylony 2 st. wokol osi y": {
+   "n": 81,
+   "nieudane": 19,
+   "nieudane_w_bazie": 18,
+   "mm_srednia": 0.98,
+   "mm_q90": 2.27,
+   "deg_srednia": 1.32,
+   "ponad_5mm_lub_5deg": 0.049,
+   "zjazd_przed_pchnieciem_mm_max": 0.0
+  },
+  "stol pochylony 4 st. wokol osi x": {
+   "n": 82,
+   "nieudane": 17,
+   "nieudane_w_bazie": 18,
+   "mm_srednia": 1.63,
+   "mm_q90": 3.57,
+   "deg_srednia": 3.23,
+   "ponad_5mm_lub_5deg": 0.171,
+   "zjazd_przed_pchnieciem_mm_max": 0.0
+  },
+  "stol pochylony 4 st. wokol osi y": {
+   "n": 81,
+   "nieudane": 19,
+   "nieudane_w_bazie": 18,
+   "mm_srednia": 1.78,
+   "mm_q90": 4.44,
+   "deg_srednia": 2.87,
+   "ponad_5mm_lub_5deg": 0.136,
+   "zjazd_przed_pchnieciem_mm_max": 0.0
+  },
+  "stol pochylony 6 st. wokol osi x": {
+   "n": 82,
+   "nieudane": 17,
+   "nieudane_w_bazie": 18,
+   "mm_srednia": 2.05,
+   "mm_q90": 4.27,
+   "deg_srednia": 4.81,
+   "ponad_5mm_lub_5deg": 0.195,
+   "zjazd_przed_pchnieciem_mm_max": 0.0
+  },
+  "stol pochylony 6 st. wokol osi y": {
+   "n": 81,
+   "nieudane": 18,
+   "nieudane_w_bazie": 18,
+   "mm_srednia": 2.49,
+   "mm_q90": 6.0,
+   "deg_srednia": 5.48,
+   "ponad_5mm_lub_5deg": 0.235,
+   "zjazd_przed_pchnieciem_mm_max": 0.0
+  },
+  "stol pochylony 10 st. wokol osi x": {
+   "n": 80,
+   "nieudane": 19,
+   "nieudane_w_bazie": 18,
+   "mm_srednia": 3.67,
+   "mm_q90": 8.06,
+   "deg_srednia": 9.91,
+   "ponad_5mm_lub_5deg": 0.463,
+   "zjazd_przed_pchnieciem_mm_max": 0.0
+  },
+  "stol pochylony 10 st. wokol osi y": {
+   "n": 81,
+   "nieudane": 18,
+   "nieudane_w_bazie": 18,
+   "mm_srednia": 4.06,
+   "mm_q90": 9.18,
+   "deg_srednia": 9.35,
+   "ponad_5mm_lub_5deg": 0.42,
+   "zjazd_przed_pchnieciem_mm_max": 0.0
+  }
+ },
+ "PR": {
+  "stol pochylony 2 st. wokol osi x": {
+   "n": 73,
+   "nieudane": 25,
+   "nieudane_w_bazie": 25,
+   "mm_srednia": 1.41,
+   "mm_q90": 3.43,
+   "deg_srednia": 1.62,
+   "ponad_5mm_lub_5deg": 0.096,
+   "zjazd_przed_pchnieciem_mm_max": 0.0
+  },
+  "stol pochylony 2 st. wokol osi y": {
+   "n": 74,
+   "nieudane": 25,
+   "nieudane_w_bazie": 25,
+   "mm_srednia": 1.44,
+   "mm_q90": 3.37,
+   "deg_srednia": 1.76,
+   "ponad_5mm_lub_5deg": 0.135,
+   "zjazd_przed_pchnieciem_mm_max": 0.0
+  },
+  "stol pochylony 4 st. wokol osi x": {
+   "n": 73,
+   "nieudane": 25,
+   "nieudane_w_bazie": 25,
+   "mm_srednia": 2.68,
+   "mm_q90": 6.19,
+   "deg_srednia": 3.05,
+   "ponad_5mm_lub_5deg": 0.233,
+   "zjazd_przed_pchnieciem_mm_max": 0.0
+  },
+  "stol pochylony 4 st. wokol osi y": {
+   "n": 73,
+   "nieudane": 26,
+   "nieudane_w_bazie": 25,
+   "mm_srednia": 2.68,
+   "mm_q90": 6.94,
+   "deg_srednia": 3.04,
+   "ponad_5mm_lub_5deg": 0.26,
+   "zjazd_przed_pchnieciem_mm_max": 0.0
+  },
+  "stol pochylony 6 st. wokol osi x": {
+   "n": 73,
+   "nieudane": 25,
+   "nieudane_w_bazie": 25,
+   "mm_srednia": 4.07,
+   "mm_q90": 8.72,
+   "deg_srednia": 4.67,
+   "ponad_5mm_lub_5deg": 0.438,
+   "zjazd_przed_pchnieciem_mm_max": 0.0
+  },
+  "stol pochylony 6 st. wokol osi y": {
+   "n": 73,
+   "nieudane": 26,
+   "nieudane_w_bazie": 25,
+   "mm_srednia": 4.1,
+   "mm_q90": 10.31,
+   "deg_srednia": 4.65,
+   "ponad_5mm_lub_5deg": 0.384,
+   "zjazd_przed_pchnieciem_mm_max": 0.0
+  },
+  "stol pochylony 10 st. wokol osi x": {
+   "n": 73,
+   "nieudane": 22,
+   "nieudane_w_bazie": 25,
+   "mm_srednia": 7.36,
+   "mm_q90": 16.76,
+   "deg_srednia": 8.41,
+   "ponad_5mm_lub_5deg": 0.575,
+   "zjazd_przed_pchnieciem_mm_max": 0.0
+  },
+  "stol pochylony 10 st. wokol osi y": {
+   "n": 70,
+   "nieudane": 28,
+   "nieudane_w_bazie": 25,
+   "mm_srednia": 6.79,
+   "mm_q90": 17.66,
+   "deg_srednia": 6.96,
+   "ponad_5mm_lub_5deg": 0.486,
+   "zjazd_przed_pchnieciem_mm_max": 0.0
+  }
+ }
+}
