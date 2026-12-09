@@ -139,5 +139,7 @@ ab7c555 Korekta po przeglądzie (E1, E2, E5)
 - **Dławienie przez macOS:** procesy z aplikacji są dławione, gdy okno jest schowane, więc biegi idą przez launchd z ProcessType Interactive.
 
 ## Co liczę teraz i co dalej
-- **Teraz:** przygotowanie E6b — jak uodpornić szybką drogę na opóźnienie klatki (losowane opóźnienie w treningu; kąty stawów z chwili klatki i wiek klatki na wejściu; uczenie przy właściwym opóźnieniu). Plan, kod, testy, pilot z szacunkiem czasu; przy > 6 h pytanie do użytkownika.
-- **Dalej (propozycja):** zadanie, w którym planista jest potrzebny (obiekt znika z kadru albo są dwa obiekty). Dla sprzętu: pomiar opóźnienia toru kamery OV9281 (z Terminala użytkownika).
+- **Teraz (2026-12-09 08:35 UTC): E6b — jak uodpornić szybką drogę na opóźnienie klatki.** Kryteria zapisane (commit 98f1f66), pilot zrobiony. Od 08:19 UTC liczy część wspólna (dwa sposoby z losowaniem opóźnienia na ramieniu 2-członowym, ok. 2,4 h). Reszta rdzenia (SO-100, ok. 5 h) i dodatki (wariant „tylko 60 ms”, próby po zmianie, razem ok. 4 h) czekają na decyzję o zakresie.
+- **Następny: E9 — robot uczy się pchać klocek bez oceny „udało się” i sam wybiera ćwiczenia (ciekawość).** Symulacja: SO-ARM100 + klocek na stole. Zaczynam od bramki celu, bramki nowości i sceny z klockiem; pilot i szacunek czasu, potem pytanie.
+- **Po werdykcie E9: E10 — trzy rundy samodoskonalenia pchania klocka** (polecenie z 2026-12-09). Runda 0 to najlepszy uczeń z E9.
+- **Dalej:** zadanie, w którym planista jest potrzebny (obiekt znika z kadru), E8 (uczenie z poprawkami nauczyciela). Dla sprzętu: pomiar opóźnienia toru kamery OV9281 (z Terminala użytkownika).
