@@ -61,7 +61,7 @@ def test_niezgoda_zespolu_jest_wieksza_poza_danymi():
 @pytest.mark.parametrize("uczen", E9.UCZNIOWIE)
 def test_krotki_bieg_kazdego_ucznia_zapisuje_komplet_miar(uczen, tmp_path, monkeypatch):
     monkeypatch.setattr(E9, "OUT", tmp_path)
-    o = E9.bieg(uczen, "KW", 0, True, n_push=50, co_ile=50, n_celow=3, zapisz_po=25)
+    o = E9.bieg(uczen, "KW", 0, True, n_push=50, co_ile=50, n_celow=3, zapisz_po=(25,))
     assert o["pchniecia"] == [25, 50] and set(o["ocena"]) == {"15", "5"}
     assert len(o["ocena"]["5"]["sukces"]) == 2 and len(o["model"]) == 2 and len(o["udzial_rejonow"][-1]) == E9.K_REG
     z = o["zmarnowane"][-1]

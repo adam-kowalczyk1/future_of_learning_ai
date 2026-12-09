@@ -1,5 +1,6 @@
 #!/bin/bash
-# E9: etapy biegu (tylko symulacja). Użycie: scripts/run_E9.sh stroj|pilot|main
+# E9: etapy biegu (tylko symulacja). Użycie: scripts/run_E9.sh stroj|pilot|main|czas
+# czas: po biegu głównym, na wolnym procesorze, jeden proces naraz — czas obliczeń na wybór pchnięcia (600 pchnięć, ziarno 0).
 # Przełączniki: P (procesy naraz, domyślnie 9), BODIES ("KW PR"), LATY ("1 0"), UCZ (uczniowie), SEEDS.
 set -u
 cd "$(dirname "$0")/.."
@@ -26,6 +27,10 @@ case $etap in
         echo "$etap $b $la HEUR $s --k_obr $ko"; echo "$etap $b $la LOS0 $s"
         for u in $UCZ; do [ $la = 0 ] && [ $u = POMIESZANE ] && continue; echo "$etap $b $la $u $s --lr $lr --kroki $k"; done
       done; done
+    done ;;
+  czas) P=1
+    for b in $BODIES; do lr=$(wyb $b lr); k=$(wyb $b kroki)
+      for u in L D0 D LP; do echo "czas $b 1 $u 0 --lr $lr --kroki $k --n_push 600"; done
     done ;;
 esac | xargs -P $P -L 1 bash -c 'job "$@"' _
 echo "koniec $etap $(date -u +%H:%M:%S)"

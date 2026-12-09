@@ -211,7 +211,7 @@ def blad_modelu(przew, hold, srednia=None):
 
 
 # ---------- nauka ----------
-def bieg(uczen, body, seed, lata, lr=1e-3, kroki=100, n_push=N_PUSH, co_ile=CO_ILE, n_celow=N_CELOW, tag="E9", zapisz_po=500):
+def bieg(uczen, body, seed, lata, lr=1e-3, kroki=100, n_push=N_PUSH, co_ile=CO_ILE, n_celow=N_CELOW, tag="E9", zapisz_po=(250, 500)):
     torch.manual_seed(seed)
     OUT.mkdir(parents=True, exist_ok=True)
     nazwa = f"{tag}_{body}_lata{int(lata)}_{uczen}_s{seed}"
@@ -293,8 +293,8 @@ def bieg(uczen, body, seed, lata, lr=1e-3, kroki=100, n_push=N_PUSH, co_ile=CO_I
                     w.reset()
         if (t + 1) % 25 == 0 and len(M.X) >= 8:
             M.ucz(kroki)
-        if t + 1 == zapisz_po:  # stan ucznia po 500 pchnięciach: runda 0 w E10
-            torch.save(M.Z.state_dict(), OUT / f"{nazwa}_t{zapisz_po}.pt")
+        if t + 1 in zapisz_po:  # stan ucznia po 250 pchnięciach (runda 0 w E10) i po 500
+            torch.save(M.Z.state_dict(), OUT / f"{nazwa}_t{t + 1}.pt")
         if (t + 1) % co_ile == 0 or (t + 1) in WCZESNE:
             for kr in KRYTERIA:
                 o = ocen(przew, we, zad, rng_o, sym, kr)

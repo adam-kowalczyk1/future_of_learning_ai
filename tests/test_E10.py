@@ -46,7 +46,7 @@ def maly_uczen(tmp_path_factory):
     """Mały uczeń E9 (50 pchnięć, stan zapisany po 25) jako runda 0."""
     d = tmp_path_factory.mktemp("e9")
     stary, E9.OUT = E9.OUT, d
-    E9.bieg("L", "KW", 0, True, n_push=50, co_ile=25, n_celow=2, zapisz_po=25)
+    E9.bieg("L", "KW", 0, True, n_push=50, co_ile=25, n_celow=2, zapisz_po=(25,))
     E9.OUT = stary
     return d
 

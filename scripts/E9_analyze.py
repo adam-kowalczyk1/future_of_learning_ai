@@ -105,7 +105,9 @@ def analiza(etap):
                 w_lacie_po_250=float(np.mean([o["w_lacie"][o["pchniecia"].index(300)] for o in R[u]])),
                 zmarnowane={k: float(np.mean([o["zmarnowane"][-1][k] for o in R[u]])) for k in R[u][0]["zmarnowane"][-1]},
                 najwiekszy_udzial_rejonu=float(np.mean([max(o["udzial_rejonow"][-1]) / max(1, sum(o["udzial_rejonow"][-1])) for o in R[u]])),
-                czas_wyboru_ms=float(np.mean([o["czas_wyboru_ms"] for o in R[u]])), czas_s=float(np.mean([o["czas_s"] for o in R[u]])),
+                czas_wyboru_ms_nieporownywalny=float(np.mean([o["czas_wyboru_ms"] for o in R[u]])),  # bieg dzielił procesor z innymi — nie porównywać
+                czas_wyboru_ms_osobno=(lambda c: None if c is None else c["czas_wyboru_ms"])(load("czas", b, lata, u, 0)),  # etap „czas”: po biegu, jeden proces naraz
+                czas_s=float(np.mean([o["czas_s"] for o in R[u]])),
                 koszt_z_gory=R[u][0]["koszt_z_gory"]) for u in R if u not in ("HEUR", "LOS0")}
             for a in ("D", "D0", "LP"):
                 if a in R:
@@ -125,15 +127,17 @@ def analiza(etap):
                 ob[f"regula {a}"] = dict(stosunek_median=stos, roznica_pola=te["srednia"], p=te["p_jednostronne"],
                                          potwierdza=bool(stos is not None and stos <= 0.8 and te["srednia"] > 0 and te["p_jednostronne"] < pmax),
                                          odrzuca=bool((stos is not None and stos >= 0.9) or te["srednia"] <= 0 or (mA is None and mL is not None)))
-    # runda 0 dla E10: najwyższy sukces po ok. 500 pchnięciach (średnia ocen 400, 500, 600; próg główny; łata włączona; oba ciała)
-    po = {}
+    # runda 0 dla E10: najwyższy sukces po ok. 250 pchnięciach (średnia ocen 200 i 300; próg główny; łata włączona; oba ciała);
+    # obok, pomocniczo, to samo po ok. 500 pchnięciach (oceny 400, 500, 600)
+    po, po500 = {}, {}
     for u in ("L", "D0", "D", "LP"):
         v = [out[b]["lata1"][f"prog{GLOWNY}"][u]["krzywa"][out[b]["lata1"]["pchniecia_ocen"].index(k)]
-             for b in BODIES for k in (400, 500, 600) if u in out[b].get("lata1", {}).get(f"prog{GLOWNY}", {})]
-        if len(v) == 6:
-            po[u] = float(np.mean(v))
+             for b in BODIES for k in (200, 300, 400, 500, 600) if u in out[b].get("lata1", {}).get(f"prog{GLOWNY}", {})]
+        if len(v) == 10:
+            v = np.array(v).reshape(2, 5)
+            po[u], po500[u] = float(v[:, :2].mean()), float(v[:, 2:].mean())
     if po:
-        out["runda0_E10"] = dict(srednie=po, uczen=max(po, key=po.get))
+        out["runda0_E10"] = dict(srednie=po, uczen=max(po, key=po.get), srednie_po_500=po500)
     rd = [out[b].get("regula D") for b in BODIES]
     if all(rd):
         w = "POTWIERDZONE" if all(r["potwierdza"] for r in rd) else "ODRZUCONE" if all(r["odrzuca"] for r in rd) else "NIEROZSTRZYGNIĘTE"

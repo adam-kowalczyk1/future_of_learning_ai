@@ -673,7 +673,8 @@
       "ruch_ponizej_2mm": 43.5
      },
      "najwiekszy_udzial_rejonu": 0.08858435226626835,
-     "czas_wyboru_ms": 0.7070844673435204,
+     "czas_wyboru_ms_nieporownywalny": 0.7070844673435204,
+     "czas_wyboru_ms_osobno": null,
      "czas_s": 348.8287845849991,
      "koszt_z_gory": {
       "proby": 2000,
@@ -698,7 +699,8 @@
       "ruch_ponizej_2mm": 39.5
      },
      "najwiekszy_udzial_rejonu": 0.0929442481598951,
-     "czas_wyboru_ms": 2.7948817558790324,
+     "czas_wyboru_ms_nieporownywalny": 2.7948817558790324,
+     "czas_wyboru_ms_osobno": null,
      "czas_s": 401.8440588712692,
      "koszt_z_gory": {
       "proby": 2000,
@@ -723,7 +725,8 @@
       "ruch_ponizej_2mm": 139.0
      },
      "najwiekszy_udzial_rejonu": 0.08831605492435907,
-     "czas_wyboru_ms": 2.7449113339243922,
+     "czas_wyboru_ms_nieporownywalny": 2.7449113339243922,
+     "czas_wyboru_ms_osobno": null,
      "czas_s": 369.97931611537933,
      "koszt_z_gory": {
       "proby": 2000,
@@ -748,7 +751,8 @@
       "ruch_ponizej_2mm": 110.5
      },
      "najwiekszy_udzial_rejonu": 0.09425,
-     "czas_wyboru_ms": 3.3143580680480227,
+     "czas_wyboru_ms_nieporownywalny": 3.3143580680480227,
+     "czas_wyboru_ms_osobno": null,
      "czas_s": 362.03621661663055,
      "koszt_z_gory": {
       "proby": 2000,
@@ -773,7 +777,8 @@
       "ruch_ponizej_2mm": 43.5
      },
      "najwiekszy_udzial_rejonu": 0.08858435226626835,
-     "czas_wyboru_ms": 0.7036832577723544,
+     "czas_wyboru_ms_nieporownywalny": 0.7036832577723544,
+     "czas_wyboru_ms_osobno": null,
      "czas_s": 628.4811910390854,
      "koszt_z_gory": {
       "proby": 2000,
@@ -1400,7 +1405,8 @@
       "ruch_ponizej_2mm": 42.0
      },
      "najwiekszy_udzial_rejonu": 0.0854072117230012,
-     "czas_wyboru_ms": 0.6916976060019806,
+     "czas_wyboru_ms_nieporownywalny": 0.6916976060019806,
+     "czas_wyboru_ms_osobno": null,
      "czas_s": 333.6438944339752,
      "koszt_z_gory": {
       "proby": 2000,
@@ -1425,7 +1431,8 @@
       "ruch_ponizej_2mm": 45.0
      },
      "najwiekszy_udzial_rejonu": 0.08984124009926847,
-     "czas_wyboru_ms": 2.720354782839422,
+     "czas_wyboru_ms_nieporownywalny": 2.720354782839422,
+     "czas_wyboru_ms_osobno": null,
      "czas_s": 373.115891456604,
      "koszt_z_gory": {
       "proby": 2000,
@@ -1450,7 +1457,8 @@
       "ruch_ponizej_2mm": 138.5
      },
      "najwiekszy_udzial_rejonu": 0.07728864432216108,
-     "czas_wyboru_ms": 2.51869863421598,
+     "czas_wyboru_ms_nieporownywalny": 2.51869863421598,
+     "czas_wyboru_ms_osobno": null,
      "czas_s": 348.2707425355911,
      "koszt_z_gory": {
       "proby": 2000,
@@ -1475,7 +1483,8 @@
       "ruch_ponizej_2mm": 104.5
      },
      "najwiekszy_udzial_rejonu": 0.085,
-     "czas_wyboru_ms": 3.149161792374798,
+     "czas_wyboru_ms_nieporownywalny": 3.149161792374798,
+     "czas_wyboru_ms_osobno": null,
      "czas_s": 340.7466880083084,
      "koszt_z_gory": {
       "proby": 2000,
@@ -2266,7 +2275,8 @@
       "ruch_ponizej_2mm": 58.0
      },
      "najwiekszy_udzial_rejonu": 0.0920447947947948,
-     "czas_wyboru_ms": 0.6541547771339538,
+     "czas_wyboru_ms_nieporownywalny": 0.6541547771339538,
+     "czas_wyboru_ms_osobno": null,
      "czas_s": 358.7719581127167,
      "koszt_z_gory": {
       "proby": 2000,
@@ -2291,7 +2301,8 @@
       "ruch_ponizej_2mm": 70.0
      },
      "najwiekszy_udzial_rejonu": 0.082989271716123,
-     "czas_wyboru_ms": 2.6250644799147267,
+     "czas_wyboru_ms_nieporownywalny": 2.6250644799147267,
+     "czas_wyboru_ms_osobno": null,
      "czas_s": 374.53076791763306,
      "koszt_z_gory": {
       "proby": 2000,
@@ -2316,7 +2327,8 @@
       "ruch_ponizej_2mm": 88.0
      },
      "najwiekszy_udzial_rejonu": 0.08353903903903903,
-     "czas_wyboru_ms": 2.474988297894015,
+     "czas_wyboru_ms_nieporownywalny": 2.474988297894015,
+     "czas_wyboru_ms_osobno": null,
      "czas_s": 350.58379101753235,
      "koszt_z_gory": {
       "proby": 2000,
@@ -2341,7 +2353,8 @@
       "ruch_ponizej_2mm": 88.5
      },
      "najwiekszy_udzial_rejonu": 0.08356292760995113,
-     "czas_wyboru_ms": 2.9708499918779125,
+     "czas_wyboru_ms_nieporownywalny": 2.9708499918779125,
+     "czas_wyboru_ms_osobno": null,
      "czas_s": 347.54899632930756,
      "koszt_z_gory": {
       "proby": 2000,
@@ -2366,7 +2379,8 @@
       "ruch_ponizej_2mm": 58.0
      },
      "najwiekszy_udzial_rejonu": 0.0920447947947948,
-     "czas_wyboru_ms": 0.6580033511854708,
+     "czas_wyboru_ms_nieporownywalny": 0.6580033511854708,
+     "czas_wyboru_ms_osobno": null,
      "czas_s": 628.4202460050583,
      "koszt_z_gory": {
       "proby": 2000,
@@ -2993,7 +3007,8 @@
       "ruch_ponizej_2mm": 54.5
      },
      "najwiekszy_udzial_rejonu": 0.08758760952834956,
-     "czas_wyboru_ms": 0.6353101058339234,
+     "czas_wyboru_ms_nieporownywalny": 0.6353101058339234,
+     "czas_wyboru_ms_osobno": null,
      "czas_s": 336.00170397758484,
      "koszt_z_gory": {
       "proby": 2000,
@@ -3018,7 +3033,8 @@
       "ruch_ponizej_2mm": 63.0
      },
      "najwiekszy_udzial_rejonu": 0.08264312801868132,
-     "czas_wyboru_ms": 2.527739766810555,
+     "czas_wyboru_ms_nieporownywalny": 2.527739766810555,
+     "czas_wyboru_ms_osobno": null,
      "czas_s": 360.2136890888214,
      "koszt_z_gory": {
       "proby": 2000,
@@ -3043,7 +3059,8 @@
       "ruch_ponizej_2mm": 113.0
      },
      "najwiekszy_udzial_rejonu": 0.07801975987993998,
-     "czas_wyboru_ms": 2.387669511430431,
+     "czas_wyboru_ms_nieporownywalny": 2.387669511430431,
+     "czas_wyboru_ms_osobno": null,
      "czas_s": 356.4672169685364,
      "koszt_z_gory": {
       "proby": 2000,
@@ -3068,7 +3085,8 @@
       "ruch_ponizej_2mm": 102.0
      },
      "najwiekszy_udzial_rejonu": 0.09777563781890945,
-     "czas_wyboru_ms": 2.946553406683961,
+     "czas_wyboru_ms_nieporownywalny": 2.946553406683961,
+     "czas_wyboru_ms_osobno": null,
      "czas_s": 340.8200443983078,
      "koszt_z_gory": {
       "proby": 2000,
@@ -3193,12 +3211,18 @@
  },
  "runda0_E10": {
   "srednie": {
+   "L": 0.485,
+   "D0": 0.435,
+   "D": 0.43,
+   "LP": 0.5775
+  },
+  "uczen": "LP",
+  "srednie_po_500": {
    "L": 0.5850000000000001,
    "D0": 0.5016666666666667,
    "D": 0.5616666666666666,
    "LP": 0.6466666666666666
-  },
-  "uczen": "LP"
+  }
  },
  "werdykt": "pilot — bez werdyktu; z samych stosunków byłoby: NIEROZSTRZYGNIĘTE"
 }
