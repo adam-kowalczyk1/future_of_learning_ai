@@ -1,7 +1,7 @@
 # Ruch dopasowany do otoczenia: postacie i roboty, które omijają, przeskakują, siadają (stan na 2026-12-09)
 
 Etykiety: [PEŁNY] = przeczytany pełny tekst (HTML arXiv / strona projektu), [ABS] = tylko streszczenie (arXiv API), [SNIPPET] = tylko fragment z wyszukiwarki. [WNIOSEK] = moje wnioskowanie. „NIE ZNALAZŁEM” = szukałem, nie ma.
-Pliki robocze w toku — uzupełniane przyrostowo.
+Notatka kompletna (2026-12-09). Wszystkie lata podane przy pracach; „starsze” = sprzed 2025.
 
 ## 0. ARDY — czy ma jakiekolwiek wejście sceny?
 
@@ -133,3 +133,50 @@ Na prawdziwych robotach przeskok/wspinanie robi polityka RL, która widzi teren 
 - System „tekst + percepcja + przeskok przeszkody” na prawdziwym humanoidzie — NIE ZNALAZŁEM (wyszukiwanie wprost nie dało takiej pracy).
 - Dokładne kolumny tabeli 2 w Extreme Parkour (który wiersz to „ours”) — nie rozstrzygnięte z tekstu PDF; podaję tylko liczby z tabeli 3.
 
+## 4. Pytanie kluczowe: klocek przed postacią/robotem + „idź do przodu” — co sprawia, że go przekroczy/przeskoczy?
+
+### Takeaway
+Przekroczenie klocka wymaga trzech rzeczy naraz: **(1) coś musi klocek zobaczyć** (mapa wysokości, siatka zajętości, kamera głębi), **(2) w danych lub w treningu RL musiały być przykłady pokonywania przeszkód**, **(3) ktoś musi zamienić „widzę klocek” na ruch** — albo generator warunkowany sceną, albo polityka RL, która sama wybiera skok. ARDY nie ma (1): na „walk forward” wygeneruje prosty chód przez klocek (w animacji stopy wejdą w klocek; na robocie ze „ślepym” trackerem robot kopnie klocek lub się potknie). Może go przekroczyć tylko wtedy, gdy zewnętrzny moduł percepcji poda mu ograniczenia (tor miednicy obok klocka, pozycja/kontakt stopy nad klockiem w chwili t) — ARDY takie ograniczenia przyjmuje.
+
+### Cited Findings
+- ARDY: wejście = tekst + historia + ograniczenia (tor miednicy, pozy, końcówki, kontakty stóp); „not aware of objects in the scene” — [arXiv 2607.08741](https://arxiv.org/html/2607.08741v1), [HF ARDY-G1](https://huggingface.co/nvidia/ARDY-G1-RP-25FPS-Horizon52)
+- Bez percepcji pętla zamknięta z fizyką też nie pomaga: CLoSD nie ma „exteroception”, autorzy wprost wskazują to jako brak — [arXiv 2410.03441](https://arxiv.org/html/2410.03441v1)
+- Percepcja bez odpowiednich danych daje „zwykły chód” na nierównym terenie (MaskedMimic) — [arXiv 2409.14393](https://arxiv.org/html/2409.14393v1)
+- Percepcja + dane parkouru + RL: PARC (68% sukcesu trackera na niewidzianych terenach po 4 iteracjach), PHP (95–100% w symulacji dla 36–76 cm, wybór „przekrocz/wejdź/przeskocz” bez tekstu) — [arXiv 2505.04002](https://arxiv.org/html/2505.04002v1), [arXiv 2602.15827](https://arxiv.org/html/2602.15827v2)
+- Ten sam ruch z mocap bez głębi: przesunięcie przeszkody o ~0,4 m → katastrofa; z głębią 100% w ±0,6 m (sym.) — [arXiv 2601.07701](https://arxiv.org/html/2601.07701v1)
+- Omijanie bez kamery w modelu: BeyondMimic omija przeszkodę zadaną kosztem SDF (pozycja musi być znana z zewnątrz) — [arXiv 2508.08241](https://arxiv.org/html/2508.08241v4)
+
+### Tabela: system → jak widzi otoczenie → co steruje ruchem → czy przeskoczy klocek → ile danych/obliczeń
+
+| System (rok) | Jak widzi otoczenie | Co steruje ruchem | Czy przekroczy/przeskoczy klocek na „idź do przodu”? | Dane / obliczenia |
+|---|---|---|---|---|
+| ARDY (2026) [PEŁNY] | Nie widzi („not aware of objects”) | Tekst + historia + ograniczenia (tor miednicy, końcówki, kontakty stóp) | **Nie sam z siebie** — przejdzie „przez” klocek; tak tylko, gdy zewnętrzna percepcja poda ograniczenia (np. stopa nad klockiem) | 630 h mocap; 33 ms/okno na RTX 4090 |
+| HUMANISE (2022), „Move as You Say” (2024) [ABS/PEŁNY] | Chmura punktów sceny (8 192 pkt, Point Transformer) | Tekst + scena → mapa afordancji → ruch | Nie badane; dane to siadanie/podchodzenie | HUMANISE syntetyczny (AMASS+ScanNet) |
+| TRUMANS (2024) [PEŁNY] | Lokalna siatka voxeli 0–1,8 m, ViT | Akcja + scena, dyfuzja autoregresyjna | Raczej obejdzie; przeskok poza danymi (nie oceniane) | 15 h mocap, 100 scen; 4×A800, 48 h |
+| LINGO (2024) [PEŁNY] | Dwa sześciany 32³ (1,2 m): przy postaci i 0,8 m w stronę celu | Tekst + cel + scena | Obejdzie/„dopasuje ciało”; przeskok nie omawiany | 16 h mocap (VR), 120 scen |
+| CLoSD (2025) [PEŁNY] | Brak (tylko pozycja celu) | Tekst+cel → plan dyfuzyjny → tracker RL w fizyce, pętla zamknięta | **Nie** — uderzy w klocek (fizyka nie przeniknie), możliwy upadek | HumanML3D+AMASS; 1×3090 + 1×A100 |
+| MaskedMimic (2024) [PEŁNY] | Mapa wysokości 16×16, co 10 cm; obiekty jako 8 narożników | Dowolne maskowane cele (pozy, tekst, obiekty) → polityka fizyczna | Schody tak; na nierównym terenie „naśladuje zwykły chód” → przeskok wątpliwy | AMASS+HumanML3D+SAMP; 4×A100 ~2 tyg., ~40 mld kroków |
+| PARC (2025) [PEŁNY] | Mapa wysokości 31×31 (0,4 m) w generatorze i w trackerze | Kierunek celu (bez tekstu) → generator → tracker RL | **Tak** (wspina się, przeskakuje), 68% sukcesu na nowych terenach | 14 min mocap + generowane; 1×A6000 ~1 mies. |
+| BeyondMimic (2025) [PEŁNY częśc.] | Brak kamery w modelu; przeszkoda jako koszt SDF (pozycja z zewnątrz) | Dyfuzja ukryta + guidance + tracker; G1 | Omija (realny pokaz), przeskoku nie pokazano | ~2,5 h ruchu |
+| SONIC (2025) [PEŁNY] | Brak; schody odfiltrowane z danych | Planista (prędkość, kierunek, styl) / GEM (tekst) / VLA → tracker | **Nie** | 700 h mocap; 21 tys. GPU-h |
+| HALO (2026) [PEŁNY] | RGB 224×224 (generator) + głębia 48×84 (tracker) | VLM → tekst podzadania + obraz → plan 5 s → tracker z głębią | Przechodzi bokiem przez uchylone drzwi, kuca, czołga się pod stołem, siada; **przeskoku nie ma w repertuarze** | ~300 h syntetycznych, 1 000 domów; 250×H100×48 h + 64×B200 |
+| Extreme Parkour (2023, A1) [PEŁNY] | Głębia D435, 58×87, 10 Hz (uczeń); scandots (nauczyciel) | Prędkość; polityka sama wybiera kierunek i skok | **Tak** — wskok 2× wysokości, szczelina 2× długości | Bez mocap; 1×3090 < 20 h |
+| Humanoid Parkour Learning (2024, H1) [PEŁNY] | Głębia D435i 48×64, 10 Hz; scandots 11×19 (nauczyciel) | Joystick (obrót); polityka sama wybiera umiejętność | **Tak** — sym.: płotek 95%, wskok 85%; real: 0,42 m, szczelina 0,8 m | Bez mocap; 4096 środ.; destylacja 4×3090 24 h |
+| PHP (2026, G1) [PEŁNY] | Głębia 58×87, 30 Hz; nauczyciel: skan 0,7×0,7 m | Dyskretna prędkość 2D; polityka wybiera przekrocz/wejdź/przeskocz/zeskocz | **Tak** — sym. 95–100% (36–76 cm); real: ściana 1,25 m (pokaz) | ≈9,4 min ruchu człowieka; 16 384 środ. |
+| Deep Whole-body Parkour (2026, G1) [PEŁNY] | Głębia D435i 50 Hz | Klip mocap wybierany ręczną maszyną stanów + tracker z głębią | **Tak**, ale ruch wybiera człowiek; bez głębi błąd 0,4 m = katastrofa | 4 ruchy mocap; Isaac Lab |
+| Perceptive BFM / P-BFM (2026, G1) [ABS] | Lokalny teren / głębia z robota | Surowy ruch człowieka lub „intencja” → polityka dopasowuje stopy, kontakty | Dopasuje wysokość kroku i stopy do terenu; skok przez klocek — nie stwierdzone w streszczeniach | brak liczb w streszczeniu |
+
+### Inferences
+- [WNIOSEK] Prosta odpowiedź dla użytkownika: model jak ARDY **nie dopasowuje się do otoczenia** — dopasowuje się do tekstu i ograniczeń. Film ARDY pokazuje płaską podłogę. Żeby postać/robot przeskoczył klocek, potrzebna jest warstwa, która widzi (kamera głębi → mapa wysokości) i albo (a) zamienia klocek na ograniczenia dla ARDY („stopa na wys. 20 cm w x=0,5 m”), albo (b) jest polityką RL wytrenowaną na przeszkodach, która sama dopasuje krok/skok. W robotach 2023–2026 działa głównie (b).
+- [WNIOSEK] Najbardziej prawdopodobna architektura 2026–2027: generator „co i w jakim stylu” (tekst) + percepcyjny tracker „jak tu, na tym terenie” (P-BFM, Perceptive BFM, HALO). Granica: tracker może podnieść stopę, ale nie „wymyśli” przeskoku, jeśli plan mówi „idź” — przy wysokim klocku plan musi się zmienić (zmiana intencji), co wymaga, żeby planista też widział (HALO: RGB do generatora).
+
+### Lekcje dla ramienia SO-101
+1. **Generator ruchu z tekstu jest ślepy — potrzebny osobny „wzrok” zamieniony na ograniczenia.** Dla ramienia „klocek” to np. kubek na drodze chwytaka. Tani odpowiednik: kamera głębi (albo dwie kamery RGB + estymacja głębi) → lokalna siatka zajętości wokół chwytaka (jak LINGO 32³ na 1,2 m; dla ramienia np. 32³ na 0,4 m ≈ 1,25 cm kostki) → ograniczenia „chwytak przez punkt nad przeszkodą w chwili t” albo koszt kolizji (jak SDF w BeyondMimic). [WNIOSEK]
+2. **Podział „co” / „jak tu”**: generator stylu/trajektorii (tekst) + wykonawca, który widzi scenę. Dla ramienia wykonawcą może być klasyczny planista z kolizjami + IK (ramię jest wolne i prawie quasi-statyczne, więc fizyka mniej boli niż u humanoida) — RL potrzebny dopiero do kontaktu (pchanie, chwyt). [WNIOSEK]
+3. **Mało danych → generator + filtr symulacji (przepis PARC) i sceny proceduralne (przepis HALO).** PARC zaczął od 14 min ruchu i poprawiał generowane ruchy fizyką (sukces 27% → 68%); HALO zrobił 300 h danych tylko z symulacji 1 000 domów (91% w realu). Dla SO-101: kilkadziesiąt demonstracji + generator + MuJoCo/Isaac odrzuca kolizje i niemożliwe ruchy + losowe układy przedmiotów na stole. [WNIOSEK na podstawie cytowanych liczb]
+4. **Nauczyciel z idealną sceną → uczeń z kamerą (DAgger) i randomizacja szumu głębi/opóźnień — to tanie.** Extreme Parkour: 1×RTX 3090, < 20 h; szum głębi 3 cm, opóźnienie 60–80 ms (PHP). Mierzyć **odsetek sukcesu** w prawdziwych próbach (jak HALO: 10 prób × warunek), a nie tylko penetrację/kontakt (jak warstwa kinematyczna). [WNIOSEK]
+
+### Gaps
+- Czy repozytorium ARDY (github nv-tlabs/ardy) zawiera przykład podłączenia do trackera G1 (np. SONIC) — NIE SPRAWDZIŁEM (tylko karta modelu i praca).
+- System, który na polecenie tekstowe przekracza/przeskakuje przeszkodę na prawdziwym humanoidzie — NIE ZNALAZŁEM.
+- Analogiczne prace dla tanich ramion (tekst→ruch + percepcja sceny dla SO-100/101) — poza zakresem tej notatki, nie szukałem.

@@ -13,7 +13,7 @@
 1. **Reprezentacja hybrydowa:** to, co ma być precyzyjne (tor miednicy), zapisane jawnie w liczbach; reszta ciała ściśnięta przez tokenizer do małego wektora. Precyzja tam, gdzie trzeba, oszczędność gdzie indziej [PEŁNY].
 2. **Dwuetapowy odszumiacz-transformer:** najpierw tor miednicy, potem ciało; warunkowany tekstem, historią (do 8 s) i ograniczeniami; 10% losowego pomijania tekstu/ograniczeń w treningu (classifier-free guidance) [PEŁNY].
 3. **Strumień z buforem przeplanowania:** odtwarzane są już wygenerowane klatki, a w tym czasie liczy się następny kawałek; nowe polecenie uruchamia przeplanowanie, a bufor ukrywa opóźnienie modelu („latency-aware replanning”) [PEŁNY].
-- Ograniczenie wg autorów: model czysto kinematyczny, bez fizyki — ślizganie stóp, drgania; do robota potrzebny osobny regulator śledzący (praca cytuje BeyondMimic i podobne) [PEŁNY].
+- Ograniczenie wg autorów: model czysto kinematyczny, bez fizyki — ślizganie stóp, drgania; do robota potrzebny osobny regulator śledzący; praca nie opisuje własnego — BeyondMimic, SONIC, ResMimic cytuje tylko jako prace pokrewne [PEŁNY; poprawka 2026-12-09 po `Ruch z tekstu dla ramienia SO101/ruch_dopasowany_do_otoczenia.md`].
 
 ## Co z tego dla SO-101 [WNIOSEK]
 - ARDY nie widzi otoczenia (wejście: tekst, ograniczenia, historia ruchu) — do chwytania sam nie pomoże; brakujące ogniwo w naszym teście to percepcja i kontakt, nie generowanie ruchu.
