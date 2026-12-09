@@ -13,6 +13,8 @@
 - R0–R3 — tor prawdziwego ramienia (KAŻDY etap tylko za zgodą użytkownika; dopisane 2026-12-08 21:43 UTC)
 - E9 — rozwój bez sędziego: pchanie z przypisaniem z perspektywy czasu, potem ciekawość (najpierw symulacja; dopisane 2026-12-09 06:56 UTC)
 - E10 — trzy rundy samodoskonalenia pchania (po E9; symulacja; dopisane 2026-12-09 07:47 UTC)
+- MAPA CAŁOŚCI — `reports/Jedna architektura uczącego się SO101.md`: warstwy L0–L5 według czasu, umowy między nimi, drabina eskalacji, jeden sygnał (zespół modeli) do ciekawości, marzeń i wzrostu; kolejność E9 → E10 → E11 → E11b → E11c (dopisane 2026-12-09 18:38 UTC)
+- R4 — zmiana tarcia przy pchaniu: A prosta korekta / B jeden model / C pięć modeli; audyt człowieka sędziego-czujnika; najpierw symulacja (po recenzji użytkownika; E11, E11b, E11c i EEG odłożone do wyniku R4; dopisane 2026-12-09 18:46 UTC)
 
 Projekty są punktem wyjścia; szczegóły (progi, budżety, liczby) ustalasz w `plans/<id>.json` i w prerejestracji.
 
@@ -268,3 +270,38 @@ Poprawki po raporcie `reports/Ciekawość w uczeniu robota.md`: (1) L uczy się 
 | D | bez_mechanizmu | te same dane, ale model zamrożony w stanie startowym |
 
 Runda: 300 celów; ocena na 50 nietkniętych celach (na sprzęcie ok. 20). **Kryteria [PROPOZYCJA, kalibrować w pilocie]:** R1 ≥ +10 p.p. i A > D; R2 ≥ +5 p.p., pokrycie ≥ 90% pokrycia z R1, regresja ≤ 5 p.p.; R3 bez spadku (< 2 p.p. = plateau); A − C ≥ 5 p.p.; A − B ≥ 10 p.p. Alarm: własna miara rośnie, a wynik kontrolny spada, albo ruchy stają się jednakowe niezależnie od sceny.
+
+## E11 — Gra sama ze sobą (Alicja i Bob) przy pchaniu klocka — PROPOZYCJA, po E9 i E10 (dopisane 2026-12-09 17:19 UTC)
+
+**Źródło idei:** uwaga użytkownika o AlphaGo („grał sam ze sobą i był swoim nauczycielem”). AlphaZero: od losowej gry, tylko z regułami, w 24 h nadludzki poziom w szachach, shogi i go (arXiv 1712.01815). Odpowiednik dla manipulacji: asymetryczna gra sama ze sobą — Alicja proponuje cel, wykonując ruchy; Bob ma ten cel osiągnąć; Alicja dostaje nagrodę, gdy Bob nie umie (Sukhbaatar i in. 2017, arXiv 1703.05407; OpenAI 2021, arXiv 2101.04882: jedna polityka, cele i obiekty niewidziane w treningu, m.in. układanie klocków — symulacja).
+
+**Dlaczego AlphaGo działało, a czego brakuje robotowi:** (1) idealny i darmowy sędzia (wynik partii) — u nas położenie klocka z czujnika (jak kotwica w E10); (2) idealny i szybki symulator (reguły gry) — u nas MuJoCo, a na prawdziwym ramieniu próba trwa 18–48 s; (3) przeciwnik, który rośnie razem z uczniem, czyli program nauki sam z siebie — u nas Alicja (albo wybór celu wg postępu uczenia, LP z E9).
+
+**Pytanie:** czy cele proponowane przez Alicję (która uczy się trafiać tuż poza zasięgiem Boba) dają Bobowi mniej pchnięć do kryterium niż cele losowane równomiernie i niż cele wg postępu uczenia (LP z E9).
+
+**Uczniowie:** BOB_ALICJA (badany: cele od Alicji, pchnięcia Alicji przepisane jako pokaz dla Boba); BOB_RÓWNOMIERNIE (bez_mechanizmu: cele losowane równomiernie); BOB_LP (inny: cele wg postępu uczenia z E9); HEUR (klasyka); ALICJA_LOSOWA (kontrola_negatywna: Alicja bez uczenia — przewaga ma zniknąć). Ten sam budżet pchnięć (Alicja + Bob liczeni razem). Próg 5 mm i 5° (jak E9/E10), dwa klocki (ciała), ≥ 12 ziaren.
+
+**Przewidywanie [WNIOSEK]:** przewaga BOB_ALICJA nad równomiernymi celami tym większa, im większa część stołu jest „łatwa” (Alicja omija łatwe i nieosiągalne cele); wobec BOB_LP — remis albo mała różnica. Uwaga z RSI: zyski z samodoskonalenia zwykle kończą się po 1–2 rundach bez nowej informacji z zewnątrz.
+
+### E11b i E11c — „dzień i noc” w grze Alicja/Bob: marzenia (model świata) i wzrost sieci — PROPOZYCJA (dopisane 2026-12-09 18:17 UTC)
+
+Pomysły użytkownika: pętla imagine → try → fail/succeed → try again → new perspective wpleciona w grę; model świata od początku („AI dreaming”); rozwijanie nowych połączeń. Źródła: `research_notes/Pytania integracja i myślenie/sen_marzenia_wzrost_sieci.md`.
+
+**Dzień** (prawdziwe pchnięcia): Alicja proponuje cel → Bob najpierw „wyobraża” sobie kilka pchnięć w modelu świata (imagine) → wykonuje najlepsze (try) → kotwica z czujnika ocenia (fail/succeed) → poprawka (try again) → gdy przez M prób brak postępu: zmiana sposobu (pchnij/chwyć) albo nowy cel (new perspective).
+**Noc** (zero ruchów ramienia): (a) **E11b marzenia** — Bob ćwiczy w modelu świata na celach wymyślonych przez Alicję, a dane z dnia są utrwalane (odtwarzanie, destylacja do pamięci długotrwałej); (b) **E11c wzrost** — jeśli błąd modelu przestał spadać, sieć dostaje nowe neurony/połączenia (albo odblokowuje wcześniej przygotowanego małego „eksperta”, jak w SLEEP — tam to nie jest prawdziwy wzrost, tylko zapas w stałej architekturze; porównać obie wersje), a nieużywane są przycinane lub odnawiane.
+
+**Doprecyzowanie po pełnym tekście SLEEP (Google, arXiv 2606.03979):** test rozstrzygający to **ciąg warunków** (klocek A → B → C albo opóźnienie / tarcie / kamera). Mierzymy dwie rzeczy naraz: próby do kryterium na każdym nowym warunku (nasza główna miara) i zapominanie poprzednich warunków. Marzenia tylko z filtrem: zostają sny, które poprawiają wynik na stałym zbiorze walidacyjnym (kotwica). Najuczciwsza kontrola: ta sama architektura bez snu (jak „Hope bez snu” w SLEEP).
+
+**Spójność z Forget-Me-Not (pamięć długiego horyzontu, arXiv 2612.12774) — dopisane 2026-12-09 18:32 UTC.** To nie jest konkurencja dla SLEEP, tylko inny poziom pamięci. Trzy poziomy, jak w mózgu (teoria komplementarnych systemów uczenia: hipokamp szybko, kora wolno):
+1. **Chwila** (ostatnie sekundy) — bieżące obrazy i stan.
+2. **Epizod / dzień** (sekundy–minuty–godziny) — bufor wspomnień jak w Forget-Me-Not: robot sam wybiera, co zatrzymać (po uwadze albo po przydatności), każde wspomnienie ma wiek i położenie; nie zmienia wag.
+3. **Długotrwała** (dni) — wagi; noc jak w SLEEP przepisuje do nich to, co bufor z poziomu 2 uznał za ważne.
+
+Zasady, żeby się nie gryzło: (a) **kolejność** — najpierw utrwalenie w nocy, dopiero potem czyszczenie bufora (inaczej to, co wybrane, przepada); (b) **znaczniki położenia w układzie stołu (mm), nie kamery** — po przestawieniu kamery (E7) wspomnienia w pikselach przestają pasować, a w mm zostają ważne; (c) **pomiar oddziela poziomy** — układ 2×2: z/bez bufora z wyborem × z/bez nocy, ta sama sieć; inaczej nie wiadomo, który mechanizm dał zysk; (d) na SO-101 mała wersja bufora (kilkadziesiąt wpisów, np. „gdzie leżała płytka, zanim nadgarstek ją zasłonił”), nie 25 mld kroków jak u autorów Forget-Me-Not.
+
+**Kontrole kluczowe:** BEZ_NOCY (tylko dzień); NOC_BEZ_RZECZYWISTOŚCI (sen bez danych z dnia — model ma dryfować; kontrola_negatywna); MAŁA_STAŁA i DUŻA_STAŁA sieć o rozmiarze końcowym sieci rosnącej (czy liczy się sam wzrost, czy tylko pojemność); klasyka (HEUR). **Miary:** prawdziwe pchnięcia do kryterium; zapominanie starych celów (regresja); rozmiar sieci w czasie; ile „snu” (kroków obliczeń) na jedno zaoszczędzone prawdziwe pchnięcie. **Kolejność:** E11 → E11b → E11c, każde z osobną prerejestracją, najpierw w symulacji.
+
+
+## R4 — zmiana tarcia przy pchaniu: prosta korekta vs jeden model vs pięć modeli (dopisane 2026-12-09 18:46 UTC)
+
+Źródło: recenzja architektury wklejona przez użytkownika jako jego werdykt; szczegóły w `reports/Jedna architektura uczącego się SO101.md`, sekcja „Po recenzji”. Uczniowie: A_KOREKTA (klasyka: kolejne pchnięcie korygowane o ostatni zmierzony błąd), B_JEDEN (bez_mechanizmu: jeden model polecenie → przesunięcie), C_PIĘĆ (badany: pięć modeli, wybór próby po rozbieżności), POMIESZANE (kontrola_negatywna). Zmiana: podkładka o innym tarciu (symulacja: zmiana tarcia w MuJoCo; sprzęt: inna podkładka). Dwa ciała/zadania: dwa klocki. Miary: próby do odzyskania skuteczności; błąd na identycznych celach testowych wylosowanych przed startem; minuty obsługi i resetów (na sprzęcie); wynik po powrocie na starą podkładkę; odsetek fałszywych sukcesów automatu wg audytu człowieka (losowa część prób); dla C_PIĘĆ — odsetek dużych błędów poprzedzonych zgodą modeli. Tolerancja trafienia z ZMIERZONEJ dokładności stanowiska. Dodatkowo bez nowych biegów: z dzienników E9 policzyć, jak często 5 modeli było zgodnych tuż przed dużym błędem.
