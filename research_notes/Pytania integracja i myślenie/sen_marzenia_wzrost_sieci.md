@@ -17,3 +17,16 @@ Pomysły użytkownika: model świata budowany od początku („AI dreaming”); 
 1. Obrazy „jak ze snu” z modeli generatywnych — dla robota bez znaczenia.
 2. Odtwarzanie ludzkich snów z fMRI i opisów — powiązane z raportem o Universal Brain Model.
 3. Sen jako faza nauki maszyny (model świata, odtwarzanie, konsolidacja, wzrost) — to jest znaczenie użyteczne dla projektu.
+
+## SLEEP — pełny tekst bloga wklejony przez użytkownika (2026-12-09 18:21 UTC) [PEŁNY: blog Google Research, 27.10.2026; praca arXiv 2606.03979; autorzy: Behrouz, Hashemi, Javanmard, Mirrokni]
+- Faza aktywna: dane w szybkiej pamięci krótkotrwałej (KV cache, warstwy „wysokiej częstotliwości”).
+- Sen — **konsolidacja** (odpowiednik NREM): odblokowanie **wcześniej przygotowanych** bloków ekspertów MoE (niskiego rzędu) w architekturze Hope; „zasiewanie wiedzy” = destylacja (GKD on-policy) + nagroda za podobieństwo semantyczne i odległość Levenshteina; potem „przycinanie synaps” = wyzerowanie tymczasowych parametrów szybkich. Autorzy zastrzegają: działa w STAŁEJ architekturze i według reguł ustalonych przez ludzi — to nie jest wzrost nowych neuronów, tylko odblokowanie zapasu.
+- Sen — **marzenia** (odpowiednik REM): router losowo włącza „nietypowych” ekspertów, żeby mieszać dziedziny; model generuje przykłady-sny; filtr oparty na gradientach wybiera te, które najbardziej poprawią model; dostrajanie na najlepszych snach i sprawdzenie, czy poprawiają zadania docelowe (zewnętrzna kotwica).
+- Liczby (z wykresów w blogu): uczenie przyrostowe klas — CLINC: Sleep 97, Hope bez snu 93, InCA 89, EWC 80, bez adaptacji 78; Banking: 92 / 84 / 80 / 75 / 72; DBpedia: 89 / 82 / 77 / 71 / 70 (% trafności). Tłumaczenie kolejnych nowych języków (ChrF po nauczeniu obu): mandżurski → angielski Sleep-3 23,9, Sleep-2 22,5, Sleep-1 21,1, bez adaptacji 10,1 (uczenie w kontekście spada z 20,9 do 10,1 po dodaniu drugiego języka); kalamang → angielski 38,1 / 37,2 / 35,6 / 15,4; kreski „trening na jednym języku” leżą blisko wyników Sleep. Wiedza faktograficzna (SQuAD): 48,9% (jedno zadanie), 46,2% (CPT). Matematyka: AIME24 79,2%, AIME25 69,0%, HMMT25 46,1% — lepiej niż SFT, GRPO, OPSD (wg autorów).
+- Uwagi [WNIOSEK]: wyniki autorów, bez niezależnej replikacji; najuczciwsze porównanie to „Hope bez snu” (ta sama architektura) — zysk snu 4–8 p.p. w uczeniu przyrostowym klas.
+
+## Przełożenie na robota (do E11b/E11c) [WNIOSEK]
+- Dzień = prawdziwe pchnięcia + szybka adaptacja kilku liczb (jak wektor kamery w E7 albo FTM ok. 4 tys. parametrów); pamięć krótkotrwała = bufor ostatnich epizodów.
+- Noc/konsolidacja = destylacja bufora do wolnych wag + odblokowanie małego „eksperta” na nowy warunek (np. nowy klocek, nowe tarcie) zamiast nadpisywania starych; potem wyzerowanie szybkich parametrów.
+- Noc/marzenia = przebiegi w modelu świata, z losowym mieszaniem ekspertów („ciężki klocek” + „róg stołu”); zostawiamy tylko sny, które poprawiają wynik na stałym zbiorze walidacyjnym (bramka z E10) — kotwica w rzeczywistości.
+- Test, który to rozstrzyga: **ciąg warunków** (klocek A → B → C, albo opóźnienie / tarcie / kamera) — mierzymy próby do kryterium na każdym nowym warunku (nasza miara) ORAZ zapominanie poprzednich.
