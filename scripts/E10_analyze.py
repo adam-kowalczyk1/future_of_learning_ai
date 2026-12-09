@@ -107,7 +107,7 @@ def analiza(etap):
         ob["petla_staje_po_rundzie"] = staje(PROGI["PLATEAU"] * ob["luka"]) if ob.get("luka", 0) > 0 else None  # główna: przyrost < 5% luki z rundy 0
         ob["petla_staje_po_rundzie_2pkt"] = staje(PROGI["PLATEAU_PKT"])  # pomocnicza: przyrost < 2 punkty
         sp = lambda n: next((v["spelnione"] for k, v in t.items() if k.startswith(n)), False)
-        r1 = sp("R1:") and t.get("A1 − D1", {}).get("srednia", -1) > 0
+        r1 = sp("R1:")  # bez warunku A1 > D1: w rundzie 1 zbiera ta sama wersja (runda 0), więc A1 = D1 z konstrukcji (zmiana po pilocie, w prerejestracji)
         r2 = sp("R2:") and (ob["prog_spadku_pokrycia"] is None or ob["spadek_pokrycia_R1_do_R2"] <= ob["prog_spadku_pokrycia"]) and ob["regresja_latwe"][1] <= PROGI["REGRESJA"]
         r3 = t["R3: A3 − A2"]["srednia"] >= 0
         bije_d = t.get("A3 − D3", {}).get("spelnione", False)
