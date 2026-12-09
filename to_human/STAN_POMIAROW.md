@@ -110,7 +110,7 @@ Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny tes
 - **Najlepiej wypadł uczeń, który sam wybiera cele według własnego postępu (LP):** 0,71 i 0,68; do poziomu 60% trafień potrzebował 450 i 400 pchnięć wobec 500 i 700 przy losowych. Pewne na prostokącie, na kwadracie za mało.
 - **Sama „ciekawość” bez zabezpieczeń (D0) jest gorsza od losowych pchnięć** na obu klockach (0,60 i 0,58) — także bez śliskiego rogu, więc to nie wina szumu, tylko marnowania pchnięć na skrajne ruchy.
 - Wszyscy uczniowie biją regułę wpisaną ręcznie przy dokładności 5 mm (0,61 na kwadracie, 0,32 na prostokącie); przy 15 mm reguła ręczna jest prawie tak dobra (0,89 i 0,82 wobec 0,93–0,97).
-- **Analiza dodatkowa (niezarejestrowana): 5 modeli często myli się zgodnie.** Od 18% do 45% dużych błędów poprzedzała niska rozbieżność modeli (0,50 = brak ostrzegania). Raport: `to_human/RAPORT_E9.md`.
+- **Analiza dodatkowa (niezarejestrowana): 5 modeli często myli się zgodnie.** Od 16% do 45% dużych błędów poprzedzała niska rozbieżność modeli (0,50 = brak ostrzegania). Raport: `to_human/RAPORT_E9.md`.
 
 ## Commity od ostatniego raportu (`git log --oneline 49d4022..HEAD`, przed tym commitem)
 ```

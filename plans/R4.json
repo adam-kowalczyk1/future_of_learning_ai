@@ -1,0 +1,196 @@
+{
+ "id": "R4",
+ "teza": [
+  "R4 — reports/Jedna architektura uczącego się SO101.md, sekcja „Po recenzji”; eksperymenty.md, sekcja R4"
+ ],
+ "pytanie": "Po zmianie tarcia podkładki przy pchaniu klocka: czy pięć modeli z wyborem prób po rozbieżności (C_PIEC) odzyskuje skuteczność wyraźnie lepiej niż prosta korekta o ostatni zmierzony błąd (A_KOREKTA) i niż jeden model (B_JEDEN), przy tym samym budżecie prawdziwych pchnięć po zmianie?",
+ "bramka_celu": "Cel użytkownika: tanie ramię, które po zmianie podkładki dalej trafia klockiem w cel. Najtańsze znane drogi: (1) nic nie zmieniać — pętla i tak planuje każde pchnięcie od nowa z obserwacji (sprzężenie zwrotne na położeniu), reguła analityczna HEUR z E9 (A0_HEUR); (2) prosta korekta kolejnego pchnięcia o ostatni zmierzony błąd, bez modelu (A_KOREKTA; klasyka, typ: sterowanie iteracyjne / kompensacja odchyłki); (3) ta sama korekta na zamrożonym modelu sprzed zmiany (BK_ZAMR — bez uczenia po zmianie). Wszystkie trzy są w planie: C_PIEC musi je pobić, inaczej zalecenie brzmi „tanie ramię potrzebuje przede wszystkim dobrego pomiaru i korekty”.",
+ "bramka_nowosci": {
+  "status": "CZĘŚCIOWO ZNANE",
+  "najblizsze": [
+   "A Data-Efficient Approach to Precise and Controlled Pushing (Bauza, Hogan, Rodriguez, CoRL 2018): model z danych + sterowanie predykcyjne przy pchaniu [REPORTED: tytuł z wyszukiwania Lacuna, tekst nieczytany]",
+   "PETS / MBPO / CEE-US: zespoły modeli i rozbieżność jako niepewność i sygnał eksploracji [REPORTED: raport projektu, sekcja „Po recenzji”]",
+   "Nothing to Disagree About: Ensemble Disagreement as an Uncertainty Estimate in Frozen-Feature World Models (arXiv 2611.38748) i Beyond Ensemble Disagreement (arXiv 2611.02218): rozbieżność zespołu zawodzi przy przesunięciu rozkładu [REPORTED: tytuły z wyszukiwania Lacuna 2026-12-09, teksty nieczytane]",
+   "Force Push: Robust Single-Point Pushing With Force Feedback (RA-L 2024): samo sprzężenie zwrotne przy pchaniu [REPORTED: tytuł]",
+   "E9 tego projektu (Iteracja 101): rozbieżność z zabezpieczeniami +0,02 pola nad losowymi pchnięciami (p > 0,01); 16–45% dużych błędów poprzedzała niska rozbieżność [VERIFIED: logs/E9]"
+  ],
+  "roznica": "Składniki są znane. Nie znalazłem (2 zapytania Lacuna 2026-12-09) jednego kontrolowanego pomiaru na tanim ramieniu z serwami pozycyjnymi, który przy tym samym budżecie pchnięć po zmianie tarcia i ≥ 12 ziarnach zestawia: regułę z korektą o ostatni błąd, tę samą korektę na zamrożonym modelu, jeden model, pięć modeli z losowymi próbami i pięć modeli z wyborem po rozbieżności — z identycznymi, wcześniej wylosowanymi celami testowymi, wynikiem po powrocie na starą podkładkę i odsetkiem dużych błędów poprzedzonych zgodą modeli."
+ },
+ "ciala": [
+  "SO-ARM100 (serwa pozycyjne, MuJoCo) + klocek kwadratowy 4 × 4 × 3 cm, 50 g, tarcie 0,6 (src/sim/pchanie.py, KW)",
+  "SO-ARM100 + klocek prostokątny 6 × 3 × 3 cm, 100 g, tarcie 0,3 (PR)"
+ ],
+ "zadanie_przed": "pchanie klocka do celu (x, y, kąt) w ≤ 10 pchnięciach na starej podkładce (tarcie ×1), świat jak w E9 z łatą szumu; modele B i C nauczone na 2000 losowych pchnięć ucznia L z E9 (te same dane dla B i C), reguła A z k dobranym w E9",
+ "zadanie_po": "to samo zadanie na podkładce o innym tarciu; 300 prawdziwych pchnięć po zmianie; potem powrót na starą podkładkę (ocena od razu i po 50 pchnięciach)",
+ "odleglosc_zadan": {
+  "definicja": "|log2(mnożnik tarcia klocka o podkładkę)| = 1 dla obu zmian (×0,5 i ×2); rozpoznanie techniczne bez uczniów i bez szumu: te same pchnięcia dają skutek różny o > 5 mm lub > 5° w 29% (KW ×0,5), 67% (KW ×2), 20% (PR ×0,5), 23% (PR ×2) przypadków",
+  "przez_liczbe_prob": false
+ },
+ "zmiany": [
+  {
+   "nazwa": "tarcie ×0,5 (bardziej śliska podkładka)",
+   "przewidziana": false
+  },
+  {
+   "nazwa": "tarcie ×2 (bardziej szorstka podkładka)",
+   "przewidziana": false
+  },
+  {
+   "nazwa": "powrót na starą podkładkę (×1) po 300 pchnięciach",
+   "przewidziana": false
+  }
+ ],
+ "uczniowie": [
+  {
+   "nazwa": "C_PIEC",
+   "rola": "badany",
+   "opis": "pięć sieci 2×64 (zespół z E9); po zmianie pchnięcia ćwiczebne wybierane regułą D z E9 (rozbieżność minus przewidziany szum, 25% losowych, bramka postępu, odrzut pod krawędź); uczenie co 5 pchnięć, udział nowych danych we wsadzie f z siatki",
+   "koszt_z_gory": {
+    "proby": 2000,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "C_LOS",
+   "rola": "bez_mechanizmu",
+   "opis": "te same pięć sieci i to samo uczenie, pchnięcia ćwiczebne losowe (bez wyboru po rozbieżności)",
+   "koszt_z_gory": {
+    "proby": 2000,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "B_JEDEN",
+   "rola": "jeden_model_tej_samej_wielkosci",
+   "opis": "jedna sieć 2×64 (wielkość jednego członka zespołu) polecenie → przesunięcie, te same dane sprzed zmiany, pchnięcia ćwiczebne losowe, to samo uczenie co 5 pchnięć (f strojone osobno)",
+   "koszt_z_gory": {
+    "proby": 2000,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "A_KOREKTA",
+   "rola": "klasyka",
+   "opis": "bez modelu: reguła analityczna HEUR z E9 (klocek jedzie o d wzdłuż pchnięcia, obrót −k·s·d) plus poprawka kolejnego pchnięcia o ostatni zmierzony błąd (wzmocnienie K i postać: stała albo proporcjonalna do długości — z siatki); nie korzysta z pchnięć ćwiczebnych",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "A0_HEUR",
+   "rola": "klasyka",
+   "opis": "ta sama reguła bez korekty (K = 0): ile daje samo planowanie każdego pchnięcia od nowa z obserwacji",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "BK_ZAMR",
+   "rola": "inny",
+   "opis": "zamrożony jeden model sprzed zmiany (jak B w chwili zmiany) plus ta sama korekta o ostatni błąd co w A; bez uczenia po zmianie — rozdziela „korekta” od „słabsza reguła”",
+   "koszt_z_gory": {
+    "proby": 2000,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "POMIESZANE",
+   "rola": "kontrola_negatywna",
+   "opis": "jak C_PIEC, ale skutki pchnięć po zmianie przypisane innym pchnięciom po zmianie: uczenie z nowych danych nie powinno pomagać",
+   "koszt_z_gory": {
+    "proby": 2000,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  }
+ ],
+ "miara": {
+  "kryterium": "GŁÓWNA 1: pole pod krzywą sukcesu po zmianie (sukces = błąd ≤ 5 mm i ≤ 5° z prawdziwego stanu, 50 stałych celów testowych, ≤ 10 pchnięć na cel; oceny po 0, 5, 10, 25, 50, 75, 100, 150, 200, 300 pchnięciach; trapezy, podzielone przez 300). GŁÓWNA 2: pchnięcia do odzyskania skuteczności = pierwsza ocena, od której sukces ≥ 0,9 × własny sukces sprzed zmiany (te same cele, stara podkładka). Pary po ziarnie (średnia z obu zmian), sign_flip_p jednostronne. Pomocnicze: sukces zaraz po zmianie i po 300 pchnięciach, mediana błędu w mm i stopniach na celach testowych, wynik po powrocie na starą podkładkę (od razu i po 50 pchnięciach), dla uczniów z modelem błąd przewidywania pchnięć po zmianie; dla C_PIEC, C_LOS i POMIESZANE odsetek dużych błędów (górne 10% oraz > 10 mm) poprzedzonych niską rozbieżnością (dolne 50%) i Spearman rozbieżność–błąd oraz przewidziany szum–błąd, osobno dla pierwszych 25 pchnięć po zmianie",
+  "sustain": 2,
+  "budzet_po_zmianie": 300,
+  "cenzurowanie": "brak odzyskania w budżecie = None (jak w src/analysis/trials.py); mediana liczona tylko, gdy odzyskała ponad połowa ziaren, inaczej „nie odzyskano”",
+  "prog_sukcesu": "5 mm i 5° (dokładność pomiaru w symulacji: szum stanu 1,5 mm i 1°), jak próg główny E9; próg dla prawdziwego ramienia dopiero po pomiarze błędu kalibracji"
+ },
+ "siatka": {
+  "strojenie": "ta sama procedura dla każdej rodziny na obu ciałach: ziarna strojenia 90 i 91 (dane L ze strojenia E9), obie zmiany, wybór po polu pod krzywą sukcesu po zmianie; zamknięta siatka, sprawdzenie, czy optimum nie leży na brzegu. A_KOREKTA: K ∈ {0,25; 0,5; 0,75; 1,0} × postać {stała, proporcjonalna} (BK_ZAMR dziedziczy wybór A). B_JEDEN i C_PIEC osobno: udział nowych danych we wsadzie f ∈ {bez wyróżnienia; 0,25; 0,5; 0,75; 1,0} (C_LOS i POMIESZANE dziedziczą f od C_PIEC). Krok uczenia, liczba kroków (60 na 5 pchnięć = 300 na 25, jak w E9) i k reguły z logs/E9/wybor.json."
+ },
+ "ziarna": {
+  "strojenie": 2,
+  "pilot": 2,
+  "glowne": 12
+ },
+ "werdykt": {
+  "potwierdzone": "na OBU ciałach pole pod krzywą sukcesu po zmianie: C_PIEC − A_KOREKTA ≥ 0,05 oraz C_PIEC − B_JEDEN ≥ 0,03, każde z p < 0,01 (12 par po ziarnie, średnia z obu zmian)",
+  "odrzucone": "na OBU ciałach C_PIEC − A_KOREKTA ≤ 0,02 (prosta korekta dorównuje) ALBO na OBU ciałach C_PIEC − B_JEDEN ≤ 0 (pięć modeli z wyborem nie jest lepsze od jednego)",
+  "nierozstrzygniete": "każdy inny układ; osobno raportowane: C_PIEC − BK_ZAMR tymi samymi progami (wersja ostrzejsza: korekta na tym samym poziomie wyjściowym) i C_PIEC − C_LOS (czy sam wybór po rozbieżności oszczędza ruchy)"
+ },
+ "przewidywania": [
+  {
+   "tekst": "P1: werdykt POTWIERDZONE",
+   "p": 0.1
+  },
+  {
+   "tekst": "P2: C_PIEC − A_KOREKTA ≥ 0,05 pola (p < 0,01) na obu ciałach (głównie przez słabszy poziom reguły przy 5 mm)",
+   "p": 0.75
+  },
+  {
+   "tekst": "P3: C_PIEC − B_JEDEN ≥ 0,03 pola (p < 0,01) na obu ciałach",
+   "p": 0.2
+  },
+  {
+   "tekst": "P4: C_PIEC − C_LOS > 0 z p < 0,01 na obu ciałach",
+   "p": 0.1
+  },
+  {
+   "tekst": "P5: C_PIEC − BK_ZAMR ≥ 0,05 pola (p < 0,01) na obu ciałach",
+   "p": 0.25
+  },
+  {
+   "tekst": "P6: A_KOREKTA − A0_HEUR > 0 z p < 0,01 na obu ciałach (korekta coś daje)",
+   "p": 0.35
+  },
+  {
+   "tekst": "P7: sukces zaraz po zmianie spada u C_PIEC o ≥ 5 p.p. wobec własnego sprzed zmiany na obu ciałach przy obu zmianach",
+   "p": 0.4
+  },
+  {
+   "tekst": "P8: mediana pchnięć do odzyskania u C_PIEC ≤ 50 na obu ciałach",
+   "p": 0.6
+  },
+  {
+   "tekst": "P9: POMIESZANE ma pole mniejsze niż C_PIEC (p < 0,01) na obu ciałach",
+   "p": 0.7
+  },
+  {
+   "tekst": "P10: po powrocie na starą podkładkę C_PIEC traci ≥ 5 p.p. wobec własnego sprzed zmiany na obu ciałach",
+   "p": 0.25
+  },
+  {
+   "tekst": "P11: w pierwszych 25 pchnięciach po zmianie co najmniej 30% dużych błędów (górne 10%) C_PIEC poprzedzała niska rozbieżność, na obu ciałach",
+   "p": 0.6
+  },
+  {
+   "tekst": "P12: przewidziany szum koreluje z błędem po zmianie mocniej niż rozbieżność (Spearman, C_LOS) na obu ciałach",
+   "p": 0.6
+  }
+ ],
+ "rdzen_jesli_za_dlugo": "A_KOREKTA, B_JEDEN, C_PIEC, POMIESZANE, oba ciała, obie zmiany, 12 ziaren; A0_HEUR, BK_ZAMR i C_LOS jako dokładka (szacunek wstępny: pełny układ 7 uczniów × 2 ciała × 2 zmiany × 12 ziaren = 336 krótkich biegów, ok. 2–3 h — rdzeń raczej niepotrzebny; ostatecznie po pilocie)",
+ "ograniczenia_z_gory": [
+  "tylko symulacja MuJoCo; stan klocka z szumem jak z kamery, bez obrazu; SmolVLA jako czwarty wariant dopiero na prawdziwym ramieniu",
+  "zmiana podkładki = mnożnik współczynnika tarcia klocka; przy KW ×2 (1,2) rośnie też tarcie klocka o szczęki (1,0 → 1,2); łata szumu z E9 zostaje bez zmian",
+  "A_KOREKTA ma słabszy poziom wyjściowy niż modele przy progu 5 mm (E9: HEUR 0,61 / 0,32 wobec L 0,78 / 0,68), więc część różnicy C − A to jakość reguły, nie adaptacja; dlatego obok BK_ZAMR (ta sama korekta na zamrożonym modelu)",
+  "pchnięcia w ocenach nie liczą się do budżetu i modele się z nich nie uczą (jak w E9); A i BK poprawiają się tylko w trakcie ocen, bo korekta pamięta jedno pchnięcie",
+  "uczeń to model w przód + przeszukanie 512 kandydatów, nie polityka",
+  "dodatkowy test C z 3 i 10 modelami: jedno ziarno, opis bez wniosków o tendencji",
+  "minuty obsługi, reset stanowiska i fałszywe sukcesy automatu wg audytu człowieka — niemierzalne w symulacji, zostają na etap ze sprzętem"
+ ],
+ "decyzje_uzytkownika_2026-12-09": "R4 w symulacji po werdykcie E9; świat jak w E9; zmiana = inne tarcie podkładki (np. ×0,5 i ×2), dwa klocki; uczniowie A_KOREKTA, B_JEDEN, C_PIĘĆ, POMIESZANE; ten sam budżet pchnięć po zmianie; mały test na jednym ziarnie C z 3 i 10 modelami; decyzja uczona przez model: długość i kierunek kolejnego pchnięcia; cele testowe wylosowane przed startem i identyczne dla wszystkich; miary: próby do odzyskania skuteczności (5 mm i 5°), błąd na celach testowych, wynik po powrocie, dla C odsetek dużych błędów poprzedzonych zgodą; pilot → szacunek czasu → pytanie, jeśli > 6 h; SmolVLA, EEG, E11b, E11c nie teraz; tylko symulacja. Dodane przeze mnie (do odwołania przez użytkownika): A0_HEUR, BK_ZAMR i C_LOS jako ramiona pomocnicze."
+}
