@@ -1,0 +1,4 @@
+CLOS KW s100 r1 test=0.708 wal=0.81 (rodzic 0.80) przyjęta=True dodane=253 pokrycie=0.25 alarmy=[] czas=192s
+CLOS KW s100 r2 test=0.752 wal=0.86 (rodzic 0.81) przyjęta=True dodane=250 pokrycie=0.25 alarmy=[] czas=279s
+CLOS KW s100 r3 test=0.752 wal=0.85 (rodzic 0.86) przyjęta=False dodane=267 pokrycie=0.26 alarmy=[] czas=316s
+koniec CLOS KW 100 test po rundach [0.744, 0.708, 0.752, 0.752] czas 316

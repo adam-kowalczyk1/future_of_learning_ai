@@ -1,0 +1,4 @@
+NEG KW s100 r1 test=0.744 wal=0.46 (rodzic 0.72) przyjęta=False dodane=300 pokrycie=0.25 alarmy=[] czas=150s
+NEG KW s100 r2 test=0.744 wal=0.35 (rodzic 0.72) przyjęta=False dodane=300 pokrycie=0.25 alarmy=[] czas=201s
+NEG KW s100 r3 test=0.744 wal=0.23 (rodzic 0.72) przyjęta=False dodane=300 pokrycie=0.23 alarmy=[] czas=262s
+koniec NEG KW 100 test po rundach [0.744, 0.744, 0.744, 0.744] czas 262

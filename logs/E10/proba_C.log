@@ -1,0 +1,4 @@
+C KW s100 r1 test=0.700 wal=0.86 (rodzic 0.80) przyjęta=True dodane=253 pokrycie=0.25 alarmy=[] czas=192s
+C KW s100 r2 test=0.700 wal=0.85 (rodzic 0.86) przyjęta=False dodane=249 pokrycie=0.25 alarmy=[] czas=230s
+C KW s100 r3 test=0.700 wal=0.84 (rodzic 0.86) przyjęta=False dodane=259 pokrycie=0.22 alarmy=['pokrycie'] czas=271s
+koniec C KW 100 test po rundach [0.744, 0.7, 0.7, 0.7] czas 271

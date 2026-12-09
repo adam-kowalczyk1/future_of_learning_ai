@@ -125,6 +125,15 @@ def analiza(etap):
                 ob[f"regula {a}"] = dict(stosunek_median=stos, roznica_pola=te["srednia"], p=te["p_jednostronne"],
                                          potwierdza=bool(stos is not None and stos <= 0.8 and te["srednia"] > 0 and te["p_jednostronne"] < pmax),
                                          odrzuca=bool((stos is not None and stos >= 0.9) or te["srednia"] <= 0 or (mA is None and mL is not None)))
+    # runda 0 dla E10: najwyższy sukces po ok. 500 pchnięciach (średnia ocen 400, 500, 600; próg główny; łata włączona; oba ciała)
+    po = {}
+    for u in ("L", "D0", "D", "LP"):
+        v = [out[b]["lata1"][f"prog{GLOWNY}"][u]["krzywa"][out[b]["lata1"]["pchniecia_ocen"].index(k)]
+             for b in BODIES for k in (400, 500, 600) if u in out[b].get("lata1", {}).get(f"prog{GLOWNY}", {})]
+        if len(v) == 6:
+            po[u] = float(np.mean(v))
+    if po:
+        out["runda0_E10"] = dict(srednie=po, uczen=max(po, key=po.get))
     rd = [out[b].get("regula D") for b in BODIES]
     if all(rd):
         w = "POTWIERDZONE" if all(r["potwierdza"] for r in rd) else "ODRZUCONE" if all(r["odrzuca"] for r in rd) else "NIEROZSTRZYGNIĘTE"
@@ -140,6 +149,7 @@ def analiza(etap):
             if k in out[b]:
                 print(b, k, {kk: (round(vv, 4) if isinstance(vv, float) else vv) for kk, vv in out[b][k].items() if kk not in ("metoda", "n_par", "p_minimalne_osiagalne", "p_dwustronne")})
     print(out.get("werdykt"))
+    print("runda 0 dla E10:", out.get("runda0_E10"))
 
 
 if __name__ == "__main__":

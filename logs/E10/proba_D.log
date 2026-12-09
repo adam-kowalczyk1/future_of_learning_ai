@@ -1,0 +1,4 @@
+D KW s100 r1 test=0.768 wal=0.79 (rodzic 0.72) przyjęta=True dodane=300 pokrycie=0.25 alarmy=[] czas=195s
+D KW s100 r2 test=0.768 wal=0.74 (rodzic 0.79) przyjęta=False dodane=300 pokrycie=0.25 alarmy=[] czas=233s
+D KW s100 r3 test=0.776 wal=0.80 (rodzic 0.74) przyjęta=True dodane=300 pokrycie=0.23 alarmy=[] czas=316s
+koniec D KW 100 test po rundach [0.744, 0.768, 0.768, 0.776] czas 316

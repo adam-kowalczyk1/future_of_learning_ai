@@ -139,7 +139,7 @@ ab7c555 Korekta po przeglądzie (E1, E2, E5)
 - **Dławienie przez macOS:** procesy z aplikacji są dławione, gdy okno jest schowane, więc biegi idą przez launchd z ProcessType Interactive.
 
 ## Co liczę teraz i co dalej
-- **Teraz (2026-12-09 08:35 UTC): E6b — jak uodpornić szybką drogę na opóźnienie klatki.** Kryteria zapisane (commit 98f1f66), pilot zrobiony. Od 08:19 UTC liczy część wspólna (dwa sposoby z losowaniem opóźnienia na ramieniu 2-członowym, ok. 2,4 h). Reszta rdzenia (SO-100, ok. 5 h) i dodatki (wariant „tylko 60 ms”, próby po zmianie, razem ok. 4 h) czekają na decyzję o zakresie.
-- **Następny: E9 — robot uczy się pchać klocek bez oceny „udało się” i sam wybiera ćwiczenia (ciekawość).** Symulacja: SO-ARM100 + klocek na stole. Zaczynam od bramki celu, bramki nowości i sceny z klockiem; pilot i szacunek czasu, potem pytanie.
-- **Po werdykcie E9: E10 — trzy rundy samodoskonalenia pchania klocka** (polecenie z 2026-12-09). Runda 0 to najlepszy uczeń z E9.
+- **Teraz (2026-12-09 12:05 UTC): E6b — rdzeń na SO-100.** Część wspólna na ramieniu 2-członowym skończona bez błędów (24 biegi, jeszcze nieanalizowane). Od 11:12 UTC liczy rdzeń na SO-100: dwa sposoby z losowaniem opóźnienia, 12 ziaren, ok. 5 h. Dodatki (wariant „tylko 60 ms”, próby po zmianie opóźnienia) tylko po zgodzie użytkownika.
+- **E9 — robot uczy się pchać klocek bez oceny „udało się” i sam wybiera ćwiczenia: czeka na zgodę na bieg główny.** Strojenie i pilot zrobione, kryteria zapisane (Iteracja 101, commit 72fdd73). Bieg główny: 216 biegów uczenia, ok. 3 h na wolnym komputerze (5–6 h razem z E6b). Pytanie do użytkownika zadane 11:10 UTC.
+- **E10 — trzy rundy samodoskonalenia: kod, testy, analiza i plan gotowe (PLAN OK), bez pomiaru.** Pilot i bieg dopiero po werdykcie E9 (runda 0 = najlepszy uczeń E9 po 500 pchnięciach). Próba techniczna na jednym ziarnie zapisana w `plans/E10.json`.
 - **Dalej:** zadanie, w którym planista jest potrzebny (obiekt znika z kadru), E8 (uczenie z poprawkami nauczyciela). Dla sprzętu: pomiar opóźnienia toru kamery OV9281 (z Terminala użytkownika).

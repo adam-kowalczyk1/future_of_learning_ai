@@ -1,0 +1,4 @@
+B KW s100 r1 test=0.764 wal=0.81 (rodzic 0.72) przyjęta=True dodane=243 pokrycie=0.25 alarmy=[] czas=195s
+B KW s100 r2 test=0.812 wal=0.81 (rodzic 0.81) przyjęta=True dodane=260 pokrycie=0.25 alarmy=[] czas=281s
+B KW s100 r3 test=0.812 wal=0.80 (rodzic 0.81) przyjęta=False dodane=287 pokrycie=0.23 alarmy=[] czas=318s
+koniec B KW 100 test po rundach [0.744, 0.764, 0.812, 0.812] czas 318

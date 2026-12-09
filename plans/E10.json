@@ -1,0 +1,203 @@
+{
+ "id": "E10",
+ "teza": [
+  "T36"
+ ],
+ "pytanie": "Czy pętla „ćwicz zamrożoną wersją → wynik z kotwicy → douczaj na całej puli → przyjmij tylko, jeśli nie gorzej” daje zysk w pchaniu klocka w rundzie 2 i 3, czy staje po 1–2 rundach; ile dają porażki (A − B), ile kosztuje omylny sędzia (B − C) i czy pętla bije „po prostu więcej danych” (A − D, A − LOS).",
+ "bramka_celu": "Cel użytkownika: robot, który po samodzielnym ćwiczeniu pcha klocek celniej. Najtańsze znane drogi: (1) nie uczyć wcale — reguła analityczna HEUR z E9; (2) po prostu więcej zabawy — kolejne losowe pchnięcia tym samym małym modelem (uczeń L z E9; w pilocie E9 sukces przy 5 mm / 5° rósł z ok. 0,6 po 500 do ok. 0,7–0,8 po 2000 pchnięciach) [VERIFIED opisowo, 2 ziarna]; (3) te same dane zbierane uczniem z rundy 0 (D). Wszystkie trzy są w planie jako HEUR, LOS i D: pełna pętla A musi je pobić, inaczej zalecenie brzmi „zbieraj więcej danych, pętla z bramką nic nie dodaje”.",
+ "bramka_nowosci": {
+  "status": "CZĘŚCIOWO ZNANE",
+  "najblizsze": [
+   "Q-Planning (arXiv 2608.21204): 5 rund na prawdziwym sprzęcie, uczenie na sukcesach i porażkach bije uczenie na samych sukcesach (55% i 30%) [REPORTED, raport projektu]",
+   "Gated Recursive Self-Improvement for Robot Policies (arXiv 2611.36868): pętla z bramką o 7,3–8,6 punktu nad „więcej danych” [REPORTED, raport projektu]",
+   "LoopEngine (arXiv 2612.06147, 2026-12-03): douczanie polityki ogólnej na udanych i nieudanych przebiegach z wdrożenia [REPORTED, streszczenie]",
+   "Self-Improving EFM: samodoskonalenie 45% → 75% wobec 45% → 60% przy 8× większej liczbie demonstracji [REPORTED, raport projektu]",
+   "AgentRoboCritic (arXiv 2611.26613): 28% fałszywych sukcesów najlepszych modeli-sędziów [REPORTED, raport projektu]"
+  ],
+  "roznica": "Nie znalazłem (2 zapytania Lacuna 2026-12-09 + raport „Rekurencyjne samodoskonalenie AI i robotów”) jednego kontrolowanego układu, który przy ≥ 12 ziarnach rozdziela: wartość porażek (A − B), koszt 28% fałszywych sukcesów „prawie udanych” wchodzących i do danych, i do bramki (B − C, C wobec C_LOS), pętlę wobec tych samych danych z zamrożonym zbierającym (A − D) i wobec losowej zabawy (A − LOS), z miarami zawężenia (pokrycie, rozrzut pchnięć), regresji i z pomiarem kandydatów odrzuconych przez bramkę — na małym uczniu z modelem w przód i twardą kotwicą geometryczną."
+ },
+ "ciala": [
+  "SO-ARM100 (serwa pozycyjne, MuJoCo) + klocek kwadratowy 4 × 4 × 3 cm, 50 g, tarcie 0,6 (src/sim/pchanie.py, KW)",
+  "SO-ARM100 + klocek prostokątny 6 × 3 × 3 cm, 100 g, tarcie 0,3 (PR)"
+ ],
+ "zadanie_przed": "runda 0: uczeń E9 po 500 pchnięciach zabawy (najlepszy według analizy E9: średnia ocen 400, 500, 600 przy 5 mm / 5°, oba ciała); ten sam świat, klocek i łata szumu",
+ "zadanie_po": "to samo zadanie (klocek do celu x, y, kąt w ≤ 10 pchnięciach; próg główny 5 mm i 5°, drugorzędny 15 mm i 15°) po 1, 2 i 3 rundach pętli po 300 pchnięć",
+ "odleglosc_zadan": {
+  "definicja": "nie dotyczy — jedno zadanie; rundy różnią się tylko liczbą i pochodzeniem danych",
+  "przez_liczbe_prob": false
+ },
+ "zmiany": [
+  {
+   "nazwa": "kolejna-runda-petli (300 pchnięć, douczanie, bramka)",
+   "przewidziana": true
+  }
+ ],
+ "uczniowie": [
+  {
+   "nazwa": "A",
+   "rola": "badany",
+   "opis": "pełna pętla: zbiera bieżąca wersja; do puli wszystkie pchnięcia, każde jako przykład skutku, który naprawdę spowodowało; bramka i miary z prawdziwej kotwicy",
+   "koszt_z_gory": {
+    "proby": 1400,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "D",
+   "rola": "bez_mechanizmu",
+   "opis": "jak A, ale zbiera zawsze uczeń z rundy 0 (te same dane bez aktualizacji zbierającego)",
+   "koszt_z_gory": {
+    "proby": 1400,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "LOS",
+   "rola": "bez_mechanizmu",
+   "opis": "zamiast ćwiczenia celów 300 losowych pchnięć na rundę, jak uczeń L w E9 (najtańsza znana droga: więcej zabawy); ta sama bramka",
+   "koszt_z_gory": {
+    "proby": 1400,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "HEUR",
+   "rola": "klasyka",
+   "opis": "reguła analityczna z E9 (k = 500), bez uczenia; te same cele testowe",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "NEG",
+   "rola": "kontrola_negatywna",
+   "opis": "jak A, ale skutki nowych pchnięć przypisane losowo innym pchnięciom (cele przepisane losowo); zysk ma zniknąć",
+   "koszt_z_gory": {
+    "proby": 1400,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "B",
+   "rola": "inny",
+   "opis": "tylko próby uznane za udane (prawdziwa kotwica); ostatnie pchnięcie próby dostaje skutek „doszedłem do celu” (pierwotny cel)",
+   "koszt_z_gory": {
+    "proby": 1400,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "C",
+   "rola": "inny",
+   "opis": "jak B, ale sędzia uznaje też 28% porażek o najmniejszym błędzie końcowym; ten sam sędzia w bramce; test liczy prawdziwa kotwica",
+   "koszt_z_gory": {
+    "proby": 1400,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "CLOS",
+   "rola": "inny",
+   "opis": "jak C, ale fałszywe sukcesy losowane spośród porażek (kontrola dla C)",
+   "koszt_z_gory": {
+    "proby": 1400,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  }
+ ],
+ "miara": {
+  "kryterium": "GŁÓWNA: sukces na 50 stałych celach testowych (5 prób na cel, ≤ 10 pchnięć, próg 5 mm i 5°, prawdziwy stan) wersji obowiązującej po każdej rundzie (0–3); pary po ziarnie, sign_flip_p jednostronne. Kryteria rund (progi do kalibracji w pilocie): R1: A1 − A0 ≥ 10 p.p. (p < 0,01) i A1 > D1; R2: A2 − A1 ≥ 5 p.p. (p < 0,01), pokrycie R2 ≥ 90% pokrycia R1, regresja na 30 łatwych celach ≤ 5 p.p.; R3: A3 ≥ A2, przyrost < 2 p.p. = plateau. Osobno: A3 − B3 ≥ 10 p.p.; B − C rośnie od rundy 1 do 3 i ≥ 5 p.p. w rundzie 3; A − D, A − LOS, A − HEUR; NEG bez zysku. POBOCZNE po każdej rundzie i wariancie: sukces przy 15 mm / 15°, błąd końcowy (mm, °), odsetek celów z ≥ 1 sukcesem na 5 prób, pokrycie (2 × 2 cm × 8 kątów), rozrzut kierunku pchnięć, regresja, faktyczny odsetek fałszywych sukcesów w danych (C, CLOS), sukces kandydata także wtedy, gdy bramka go odrzuciła, odsetek przyjętych wersji, odległość wag od rundy 0, koszt (pchnięcia, czas symulacji), alarmy.",
+  "sustain": 1,
+  "budzet_po_zmianie": 900
+ },
+ "siatka": {
+  "strojenie": "brak nowego strojenia: krok uczenia, liczba kroków na 25 pchnięć i stała HEUR z E9 (logs/E9/wybor.json), te same dla wszystkich wariantów danego ciała; douczanie od wag rundy 0 na całej puli, liczba kroków = kroki × (nowe pchnięcia / 25)"
+ },
+ "ziarna": {
+  "pilot": 2,
+  "glowne": 12
+ },
+ "werdykt": {
+  "potwierdzone": "na OBU ciałach: spełnione R1 i R2, A3 ≥ A2 oraz A3 > D3 z p < 0,01 (pętla rośnie przez co najmniej dwie rundy i bije te same dane z zamrożonym zbierającym)",
+  "odrzucone": "na OBU ciałach: pętla staje po najwyżej jednej rundzie (średni przyrost A w rundzie 1 albo 2 poniżej progu plateau) albo A3 nie jest wyżej ani od D3, ani od LOS3",
+  "nierozstrzygniete": "każdy inny układ"
+ },
+ "przewidywania": [
+  {
+   "tekst": "P1: R1 w brzmieniu z propozycji (A1 − A0 ≥ 10 p.p.) spełnione na obu ciałach",
+   "p": 0.1
+  },
+  {
+   "tekst": "P2: A1 − A0 > 0 z p < 0,01 na obu ciałach",
+   "p": 0.6
+  },
+  {
+   "tekst": "P3: przyrost A w rundzie 2 mniejszy niż w rundzie 1 na obu ciałach",
+   "p": 0.75
+  },
+  {
+   "tekst": "P4: pętla staje po najwyżej 2 rundach (przyrost w rundzie 3 < 2 p.p.) na obu ciałach",
+   "p": 0.75
+  },
+  {
+   "tekst": "P5: A3 − D3 > 0 z p < 0,01 na obu ciałach",
+   "p": 0.15
+  },
+  {
+   "tekst": "P6: A3 − LOS3 > 0 z p < 0,01 na obu ciałach",
+   "p": 0.2
+  },
+  {
+   "tekst": "P7: A3 − B3 ≥ 10 p.p. na obu ciałach",
+   "p": 0.05
+  },
+  {
+   "tekst": "P8: B3 − C3 ≥ 5 p.p. na obu ciałach",
+   "p": 0.25
+  },
+  {
+   "tekst": "P9: B − C rośnie od rundy 1 do 3 (p < 0,01) na obu ciałach",
+   "p": 0.15
+  },
+  {
+   "tekst": "P10: NEG nie ma zysku (NEG3 − NEG0 ≤ 0) i kandydat NEG z rundy 1 jest gorszy od rundy 0 na obu ciałach",
+   "p": 0.9
+  },
+  {
+   "tekst": "P11: werdykt POTWIERDZONE",
+   "p": 0.05
+  },
+  {
+   "tekst": "P12: werdykt ODRZUCONE",
+   "p": 0.45
+  },
+  {
+   "tekst": "P13: A3 > HEUR z p < 0,01 na obu ciałach",
+   "p": 0.85
+  },
+  {
+   "tekst": "P14: regresja A na łatwych celach ≤ 5 p.p. we wszystkich rundach na obu ciałach",
+   "p": 0.85
+  }
+ ],
+ "rdzen_jesli_za_dlugo": "A, B, D, NEG, jedno ciało (KW), 12 ziaren; C, CLOS, LOS i drugie ciało jako dokładka (z pilota: pełny układ to ok. 1,5–2 h, rdzeń niepotrzebny)",
+ "ograniczenia_z_gory": [
+  "tylko symulacja; kotwica = stan klocka z symulatora z szumem jak z kamery",
+  "uczeń to model w przód + przeszukanie, nie polityka: „tylko sukcesy” oznacza tu filtr danych, a błąd sędziego wchodzi jako błędny skutek ostatniego pchnięcia próby — inaczej niż przy naśladowaniu własnych sukcesów w literaturze",
+  "runda 0 jest już blisko sufitu ucznia (ok. 0,6–0,75 wobec ok. 0,8 po 2000 pchnięciach): progi 10 i 5 p.p. z propozycji mogą być nieosiągalne — kalibracja po pilocie",
+  "pokrycie z 300 pchnięć ma szum rzędu kilku procent (w próbie na jednym ziarnie zamrożony zbierający: 0,25 → 0,23): próg alarmu 10% do kalibracji na tle wariantu D",
+  "bramka i alarmy nie zatrzymują wariantów D i LOS (zbierający się nie zmienia) — alarmy są tam tylko zapisywane jako tło",
+  "cele ćwiczeń losowane równomiernie; klocek zostaje tam, gdzie stanął (bez resetu między celami)"
+ ],
+ "proba_techniczna": "jedno ziarno (KW, 100, runda 0 = LP z pilota E9), wszystkie warianty poza LOS, przed napisaniem analizy: sukces testowy po rundach 0–3: A 0,744 → 0,768 → 0,788 → 0,788; B 0,744 → 0,764 → 0,812 → 0,812; C 0,744 → 0,700 → 0,700 → 0,700; CLOS 0,744 → 0,708 → 0,752 → 0,752; D 0,744 → 0,768 → 0,768 → 0,776; NEG bez zmian (bramka odrzuciła wszystkie rundy). Jedno ziarno — nie tendencja.",
+ "decyzje_uzytkownika_2026-12-09": "próg główny 5 mm i 5° (15 mm i 15° drugorzędnie); runda 0 = najlepszy uczeń E9 po 500 pchnięciach; start dopiero po werdykcie E9; zatrzymać się i zapytać po pilocie, gdy runda 0 < 20% sukcesu i przed czymkolwiek poza symulacją"
+}

@@ -3191,5 +3191,14 @@
    "odrzuca": false
   }
  },
+ "runda0_E10": {
+  "srednie": {
+   "L": 0.5850000000000001,
+   "D0": 0.5016666666666667,
+   "D": 0.5616666666666666,
+   "LP": 0.6466666666666666
+  },
+  "uczen": "LP"
+ },
  "werdykt": "pilot — bez werdyktu; z samych stosunków byłoby: NIEROZSTRZYGNIĘTE"
 }
