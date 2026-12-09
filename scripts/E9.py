@@ -211,8 +211,10 @@ def blad_modelu(przew, hold, srednia=None):
 
 
 # ---------- nauka ----------
-def bieg(uczen, body, seed, lata, lr=1e-3, kroki=100, n_push=N_PUSH, co_ile=CO_ILE, n_celow=N_CELOW, tag="E9"):
+def bieg(uczen, body, seed, lata, lr=1e-3, kroki=100, n_push=N_PUSH, co_ile=CO_ILE, n_celow=N_CELOW, tag="E9", zapisz_po=500):
     torch.manual_seed(seed)
+    OUT.mkdir(parents=True, exist_ok=True)
+    nazwa = f"{tag}_{body}_lata{int(lata)}_{uczen}_s{seed}"
     k = BODIES[body]
     sym = k.sym
     w, we = Pchanie(k, seed=1000 + seed, lata=lata), Pchanie(k, seed=2000 + seed, lata=lata)
@@ -274,7 +276,7 @@ def bieg(uczen, body, seed, lata, lr=1e-3, kroki=100, n_push=N_PUSH, co_ile=CO_I
                     if len(bledy[reg0]) >= 10 and np.mean(bledy[reg0][-5:]) >= np.mean(bledy[reg0][-10:-5]):
                         bramka[reg0] = t + 50
                 M.dodaj(x, y)
-                dane.append(np.r_[st, phi[i], s[i], d[i], r["po"], r["poza"], r["w_lacie"]])
+                dane.append(np.r_[t, st, phi[i], s[i], d[i], r["po"], r["poza"], r["w_lacie"]])  # kolumna 0: numer pchnięcia
                 licz_rej[reg0] += 1
                 n_lata += bool(w_prostokacie(st[:2], LATA))
                 zm["ruch_ponizej_2mm"] += bool(np.linalg.norm(r["po"][:2] - st[:2]) < 0.002)
@@ -291,6 +293,8 @@ def bieg(uczen, body, seed, lata, lr=1e-3, kroki=100, n_push=N_PUSH, co_ile=CO_I
                     w.reset()
         if (t + 1) % 25 == 0 and len(M.X) >= 8:
             M.ucz(kroki)
+        if t + 1 == zapisz_po:  # stan ucznia po 500 pchnięciach: runda 0 w E10
+            torch.save(M.Z.state_dict(), OUT / f"{nazwa}_t{zapisz_po}.pt")
         if (t + 1) % co_ile == 0 or (t + 1) in WCZESNE:
             for kr in KRYTERIA:
                 o = ocen(przew, we, zad, rng_o, sym, kr)
@@ -304,8 +308,6 @@ def bieg(uczen, body, seed, lata, lr=1e-3, kroki=100, n_push=N_PUSH, co_ile=CO_I
             log["udzial_rejonow"].append(licz_rej.tolist())
             log["zmarnowane"].append(dict(zm))
             print(f"{uczen} {body} lata={int(lata)} s{seed} t={t + 1} sukces15={log['ocena']['15']['sukces'][-1]:.2f} sukces5={log['ocena']['5']['sukces'][-1]:.2f} model={log['model'][-1]['mm']:.1f}mm/{log['model'][-1]['deg']:.1f}° pokrycie={log['pokrycie'][-1]:.2f} czas={time.time() - t0:.0f}s", flush=True)
-    OUT.mkdir(parents=True, exist_ok=True)
-    nazwa = f"{tag}_{body}_lata{int(lata)}_{uczen}_s{seed}"
     out = dict(uczen=uczen, cialo=body, seed=seed, lata=lata, lr=lr, kroki=kroki, n_push=n_push, max_na_cel=MAX_NA_CEL, **log,
                koszt_z_gory=dict(proby=n_push, kroki_uczenia=int(n_push // 25 * kroki), czas_symulacji_s=w.czas_sym),
                czas_wyboru_ms=1e3 * t_wybor / n_push, czas_s=time.time() - t0)

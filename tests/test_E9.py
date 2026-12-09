@@ -61,7 +61,7 @@ def test_niezgoda_zespolu_jest_wieksza_poza_danymi():
 @pytest.mark.parametrize("uczen", E9.UCZNIOWIE)
 def test_krotki_bieg_kazdego_ucznia_zapisuje_komplet_miar(uczen, tmp_path, monkeypatch):
     monkeypatch.setattr(E9, "OUT", tmp_path)
-    o = E9.bieg(uczen, "KW", 0, True, n_push=50, co_ile=50, n_celow=3)
+    o = E9.bieg(uczen, "KW", 0, True, n_push=50, co_ile=50, n_celow=3, zapisz_po=25)
     assert o["pchniecia"] == [25, 50] and set(o["ocena"]) == {"15", "5"}
     assert len(o["ocena"]["5"]["sukces"]) == 2 and len(o["model"]) == 2 and len(o["udzial_rejonow"][-1]) == E9.K_REG
     z = o["zmarnowane"][-1]
@@ -69,6 +69,8 @@ def test_krotki_bieg_kazdego_ucznia_zapisuje_komplet_miar(uczen, tmp_path, monke
     assert len(d["X"]) == len(d["dane"]) == 50 - z["brak_kandydatow"] - z["kinematyka"]
     assert json.loads((tmp_path / f"E9_KW_lata1_{uczen}_s0.json").read_text())["koszt_z_gory"]["proby"] == 50
     assert sum(o["udzial_rejonow"][-1]) == len(d["X"])
+    assert np.all(np.diff(d["dane"][:, 0]) > 0) and d["dane"][-1, 0] <= 49  # numer pchnięcia rośnie
+    assert (tmp_path / f"E9_KW_lata1_{uczen}_s0_t25.pt").exists()  # stan pośredni (w biegu głównym po 500 pchnięciach)
 
 
 def test_heurystyka_i_losowe_bez_uczenia(tmp_path, monkeypatch):
