@@ -7,6 +7,12 @@
 - E4 — różne drogi do 100% a przenoszenie na zadania podobne (T29, T28)
 - E5 — dwa systemy w robocie: wolny planista + szybka polityka wobec jednego modelu (T26 w wersji robotycznej)
 - E5b — trzy sposoby łączenia planisty z wykonawcą: osobno / razem z pełnym sprzężeniem / razem z odciętym gradientem (wybór użytkownika: „razem”, dopisane 2026-12-06 11:25 UTC)
+- E6 — obraz dwiema drogami: świeże „gdzie” w szybkiej pętli, „co” dla wolnego planisty (T32; tylko po zgodzie użytkownika; dopisane 2026-12-06 11:35 UTC)
+- E7 — przestawiona kamera: odzyskać kilka liczb zamiast całej umiejętności (prośba użytkownika; tylko po zgodzie; dopisane 2026-12-06 12:22 UTC)
+- E8 — uczenie na żywo z poprawkami nauczyciela: pierwsze zadanie, drugie podobne, powrót po zmianie (symulacja; dopisane 2026-12-08 21:43 UTC)
+- R0–R3 — tor prawdziwego ramienia (KAŻDY etap tylko za zgodą użytkownika; dopisane 2026-12-08 21:43 UTC)
+- E9 — rozwój bez sędziego: pchanie z przypisaniem z perspektywy czasu, potem ciekawość (najpierw symulacja; dopisane 2026-12-09 06:56 UTC)
+- E10 — trzy rundy samodoskonalenia pchania (po E9; symulacja; dopisane 2026-12-09 07:47 UTC)
 
 Projekty są punktem wyjścia; szczegóły (progi, budżety, liczby) ustalasz w `plans/<id>.json` i w prerejestracji.
 
@@ -112,3 +118,153 @@ Wolny planista (niska częstotliwość, wysyła podcel lub wektor) + szybka poli
 **Miary:** koszt w zakresie; nachylenie względem opóźnienia; próby po zmianie (z czulszym kryterium niż w E2 — ustalonym przed pilotem); kara za zamianę partnera = J(ZAMIANA) / J(własny partner).
 
 **Przewidywania (wpisz prawdopodobieństwa):** RAZEM_pelne najlepsze na ćwiczonym zadaniu przy częstym planiście, ale z największą karą za zamianę partnera; RAZEM_odciete ≈ RAZEM_pelne na ćwiczonym i z wyraźnie mniejszą karą; OSOBNO najbardziej przenośne; przewaga par nad JEDEN rośnie, gdy planista jest rzadszy; wszystkie pary ≈ klasyka na celu nieruchomym. **Obalenie wyboru użytkownika:** RAZEM_pelne nie bije OSOBNO ani RAZEM_odciete w żadnej komórce siatki o próg z prerejestracji.
+
+## E6 — Obraz dwiema drogami: świeże „gdzie” w szybkiej pętli, „co” tylko dla wolnego planisty (T32; TYLKO PO ZGODZIE UŻYTKOWNIKA)
+
+**Źródło:** `research_notes/Pytania integracja i myślenie/wizja_bez_tokenow.md` (tezy TW1 i TW6; weryfikacja liczb: `weryfikacja_wizja.md`). Dopisane 2026-12-06 11:35 UTC.
+
+**Pytanie:** czy szybka pętla, która w każdym kroku dostaje świeży, mały sygnał z obrazu (różnicę cel − chwytak w pikselach), znosi opóźnienie kamery i modelu wyraźnie lepiej niż sieć tej samej wielkości licząca wszystko z pełnego obrazu za opóźnieniem — czyli czy wynik E2 przenosi się na wzrok.
+
+**Co już wiadomo:** π0 bierze nowy obraz co 0,5–0,8 s i między nimi wykonuje kawałek ruchów bez patrzenia; 87,5–94% tokenów obrazu da się wyciąć bez dużej straty; najważniejszy jest wycinek wokół chwytaka (Oat-VLA). Udane układy (DexGraspVLA, SVM, RoboDual, FiS-VLA) dają szybkiej części własny, świeży sygnał przestrzenny, ale żadna praca nie oddziela „świeży sygnał przy napędzie” od „ta sama informacja za opóźnieniem”. Biologia: automatyczna korekta ręki reaguje na zmianę położenia celu po ok. 110–160 ms (Brenner i Smeets 1997; Day i Lyon 2000), a na zmianę koloru nie (Pisella 2000) (spór o niezależność dwóch dróg — zob. notatki).
+
+**Kamera (do zbudowania, poza `src/eval/`):** rasteryzacja stanu do obrazu 32×32 lub 64×64 (cel, chwytak, opcjonalnie plamy-rozpraszacze, szum, jasność), z OSOBNYM opóźnieniem kamery {0, 2, 5, 10} kroków, oprócz opóźnienia napędu. Najpierw test, że obraz poprawnie odwzorowuje stan.
+
+**Uczniowie:**
+| Uczeń | Rola | Opis |
+|---|---|---|
+| DWIE_DROGI | badany | wolny planista widzi pełny obraz rzadko i wybiera cel; szybka pętla przy napędzie dostaje co krok różnicę cel − chwytak z najświeższej klatki |
+| CAŁOŚĆ_ZA_OPÓŹNIENIEM | bez_mechanizmu | ta sama łączna sieć, pełny obraz, wszystko liczone za opóźnieniem |
+| JEDEN | jeden_model_tej_samej_wielkosci | jeden model, pełny obraz co krok, ten sam budżet obliczeń na sekundę |
+| IBVS | klasyka | klasyczne serwo wizualne (błąd w obrazie × dostrojone wzmocnienie), przy so100 także „wyślij cel” |
+| przecięty kanał szybki / przecięty kanał wolny / atrapy | przeciety_kanal / atrapy | zero zamiast sygnału; sygnał z innego epizodu |
+| cel nieruchomy | kontrola_negatywna | przewaga ma zniknąć |
+
+**Zadanie i zmiany:** dojście do jednego z 3 celów wskazanego symbolem; zmiana = skok celu w trakcie epizodu, dryf celu, nowe opóźnienie kamery; C1 i `So100Torque`.
+
+**Miary:** próby do kryterium po zmianie; nachylenie kosztu względem opóźnienia kamery; osobno: o ile rośnie koszt po przecięciu kanału wolnego, a o ile po przecięciu szybkiego.
+
+**Przewidywania (wpisz p):** DWIE_DROGI traci ≥ 3× mniej przy rosnącym opóźnieniu kamery niż CAŁOŚĆ_ZA_OPÓŹNIENIEM; przecięcie kanału wolnego po wyborze celu zwiększa koszt o < 10%, przecięcie szybkiego ≥ 2×; IBVS dorównuje DWIE_DROGI przy celu nieruchomym. **ODRZUCONE**, jeśli stosunek szkód < 1,5× albo IBVS dorównuje badanemu we wszystkich komórkach.
+
+**Kolejne tezy z tego wątku (bez projektu, do kolejki):** TW2 małe „gdzie” od zera kontra zamrożone tokeny (zmiana położenia vs zmiana wyglądu); TW3 wycinek wokół chwytaka wystarcza; TW4 różnica w obrazie przenosi się na nowe ustawienie kamery; TW5 sygnał „zmian” jak siatkówka przy tym samym budżecie bitów.
+
+## E7 — Przestawiona kamera: odzyskać kilka liczb zamiast całej umiejętności (prośba użytkownika; TYLKO PO ZGODZIE UŻYTKOWNIKA)
+
+**Źródło:** `reports/Odporność robota na zmianę kamery.md` (tezy TK1–TK5, tabela poprawek) i notatki w `research_notes/Odporność robota na zmianę kamery/`. Dopisane 2026-12-06 12:22 UTC. Wymaga tej samej syntetycznej kamery co E6 (rzut punktów ciała i celu kamerą otworkową na obraz 32×32 lub 64×64, z kanałem głębi); cel tylko w obrazie, nie w stanie; tło losowe; wielkość ruchu kamery w pikselach.
+
+**Pytanie:** ile prób po nieznanym przestawieniu kamery potrzebuje robot, który po zmianie dopasowuje tylko mały wektor kamery (8 liczb homografii na `arm.py`, 6 ekstrynsyk na `so100.py`) z kilku póz własnego ciała porównanych z kinematyką prostą — wobec tej samej sieci douczanej w całości i wobec klasycznej kalibracji. W literaturze nikt nie liczy prób do kryterium po ruchu kamery (wszyscy podają skuteczność przy stałym budżecie).
+
+**Co już wiadomo:** OpenVLA 76,5% → 1,1% po ruchu kamery (LIBERO-Plus, sprawdzone u źródła); poprawki bez prób dają 70–95% (wiele widoków, geometria w ramie robota, przerobienie obrazu do widoku z treningu); po zmianie wystarczy przestroić ok. 4 tys. parametrów (48,5% → 87,1% z jedną demonstracją), a pełne douczanie szkodzi; ruch-pytanie 30 kroków: 42,8% → 76,3% (losowy ruch: 60,5%); tolerancja kalibracji 1–3 cm i 1–3°; biologia: znana zmiana 0 prób, nieznane małe przesunięcie (pryzmaty) 10–30 prób, widok ręki i celu naraz — prawie bez błędu, ale bez trwałego przestrojenia.
+
+**Rdzeń (TK1 + TK2), uczniowie:**
+| Uczeń | Rola | Opis |
+|---|---|---|
+| WEKTOR_KAMERY | badany | polityka w ramie robota zamrożona; po zmianie dopasowany tylko wektor kamery z K ∈ {2, 3, 5, 10} póz sondy (pozy wliczone w próby) |
+| RÓŻNICA_W_OBRAZIE | badany (2) | sterowanie na różnicy pikseli „cel − chwytak”, jakobian obrazu z n ruchów próbnych + poprawki Broydena |
+| CAŁA_SIEĆ | bez_mechanizmu | ta sama sieć bez wektora kamery, po zmianie douczana w całości; wariant równego kosztu dostaje K dodatkowych prób |
+| KALIBRACJA | klasyka | najmniejsze kwadraty: homografia z ≥ 4 położeń końcówki (`arm.py`), DLT/PnP (`so100.py`), potem przerobienie obrazu do widoku z treningu; na so100 także „wyślij cel” |
+| IBVS_STARY_JAKOBIAN | klasyka (2) | klasyczne serwo z jakobianem sprzed zmiany |
+| kamera bez ruchu; klatki sondy sparowane z kątami z innej chwili; cel jako obraz ze starej kamery | kontrola_negatywna | przewaga ma zniknąć / RÓŻNICA_W_OBRAZIE ma zawieść |
+| wektor kamery z innego ustawienia | atrapy | ma szkodzić |
+
+**Zmiany:** obrót, pochylenie, przesunięcie, zbliżenie; 4 wielkości w pikselach. **Uwaga:** na `arm.py` (płaskie ramię) każdy ruch kamery to dokładna homografia, więc wynik pozytywny jest tam górną granicą, a mocny jest dopiero wynik negatywny; na `so100.py` test musi zawierać PRZESUNIĘCIE kamery (sam obrót też daje dokładną homografię). Sprawdź, po której stronie opóźnienia działa PD w `arm.py`.
+
+**Miary:** próby do kryterium po zmianie (np. ≥ 90% sięgnięć z błędem < 1 cm w oknie 20 epizodów — ustal przed pilotem); błąd kamery w funkcji K; wynik na starym widoku po powrocie; dla RÓŻNICA_W_OBRAZIE także celność ruchu bez obrazu po 1, 5 i 20 próbach.
+
+**Przewidywania (wpisz p):** WEKTOR_KAMERY ≤ K + 3 prób i ≥ 3× szybciej niż CAŁA_SIEĆ; KALIBRACJA dorównuje WEKTOR_KAMERY na `arm.py` (klasyka jest pierwszym sędzią — wtedy wniosek brzmi „wystarczy klasyczna kalibracja”); RÓŻNICA_W_OBRAZIE trafia w 1. próbie po przesunięciu, ale jej ruch na ślepo się nie poprawia. **ODRZUCONE**, jeśli WEKTOR_KAMERY nie jest ≥ 3× szybszy od CAŁA_SIEĆ na obu ciałach.
+
+**Dalsze tezy z raportu (bez projektu):** TK3 liczba widoków w treningu i kanały z położeniem piksela; TK4 wycinek wokół chwytaka (para kanałów: działa tylko w zadaniach lokalnych); TK5 pamięć dawnych kalibracji i małe kroki (powrót do znanej kamery w 1. próbie).
+
+
+## E8 — Uczenie na żywo z poprawkami nauczyciela (symulacja; dopisane 2026-12-08 21:43 UTC)
+
+**Źródło:** `research_notes/Pytania integracja i myślenie/live_imitation.md` (Live Imitation: 88–100% w 17–40 min od zera na 7 z 9 zadań — liczby autorów, niesprawdzone u źródła); HIL-SERL w notatkach z rundy 1 (`research_notes/Tani trening robotów mapa i tezy/rl_od_zera_na_prawdziwym_robocie.md`, `…/imitacja_male_polityki_tanie_ramiona.md`). PROTOCOL v9.
+
+**Pytanie:** ile prób robota i ile przejęć sterowania przez nauczyciela potrzeba do kryterium, gdy uczeń uczy się od zera na żywo (nowe wagi przy każdym zapytaniu, uczy się tylko z kroków nauczyciela w udanych epizodach), wobec tej samej sieci uczonej offline na tej samej liczbie kroków nauczyciela — i czy DRUGIE, podobne zadanie oraz powrót po zmianie idą szybciej. Tej ostatniej części nikt nie mierzył.
+
+**Nauczyciel w symulacji:** klasyczny regulator z celem z chwili przyłożenia (jak L4p z dokładki 96a); przejmuje sterowanie, gdy błąd ucznia przekroczy próg ustalony przed pilotem; każde przejęcie i każdy krok nauczyciela liczone w koszcie. Ograniczenie: nauczyciel symulowany jest doskonały i niezmordowany, człowiek nie — wynik to górna granica.
+
+| Uczeń | Rola | Opis |
+|---|---|---|
+| NA_ŻYWO | z_nauczycielem (badany) | od losowych wag; przejęcia jak HG-DAgger; wagi aktualizowane w trakcie epizodu |
+| NA_ŻYWO_PO_EPIZODZIE | bez_mechanizmu | to samo, ale wagi aktualizowane dopiero po epizodzie |
+| OFFLINE | bez_mechanizmu (2) | najpierw N pokazów nauczyciela, potem uczenie offline; N = liczba kroków nauczyciela zużyta przez NA_ŻYWO (równy koszt) |
+| KLASYKA | klasyka | sam nauczyciel (pokazuje sufit) |
+| NA_ŻYWO z nauczycielem psującym (losowe przejęcia) | kontrola_negatywna | przewaga ma zniknąć |
+
+**Zadania:** A — dojście do celu; B — podobne (inny obszar celu albo ruchomy cel); zmiany po nauczeniu: opóźnienie 5 → 8, słabszy silnik, a po zbudowaniu kamery (E6/E7) przestawiona kamera. Ciała: C1 i `So100Torque`.
+
+**Miary:** próby robota do kryterium; przejęcia i kroki nauczyciela do kryterium; to samo dla zadania B (przenoszenie) i po zmianie (powrót). **ODRZUCONE**, jeśli NA_ŻYWO nie potrzebuje ≥ 2× mniej kroków nauczyciela niż OFFLINE do tego samego kryterium.
+
+## R0–R3 — Tor prawdziwego ramienia (KAŻDY etap tylko za wyraźną zgodą użytkownika; dopisane 2026-12-08 21:43 UTC)
+
+Zasady bez zmian: bez zgody na konkretny etap — żadnych komend do portów szeregowych ani USB. Przed R0: od użytkownika model ramienia i serw, kamera, czy jest ramię-lider, czy działa LeRobot. Bezpieczeństwo: limity kątów i prędkości, niski moment, pusty stół, człowiek przy zasilaniu, pierwszy ruch jednym stawem o kilka stopni.
+
+| Etap | Co | Miara |
+|---|---|---|
+| R0 | pomiar opóźnień kamery i serw (bez ruchu albo małe wolne ruchy jednym stawem) | opóźnienie w krokach; dopasowanie parametrów symulacji |
+| R1 | kamera z własnego ciała (E7, klasycznie): 4–6 póz z naklejką na chwytaku; potem przestawiona kamera | błąd trafienia; ruchy do ponownej kalibracji |
+| R2 | pętla na obrazie „cel − chwytak” (E6/TK2) wobec jednego spojrzenia przed ruchem | błąd i czas dojścia |
+| R3 | uczenie zadania z poprawkami człowieka (HIL-SERL z LeRobot albo Live Imitation; ramię-lider do przejęć) | minuty robota, minuty człowieka, przejęcia do kryterium — dla zadania 1, zadania podobnego 2 i po przestawieniu kamery |
+
+
+## E9 — Rozwój bez sędziego: pchanie z przypisaniem z perspektywy czasu, potem ciekawość (dopisane 2026-12-09 06:56 UTC)
+
+**Źródło:** `research_notes/Sędzia w uczeniu robota/uczenie_bez_sedziego.md` i `sedziowie_i_oplacalnosc.md`. Pytanie użytkownika: czy model może się rozwijać bez sędziego (i czy „zamiłowanie do nauki” da się mierzyć).
+
+**Pytanie:** ile pchnięć potrzebuje robot, który NIE ma żadnej etykiety sukcesu, żeby przesuwać klocek do zadanego położenia (≤ 15 mm, ≤ 15°), jeśli każde pchnięcie traktuje jako poprawny przykład przesunięcia, które faktycznie spowodował (przypisanie z perspektywy czasu, jak HER) — i czy wybieranie pchnięć tam, gdzie zespół modeli przewidujących najbardziej się nie zgadza (ciekawość), skraca tę drogę.
+
+**Co już wiadomo:** HER: 0 → prawie 100% w symulacji, na prawdziwym Fetch 2/5 → 5/5 po dodaniu szumu; Act2Goal: 0,30 → 0,90 „w minutach” bez nagrody, ale na dużym modelu wstępnie wytrenowanym; ciekawość z niezgodności: 67% akcji dotykało nowych obiektów wobec 17% losowych, ale daje pokrycie, nie umiejętność; uczenie na własnych sukcesach odtwarza to, co już umie (CoachSI: +4,5 p.p. wobec +11,9 z podpowiedzią z zewnątrz). Nikt nie robił tego na SO-100/101.
+
+| Uczeń | Rola | Opis |
+|---|---|---|
+| PRZYPISANIE | badany | małe modele odwrotny i w przód na liczbach (x, y, kąt klocka z kalibrowanej kamery); każde pchnięcie = przykład jego skutku; żadnej etykiety sukcesu |
+| PRZYPISANIE+CIEKAWOŚĆ | badany (2) | jak wyżej, ale kolejne pchnięcie wybierane tam, gdzie 5 modeli w przód najbardziej się nie zgadza |
+| LOSOWE | bez_mechanizmu | losowe pchnięcia, bez uczenia |
+| HEURYSTYKA | klasyka | „pchnij od tyłu w kierunku celu” + prosty model analityczny |
+| ETYKIETY_POMIESZANE | kontrola_negatywna | skutki pchnięć przypisane losowo innym pchnięciom — przewaga ma zniknąć |
+
+**Kolejność:** najpierw symulacja (SO-ARM100 w MuJoCo + klocek na stole — wymaga dodania klocka do sceny), potem prawdziwe ramię jako etap R za zgodą użytkownika (mata z ArUco, kolorowy klocek, kalibracja z R1).
+
+**Miary:** sukces na 50 losowych celach (≤ 10 pchnięć na cel) po 250 / 500 / 1000 / 2000 pchnięć uczenia; pchnięcia do kryterium. **Przewidywanie [WNIOSEK]:** PRZYPISANIE ≥ 60% i ≥ 15 p.p. ponad HEURYSTYKĘ po 2000 pchnięć (na prawdziwym ramieniu ok. 3,5–8 h — szacunek); CIEKAWOŚĆ dochodzi do tego samego progu w mniej pchnięć. **ODRZUCONE**, jeśli krzywa bez etykiet nie rośnie albo HEURYSTYKA dorównuje.
+
+### E9 — doprecyzowanie po przeglądzie ciekawości (2026-12-09 07:20 UTC)
+
+Źródła: `research_notes/Ciekawość w uczeniu robota/` (algorytmy, prawdziwe roboty, biologia, `interpretacja_zasad_nagradzania.md`), raport `reports/Ciekawość w uczeniu robota.md`. Zastępuje tabelę uczniów E9 powyżej.
+
+**Świat (symulacja):** SO-ARM100 w MuJoCo (sterowanie pozycyjne) + klocek na stole z tarciem; stan klocka (x, y, θ) z symulatora z szumem pomiaru jak z kamery (σ ≈ 1–2 mm, 1°). Pchnięcie względem klocka: kąt podejścia φ, punkt styku s, długość d; wykonanie przez IK. **Łata szumu:** jeden róg stołu z tarciem losowanym przy każdym pchnięciu (tam nie da się nic nauczyć). Klocek poza stołem / poza zasięgiem = reset i pchnięcie zmarnowane.
+
+| Uczeń | Rola | Opis |
+|---|---|---|
+| L | bez_mechanizmu | losowe pchnięcia spośród osiągalnych |
+| D0 | inny | niezgoda 5 modeli w przód, bez odjęcia szumu i bez bramki postępu |
+| D | badany | niezgoda 5 modeli probabilistycznych (rozrzut średnich − przewidziana wariancja), 256–1024 kandydatów, 25% losowych, bramka postępu (rejon wyłączany, gdy błąd przestał spadać), odrzut pchnięć kończących się < 3 cm od krawędzi |
+| LP | badany (2) | wybór rejonu wg postępu uczenia + kompetencji (dwa osobne sygnały, jak u ludzi w Ten 2021); cele (x, y, θ) losowane w wybranym rejonie, 20% równomiernie; odległość od celu użyta do wyboru celów = sędzia geometryczny poziomu 1 — zapisać w prerejestracji |
+| HEUR | klasyka | „pchnij od tyłu w kierunku celu” + prosty model analityczny |
+| POMIESZANE | kontrola_negatywna | skutki pchnięć przypisane losowo innym pchnięciom |
+| L_abs, D_abs | inny | jak L i D, ale pchnięcie może zacząć się gdziekolwiek na stole (pokazuje, ile zysku ciekawości to samo trafianie w klocek) |
+
+Uczenie wszystkich: tylko przypisanie z perspektywy czasu (każde pchnięcie = przykład jego skutku); model odwrotny = przeszukanie modelu w przód.
+
+Poprawki po raporcie `reports/Ciekawość w uczeniu robota.md`: (1) L uczy się tym samym modelem co D i LP — to jest właściwa kontrola ciekawości; „LOSOWE bez uczenia” z pierwszej tabeli E9 zostaje tylko jako dolna granica; (2) w symulacji ocena co 100 pchnięć (rzadkie punkty 250/500/1000/2000 mogą ukryć różnicę rzędu 1,5×); (3) przy POMIESZANYCH niezgoda i tak maleje (modele uczą się średniej), więc kontrolą jest błąd modelu — nie może spaść poniżej błędu przewidywania samej średniej; (4) na prawdziwym ramieniu pełny układ to ok. 467 h [SZACUNEK] — tam tylko L i D (ew. LP), 1000 pchnięć, 3 ziarna, z przerwami chłodzącymi; grzanie serw może działać jak „telewizor z szumem”, więc odjęcie szumu i bramka postępu są tam obowiązkowe.
+
+**Miary:** pchnięcia do kryterium (≥ 60% na 50 celach, ≤ 10 pchnięć na cel, ≤ 15 mm i ≤ 15°) po 250 / 500 / 1000 / 2000; błąd modelu w przód na stałym odłożonym zbiorze (osobno rzadkie skutki: |Δθ| > 30°, |Δ| > 8 cm); pokrycie stołu (komórki 2×2 cm × 8 przedziałów kąta); pchnięcia zmarnowane; **odsetek pchnięć w łacie szumu**; krzywe udziału rejonów w czasie; czas obliczeń na wybór.
+
+**Przewidywania do prerejestracji [WNIOSEK]:** w łacie szumu po 250 pchnięciach: LP ≤ 1/K pchnięć (K = liczba rejonów), D0 wyraźnie więcej niż L, D blisko L; błąd modelu D < LP < L; pokrycie LP > D > L; pchnięcia do kryterium LP ≈ D < L, różnica najwyżej ok. 1,5× (przewaga może być mała, bo pchnięcia zaczynają się przy klocku); L_abs → D_abs duża różnica. **Główna przewidywana interakcja:** przewaga D i LP nad L rośnie z obecnością łaty szumu.
+
+
+## E10 — Trzy rundy samodoskonalenia (RSI w miniaturze) (dopisane 2026-12-09 07:47 UTC)
+
+**Źródło:** `reports/Rekurencyjne samodoskonalenie AI i robotów.md` (sekcja z propozycją dla SO-101) i notatki w `research_notes/Rekurencyjne samodoskonalenie AI i robotów/`. Uruchamiać PO E9 (runda 0 = uczeń po E9).
+
+**Pytanie:** czy pętla „ćwicz → kotwica z czujnika → douczaj → przyjmij tylko, jeśli nie gorzej” daje zysk w rundzie 2 i 3, czy — jak prawie wszędzie w literaturze — staje po 1–2 rundach; ile kosztują błędy sędziego i uczenie tylko na sukcesach.
+
+**Zasady z literatury (wbudowane):** dane się dokłada, nie zastępuje; kotwica = położenie klocka z symulatora (na sprzęcie z ArUco), nie model; bramka jakości na stałym zbiorze walidacyjnym + archiwum wersji z powrotem do najlepszej; w każdej rundzie mierzone pokrycie stanów (zawężanie) i regresja na łatwym rejonie; kod oceny poza zasięgiem uczonego systemu.
+
+| Wariant | Rola | Opis |
+|---|---|---|
+| A | badany | pełna pętla: wszystkie próby (także porażki) z celem przepisanym na osiągnięty skutek |
+| B | inny | tylko własne sukcesy |
+| C | inny | jak B + 28% fałszywych sukcesów wybranych spośród porażek prawie udanych (B − C = koszt błędów sędziego) |
+| D | bez_mechanizmu | te same dane, ale model zamrożony w stanie startowym |
+
+Runda: 300 celów; ocena na 50 nietkniętych celach (na sprzęcie ok. 20). **Kryteria [PROPOZYCJA, kalibrować w pilocie]:** R1 ≥ +10 p.p. i A > D; R2 ≥ +5 p.p., pokrycie ≥ 90% pokrycia z R1, regresja ≤ 5 p.p.; R3 bez spadku (< 2 p.p. = plateau); A − C ≥ 5 p.p.; A − B ≥ 10 p.p. Alarm: własna miara rośnie, a wynik kontrolny spada, albo ruchy stają się jednakowe niezależnie od sceny.

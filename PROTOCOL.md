@@ -161,3 +161,19 @@ Polecenie użytkownika (2026-12-05): wykonać pomiar E2 (szybka pętla przed op�
 - **Środowisko:** `pip install -r requirements.txt` — wszystko spełnione; `bash scripts/fetch_data.sh` — wszystkie sumy OK (enwik8, BabyLM, train.bin, BLiMP, SO-ARM100 79a68d4); `pytest` (szybkie, domyślne `-m 'not slow'`) — przechodzi, kod wyjścia 0.
 - **Tylko symulacja.** Żadnych komend do portów szeregowych ani USB, nawet jeśli ramię jest podłączone; fizyczny robot tylko po wyraźnej zgodzie użytkownika na konkretny eksperyment.
 - Czasy z tej maszyny cytować jako `[VERIFIED: M1 Max]`; nie mieszać z czasami kontenera z v5.
+
+## Aktualizacja v9 (2026-12-08 21:43 UTC, gałąź main-h49min) — ślepa plamka: nauczyciel w pętli i prawdziwe ramię
+
+Użytkownik zapytał, czemu sesja sama nie zaproponowała uczenia z poprawkami człowieka (Live Imitation, Stanford IRIS 2026: zadanie od zera w 17–40 min — [SNIPPET], niesprawdzone u źródła, pracy nie znaleziono na arXiv; HIL-SERL: 1–2,5 h wg pracy Luo i in. 2024, dokumentacja LeRobot mówi tylko „a few hours”; HIL-SERL działa w LeRobot na SO-100/SO-101 — oba były w notatkach z pierwszej rundy). Przyczyny (własna diagnoza):
+1. Zakaz „tylko symulacja” potraktowałem jak granicę pomysłów, a nie tylko działań. Tymczasem nauczyciela da się zasymulować (klasyczny regulator przejmujący sterowanie, liczba przejęć jako koszt).
+2. Szukałem mechanizmu wewnątrz ucznia (model ciała, dwa moduły, ruchy-pytania); dźwignia „tani nauczyciel” wypadła z pola widzenia.
+3. Bramka nowości odsiewała rzeczy istniejące; nie pytałem, czy istniejące już rozwiązuje cel użytkownika.
+4. Miara i rejestr kosztów nie miały miejsca na czas człowieka — czego nie liczymy, tego nie rozważamy.
+5. Przy pytaniu użytkownika o pierwszy test na prawdziwym ramieniu zaproponowałem tylko pomiary i klasykę, bez najkrótszej znanej drogi do nauki zadania.
+
+Zmiany (obowiązują od teraz):
+- **Bramka celu** przed bramką nowości (skill, krok 0): najtańsza znana droga do celu, także z człowiekiem, prawdziwym ramieniem albo klasyką, wchodzi do planu jako uczeń do pobicia albo zalecenie. Co rundę literatury: jedno zdanie „co dziś najszybciej dowozi cel użytkownika”.
+- **Rejestr kosztów** zawiera minuty nauczyciela, liczbę przejęć sterowania i pokazów, minuty robota.
+- **Nowa rola** w planach: `z_nauczycielem` (`src/analysis/plan_check.py`).
+- **E8** (symulacja): uczenie na żywo z poprawkami nauczyciela — pierwsze zadanie, drugie podobne, powrót po zmianie (`eksperymenty.md`).
+- **Tor prawdziwego ramienia R0–R3** (`eksperymenty.md`): R0 opóźnienia, R1 kamera z ciała, R2 pętla na obrazie, R3 uczenie z poprawkami człowieka (HIL-SERL z LeRobot albo Live Imitation). KAŻDY etap tylko za wyraźną zgodą użytkownika na ten konkretny etap; zasady bezpieczeństwa bez zmian.

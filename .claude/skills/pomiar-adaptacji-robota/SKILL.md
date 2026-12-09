@@ -24,7 +24,7 @@ Pliki pomocnicze (czytaj, gdy są potrzebne):
 - **Próba** = epizod w świecie „rzeczywistym” eksperymentu (symulator ze zmianą). Kroki w wewnętrznym modelu ucznia to obliczenia, nie próby — licz je osobno.
 - **Kryterium** z prerejestracji, utrzymane przez `sustain` kolejnych prób: `trials_to_criterion(curve, threshold, higher_is_better, sustain)`.
 - **Budżet** po zmianie; brak kryterium w budżecie = wynik cenzurowany (`None`), nigdy liczba „na oko”.
-- **Koszt z góry** osobno (próby, kroki symulacji, godziny GPU): `cost_ledger()`; zwrot kosztu na wielu zadaniach: `break_even_tasks()`.
+- **Koszt z góry** osobno (próby, kroki symulacji, godziny GPU, a przy nauczycielu także minuty nauczyciela, liczba przejęć sterowania i pokazów): `cost_ledger()`; zwrot kosztu na wielu zadaniach: `break_even_tasks()`.
 - **Odległość zadań** definiuj z parametrów zadania albo reprezentacji ucznia, nigdy przez liczbę prób.
 - **Statystyka**: pilot 1–2 ziarna; główne porównanie ≥ 12 ziaren (≥ 24 przy efektach rzędu kilku procent), pary po ziarnie i zmianie; `paired_permutation_test()` albo `sign_flip_p()` (dokładny do 16 par, powyżej z poprawką +1 — nigdy nie raportuj p mniejszego niż 1/2^n dla n par) i `bootstrap_ci_median()`.
 
@@ -34,6 +34,7 @@ Pliki pomocnicze (czytaj, gdy są potrzebne):
 - **bez_mechanizmu** — ten sam uczeń bez mechanizmu, ten sam budżet prób (i wariant z tym samym łącznym kosztem, jeśli mechanizm płaci z góry);
 - **klasyka** — najlepsza tania metoda klasyczna, dostrojona: identyfikacja parametrów najmniejszymi kwadratami + kompensacja (`src/learning/sysid.py`, `src/learning/sysid6.py`), poprawka między powtórzeniami, przy serwach pozycyjnych także „wyślij cel” (u = 0);
 - **kontrola_negatywna** — świat bez zjawiska albo pomieszane wejścia: przewaga musi zniknąć;
+- **z_nauczycielem** — gdy cel da się osiągnąć z poprawkami nauczyciela (człowiek z ramieniem-liderem albo w symulacji klasyczny regulator przejmujący sterowanie, jak HG-DAgger / HIL-SERL / Live Imitation): uczeń, który uczy się na przejęciach, liczonych jako koszt;
 - przy tezie o parze modeli: **jeden_model_tej_samej_wielkosci**, **przeciety_kanal**, **atrapy**; przy tezie „struktura pomaga”: **obca_struktura**;
 - **co najmniej dwa różne rodzaje ciał lub zadań** (np. `src/sim/arm.py` — ramię 2-członowe z momentem; `src/sim/so100.py` — SO-ARM100 z serwami pozycyjnymi).
 
@@ -42,6 +43,7 @@ Każdego ucznia stroisz osobno w zamkniętej siatce z optimum wewnątrz (wzór: 
 ## Przebieg — skopiuj listę i odhaczaj
 
 ```
+- [ ] 0. Bramka celu: jaka jest najtańsza ZNANA droga do celu użytkownika (nauczyć zadania w kilku próbach, przenieść na podobne, wrócić po zmianie) — także z człowiekiem w pętli, na prawdziwym ramieniu albo klasyką? Wpisz ją do planu jako ucznia do pobicia albo jako zalecenie praktyczne. Nowość nie jest filtrem dla zaleceń.
 - [ ] 1. Bramka nowości: karta tezy w reports/ + co_juz_istnieje_*.md; najbliższe prace i różnica
 - [ ] 2. .venv/bin/python -m pytest -q  → wszystko przechodzi
 - [ ] 3. Plan w plans/<id>.json (wzór: plans/PRZYKLAD.json)
@@ -56,6 +58,8 @@ Każdego ucznia stroisz osobno w zamkniętej siatce z optimum wewnątrz (wzór: 
 ```
 
 ## Pułapki z historii projektu
+
+- Zasady bezpieczeństwa („tylko symulacja”) ograniczają DZIAŁANIA, nie pomysły. Przez to przez kilka rund pominięto uczenie z poprawkami człowieka (HIL-SERL, Live Imitation), choć było w notatkach — zob. PROTOCOL.md v9.
 
 - W `src/sim/arm.py` całe sterowanie, łącznie z członem PD, jest przykładane po `delay` krokach; w prawdziwym serwie pętla pozycyjna działa przed opóźnieniem. Sprawdź, po której stronie opóźnienia leży regulator, zanim zinterpretujesz wynik.
 - Biegi 83–86 używały `--kp 4.0 --kd 0.2`, nie domyślnych wzmocnień skryptu. Parametry biegu czytaj ze skryptu uruchomieniowego.
