@@ -29,7 +29,7 @@ biegi() {  # tag, zrodlo, ziarna, uczniowie, dodatkowe argumenty
 case $etap in
   stroj)
     S=${SEEDS:-"90 91"}; przygotuj stroj "$S" "1 5"
-    { for K in ${KS:-0.25 0.5 0.75 1.0}; do for fo in stala prop; do biegi "stroj-K${K}${fo}" stroj "$S" "A_KOREKTA BK_ZAMR" "--K $K --forma $fo"; done; done
+    { for K in ${KS:-0.25 0.5 0.75 1.0}; do for fo in ${FORMS:-stala prop}; do biegi "stroj-K${K}${fo}" stroj "$S" "A_KOREKTA BK_ZAMR" "--K $K --forma $fo"; done; done
       for f in ${FS:-brak 0.25 0.5 0.75 1.0}; do biegi "stroj-f${f}" stroj "$S" "B_JEDEN C_PIEC" "--f $f"; done; } | run ;;
   pilot) S=${SEEDS:-"100 101"}; przygotuj pilot "$S" "1 5"; biegi pilot pilot "$S" "$UCZ" "" | run ;;
   main)  S=${SEEDS:-"0 1 2 3 4 5 6 7 8 9 10 11"}; przygotuj main "$S" "1 5"; biegi main main "$S" "$UCZ" "" | run ;;

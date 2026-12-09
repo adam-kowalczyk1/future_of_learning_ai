@@ -18,7 +18,7 @@ D = Path("logs/R4")
 BODIES, ZMIANY = ("KW", "PR"), (0.5, 2.0)
 UCZNIOWIE = ("A_KOREKTA", "A0_HEUR", "BK_ZAMR", "B_JEDEN", "C_PIEC", "C_LOS", "C_SZUM", "POMIESZANE")
 ZIARNA = dict(stroj=(90, 91), pilot=(100, 101), main=tuple(range(12)))
-KS, FORMY, FS = (0.25, 0.5, 0.75, 1.0), ("stala", "prop"), ("brak", "0.25", "0.5", "0.75", "1.0")
+KS, FORMY, FS = (0.0, 0.125, 0.25, 0.5, 0.75, 1.0), ("stala", "prop"), ("brak", "0.25", "0.5", "0.75", "1.0")  # 0,0 i 0,125 dołożone po pierwszej siatce (optimum na dolnym brzegu); K = 0 to koniec zakresu (brak korekty), nie brzeg
 PROGI = dict(C_PROSTA=0.05, C_B=0.03, PROSTA_DOROWNUJE=0.02, P=0.01, ODZYSKANIE=0.9, SUSTAIN=2)
 DUZY, NISKA, DUZY_MM, START = 0.90, 0.50, 10.0, 25
 
@@ -100,7 +100,7 @@ def wybor():
         f = lambda x: None if x == "brak" else float(x)
         out[b] = dict(K=float(K), forma=forma, K_BK=float(K_BK), forma_BK=forma_BK, f_B=f(fb), f_C=f(fc), pole_A={k: v[0] for k, v in A.items()}, pole_BK={k: v[0] for k, v in BK.items()}, pole_B={k: v[0] for k, v in B.items()}, pole_C={k: v[0] for k, v in C.items()},
                       n_biegow=dict(A=[v[1] for v in A.values()], BK=[v[1] for v in BK.values()], B=[v[1] for v in B.values()], C=[v[1] for v in C.values()]),
-                      K_na_brzegu=float(K) in (KS[0], KS[-1]), K_BK_na_brzegu=float(K_BK) in (KS[0], KS[-1]), f_B_na_brzegu=fb in (FS[0], FS[-1]), f_C_na_brzegu=fc in (FS[0], FS[-1]))
+                      K_na_brzegu=float(K) == KS[-1], K_BK_na_brzegu=float(K_BK) == KS[-1], f_B_na_brzegu=fb in (FS[0], FS[-1]), f_C_na_brzegu=fc in (FS[0], FS[-1]))
         print(b, "A:", a, {k: round(v[0], 3) for k, v in A.items() if v[0] is not None}, "| BK:", bk, {k: round(v[0], 3) for k, v in BK.items() if v[0] is not None}, "| B f:", fb, {k: round(v[0], 3) for k, v in B.items() if v[0] is not None},
               "| C f:", fc, {k: round(v[0], 3) for k, v in C.items() if v[0] is not None})
     (D / "wybor.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
