@@ -1,6 +1,6 @@
 # Sędziowie w uczeniu robota: kto ocenia sukces, jak trafnie i ile to daje (stan: grudzień 2026)
 
-Status: W TOKU (9.12.2026). Notatka pisana przyrostowo.
+Status: ZAKOŃCZONE (9.12.2026). Źródła: pełne teksty arXiv (HTML) i abstrakty z export.arxiv.org; x.com i news.ycombinator.com zablokowane — nie używane.
 
 Etykiety: [PEŁNY] = przeczytany pełny tekst / tabela; [ABS] = tylko abstrakt; [SNIPPET] = fragment z wyszukiwarki lub strony; [WNIOSEK] = moje rozumowanie; [SZACUNEK] = rachunek przybliżony. „NIE ZNALAZŁEM” = szukałem i nie znalazłem.
 
@@ -22,7 +22,15 @@ Słowniczek (raz): **sędzia** = model, który mówi, czy próba robota się uda
   - Pomoc (Tab. 3, ALOHA, prawdziwe, 10 prób/zadanie): AWR z wartościami GVL vs sama Diffusion Policy: bowl-in-rack 7 vs 6, banana-handover 7 vs 5, close-laptop 9 vs 6,5, pen-handover 1,5 vs 0, fold-dress 7 vs 7, ale **open-drawer 4 vs 6 i remove-gears 4,67 vs 7** — tam, gdzie VOC był niski (0,09 i 0,19), sędzia **szkodził**. Wniosek autorów: pomaga tylko przy wysokim VOC.
 - **SOAR** (Zhou i in., Berkeley, [2407.20635](https://arxiv.org/html/2407.20635)) [PEŁNY]. VLM (GPT-4V) proponuje zadania i ocenia sukces autonomicznie zebranych epizodów (30,5 tys. trajektorii, 5 scen). Trafność sędziego: **78,87%, precyzja 0,63, czułość 1,0** — nie przegapia sukcesów, ale ok. 1/3 „sukcesów” jest fałszywa. Mimo to polityka poprawia się **2×** (Tab. 1: średnio 0,33 → 0,65 przy treningu na wszystkich danych autonomicznych; LCBC 0,0 → 0,28). Kluczowe: uczenie celem-obrazem z „hindsight” (cel = to, co faktycznie osiągnięto) jest odporne na błędne etykiety sędziego.
 
-(1.2 nagrody z VLM — niżej)
+### 1.2 Nagroda z gotowych modeli obrazu i języka (2022–2024)
+- **VIP** ([2210.00030](https://arxiv.org/abs/2210.00030)) [ABS]: reprezentacja z filmów ludzi (Ego4D); nagroda = odległość od obrazu-celu w przestrzeni cech. Bez douczania daje gęstą nagrodę; umożliwia offline RL na prawdziwym robocie **z zaledwie 20 trajektorii**.
+- **R3M** ([2203.12601](https://arxiv.org/abs/2203.12601)) [ABS]: przede wszystkim reprezentacja (nie sędzia): +20% sukcesu vs trening od zera, +10% vs CLIP/MoCo (12 zadań sym.), Franka z 20 demonstracji. Jako nagrodę używają go inni (np. porównania w VIP/LIV) — własnych liczb „R3M jako nagroda” nie czytałem.
+- **LIV** ([2306.00958](https://arxiv.org/abs/2306.00958)) [ABS]: wspólna reprezentacja obraz–język z ukrytą funkcją wartości; gęsta nagroda dla celu podanego słowem lub obrazem; „przewyższa” wcześniejsze metody — liczb w abstrakcie brak.
+- **RoboCLIP** ([2310.07899](https://arxiv.org/abs/2310.07899)) [ABS]: nagroda = podobieństwo całego filmu próby do **jednej** demonstracji (film lub opis) w modelu wideo-język; RL z tą nagrodą daje **2–3× lepszy wynik zero-shot** niż konkurencyjne metody imitacji (symulacja).
+- **VLM-RMs** ([2310.12921](https://arxiv.org/abs/2310.12921)) [ABS]: CLIP jako nagroda zero-shot (humanoid MuJoCo: klęk, szpagat, lotos) z jednego zdania; większy model = lepsza nagroda; porażki przy słabym rozumieniu przestrzeni.
+- **FuRL** ([2406.00645](https://arxiv.org/abs/2406.00645)) [ABS]: nazywa problem **„niedopasowania nagrody z VLM”** (nagroda prowadzi do lokalnych minimów); naprawa lekkim douczeniem + „relay RL” (Meta-World, sym.).
+- [WNIOSEK] Ta generacja daje nagrody gęste, ale słabo odróżnia „prawie” od „zrobione”; w 2026 r. Robometer mierzy GVL/VLAC przy VOC 0,16 na danych z porażkami. Do decyzji „udało się / nie” na SO-101 nie nadaje się bez kalibracji.
+
 
 ### 1.3 Modele nagrody i sędziowie 2025–2026
 - **OpenGVL** ([2509.17321](https://arxiv.org/abs/2509.17321)) [ABS]: benchmark następcy GVL; otwarte modele osiągają tylko **ok. 70%** wyniku zamkniętych w przewidywaniu postępu; zastosowanie: automatyczne odsiewanie złych nagrań w dużych zbiorach.
@@ -50,6 +58,18 @@ Słowniczek (raz): **sędzia** = model, który mówi, czy próba robota się uda
 - **RoboMonkey** ([2506.17811](https://arxiv.org/html/2506.17811)) [PEŁNY częściowo]. Próbkuje kilka akcji z VLA (model wizja–język–akcja), szumi je, głosuje, a **weryfikator VLM 7B** (uczony na >10^6 syntetycznych porównań akcji) wybiera najlepszą. Zysk: **+25 pkt proc. na zadaniach spoza rozkładu (prawdziwe), +9 pkt na SIMPLER**; LIBERO-Long po douczeniu obu: 49,8% → 56,5% (Tab. 1, +7 pkt vs samo douczenie VLA). Skala danych weryfikatora: SIMPLER 37,5% → 46,3%. Koszt: **16 kandydatów ≈ 650 ms (1,5 Hz)** na krok, na GPU klasy serwerowej.
 
 
+### 2.3 Sędzia jako filtr danych (bez RL)
+- **SARM**: 8% → 83% (koszulka płaska), 0% → 67% (zmięta) — odsiewanie/ważenie demonstracji nagrodą.
+- **GVL**: filtr działa, gdy wartości są dobre; przy złych szkodzi (wyżej).
+- **SuccessVQA**: BC na epizodach uznanych za sukces 55–75%, ale **bez wyniku bez filtra**.
+- **OpenGVL**, **Robometer**, **ArmnetBench** ([2607.24481](https://arxiv.org/abs/2607.24481), [ABS]: farma SO-101, 3 118 epizodów z etykietą sukces/nieoptymalny/porażka, ocenianych przez ludzi, w formatach LeRobot v3.0 i RoboMeter) — dane do sprawdzenia i douczenia sędziego **na tym samym typie ramienia**.
+
+### 2.4 Pojedyncze, słabe dowody
+- **AgentRoboCritic, dod. H.1** [PEŁNY]: krytyka akcji z nieudanej próby podana agentowi GPT-6 Astra → następna próba udana, próba kontrolna bez krytyki nieudana. To **jeden przypadek (n = 1)**, nie pomiar.
+- **AgentRoboCritic, dod. H.2**: wymóg podawania „lokalnej intencji” przy każdej akcji nie zmienia sukcesu (42/76 = 55,3% z i bez) — czyli intencja, której potrzebuje sędzia, jest prawie darmowa.
+- **Destylacja sędziego-LLM do małego klasyfikatora robota, z pomiarem „uczeń vs nauczyciel vs człowiek”** — **NIE ZNALAZŁEM** (wyszukiwanie arXiv „distill + success detector / reward model + robot” dało tylko pracę o modelach świata). Najbliższe: RoboJev (duży sędzia douczony na 52 598 etykietach epizodów, źródło etykiet — abstrakt nie mówi wprost) i RoboMonitor (52 epizody z etykietami ludzi).
+- **Pomiar trafności sygnału chwytu z serw Feetech SO-101 (pozycja/prąd szczęki)** — **NIE ZNALAZŁEM** (jak w raporcie o szybkim modelu).
+
 ## 3. Koszt i sposoby porażki
 
 ### 3.1 Fałszywe „gotowe” i hakowanie nagrody — zmierzone
@@ -60,8 +80,41 @@ Słowniczek (raz): **sędzia** = model, który mówi, czy próba robota się uda
 - **VLM-RMs** ([2310.12921](https://arxiv.org/abs/2310.12921)) [ABS]: porażki CLIP-a jako nagrody wynikają z jego ograniczeń (słabe rozumienie przestrzeni, nierealistyczny obraz); „odporne, jeśli VLM jest dość duży”.
 
 
-## 4. Tabela zbiorcza
-(w toku)
+### 3.2 Koszt sędziów (liczby)
+| Sędzia | Czas na ocenę | Koszt | Dane do zbudowania |
+|---|---|---|---|
+| Kod/fizyka (szczęka, maska, pozycja) | ms | ~0 | 0 etykiet; godziny kodu [WNIOSEK] |
+| Klasyfikator HIL-SERL | ms (mała sieć) | ~0 w użyciu | 200 poz. + 1000 neg. klatek, ok. 5 min teleoperacji; >95% |
+| RoboMonitor | (nie podano) | — | 52 oznaczone epizody + 25 h nagrań bez etykiet |
+| RoboJev-27B | 0,26 s/epizod na H100 | ok. 0,19 USD / 1000 ocen (wynajem 2,69 USD/h) | gotowy; SO-101 95,2% |
+| Weryfikator RoboMonkey 7B | 16 kandydatów ≈ 650 ms | GPU serwerowe | >10^6 syntetycznych par |
+| LLM-krytyk (AgentRoboCritic) | czasu oceny krytyka nie podano; Tab. 12 mierzy opóźnienie decyzji GPT-6 Astra jako **polityki**: mediana 31,9–38,4 s (π0.5: 0,11–0,14 s) | cały test: Opus 5.5 12,76 USD, Fable 5.2 26,52 USD | 0; trafność 72,5–78,25% |
+| LLM-sędzia w pętli użytkownika | 4–8 s (mediana opóźnienia z testu) | ok. 0,03–0,05 USD Opus 5.5, ok. 0,06–0,09 USD Fable 5.2 za krótkie wywołanie z 2 obrazami [SZACUNEK z cennika 4/20 i 8/40 USD za mln tokenów, ~1,8 tys. wejścia, 1–2 tys. wyjścia] | 0 |
+| Mały klasyfikator na DINOv3-S | ok. 25–35 ms na Macu [SZACUNEK: model podobnej wielkości jak Depth Anything V2 Small, 24,6–32,8 ms] | ~0 w użyciu | etykiety: od człowieka lub z LLM |
 
-## 5. Ocena dla SO-101
-(w toku)
+## 4. Tabela zbiorcza: rodzaj sędziego → dokładność → o ile pomaga → koszt
+
+| Rodzaj sędziego | Dokładność (źródło) | O ile pomaga (liczba, źródło) | Koszt |
+|---|---|---|---|
+| Reguła z kodu / czujników (sprawdzacz symulatora; u użytkownika szczęka + maska) | w symulacji z definicji pełna; **na SO-101 nie zmierzono** (NIE ZNALAZŁEM) | trening na sygnale symulatora podnosi sukces bez wzrostu „złego obiektu” (CriticHack); bez zewnętrznego sprawdzacza agent LLM sam fałszywie woła `done` w 16% epizodów (LIBERO-10, 287/1800) | ~0; godziny kodu |
+| Mały klasyfikator z etykiet człowieka (HIL-SERL) | >95% (jedno zadanie) | cały system: 2× sukces i 1,8× szybciej niż imitacja, 1–2,5 h treningu (2410.21845) | ok. 5 min: 200 poz. + 1000 neg. klatek |
+| Douczony VLM-sędzia sukcesu (SuccessVQA, RoboJev-27B) | SuccessVQA: 82–96% w dziedzinie, 59,3% na nowych zadaniach; RoboJev: **95,2% na SO-101**, AUROC 0,89 w nowych laboratoriach | filtr BC 55–75%, ale bez wyniku bez filtra (2303.07280) | RoboJev ok. 0,19 USD/1000 ocen na H100 |
+| Frontier LLM/VLM jako krytyk zero-shot (AgentRoboCritic, SOAR, GVL) | 72,5% (Opus 5.5), 78,25% (Fable 5.2), 79,25% (GPT-6 Astra); fałszywy sukces na porażkach 29% / 28% / 7%; SOAR: 78,9%, precyzja 0,63 | SOAR: polityka 2× (0,33 → 0,65) mimo błędów sędziego; GVL+AWR: pomaga przy VOC ≥ ~0,4, szkodzi przy 0,1–0,2 | 0,03–0,09 USD i 4–8 s / ocena [SZACUNEK] |
+| Ogólny model postępu / nagrody (RoboReward, Robometer, VLAC, SARM) | VOC 0,82 (RoboReward-8B) – 0,92 (Robometer); GVL/VLAC 0,16 na tych samych danych | RL: 5 → 50% i 10 → 80% (RoboReward; człowiek: 75%, 90%); **SO-101 offline RL 2,4×** (Robometer); 30 → 90% w 200 epizodach (VLAC); filtr demo 8 → 83% (SARM) | model 4–8B na GPU; **hakowanie: zły obiekt +10,9 pkt, stosy 20 → 69%** (CriticHack) |
+| „Ile kroków do celu” z własnej polityki (Self-Improving EFM) | — | 45 → 75% przy +10% czasu robota; 8× więcej demonstracji tylko 45 → 60% | duży model bazowy + flota robotów |
+| Funkcja wartości do wyboru akcji (V-GPS) | — | Octo 0,24 → 0,44 na prawdziwym robocie; w SIMPLER +0,01…+0,16 | dodatkowa inferencja na krok |
+| Weryfikator best-of-N (RoboMonkey) | — | +25 pkt (OOD, prawdziwe), +9 pkt (SIMPLER), +7 pkt (LIBERO-Long) | 650 ms na 16 kandydatów; przy złym weryfikatorze większe N może szkodzić (2611.33398) |
+| Reprezentacja jako nagroda (VIP, LIV, RoboCLIP, VLM-RM) | słaba kalibracja „prawie vs zrobione” [WNIOSEK] | RoboCLIP 2–3× vs imitacja (sym.); VIP: offline RL z 20 trajektorii | tani; mały model |
+
+
+## 5. Ocena dla tego użytkownika: kiedy sędzia się opłaca [WNIOSEK + SZACUNEK]
+
+Punkt wyjścia: jedno SO-101, planista LLM 16–19 s na krok i 0,10–0,15 USD na wywołanie z długą historią, chwyt tkaniny udany w 3 z 8 prób (z poprzednich notatek).
+
+1. **Sędzia z kodu i czujników opłaca się od pierwszego dnia.** Kosztuje tylko kod. Najlepiej zbadane ryzyko pętli z LLM to fałszywe „gotowe”: w LIBERO-10 agent sam kończył 16% epizodów, myśląc, że skończył, a model językowy jako krytyk przepuszcza ok. 29% porażek. Reguła „LLM nie kończy kroku sam; kod sprawdza warunek końca” usuwa ten błąd tam, gdzie warunek da się policzyć. Przykładowy rachunek dla chwytu tkaniny (p = 3/8, do 3 prób): bez sprawdzania sukces 37,5%; z sędzią LLM, który wykrywa 71% porażek, ok. 61%; z idealnym sprawdzaniem ok. 76% [SZACUNEK; zakłada niezależne próby i brak uszkodzeń sceny]. Ponawianie na podstawie werdyktu to najtańszy zysk, jaki daje jakikolwiek sędzia.
+2. **LLM jako sędzia** opłaca się tylko w punktach, których kod nie rozstrzyga (np. „czy złożone równo”), zawsze z podaną intencją akcji. Kosztuje ok. 0,03–0,09 USD i 4–8 s na ocenę. Przy kroku robota trwającym 16–19 s dodaje to 20–50% czasu, jeśli sprawdzać każdy krok. Sprawdzać więc tylko koniec umiejętności. **Nie wolno go używać jako jedynej nagrody do uczenia.** Przy 28–29% fałszywych sukcesów i wynikach CriticHack polityka nauczy się porażek, które „wyglądają jak postęp”.
+3. **Mały klasyfikator** (destylowany) opłaca się, gdy ten sam rodzaj oceny powtarza się co najmniej kilkaset razy albo gdy ocena jest potrzebna częściej niż raz na kilka sekund (monitor w trakcie ruchu). Próg opłacalności: 1000 ocen LLM to ok. 30–90 USD i 1–2 h czekania; klasyfikator działa potem w ok. 30 ms za darmo [SZACUNEK]. Etykiety lepiej wziąć od człowieka: HIL-SERL ma >95% z ok. 1200 klatek zebranych w 5 minut. Etykiety z LLM (28–29% fałszywych sukcesów) nadają się najwyżej jako propozycje do szybkiej akceptacji przez człowieka. Pomiaru „uczeń z etykiet LLM vs nauczyciel” dla robota NIE ZNALAZŁEM, więc zysk z destylacji jest niezmierzony. Tanią alternatywę warto sprawdzić najpierw: **RoboJev-27B ma 95,2% na SO-101**, ale potrzebuje GPU; czasu na Macu nie zmierzono. Wystarczy ocenić go na ok. 100 własnych epizodach.
+4. **Uczenie z własnych prób chwytu (b) bez sędziego jest niemożliwe**, bo nikt nie oznaczy ręcznie tysiąca prób. Sędzią powinny tu być czujniki: domknięcie szczęki i obraz z kamery na nadgarstku po podniesieniu, a nie LLM. Literatura daje skalę: VLAC 200 epizodów (30 → 90%), HIL-SERL 1–2,5 h na zadanie plus 20–30 demonstracji, a na SO-101 tylko offline RL z Robometerem (2,4×). Przy 18–48 s na próbę 200 epizodów to ok. 1–2,7 h ramienia plus resety [SZACUNEK]. Opłaca się dla jednego wąskiego zadania powtarzanego setki razy, nie dla jednorazowych poleceń planisty.
+5. **Testy bezpieczeństwa przed użyciem sędziego do uczenia:** (a) 100 epizodów oznaczonych przez człowieka; liczyć odsetek fałszywych sukcesów, nie samą trafność; (b) test CriticHack: ocenić sędzią porażki polityki startowej i sprawdzić, czy jakaś klasa porażek (zły obiekt, zła szuflada) nie dostaje ocen wyższych niż inne porażki; (c) przy wyborze najlepszej z N propozycji trzymać małe N i wybierać „miękko”.
+
+**Podsumowanie opłacalności:** sędzia z kodu opłaca się od razu, a jego koszt to tylko kod. Sędzia LLM na końcu umiejętności opłaca się, gdy planista mylnie kończy co najmniej ok. 10% kroków. Mały klasyfikator zaczyna się opłacać od ok. 500–1000 ocen tego samego typu. Model nagrody do RL opłaca się tylko dla jednego zadania powtarzanego setki razy, po 1–3 h pracy robota i z kontrolą hakowania. Pozostałe rozwiązania (weryfikatory best-of-N, wybór akcji według funkcji wartości) zakładają politykę VLA na GPU, która proponuje wiele akcji, więc dziś nie pasują do pętli z wolnym planistą LLM.

@@ -78,3 +78,59 @@ Stan wiedzy: grudzień 2026. Notatka badawcza (tylko literatura, nic nie urucham
 
 **Granice.** (1) *Problem „telewizora z szumem”*: ciekawość z błędu przewidywania przyciąga do rzeczy nieprzewidywalnych z natury (szum, migotanie światła); niezgoda zespołu modeli maleje tam, gdzie szum jest nieusuwalny, i dlatego lepiej działała na prawdziwym robocie (67% vs 1%) [PEŁNY]. (2) Ciekawość daje **dane i pokrycie**, nie umiejętność zadania: w ALAN zadania wykonywano dopiero po podaniu obrazu-celu i wyszukaniu najbliższej trajektorii [PEŁNY częściowo]. (3) Miara „czy była interakcja” w Disagreement i ALAN to różnica obrazów — prosty, geometryczny sygnał, ale już **trywialny sędzia** (sekcja 4) [WNIOSEK].
 
+## 4. Sygnały z fizyki i geometrii: gdzie kończy się „brak sędziego”, a zaczyna „sędzia trywialny”
+
+**Rejestr sygnałów użytych w literaturze.**
+
+| Sygnał | Gdzie użyty | Liczby | Etykieta |
+|---|---|---|---|
+| czujnik siły w chwytaku po uniesieniu o 20 cm | Pinto & Gupta 2016 ([1509.06825](https://arxiv.org/abs/1509.06825)) | **50 567 prób, 700 h** robota; trafienie chwytu przy losowych próbach **8,05%**, w etapach z wyuczonym modelem **38,41%**; trafność modelu na zbiorze testowym **79,5%** (heurystyki 53,4–62,11%, kNN 69,4%, najlepszy klasyczny 73,3%); heurystyka „nie chwytaj zbyt cienkich obiektów, bo chwytak się nie domyka” | [PEŁNY] |
+| chwytak nie zamknięty do końca + „drop test” + odejmowanie obrazów przed/po upuszczeniu | Levine i in. 2016 ([1603.02199](https://arxiv.org/abs/1603.02199)) | **>800 000 prób w 2 miesiące, 6–14 ramion**; sam test chwytaka „often missed thin objects”, więc dołożono dwa testy | [PEŁNY] |
+| różnica obrazów RGBD „czy coś się ruszyło” | Disagreement 2019; ALAN 2023 („environment change”, z pominięciem ramienia) | 67% vs 17% interakcji (Disagreement) | [PEŁNY] |
+| odległość wskazanych pikseli od miejsca docelowego | Visual Foresight 2018 | 20–66% (daleko), 83% (blisko) | [PEŁNY] |
+| odległość w przestrzeni VAE / cech DINO od obrazu-celu | RIG 2018, Skew-Fit 2019, DINO-WM 2024 | sięganie ~1 h, drzwi 5,5 h, PushT 0,90 (symulacja) | [PEŁNY] |
+| przewidywana „liczba kroków do celu” z własnej głowy modelu (uczonej na demonstracjach) jako nagroda i detektor sukcesu | Self-Improving Embodied FMs, Ghasemipour i in. 2025 ([2509.15155](https://arxiv.org/html/2509.15155)) | **+10% czasu robota → sukces 45% → 75%**; **~8 h, 2 stanowiska → ~63% → ~85%**; jeden operator nadzoruje całą flotę | [PEŁNY częściowo] |
+
+**Gdzie stawiam granicę** [WNIOSEK]. Proponuję skalę od 0 do 5:
+
+- **0 — brak sędziego.** Sygnał mówi tylko, *co się stało*: błąd przewidywania następnej klatki/stanu, relabeling na osiągnięty stan zapisany surowo (obraz, odczyt stawów, położenie z kalibracji). Nikt nie wybiera, które wyniki są „dobre”.
+- **1 — miara odległości bez etykiet.** Porównanie stanu z celem przez stałą geometrię (mm z homografii maty) albo przez cechy uczone bez etykiet (VAE, DINO). To jeszcze nie ocena jakości, tylko „jak daleko” — ale już wybór metryki decyduje, co się liczy jako blisko.
+- **2 — sędzia trywialny (reguła fizyczna napisana przez człowieka).** „Szczęka nie domknęła się do końca i prąd > próg”, „maska obiektu przesunęła się razem z chwytakiem”. Reguła niesie intencję projektanta (chwyt = dobry). Da się ją oszukać: Levine musiał dołożyć dwa testy, bo cienkie obiekty jej umykały.
+- **3 — sędzia wyprowadzony z własnych demonstracji** (steps-to-go w Self-Improving EFMs, model postępu w PlayWorld).
+- **4 — zewnętrzny model-krytyk** (VLM: LfH, opisy DIAL/NILS).
+- **5 — człowiek dający punkty.**
+
+Kryterium praktyczne: **czy polityka może podnieść mierzony wynik, nie robiąc zadania?** Na poziomie 0 nie ma czego „oszukiwać”, bo nie ma wyniku. Od poziomu 2 w górę — tak (chwyt powietrza przy złym progu prądu, VLM uznający porażkę za sukces). Dla SO-101 poziomy 0–2 są tanie i liczone kodem; raport projektu już zaleca etykiety „z chwytaka, nie z modelu językowego” — to poziom 2.
+
+## 5. Naśladowanie bez sędziego: BC i DAgger (nauczyciel działa, nie ocenia)
+
+| Fakt | Liczby | Etykieta |
+|---|---|---|
+| **Błąd narastający w BC** (behaviour cloning — uczenie nadzorowane „obraz → akcja” na demonstracjach). Ross, Gordon & Bagnell 2011 ([1011.0686](https://arxiv.org/abs/1011.0686)) | polityka myląca się z prawdopodobieństwem ε na stanach eksperta może popełnić do **T²ε** błędów w T krokach, bo sama zbacza w stany, których ekspert nie pokazał („covariate shift”); DAgger (ekspert podpisuje akcje w stanach odwiedzonych przez *ucznia*) daje gwarancję w przybliżeniu liniową w T | [PEŁNY] |
+| **Nasycenie danych** — Data Scaling Laws, Lin i in. 2024/ICLR 2025 ([2410.18647](https://arxiv.org/html/2410.18647)) | >40 000 demonstracji, >15 000 prób na prawdziwym robocie; przy 8 / 16 / 32 parach środowisko–obiekt wynik przestaje rosnąć przy **400 / 800 / 1600** demonstracjach; zalecenie: **~50 demonstracji na parę**; 32 pary × 50 → **~90%** w nowych środowiskach z nowymi obiektami; „diversity … far more important than the absolute number of demonstrations” | [PEŁNY częściowo] |
+| Dane „powrót i korekta” (RaC) | **5 h → 78,3%** wobec **~89 h → 75%** zwykłych danych | [NOTATKA, `imitacja_male_polityki_tanie_ramiona.md`] |
+| HG-DAgger (Kelly i in. 2018, [1810.02890](https://arxiv.org/abs/1810.02890)) | człowiek przejmuje sterowanie, zamiast podpisywać akcje „w ciemno” (klasyczny DAgger psuje etykiety przez odczuwalne opóźnienie napędu); lepszy od DAgger i BC w jeździe autonomicznej | [ABS] |
+| Zabawa vs demonstracje (Lynch 2019, sekcja 1) | BC na demonstracjach mniej odporny na przesunięcia niż polityka z zabawy | [PEŁNY] |
+| SO-101 | brak badań DAgger/RaC na SO-100/SO-101/Koch | [NOTATKA: NIE ZNALAZŁEM] |
+
+**Dlaczego czyste BC staje** [PEŁNY + WNIOSEK]: (1) błąd narasta kwadratowo z długością zadania; (2) więcej demonstracji *tego samego rodzaju* przestaje pomagać (nasycenie przy ~50 na parę); (3) BC kopiuje nauczyciela — z jego błędami — i nie ma mechanizmu, by go przeskoczyć. DAgger naprawia (1), ale wymaga czasu człowieka przy robocie. Czy nauczyciel w DAgger jest sędzią? Nie ocenia punktami, ale **decyzja „teraz przejmuję”** (HG-DAgger) jest ukrytą oceną „to idzie źle” [WNIOSEK].
+
+## 6. Biologia: uczenie z błędu nie potrzebuje sędziego, uczenie z nagrody — tak
+
+| Badanie | Wynik | Etykieta |
+|---|---|---|
+| **Izawa & Shadmehr 2011**, PLoS Comput Biol, PMID 21423711 | przy dobrej informacji wzrokowej adaptacja sięgania „driven almost exclusively by sensory prediction errors” (błąd przewidywania czuciowego); zmienia się *przewidywanie skutków* ruchu i uczenie **uogólnia się szeroko**; gdy informacja czuciowa słabnie, rośnie rola błędu przewidywania nagrody, który daje podobną zmianę komend, ale **bez zmiany przewidywań** i **uogólnia się tylko lokalnie** | [ABS] |
+| **Morehead, Taylor, Parvin, Ivry 2017**, J Cogn Neurosci, PMID 28195523 | błąd czuciowy bez błędu zadania: kursor obrócony o stały kąt niezależnie od ruchu, polecenie „ignoruj go” — ludzie i tak się adaptują, nieświadomie; tempo i wielkość adaptacji **niezależne od kąta** w szerokim zakresie; zależne od móżdżku | [ABS] |
+| **Mazzoni & Krakauer 2006**, J Neurosci, PMID 16597717 | rotacja 45°, polecenie celowania w sąsiedni cel: strategia najpierw kasuje błąd, potem **ukryta adaptacja ją nadpisuje** i błędy do prawdziwego celu rosną | [ABS] |
+| **Tseng i in. 2007** | adaptacja zależy od móżdżku i od rozbieżności „przewidziane vs faktyczne” skutki komend | [NOTATKA] |
+| **Schultz, Dayan, Montague 1997**, Science, PMID 9054347 | neurony dopaminowe sygnalizują błąd przewidywania nagrody | [ABS] |
+| **Therrien, Wolpert, Bastian 2016**, Brain, PMID 26626368 | zdrowi uczą się podobnie z błędu i z nagrody, ale **znacznie lepiej zachowują** wyuczone przy nagrodzie; pacjenci z uszkodzeniem móżdżku: **całkowity brak retencji** przy uczeniu z błędu, pełna retencja przy nagrodzie; nagroda działa, gdy zmienność eksploracji jest duża względem szumu ruchowego | [ABS] |
+| Holland i in. 2018; Shmuelof i in. 2012; Diedrichsen i in. 2010 | z samą binarną informacją tylko **2/3** osób (20 z 30) dochodzi do 25° rotacji; nagroda po adaptacji chroni przed zapominaniem; uczenie „z użycia” przyciąga ruchy do ostatnio wykonanych (bez błędu i bez nagrody) | [NOTATKA, `bio_uczenie_ruchu_u_doroslych.md`] |
+| Doya 2000 / Hull 2020 | podział móżdżek = błąd, jądra podstawy = nagroda, kora = bez nadzoru jest użyteczną mapą, ale „rozmywa się” (włókna pnące niosą też sygnały typu nagrody) | [NOTATKA] |
+
+**Co z tego wynika dla robota** [WNIOSEK]:
+- Uczenie z błędu przewidywania (odpowiednik: model w przód/odwrotny, sekcja 2) jest **szybkie, uogólnia się i nie potrzebuje sędziego** — ale uczy *jak ciało i świat odpowiadają*, nie *co jest dobre*. Może nawet działać wbrew zadaniu (Mazzoni & Krakauer).
+- Uczenie z nagrody (dopamina) **wybiera i utrwala** dobre ruchy, ale potrzebuje oceny „lepiej/gorzej”, jest wolniejsze i lokalne. Działa tylko, gdy celowa zmienność jest większa niż szum ruchu (Therrien) — a tanie serwa z luzem mają duży szum, którego polityka nie zna [NOTATKA].
+- Uczenie „z użycia” (powtarzaj własne niedawne ruchy) to biologiczny odpowiednik GCSL / samonaśladowania — też bez sędziego, ale tylko utrwala to, co już jest.
+- U człowieka *cel* daje świadoma intencja („trafić w tarczę”), a sam rachunek błędu robi móżdżek. U robota cel daje planista językowy albo użytkownik — to podanie zadania, nie ocena.
+
