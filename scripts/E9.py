@@ -27,7 +27,8 @@ OUT = Path("logs/E9")
 BODIES = {"KW": KWADRAT, "PR": PROSTOKAT}
 UCZNIOWIE = ("L", "D0", "D", "LP", "POMIESZANE")
 N_PUSH, CO_ILE, N_CELOW, MAX_NA_CEL, N_KAND = 2000, 100, 50, 10, 512
-KRYT_MM, KRYT_DEG = 15.0, 15.0
+KRYTERIA = ((15.0, 15.0), (5.0, 5.0))  # progi sukcesu (mm, °): oba liczone w każdej ocenie
+WCZESNE = (25, 50)  # dodatkowe oceny przed pierwszą setką pchnięć
 SK = np.array([0.05, 0.02, 0.3])  # skala wyjść modelu: wzdłuż pchnięcia [m], w poprzek [m], obrót [rad]
 REG = (4, 2, 2)  # rejony: 4 × 2 położenia × 2 przedziały kąta; łata szumu to jedna komórka położenia
 K_REG = REG[0] * REG[1] * REG[2]
@@ -63,9 +64,12 @@ def nastepny(stan, phi, out):
 
 
 def koszt(stan, cel, sym):
-    """Błąd położenia i kąta w jednostkach kryterium (1 = 15 mm, 1 = 15°)."""
-    return (np.linalg.norm(stan[..., :2] - cel[:2], axis=-1) * 1e3 / KRYT_MM,
-            np.abs(np.degrees(roznica_kata(stan[..., 2], cel[2], sym))) / KRYT_DEG)
+    """Błąd położenia [mm] i kąta [°] względem celu. Przy wyborze pchnięcia sumowane (1 mm waży tyle co 1°)."""
+    return np.linalg.norm(stan[..., :2] - cel[:2], axis=-1) * 1e3, np.abs(np.degrees(roznica_kata(stan[..., 2], cel[2], sym)))
+
+
+def blisko(p, a, kryt):
+    return (p <= kryt[0]) & (a <= kryt[1])
 
 
 def rejon(stan, sym):
@@ -153,7 +157,7 @@ def zadania(klocek, seed, n=N_CELOW):
     return [(los(0.02), los(0.03)) for _ in range(n)]
 
 
-def ocen(przew, we, zad, rng, sym, max_p=MAX_NA_CEL):
+def ocen(przew, we, zad, rng, sym, kryt, max_p=MAX_NA_CEL):
     """Dla każdego celu najwyżej max_p pchnięć wybieranych przez przeszukanie modelu `przew` (None = losowo).
     Robot kończy, gdy według obserwacji jest w kryterium; sukces liczony z prawdziwego stanu."""
     wyn = []
@@ -163,7 +167,7 @@ def ocen(przew, we, zad, rng, sym, max_p=MAX_NA_CEL):
         while True:
             st = we.obs()
             p, a = koszt(st, cel, sym)
-            if (p <= 1 and a <= 1) or n == max_p:
+            if blisko(p, a, kryt) or n == max_p:
                 break
             c = kandydaci(we, st, rng)
             if c is None:
@@ -176,7 +180,7 @@ def ocen(przew, we, zad, rng, sym, max_p=MAX_NA_CEL):
             if we.pchnij(c[0][i], c[1][i], c[2][i], przed=st)["poza"]:
                 break
         p, a = koszt(we.stan(), cel, sym)
-        wyn.append((bool(p <= 1 and a <= 1 and we.lezy()), n, float(p * KRYT_MM), float(a * KRYT_DEG)))
+        wyn.append((bool(blisko(p, a, kryt) and we.lezy()), n, float(p), float(a)))
     w = np.array(wyn, dtype=float)
     return dict(sukces=float(w[:, 0].mean()), pchniec_na_cel=float(w[:, 1].mean()), blad_mm=float(np.median(w[:, 2])), blad_deg=float(np.median(w[:, 3])))
 
@@ -217,7 +221,7 @@ def bieg(uczen, body, seed, lata, lr=1e-3, kroki=100, n_push=N_PUSH, co_ile=CO_I
     przew = lambda st, phi, s, d: M(cechy(st, phi, s, d, sym))[0]
     zad, hold = zadania(k, seed, n_celow), odlozone(k, seed, lata)
     zm = dict(brak_kandydatow=0, kinematyka=0, poza_stolem=0, ruch_ponizej_2mm=0)
-    log = dict(pchniecia=[], sukces=[], pchniec_na_cel=[], blad_mm=[], blad_deg=[], model=[], model_srednia=[], pokrycie=[], w_lacie=[], udzial_rejonow=[], zmarnowane=[])
+    log = dict(pchniecia=[], ocena={f"{int(kr[0])}": dict(sukces=[], pchniec_na_cel=[], blad_mm=[], blad_deg=[]) for kr in KRYTERIA}, model=[], model_srednia=[], pokrycie=[], w_lacie=[], udzial_rejonow=[], zmarnowane=[])
     odwiedzone, n_lata, licz_rej, dane = set(), 0, np.zeros(K_REG, int), []
     bledy, bramka = [[] for _ in range(K_REG)], np.zeros(K_REG, int)  # D: błędy przewidywania w rejonach i do kiedy rejon wyłączony
     cel, n_cel, hist = None, 0, [[] for _ in range(K_REG)]  # LP: bieżący cel i historia (koszt końcowy, osiągnięty) w rejonach
@@ -279,18 +283,19 @@ def bieg(uczen, body, seed, lata, lr=1e-3, kroki=100, n_push=N_PUSH, co_ile=CO_I
                 if uczen == "LP":
                     n_cel += 1
                     pk, ak = koszt(r["po"], cel, sym)
-                    if (pk <= 1 and ak <= 1) or n_cel == LP_NA_CEL or r["poza"]:
-                        hist[cel_reg].append((float(pk + ak), float(pk <= 1 and ak <= 1)))
+                    if blisko(pk, ak, KRYTERIA[-1]) or n_cel == LP_NA_CEL or r["poza"]:  # własny cel: ostrzejszy próg
+                        hist[cel_reg].append((float(pk + ak), float(blisko(pk, ak, KRYTERIA[-1]))))
                         cel = None
                 if r["poza"]:
                     zm["poza_stolem"] += 1
                     w.reset()
         if (t + 1) % 25 == 0 and len(M.X) >= 8:
             M.ucz(kroki)
-        if (t + 1) % co_ile == 0:
-            o = ocen(przew, we, zad, rng_o, sym)
-            for kk in ("sukces", "pchniec_na_cel", "blad_mm", "blad_deg"):
-                log[kk].append(o[kk])
+        if (t + 1) % co_ile == 0 or (t + 1) in WCZESNE:
+            for kr in KRYTERIA:
+                o = ocen(przew, we, zad, rng_o, sym, kr)
+                for kk, v in o.items():
+                    log["ocena"][f"{int(kr[0])}"][kk].append(v)
             log["pchniecia"].append(t + 1)
             log["model"].append(blad_modelu(przew, hold))
             log["model_srednia"].append(blad_modelu(None, hold, srednia=np.mean(M.Y, 0) * SK))
@@ -298,10 +303,10 @@ def bieg(uczen, body, seed, lata, lr=1e-3, kroki=100, n_push=N_PUSH, co_ile=CO_I
             log["w_lacie"].append(n_lata)
             log["udzial_rejonow"].append(licz_rej.tolist())
             log["zmarnowane"].append(dict(zm))
-            print(f"{uczen} {body} lata={int(lata)} s{seed} t={t + 1} sukces={o['sukces']:.2f} model={log['model'][-1]['mm']:.1f}mm/{log['model'][-1]['deg']:.1f}° pokrycie={log['pokrycie'][-1]:.2f} czas={time.time() - t0:.0f}s", flush=True)
+            print(f"{uczen} {body} lata={int(lata)} s{seed} t={t + 1} sukces15={log['ocena']['15']['sukces'][-1]:.2f} sukces5={log['ocena']['5']['sukces'][-1]:.2f} model={log['model'][-1]['mm']:.1f}mm/{log['model'][-1]['deg']:.1f}° pokrycie={log['pokrycie'][-1]:.2f} czas={time.time() - t0:.0f}s", flush=True)
     OUT.mkdir(parents=True, exist_ok=True)
     nazwa = f"{tag}_{body}_lata{int(lata)}_{uczen}_s{seed}"
-    out = dict(uczen=uczen, cialo=body, seed=seed, lata=lata, lr=lr, kroki=kroki, n_push=n_push, kryterium=[KRYT_MM, KRYT_DEG, MAX_NA_CEL], **log,
+    out = dict(uczen=uczen, cialo=body, seed=seed, lata=lata, lr=lr, kroki=kroki, n_push=n_push, max_na_cel=MAX_NA_CEL, **log,
                koszt_z_gory=dict(proby=n_push, kroki_uczenia=int(n_push // 25 * kroki), czas_symulacji_s=w.czas_sym),
                czas_wyboru_ms=1e3 * t_wybor / n_push, czas_s=time.time() - t0)
     torch.save(M.Z.state_dict(), OUT / f"{nazwa}.pt")
@@ -314,8 +319,8 @@ def ocena_bez_uczenia(uczen, body, seed, lata, k_obr=500.0, tag="E9", n_celow=N_
     k = BODIES[body]
     we = Pchanie(k, seed=2000 + seed, lata=lata)
     przew = heur(k_obr) if uczen == "HEUR" else None
-    o = ocen(przew, we, zadania(k, seed, n_celow), np.random.default_rng(6000 + seed), k.sym)
-    out = dict(uczen=uczen, cialo=body, seed=seed, lata=lata, k_obr=k_obr, kryterium=[KRYT_MM, KRYT_DEG, MAX_NA_CEL], **o)
+    zad, rng = zadania(k, seed, n_celow), np.random.default_rng(6000 + seed)
+    out = dict(uczen=uczen, cialo=body, seed=seed, lata=lata, k_obr=k_obr, max_na_cel=MAX_NA_CEL, ocena={f"{int(kr[0])}": ocen(przew, we, zad, rng, k.sym, kr) for kr in KRYTERIA})
     if przew is not None:
         out["model"] = blad_modelu(przew, odlozone(k, seed, lata))
     OUT.mkdir(parents=True, exist_ok=True)
@@ -335,13 +340,10 @@ if __name__ == "__main__":
     ap.add_argument("--n_push", type=int, default=N_PUSH)
     ap.add_argument("--k_obr", type=float, default=500.0)
     ap.add_argument("--tag", default="E9")
-    ap.add_argument("--kryt_mm", type=float, default=KRYT_MM)
-    ap.add_argument("--kryt_deg", type=float, default=KRYT_DEG)
     a = ap.parse_args()
-    KRYT_MM, KRYT_DEG = a.kryt_mm, a.kryt_deg
     if a.uczen in UCZNIOWIE:
         o = bieg(a.uczen, a.body, a.seed, bool(a.lata), a.lr, a.kroki, a.n_push, tag=a.tag)
-        print("koniec", a.uczen, a.body, a.seed, "sukces", o["sukces"][-1], "czas", round(o["czas_s"]))
+        print("koniec", a.uczen, a.body, a.seed, "sukces", {k: v["sukces"][-1] for k, v in o["ocena"].items()}, "czas", round(o["czas_s"]))
     else:
         o = ocena_bez_uczenia(a.uczen, a.body, a.seed, bool(a.lata), a.k_obr, a.tag)
-        print("koniec", a.uczen, a.body, a.seed, "sukces", o["sukces"], "k_obr", a.k_obr)
+        print("koniec", a.uczen, a.body, a.seed, "sukces", {k: v["sukces"] for k, v in o["ocena"].items()}, "k_obr", a.k_obr)

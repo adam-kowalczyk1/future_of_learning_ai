@@ -1,0 +1,78 @@
+{
+  "id": "E9",
+  "teza": ["T35"],
+  "pytanie": "Ile pchnięć potrzebuje robot bez żadnej etykiety sukcesu, żeby przesuwać klocek do zadanego położenia, gdy uczy się tylko z tego, co sam spowodował (przypisanie z perspektywy czasu) — i czy samodzielny wybór ćwiczeń (ciekawość: niezgoda zespołu modeli z zabezpieczeniami albo własne cele według postępu) skraca tę drogę wobec losowych pchnięć?",
+  "bramka_celu": "Najtańsza znana droga: losowe pchnięcia + mały model + sprzężenie zwrotne (Bauza i in. 2018, GP-MPC: stabilnie już przy 10 punktach danych, poziom modelu analitycznego przy 200 [REPORTED]) oraz reguła analityczna bez uczenia. Obie są w planie: L (losowe pchnięcia, ten sam mały model) jako uczeń do pobicia przez ciekawość, HEUR jako klasyka. Zalecenie praktyczne z rozpoznania: przy progu 15 mm / 15° wystarcza HEUR albo L po ok. 50–100 pchnięciach; ciekawość może mieć sens dopiero przy ostrzejszym progu albo gdy pchnięcie nie zaczyna się przy klocku.",
+  "bramka_nowosci": {
+    "werdykt": "CZĘŚCIOWO ZNANE",
+    "najblizsze": [
+      "MUSEL (arXiv 2412.02331): niepewność + postęp uczenia + różnorodność wobec losowych prób przy przewidywaniu skutku pchnięcia kuli (symulacja, ramię 7-DOF) — tylko błąd przewidywania, bez dochodzenia do celu, bez celowej łaty szumu",
+      "Disagreement (arXiv 1906.04161): niezgoda zespołu — 67% akcji z obiektem wobec 17% losowych na Sawyerze (pokrycie, nie umiejętność)",
+      "γ-Progress (Kim i in. 2020): postęp odporny na szum, niezgoda wpada w szum w 7 z 8 zachowań (świat 3D, nie manipulacja)",
+      "Bauza i in. 2018 (GP-MPC): 10–200 losowych pchnięć wystarcza do precyzyjnego pchania",
+      "HER (arXiv 1707.01495): przypisanie z perspektywy czasu"
+    ],
+    "roznica": "NIE ZNALAZŁEM: porównania losowych pchnięć, niezgody (z zabezpieczeniami i bez) i własnych celów według postępu na jednej mierze „pchnięcia do kryterium dochodzenia do celu”, z celową łatą szumu, kontrolą z pomieszanymi skutkami i klasyczną regułą, na SO-ARM100. Źródła: reports/Ciekawość w uczeniu robota.md, research_notes/Ciekawość w uczeniu robota/, wyszukiwanie Lacuna 2026-12-09."
+  },
+  "ciala": [
+    "SO-ARM100 (serwa pozycyjne, MuJoCo) + klocek kwadratowy 4 × 4 × 3 cm, 50 g, tarcie 0,6 (src/sim/pchanie.py, KW)",
+    "SO-ARM100 + klocek prostokątny 6 × 3 × 3 cm, 100 g, tarcie 0,3 (PR)"
+  ],
+  "zadanie_przed": "brak (robot zaczyna bez danych)",
+  "zadanie_po": "przesunąć klocek ze stanu losowego do celu (x, y, kąt) w najwyżej 10 pchnięciach; 50 stałych celów na ziarno",
+  "odleglosc_zadan": {"definicja": "nie dotyczy — jedno zadanie; trudność zadana progiem (mm, °) i limitem pchnięć", "przez_liczbe_prob": false},
+  "zmiany": [{"nazwa": "lata-szumu-wlaczona-albo-wylaczona", "przewidziana": true}],
+  "uczniowie": [
+    {"nazwa": "L", "rola": "bez_mechanizmu", "opis": "losowe pchnięcia spośród osiągalnych; uczy się tym samym zespołem 5 sieci co D i LP", "koszt_z_gory": {"proby": 2000, "kroki_symulacji": 0, "godziny_gpu": 0}},
+    {"nazwa": "D", "rola": "badany", "opis": "spośród do 512 kandydatów wybiera pchnięcie o największej (niezgodzie średnich zespołu − przewidzianej wariancji); 25% pchnięć losowych; bramka postępu: rejon, w którym błąd z ostatnich 5 pchnięć nie spadł wobec poprzednich 5, jest na 50 pchnięć wyłączony jako miejsce docelowe; odrzut pchnięć kończących się < 3 cm od krawędzi", "koszt_z_gory": {"proby": 2000, "kroki_symulacji": 0, "godziny_gpu": 0}},
+    {"nazwa": "LP", "rola": "badany", "opis": "własne cele: rejon losowany z wagą (postęp × brak kompetencji), 20% rejonów równomiernie; cel losowany w rejonie; do 5 pchnięć na cel wybieranych przeszukaniem modelu z małym szumem. Odległość od celu (sędzia geometryczny poziomu 1) używana tylko do wyboru celów, nie do uczenia modelu", "koszt_z_gory": {"proby": 2000, "kroki_symulacji": 0, "godziny_gpu": 0}},
+    {"nazwa": "D0", "rola": "inny", "opis": "największa niezgoda zespołu bez odjęcia szumu, bez bramki postępu, bez losowej domieszki i bez odrzutu krawędzi", "koszt_z_gory": {"proby": 2000, "kroki_symulacji": 0, "godziny_gpu": 0}},
+    {"nazwa": "HEUR", "rola": "klasyka", "opis": "bez uczenia: to samo przeszukanie kandydatów, ale z modelem analitycznym (klocek jedzie o d wzdłuż pchnięcia, obrót = −k·s·d); k strojone w zamkniętej siatce osobno dla ciała", "koszt_z_gory": {"proby": 0, "kroki_symulacji": 0, "godziny_gpu": 0}},
+    {"nazwa": "POMIESZANE", "rola": "kontrola_negatywna", "opis": "dane jak L, ale skutek każdego pchnięcia zamieniony ze skutkiem innego; przewaga ma zniknąć, błąd modelu nie może spaść poniżej błędu przewidywania samej średniej", "koszt_z_gory": {"proby": 2000, "kroki_symulacji": 0, "godziny_gpu": 0}},
+    {"nazwa": "LOS0", "rola": "inny", "opis": "dolna granica: losowe pchnięcia w teście, bez uczenia", "koszt_z_gory": {"proby": 0, "kroki_symulacji": 0, "godziny_gpu": 0}}
+  ],
+  "miara": {
+    "kryterium": "GŁÓWNA: pchnięcia do kryterium = pierwsza ocena, od której sukces na 50 celach (≤ 10 pchnięć na cel) jest ≥ 60% w dwóch kolejnych ocenach; oceny po 25, 50 i co 100 pchnięć do 2000; brak w budżecie = None. Próg sukcesu liczony podwójnie: 15 mm i 15° oraz 5 mm i 5° (który jest główny — decyzja użytkownika przed prerejestracją; propozycja: 5 mm i 5°). Statystyka do testu (bez cenzury): średni sukces po wszystkich ocenach 100–2000 (pole pod krzywą uczenia), pary po ziarnie, sign_flip_p jednostronne.",
+    "sustain": 2,
+    "budzet_po_zmianie": 2000,
+    "dodatkowe": ["błąd modelu w przód na stałym zbiorze odłożonym poza łatą (mm, °), osobno rzadkie skutki (obrót > 30° albo przesunięcie > 8 cm)", "pokrycie stołu (komórki 2 × 2 cm × 8 przedziałów kąta)", "pchnięcia zmarnowane (brak kandydatów, klocek poza stołem, ruch < 2 mm)", "liczba pchnięć zaczętych w łacie szumu, wobec L", "udział rejonów w praktyce co ocenę", "czas obliczeń na wybór pchnięcia", "sukces końcowy po 2000 pchnięciach wobec HEUR i LOS0"]
+  },
+  "siatka": {"wspolny_model": {"lr": [0.0003, 0.001, 0.003, 0.01], "kroki_na_25_pchniec": [100, 300], "wybor": "najmniejszy błąd modelu na zbiorze odłożonym (mm/15 + °/15, średnia z ocen 500, 1000, 2000; ziarna 90, 91) u L; to samo ustawienie dla wszystkich uczniów danego ciała"}, "HEUR": {"k_obr": [125, 250, 500, 1000, 2000], "wybor": "największy sukces (średnia obu progów) na ziarnach 90, 91"}},
+  "ziarna": {"strojenie": [90, 91], "pilot": 2, "glowne": 12},
+  "werdykt": {
+    "potwierdzone": "na OBU ciałach (łata szumu włączona, próg główny): D ma średni sukces po ocenach wyższy niż L z p < 0,01 ORAZ mediana pchnięć do kryterium D ≤ 0,8 × mediana L",
+    "odrzucone": "na OBU ciałach: mediana pchnięć do kryterium D ≥ 0,9 × mediana L albo średni sukces po ocenach D ≤ L (to samo liczone dla LP: jeśli LP spełnia warunek potwierdzenia na obu ciałach, a D nie, werdykt NIEROZSTRZYGNIĘTE z dopiskiem)",
+    "nierozstrzygniete": "w pozostałych przypadkach",
+    "osobno_raportowane": ["czy uczenie bez sędziego bije klasykę: L po 2000 pchnięciach ≥ 60% sukcesu i ≥ 15 p.p. ponad HEUR (p < 0,01) — osobno dla każdego ciała i progu", "kontrola negatywna: POMIESZANE nie przekracza HEUR i jego błąd modelu ≥ błąd średniej", "interakcja z łatą szumu: (D − L) z łatą minus (D − L) bez łaty", "D0 wobec D i L: udział pchnięć w łacie, pchnięcia zmarnowane"]
+  },
+  "przewidywania": [
+    {"tekst": "P0: L po 2000 pchnięciach ma ≥ 60% sukcesu przy progu 5 mm / 5° na obu ciałach", "p": 0.85},
+    {"tekst": "P0b: L po 2000 pchnięciach ma ≥ 15 p.p. więcej niż HEUR przy progu 5 mm / 5° — na PR", "p": 0.8},
+    {"tekst": "P0c: to samo na KW", "p": 0.35},
+    {"tekst": "P1: przy progu 15 mm / 15° HEUR ma ≥ 80% na obu ciałach, a L nie ma nad nim 15 p.p.", "p": 0.85},
+    {"tekst": "P2: werdykt o ciekawości (D wobec L) wyjdzie POTWIERDZONE", "p": 0.1},
+    {"tekst": "P3: mediana pchnięć do kryterium D ≥ 0,9 × L na obu ciałach (ciekawość nie pomaga przy pchnięciu względem klocka)", "p": 0.55},
+    {"tekst": "P4: LP ma średni sukces po ocenach wyższy niż L na obu ciałach (p < 0,01)", "p": 0.3},
+    {"tekst": "P5: błąd modelu na zbiorze odłożonym po 2000 pchnięciach: D < L na obu ciałach", "p": 0.3},
+    {"tekst": "P6: pokrycie po 2000 pchnięciach: L ≥ D na obu ciałach (D odrzuca pchnięcia pod krawędź)", "p": 0.7},
+    {"tekst": "P7: D0 ma co najmniej 2× więcej pchnięć zakończonych poza stołem niż D na obu ciałach", "p": 0.8},
+    {"tekst": "P8: D0 ma ≥ 1,5× więcej pchnięć zaczętych w łacie szumu niż L na obu ciałach", "p": 0.2},
+    {"tekst": "P9: POMIESZANE po 2000 pchnięciach nie przekracza HEUR i ma błąd modelu ≥ 0,95 × błąd średniej na obu ciałach", "p": 0.9},
+    {"tekst": "P10: interakcja — przewaga D nad L (średni sukces) jest większa z łatą szumu niż bez niej na obu ciałach", "p": 0.25}
+  ],
+  "rdzen_jesli_za_dlugo": "L, D, LP, HEUR, POMIESZANE; łata włączona; 12 ziaren; oba ciała. Warunek bez łaty i D0 jako dokładka.",
+  "dokladki_po_werdykcie": ["L_abs i D_abs: pchnięcie zaczynane gdziekolwiek na stole (ile zysku ciekawości to samo trafianie w klocek)", "zespół 3 i 10 sieci na jednym ziarnie"],
+  "ograniczenia_z_gory": [
+    "tylko symulacja; stan klocka z symulatora z szumem 1,5 mm i 1°, nie z obrazu",
+    "wybór jednokrokowy: łata szumu może przyciągać tylko przez pchnięcia, które zostawiają w niej klocek",
+    "łata szumu = śliska plama (tarcie 0,005–1,0 losowane co pchnięcie); przy zwykłym tarciu wynik wolnego pchnięcia prawie od tarcia nie zależy",
+    "rejony: 4 × 2 położenia × 2 przedziały kąta (16), nie 64 jak w raporcie — przy 2000 pchnięciach 64 rejony dawałyby za mało prób na rejon",
+    "model i planista wspólne dla wszystkich uczniów; wejście modelu ma wbudowaną symetrię klocka",
+    "50 celów na ocenę: jedna ocena ma rozdzielczość 2 p.p. i szum ok. ±7 p.p."
+  ],
+  "zmiany_przed_pilotem": [
+    "rozpoznanie (logs/E9/rozpoznanie/): przy progu 15 mm / 15° HEUR ma 0,80–0,94, a L 0,80–0,92 już po 50–100 pchnięciach — dodano drugi próg 5 mm / 5° i oceny po 25 i 50 pchnięciach",
+    "łata szumu: samo losowanie tarcia w zwykłym zakresie zmieniało wynik o kilka mm — zakres rozszerzono do śliskiego (0,005)",
+    "L_abs i D_abs przesunięte do dokładki po werdykcie"
+  ]
+}
