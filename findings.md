@@ -3902,6 +3902,39 @@ Przewidywania (p z góry → wynik): D1 0,7 → TAK (0,19 / 0,22); D2 0,6 → TA
 Co to znaczy `[INFERRED]`: (1) o wyniku decyduje świeża informacja z obrazu w szybkiej pętli: mała szybka droga (1,6–2,2 tys. parametrów, 1,2–1,6% planisty) na położeniu celu w obrazie co klatkę zmniejsza błąd 4,6–6,5× wobec samego planisty i 3,4–4,7× wobec jednej sieci tej samej wielkości i tych samych mnożeń na sekundę; (2) sam planista w tym zadaniu prawie nic nie wnosi — szybka droga bez planisty jest równie dobra w zakresie treningu (C1 6–8% gorsza, C2 bez różnicy); planista pomaga dopiero poza zakresem (kamera obrócona na C2: ×2,4 zamiast ×6,4) i zmniejsza rozrzut między ziarnami; (3) klasyczne serwowanie wizyjne bez uczenia i bez prób jest lepsze od DWIE na C1 o 35% i nieodróżnialne na C2, a przy obróconej kamerze najlepsze na obu ciałach; po zmianie kierunków ruchu na C2 dostrojone drogi szybkie są o 23–34% lepsze od klasyki, której nikt nie dostrajał (opisowo); (4) stare albo cudze położenie celu szkodzi bardziej niż brak szybkiej drogi; (5) częstość sprzężenia waży więcej niż to, kto liczy: klasyka co klatkę wobec klasyki co 1 s — 10×, JEDEN wobec PLAN — 24–28%.
 Ograniczenia: obraz syntetyczny 16 × 16 (jedna jasna plama, szum), bez głębi i przesłaniania, obiekt = punkt; KLAS zna geometrię kamery i stołu; C2 uczony przez model świata; DWIE miał 2–3× więcej kroków uczenia niż PLAN i JEDEN; SZYBKA na C2 niestabilna między ziarnami; kontrola negatywna (obiekt nieruchomy) nie przeszła w ujęciu względnym; liczba prób opisowa, klasyka nie strojona pod zmiany kierunku; miara zarejestrowana zawierała składnik z obróconą kamerą (wyżej); kamera 50 klatek/s z opóźnieniem 20 ms — to nie są jeszcze parametry kamery docelowej (OV9281), dokładka w kolejce.
 
+### 1zl. Iteracja 99b — dokładka E6: te same sieci przy parametrach bliższych prawdziwej kamerze (opóźnienie klatki 20–80 ms, ok. 33 klatki/s), zerowy strzał (2026-12-09 02:47 UTC) — ODRZUCONE
+
+Kryteria: PREREG.md (Iteracja 99b), commit e15280e; analiza `scripts/E6_kamera_analyze.py`. Wyniki `[VERIFIED: logs/E6/kamera_{C1,C2}_{DWIE,PLAN,JEDEN,PLAN_PKT,SZYBKA,KLAS,KLAS_PLAN}_s{0–11}_FR{2,3}_LAT*.json (1344 pliki), logs/E6/analysis_kamera.json]`; wagi z biegu głównego Iteracji 99, bez uczenia; ocena 2026-12-09 02:29–02:47 UTC (17,5 min, 9 procesów). W punkcie biegu (klatka co 2 kroki, opóźnienie 2) liczby identyczne z biegiem głównym (kontrola w skrypcie, wszystkie 168 plików).
+**J na obiekcie ruchomym (d 4–6, bez obróconej kamery; mediany z 12 ziaren). Opóźnienie klatki w krokach po 10 ms:**
+| klatka co 2 kroki (OV9281) | C1: 2 | 4 | 6 | 8 | C2: 2 | 4 | 6 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| DWIE | 0,056 | 0,105 | 0,217 | 0,304 | 0,034 | 0,143 | 0,301 | 0,415 |
+| SZYBKA | 0,060 | 0,095 | 0,257 | 0,397 | 0,033 | 0,396 | 0,510 | 0,540 |
+| KLAS (zna opóźnienie) | **0,036** | **0,049** | **0,060** | **0,073** | 0,039 | **0,048** | **0,057** | **0,070** |
+| PLAN | 0,301 | 0,308 | 0,306 | 0,302 | 0,222 | 0,226 | 0,230 | 0,235 |
+| JEDEN | 0,228 | 0,224 | 0,228 | 0,242 | 0,159 | 0,168 | 0,181 | 0,193 |
+| DWIE / PLAN | 0,185 | 0,340 | 0,711 | 1,006 | 0,153 | 0,633 | 1,308 | 1,767 |
+| DWIE / JEDEN | 0,244 | 0,469 | 0,953 | 1,255 | 0,213 | 0,850 | 1,658 | 2,154 |
+
+| klatka co 3 kroki (D415) | C1: 2 | 6 | 10 | 13 | C2: 2 | 6 | 10 | 13 |
+|---|---|---|---|---|---|---|---|---|
+| DWIE | 0,061 | 0,213 | 0,329 | 0,389 | 0,058 | 0,297 | 0,426 | 0,469 |
+| SZYBKA | 0,065 | 0,237 | 0,441 | 0,529 | 0,121 | 0,492 | 0,542 | 0,592 |
+| KLAS | **0,045** | **0,069** | **0,109** | **0,155** | **0,047** | **0,067** | **0,087** | **0,103** |
+| PLAN | 0,311 | 0,314 | 0,331 | 0,327 | 0,237 | 0,229 | 0,247 | 0,255 |
+| JEDEN | 0,238 | 0,249 | 0,278 | 0,279 | 0,175 | 0,198 | 0,212 | 0,225 |
+| DWIE / PLAN | 0,196 | 0,680 | 0,994 | 1,188 | 0,243 | 1,297 | 1,722 | 1,843 |
+| DWIE / JEDEN | 0,257 | 0,857 | 1,184 | 1,394 | 0,329 | 1,500 | 2,012 | 2,090 |
+Reguła punktu (na obu ciałach DWIE ≤ 0,80 × PLAN i ≤ 0,80 × JEDEN, p < 0,01): przechodzą tylko punkty z opóźnieniem 2 kroki (20 ms) — OV9281 / 2 (punkt treningu) i D415 / 2. OV9281 / 4 (40 ms) nie przechodzi: na C2 DWIE / JEDEN 0,850 (p = 0,037; DWIE lepszy w 9/12). Od 60 ms na C2 DWIE jest gorszy od PLAN i JEDEN we wszystkich 12 ziarnach; przy 80 ms na C1 DWIE / PLAN 1,006 (DWIE lepszy w 5/12), DWIE gorszy od JEDEN w 12/12.
+Werdykt według progów: przy klatce co 2 kroki i opóźnieniu 8 na obu ciałach J(DWIE) ≥ 0,95 × J(PLAN) (1,006 i 1,767) → **ODRZUCONE**: przewaga szybkiej drogi z Iteracji 99 nie przetrwała dłuższego opóźnienia klatki bez ponownego uczenia.
+Pogorszenie względem punktu biegu (40 / 60 / 80 ms przy klatce co 2 kroki): DWIE ×1,9 / ×3,9 / ×5,5 (C1) i ×4,2 / ×8,9 / ×12,2 (C2); SZYBKA ×1,6 / ×4,3 / ×6,6 i ×11,8 / ×15,3 / ×16,2; KLAS ×1,35 / ×1,64 / ×2,01 i ×1,24 / ×1,47 / ×1,79; PLAN ×1,00–1,06; JEDEN ×0,98–1,21. Sama rzadsza klatka (33 zamiast 50 klatek/s, opóźnienie 20 ms): DWIE ×1,09 (C1), ×1,69 (C2); KLAS ×1,23, ×1,20.
+DWIE wobec KLAS: KLAS lepsza w 12/12 ziaren w każdym punkcie poza punktem treningu na C2 (tam bez różnicy); przy 80 ms KLAS 4,2× (C1) i 5,9× (C2) lepsza od DWIE. DWIE wobec SZYBKA: przy dłuższym opóźnieniu planista tłumi pogorszenie — C2 DWIE lepszy w 12/12 od 40 ms (stosunek 0,36–0,77), C1 przy 80 ms 0,77 (11/12, p = 0,0017).
+Obiekt nieruchomy (opisowo, mechanizm): J(DWIE) przy opóźnieniu 2 / 4 / 6 / 8 — C1 0,007 / 0,011 / 0,057 / 0,116, C2 0,012 / 0,055 / 0,200 / 0,308 (wzrost 17× i 26×); KLAS 0,006–0,012 (C1) i 0,018–0,020 (C2); PLAN 0,010–0,011 i 0,022–0,023. Samo spóźnienie nie daje błędu na obiekcie, który stoi — pętla wizyjna szybkiej drogi traci stabilność.
+Przewidywania (p z góry → wynik): K1 0,55 → NIE (1,01 / 1,77); K2 0,85 → TAK; K3 0,6 → TAK (×5,5 / ×12,2); K4 0,7 → TAK; K5 0,5 → TAK; K6 0,6 → TAK (C2 ×1,69; C1 ×1,09); K7 0,5 → NIE (ODRZUCONE).
+Co to znaczy `[INFERRED]`: (1) wynik Iteracji 99 obowiązuje tylko przy opóźnieniu klatki z treningu: 20 ms więcej zmniejsza przewagę z 5–6,5× do 1,6–2,9×, 40 ms więcej czyni szybką drogę szkodliwą na C2, a 60 ms więcej także na C1 nie zostawia nic; (2) to utrata stabilności pętli, nie samo spóźnienie — błąd rośnie też na obiekcie nieruchomym; szybka droga łączy starą klatkę z bieżącymi kątami stawów, więc przy kamerze na nadgarstku czyta obraz w złej pozie `[HYPOTHESIS — trajektorii nie oglądałem]`; (3) klasyka, która zna wiek klatki i pozę ramienia z chwili klatki, traci łagodnie (×1,8–2,0 przy 80 ms); (4) planista nie ratuje wyniku, ale tłumi pogorszenie; (5) sama częstość klatek (33 zamiast 50 na sekundę) kosztuje mało.
+Wniosek praktyczny dla SO-101 z OV9281 `[INFERRED]`: przed uczeniem trzeba zmierzyć opóźnienie całego toru kamery i uczyć szybką drogę przy tym opóźnieniu (albo przy losowanym), a najlepiej dać jej kąty stawów z chwili klatki i wiek klatki — do sprawdzenia (kolejka).
+Ograniczenia: zerowy strzał — mierzy łącznie dłuższe opóźnienie i niezgodność z treningiem (sieci uczone przy jednym opóźnieniu); mechanizm (niestabilność) wnioskowany z błędu na obiekcie nieruchomym; symulacja z obrazem syntetycznym; opóźnienia prawdziwych kamer niezmierzone (siatka to założenie); punkty D415 opisowe.
+
 ## 2. Literatura: co zmierzone, co szacowane, co obalone (stan XII 2026)
 
 ### 2.1 LLM od zera: algorytmika i dane — `llm_algorytmika_dane.md`

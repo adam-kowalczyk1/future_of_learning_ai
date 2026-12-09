@@ -1,0 +1,17 @@
+{
+ "learner": "JEDEN",
+ "body": "C2",
+ "seed": 0,
+ "FR": 2,
+ "LAT": 6,
+ "oceny": {
+  "d4_b1.0_moving": 0.15953,
+  "d4_b1.0_static": 0.01689,
+  "d5_b1.0_moving": 0.16753,
+  "d5_b1.0_static": 0.01728,
+  "d6_b1.0_moving": 0.17268,
+  "d6_b1.0_static": 0.01768,
+  "d5_obrot15_moving": 0.19471
+ },
+ "czas_s": 3.3
+}

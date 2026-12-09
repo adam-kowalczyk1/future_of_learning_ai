@@ -1,0 +1,17 @@
+{
+ "learner": "KLAS",
+ "body": "C2",
+ "seed": 2,
+ "FR": 2,
+ "LAT": 8,
+ "oceny": {
+  "d4_b1.0_moving": 0.06705,
+  "d4_b1.0_static": 0.01969,
+  "d5_b1.0_moving": 0.06683,
+  "d5_b1.0_static": 0.02048,
+  "d6_b1.0_moving": 0.07541,
+  "d6_b1.0_static": 0.02097,
+  "d5_obrot15_moving": 0.07775
+ },
+ "czas_s": 19.7
+}

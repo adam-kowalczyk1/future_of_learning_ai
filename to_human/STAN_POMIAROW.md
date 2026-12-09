@@ -1,4 +1,4 @@
-# Stan pomiarów — gałąź `pomiary-lokalne` (2026-12-09 02:55 UTC)
+# Stan pomiarów — gałąź `pomiary-lokalne` (2026-12-09 03:15 UTC)
 
 Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny test ze zmianą znaku po ziarnach (12 ziaren → minimum 1/4096), chyba że napisano inaczej. Szczegóły i pełne liczby: `findings.md` (sekcje 1z–1zg), raporty `to_human/RAPORT_E*.md`.
 
@@ -94,6 +94,17 @@ Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny tes
 - **Zmiany po prerejestracji:** wariant analizy bez składnika z obróconą kamerą (błąd skryptu wykryty po biegu; werdykt ten sam w obu wersjach; opis w `findings.md` 1zk i w PREREG).
 - **Raport:** `to_human/RAPORT_E6.md`.
 
+## Dokładka 99b — E6 przy parametrach bliższych prawdziwej kamerze
+- **Stan:** skończona (ocena 2026-12-09 02:29–02:47 UTC, 17 min; bez uczenia).
+- **Werdykt: ODRZUCONE.** Przewaga szybkiej drogi nie przetrwała dłuższego opóźnienia klatki.
+- **Liczby** (`logs/E6/analysis_kamera.json`), DWIE / PLAN przy opóźnieniu klatki 20 / 40 / 60 / 80 ms:
+  - C1 0,19 / 0,34 / 0,71 / 1,01; C2 0,15 / 0,63 / 1,31 / 1,77;
+  - błąd DWIE rośnie też na obiekcie nieruchomym (17× i 26× przy 80 ms) — pętla traci stabilność;
+  - klasyka (zna wiek klatki): ×1,8–2,0 przy 80 ms, 4–6× lepsza od DWIE;
+  - sama rzadsza klatka (33/s): DWIE ×1,09 (C1), ×1,69 (C2), przewaga zostaje.
+- **Zmiany po prerejestracji:** brak.
+- **Raport:** `to_human/RAPORT_E6_kamera.md`.
+
 ## Commity od ostatniego raportu (`git log --oneline 49d4022..HEAD`, przed tym commitem)
 ```
 2828d2d research(protocol): Iteracja 96c — dokładka E5
@@ -128,5 +139,5 @@ ab7c555 Korekta po przeglądzie (E1, E2, E5)
 - **Dławienie przez macOS:** procesy z aplikacji są dławione, gdy okno jest schowane, więc biegi idą przez launchd z ProcessType Interactive.
 
 ## Co liczę teraz i co dalej
-- **Teraz:** dokładka E6 pod kamerę — te same sieci przy opóźnieniu klatki 20–80 ms (OV9281, kamera docelowa) i przy ok. 33 klatkach/s (D415, zapasowa). Tylko ocena, bez uczenia; kryteria dopisuję do PREREG przed pomiarem.
-- **Dalej (propozycja):** zadanie, w którym planista jest potrzebny — obiekt znika z kadru albo są dwa obiekty. Potem, na prośbę: chwytanie i odkładanie w symulacji z obrazem pod OV9281.
+- **Teraz:** przygotowanie E6b — jak uodpornić szybką drogę na opóźnienie klatki (losowane opóźnienie w treningu; kąty stawów z chwili klatki i wiek klatki na wejściu; uczenie przy właściwym opóźnieniu). Plan, kod, testy, pilot z szacunkiem czasu; przy > 6 h pytanie do użytkownika.
+- **Dalej (propozycja):** zadanie, w którym planista jest potrzebny (obiekt znika z kadru albo są dwa obiekty). Dla sprzętu: pomiar opóźnienia toru kamery OV9281 (z Terminala użytkownika).

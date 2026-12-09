@@ -1,0 +1,17 @@
+{
+ "learner": "PLAN_PKT",
+ "body": "C2",
+ "seed": 9,
+ "FR": 2,
+ "LAT": 6,
+ "oceny": {
+  "d4_b1.0_moving": 0.25643,
+  "d4_b1.0_static": 0.03844,
+  "d5_b1.0_moving": 0.25552,
+  "d5_b1.0_static": 0.03852,
+  "d6_b1.0_moving": 0.255,
+  "d6_b1.0_static": 0.0386,
+  "d5_obrot15_moving": 0.25441
+ },
+ "czas_s": 4.3
+}

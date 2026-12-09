@@ -1,0 +1,29 @@
+{
+ "learner": "SZYBKA",
+ "body": "C1",
+ "seed": 7,
+ "FR": 2,
+ "LAT": 6,
+ "oceny": {
+  "d4_b0.45_moving": 0.53254,
+  "d4_b0.45_static": 0.2271,
+  "d4_b1.0_moving": 0.30729,
+  "d4_b1.0_static": 0.10914,
+  "d4_b1.8_moving": 0.13107,
+  "d4_b1.8_static": 0.05072,
+  "d5_b0.45_moving": 0.44887,
+  "d5_b0.45_static": 0.20794,
+  "d5_b1.0_moving": 0.28067,
+  "d5_b1.0_static": 0.08382,
+  "d5_b1.8_moving": 0.15679,
+  "d5_b1.8_static": 0.04554,
+  "d6_b0.45_moving": 0.43378,
+  "d6_b0.45_static": 0.12784,
+  "d6_b1.0_moving": 0.22157,
+  "d6_b1.0_static": 0.07043,
+  "d6_b1.8_moving": 0.15476,
+  "d6_b1.8_static": 0.04105,
+  "d5_obrot15_moving": 0.22207
+ },
+ "czas_s": 6.0
+}

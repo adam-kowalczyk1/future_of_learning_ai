@@ -1,0 +1,29 @@
+{
+ "learner": "DWIE",
+ "body": "C1",
+ "seed": 9,
+ "FR": 3,
+ "LAT": 13,
+ "oceny": {
+  "d4_b0.45_moving": 0.40553,
+  "d4_b0.45_static": 0.18826,
+  "d4_b1.0_moving": 0.39557,
+  "d4_b1.0_static": 0.16018,
+  "d4_b1.8_moving": 0.34176,
+  "d4_b1.8_static": 0.16081,
+  "d5_b0.45_moving": 0.34981,
+  "d5_b0.45_static": 0.17184,
+  "d5_b1.0_moving": 0.32732,
+  "d5_b1.0_static": 0.14558,
+  "d5_b1.8_moving": 0.32345,
+  "d5_b1.8_static": 0.12462,
+  "d6_b0.45_moving": 0.39078,
+  "d6_b0.45_static": 0.18107,
+  "d6_b1.0_moving": 0.35022,
+  "d6_b1.0_static": 0.164,
+  "d6_b1.8_moving": 0.33824,
+  "d6_b1.8_static": 0.12082,
+  "d5_obrot15_moving": 0.39462
+ },
+ "czas_s": 5.8
+}

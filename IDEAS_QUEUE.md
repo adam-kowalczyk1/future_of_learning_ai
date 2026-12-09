@@ -5,6 +5,11 @@ Ostatnia aktualizacja: 2026-12-03 09:35 (cel v4: priorytet nowości). Zakończon
 
 Warunki stałe: (a) bramka nowości PRZED prerejestracją — `ZNANE` / `CZĘŚCIOWO ZNANE` / `NIE ZNALAZŁEM`, szukać też pod nazwą zjawiska ogólnego; `ZNANE` tylko jako kontrola; (b) punkt odniesienia obejmuje najlepszą tanią metodę klasyczną (kompresory dla bpb; n-gram klasowy 59,6% dla gramatyki); (c) każda strona strojona z optimum wewnątrz siatki; (d) ENERGIA ≠ FLOPs; (e) czas zmierzony zegarem na spokojnej maszynie; (f) pierwszy test tani i zabójczy; (g) src/eval/ nietykalne po zapisaniu sumy.
 
+## STAN 2026-12-09 03:10 UTC: dokładka E6 pod kamerę ODRZUCONE (Iteracja 99b, findings 1zl) — szybka droga krucha na opóźnienie klatki
+- Te same sieci przy dłuższym opóźnieniu klatki: 40 ms zamiast 20 — przewaga spada z 5–6,5× do 1,6–2,9×; 60 ms — na C2 gorzej niż sam planista; 80 ms — brak przewagi na C1. Błąd rośnie też na obiekcie nieruchomym, więc pętla traci stabilność. Klasyka znająca wiek klatki traci tylko ×1,8–2,0.
+- **Następny eksperyment (E6b, najwyższy priorytet): jak uodpornić szybką drogę na opóźnienie klatki.** Warianty szybkiej drogi (planista zamrożony z Iteracji 99): (1) uczona przy losowanym opóźnieniu klatki 20–80 ms; (2) to samo + na wejściu kąty stawów z chwili klatki i wiek klatki (jak klasyka); (3) uczona przy jednym, ale właściwym opóźnieniu (np. 60 ms) — górna granica „gdy znamy kamerę”. Miara: J przy opóźnieniu 20–80 ms; pytanie: czy (2) trzyma przewagę ≥ 20% nad PLAN i JEDEN w całym zakresie i ile kosztuje w punkcie 20 ms. Klasyka obok.
+- Dla sprzętu: zmierzyć opóźnienie całego toru OV9281 (zdjęcie migającej diody albo stopera) — bez tej liczby nie wiadomo, przy czym uczyć. Pomiar tylko z Terminala użytkownika (kamera), bez ruchu ramienia.
+
 ## STAN 2026-12-09 02:50 UTC: E6 POTWIERDZONE (Iteracja 99, findings 1zk); następna dokładka pod kamerę OV9281
 - E6: szybka droga na położeniu celu w obrazie co klatkę zmniejsza błąd 4,6–6,5× wobec samego planisty i 3,4–4,7× wobec jednej sieci przy równym budżecie. Ale: sama szybka droga (bez planisty) jest w zakresie treningu równie dobra, a klasyczne serwowanie wizyjne lepsze na C1 o 35% i nieodróżnialne na C2.
 - **Do kolejki (z E6), w kolejności:**

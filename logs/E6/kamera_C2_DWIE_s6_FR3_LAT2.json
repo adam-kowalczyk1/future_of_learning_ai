@@ -1,0 +1,17 @@
+{
+ "learner": "DWIE",
+ "body": "C2",
+ "seed": 6,
+ "FR": 3,
+ "LAT": 2,
+ "oceny": {
+  "d4_b1.0_moving": 0.04087,
+  "d4_b1.0_static": 0.0155,
+  "d5_b1.0_moving": 0.05049,
+  "d5_b1.0_static": 0.01642,
+  "d6_b1.0_moving": 0.08401,
+  "d6_b1.0_static": 0.03854,
+  "d5_obrot15_moving": 0.09128
+ },
+ "czas_s": 3.9
+}

@@ -1,0 +1,17 @@
+{
+ "learner": "SZYBKA",
+ "body": "C2",
+ "seed": 2,
+ "FR": 3,
+ "LAT": 13,
+ "oceny": {
+  "d4_b1.0_moving": 0.9278,
+  "d4_b1.0_static": 0.87908,
+  "d5_b1.0_moving": 0.83701,
+  "d5_b1.0_static": 0.77297,
+  "d6_b1.0_moving": 0.80531,
+  "d6_b1.0_static": 0.66377,
+  "d5_obrot15_moving": 0.94275
+ },
+ "czas_s": 3.2
+}

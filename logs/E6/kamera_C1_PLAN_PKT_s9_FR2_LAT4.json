@@ -1,0 +1,29 @@
+{
+ "learner": "PLAN_PKT",
+ "body": "C1",
+ "seed": 9,
+ "FR": 2,
+ "LAT": 4,
+ "oceny": {
+  "d4_b0.45_moving": 0.30762,
+  "d4_b0.45_static": 0.01178,
+  "d4_b1.0_moving": 0.30354,
+  "d4_b1.0_static": 0.01171,
+  "d4_b1.8_moving": 0.30255,
+  "d4_b1.8_static": 0.01164,
+  "d5_b0.45_moving": 0.30938,
+  "d5_b0.45_static": 0.01193,
+  "d5_b1.0_moving": 0.30902,
+  "d5_b1.0_static": 0.01186,
+  "d5_b1.8_moving": 0.30388,
+  "d5_b1.8_static": 0.01178,
+  "d6_b0.45_moving": 0.30594,
+  "d6_b0.45_static": 0.01215,
+  "d6_b1.0_moving": 0.30319,
+  "d6_b1.0_static": 0.01208,
+  "d6_b1.8_moving": 0.30271,
+  "d6_b1.8_static": 0.01203,
+  "d5_obrot15_moving": 0.2886
+ },
+ "czas_s": 6.1
+}

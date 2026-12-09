@@ -1,0 +1,17 @@
+{
+ "learner": "PLAN",
+ "body": "C2",
+ "seed": 9,
+ "FR": 3,
+ "LAT": 10,
+ "oceny": {
+  "d4_b1.0_moving": 0.24594,
+  "d4_b1.0_static": 0.0163,
+  "d5_b1.0_moving": 0.2489,
+  "d5_b1.0_static": 0.01636,
+  "d6_b1.0_moving": 0.25133,
+  "d6_b1.0_static": 0.0165,
+  "d5_obrot15_moving": 0.28091
+ },
+ "czas_s": 4.1
+}
