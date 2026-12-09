@@ -3,7 +3,7 @@
 Dzienniki E9 nie zawierają przewidywań 5 modeli przy każdym pchnięciu — zawierają wszystkie pchnięcia w kolejności (cechy, skutek,
 numer pchnięcia). Uczenie zespołu jest deterministyczne (stałe ziarna, jeden wątek), więc model, który uczeń miał PRZED każdym
 pchnięciem, odtwarzam dokładnie, powtarzając samo uczenie na zapisanych danych (bez symulatora i bez nowych pchnięć); zgodność
-sprawdzam z wagami zapisanymi w biegu (po 250, 500 i 2000 pchnięciach). Dla każdego pchnięcia: rozbieżność 5 modeli (U — ta sama
+sprawdzam z wagami zapisanymi w biegu (po 250, 500 i 2000 pchnięciach; największa różnica wag trafia do pliku wynikowego). Dla każdego pchnięcia: rozbieżność 5 modeli (U — ta sama
 wielkość, której używają uczniowie D0 i D), przewidziany szum (V) i rzeczywisty błąd przewidywania średniej zespołu.
 
 Użycie: E9_zgodnosc.py [P]   →  logs/E9/zgodnosc/<bieg>.npz (na pchnięcie) i logs/E9/zgodnosc_modeli.json
@@ -24,6 +24,8 @@ spec.loader.exec_module(E9)
 D, OUT = Path("logs/E9"), Path("logs/E9/zgodnosc")
 UCZ, BODIES, SEEDS, LATA = ("D0", "D"), ("KW", "PR"), tuple(range(12)), 1
 DUZY, NISKA = 0.90, 0.50  # „duży błąd” = górne 10% błędu; „niska rozbieżność” = dolne 50% rozbieżności
+DUZY_MM = (10.0, 20.0)  # drugi sposób: „duży błąd” = błąd położenia większy niż tyle milimetrów (stały próg)
+KOSZE = 5  # krzywa kalibracji: 5 równolicznych przedziałów rozbieżności
 POCZ, KON = (25, 250), (1750, 2000)  # początek (od pierwszego uczenia do 250. pchnięcia) i koniec uczenia
 
 
@@ -76,10 +78,26 @@ def miary(r):
             return None
         duze = err[m] >= np.quantile(err[m], DUZY)
         return float((U[m][duze] <= np.quantile(U[m], NISKA)).mean())
+    def zgodna_mm(m, prog):  # to samo przy stałym progu błędu położenia [mm]; obok odsetek pchnięć z takim błędem
+        duze = r[m, 6] > prog
+        if m.sum() < 40 or duze.sum() < 5:
+            return None, float(duze.mean()) if m.any() else None
+        return float((U[m][duze] <= np.quantile(U[m], NISKA)).mean()), float(duze.mean())
+
+    def kalibracja(m):  # średni rzeczywisty błąd w 5 równolicznych przedziałach rozbieżności (od najmniejszej do największej)
+        if m.sum() < 50:
+            return None
+        kosz = np.searchsorted(np.quantile(U[m], np.linspace(0, 1, KOSZE + 1)[1:-1]), U[m], side="right")
+        return dict(blad_mm=[float(r[m, 6][kosz == k].mean()) for k in range(KOSZE)], blad_deg=[float(r[m, 7][kosz == k].mean()) for k in range(KOSZE)],
+                    blad_modelu=[float(err[m][kosz == k].mean()) for k in range(KOSZE)], rozbieznosc=[float(U[m][kosz == k].mean()) for k in range(KOSZE)])
     okna = dict(caly=t >= 0, poczatek=(t >= POCZ[0]) & (t < POCZ[1]), koniec=(t >= KON[0]) & (t < KON[1]))
     for n, m in okna.items():
         out[f"zgodna_pomylka_{n}"] = zgodna(m)
         out[f"zgodna_pomylka_{n}_poza_lata"] = zgodna(m & ~lat)
+        for prog in DUZY_MM:
+            out[f"zgodna_pomylka_{n}_ponad_{prog:.0f}mm"], out[f"odsetek_{n}_ponad_{prog:.0f}mm"] = zgodna_mm(m, prog)
+            out[f"zgodna_pomylka_{n}_poza_lata_ponad_{prog:.0f}mm"] = zgodna_mm(m & ~lat, prog)[0]
+        out[f"kalibracja_{n}"], out[f"kalibracja_{n}_poza_lata"] = kalibracja(m), kalibracja(m & ~lat)
         for gdzie, mm in (("lata", m & lat), ("poza_lata", m & ~lat), ("razem", m)):
             out[f"spearman_U_{n}_{gdzie}"] = spearman(U[mm], err[mm])
             out[f"spearman_V_{n}_{gdzie}"] = spearman(V[mm], err[mm])
@@ -99,7 +117,8 @@ def miary(r):
 def zbierz():
     out = dict(opis="ANALIZA DODATKOWA, NIEZAREJESTROWANA; nie zmienia werdyktu E9. Rozbieżność U = wariancja średnich 5 modeli (suma po 3 składowych skutku, jednostki modelu); "
                     "błąd = kwadrat błędu średniej zespołu w tych samych jednostkach. „Zgodna pomyłka” = odsetek dużych błędów (górne 10%) poprzedzonych niską rozbieżnością (dolne 50%); "
-                    "przy braku związku 0,50, przy idealnym ostrzeganiu 0. Modele sprzed każdego pchnięcia odtworzone przez powtórzenie uczenia na zapisanych danych.",
+                    "przy braku związku 0,50, przy idealnym ostrzeganiu 0. Duży błąd liczony na dwa sposoby: górne 10% błędu modelu oraz błąd położenia > 10 mm (i > 20 mm). "
+                    "Krzywa kalibracji: średni rzeczywisty błąd w 5 równolicznych przedziałach rozbieżności. Przewidywań 5 modeli nie było w dziennikach: modele sprzed każdego pchnięcia odtworzone przez powtórzenie uczenia na zapisanych danych.",
                definicje=dict(duzy_blad_kwantyl=DUZY, niska_rozbieznosc_kwantyl=NISKA, poczatek=POCZ, koniec=KON, lata=LATA), biegi={}, srednie={}, odtworzenie={})
     for b in BODIES:
         for u in UCZ:
@@ -118,6 +137,10 @@ def zbierz():
                 v = [x[k] for x in R if x[k] is not None]
                 if k.endswith("kwantyle"):
                     sr[k] = np.mean(v, 0).round(5).tolist()
+                elif k.startswith("kalibracja"):
+                    sr[k] = {kk: np.mean([x[kk] for x in v], 0).round(4).tolist() for kk in v[0]} if v else None
+                    if v:  # w ilu biegach błąd [mm] w najwyższym przedziale rozbieżności jest większy niż w najniższym
+                        sr[k]["biegi_z_bledem_mm_rosnacym_od_1_do_5"] = f"{sum(x['blad_mm'][-1] > x['blad_mm'][0] for x in v)}/{len(v)}"
                 elif v:
                     sr[k] = dict(srednia=float(np.mean(v)), odch=float(np.std(v, ddof=1)) if len(v) > 1 else None, n=len(v),
                                  **(dict(dodatnie=int(sum(x > 0 for x in v))) if k.startswith("spearman") else {}))
@@ -127,6 +150,8 @@ def zbierz():
         g = lambda n: "brak" if n not in sr else f"{sr[n]['srednia']:.2f}"
         print(k, "| odtworzenie:", out["odtworzenie"][k], "| zgodna pomyłka: cały", g("zgodna_pomylka_caly"), "w oknach", g("zgodna_pomylka_w_oknach_250"), "początek", g("zgodna_pomylka_poczatek"), "koniec", g("zgodna_pomylka_koniec"),
               "| Spearman U: początek poza łatą", g("spearman_U_poczatek_poza_lata"), "w łacie", g("spearman_U_poczatek_lata"), "koniec poza łatą", g("spearman_U_koniec_poza_lata"), "w łacie", g("spearman_U_koniec_lata"),
+              "| > 10 mm: zgodna pomyłka", g("zgodna_pomylka_caly_ponad_10mm"), "przy odsetku pchnięć", g("odsetek_caly_ponad_10mm"), "| > 20 mm:", g("zgodna_pomylka_caly_ponad_20mm"), "przy", g("odsetek_caly_ponad_20mm"),
+              "| kalibracja mm (cały bieg, poza łatą):", (sr.get("kalibracja_caly_poza_lata") or {}).get("blad_mm"), "° :", (sr.get("kalibracja_caly_poza_lata") or {}).get("blad_deg"), (sr.get("kalibracja_caly_poza_lata") or {}).get("biegi_z_bledem_mm_rosnacym_od_1_do_5"),
               "| łata w dużych błędach", g("udzial_laty_w_duzych_bledach"), "wobec", g("udzial_laty_w_pchnieciach"))
 
 
