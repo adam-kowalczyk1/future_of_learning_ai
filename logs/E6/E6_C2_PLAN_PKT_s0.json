@@ -1,0 +1,29 @@
+{
+ "learner": "PLAN_PKT",
+ "body": "C2",
+ "seed": 0,
+ "lr": 0.0003,
+ "steps": 2400,
+ "params": 10032,
+ "Mp": 100,
+ "J_walidacja_po_krokach": {},
+ "koszt_z_gory": {
+  "kroki_treningu": 2400,
+  "partia": 256,
+  "horyzont": 110,
+  "kroki_symulacji": 67584000,
+  "epizody_eksploracji_prawdziwe": 60,
+  "uwaga": ""
+ },
+ "J_walidacja": 0.13734,
+ "oceny": {
+  "d4_b1.0_moving": 0.23069,
+  "d4_b1.0_static": 0.04121,
+  "d5_b1.0_moving": 0.22987,
+  "d5_b1.0_static": 0.04123,
+  "d6_b1.0_moving": 0.22846,
+  "d6_b1.0_static": 0.04126,
+  "d5_obrot15_moving": 0.24315
+ },
+ "czas_s": 2558.0
+}

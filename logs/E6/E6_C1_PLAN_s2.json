@@ -1,0 +1,41 @@
+{
+ "learner": "PLAN",
+ "body": "C1",
+ "seed": 2,
+ "lr": 0.003,
+ "steps": 2400,
+ "params": 136720,
+ "Mp": 100,
+ "J_walidacja_po_krokach": {},
+ "koszt_z_gory": {
+  "kroki_treningu": 2400,
+  "partia": 256,
+  "horyzont": 110,
+  "kroki_symulacji": 67584000,
+  "epizody_eksploracji_prawdziwe": 0,
+  "uwaga": ""
+ },
+ "J_walidacja": 0.14829,
+ "oceny": {
+  "d4_b0.45_moving": 0.31039,
+  "d4_b0.45_static": 0.01614,
+  "d4_b1.0_moving": 0.31015,
+  "d4_b1.0_static": 0.01613,
+  "d4_b1.8_moving": 0.30925,
+  "d4_b1.8_static": 0.01612,
+  "d5_b0.45_moving": 0.30845,
+  "d5_b0.45_static": 0.01634,
+  "d5_b1.0_moving": 0.30864,
+  "d5_b1.0_static": 0.01632,
+  "d5_b1.8_moving": 0.30837,
+  "d5_b1.8_static": 0.0163,
+  "d6_b0.45_moving": 0.30652,
+  "d6_b0.45_static": 0.01653,
+  "d6_b1.0_moving": 0.30616,
+  "d6_b1.0_static": 0.01649,
+  "d6_b1.8_moving": 0.30611,
+  "d6_b1.8_static": 0.01646,
+  "d5_obrot15_moving": 0.32607
+ },
+ "czas_s": 1282.1
+}

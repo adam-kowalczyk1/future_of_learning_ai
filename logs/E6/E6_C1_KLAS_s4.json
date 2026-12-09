@@ -1,0 +1,30 @@
+{
+ "learner": "KLAS",
+ "body": "C1",
+ "seed": 4,
+ "lr": 0.0,
+ "steps": 0,
+ "J_walidacja": 0.01833,
+ "oceny": {
+  "d4_b0.45_moving": 0.03009,
+  "d4_b0.45_static": 0.00556,
+  "d4_b1.0_moving": 0.03094,
+  "d4_b1.0_static": 0.0051,
+  "d4_b1.8_moving": 0.03252,
+  "d4_b1.8_static": 0.00467,
+  "d5_b0.45_moving": 0.0346,
+  "d5_b0.45_static": 0.00669,
+  "d5_b1.0_moving": 0.03538,
+  "d5_b1.0_static": 0.00617,
+  "d5_b1.8_moving": 0.037,
+  "d5_b1.8_static": 0.0056,
+  "d6_b0.45_moving": 0.0442,
+  "d6_b0.45_static": 0.00853,
+  "d6_b1.0_moving": 0.03986,
+  "d6_b1.0_static": 0.00771,
+  "d6_b1.8_moving": 0.04173,
+  "d6_b1.8_static": 0.00699,
+  "d5_obrot15_moving": 0.04748
+ },
+ "czas_s": 8.7
+}

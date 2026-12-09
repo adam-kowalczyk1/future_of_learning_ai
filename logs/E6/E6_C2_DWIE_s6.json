@@ -1,0 +1,35 @@
+{
+ "learner": "DWIE",
+ "body": "C2",
+ "seed": 6,
+ "lr": 0.01,
+ "steps": 4800,
+ "params": 141814,
+ "Mp": 100,
+ "J_walidacja_po_krokach": {},
+ "koszt_z_gory": {
+  "kroki_treningu": 4800,
+  "partia": 256,
+  "horyzont": 110,
+  "kroki_symulacji": 135168000,
+  "epizody_eksploracji_prawdziwe": 60,
+  "uwaga": "DWIE: doliczy\u0107 koszt PLAN tego samego ziarna (etap 1)"
+ },
+ "J_walidacja": 0.0301,
+ "oceny": {
+  "d4_b1.0_moving": 0.03914,
+  "d4_b1.0_static": 0.01497,
+  "d4_b1.0_moving_przeciety": 0.6038,
+  "d4_b1.0_moving_atrapy": 0.36183,
+  "d5_b1.0_moving": 0.04126,
+  "d5_b1.0_static": 0.01571,
+  "d5_b1.0_moving_przeciety": 0.58479,
+  "d5_b1.0_moving_atrapy": 0.3701,
+  "d6_b1.0_moving": 0.05141,
+  "d6_b1.0_static": 0.01684,
+  "d6_b1.0_moving_przeciety": 0.56987,
+  "d6_b1.0_moving_atrapy": 0.36209,
+  "d5_obrot15_moving": 0.06054
+ },
+ "czas_s": 9642.3
+}

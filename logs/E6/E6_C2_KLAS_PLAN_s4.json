@@ -1,0 +1,18 @@
+{
+ "learner": "KLAS_PLAN",
+ "body": "C2",
+ "seed": 4,
+ "lr": 0.0,
+ "steps": 0,
+ "J_walidacja": 0.19388,
+ "oceny": {
+  "d4_b1.0_moving": 0.3887,
+  "d4_b1.0_static": 0.02128,
+  "d5_b1.0_moving": 0.37921,
+  "d5_b1.0_static": 0.02142,
+  "d6_b1.0_moving": 0.35933,
+  "d6_b1.0_static": 0.02127,
+  "d5_obrot15_moving": 0.33667
+ },
+ "czas_s": 9.6
+}

@@ -5,6 +5,16 @@ Ostatnia aktualizacja: 2026-12-03 09:35 (cel v4: priorytet nowości). Zakończon
 
 Warunki stałe: (a) bramka nowości PRZED prerejestracją — `ZNANE` / `CZĘŚCIOWO ZNANE` / `NIE ZNALAZŁEM`, szukać też pod nazwą zjawiska ogólnego; `ZNANE` tylko jako kontrola; (b) punkt odniesienia obejmuje najlepszą tanią metodę klasyczną (kompresory dla bpb; n-gram klasowy 59,6% dla gramatyki); (c) każda strona strojona z optimum wewnątrz siatki; (d) ENERGIA ≠ FLOPs; (e) czas zmierzony zegarem na spokojnej maszynie; (f) pierwszy test tani i zabójczy; (g) src/eval/ nietykalne po zapisaniu sumy.
 
+## STAN 2026-12-09 02:50 UTC: E6 POTWIERDZONE (Iteracja 99, findings 1zk); następna dokładka pod kamerę OV9281
+- E6: szybka droga na położeniu celu w obrazie co klatkę zmniejsza błąd 4,6–6,5× wobec samego planisty i 3,4–4,7× wobec jednej sieci przy równym budżecie. Ale: sama szybka droga (bez planisty) jest w zakresie treningu równie dobra, a klasyczne serwowanie wizyjne lepsze na C1 o 35% i nieodróżnialne na C2.
+- **Do kolejki (z E6), w kolejności:**
+  1. **Dokładka pod kamerę** (zgoda użytkownika, `scripts/E6_kamera.py`): te same sieci przy opóźnieniu klatki 20–80 ms (OV9281) i przy ok. 33 klatkach/s (D415); czy przewaga szybkiej drogi przetrwa.
+  2. **Kiedy planista jest potrzebny?** W E6 cel jest zawsze w kadrze i jeden. Test: obiekt wychodzi z pola widzenia albo jest przesłonięty na 0,3–1 s, albo są dwa obiekty i tylko planista wie, który jest celem. Przewidywanie: tam SZYBKA sama i KLAS tracą, DWIE trzyma.
+  3. **JEDEN z tą samą liczbą kroków uczenia co DWIE łącznie** (DWIE dostał 2–3× więcej) — kontrola kosztu z góry.
+  4. **Klasyka strojona pod zmiany kierunku** (krótsze okno prędkości) — czy przewaga dostrojonych dróg szybkich po zmianie na C2 (23–34%) przetrwa.
+  5. Kamera obrócona jako zmiana po treningu z próbami (dziś tylko zerowy strzał): ile prób potrzebuje DWIE, żeby wrócić do poziomu sprzed obrotu.
+- Błąd analizy E6 (ujawniony w findings 1zk): do „J ruchomy” wpadł klucz z obróconą kamerą. Nauka na przyszłość: klucze warunków pobocznych nazywać tak, żeby nie pasowały do wzorca miary głównej, i sprawdzać listę kluczy w teście analizy.
+
 ## STAN 2026-12-08 01:40 UTC: E5c POTWIERDZONE (Iteracja 98, findings 1zj); E6 (wizja dwiema drogami) w strojeniu
 - E5c: bogatszy plan (8 punktów na 1 s) prawie połowi błąd uczonego planisty; pętla przy napędzie bije kawałek momentów bez pętli. Ale klasyka znająca rodzaj ruchu (sinusoida) wygrywa przy K ≥ 4. Do kolejki: cel o ruchu spoza rodziny klasyki (odcinki, zatrzymania, zmiany kierunku) — tu uczony planista może mieć sens; E6 ma już zmiany kierunku jako zmianę po treningu.
 - E6: bieg pełny od 2026-12-08 06:22 UTC (Iteracja 99, prerejestracja 424f208), ok. 15–16 h.

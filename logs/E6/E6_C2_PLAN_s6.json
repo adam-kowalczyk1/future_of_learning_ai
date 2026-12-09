@@ -1,0 +1,29 @@
+{
+ "learner": "PLAN",
+ "body": "C2",
+ "seed": 6,
+ "lr": 0.003,
+ "steps": 4800,
+ "params": 139568,
+ "Mp": 100,
+ "J_walidacja_po_krokach": {},
+ "koszt_z_gory": {
+  "kroki_treningu": 4800,
+  "partia": 256,
+  "horyzont": 110,
+  "kroki_symulacji": 135168000,
+  "epizody_eksploracji_prawdziwe": 60,
+  "uwaga": ""
+ },
+ "J_walidacja": 0.11946,
+ "oceny": {
+  "d4_b1.0_moving": 0.22386,
+  "d4_b1.0_static": 0.0239,
+  "d5_b1.0_moving": 0.22378,
+  "d5_b1.0_static": 0.02416,
+  "d6_b1.0_moving": 0.22501,
+  "d6_b1.0_static": 0.02443,
+  "d5_obrot15_moving": 0.22725
+ },
+ "czas_s": 5961.5
+}

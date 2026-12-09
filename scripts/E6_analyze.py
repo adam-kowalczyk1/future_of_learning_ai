@@ -1,5 +1,8 @@
 """Analiza E6 według plans/E6.json (napisana przed pilotem). Użycie: E6_analyze.py [pilot|main] → logs/E6/analysis_<etap>.json
-J = średnia z d 4–6 (i tarć C1) na obiekcie ruchomym 0,5 Hz; pary po ziarnie, sign_flip_p dokładny, jednostronny."""
+J = średnia z d 4–6 (i tarć C1) na obiekcie ruchomym 0,5 Hz; pary po ziarnie, sign_flip_p dokładny, jednostronny.
+Dopisane po biegu głównym (Iteracja 99): zarejestrowane J ruchome niechcący obejmuje też klucz d5_obrot15_moving (kamera
+obrócona, 1 z 10 składników). „E6_analyze.py main obrot” liczy to samo bez kluczy z „obrot” → analysis_main_bez_obrot.json;
+bez trzeciego argumentu analiza jest taka jak zarejestrowana."""
 import json
 import sys
 from pathlib import Path
@@ -12,13 +15,17 @@ from src.analysis.trials import sign_flip_p, summarize
 
 D = ROOT / "logs" / "E6"
 FAMS = ("DWIE", "PLAN", "JEDEN", "PLAN_PKT", "SZYBKA", "KLAS", "KLAS_PLAN")
+SKIP = ""  # fragment klucza pomijany w J; "" = analiza zarejestrowana
 
 
 def J(o, suffix, d=None):
-    return float(np.mean([v for k, v in o.items() if k.endswith(suffix) and k.startswith("d") and (d is None or k.startswith(f"d{d}_"))]))
+    return float(np.mean([v for k, v in o.items() if k.endswith(suffix) and k.startswith("d") and (d is None or k.startswith(f"d{d}_"))
+                          and not (SKIP and SKIP in k)]))
 
 
-def main(stage="main"):
+def main(stage="main", skip=""):
+    global SKIP
+    SKIP = skip
     seeds = [100, 101] if stage == "pilot" else list(range(12))
     out, v = {"etap": stage, "ziarna": seeds, "ciala": {}}, {}
     for b in ("C1", "C2"):
@@ -68,7 +75,7 @@ def main(stage="main"):
         odr = all(x["szybka_nie_pomaga"] for x in v.values()) or all(x["jeden_rowny"] for x in v.values())
         v["werdykt"] = "POTWIERDZONE" if pot else "ODRZUCONE" if odr else "NIEROZSTRZYGNIĘTE"
     out["werdykt"] = v
-    json.dump(out, open(D / f"analysis_{stage}.json", "w"), indent=1, ensure_ascii=False)
+    json.dump(out, open(D / f"analysis_{stage}{'_bez_' + skip if skip else ''}.json", "w"), indent=1, ensure_ascii=False)
     for b, c in out["ciala"].items():
         print(b, "J ruchomy", c["J_ruchomy"])
         print("   nieruchomy", c["J_nieruchomy"], "| obrót 15°", c["J_obrot15"])

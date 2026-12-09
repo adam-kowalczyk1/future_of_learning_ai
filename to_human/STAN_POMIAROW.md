@@ -1,4 +1,4 @@
-# Stan pomiarów — gałąź `pomiary-lokalne` (2026-12-08 01:45 UTC)
+# Stan pomiarów — gałąź `pomiary-lokalne` (2026-12-09 02:55 UTC)
 
 Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny test ze zmianą znaku po ziarnach (12 ziaren → minimum 1/4096), chyba że napisano inaczej. Szczegóły i pełne liczby: `findings.md` (sekcje 1z–1zg), raporty `to_human/RAPORT_E*.md`.
 
@@ -83,6 +83,17 @@ Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny tes
   - kontrola negatywna (cel nieruchomy): rozrzut 2,1% / 2,5%.
 - **Zmiany po prerejestracji:** brak (zmiany po pilocie zapisane w prerejestracji).
 
+## E6 — kamera na nadgarstku: planista co 1 s + szybka droga co klatkę (Iteracja 99)
+- **Stan:** skończony (bieg 2026-12-08 06:22 – 2026-12-09 02:20 UTC, 19 h 57 min; szacunek był 15–16 h).
+- **Werdykt: POTWIERDZONE.** Na obu ciałach DWIE ≤ 0,80 × PLAN i ≤ 0,80 × JEDEN (p = 1/4096, 12/12 ziaren).
+- **Liczby** (`logs/E6/analysis_main_bez_obrot.json`), J ruchomy bez składnika z obróconą kamerą:
+  - DWIE 0,056 (C1) / 0,034 (C2); PLAN 0,301 / 0,222; JEDEN 0,228 / 0,159; SZYBKA 0,060 / 0,033; KLAS 0,036 / 0,039;
+  - DWIE / PLAN 0,185 / 0,153; DWIE / JEDEN 0,244 / 0,213 (zarejestrowane: 0,188 / 0,219 i 0,249 / 0,297);
+  - sama szybka droga ≈ para w zakresie treningu; klasyka lepsza na C1 o 35%, na C2 bez różnicy;
+  - kanał przecięty 2,3–3,1× gorszy od samego planisty; obiekt nieruchomy: DWIE / PLAN 0,68 / 0,51 (kontrola negatywna nie przeszła względnie).
+- **Zmiany po prerejestracji:** wariant analizy bez składnika z obróconą kamerą (błąd skryptu wykryty po biegu; werdykt ten sam w obu wersjach; opis w `findings.md` 1zk i w PREREG).
+- **Raport:** `to_human/RAPORT_E6.md`.
+
 ## Commity od ostatniego raportu (`git log --oneline 49d4022..HEAD`, przed tym commitem)
 ```
 2828d2d research(protocol): Iteracja 96c — dokładka E5
@@ -112,8 +123,10 @@ ab7c555 Korekta po przeglądzie (E1, E2, E5)
 - **Podwójne liczenie.** Dwóch wykonawców biegu liczyło czasem ten sam element. Wyniki są te same, strata tylko na czasie.
 - **Pomyłki w raportowaniu:** postęp E3 liczony razem z plikami pilota (zawyżony, poprawiony); godziny w części wpisów szacowane zamiast z zegara (poprawione).
 - **Kolizja nazw:** nadpisałem plik analizy 96c; przywróciłem go z gita pod nową nazwą.
+- **Błąd analizy E6:** do głównej miary wpadł jeden pomiar z obróconą kamerą (wzorzec nazw kluczy). Wykryty po biegu, ujawniony, policzone obie wersje.
+- **Szacunki czasu E6 za niskie:** bieg trwał 20 h zamiast 15–16 h (9 procesów naraz liczy wolniej niż 4 w pilocie; komputer bywał zajęty innymi zadaniami). W połowie nocy podałem też za późną godzinę końca (8–9 UTC), bo liczyłem z chwilowego, wolnego tempa.
 - **Dławienie przez macOS:** procesy z aplikacji są dławione, gdy okno jest schowane, więc biegi idą przez launchd z ProcessType Interactive.
 
 ## Co liczę teraz i co dalej
-- **Teraz:** E6 (wizja dwiema drogami) — strojenie tempa uczenia, rozszerzone przy krawędzi siatki.
-- **Dalej:** pilot E6 (ziarna 100 i 101), szacunek czasu; jeśli całość > 6 h — propozycja rdzenia i pytanie do użytkownika. Potem prerejestracja (Iteracja 99) i bieg.
+- **Teraz:** dokładka E6 pod kamerę — te same sieci przy opóźnieniu klatki 20–80 ms (OV9281, kamera docelowa) i przy ok. 33 klatkach/s (D415, zapasowa). Tylko ocena, bez uczenia; kryteria dopisuję do PREREG przed pomiarem.
+- **Dalej (propozycja):** zadanie, w którym planista jest potrzebny — obiekt znika z kadru albo są dwa obiekty. Potem, na prośbę: chwytanie i odkładanie w symulacji z obrazem pod OV9281.

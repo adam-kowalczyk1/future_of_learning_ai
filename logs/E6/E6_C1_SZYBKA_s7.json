@@ -1,0 +1,41 @@
+{
+ "learner": "SZYBKA",
+ "body": "C1",
+ "seed": 7,
+ "lr": 0.003,
+ "steps": 2400,
+ "params": 1602,
+ "Mp": null,
+ "J_walidacja_po_krokach": {},
+ "koszt_z_gory": {
+  "kroki_treningu": 2400,
+  "partia": 256,
+  "horyzont": 110,
+  "kroki_symulacji": 67584000,
+  "epizody_eksploracji_prawdziwe": 0,
+  "uwaga": ""
+ },
+ "J_walidacja": 0.03315,
+ "oceny": {
+  "d4_b0.45_moving": 0.05441,
+  "d4_b0.45_static": 0.007,
+  "d4_b1.0_moving": 0.05548,
+  "d4_b1.0_static": 0.00677,
+  "d4_b1.8_moving": 0.05725,
+  "d4_b1.8_static": 0.00657,
+  "d5_b0.45_moving": 0.06086,
+  "d5_b0.45_static": 0.00729,
+  "d5_b1.0_moving": 0.06191,
+  "d5_b1.0_static": 0.00705,
+  "d5_b1.8_moving": 0.06362,
+  "d5_b1.8_static": 0.00681,
+  "d6_b0.45_moving": 0.0656,
+  "d6_b0.45_static": 0.00794,
+  "d6_b1.0_moving": 0.06653,
+  "d6_b1.0_static": 0.00761,
+  "d6_b1.8_moving": 0.06816,
+  "d6_b1.8_static": 0.00733,
+  "d5_obrot15_moving": 0.06379
+ },
+ "czas_s": 1718.8
+}
