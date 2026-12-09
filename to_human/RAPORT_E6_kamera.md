@@ -1,6 +1,6 @@
 # Dokładka E6 — czy wynik przetrwa prawdziwszą kamerę? (Iteracja 99b, 2026-12-09)
 
-**Co sprawdzaliśmy:** w E6 klatka z kamery docierała po 20 ms, 50 razy na sekundę. Prawdziwa kamera USB zwykle spóźnia się bardziej. Wziąłem te same wyuczone sieci (bez ponownego uczenia) i oceniłem je, gdy klatka dociera po 20, 40, 60 i 80 ms (zakres dla OV9281) oraz przy ok. 33 klatkach na sekundę (D415). Klasyka dostała te same warunki, ale wie, ile lat ma klatka.
+**Co sprawdzaliśmy:** w E6 klatka z kamery docierała po 20 ms, 50 razy na sekundę. Prawdziwa kamera USB zwykle spóźnia się bardziej. Wziąłem te same wyuczone sieci (bez ponownego uczenia) i oceniłem je, gdy klatka dociera po 20, 40, 60 i 80 ms (zakres dla OV9281) oraz przy ok. 33 klatkach na sekundę (D415). Klasyka dostała te same warunki, ale wie, jak stara jest klatka.
 
 12 ziaren, dwa ciała. Kryteria zapisane przed pomiarem (PREREG.md, commit e15280e).
 
