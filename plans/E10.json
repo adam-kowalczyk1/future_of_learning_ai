@@ -20,7 +20,7 @@
   "SO-ARM100 (serwa pozycyjne, MuJoCo) + klocek kwadratowy 4 × 4 × 3 cm, 50 g, tarcie 0,6 (src/sim/pchanie.py, KW)",
   "SO-ARM100 + klocek prostokątny 6 × 3 × 3 cm, 100 g, tarcie 0,3 (PR)"
  ],
- "zadanie_przed": "runda 0: uczeń E9 po 500 pchnięciach zabawy (najlepszy według analizy E9: średnia ocen 400, 500, 600 przy 5 mm / 5°, oba ciała); ten sam świat, klocek i łata szumu",
+ "zadanie_przed": "runda 0: uczeń E9 po 250 pchnięciach zabawy (najlepszy według analizy biegu głównego E9: średnia ocen 200 i 300 przy 5 mm / 5°, łata włączona, oba ciała); ten sam świat, klocek i łata szumu",
  "zadanie_po": "to samo zadanie (klocek do celu x, y, kąt w ≤ 10 pchnięciach; próg główny 5 mm i 5°, drugorzędny 15 mm i 15°) po 1, 2 i 3 rundach pętli po 300 pchnięć",
  "odleglosc_zadan": {
   "definicja": "nie dotyczy — jedno zadanie; rundy różnią się tylko liczbą i pochodzeniem danych",
@@ -38,7 +38,7 @@
    "rola": "badany",
    "opis": "pełna pętla: zbiera bieżąca wersja; do puli wszystkie pchnięcia, każde jako przykład skutku, który naprawdę spowodowało; bramka i miary z prawdziwej kotwicy",
    "koszt_z_gory": {
-    "proby": 1400,
+    "proby": 1150,
     "kroki_symulacji": 0,
     "godziny_gpu": 0
    }
@@ -48,7 +48,7 @@
    "rola": "bez_mechanizmu",
    "opis": "jak A, ale zbiera zawsze uczeń z rundy 0 (te same dane bez aktualizacji zbierającego)",
    "koszt_z_gory": {
-    "proby": 1400,
+    "proby": 1150,
     "kroki_symulacji": 0,
     "godziny_gpu": 0
    }
@@ -58,7 +58,7 @@
    "rola": "bez_mechanizmu",
    "opis": "zamiast ćwiczenia celów 300 losowych pchnięć na rundę, jak uczeń L w E9 (najtańsza znana droga: więcej zabawy); ta sama bramka",
    "koszt_z_gory": {
-    "proby": 1400,
+    "proby": 1150,
     "kroki_symulacji": 0,
     "godziny_gpu": 0
    }
@@ -78,7 +78,7 @@
    "rola": "kontrola_negatywna",
    "opis": "jak A, ale skutki nowych pchnięć przypisane losowo innym pchnięciom (cele przepisane losowo); zysk ma zniknąć",
    "koszt_z_gory": {
-    "proby": 1400,
+    "proby": 1150,
     "kroki_symulacji": 0,
     "godziny_gpu": 0
    }
@@ -88,7 +88,7 @@
    "rola": "inny",
    "opis": "tylko próby uznane za udane (prawdziwa kotwica); ostatnie pchnięcie próby dostaje skutek „doszedłem do celu” (pierwotny cel)",
    "koszt_z_gory": {
-    "proby": 1400,
+    "proby": 1150,
     "kroki_symulacji": 0,
     "godziny_gpu": 0
    }
@@ -98,7 +98,7 @@
    "rola": "inny",
    "opis": "jak B, ale sędzia uznaje też 28% porażek o najmniejszym błędzie końcowym; ten sam sędzia w bramce; test liczy prawdziwa kotwica",
    "koszt_z_gory": {
-    "proby": 1400,
+    "proby": 1150,
     "kroki_symulacji": 0,
     "godziny_gpu": 0
    }
@@ -108,14 +108,24 @@
    "rola": "inny",
    "opis": "jak C, ale fałszywe sukcesy losowane spośród porażek (kontrola dla C)",
    "koszt_z_gory": {
-    "proby": 1400,
+    "proby": 1150,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "SUFIT",
+   "rola": "inny",
+   "opis": "górny punkt odniesienia: najlepszy uczeń E9 po ok. 10 000 pchnięć zabawy (wybór ucznia w pilocie: wszyscy czterej na 2 ziarnach), oceniony na tych samych celach testowych; luka = SUFIT − runda 0",
+   "koszt_z_gory": {
+    "proby": 10000,
     "kroki_symulacji": 0,
     "godziny_gpu": 0
    }
   }
  ],
  "miara": {
-  "kryterium": "GŁÓWNA: sukces na 50 stałych celach testowych (5 prób na cel, ≤ 10 pchnięć, próg 5 mm i 5°, prawdziwy stan) wersji obowiązującej po każdej rundzie (0–3); pary po ziarnie, sign_flip_p jednostronne. Kryteria rund (progi do kalibracji w pilocie): R1: A1 − A0 ≥ 10 p.p. (p < 0,01) i A1 > D1; R2: A2 − A1 ≥ 5 p.p. (p < 0,01), pokrycie R2 ≥ 90% pokrycia R1, regresja na 30 łatwych celach ≤ 5 p.p.; R3: A3 ≥ A2, przyrost < 2 p.p. = plateau. Osobno: A3 − B3 ≥ 10 p.p.; B − C rośnie od rundy 1 do 3 i ≥ 5 p.p. w rundzie 3; A − D, A − LOS, A − HEUR; NEG bez zysku. POBOCZNE po każdej rundzie i wariancie: sukces przy 15 mm / 15°, błąd końcowy (mm, °), odsetek celów z ≥ 1 sukcesem na 5 prób, pokrycie (2 × 2 cm × 8 kątów), rozrzut kierunku pchnięć, regresja, faktyczny odsetek fałszywych sukcesów w danych (C, CLOS), sukces kandydata także wtedy, gdy bramka go odrzuciła, odsetek przyjętych wersji, odległość wag od rundy 0, koszt (pchnięcia, czas symulacji), alarmy.",
+  "kryterium": "GŁÓWNA: sukces na 50 stałych celach testowych (5 prób na cel, ≤ 10 pchnięć, próg 5 mm i 5°, prawdziwy stan) wersji obowiązującej po każdej rundzie (0–3); pary po ziarnie, sign_flip_p jednostronne. Kryteria rund jako odsetek zamkniętej luki (luka = sufit − runda 0, sufit = najlepszy uczeń E9 po ok. 10 tys. pchnięć): R1: A1 − A0 ≥ 30% luki (i przyrost > 0 z p < 0,01) oraz A1 > D1; R2: A2 − A1 ≥ 15% luki (p < 0,01), spadek pokrycia z R1 do R2 nie większy niż 2 × rozrzut między ziarnami w wariancie D, regresja na 30 łatwych celach ≤ 5 p.p.; R3: A3 ≥ A2; przyrost < 2 p.p. = plateau. Osobno: A3 − B3 ≥ 10 p.p.; B − C rośnie od rundy 1 do 3 i ≥ 5 p.p. w rundzie 3; A − D, A − LOS, A − HEUR; NEG bez zysku. Ostateczne progi ustala pilot E10 i prerejestracja. POBOCZNE po każdej rundzie i wariancie: sukces przy 15 mm / 15°, błąd końcowy (mm, °), odsetek celów z ≥ 1 sukcesem na 5 prób, pokrycie (2 × 2 cm × 8 kątów), rozrzut kierunku pchnięć, regresja, faktyczny odsetek fałszywych sukcesów w danych (C, CLOS), sukces kandydata także wtedy, gdy bramka go odrzuciła, odsetek przyjętych wersji, odległość wag od rundy 0, koszt (pchnięcia, czas symulacji), alarmy.",
   "sustain": 1,
   "budzet_po_zmianie": 900
  },
@@ -124,17 +134,18 @@
  },
  "ziarna": {
   "pilot": 2,
+  "pilot_wariant_D_do_rozrzutu": 8,
   "glowne": 12
  },
  "werdykt": {
-  "potwierdzone": "na OBU ciałach: spełnione R1 i R2, A3 ≥ A2 oraz A3 > D3 z p < 0,01 (pętla rośnie przez co najmniej dwie rundy i bije te same dane z zamrożonym zbierającym)",
+  "potwierdzone": "na OBU ciałach: spełnione R1 (≥ 30% luki) i R2 (≥ 15% luki, bez zawężenia i regresji), A3 ≥ A2 oraz A3 > D3 z p < 0,01 (pętla rośnie przez co najmniej dwie rundy i bije te same dane z zamrożonym zbierającym)",
   "odrzucone": "na OBU ciałach: pętla staje po najwyżej jednej rundzie (średni przyrost A w rundzie 1 albo 2 poniżej progu plateau) albo A3 nie jest wyżej ani od D3, ani od LOS3",
   "nierozstrzygniete": "każdy inny układ"
  },
  "przewidywania": [
   {
-   "tekst": "P1: R1 w brzmieniu z propozycji (A1 − A0 ≥ 10 p.p.) spełnione na obu ciałach",
-   "p": 0.1
+   "tekst": "P1: R1 spełnione (A1 − A0 ≥ 30% luki, p < 0,01, A1 > D1) na obu ciałach",
+   "p": 0.3
   },
   {
    "tekst": "P2: A1 − A0 > 0 z p < 0,01 na obu ciałach",
@@ -146,7 +157,7 @@
   },
   {
    "tekst": "P4: pętla staje po najwyżej 2 rundach (przyrost w rundzie 3 < 2 p.p.) na obu ciałach",
-   "p": 0.75
+   "p": 0.7
   },
   {
    "tekst": "P5: A3 − D3 > 0 z p < 0,01 na obu ciałach",
@@ -187,17 +198,26 @@
   {
    "tekst": "P14: regresja A na łatwych celach ≤ 5 p.p. we wszystkich rundach na obu ciałach",
    "p": 0.85
+  },
+  {
+   "tekst": "P15: R2 spełnione (A2 − A1 ≥ 15% luki, p < 0,01, bez zawężenia i regresji) na obu ciałach",
+   "p": 0.2
+  },
+  {
+   "tekst": "P16: luka (sufit − runda 0) ≥ 15 p.p. na obu ciałach",
+   "p": 0.75
   }
  ],
- "rdzen_jesli_za_dlugo": "A, B, D, NEG, jedno ciało (KW), 12 ziaren; C, CLOS, LOS i drugie ciało jako dokładka (z pilota: pełny układ to ok. 1,5–2 h, rdzeń niepotrzebny)",
+ "rdzen_jesli_za_dlugo": "A, B, D, NEG, jedno ciało (KW), 12 ziaren; C, CLOS, LOS i drugie ciało jako dokładka (szacunek z próby technicznej: pełny układ ok. 2 h + sufit ok. 2 h — rdzeń raczej niepotrzebny; ostatecznie po pilocie)",
  "ograniczenia_z_gory": [
   "tylko symulacja; kotwica = stan klocka z symulatora z szumem jak z kamery",
   "uczeń to model w przód + przeszukanie, nie polityka: „tylko sukcesy” oznacza tu filtr danych, a błąd sędziego wchodzi jako błędny skutek ostatniego pchnięcia próby — inaczej niż przy naśladowaniu własnych sukcesów w literaturze",
-  "runda 0 jest już blisko sufitu ucznia (ok. 0,6–0,75 wobec ok. 0,8 po 2000 pchnięciach): progi 10 i 5 p.p. z propozycji mogą być nieosiągalne — kalibracja po pilocie",
-  "pokrycie z 300 pchnięć ma szum rzędu kilku procent (w próbie na jednym ziarnie zamrożony zbierający: 0,25 → 0,23): próg alarmu 10% do kalibracji na tle wariantu D",
   "bramka i alarmy nie zatrzymują wariantów D i LOS (zbierający się nie zmienia) — alarmy są tam tylko zapisywane jako tło",
-  "cele ćwiczeń losowane równomiernie; klocek zostaje tam, gdzie stanął (bez resetu między celami)"
+  "cele ćwiczeń losowane równomiernie; klocek zostaje tam, gdzie stanął (bez resetu między celami)",
+  "sufit to uczeń tej samej budowy po 10 tys. pchnięć zabawy, nie granica zadania: pętla może go w zasadzie przekroczyć",
+  "alarmy pokrycia i ujednolicenia pchnięć: próg = spadek większy niż 2 × rozrzut między ziarnami w wariancie D (8 ziaren pilota); w samym pilocie te alarmy są wyłączone (progu jeszcze nie ma)",
+  "gdy luka < 3 p.p., kryteria rund nie mają sensu — zatrzymać się i zapytać użytkownika"
  ],
- "proba_techniczna": "jedno ziarno (KW, 100, runda 0 = LP z pilota E9), wszystkie warianty poza LOS, przed napisaniem analizy: sukces testowy po rundach 0–3: A 0,744 → 0,768 → 0,788 → 0,788; B 0,744 → 0,764 → 0,812 → 0,812; C 0,744 → 0,700 → 0,700 → 0,700; CLOS 0,744 → 0,708 → 0,752 → 0,752; D 0,744 → 0,768 → 0,768 → 0,776; NEG bez zmian (bramka odrzuciła wszystkie rundy). Jedno ziarno — nie tendencja.",
- "decyzje_uzytkownika_2026-12-09": "próg główny 5 mm i 5° (15 mm i 15° drugorzędnie); runda 0 = najlepszy uczeń E9 po 500 pchnięciach; start dopiero po werdykcie E9; zatrzymać się i zapytać po pilocie, gdy runda 0 < 20% sukcesu i przed czymkolwiek poza symulacją"
+ "proba_techniczna": "jedno ziarno (KW, 100, runda 0 = LP z pilota E9), wszystkie warianty poza LOS, przed napisaniem analizy: sukces testowy po rundach 0–3: A 0,744 → 0,768 → 0,788 → 0,788; B 0,744 → 0,764 → 0,812 → 0,812; C 0,744 → 0,700 → 0,700 → 0,700; CLOS 0,744 → 0,708 → 0,752 → 0,752; D 0,744 → 0,768 → 0,768 → 0,776; NEG bez zmian (bramka odrzuciła wszystkie rundy). Jedno ziarno — nie tendencja. Uwaga: ta próba była z rundą 0 po 500 pchnięciach i starymi kryteriami (+10 / +5 p.p.), przed decyzją użytkownika o rundzie 0 po 250 pchnięciach i kryteriach jako odsetku luki.",
+ "decyzje_uzytkownika_2026-12-09": "próg główny 5 mm i 5° (15 mm i 15° drugorzędnie); start dopiero po werdykcie E9; wariant LOS (więcej losowych pchnięć) zostaje jako punkt odniesienia; runda 0 = uczeń E9 po ok. 250 pchnięciach (nie 500); sufit = najlepszy uczeń po ok. 10 tys. pchnięć; kryteria rund jako odsetek zamkniętej luki do sufitu (R1 ≥ 30%, R2 ≥ 15%, R3 bez spadku) zamiast +10 / +5 punktów; alarm pokrycia = spadek większy niż 2 × rozrzut między ziarnami w wariancie D; ostateczne progi w pilocie E10 i w prerejestracji; zatrzymać się i zapytać po pilocie, gdy runda 0 < 20% sukcesu i przed czymkolwiek poza symulacją"
 }

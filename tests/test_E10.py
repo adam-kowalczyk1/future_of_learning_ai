@@ -79,12 +79,14 @@ def test_klasyka_bez_uczenia_na_celach_testowych(tmp_path, monkeypatch):
     assert 0 <= o["sukces"] <= o["co_najmniej_raz_na_5"] <= 1 and (tmp_path / "E10_KW_HEUR_s0.json").exists()
 
 
-def test_analiza_na_sztucznych_wynikach_petla_rosnaca_przez_dwie_rundy_daje_potwierdzenie(tmp_path, monkeypatch):
+def test_analiza_na_sztucznych_wynikach_petla_zamykajaca_luke_przez_dwie_rundy_daje_potwierdzenie(tmp_path, monkeypatch):
     spec = importlib.util.spec_from_file_location("E10_analyze", "scripts/E10_analyze.py")
     an = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(an)
     monkeypatch.setattr(an, "D", tmp_path)
     rng = np.random.default_rng(0)
+    (tmp_path / "progi.json").write_text(json.dumps(dict(sufit_uczen="LP", alarmy=dict(KW=dict(pokrycie=0.03), PR=dict(pokrycie=0.03)))))
+    # sufit 0,8, runda 0 0,5: luka 0,3; A zamyka 50% w rundzie 1 i 33% w rundzie 2, potem staje
     krzywe = dict(A=[0.5, 0.65, 0.75, 0.76], B=[0.5, 0.55, 0.6, 0.6], C=[0.5, 0.5, 0.5, 0.45], CLOS=[0.5, 0.52, 0.55, 0.55], D=[0.5, 0.6, 0.62, 0.63], NEG=[0.5] * 4, LOS=[0.5, 0.58, 0.6, 0.62])
     for b in an.BODIES:
         for s in range(12):
@@ -92,7 +94,54 @@ def test_analiza_na_sztucznych_wynikach_petla_rosnaca_przez_dwie_rundy_daje_potw
                 rundy = [dict(runda=r, przyjeta=True, sukces=x + rng.normal(0, 0.01), pokrycie=0.25, latwe=1.0, rozrzut_phi=0.9, alarmy=[], kandydat=dict(sukces=x)) for r, x in enumerate(k)]
                 (tmp_path / f"main_{b}_{v}_s{s}.json").write_text(json.dumps(dict(uczen0="LP", rundy=rundy, zatrzymana=None)))
             (tmp_path / f"main_{b}_HEUR_s{s}.json").write_text(json.dumps(dict(sukces=0.4)))
+            (tmp_path / f"main_{b}_SUFIT-LP_s{s}.json").write_text(json.dumps(dict(sukces=0.8)))
     an.analiza("main")
     o = json.loads((tmp_path / "analysis_main.json").read_text())
     assert o["werdykt"] == "POTWIERDZONE" and o["KW"]["petla_staje_po_rundzie"] == 2 and o["KW"]["testy"]["A3 − B3"]["spelnione"]
+    assert abs(o["KW"]["odsetek_luki_na_runde"][0] - 0.5) < 0.05 and abs(o["KW"]["luka"] - 0.3) < 0.02
     assert o["KW"]["testy"]["B3 − C3"]["spelnione"] and not o["KW"]["testy"]["NEG3 − NEG0 (ma nie być zysku)"]["spelnione"]
+    # ta sama pętla przy sufitowi tuż nad rundą 0: luka za mała, kryteria rund niespełnione
+    for b in an.BODIES:
+        for s in range(12):
+            (tmp_path / f"main_{b}_SUFIT-LP_s{s}.json").write_text(json.dumps(dict(sukces=0.51)))
+    an.analiza("main")
+    o = json.loads((tmp_path / "analysis_main.json").read_text())
+    assert o["KW"]["luka_za_mala"] and o["werdykt"] != "POTWIERDZONE"
+
+
+def test_progi_alarmow_z_pilota_to_dwa_rozrzuty_wariantu_D_a_sufit_to_najlepszy_uczen(tmp_path, monkeypatch):
+    spec = importlib.util.spec_from_file_location("E10_analyze", "scripts/E10_analyze.py")
+    an = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(an)
+    monkeypatch.setattr(an, "D", tmp_path)
+    for b in an.BODIES:
+        for i, s in enumerate(an.S_D):
+            rundy = [dict(runda=r, pokrycie=0.2 + 0.01 * (i % 2), rozrzut_phi=0.9) for r in range(4)]
+            (tmp_path / f"pilot_{b}_D_s{s}.json").write_text(json.dumps(dict(rundy=rundy)))
+        for s in (100, 101):
+            for u, x in zip(an.UCZ9, (0.8, 0.7, 0.85, 0.75)):
+                (tmp_path / f"pilot_{b}_SUFIT-{u}_s{s}.json").write_text(json.dumps(dict(sukces=x)))
+    pr = an.progi_z_pilota()
+    sd = np.std([0.2, 0.21] * 4, ddof=1)
+    assert pr["sufit_uczen"] == "D" and abs(pr["alarmy"]["KW"]["pokrycie"] - 2 * sd) < 1e-9 and pr["alarmy"]["PR"]["rozrzut_phi"] < 1e-9
+
+
+def test_alarm_pokrycia_korzysta_z_progu_z_pliku(tmp_path, monkeypatch):
+    monkeypatch.setattr(E10, "OUT", tmp_path)
+    assert E10.progi_alarmow("KW") == {}
+    (tmp_path / "progi.json").write_text(json.dumps(dict(alarmy=dict(KW=dict(pokrycie=0.02)))))
+    assert E10.progi_alarmow("KW") == dict(pokrycie=0.02)
+
+
+def test_runda0_pilota_i_sufit_powstaja_w_katalogu_E10_i_petla_z_nich_rusza(tmp_path, monkeypatch):
+    src = tmp_path / "e9"
+    src.mkdir()
+    (src / "wybor.json").write_text(json.dumps(dict(KW=dict(lr=1e-3, kroki=20, k_obr=500.0))))
+    for k, v in dict(SRC=src, OUT=tmp_path, T0=25, N_WAL=3, N_TEST=3, N_LATWE=2, N_KAND_LATWE=3, PROB_TEST=2).items():
+        monkeypatch.setattr(E10, k, v)
+    E10.uczen_e9("L", "KW", 0, 50, "r0", 25, (25,))
+    assert (tmp_path / "r0_KW_lata1_L_s0_t25.pt").exists() and E9.OUT != tmp_path  # katalog E9 przywrócony
+    o = E10.bieg("A", "KW", 0, "r0", "L", rundy=1, n_runda=20)
+    assert o["rundy"][0]["pula"] == 25 and o["lr"] == 1e-3 and o["kroki"] == 20
+    s = E10.sufit("L", "KW", 0, n_push=50)
+    assert s["n_push"] == 50 and 0 <= s["sukces"] <= 1 and (tmp_path / "E10_KW_SUFIT-L_s0.json").exists()

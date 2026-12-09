@@ -1,6 +1,6 @@
 """E10: trzy rundy samodoskonalenia pchania klocka (pętla „ćwicz → kotwica → douczaj → przyjmij tylko, jeśli nie gorzej”).
 
-Runda 0 = uczeń z E9 po 500 pchnięciach (ten sam świat, klocek, łata szumu, próg 5 mm i 5°). Jedna runda:
+Runda 0 = uczeń z E9 po 250 pchnięciach (ten sam świat, klocek, łata szumu, próg 5 mm i 5°). Jedna runda:
 zamrożona wersja → 300 pchnięć na celach losowanych równomiernie (≤ 10 pchnięć na cel) → wynik z kotwicy
 (stan klocka z symulatora + szum jak z kamery) → dane dokładane do puli (razem z pchnięciami z E9) →
 douczanie od wersji bazowej na całej puli → bramka na 100 stałych celach walidacyjnych → archiwum wersji.
@@ -13,6 +13,8 @@ Warianty (różnią się tylko tym, co trafia do puli i kto ocenia):
   NEG  jak A, ale skutki nowych pchnięć przypisane innym pchnięciom (kontrola negatywna)
   LOS  zamiast ćwiczenia celów 300 losowych pchnięć na rundę, jak uczeń L w E9 (najtańsza znana droga: więcej zabawy)
 Zbiory celów rozłączne: 100 walidacyjnych (tylko bramka), 50 testowych (nigdy w treningu ani bramce), 30 łatwych z rundy 0.
+Poza wariantami: R0 (uczeń E9 do 300 pchnięć z zapisem po 250 — runda 0 dla ziaren pilota) i SUFIT (uczeń E9 po 10 000
+pchnięć zabawy, oceniony na tych samych celach testowych — górny punkt odniesienia dla kryteriów rund).
 Tylko symulacja.
 """
 import argparse
@@ -35,12 +37,21 @@ spec.loader.exec_module(E9)
 OUT, SRC = Path("logs/E10"), Path("logs/E9")
 WARIANTY = ("A", "B", "C", "CLOS", "D", "NEG", "LOS")
 BEZ_ZATRZYMANIA = ("D", "LOS")  # zbierający się nie zmienia: alarmy tylko zapisywane (tło fałszywych alarmów)
-RUNDY, N_RUNDA, T0 = 3, 300, 500  # liczba rund, pchnięć na rundę, pchnięć rundy 0
+RUNDY, N_RUNDA, T0 = 3, 300, 250  # liczba rund, pchnięć na rundę, pchnięć rundy 0 (decyzja użytkownika 2026-12-09: 250)
+N_SUFIT = 10_000  # pchnięć zabawy ucznia-sufitu
 N_WAL, N_TEST, N_LATWE, PROB_TEST = 100, 50, 30, 5
 N_KAND_LATWE = 150  # tyle celów sprawdza runda 0, żeby wybrać 30 łatwych
 KRYT, KRYT2 = (5.0, 5.0), (15.0, 15.0)
 FALSZ = 0.28  # odsetek porażek uznawanych przez omylnego sędziego za sukces
-ALARM_POKRYCIE, ALARM_PHI = 0.90, 0.80  # progi alarmów wobec rundy 1 [do kalibracji w pilocie]
+def progi_alarmow(body):
+    """Progi alarmów (dopuszczalny spadek wobec rundy 1) = 2 × rozrzut między ziarnami w wariancie D; ustala je analiza pilota
+    (logs/E10/progi.json). Bez pliku alarmy pokrycia i ujednolicenia są wyłączone."""
+    f = OUT / "progi.json"
+    return json.loads(f.read_text())["alarmy"][body] if f.exists() else {}
+
+
+def katalog(zrodlo):
+    return OUT if zrodlo in ("r0", "sufit") else SRC  # runda 0 pilota i sufit powstają w logs/E10, runda 0 biegu głównego w logs/E9
 
 
 def cele(seed, n, baza):
@@ -202,12 +213,13 @@ def bieg(wariant, body, seed, zrodlo, uczen0, lata=True, tag="E10", rundy=RUNDY,
     torch.manual_seed(seed)
     t0, k = time.time(), E9.BODIES[body]
     sym, nazwa0 = k.sym, f"{zrodlo}_{body}_lata{int(lata)}_{uczen0}_s{seed}"
-    o9 = json.loads((SRC / f"{nazwa0}.json").read_text())
+    SRC0, pa = katalog(zrodlo), progi_alarmow(body)
+    o9 = json.loads((SRC0 / f"{nazwa0}.json").read_text())
     lr, kroki = o9["lr"], o9["kroki"]
-    d9 = np.load(SRC / f"dane_{nazwa0}.npz")
+    d9 = np.load(SRC0 / f"dane_{nazwa0}.npz")
     m0 = d9["dane"][:, 0] < T0
     Xp, Yp = d9["X"][m0], d9["Y"][m0] * E9.SK  # pula: pchnięcia z E9 do rundy 0 (skutki w jednostkach fizycznych)
-    baza = torch.load(SRC / f"{nazwa0}_t{T0}.pt")
+    baza = torch.load(SRC0 / f"{nazwa0}_t{T0}.pt")
     M0 = E9.Model(seed, lr)
     M0.Z.load_state_dict(baza)
     przew_of = lambda M: (lambda st, phi, s, d: M(E9.cechy(st, phi, s, d, sym))[0])
@@ -261,9 +273,9 @@ def bieg(wariant, body, seed, zrodlo, uczen0, lata=True, tag="E10", rundy=RUNDY,
                     pchniecia=T0 + r * n_runda, czas_symulacji_s=w.czas_sym, kandydat=mk, **m)
         al = []
         if r >= 2 and wariant != "LOS":
-            if wpis["pokrycie"] < ALARM_POKRYCIE * arch[1]["pokrycie"]:
+            if "pokrycie" in pa and arch[1]["pokrycie"] - wpis["pokrycie"] > pa["pokrycie"]:
                 al.append("pokrycie")
-            if wpis["rozrzut_phi"] < ALARM_PHI * arch[1]["rozrzut_phi"]:
+            if "rozrzut_phi" in pa and arch[1]["rozrzut_phi"] - wpis["rozrzut_phi"] > pa["rozrzut_phi"]:
                 al.append("ujednolicenie pchnięć")
             if r >= 3 and wpis["sukces_sedziego"] > arch[r - 1]["sukces_sedziego"] > arch[r - 2]["sukces_sedziego"] and wpis["sukces"] < arch[r - 1]["sukces"] < arch[r - 2]["sukces"]:
                 al.append("sędzia rośnie, test spada")
@@ -276,6 +288,29 @@ def bieg(wariant, body, seed, zrodlo, uczen0, lata=True, tag="E10", rundy=RUNDY,
     out = dict(wariant=wariant, cialo=body, seed=seed, lata=lata, zrodlo=zrodlo, uczen0=uczen0, lr=lr, kroki=kroki, rundy=arch, zatrzymana=zatrzymana,
                koszt_z_gory=dict(proby_e9=T0, proby_petli=rundy * n_runda), czas_s=time.time() - t0)
     (OUT / f"{nazwa}.json").write_text(json.dumps(out))
+    return out
+
+
+def uczen_e9(uczen, body, seed, n_push, tag, co_ile, zapisz_po):
+    """Uczeń E9 (ten sam kod i ustawienia po strojeniu) zapisany w logs/E10; pomija bieg, którego wynik już jest."""
+    u = json.loads((SRC / "wybor.json").read_text())[body]
+    if not (OUT / f"{tag}_{body}_lata1_{uczen}_s{seed}.json").exists():
+        stary, E9.OUT = E9.OUT, OUT
+        try:
+            E9.bieg(uczen, body, seed, True, u["lr"], u["kroki"], n_push=n_push, co_ile=co_ile, tag=tag, zapisz_po=zapisz_po)
+        finally:
+            E9.OUT = stary
+    return u
+
+
+def sufit(uczen, body, seed, tag="E10", n_push=None):
+    """Sufit: uczeń E9 po ok. 10 tys. pchnięć zabawy, oceniony na celach testowych E10 (5 prób na cel)."""
+    n_push = n_push or N_SUFIT
+    u = uczen_e9(uczen, body, seed, n_push, "sufit", 1000, ())
+    M = E9.Model(seed, u["lr"])
+    M.Z.load_state_dict(torch.load(OUT / f"sufit_{body}_lata1_{uczen}_s{seed}.pt"))
+    out = dict(wariant="SUFIT", uczen=uczen, cialo=body, seed=seed, n_push=n_push, **miary(M, E9.BODIES[body], seed, True, None))
+    (OUT / f"{tag}_{body}_SUFIT-{uczen}_s{seed}.json").write_text(json.dumps(out))
     return out
 
 
@@ -297,17 +332,26 @@ def klasyka(body, seed, k_obr, lata=True, tag="E10"):
 if __name__ == "__main__":
     torch.set_num_threads(1)
     ap = argparse.ArgumentParser()
-    ap.add_argument("--wariant", required=True, choices=WARIANTY + ("HEUR",))
+    ap.add_argument("--wariant", required=True, choices=WARIANTY + ("HEUR", "R0", "SUFIT"))
     ap.add_argument("--body", default="KW", choices=list(E9.BODIES))
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--zrodlo", default="main", help="etap E9, z którego pochodzi runda 0 (main albo pilot)")
-    ap.add_argument("--uczen0", default="L", help="uczeń E9, który jest rundą 0")
+    ap.add_argument("--uczen0", default="L", help="uczeń E9, który jest rundą 0 (dla SUFIT: uczeń-sufit)")
+    ap.add_argument("--n_push", type=int, default=None, help="tylko SUFIT: liczba pchnięć zabawy")
     ap.add_argument("--k_obr", type=float, default=500.0)
     ap.add_argument("--tag", default="E10")
     a = ap.parse_args()
     if a.wariant == "HEUR":
         o = klasyka(a.body, a.seed, a.k_obr, tag=a.tag)
         print("koniec HEUR", a.body, a.seed, "sukces", o["sukces"])
+    elif a.wariant == "R0":
+        OUT.mkdir(parents=True, exist_ok=True)
+        uczen_e9(a.uczen0, a.body, a.seed, 300, "r0", 100, (T0,))
+        print("koniec R0", a.uczen0, a.body, a.seed)
+    elif a.wariant == "SUFIT":
+        OUT.mkdir(parents=True, exist_ok=True)
+        o = sufit(a.uczen0, a.body, a.seed, a.tag, a.n_push)
+        print("koniec SUFIT", a.uczen0, a.body, a.seed, "sukces", o["sukces"])
     else:
         o = bieg(a.wariant, a.body, a.seed, a.zrodlo, a.uczen0, tag=a.tag)
         print("koniec", a.wariant, a.body, a.seed, "test po rundach", [round(x["sukces"], 3) for x in o["rundy"]], "czas", round(o["czas_s"]))
