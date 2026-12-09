@@ -69,3 +69,33 @@ def test_no_frame_from_future_and_messages_delayed():
     changed = [t for t, k_prev, k in zip(calls[1:], seen, seen[1:]) if (k - k_prev).abs().max() > 2.0]
     assert changed and min(changed) >= jump + E.LAT
     assert all(torques[t].abs().sum() == 0 for t in range(5)) and torques[5].abs().sum() > 0
+
+
+def test_other_camera_rate_no_future_frame_and_clip_from_existing_frames(monkeypatch):
+    """Klatka co 3 kroki, opóźnienie 6: szybka droga i planista widzą tylko klatki z t − LAT lub starsze, a klip planisty
+    składa się z istniejących klatek, najbliższych odstępowi 100 ms."""
+    monkeypatch.setattr(E, "FR", 3)
+    monkeypatch.setattr(E, "LAT", 6)
+    q0, obj = E.tasks_e6(B1, 2, 3, kind="static")
+    seen, clips, jump = [], [], 40
+    moved = lambda t: obj(t) + (0.03 if t >= jump else 0.0)
+
+    class Spy:
+        kind, Mp = "DWIE", 50
+
+        def plan(s, q, dq, imgs, kps, found):
+            clips.append(kps.clone())
+            return q[:, None, :].repeat(1, E.K, 1)
+
+        def fast(s, k1, k0, f1, f0, q, dq, qr):
+            seen.append(k1.clone())
+            return torch.zeros_like(q)
+
+    with torch.no_grad():
+        E.rollout(Spy(), B1, B1.plant(B1.world(5)), q0, torch.zeros_like(q0), moved, 60, 5, (10.0, 0.5, B1.gravity(), B1.umax))
+    calls = [t for t in range(60) if (t - 6) % 3 == 0]
+    changed = [t for t, k_prev, k in zip(calls[1:], seen, seen[1:]) if (k - k_prev).abs().max() > 2.0]
+    assert changed and min(changed) == 48  # skok w 40 → pierwsza klatka po skoku z chwili 42, dostępna w 48
+    assert len(clips) == 2 and clips[0].shape[1] == E.CLIP
+    assert (clips[0][:, 0] - clips[0][:, -1]).abs().max() < 2.0  # t = 0: same klatki sprzed epizodu
+    assert (clips[1][:, 0] - clips[1][:, 1]).abs().max() > 2.0   # t = 50: najnowsza (42) po skoku, poprzednia (33) przed

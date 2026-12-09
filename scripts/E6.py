@@ -400,7 +400,7 @@ def rollout(L, body, plant, q, dq, tgt, T, d, ex, gen=None, noise=0.0, train=Fal
             k_, f_ = kp_override[tc]
         frames[tc] = (img, k_, f_, qo)
 
-    for tc in range(-LAT - CLIP_DT * (CLIP - 1) - FR, 0, FR):
+    for tc in range(((-LAT - CLIP_DT * (CLIP - 1)) // FR - 1) * FR, 0, FR):  # wielokrotności FR (FR = 2, LAT = 2: od −74 jak w biegu głównym)
         capture(tc, q, q)
     plans, corrs, klas, hist = [], [], [], []
     frozen, err, loss, up, q_init = None, torch.zeros(n), 0.0, None, q.clone()
@@ -414,7 +414,7 @@ def rollout(L, body, plant, q, dq, tgt, T, d, ex, gen=None, noise=0.0, train=Fal
             capture(t, q, qo)
         t_a = ((t - LAT) // FR) * FR  # najnowsza dostępna klatka
         if planner is not None and t % planner == 0:
-            ts = [t_a - CLIP_DT * i for i in range(CLIP)]
+            ts = [round((t_a - CLIP_DT * i) / FR) * FR for i in range(CLIP)]  # najbliższa istniejąca klatka; przy FR = 2 bez zmian
             if L.kind == "KLAS_PLAN":
                 P = torch.stack([cam.unproject(frames[x][3], frames[x][1]) for x in ts], 1)
                 W = L.to_joints(L.plan_pos(P, d), torch.cat([qo[:, :3], q_init[:, 3:]], 1))
