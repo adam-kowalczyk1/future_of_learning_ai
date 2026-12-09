@@ -21,7 +21,7 @@ Z_PUSH, Z_UP = 0.015, 0.045  # wysokość końcówki przy pchaniu i przy przenos
 CLEAR, OFF = 0.05, 0.03  # start pchnięcia: CLEAR za środkiem klocka; koniec: (d − OFF) za środkiem
 SPEED = 0.08  # prędkość końcówki przy pchaniu [m/s]
 STOL = (-0.12, 0.12, -0.25, -0.14)  # dozwolone położenia środka klocka: x_min, x_max, y_min, y_max [m]
-LATA = (0.04, 0.12, -0.20, -0.14)  # łata szumu (róg stołu), te same współrzędne
+LATA = (0.06, 0.12, -0.195, -0.14)  # łata szumu (róg stołu; 1/8 powierzchni), te same współrzędne
 LATA_MU = (0.005, 1.0)  # zakres tarcia w łacie (losowane log-jednostajnie dla każdego pchnięcia)
 PHI, S, D = (-np.pi, np.pi), (-0.03, 0.03), (0.005, 0.09)  # zakresy parametrów pchnięcia
 GRID = (-0.32, -0.36, 0.01, 65, 35)  # mapa zasięgu: x0, y0, krok, nx, ny
@@ -174,12 +174,12 @@ class Pchanie:
             mujoco.mj_step(s.m, s.d)
         return q_to
 
-    def pchnij(s, phi, sk, d):
-        """Wykonuje pchnięcie względem zaobserwowanego klocka. Zwraca słownik:
+    def pchnij(s, phi, sk, d, przed=None):
+        """Wykonuje pchnięcie względem zaobserwowanego klocka (`przed`: gotowa obserwacja, jeśli już jest). Zwraca słownik:
         wykonane (kinematyka się udała), przed / po (stan z szumem), poza (klocek opuścił stół — trzeba reset),
         w_lacie (pchnięcie zaczęło się w łacie szumu)."""
         t0, prawda = s.d.time, s.stan()
-        przed = s.obs()
+        przed = s.obs() if przed is None else przed
         a, b = punkty_pchniecia(przed, phi, sk, d)
         pts = [np.r_[a, Z_UP], np.r_[a, Z_PUSH]] + [np.r_[a + (b - a) * k / 8, Z_PUSH] for k in range(1, 9)] + [np.r_[b, Z_UP]]
         qs, q = [], HOME
