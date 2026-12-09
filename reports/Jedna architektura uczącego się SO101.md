@@ -122,3 +122,13 @@ Użytkownik wkleił recenzję tej syntezy jako swój werdykt: „krok w górę j
 | C. Pięć modeli | jak B, ale wybiera próby według rozbieżności przewidywań | czy rozbieżność oszczędza prawdziwe ruchy |
 
 Przed startem: tolerancja trafienia z **zmierzonej** dokładności stanowiska (kalibracja ArUco + linijka), nie z góry. Miary: próby do odzyskania skuteczności; błąd na identycznych, wcześniej wylosowanych celach testowych; minuty obsługi i resetów; wynik po powrocie na starą podkładkę; odsetek fałszywych sukcesów automatu (audyt człowieka); dla C — zgodność modeli tuż przed dużymi błędami. Najpierw w symulacji (zmiana tarcia w MuJoCo), potem na ramieniu za zgodą użytkownika. **Jeśli C wyraźnie wygra z A i B — jest powód rozwijać architekturę; jeśli A dorówna C — wniosek: tanie ramię potrzebuje przede wszystkim dobrego pomiaru i korekty.**
+
+## Wynik testu zgodnych pomyłek (E9, analiza dodatkowa, 2026-12-09 19:27 UTC)
+
+Źródło: `to_human/RAPORT_E9.md` na gałęzi `pomiary-lokalne` (48 biegów D0 i D, modele odtworzone przez powtórzenie uczenia; zgodność wag sprawdzona).
+- **Recenzja miała rację: modele często mylą się zgodnie.** 16–45% dużych błędów zdarzyło się przy niskiej rozbieżności (0,5 = rozbieżność nic nie mówi).
+- **Rozbieżność ostrzega dopiero w najwyższym przedziale** (D, kwadrat: 3,8 / 4,2 / 4,6 / 5,4 / 8,7 mm średniego błędu w 5 przedziałach rozbieżności); korelacja z błędem 0,13–0,49.
+- **Przewidziany przez model szum ostrzega lepiej:** pod koniec nauki korelacja z błędem 0,43–0,63.
+- **Wniosek dla architektury:** reguła „śnij tam, gdzie modele się zgadzają” jest obalona w tej postaci; jeśli w ogóle, to łączyć rozbieżność z przewidzianym szumem i ze świeżym błędem na prawdziwych danych. Reguła „rośnij, gdy się kłócą” — bez dowodu. Oba pomysły zostają odłożone (E11b, E11c), R4 mierzy oba sygnały.
+
+Główny werdykt E9: **NIEROZSTRZYGNIĘTE** — ciekawość z zabezpieczeniami +0,02 średniego sukcesu nad losowymi (p = 0,029 i 0,014; próg 0,01); wybór celów według postępu (LP) lepszy na obu klockach (p = 0,008 i 0,0002), 43% mniej pchnięć do 60% na prostokącie, 10% na kwadracie; sama niezgoda bez zabezpieczeń (D0) gorsza od losowych i częściej zrzuca klocek ze stołu (1,7×); śliski róg prawie nic nie zmienia (przewidywana interakcja z szumem — nie potwierdzona).
