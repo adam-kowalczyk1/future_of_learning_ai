@@ -268,3 +268,15 @@ Poprawki po raporcie `reports/Ciekawość w uczeniu robota.md`: (1) L uczy się 
 | D | bez_mechanizmu | te same dane, ale model zamrożony w stanie startowym |
 
 Runda: 300 celów; ocena na 50 nietkniętych celach (na sprzęcie ok. 20). **Kryteria [PROPOZYCJA, kalibrować w pilocie]:** R1 ≥ +10 p.p. i A > D; R2 ≥ +5 p.p., pokrycie ≥ 90% pokrycia z R1, regresja ≤ 5 p.p.; R3 bez spadku (< 2 p.p. = plateau); A − C ≥ 5 p.p.; A − B ≥ 10 p.p. Alarm: własna miara rośnie, a wynik kontrolny spada, albo ruchy stają się jednakowe niezależnie od sceny.
+
+## E11 — Gra sama ze sobą (Alicja i Bob) przy pchaniu klocka — PROPOZYCJA, po E9 i E10 (dopisane 2026-12-09 17:19 UTC)
+
+**Źródło idei:** uwaga użytkownika o AlphaGo („grał sam ze sobą i był swoim nauczycielem”). AlphaZero: od losowej gry, tylko z regułami, w 24 h nadludzki poziom w szachach, shogi i go (arXiv 1712.01815). Odpowiednik dla manipulacji: asymetryczna gra sama ze sobą — Alicja proponuje cel, wykonując ruchy; Bob ma ten cel osiągnąć; Alicja dostaje nagrodę, gdy Bob nie umie (Sukhbaatar i in. 2017, arXiv 1703.05407; OpenAI 2021, arXiv 2101.04882: jedna polityka, cele i obiekty niewidziane w treningu, m.in. układanie klocków — symulacja).
+
+**Dlaczego AlphaGo działało, a czego brakuje robotowi:** (1) idealny i darmowy sędzia (wynik partii) — u nas położenie klocka z czujnika (jak kotwica w E10); (2) idealny i szybki symulator (reguły gry) — u nas MuJoCo, a na prawdziwym ramieniu próba trwa 18–48 s; (3) przeciwnik, który rośnie razem z uczniem, czyli program nauki sam z siebie — u nas Alicja (albo wybór celu wg postępu uczenia, LP z E9).
+
+**Pytanie:** czy cele proponowane przez Alicję (która uczy się trafiać tuż poza zasięgiem Boba) dają Bobowi mniej pchnięć do kryterium niż cele losowane równomiernie i niż cele wg postępu uczenia (LP z E9).
+
+**Uczniowie:** BOB_ALICJA (badany: cele od Alicji, pchnięcia Alicji przepisane jako pokaz dla Boba); BOB_RÓWNOMIERNIE (bez_mechanizmu: cele losowane równomiernie); BOB_LP (inny: cele wg postępu uczenia z E9); HEUR (klasyka); ALICJA_LOSOWA (kontrola_negatywna: Alicja bez uczenia — przewaga ma zniknąć). Ten sam budżet pchnięć (Alicja + Bob liczeni razem). Próg 5 mm i 5° (jak E9/E10), dwa klocki (ciała), ≥ 12 ziaren.
+
+**Przewidywanie [WNIOSEK]:** przewaga BOB_ALICJA nad równomiernymi celami tym większa, im większa część stołu jest „łatwa” (Alicja omija łatwe i nieosiągalne cele); wobec BOB_LP — remis albo mała różnica. Uwaga z RSI: zyski z samodoskonalenia zwykle kończą się po 1–2 rundach bez nowej informacji z zewnątrz.
