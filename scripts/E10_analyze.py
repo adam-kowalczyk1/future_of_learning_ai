@@ -10,9 +10,10 @@ from src.analysis.trials import sign_flip_p  # noqa: E402
 
 D = Path("logs/E10")
 BODIES, WAR = ("KW", "PR"), ("A", "B", "C", "CLOS", "D", "NEG", "LOS")
-# Progi kryteriów. R1 i R2: jaki odsetek luki (sufit − runda 0) ma zamknąć runda (decyzja użytkownika 2026-12-09); pozostałe w ułamkach sukcesu.
+# Progi kryteriów. R1, R2 i PLATEAU: odsetek luki z rundy 0 (sufit − runda 0; decyzje użytkownika 2026-12-09) — R2 to przyrost R1→R2 wobec tej samej luki,
+# plateau = przyrost rundy < 5% luki; PLATEAU_PKT (2 punkty) liczone obok jako miara pomocnicza. Pozostałe w ułamkach sukcesu.
 # Ostateczne wartości ustala prerejestracja po pilocie, przed biegiem głównym.
-PROGI = dict(R1=0.30, R2=0.15, PLATEAU=0.02, A_B=0.10, B_C=0.05, REGRESJA=0.05, LUKA_MIN=0.03)
+PROGI = dict(R1=0.30, R2=0.15, PLATEAU=0.05, PLATEAU_PKT=0.02, A_B=0.10, B_C=0.05, REGRESJA=0.05, LUKA_MIN=0.03)
 POLA = ("sukces", "sukces_15", "co_najmniej_raz_na_5", "blad_mm", "blad_deg", "latwe", "pokrycie", "rozrzut_phi", "falszywe_sukcesy",
         "sukces_sedziego", "walidacja", "walidacja_prawdziwa", "odleglosc_wag", "pula", "czas_symulacji_s")
 UCZ9, S_D = ("L", "D0", "D", "LP"), tuple(range(100, 108))  # kandydaci na sufit; ziarna wariantu D w pilocie (rozrzut do alarmów)
@@ -102,7 +103,9 @@ def analiza(etap):
             t["A3 − HEUR"] = test(A[:, 3] - np.array([o["sukces"] for o in R["HEUR"]]), 0, pmax)
         ob["testy"] = t
         ob["zysk_A_na_runde"] = zysk
-        ob["petla_staje_po_rundzie"] = next((r for r, z in enumerate(zysk) if z < PROGI["PLATEAU"]), 3)  # 0 = nie ruszyła; 3 = rosła do końca
+        staje = lambda prog: next((r for r, z in enumerate(zysk) if z < prog), 3)  # 0 = nie ruszyła; 3 = rosła do końca
+        ob["petla_staje_po_rundzie"] = staje(PROGI["PLATEAU"] * ob["luka"]) if ob.get("luka", 0) > 0 else None  # główna: przyrost < 5% luki z rundy 0
+        ob["petla_staje_po_rundzie_2pkt"] = staje(PROGI["PLATEAU_PKT"])  # pomocnicza: przyrost < 2 punkty
         sp = lambda n: next((v["spelnione"] for k, v in t.items() if k.startswith(n)), False)
         r1 = sp("R1:") and t.get("A1 − D1", {}).get("srednia", -1) > 0
         r2 = sp("R2:") and (ob["prog_spadku_pokrycia"] is None or ob["spadek_pokrycia_R1_do_R2"] <= ob["prog_spadku_pokrycia"]) and ob["regresja_latwe"][1] <= PROGI["REGRESJA"]
@@ -110,7 +113,7 @@ def analiza(etap):
         bije_d = t.get("A3 − D3", {}).get("spelnione", False)
         nie_bije = t.get("A3 − D3", {}).get("srednia", 1) <= 0 and t.get("A3 − LOS3", {}).get("srednia", 1) <= 0
         ob["kryteria"] = dict(R1=bool(r1), R2=bool(r2), R3=bool(r3), A_bije_D_w_R3=bool(bije_d),
-                              potwierdza=bool(r1 and r2 and r3 and bije_d), odrzuca=bool(ob["petla_staje_po_rundzie"] <= 1 or nie_bije))
+                              potwierdza=bool(r1 and r2 and r3 and bije_d), odrzuca=bool((ob["petla_staje_po_rundzie"] is not None and ob["petla_staje_po_rundzie"] <= 1) or nie_bije))
     kr = [out[b]["kryteria"] for b in BODIES if b in out]
     if len(kr) == len(BODIES):
         w = "POTWIERDZONE" if all(k["potwierdza"] for k in kr) else "ODRZUCONE" if all(k["odrzuca"] for k in kr) else "NIEROZSTRZYGNIĘTE"
@@ -125,7 +128,7 @@ def analiza(etap):
             print(f"  {v:5s} sukces {tb['sukces']} | bez bramki {ob['kandydaci'][v]} | przyjęte {ob['przyjete'][v]} | pokrycie {tb['pokrycie'][1:]} | łatwe {tb['latwe']} | fałszywe {tb['falszywe_sukcesy'][1:]} | zatrzymane {ob['zatrzymane'][v]}")
         for k, v in ob["testy"].items():
             print(f"  {k}: {v['srednia']:+.3f} p={v['p']:.4f} {'TAK' if v['spelnione'] else 'nie'}")
-        print("  zysk A na rundę", np.round(ob["zysk_A_na_runde"], 3).tolist(), "| staje po rundzie", ob["petla_staje_po_rundzie"], "| spadek pokrycia R1→R2", round(ob["spadek_pokrycia_R1_do_R2"], 4), "próg", ob["prog_spadku_pokrycia"], "| regresja", np.round(ob["regresja_latwe"], 3).tolist(), "|", ob["kryteria"])
+        print("  zysk A na rundę", np.round(ob["zysk_A_na_runde"], 3).tolist(), "| staje po rundzie", ob["petla_staje_po_rundzie"], "(wg 2 pkt:", ob["petla_staje_po_rundzie_2pkt"], ")", "| spadek pokrycia R1→R2", round(ob["spadek_pokrycia_R1_do_R2"], 4), "próg", ob["prog_spadku_pokrycia"], "| regresja", np.round(ob["regresja_latwe"], 3).tolist(), "|", ob["kryteria"])
     print("z pilota:", pr)
     print(out.get("werdykt"))
 

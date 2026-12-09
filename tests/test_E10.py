@@ -97,7 +97,7 @@ def test_analiza_na_sztucznych_wynikach_petla_zamykajaca_luke_przez_dwie_rundy_d
             (tmp_path / f"main_{b}_SUFIT-LP_s{s}.json").write_text(json.dumps(dict(sukces=0.8)))
     an.analiza("main")
     o = json.loads((tmp_path / "analysis_main.json").read_text())
-    assert o["werdykt"] == "POTWIERDZONE" and o["KW"]["petla_staje_po_rundzie"] == 2 and o["KW"]["testy"]["A3 − B3"]["spelnione"]
+    assert o["werdykt"] == "POTWIERDZONE" and o["KW"]["petla_staje_po_rundzie"] == 2 and o["KW"]["petla_staje_po_rundzie_2pkt"] == 2 and o["KW"]["testy"]["A3 − B3"]["spelnione"]
     assert abs(o["KW"]["odsetek_luki_na_runde"][0] - 0.5) < 0.05 and abs(o["KW"]["luka"] - 0.3) < 0.02
     assert o["KW"]["testy"]["B3 − C3"]["spelnione"] and not o["KW"]["testy"]["NEG3 − NEG0 (ma nie być zysku)"]["spelnione"]
     # ta sama pętla przy sufitowi tuż nad rundą 0: luka za mała, kryteria rund niespełnione
