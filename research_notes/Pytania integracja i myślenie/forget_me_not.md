@@ -9,3 +9,7 @@
 - Prawdziwy robot: Unitree G1 z przednią kamerą głębi — kamienie w przód, czekanie, powrót po niewidocznych kamieniach albo z pudłem zasłaniającym widok; śledzenie ruchu do 10 min z mniejszym dryfem.
 
 Związek z projektem [WNIOSEK]: to wprost T25 („robot sam odkrywa, co zapamiętać”: wybór wpisów po uwadze) i T30b („gdzie jestem”: znacznik pozy przy każdym wspomnieniu). Dla SO-101: zapamiętać położenie płytki zanim nadgarstek ją zasłoni (już proponowane w raporcie o modelach językowych) i nie trzymać całej historii obrazów w kontekście modelu językowego, tylko wybrane wpisy (koszt rósł z długością epizodu).
+
+
+## Spójność ze SLEEP (2026-12-09 18:32 UTC) [WNIOSEK]
+Forget-Me-Not = pamięć robocza w obrębie epizodu (aktywacje, bufor 200 wpisów, wybór po uwadze, znaczniki pozy, czyszczona przy resecie, wagi bez zmian). SLEEP = pamięć długotrwała między sesjami (wagi, konsolidacja w nocy). Uzupełniają się: bufor Forget-Me-Not może decydować, co trafia do nocnej konsolidacji. Zasady łączenia w `eksperymenty.md`, sekcja E11b/E11c.

@@ -290,4 +290,11 @@ Pomysły użytkownika: pętla imagine → try → fail/succeed → try again →
 
 **Doprecyzowanie po pełnym tekście SLEEP (Google, arXiv 2606.03979):** test rozstrzygający to **ciąg warunków** (klocek A → B → C albo opóźnienie / tarcie / kamera). Mierzymy dwie rzeczy naraz: próby do kryterium na każdym nowym warunku (nasza główna miara) i zapominanie poprzednich warunków. Marzenia tylko z filtrem: zostają sny, które poprawiają wynik na stałym zbiorze walidacyjnym (kotwica). Najuczciwsza kontrola: ta sama architektura bez snu (jak „Hope bez snu” w SLEEP).
 
+**Spójność z Forget-Me-Not (pamięć długiego horyzontu, arXiv 2612.12774) — dopisane 2026-12-09 18:32 UTC.** To nie jest konkurencja dla SLEEP, tylko inny poziom pamięci. Trzy poziomy, jak w mózgu (teoria komplementarnych systemów uczenia: hipokamp szybko, kora wolno):
+1. **Chwila** (ostatnie sekundy) — bieżące obrazy i stan.
+2. **Epizod / dzień** (sekundy–minuty–godziny) — bufor wspomnień jak w Forget-Me-Not: robot sam wybiera, co zatrzymać (po uwadze albo po przydatności), każde wspomnienie ma wiek i położenie; nie zmienia wag.
+3. **Długotrwała** (dni) — wagi; noc jak w SLEEP przepisuje do nich to, co bufor z poziomu 2 uznał za ważne.
+
+Zasady, żeby się nie gryzło: (a) **kolejność** — najpierw utrwalenie w nocy, dopiero potem czyszczenie bufora (inaczej to, co wybrane, przepada); (b) **znaczniki położenia w układzie stołu (mm), nie kamery** — po przestawieniu kamery (E7) wspomnienia w pikselach przestają pasować, a w mm zostają ważne; (c) **pomiar oddziela poziomy** — układ 2×2: z/bez bufora z wyborem × z/bez nocy, ta sama sieć; inaczej nie wiadomo, który mechanizm dał zysk; (d) na SO-101 mała wersja bufora (kilkadziesiąt wpisów, np. „gdzie leżała płytka, zanim nadgarstek ją zasłonił”), nie 25 mld kroków jak u autorów Forget-Me-Not.
+
 **Kontrole kluczowe:** BEZ_NOCY (tylko dzień); NOC_BEZ_RZECZYWISTOŚCI (sen bez danych z dnia — model ma dryfować; kontrola_negatywna); MAŁA_STAŁA i DUŻA_STAŁA sieć o rozmiarze końcowym sieci rosnącej (czy liczy się sam wzrost, czy tylko pojemność); klasyka (HEUR). **Miary:** prawdziwe pchnięcia do kryterium; zapominanie starych celów (regresja); rozmiar sieci w czasie; ile „snu” (kroków obliczeń) na jedno zaoszczędzone prawdziwe pchnięcie. **Kolejność:** E11 → E11b → E11c, każde z osobną prerejestracją, najpierw w symulacji.
