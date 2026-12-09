@@ -326,13 +326,13 @@ class Klas:
     z prostej przez 4 ostatnie klatki, przewidywanie na chwilę przyłożenia, kinematyka odwrotna, prędkość przez J⁺."""
     kind, Mp, fast = "KLAS", None, None
 
-    def __init__(s, body):
-        s.cam, s.lo, s.hi, s.nik = cam_of(body), body.lo, body.hi, NMOV[body.name]
-        tau = -FR * torch.arange(4, dtype=torch.float32) * 0.01
-        s.pinv = torch.linalg.pinv(torch.stack([torch.ones(4), tau], 1))  # (2, 4)
+    def __init__(s, body, n=4):  # n = liczba klatek do prędkości (E6: 4; E6b stroi ją osobno dla opóźnienia klatki)
+        s.cam, s.lo, s.hi, s.nik, s.n = cam_of(body), body.lo, body.hi, NMOV[body.name], n
+        tau = -FR * torch.arange(n, dtype=torch.float32) * 0.01
+        s.pinv = torch.linalg.pinv(torch.stack([torch.ones(n), tau], 1))  # (2, n)
 
     def msg(s, hist, t, t_a, d, q_start):
-        P = torch.stack(hist[-4:][::-1], 1) if len(hist) >= 4 else torch.stack([hist[-1]] * 4, 1)  # (n, 4, dim), [0] najnowsze
+        P = torch.stack(hist[-s.n:][::-1], 1) if len(hist) >= s.n else torch.stack([hist[-1]] * s.n, 1)  # (partia, n, dim), [0] najnowsze
         coef = torch.einsum("pc,ncj->npj", s.pinv, P)
         v = coef[:, 1]
         pp = coef[:, 0] + v * (t + d - t_a) * 0.01
@@ -440,7 +440,8 @@ def rollout(L, body, plant, q, dq, tgt, T, d, ex, gen=None, noise=0.0, train=Fal
                 base = None
             else:
                 qr_next, base = qo, qo
-            corrs.append((t, base, L.fast(k1, k0, f1, f0, qo, dqo, qr_next)))
+            zn = (frames[t_a][3], float(t - t_a)) if getattr(L, "znacznik", False) else ()  # E6b: kąty stawów z chwili klatki i wiek klatki
+            corrs.append((t, base, L.fast(k1, k0, f1, f0, qo, dqo, qr_next, *zn)))
         # napęd: najnowsze wiadomości, które już dotarły
         qr = vr = None
         arrived = [p for p in plans if p[0] + d <= t]
@@ -488,7 +489,7 @@ def trainable(L):
     return [p for p in L.parameters() if p.requires_grad]
 
 
-def train_e6(L, body, plants, steps, lr, gen, ex, params=None, B=256, ckpt=None, evals=(), on_eval=None, val=None, **task_kw):
+def train_e6(L, body, plants, steps, lr, gen, ex, params=None, B=256, ckpt=None, evals=(), on_eval=None, val=None, before=None, **task_kw):
     params, val = (trainable(L) if params is None else params), ({} if val is None else val)
     opt, start = torch.optim.Adam(params, lr), 0
     if ckpt is not None and ckpt.exists():
@@ -498,6 +499,8 @@ def train_e6(L, body, plants, steps, lr, gen, ex, params=None, B=256, ckpt=None,
         gen.set_state(c["gen"])
         start, _ = c["step"], val.update(c["val"])
     for i in range(start, steps):
+        if before is not None:  # E6b: np. losowanie opóźnienia klatki przed krokiem uczenia
+            before(gen)
         arm = plants[torch.randint(0, len(plants), (), generator=gen).item()]
         q, dq, tgt = batch_tasks_e6(body, B, gen, **task_kw)
         _, loss = rollout(L, body, body.plant(arm), q, dq, tgt, M + 10, body.delay_of(arm), ex, gen=gen, train=True)

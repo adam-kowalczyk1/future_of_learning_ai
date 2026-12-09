@@ -1,0 +1,63 @@
+{
+ "learner": "DWIE_60",
+ "body": "C2",
+ "seed": 101,
+ "lr": 0.01,
+ "steps": 4800,
+ "lats": [
+  6
+ ],
+ "params_szybka": 2246,
+ "J_walidacja_po_krokach": {
+  "2400": 0.02935,
+  "4800": 0.03298
+ },
+ "J_walidacja": 0.03298,
+ "koszt_z_gory": {
+  "kroki_treningu": 4800,
+  "partia": 256,
+  "horyzont": 110,
+  "kroki_symulacji": 135168000,
+  "epizody_eksploracji_prawdziwe": 60,
+  "uwaga": "doliczy\u0107 koszt PLAN tego samego ziarna (Iteracja 99)"
+ },
+ "oceny": {
+  "LAT2": {
+   "d4_b1.0_moving": 0.11492,
+   "d4_b1.0_static": 0.05849,
+   "d5_b1.0_moving": 0.17029,
+   "d5_b1.0_static": 0.0954,
+   "d6_b1.0_moving": 0.24828,
+   "d6_b1.0_static": 0.18891,
+   "d5_obrot15_moving": 0.1821
+  },
+  "LAT4": {
+   "d4_b1.0_moving": 0.05426,
+   "d4_b1.0_static": 0.01309,
+   "d5_b1.0_moving": 0.07192,
+   "d5_b1.0_static": 0.0159,
+   "d6_b1.0_moving": 0.20381,
+   "d6_b1.0_static": 0.07138,
+   "d5_obrot15_moving": 0.16745
+  },
+  "LAT6": {
+   "d4_b1.0_moving": 0.05083,
+   "d4_b1.0_static": 0.01294,
+   "d5_b1.0_moving": 0.05363,
+   "d5_b1.0_static": 0.01318,
+   "d6_b1.0_moving": 0.0622,
+   "d6_b1.0_static": 0.01349,
+   "d5_obrot15_moving": 0.18943
+  },
+  "LAT8": {
+   "d4_b1.0_moving": 0.27702,
+   "d4_b1.0_static": 0.15297,
+   "d5_b1.0_moving": 0.26394,
+   "d5_b1.0_static": 0.1223,
+   "d6_b1.0_moving": 0.19252,
+   "d6_b1.0_static": 0.06117,
+   "d5_obrot15_moving": 0.31983
+  }
+ },
+ "czas_s": 6340.4
+}

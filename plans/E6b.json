@@ -1,0 +1,209 @@
+{
+ "id": "E6b",
+ "teza": [
+  "T32 (wizja dwiema drogami) po Iteracji 99b: szybka droga uczona przy jednym opóźnieniu klatki traci przewagę i stabilność, gdy klatka dociera później",
+  "E2/E5: o odporności decyduje świeżość informacji w szybkiej pętli — tu: czy sieć wie, jak stara jest klatka i w jakiej pozie była kamera, gdy ją robiła",
+  "cel użytkownika: SO-101 z kamerą OV9281 na nadgarstku; opóźnienie toru kamery niezmierzone"
+ ],
+ "pytanie": "Czy szybką drogę wzrokową da się uodpornić na opóźnienie klatki 20–80 ms: (a) losując opóźnienie w treningu, (b) dodatkowo podając jej kąty stawów z chwili zrobienia klatki i wiek klatki — tak, żeby przewaga nad samym planistą i jednym modelem trzymała się w całym zakresie; ile to kosztuje w punkcie 20 ms i jak wypada wobec klasycznego serwowania wizyjnego, które zna znaczniki czasu?",
+ "para_modeli": false,
+ "bramka_nowosci": {
+  "werdykt": "CZĘŚCIOWO ZNANE: warunkowanie polityki na opóźnieniu (Delay-Aware Diffusion Policy, arXiv 2512.07697: zwykła polityka dyfuzyjna 20% sukcesu przy 50 ms opóźnienia, z warunkowaniem 96% [REPORTED]); losowanie opóźnień w symulacji jest standardem (ZNANE — tu tylko jako ramię kontrolne DWIE_LOS); uczenie pod opóźnieniami obserwacji (DEER 2406.03102, 2509.20869); uczona poprawka na serwowaniu wizyjnym (2611.19318). NIE ZNALAZŁEM: porównania „losowanie” wobec „losowanie + poza kamery z chwili klatki i wiek klatki” dla kamery tylko na nadgarstku, przy zamrożonym rzadkim planiście, wobec klasycznego serwowania ze znacznikami czasu i jednego modelu o równym budżecie, z próbami po zmianie opóźnienia.",
+  "zapytania": 2,
+  "data": "2026-12-09",
+  "zrodlo": "Lacuna (streszczenia — [REPORTED])"
+ },
+ "ciala": [
+  "C1: ramię 2-członowe (src/sim/arm.py), kamera na końcu ramienia, trening przez prawdziwy symulator — jak w E6",
+  "C2: So100Torque (MuJoCo, 6 stawów), kamera na stałej szczęce, obiekt na stole, trening przez model świata z E5b (60 prawdziwych epizodów na ziarno), ocena w MuJoCo — jak w E6"
+ ],
+ "zadanie_przed": "jak w E6: utrzymać punkt narzędzia na ruchomym obiekcie (0,5 Hz w ocenie) widzianym kamerą na nadgarstku 16 × 16; klatka co 2 kroki (50/s), dostępna po LAT = 2 krokach (20 ms); polecenie dociera do serwa po d krokach (4–6); J = średnia odległość narzędzia od obiektu / SCALE",
+ "zadanie_po": "zmiana: klatka dociera później — LAT ∈ {4, 6, 8} kroków (40–80 ms) przy tej samej częstości klatek; zerowy strzał na całej siatce LAT ∈ {2, 4, 6, 8}; próby po zmianie 20 → 60 ms (LAT 2 → 6, d = 5)",
+ "rowna_informacja": "wszyscy dostają ten sam strumień klatek i ten sam świeży stan stawów; DWIE_ZN dostaje dodatkowo to, co klasyka ma z definicji: kąty stawów zaobserwowane w chwili klatki i wiek klatki (znacznik czasu). Planista ten sam (zamrożony PLAN z Iteracji 99 tego samego ziarna) dla wszystkich wariantów DWIE.",
+ "odleglosc_zadan": {
+  "definicja": "różnica między opóźnieniem klatki w ocenie a opóźnieniem z treningu, w milisekundach (0, 20, 40, 60 ms dla ucznia uczonego przy 20 ms)",
+  "przez_liczbe_prob": false
+ },
+ "zmiany": [
+  {
+   "nazwa": "opóźnienie klatki 40, 60, 80 ms zamiast 20 ms (zerowy strzał)",
+   "przewidziana": false
+  },
+  {
+   "nazwa": "opóźnienie klatki 20 → 60 ms z próbami i dostrajaniem",
+   "przewidziana": false
+  }
+ ],
+ "uczniowie": [
+  {
+   "nazwa": "DWIE_ZN",
+   "rola": "badany",
+   "opis": "zamrożony PLAN + szybka droga MLP 2 × 32 z dodatkowym wejściem: (kąty stawów z chwili klatki − bieżące kąty) i wiek klatki; uczona przy opóźnieniu klatki losowanym co krok uczenia z {2, 4, 6, 8}",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": "kroki PLAN (Iteracja 99) + kroki etapu szybkiego (z pliku wyniku)",
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "DWIE_LOS",
+   "rola": "bez_mechanizmu",
+   "opis": "to samo losowanie opóźnienia w treningu, ale wejścia szybkiej drogi jak w E6 (bez pozy z chwili klatki i bez wieku klatki)",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": "jak DWIE_ZN",
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "DWIE_20",
+   "rola": "inny",
+   "opis": "DWIE z Iteracji 99 (uczony przy 20 ms) — wagi i oceny z plików Iteracji 99 / 99b, bez nowego uczenia",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": "z Iteracji 99",
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "DWIE_60",
+   "rola": "inny",
+   "opis": "wejścia jak w E6, uczony przy jednym opóźnieniu 60 ms (LAT 6) — „znamy kamerę”; oceniany na całej siatce",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": "jak DWIE_ZN",
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "KLAS",
+   "rola": "klasyka",
+   "opis": "serwowanie wizyjne co klatkę z Iteracji 99 (zna geometrię kamery, wiek klatki i pozę z chwili klatki); liczby z plików 99b",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "PLAN",
+   "rola": "inny",
+   "opis": "sam planista z Iteracji 99 (uczony przy 20 ms; prawie nieczuły na opóźnienie klatki: ×1,00–1,06); liczby z plików 99b",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": "z Iteracji 99",
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "JEDEN",
+   "rola": "jeden_model_tej_samej_wielkosci",
+   "opis": "jedna sieć o równych parametrach i mnożeniach na sekundę z Iteracji 99 (uczona przy 20 ms; ×0,98–1,21); liczby z plików 99b",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": "z Iteracji 99",
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "ZN_PRZECIETY",
+   "rola": "przeciety_kanal",
+   "opis": "DWIE_ZN w ocenie z usuniętym znacznikiem: poza z chwili klatki := bieżąca poza, wiek klatki := 5 (średnia z treningu)",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "PUNKT_20MS",
+   "rola": "kontrola_negatywna",
+   "opis": "świat bez zmiany: przy opóźnieniu 20 ms (jak w treningu DWIE_20) przewaga DWIE_ZN nad DWIE_20 ma zniknąć — J(DWIE_ZN) ≥ 0,95 × J(DWIE_20)",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "KLAS_STR",
+   "rola": "klasyka",
+   "opis": "klasyka dostrojona do opóźnienia klatki: liczba klatek do prędkości z {2, 3, 4, 6, 8} wybierana osobno dla każdego opóźnienia na zadaniach walidacyjnych; dodana po pilocie, przed biegiem głównym; opisowo",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  }
+ ],
+ "miara": {
+  "kryterium": "GŁÓWNA bez progu: J na obiekcie ruchomym 0,5 Hz (d 4–6, tarcia C1, bez obróconej kamery) przy LAT ∈ {2, 4, 6, 8}, zerowy strzał; J̄ = średnia z czterech LAT; pary po ziarnie, sign_flip_p jednostronne. Próby po zmianie (LAT 2 → 6, d = 5): J ≤ 0,80 × J(PLAN przy LAT 6) (C1 0,2445, C2 0,1838 — z analysis_kamera.json), sustain 3, budżet 10; dostrajanie szybkiej drogi po próbach 1, 2, 3, 4, 6, 8 (200 kroków) w modelu z prawdziwym nowym opóźnieniem (C1 symulator, C2 model świata) — dla DWIE_20, DWIE_LOS, DWIE_ZN; opisowo",
+  "sustain": 3,
+  "budzet_po_zmianie": 10
+ },
+ "siatka": {
+  "pelna": "DWIE_ZN, DWIE_LOS, DWIE_60 uczone na C1 i C2, 12 ziaren; ocena na LAT 2, 4, 6, 8; próby po zmianie dla DWIE_20, DWIE_LOS, DWIE_ZN",
+  "rdzen": "DWIE_ZN i DWIE_LOS, C1 i C2, 12 ziaren, ocena na LAT 2, 4, 6, 8; bez DWIE_60 i bez prób po zmianie"
+ },
+ "ziarna": {
+  "pilot": 2,
+  "glowne": 12,
+  "pary": "po ziarnie; planista z tego samego ziarna Iteracji 99"
+ },
+ "werdykt": {
+  "potwierdzone": "na obu ciałach: (1) przy każdym LAT ∈ {2, 4, 6, 8} J(DWIE_ZN) ≤ 0,80 × J(PLAN) i ≤ 0,80 × J(JEDEN), każde p < 0,01; (2) J̄(DWIE_ZN) ≤ 0,90 × J̄(DWIE_LOS), p < 0,01",
+  "odrzucone": "na obu ciałach J̄(DWIE_ZN) ≥ 0,95 × J̄(DWIE_LOS) (znacznik nic nie dokłada do losowania) albo na obu ciałach DWIE_ZN nie spełnia (1) przy co najmniej dwóch z czterech LAT",
+  "inaczej": "NIEROZSTRZYGNIĘTE",
+  "opisowo": "DWIE_LOS wobec PLAN i JEDEN; koszt odporności w punkcie 20 ms (wobec DWIE_20); DWIE_60 na siatce; ZN_PRZECIETY; wszyscy wobec KLAS; próby po zmianie"
+ },
+ "przewidywania": [
+  {
+   "tekst": "F1: DWIE_ZN spełnia regułę przewagi (≤ 0,80 × PLAN i JEDEN, p < 0,01) przy wszystkich czterech LAT na obu ciałach",
+   "p": 0.55
+  },
+  {
+   "tekst": "F2: J̄(DWIE_ZN) ≤ 0,90 × J̄(DWIE_LOS) na obu ciałach (p < 0,01)",
+   "p": 0.6
+  },
+  {
+   "tekst": "F3: samo losowanie wystarcza — DWIE_LOS spełnia regułę przewagi przy wszystkich czterech LAT na obu ciałach",
+   "p": 0.35
+  },
+  {
+   "tekst": "F4: kontrola negatywna — przy 20 ms J(DWIE_ZN) ≥ 0,95 × J(DWIE_20) na obu ciałach (odporność nie daje przewagi w punkcie treningu)",
+   "p": 0.7
+  },
+  {
+   "tekst": "F5: ZN_PRZECIETY gorszy od DWIE_LOS (J̄) na obu ciałach",
+   "p": 0.7
+  },
+  {
+   "tekst": "F6: DWIE_60 przy LAT 6 spełnia regułę przewagi na obu ciałach, a przy LAT 2 jej nie spełnia na co najmniej jednym",
+   "p": 0.5
+  },
+  {
+   "tekst": "F7: KLAS lepsza od DWIE_ZN przy każdym LAT na C1 (p < 0,01)",
+   "p": 0.6
+  },
+  {
+   "tekst": "F8: po zmianie 20 → 60 ms DWIE_ZN osiąga kryterium bez prób (mediana 0) na obu ciałach, a DWIE_20 na C2 potrzebuje co najmniej 1 próby",
+   "p": 0.6
+  },
+  {
+   "tekst": "F9: werdykt POTWIERDZONE",
+   "p": 0.4
+  }
+ ],
+ "rdzen_jesli_za_dlugo": "DWIE_ZN i DWIE_LOS, oba ciała, 12 ziaren; bez DWIE_60 i bez prób po zmianie",
+ "ograniczenia_z_gory": "obraz syntetyczny jak w E6; PLAN i JEDEN uczone tylko przy 20 ms (są prawie nieczułe na opóźnienie klatki, ale nie dostały losowania); DWIE_ZN ma o 96 (C1) / 224 (C2) wag więcej niż DWIE_LOS; wiek klatki w symulacji jest znany dokładnie — na sprzęcie trzeba go zmierzyć; częstość klatek stała (50/s); dostrajanie po zmianie zakłada, że nowe opóźnienie da się zmierzyć",
+ "zmiany_przed_pilotem": {
+  "strojenie": "lr: siatka {1e-3, 3e-3, 1e-2}, rozszerzana przy krawędzi (do 3e-2), ziarna 90, 91, 600 kroków, osobno dla wariantu × ciała, planista z strojenia E6 (lr 3e-3); walidacja = średnia J po opóźnieniach z treningu wariantu; długość: 4800 kroków z oceną po 2400 i 4800 na pilocie (> 3% poprawy → 4800) — ta sama procedura co w E6"
+ },
+ "zmiany_po_pilocie": {
+  "lr": "C1 3e-3, C2 1e-2 dla wszystkich trzech wariantów (C2: siatka rozszerzona o 3e-2)",
+  "dlugosc": "DWIE_LOS i DWIE_ZN 4800 kroków, DWIE_60 2400 kroków — na obu ciałach (reguła > 3%)",
+  "analiza": "etap pilota: reguły z samych stosunków (2 ziarna); etap główny bez zmian",
+  "klasyka": "dodana KLAS_STR (okno prędkości strojone osobno dla opóźnienia): C1 3/3/3/3, C2 2/2/2/3",
+  "czas": "rdzeń ok. 7,5–9 h, pełny ok. 12–15 h — pytanie do użytkownika"
+ }
+}

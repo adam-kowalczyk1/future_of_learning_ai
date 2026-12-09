@@ -1,0 +1,25 @@
+{
+ "learner": "DWIE_ZN",
+ "body": "C1",
+ "seed": 90,
+ "lr": 0.01,
+ "steps": 600,
+ "lats": [
+  2,
+  4,
+  6,
+  8
+ ],
+ "params_szybka": 1698,
+ "J_walidacja_po_krokach": {},
+ "J_walidacja": 0.04279,
+ "koszt_z_gory": {
+  "kroki_treningu": 600,
+  "partia": 256,
+  "horyzont": 110,
+  "kroki_symulacji": 16896000,
+  "epizody_eksploracji_prawdziwe": 0,
+  "uwaga": "doliczy\u0107 koszt PLAN tego samego ziarna (Iteracja 99)"
+ },
+ "czas_s": 318.6
+}

@@ -1,0 +1,20 @@
+start lr 03:37:18
+lr3e-2_C1_DWIE_ZN_s90 0.93908 331.8
+lr3e-2_C1_DWIE_60_s91 0.96171 331.0
+lr3e-2_C1_DWIE_ZN_s91 0.89277 334.5
+lr3e-2_C1_DWIE_60_s90 0.96389 336.2
+lr3e-2_C1_DWIE_LOS_s90 0.96171 389.3
+lr3e-2_C1_DWIE_LOS_s91 0.08558 389.9
+lr3e-2_C2_DWIE_LOS_s90 0.0645 690.9
+lr3e-2_C2_DWIE_LOS_s91 0.10721 725.3
+lr3e-2_C2_DWIE_ZN_s90 0.06351 744.1
+lr3e-2_C2_DWIE_60_s91 0.03802 595.4
+lr3e-2_C2_DWIE_60_s90 0.03899 664.0
+lr3e-2_C2_DWIE_ZN_s91 0.04191 721.6
+C1 DWIE_LOS  {'steps': 2400, 'lr': 0.003}
+C1 DWIE_ZN   {'steps': 2400, 'lr': 0.003}
+C1 DWIE_60   {'steps': 2400, 'lr': 0.003}
+C2 DWIE_LOS  {'steps': 2400, 'lr': 0.01}
+C2 DWIE_ZN   {'steps': 2400, 'lr': 0.01}
+C2 DWIE_60   {'steps': 2400, 'lr': 0.01}
+koniec lr 03:54:56
