@@ -280,3 +280,12 @@ Runda: 300 celów; ocena na 50 nietkniętych celach (na sprzęcie ok. 20). **Kry
 **Uczniowie:** BOB_ALICJA (badany: cele od Alicji, pchnięcia Alicji przepisane jako pokaz dla Boba); BOB_RÓWNOMIERNIE (bez_mechanizmu: cele losowane równomiernie); BOB_LP (inny: cele wg postępu uczenia z E9); HEUR (klasyka); ALICJA_LOSOWA (kontrola_negatywna: Alicja bez uczenia — przewaga ma zniknąć). Ten sam budżet pchnięć (Alicja + Bob liczeni razem). Próg 5 mm i 5° (jak E9/E10), dwa klocki (ciała), ≥ 12 ziaren.
 
 **Przewidywanie [WNIOSEK]:** przewaga BOB_ALICJA nad równomiernymi celami tym większa, im większa część stołu jest „łatwa” (Alicja omija łatwe i nieosiągalne cele); wobec BOB_LP — remis albo mała różnica. Uwaga z RSI: zyski z samodoskonalenia zwykle kończą się po 1–2 rundach bez nowej informacji z zewnątrz.
+
+### E11b i E11c — „dzień i noc” w grze Alicja/Bob: marzenia (model świata) i wzrost sieci — PROPOZYCJA (dopisane 2026-12-09 18:17 UTC)
+
+Pomysły użytkownika: pętla imagine → try → fail/succeed → try again → new perspective wpleciona w grę; model świata od początku („AI dreaming”); rozwijanie nowych połączeń. Źródła: `research_notes/Pytania integracja i myślenie/sen_marzenia_wzrost_sieci.md`.
+
+**Dzień** (prawdziwe pchnięcia): Alicja proponuje cel → Bob najpierw „wyobraża” sobie kilka pchnięć w modelu świata (imagine) → wykonuje najlepsze (try) → kotwica z czujnika ocenia (fail/succeed) → poprawka (try again) → gdy przez M prób brak postępu: zmiana sposobu (pchnij/chwyć) albo nowy cel (new perspective).
+**Noc** (zero ruchów ramienia): (a) **E11b marzenia** — Bob ćwiczy w modelu świata na celach wymyślonych przez Alicję, a dane z dnia są utrwalane (odtwarzanie, destylacja do pamięci długotrwałej); (b) **E11c wzrost** — jeśli błąd modelu przestał spadać, sieć dostaje nowe neurony/połączenia (albo nowego „eksperta”, jak w SLEEP), a nieużywane są przycinane lub odnawiane.
+
+**Kontrole kluczowe:** BEZ_NOCY (tylko dzień); NOC_BEZ_RZECZYWISTOŚCI (sen bez danych z dnia — model ma dryfować; kontrola_negatywna); MAŁA_STAŁA i DUŻA_STAŁA sieć o rozmiarze końcowym sieci rosnącej (czy liczy się sam wzrost, czy tylko pojemność); klasyka (HEUR). **Miary:** prawdziwe pchnięcia do kryterium; zapominanie starych celów (regresja); rozmiar sieci w czasie; ile „snu” (kroków obliczeń) na jedno zaoszczędzone prawdziwe pchnięcie. **Kolejność:** E11 → E11b → E11c, każde z osobną prerejestracją, najpierw w symulacji.
