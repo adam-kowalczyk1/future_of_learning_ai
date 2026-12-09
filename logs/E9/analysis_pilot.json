@@ -1,0 +1,3195 @@
+{
+ "etap": "pilot",
+ "ziarna": [
+  100,
+  101
+ ],
+ "prog_glowny": "5",
+ "KW": {
+  "lata1": {
+   "prog15": {
+    "L": {
+     "pchniecia_do_kryterium": [
+      25,
+      25
+     ],
+     "mediana": 25.0,
+     "osiagnelo": 2,
+     "pole": [
+      0.9540000000000001,
+      0.9470000000000003
+     ],
+     "pole_srednie": 0.9505000000000001,
+     "sukces_koncowy": 0.98,
+     "krzywa": [
+      0.84,
+      0.85,
+      0.84,
+      0.84,
+      0.94,
+      0.95,
+      0.92,
+      0.96,
+      0.95,
+      0.95,
+      0.97,
+      0.97,
+      0.98,
+      0.99,
+      0.97,
+      0.96,
+      0.97,
+      0.99,
+      0.95,
+      0.96,
+      0.97,
+      0.98
+     ]
+    },
+    "D0": {
+     "pchniecia_do_kryterium": [
+      25,
+      100
+     ],
+     "mediana": 62.5,
+     "osiagnelo": 2,
+     "pole": [
+      0.933,
+      0.921
+     ],
+     "pole_srednie": 0.927,
+     "sukces_koncowy": 0.96,
+     "krzywa": [
+      0.71,
+      0.7,
+      0.77,
+      0.8,
+      0.86,
+      0.85,
+      0.9,
+      0.98,
+      0.97,
+      0.89,
+      0.96,
+      0.92,
+      0.98,
+      0.94,
+      0.98,
+      0.96,
+      0.96,
+      0.97,
+      0.96,
+      0.96,
+      0.97,
+      0.96
+     ]
+    },
+    "D": {
+     "pchniecia_do_kryterium": [
+      25,
+      25
+     ],
+     "mediana": 25.0,
+     "osiagnelo": 2,
+     "pole": [
+      0.9620000000000001,
+      0.89
+     ],
+     "pole_srednie": 0.926,
+     "sukces_koncowy": 0.95,
+     "krzywa": [
+      0.64,
+      0.79,
+      0.82,
+      0.77,
+      0.87,
+      0.92,
+      0.89,
+      0.9,
+      0.95,
+      0.95,
+      0.93,
+      0.94,
+      0.94,
+      0.96,
+      0.96,
+      0.97,
+      0.97,
+      0.97,
+      0.95,
+      0.96,
+      0.95,
+      0.95
+     ]
+    },
+    "LP": {
+     "pchniecia_do_kryterium": [
+      50,
+      200
+     ],
+     "mediana": 125.0,
+     "osiagnelo": 2,
+     "pole": [
+      0.9510000000000002,
+      0.9340000000000002
+     ],
+     "pole_srednie": 0.9425000000000001,
+     "sukces_koncowy": 0.95,
+     "krzywa": [
+      0.34,
+      0.51,
+      0.7,
+      0.82,
+      0.96,
+      0.94,
+      0.93,
+      0.96,
+      0.99,
+      0.96,
+      0.96,
+      0.94,
+      0.99,
+      0.98,
+      0.96,
+      1.0,
+      0.99,
+      0.96,
+      0.96,
+      0.94,
+      0.96,
+      0.95
+     ]
+    },
+    "POMIESZANE": {
+     "pchniecia_do_kryterium": [
+      null,
+      null
+     ],
+     "mediana": null,
+     "osiagnelo": 0,
+     "pole": [
+      0.3829999999999999,
+      0.466
+     ],
+     "pole_srednie": 0.4245,
+     "sukces_koncowy": 0.53,
+     "krzywa": [
+      0.23,
+      0.23,
+      0.22,
+      0.26,
+      0.38,
+      0.33,
+      0.38,
+      0.4,
+      0.52,
+      0.43,
+      0.51,
+      0.4,
+      0.38,
+      0.49,
+      0.47,
+      0.42,
+      0.39,
+      0.47,
+      0.46,
+      0.53,
+      0.52,
+      0.53
+     ]
+    },
+    "HEUR": {
+     "sukces": 0.9199999999999999,
+     "po_ziarnach": [
+      0.9,
+      0.94
+     ]
+    },
+    "LOS0": {
+     "sukces": 0.11,
+     "po_ziarnach": [
+      0.1,
+      0.12
+     ]
+    },
+    "testy": {
+     "pole D > L": {
+      "srednia": -0.024500000000000133,
+      "p_jednostronne": 0.75,
+      "p_dwustronne": 1.0,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "pole LP > L": {
+      "srednia": -0.008000000000000007,
+      "p_jednostronne": 1.0,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "pole D0 > L": {
+      "srednia": -0.023500000000000132,
+      "p_jednostronne": 1.0,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "pole D > D0": {
+      "srednia": -0.0010000000000000009,
+      "p_jednostronne": 0.75,
+      "p_dwustronne": 1.0,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "pole L > POMIESZANE": {
+      "srednia": 0.5260000000000002,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec L > HEUR": {
+      "srednia": 0.06,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec L > HEUR + 0,15": {
+      "srednia": -0.09,
+      "p_jednostronne": 1.0,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec D > HEUR": {
+      "srednia": 0.02999999999999997,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec D > HEUR + 0,15": {
+      "srednia": -0.12000000000000002,
+      "p_jednostronne": 1.0,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec LP > HEUR": {
+      "srednia": 0.02999999999999997,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec LP > HEUR + 0,15": {
+      "srednia": -0.12000000000000002,
+      "p_jednostronne": 1.0,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec POMIESZANE > HEUR": {
+      "srednia": -0.38999999999999996,
+      "p_jednostronne": 1.0,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec POMIESZANE > HEUR + 0,15": {
+      "srednia": -0.54,
+      "p_jednostronne": 1.0,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     }
+    }
+   },
+   "prog5": {
+    "L": {
+     "pchniecia_do_kryterium": [
+      700,
+      400
+     ],
+     "mediana": 550.0,
+     "osiagnelo": 2,
+     "pole": [
+      0.6659999999999999,
+      0.6839999999999999
+     ],
+     "pole_srednie": 0.6749999999999999,
+     "sukces_koncowy": 0.79,
+     "krzywa": [
+      0.28,
+      0.33,
+      0.32,
+      0.42,
+      0.54,
+      0.58,
+      0.59,
+      0.56,
+      0.71,
+      0.7,
+      0.66,
+      0.71,
+      0.75,
+      0.8,
+      0.73,
+      0.8,
+      0.73,
+      0.81,
+      0.75,
+      0.76,
+      0.79,
+      0.79
+     ]
+    },
+    "D0": {
+     "pchniecia_do_kryterium": [
+      1100,
+      1100
+     ],
+     "mediana": 1100.0,
+     "osiagnelo": 2,
+     "pole": [
+      0.5880000000000001,
+      0.5519999999999999
+     ],
+     "pole_srednie": 0.5700000000000001,
+     "sukces_koncowy": 0.69,
+     "krzywa": [
+      0.09,
+      0.17,
+      0.22,
+      0.35,
+      0.44,
+      0.48,
+      0.52,
+      0.53,
+      0.5,
+      0.55,
+      0.57,
+      0.54,
+      0.64,
+      0.68,
+      0.73,
+      0.65,
+      0.56,
+      0.67,
+      0.72,
+      0.68,
+      0.68,
+      0.69
+     ]
+    },
+    "D": {
+     "pchniecia_do_kryterium": [
+      300,
+      700
+     ],
+     "mediana": 500.0,
+     "osiagnelo": 2,
+     "pole": [
+      0.718,
+      0.6010000000000001
+     ],
+     "pole_srednie": 0.6595,
+     "sukces_koncowy": 0.8200000000000001,
+     "krzywa": [
+      0.09,
+      0.23,
+      0.39,
+      0.3,
+      0.43,
+      0.49,
+      0.52,
+      0.55,
+      0.67,
+      0.75,
+      0.75,
+      0.65,
+      0.76,
+      0.74,
+      0.72,
+      0.8,
+      0.72,
+      0.69,
+      0.81,
+      0.8,
+      0.83,
+      0.82
+     ]
+    },
+    "LP": {
+     "pchniecia_do_kryterium": [
+      300,
+      300
+     ],
+     "mediana": 300.0,
+     "osiagnelo": 2,
+     "pole": [
+      0.742,
+      0.716
+     ],
+     "pole_srednie": 0.729,
+     "sukces_koncowy": 0.8200000000000001,
+     "krzywa": [
+      0.03,
+      0.1,
+      0.31,
+      0.55,
+      0.69,
+      0.67,
+      0.72,
+      0.67,
+      0.86,
+      0.74,
+      0.71,
+      0.74,
+      0.8,
+      0.78,
+      0.83,
+      0.78,
+      0.82,
+      0.72,
+      0.81,
+      0.81,
+      0.75,
+      0.82
+     ]
+    },
+    "POMIESZANE": {
+     "pchniecia_do_kryterium": [
+      null,
+      null
+     ],
+     "mediana": null,
+     "osiagnelo": 0,
+     "pole": [
+      0.045000000000000005,
+      0.051000000000000004
+     ],
+     "pole_srednie": 0.048,
+     "sukces_koncowy": 0.05,
+     "krzywa": [
+      0.02,
+      0.02,
+      0.02,
+      0.06,
+      0.11,
+      0.07,
+      0.08,
+      0.07,
+      0.0,
+      0.03,
+      0.02,
+      0.02,
+      0.03,
+      0.05,
+      0.04,
+      0.07,
+      0.07,
+      0.01,
+      0.05,
+      0.03,
+      0.08,
+      0.05
+     ]
+    },
+    "HEUR": {
+     "sukces": 0.65,
+     "po_ziarnach": [
+      0.68,
+      0.62
+     ]
+    },
+    "LOS0": {
+     "sukces": 0.0,
+     "po_ziarnach": [
+      0.0,
+      0.0
+     ]
+    },
+    "testy": {
+     "pole D > L": {
+      "srednia": -0.015499999999999903,
+      "p_jednostronne": 0.75,
+      "p_dwustronne": 1.0,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "pole LP > L": {
+      "srednia": 0.05400000000000005,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "pole D0 > L": {
+      "srednia": -0.10499999999999993,
+      "p_jednostronne": 1.0,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "pole D > D0": {
+      "srednia": 0.08950000000000002,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "pole L > POMIESZANE": {
+      "srednia": 0.6269999999999999,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec L > HEUR": {
+      "srednia": 0.13999999999999996,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec L > HEUR + 0,15": {
+      "srednia": -0.010000000000000037,
+      "p_jednostronne": 0.75,
+      "p_dwustronne": 1.0,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec D > HEUR": {
+      "srednia": 0.16999999999999998,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec D > HEUR + 0,15": {
+      "srednia": 0.01999999999999999,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec LP > HEUR": {
+      "srednia": 0.16999999999999998,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec LP > HEUR + 0,15": {
+      "srednia": 0.01999999999999999,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec POMIESZANE > HEUR": {
+      "srednia": -0.6000000000000001,
+      "p_jednostronne": 1.0,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec POMIESZANE > HEUR + 0,15": {
+      "srednia": -0.75,
+      "p_jednostronne": 1.0,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     }
+    }
+   },
+   "pchniecia_ocen": [
+    25,
+    50,
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1100,
+    1200,
+    1300,
+    1400,
+    1500,
+    1600,
+    1700,
+    1800,
+    1900,
+    2000
+   ],
+   "poboczne": {
+    "L": {
+     "model_mm": 4.947599709646836,
+     "model_deg": 9.685698732997071,
+     "rzadkie_mm": 6.006167338230798,
+     "rzadkie_deg": 26.949128739188048,
+     "srednia_mm": 18.91412426716833,
+     "srednia_deg": 15.532046486774956,
+     "pokrycie": 0.8385416666666667,
+     "w_lacie": 161.5,
+     "w_lacie_po_250": 21.0,
+     "zmarnowane": {
+      "brak_kandydatow": 2.0,
+      "kinematyka": 0.0,
+      "poza_stolem": 91.0,
+      "ruch_ponizej_2mm": 43.5
+     },
+     "najwiekszy_udzial_rejonu": 0.08858435226626835,
+     "czas_wyboru_ms": 0.7070844673435204,
+     "czas_s": 348.8287845849991,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "czas_symulacji_s": 5056.992000000481
+     }
+    },
+    "D0": {
+     "model_mm": 5.570163331626375,
+     "model_deg": 11.094135757761725,
+     "rzadkie_mm": 5.923249686061666,
+     "rzadkie_deg": 29.162515559084625,
+     "srednia_mm": 22.959869811960544,
+     "srednia_deg": 15.635138557663176,
+     "pokrycie": 0.8402777777777777,
+     "w_lacie": 170.0,
+     "w_lacie_po_250": 52.5,
+     "zmarnowane": {
+      "brak_kandydatow": 4.0,
+      "kinematyka": 0.0,
+      "poza_stolem": 149.0,
+      "ruch_ponizej_2mm": 39.5
+     },
+     "najwiekszy_udzial_rejonu": 0.0929442481598951,
+     "czas_wyboru_ms": 2.7948817558790324,
+     "czas_s": 401.8440588712692,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "czas_symulacji_s": 5591.68400000021
+     }
+    },
+    "D": {
+     "model_mm": 5.679147643394784,
+     "model_deg": 10.756866350213055,
+     "rzadkie_mm": 8.153724880238247,
+     "rzadkie_deg": 29.890596196680757,
+     "srednia_mm": 19.987912929892047,
+     "srednia_deg": 15.5872801637937,
+     "pokrycie": 0.6215277777777778,
+     "w_lacie": 158.5,
+     "w_lacie_po_250": 13.5,
+     "zmarnowane": {
+      "brak_kandydatow": 1.5,
+      "kinematyka": 0.0,
+      "poza_stolem": 35.0,
+      "ruch_ponizej_2mm": 139.0
+     },
+     "najwiekszy_udzial_rejonu": 0.08831605492435907,
+     "czas_wyboru_ms": 2.7449113339243922,
+     "czas_s": 369.97931611537933,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "czas_symulacji_s": 4686.44000000393
+     }
+    },
+    "LP": {
+     "model_mm": 5.403770596497547,
+     "model_deg": 10.200004570149684,
+     "rzadkie_mm": 6.869533341686752,
+     "rzadkie_deg": 27.557199676085595,
+     "srednia_mm": 18.642452507634893,
+     "srednia_deg": 15.546409663641638,
+     "pokrycie": 0.8472222222222223,
+     "w_lacie": 221.5,
+     "w_lacie_po_250": 27.0,
+     "zmarnowane": {
+      "brak_kandydatow": 0.0,
+      "kinematyka": 0.0,
+      "poza_stolem": 85.0,
+      "ruch_ponizej_2mm": 110.5
+     },
+     "najwiekszy_udzial_rejonu": 0.09425,
+     "czas_wyboru_ms": 3.3143580680480227,
+     "czas_s": 362.03621661663055,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "czas_symulacji_s": 4906.6960000006375
+     }
+    },
+    "POMIESZANE": {
+     "model_mm": 20.184686741381284,
+     "model_deg": 16.233991634259286,
+     "rzadkie_mm": 25.79779231784063,
+     "rzadkie_deg": 35.69037603804854,
+     "srednia_mm": 18.914124267168326,
+     "srednia_deg": 15.532046486774956,
+     "pokrycie": 0.8385416666666667,
+     "w_lacie": 161.5,
+     "w_lacie_po_250": 21.0,
+     "zmarnowane": {
+      "brak_kandydatow": 2.0,
+      "kinematyka": 0.0,
+      "poza_stolem": 91.0,
+      "ruch_ponizej_2mm": 43.5
+     },
+     "najwiekszy_udzial_rejonu": 0.08858435226626835,
+     "czas_wyboru_ms": 0.7036832577723544,
+     "czas_s": 628.4811910390854,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "czas_symulacji_s": 5056.992000000481
+     }
+    }
+   },
+   "testy_poboczne": {
+    "model D < L": {
+     "srednia": -0.12018103673092884,
+     "p_jednostronne": 1.0,
+     "p_dwustronne": 0.5,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "pokrycie D > L": {
+     "srednia": -0.2170138888888889,
+     "p_jednostronne": 1.0,
+     "p_dwustronne": 0.5,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "w_lacie D > L": {
+     "srednia": -3.0,
+     "p_jednostronne": 1.0,
+     "p_dwustronne": 0.5,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "model D0 < L": {
+     "srednia": -0.1354000431162795,
+     "p_jednostronne": 1.0,
+     "p_dwustronne": 0.5,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "pokrycie D0 > L": {
+     "srednia": 0.0017361111111110494,
+     "p_jednostronne": 0.5,
+     "p_dwustronne": 1.0,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "w_lacie D0 > L": {
+     "srednia": 8.5,
+     "p_jednostronne": 0.25,
+     "p_dwustronne": 0.5,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "model LP < L": {
+     "srednia": -0.06469844826688831,
+     "p_jednostronne": 1.0,
+     "p_dwustronne": 0.5,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "pokrycie LP > L": {
+     "srednia": 0.00868055555555558,
+     "p_jednostronne": 0.5,
+     "p_dwustronne": 1.0,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "w_lacie LP > L": {
+     "srednia": 60.0,
+     "p_jednostronne": 0.25,
+     "p_dwustronne": 0.5,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    }
+   }
+  },
+  "lata0": {
+   "prog15": {
+    "L": {
+     "pchniecia_do_kryterium": [
+      25,
+      25
+     ],
+     "mediana": 25.0,
+     "osiagnelo": 2,
+     "pole": [
+      0.9360000000000002,
+      0.9520000000000002
+     ],
+     "pole_srednie": 0.9440000000000002,
+     "sukces_koncowy": 0.98,
+     "krzywa": [
+      0.86,
+      0.86,
+      0.88,
+      0.88,
+      0.87,
+      0.93,
+      0.91,
+      0.93,
+      0.95,
+      0.92,
+      0.99,
+      0.96,
+      0.97,
+      0.94,
+      0.99,
+      0.97,
+      0.96,
+      0.97,
+      0.96,
+      0.96,
+      0.96,
+      0.98
+     ]
+    },
+    "D0": {
+     "pchniecia_do_kryterium": [
+      25,
+      200
+     ],
+     "mediana": 112.5,
+     "osiagnelo": 2,
+     "pole": [
+      0.9390000000000001,
+      0.9189999999999999
+     ],
+     "pole_srednie": 0.929,
+     "sukces_koncowy": 0.97,
+     "krzywa": [
+      0.64,
+      0.62,
+      0.69,
+      0.76,
+      0.82,
+      0.94,
+      0.9,
+      0.94,
+      0.97,
+      0.93,
+      0.93,
+      0.95,
+      0.99,
+      0.96,
+      0.98,
+      0.97,
+      1.0,
+      0.96,
+      0.97,
+      0.98,
+      0.97,
+      0.97
+     ]
+    },
+    "D": {
+     "pchniecia_do_kryterium": [
+      25,
+      200
+     ],
+     "mediana": 112.5,
+     "osiagnelo": 2,
+     "pole": [
+      0.942,
+      0.8600000000000001
+     ],
+     "pole_srednie": 0.901,
+     "sukces_koncowy": 0.97,
+     "krzywa": [
+      0.74,
+      0.76,
+      0.7,
+      0.7,
+      0.8,
+      0.86,
+      0.83,
+      0.89,
+      0.91,
+      0.86,
+      0.94,
+      0.95,
+      0.95,
+      0.91,
+      0.96,
+      0.96,
+      0.98,
+      0.93,
+      0.98,
+      0.98,
+      0.96,
+      0.97
+     ]
+    },
+    "LP": {
+     "pchniecia_do_kryterium": [
+      50,
+      100
+     ],
+     "mediana": 75.0,
+     "osiagnelo": 2,
+     "pole": [
+      0.9440000000000002,
+      0.921
+     ],
+     "pole_srednie": 0.9325000000000001,
+     "sukces_koncowy": 0.98,
+     "krzywa": [
+      0.43,
+      0.54,
+      0.71,
+      0.77,
+      0.8,
+      0.95,
+      0.88,
+      0.96,
+      0.97,
+      0.97,
+      0.95,
+      0.98,
+      0.94,
+      0.96,
+      0.96,
+      0.98,
+      1.0,
+      0.97,
+      0.99,
+      0.95,
+      0.98,
+      0.98
+     ]
+    },
+    "HEUR": {
+     "sukces": 0.9299999999999999,
+     "po_ziarnach": [
+      0.96,
+      0.9
+     ]
+    },
+    "LOS0": {
+     "sukces": 0.11,
+     "po_ziarnach": [
+      0.06,
+      0.16
+     ]
+    },
+    "testy": {
+     "pole D > L": {
+      "srednia": -0.04300000000000015,
+      "p_jednostronne": 0.75,
+      "p_dwustronne": 1.0,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "pole LP > L": {
+      "srednia": -0.011500000000000066,
+      "p_jednostronne": 0.75,
+      "p_dwustronne": 1.0,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "pole D0 > L": {
+      "srednia": -0.01500000000000018,
+      "p_jednostronne": 0.75,
+      "p_dwustronne": 1.0,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "pole D > D0": {
+      "srednia": -0.02799999999999997,
+      "p_jednostronne": 0.75,
+      "p_dwustronne": 1.0,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec L > HEUR": {
+      "srednia": 0.04999999999999999,
+      "p_jednostronne": 0.5,
+      "p_dwustronne": 1.0,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec L > HEUR + 0,15": {
+      "srednia": -0.1,
+      "p_jednostronne": 1.0,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec D > HEUR": {
+      "srednia": 0.03999999999999998,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec D > HEUR + 0,15": {
+      "srednia": -0.11000000000000001,
+      "p_jednostronne": 1.0,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec LP > HEUR": {
+      "srednia": 0.04999999999999999,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec LP > HEUR + 0,15": {
+      "srednia": -0.1,
+      "p_jednostronne": 1.0,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     }
+    }
+   },
+   "prog5": {
+    "L": {
+     "pchniecia_do_kryterium": [
+      600,
+      500
+     ],
+     "mediana": 550.0,
+     "osiagnelo": 2,
+     "pole": [
+      0.69,
+      0.717
+     ],
+     "pole_srednie": 0.7035,
+     "sukces_koncowy": 0.79,
+     "krzywa": [
+      0.25,
+      0.41,
+      0.38,
+      0.46,
+      0.56,
+      0.58,
+      0.62,
+      0.77,
+      0.75,
+      0.67,
+      0.79,
+      0.66,
+      0.73,
+      0.67,
+      0.75,
+      0.77,
+      0.83,
+      0.78,
+      0.85,
+      0.85,
+      0.81,
+      0.79
+     ]
+    },
+    "D0": {
+     "pchniecia_do_kryterium": [
+      500,
+      700
+     ],
+     "mediana": 600.0,
+     "osiagnelo": 2,
+     "pole": [
+      0.651,
+      0.6020000000000001
+     ],
+     "pole_srednie": 0.6265000000000001,
+     "sukces_koncowy": 0.71,
+     "krzywa": [
+      0.11,
+      0.13,
+      0.22,
+      0.32,
+      0.37,
+      0.51,
+      0.6,
+      0.54,
+      0.62,
+      0.66,
+      0.7,
+      0.77,
+      0.73,
+      0.76,
+      0.7,
+      0.73,
+      0.67,
+      0.74,
+      0.7,
+      0.78,
+      0.7,
+      0.71
+     ]
+    },
+    "D": {
+     "pchniecia_do_kryterium": [
+      600,
+      900
+     ],
+     "mediana": 750.0,
+     "osiagnelo": 2,
+     "pole": [
+      0.7030000000000001,
+      0.631
+     ],
+     "pole_srednie": 0.667,
+     "sukces_koncowy": 0.85,
+     "krzywa": [
+      0.12,
+      0.19,
+      0.32,
+      0.46,
+      0.41,
+      0.44,
+      0.51,
+      0.59,
+      0.6,
+      0.66,
+      0.7,
+      0.71,
+      0.76,
+      0.76,
+      0.7,
+      0.8,
+      0.83,
+      0.83,
+      0.78,
+      0.82,
+      0.81,
+      0.85
+     ]
+    },
+    "LP": {
+     "pchniecia_do_kryterium": [
+      300,
+      300
+     ],
+     "mediana": 300.0,
+     "osiagnelo": 2,
+     "pole": [
+      0.757,
+      0.737
+     ],
+     "pole_srednie": 0.747,
+     "sukces_koncowy": 0.77,
+     "krzywa": [
+      0.0,
+      0.07,
+      0.26,
+      0.44,
+      0.63,
+      0.64,
+      0.78,
+      0.79,
+      0.81,
+      0.85,
+      0.76,
+      0.8,
+      0.82,
+      0.82,
+      0.82,
+      0.85,
+      0.8,
+      0.82,
+      0.8,
+      0.81,
+      0.87,
+      0.77
+     ]
+    },
+    "HEUR": {
+     "sukces": 0.63,
+     "po_ziarnach": [
+      0.6,
+      0.66
+     ]
+    },
+    "LOS0": {
+     "sukces": 0.01,
+     "po_ziarnach": [
+      0.02,
+      0.0
+     ]
+    },
+    "testy": {
+     "pole D > L": {
+      "srednia": -0.03649999999999992,
+      "p_jednostronne": 0.75,
+      "p_dwustronne": 1.0,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "pole LP > L": {
+      "srednia": 0.04350000000000004,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "pole D0 > L": {
+      "srednia": -0.0769999999999999,
+      "p_jednostronne": 1.0,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "pole D > D0": {
+      "srednia": 0.04049999999999998,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec L > HEUR": {
+      "srednia": 0.15999999999999998,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec L > HEUR + 0,15": {
+      "srednia": 0.009999999999999981,
+      "p_jednostronne": 0.5,
+      "p_dwustronne": 1.0,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec D > HEUR": {
+      "srednia": 0.21999999999999997,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec D > HEUR + 0,15": {
+      "srednia": 0.06999999999999998,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec LP > HEUR": {
+      "srednia": 0.13999999999999996,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec LP > HEUR + 0,15": {
+      "srednia": -0.010000000000000037,
+      "p_jednostronne": 0.75,
+      "p_dwustronne": 1.0,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     }
+    }
+   },
+   "pchniecia_ocen": [
+    25,
+    50,
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1100,
+    1200,
+    1300,
+    1400,
+    1500,
+    1600,
+    1700,
+    1800,
+    1900,
+    2000
+   ],
+   "poboczne": {
+    "L": {
+     "model_mm": 5.098890606873674,
+     "model_deg": 9.633090991247972,
+     "rzadkie_mm": 6.472112103085266,
+     "rzadkie_deg": 25.74217978082243,
+     "srednia_mm": 18.801546028089916,
+     "srednia_deg": 15.630489869508107,
+     "pokrycie": 0.8263888888888888,
+     "w_lacie": 162.0,
+     "w_lacie_po_250": 21.5,
+     "zmarnowane": {
+      "brak_kandydatow": 3.5,
+      "kinematyka": 0.0,
+      "poza_stolem": 76.0,
+      "ruch_ponizej_2mm": 42.0
+     },
+     "najwiekszy_udzial_rejonu": 0.0854072117230012,
+     "czas_wyboru_ms": 0.6916976060019806,
+     "czas_s": 333.6438944339752,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "czas_symulacji_s": 5050.808000001281
+     }
+    },
+    "D0": {
+     "model_mm": 5.22404440701154,
+     "model_deg": 10.402672529747646,
+     "rzadkie_mm": 6.20169654294568,
+     "rzadkie_deg": 27.09483023837379,
+     "srednia_mm": 22.37304207921712,
+     "srednia_deg": 15.674659466987976,
+     "pokrycie": 0.8776041666666667,
+     "w_lacie": 225.0,
+     "w_lacie_po_250": 24.0,
+     "zmarnowane": {
+      "brak_kandydatow": 2.0,
+      "kinematyka": 0.0,
+      "poza_stolem": 138.0,
+      "ruch_ponizej_2mm": 45.0
+     },
+     "najwiekszy_udzial_rejonu": 0.08984124009926847,
+     "czas_wyboru_ms": 2.720354782839422,
+     "czas_s": 373.115891456604,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "czas_symulacji_s": 5577.368000000411
+     }
+    },
+    "D": {
+     "model_mm": 5.626562224963269,
+     "model_deg": 10.53941144542063,
+     "rzadkie_mm": 8.491682257014745,
+     "rzadkie_deg": 27.788890750113445,
+     "srednia_mm": 20.10063784265373,
+     "srednia_deg": 15.675870808364863,
+     "pokrycie": 0.6241319444444444,
+     "w_lacie": 200.5,
+     "w_lacie_po_250": 20.0,
+     "zmarnowane": {
+      "brak_kandydatow": 1.0,
+      "kinematyka": 0.0,
+      "poza_stolem": 28.0,
+      "ruch_ponizej_2mm": 138.5
+     },
+     "najwiekszy_udzial_rejonu": 0.07728864432216108,
+     "czas_wyboru_ms": 2.51869863421598,
+     "czas_s": 348.2707425355911,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "czas_symulacji_s": 4678.36000000452
+     }
+    },
+    "LP": {
+     "model_mm": 5.424125677050415,
+     "model_deg": 9.769223759058992,
+     "rzadkie_mm": 7.175445253293975,
+     "rzadkie_deg": 26.27133555618285,
+     "srednia_mm": 18.705250435246327,
+     "srednia_deg": 15.621627770451338,
+     "pokrycie": 0.8350694444444444,
+     "w_lacie": 245.0,
+     "w_lacie_po_250": 22.0,
+     "zmarnowane": {
+      "brak_kandydatow": 0.0,
+      "kinematyka": 0.0,
+      "poza_stolem": 53.5,
+      "ruch_ponizej_2mm": 104.5
+     },
+     "najwiekszy_udzial_rejonu": 0.085,
+     "czas_wyboru_ms": 3.149161792374798,
+     "czas_s": 340.7466880083084,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "czas_symulacji_s": 4910.224000005404
+     }
+    }
+   },
+   "testy_poboczne": {
+    "model D < L": {
+     "srednia": -0.09559947148415004,
+     "p_jednostronne": 1.0,
+     "p_dwustronne": 0.5,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "pokrycie D > L": {
+     "srednia": -0.20225694444444448,
+     "p_jednostronne": 1.0,
+     "p_dwustronne": 0.5,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "w_lacie D > L": {
+     "srednia": 38.5,
+     "p_jednostronne": 0.25,
+     "p_dwustronne": 0.5,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "model D0 < L": {
+     "srednia": -0.05964902257583582,
+     "p_jednostronne": 1.0,
+     "p_dwustronne": 0.5,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "pokrycie D0 > L": {
+     "srednia": 0.05121527777777779,
+     "p_jednostronne": 0.25,
+     "p_dwustronne": 0.5,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "w_lacie D0 > L": {
+     "srednia": 63.0,
+     "p_jednostronne": 0.25,
+     "p_dwustronne": 0.5,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "model LP < L": {
+     "srednia": -0.03075785586585067,
+     "p_jednostronne": 1.0,
+     "p_dwustronne": 0.5,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "pokrycie LP > L": {
+     "srednia": 0.00868055555555558,
+     "p_jednostronne": 0.5,
+     "p_dwustronne": 1.0,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "w_lacie LP > L": {
+     "srednia": 83.0,
+     "p_jednostronne": 0.25,
+     "p_dwustronne": 0.5,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    }
+   }
+  },
+  "interakcja D": {
+   "srednia": 0.02100000000000002,
+   "p_jednostronne": 0.25,
+   "p_dwustronne": 0.5,
+   "n_par": 2,
+   "p_minimalne_osiagalne": 0.25,
+   "metoda": "dokladny"
+  },
+  "interakcja LP": {
+   "srednia": 0.01050000000000001,
+   "p_jednostronne": 0.25,
+   "p_dwustronne": 0.5,
+   "n_par": 2,
+   "p_minimalne_osiagalne": 0.25,
+   "metoda": "dokladny"
+  },
+  "interakcja D0": {
+   "srednia": -0.028000000000000025,
+   "p_jednostronne": 1.0,
+   "p_dwustronne": 0.5,
+   "n_par": 2,
+   "p_minimalne_osiagalne": 0.25,
+   "metoda": "dokladny"
+  },
+  "regula D": {
+   "stosunek_median": 0.9090909090909091,
+   "roznica_pola": -0.015499999999999903,
+   "p": 0.75,
+   "potwierdza": false,
+   "odrzuca": true
+  },
+  "regula LP": {
+   "stosunek_median": 0.5454545454545454,
+   "roznica_pola": 0.05400000000000005,
+   "p": 0.25,
+   "potwierdza": true,
+   "odrzuca": false
+  }
+ },
+ "PR": {
+  "lata1": {
+   "prog15": {
+    "L": {
+     "pchniecia_do_kryterium": [
+      25,
+      25
+     ],
+     "mediana": 25.0,
+     "osiagnelo": 2,
+     "pole": [
+      0.95,
+      0.9570000000000001
+     ],
+     "pole_srednie": 0.9535,
+     "sukces_koncowy": 0.98,
+     "krzywa": [
+      0.72,
+      0.88,
+      0.92,
+      0.9,
+      0.94,
+      0.98,
+      0.92,
+      0.92,
+      0.95,
+      0.91,
+      0.94,
+      0.95,
+      0.96,
+      0.98,
+      0.96,
+      0.98,
+      0.97,
+      0.98,
+      0.97,
+      0.99,
+      0.97,
+      0.98
+     ]
+    },
+    "D0": {
+     "pchniecia_do_kryterium": [
+      100,
+      100
+     ],
+     "mediana": 100.0,
+     "osiagnelo": 2,
+     "pole": [
+      0.9440000000000002,
+      0.937
+     ],
+     "pole_srednie": 0.9405000000000001,
+     "sukces_koncowy": 0.95,
+     "krzywa": [
+      0.33,
+      0.26,
+      0.75,
+      0.87,
+      0.91,
+      0.95,
+      0.93,
+      0.97,
+      0.94,
+      0.94,
+      0.97,
+      0.95,
+      0.92,
+      0.95,
+      0.98,
+      0.97,
+      0.96,
+      0.96,
+      0.97,
+      0.99,
+      0.98,
+      0.95
+     ]
+    },
+    "D": {
+     "pchniecia_do_kryterium": [
+      50,
+      50
+     ],
+     "mediana": 50.0,
+     "osiagnelo": 2,
+     "pole": [
+      0.9280000000000002,
+      0.943
+     ],
+     "pole_srednie": 0.9355,
+     "sukces_koncowy": 0.97,
+     "krzywa": [
+      0.44,
+      0.72,
+      0.74,
+      0.88,
+      0.89,
+      0.91,
+      0.91,
+      0.9,
+      0.96,
+      0.96,
+      0.98,
+      0.94,
+      0.96,
+      0.92,
+      0.96,
+      0.96,
+      0.97,
+      0.96,
+      0.99,
+      0.96,
+      0.99,
+      0.97
+     ]
+    },
+    "LP": {
+     "pchniecia_do_kryterium": [
+      25,
+      100
+     ],
+     "mediana": 62.5,
+     "osiagnelo": 2,
+     "pole": [
+      0.9339999999999998,
+      0.9340000000000002
+     ],
+     "pole_srednie": 0.9339999999999999,
+     "sukces_koncowy": 0.99,
+     "krzywa": [
+      0.52,
+      0.56,
+      0.75,
+      0.8,
+      0.89,
+      0.91,
+      0.94,
+      0.94,
+      0.93,
+      0.98,
+      0.95,
+      0.96,
+      0.96,
+      0.96,
+      0.98,
+      0.99,
+      0.94,
+      0.98,
+      0.96,
+      0.95,
+      0.92,
+      0.99
+     ]
+    },
+    "POMIESZANE": {
+     "pchniecia_do_kryterium": [
+      null,
+      null
+     ],
+     "mediana": null,
+     "osiagnelo": 0,
+     "pole": [
+      0.18100000000000002,
+      0.21100000000000002
+     ],
+     "pole_srednie": 0.196,
+     "sukces_koncowy": 0.19,
+     "krzywa": [
+      0.34,
+      0.24,
+      0.18,
+      0.22,
+      0.18,
+      0.21,
+      0.1,
+      0.2,
+      0.21,
+      0.23,
+      0.2,
+      0.2,
+      0.18,
+      0.23,
+      0.2,
+      0.21,
+      0.22,
+      0.17,
+      0.15,
+      0.22,
+      0.22,
+      0.19
+     ]
+    },
+    "HEUR": {
+     "sukces": 0.79,
+     "po_ziarnach": [
+      0.8,
+      0.78
+     ]
+    },
+    "LOS0": {
+     "sukces": 0.06999999999999999,
+     "po_ziarnach": [
+      0.02,
+      0.12
+     ]
+    },
+    "testy": {
+     "pole D > L": {
+      "srednia": -0.01799999999999996,
+      "p_jednostronne": 1.0,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "pole LP > L": {
+      "srednia": -0.019500000000000017,
+      "p_jednostronne": 1.0,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "pole D0 > L": {
+      "srednia": -0.0129999999999999,
+      "p_jednostronne": 1.0,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "pole D > D0": {
+      "srednia": -0.00500000000000006,
+      "p_jednostronne": 0.75,
+      "p_dwustronne": 1.0,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "pole L > POMIESZANE": {
+      "srednia": 0.7575,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec L > HEUR": {
+      "srednia": 0.18999999999999995,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec L > HEUR + 0,15": {
+      "srednia": 0.03999999999999995,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec D > HEUR": {
+      "srednia": 0.17999999999999994,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec D > HEUR + 0,15": {
+      "srednia": 0.029999999999999943,
+      "p_jednostronne": 0.5,
+      "p_dwustronne": 1.0,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec LP > HEUR": {
+      "srednia": 0.19999999999999996,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec LP > HEUR + 0,15": {
+      "srednia": 0.04999999999999996,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec POMIESZANE > HEUR": {
+      "srednia": -0.6000000000000001,
+      "p_jednostronne": 1.0,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec POMIESZANE > HEUR + 0,15": {
+      "srednia": -0.7500000000000001,
+      "p_jednostronne": 1.0,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     }
+    }
+   },
+   "prog5": {
+    "L": {
+     "pchniecia_do_kryterium": [
+      800,
+      600
+     ],
+     "mediana": 700.0,
+     "osiagnelo": 2,
+     "pole": [
+      0.6009999999999998,
+      0.623
+     ],
+     "pole_srednie": 0.6119999999999999,
+     "sukces_koncowy": 0.6699999999999999,
+     "krzywa": [
+      0.19,
+      0.35,
+      0.22,
+      0.5,
+      0.48,
+      0.6,
+      0.53,
+      0.65,
+      0.6,
+      0.63,
+      0.59,
+      0.62,
+      0.6,
+      0.73,
+      0.66,
+      0.73,
+      0.65,
+      0.7,
+      0.73,
+      0.68,
+      0.67,
+      0.67
+     ]
+    },
+    "D0": {
+     "pchniecia_do_kryterium": [
+      900,
+      800
+     ],
+     "mediana": 850.0,
+     "osiagnelo": 2,
+     "pole": [
+      0.614,
+      0.584
+     ],
+     "pole_srednie": 0.599,
+     "sukces_koncowy": 0.63,
+     "krzywa": [
+      0.01,
+      0.01,
+      0.27,
+      0.47,
+      0.48,
+      0.44,
+      0.52,
+      0.52,
+      0.62,
+      0.64,
+      0.67,
+      0.63,
+      0.66,
+      0.66,
+      0.65,
+      0.66,
+      0.68,
+      0.68,
+      0.74,
+      0.61,
+      0.75,
+      0.63
+     ]
+    },
+    "D": {
+     "pchniecia_do_kryterium": [
+      500,
+      500
+     ],
+     "mediana": 500.0,
+     "osiagnelo": 2,
+     "pole": [
+      0.694,
+      0.685
+     ],
+     "pole_srednie": 0.6895,
+     "sukces_koncowy": 0.78,
+     "krzywa": [
+      0.05,
+      0.17,
+      0.29,
+      0.44,
+      0.55,
+      0.54,
+      0.64,
+      0.63,
+      0.71,
+      0.72,
+      0.86,
+      0.73,
+      0.74,
+      0.8,
+      0.81,
+      0.81,
+      0.73,
+      0.73,
+      0.8,
+      0.72,
+      0.76,
+      0.78
+     ]
+    },
+    "LP": {
+     "pchniecia_do_kryterium": [
+      300,
+      700
+     ],
+     "mediana": 500.0,
+     "osiagnelo": 2,
+     "pole": [
+      0.706,
+      0.666
+     ],
+     "pole_srednie": 0.6859999999999999,
+     "sukces_koncowy": 0.78,
+     "krzywa": [
+      0.02,
+      0.13,
+      0.44,
+      0.49,
+      0.58,
+      0.58,
+      0.67,
+      0.57,
+      0.73,
+      0.62,
+      0.71,
+      0.75,
+      0.76,
+      0.73,
+      0.82,
+      0.79,
+      0.69,
+      0.73,
+      0.73,
+      0.75,
+      0.8,
+      0.78
+     ]
+    },
+    "POMIESZANE": {
+     "pchniecia_do_kryterium": [
+      null,
+      null
+     ],
+     "mediana": null,
+     "osiagnelo": 0,
+     "pole": [
+      0.015,
+      0.016000000000000004
+     ],
+     "pole_srednie": 0.015500000000000002,
+     "sukces_koncowy": 0.03,
+     "krzywa": [
+      0.01,
+      0.0,
+      0.0,
+      0.02,
+      0.01,
+      0.01,
+      0.01,
+      0.0,
+      0.01,
+      0.02,
+      0.01,
+      0.02,
+      0.02,
+      0.01,
+      0.04,
+      0.02,
+      0.01,
+      0.03,
+      0.01,
+      0.02,
+      0.01,
+      0.03
+     ]
+    },
+    "HEUR": {
+     "sukces": 0.33999999999999997,
+     "po_ziarnach": [
+      0.36,
+      0.32
+     ]
+    },
+    "LOS0": {
+     "sukces": 0.0,
+     "po_ziarnach": [
+      0.0,
+      0.0
+     ]
+    },
+    "testy": {
+     "pole D > L": {
+      "srednia": 0.07750000000000012,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "pole LP > L": {
+      "srednia": 0.07400000000000012,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "pole D0 > L": {
+      "srednia": -0.0129999999999999,
+      "p_jednostronne": 0.75,
+      "p_dwustronne": 1.0,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "pole D > D0": {
+      "srednia": 0.09050000000000002,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "pole L > POMIESZANE": {
+      "srednia": 0.5964999999999998,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec L > HEUR": {
+      "srednia": 0.32999999999999996,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec L > HEUR + 0,15": {
+      "srednia": 0.18,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec D > HEUR": {
+      "srednia": 0.43999999999999995,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec D > HEUR + 0,15": {
+      "srednia": 0.29,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec LP > HEUR": {
+      "srednia": 0.44000000000000006,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec LP > HEUR + 0,15": {
+      "srednia": 0.29000000000000004,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec POMIESZANE > HEUR": {
+      "srednia": -0.31,
+      "p_jednostronne": 1.0,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec POMIESZANE > HEUR + 0,15": {
+      "srednia": -0.45999999999999996,
+      "p_jednostronne": 1.0,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     }
+    }
+   },
+   "pchniecia_ocen": [
+    25,
+    50,
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1100,
+    1200,
+    1300,
+    1400,
+    1500,
+    1600,
+    1700,
+    1800,
+    1900,
+    2000
+   ],
+   "poboczne": {
+    "L": {
+     "model_mm": 5.858972371720311,
+     "model_deg": 6.63255419510363,
+     "rzadkie_mm": 6.946201664617468,
+     "rzadkie_deg": 11.642771446246707,
+     "srednia_mm": 19.55226007750428,
+     "srednia_deg": 15.866023877360503,
+     "pokrycie": 0.8480902777777778,
+     "w_lacie": 146.0,
+     "w_lacie_po_250": 17.0,
+     "zmarnowane": {
+      "brak_kandydatow": 1.0,
+      "kinematyka": 0.0,
+      "poza_stolem": 132.5,
+      "ruch_ponizej_2mm": 58.0
+     },
+     "najwiekszy_udzial_rejonu": 0.0920447947947948,
+     "czas_wyboru_ms": 0.6541547771339538,
+     "czas_s": 358.7719581127167,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "czas_symulacji_s": 5105.252000000394
+     }
+    },
+    "D0": {
+     "model_mm": 6.365977321228484,
+     "model_deg": 6.576281717900956,
+     "rzadkie_mm": 7.318625279091707,
+     "rzadkie_deg": 9.602739601172225,
+     "srednia_mm": 21.95169062077938,
+     "srednia_deg": 15.898276184446015,
+     "pokrycie": 0.8602430555555556,
+     "w_lacie": 213.0,
+     "w_lacie_po_250": 36.0,
+     "zmarnowane": {
+      "brak_kandydatow": 6.0,
+      "kinematyka": 0.0,
+      "poza_stolem": 199.5,
+      "ruch_ponizej_2mm": 70.0
+     },
+     "najwiekszy_udzial_rejonu": 0.082989271716123,
+     "czas_wyboru_ms": 2.6250644799147267,
+     "czas_s": 374.53076791763306,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "czas_symulacji_s": 5351.6240000003445
+     }
+    },
+    "D": {
+     "model_mm": 6.337261357152231,
+     "model_deg": 6.9944865818931365,
+     "rzadkie_mm": 8.338811604010253,
+     "rzadkie_deg": 14.099382849313091,
+     "srednia_mm": 19.438937176667206,
+     "srednia_deg": 15.88943350086205,
+     "pokrycie": 0.6848958333333333,
+     "w_lacie": 189.0,
+     "w_lacie_po_250": 14.5,
+     "zmarnowane": {
+      "brak_kandydatow": 1.0,
+      "kinematyka": 0.0,
+      "poza_stolem": 58.0,
+      "ruch_ponizej_2mm": 88.0
+     },
+     "najwiekszy_udzial_rejonu": 0.08353903903903903,
+     "czas_wyboru_ms": 2.474988297894015,
+     "czas_s": 350.58379101753235,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "czas_symulacji_s": 4839.796000005146
+     }
+    },
+    "LP": {
+     "model_mm": 6.449589046283702,
+     "model_deg": 6.990116828674012,
+     "rzadkie_mm": 6.923103572136602,
+     "rzadkie_deg": 9.565547809957053,
+     "srednia_mm": 19.19959431663544,
+     "srednia_deg": 15.894664438515527,
+     "pokrycie": 0.8524305555555556,
+     "w_lacie": 193.5,
+     "w_lacie_po_250": 25.5,
+     "zmarnowane": {
+      "brak_kandydatow": 1.5,
+      "kinematyka": 0.0,
+      "poza_stolem": 87.0,
+      "ruch_ponizej_2mm": 88.5
+     },
+     "najwiekszy_udzial_rejonu": 0.08356292760995113,
+     "czas_wyboru_ms": 2.9708499918779125,
+     "czas_s": 347.54899632930756,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "czas_symulacji_s": 4965.932000000416
+     }
+    },
+    "POMIESZANE": {
+     "model_mm": 20.697136763759584,
+     "model_deg": 17.502023859176678,
+     "rzadkie_mm": 27.84528792831169,
+     "rzadkie_deg": 39.199719293740785,
+     "srednia_mm": 19.552260077504272,
+     "srednia_deg": 15.866023877360503,
+     "pokrycie": 0.8480902777777778,
+     "w_lacie": 146.0,
+     "w_lacie_po_250": 17.0,
+     "zmarnowane": {
+      "brak_kandydatow": 1.0,
+      "kinematyka": 0.0,
+      "poza_stolem": 132.5,
+      "ruch_ponizej_2mm": 58.0
+     },
+     "najwiekszy_udzial_rejonu": 0.0920447947947948,
+     "czas_wyboru_ms": 0.6580033511854708,
+     "czas_s": 628.4202460050583,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "czas_symulacji_s": 5105.252000000394
+     }
+    }
+   },
+   "testy_poboczne": {
+    "model D < L": {
+     "srednia": -0.056014758148095145,
+     "p_jednostronne": 1.0,
+     "p_dwustronne": 0.5,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "pokrycie D > L": {
+     "srednia": -0.16319444444444448,
+     "p_jednostronne": 1.0,
+     "p_dwustronne": 0.5,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "w_lacie D > L": {
+     "srednia": 43.0,
+     "p_jednostronne": 0.25,
+     "p_dwustronne": 0.5,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "model D0 < L": {
+     "srednia": -0.030048831487033356,
+     "p_jednostronne": 1.0,
+     "p_dwustronne": 0.5,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "pokrycie D0 > L": {
+     "srednia": 0.012152777777777735,
+     "p_jednostronne": 0.5,
+     "p_dwustronne": 1.0,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "w_lacie D0 > L": {
+     "srednia": 67.0,
+     "p_jednostronne": 0.25,
+     "p_dwustronne": 0.5,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "model LP < L": {
+     "srednia": -0.06321195387558487,
+     "p_jednostronne": 1.0,
+     "p_dwustronne": 0.5,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "pokrycie LP > L": {
+     "srednia": 0.00434027777777779,
+     "p_jednostronne": 0.5,
+     "p_dwustronne": 1.0,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "w_lacie LP > L": {
+     "srednia": 47.5,
+     "p_jednostronne": 0.25,
+     "p_dwustronne": 0.5,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    }
+   }
+  },
+  "lata0": {
+   "prog15": {
+    "L": {
+     "pchniecia_do_kryterium": [
+      25,
+      25
+     ],
+     "mediana": 25.0,
+     "osiagnelo": 2,
+     "pole": [
+      0.9530000000000001,
+      0.959
+     ],
+     "pole_srednie": 0.956,
+     "sukces_koncowy": 0.99,
+     "krzywa": [
+      0.75,
+      0.81,
+      0.87,
+      0.92,
+      0.89,
+      0.98,
+      0.96,
+      0.97,
+      0.95,
+      0.97,
+      0.94,
+      0.96,
+      0.97,
+      1.0,
+      0.93,
+      0.98,
+      0.96,
+      0.94,
+      0.99,
+      0.99,
+      0.96,
+      0.99
+     ]
+    },
+    "D0": {
+     "pchniecia_do_kryterium": [
+      100,
+      100
+     ],
+     "mediana": 100.0,
+     "osiagnelo": 2,
+     "pole": [
+      0.9550000000000001,
+      0.933
+     ],
+     "pole_srednie": 0.9440000000000001,
+     "sukces_koncowy": 0.98,
+     "krzywa": [
+      0.44,
+      0.46,
+      0.78,
+      0.75,
+      0.89,
+      0.95,
+      0.97,
+      0.96,
+      0.95,
+      0.98,
+      0.97,
+      0.98,
+      0.96,
+      0.97,
+      0.97,
+      0.94,
+      0.97,
+      0.96,
+      1.0,
+      0.98,
+      0.97,
+      0.98
+     ]
+    },
+    "D": {
+     "pchniecia_do_kryterium": [
+      25,
+      50
+     ],
+     "mediana": 37.5,
+     "osiagnelo": 2,
+     "pole": [
+      0.9380000000000001,
+      0.9339999999999999
+     ],
+     "pole_srednie": 0.9359999999999999,
+     "sukces_koncowy": 0.96,
+     "krzywa": [
+      0.43,
+      0.81,
+      0.75,
+      0.88,
+      0.88,
+      0.89,
+      0.96,
+      0.89,
+      0.94,
+      0.95,
+      0.94,
+      0.98,
+      0.98,
+      0.96,
+      0.96,
+      0.96,
+      0.95,
+      0.98,
+      0.97,
+      0.98,
+      0.96,
+      0.96
+     ]
+    },
+    "LP": {
+     "pchniecia_do_kryterium": [
+      50,
+      100
+     ],
+     "mediana": 75.0,
+     "osiagnelo": 2,
+     "pole": [
+      0.966,
+      0.9540000000000001
+     ],
+     "pole_srednie": 0.96,
+     "sukces_koncowy": 0.98,
+     "krzywa": [
+      0.41,
+      0.66,
+      0.89,
+      0.88,
+      0.91,
+      0.99,
+      0.94,
+      0.92,
+      0.96,
+      0.97,
+      0.96,
+      0.99,
+      0.94,
+      1.0,
+      0.99,
+      0.98,
+      0.96,
+      0.98,
+      0.99,
+      0.99,
+      0.98,
+      0.98
+     ]
+    },
+    "HEUR": {
+     "sukces": 0.79,
+     "po_ziarnach": [
+      0.8,
+      0.78
+     ]
+    },
+    "LOS0": {
+     "sukces": 0.07,
+     "po_ziarnach": [
+      0.04,
+      0.1
+     ]
+    },
+    "testy": {
+     "pole D > L": {
+      "srednia": -0.020000000000000018,
+      "p_jednostronne": 1.0,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "pole LP > L": {
+      "srednia": 0.0040000000000000036,
+      "p_jednostronne": 0.5,
+      "p_dwustronne": 1.0,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "pole D0 > L": {
+      "srednia": -0.011999999999999955,
+      "p_jednostronne": 0.75,
+      "p_dwustronne": 1.0,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "pole D > D0": {
+      "srednia": -0.008000000000000063,
+      "p_jednostronne": 0.75,
+      "p_dwustronne": 1.0,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec L > HEUR": {
+      "srednia": 0.19999999999999996,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec L > HEUR + 0,15": {
+      "srednia": 0.04999999999999996,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec D > HEUR": {
+      "srednia": 0.16999999999999993,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec D > HEUR + 0,15": {
+      "srednia": 0.019999999999999934,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec LP > HEUR": {
+      "srednia": 0.18999999999999995,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec LP > HEUR + 0,15": {
+      "srednia": 0.03999999999999995,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     }
+    }
+   },
+   "prog5": {
+    "L": {
+     "pchniecia_do_kryterium": [
+      700,
+      500
+     ],
+     "mediana": 600.0,
+     "osiagnelo": 2,
+     "pole": [
+      0.6219999999999999,
+      0.647
+     ],
+     "pole_srednie": 0.6345,
+     "sukces_koncowy": 0.77,
+     "krzywa": [
+      0.21,
+      0.31,
+      0.44,
+      0.42,
+      0.51,
+      0.57,
+      0.6,
+      0.62,
+      0.61,
+      0.71,
+      0.55,
+      0.61,
+      0.64,
+      0.75,
+      0.67,
+      0.67,
+      0.7,
+      0.75,
+      0.69,
+      0.69,
+      0.72,
+      0.77
+     ]
+    },
+    "D0": {
+     "pchniecia_do_kryterium": [
+      700,
+      600
+     ],
+     "mediana": 650.0,
+     "osiagnelo": 2,
+     "pole": [
+      0.628,
+      0.6279999999999999
+     ],
+     "pole_srednie": 0.6279999999999999,
+     "sukces_koncowy": 0.79,
+     "krzywa": [
+      0.09,
+      0.06,
+      0.2,
+      0.37,
+      0.48,
+      0.5,
+      0.5,
+      0.64,
+      0.64,
+      0.72,
+      0.75,
+      0.65,
+      0.66,
+      0.68,
+      0.64,
+      0.69,
+      0.77,
+      0.67,
+      0.77,
+      0.7,
+      0.74,
+      0.79
+     ]
+    },
+    "D": {
+     "pchniecia_do_kryterium": [
+      400,
+      700
+     ],
+     "mediana": 550.0,
+     "osiagnelo": 2,
+     "pole": [
+      0.659,
+      0.643
+     ],
+     "pole_srednie": 0.651,
+     "sukces_koncowy": 0.8200000000000001,
+     "krzywa": [
+      0.13,
+      0.24,
+      0.26,
+      0.33,
+      0.45,
+      0.62,
+      0.63,
+      0.6,
+      0.66,
+      0.62,
+      0.7,
+      0.67,
+      0.79,
+      0.64,
+      0.79,
+      0.75,
+      0.76,
+      0.65,
+      0.75,
+      0.72,
+      0.81,
+      0.82
+     ]
+    },
+    "LP": {
+     "pchniecia_do_kryterium": [
+      200,
+      500
+     ],
+     "mediana": 350.0,
+     "osiagnelo": 2,
+     "pole": [
+      0.7310000000000001,
+      0.642
+     ],
+     "pole_srednie": 0.6865000000000001,
+     "sukces_koncowy": 0.78,
+     "krzywa": [
+      0.03,
+      0.13,
+      0.29,
+      0.51,
+      0.59,
+      0.56,
+      0.64,
+      0.73,
+      0.66,
+      0.72,
+      0.77,
+      0.7,
+      0.7,
+      0.66,
+      0.72,
+      0.79,
+      0.8,
+      0.78,
+      0.78,
+      0.78,
+      0.77,
+      0.78
+     ]
+    },
+    "HEUR": {
+     "sukces": 0.39,
+     "po_ziarnach": [
+      0.48,
+      0.3
+     ]
+    },
+    "LOS0": {
+     "sukces": 0.0,
+     "po_ziarnach": [
+      0.0,
+      0.0
+     ]
+    },
+    "testy": {
+     "pole D > L": {
+      "srednia": 0.01650000000000007,
+      "p_jednostronne": 0.5,
+      "p_dwustronne": 1.0,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "pole LP > L": {
+      "srednia": 0.0520000000000001,
+      "p_jednostronne": 0.5,
+      "p_dwustronne": 1.0,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "pole D0 > L": {
+      "srednia": -0.006500000000000006,
+      "p_jednostronne": 0.75,
+      "p_dwustronne": 1.0,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "pole D > D0": {
+      "srednia": 0.023000000000000076,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec L > HEUR": {
+      "srednia": 0.38,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec L > HEUR + 0,15": {
+      "srednia": 0.22999999999999998,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec D > HEUR": {
+      "srednia": 0.43,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec D > HEUR + 0,15": {
+      "srednia": 0.27999999999999997,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec LP > HEUR": {
+      "srednia": 0.39,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     },
+     "koniec LP > HEUR + 0,15": {
+      "srednia": 0.24,
+      "p_jednostronne": 0.25,
+      "p_dwustronne": 0.5,
+      "n_par": 2,
+      "p_minimalne_osiagalne": 0.25,
+      "metoda": "dokladny"
+     }
+    }
+   },
+   "pchniecia_ocen": [
+    25,
+    50,
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1100,
+    1200,
+    1300,
+    1400,
+    1500,
+    1600,
+    1700,
+    1800,
+    1900,
+    2000
+   ],
+   "poboczne": {
+    "L": {
+     "model_mm": 6.239493266511126,
+     "model_deg": 6.815078780972996,
+     "rzadkie_mm": 7.5194789105588145,
+     "rzadkie_deg": 12.679646912344747,
+     "srednia_mm": 19.755323083886466,
+     "srednia_deg": 15.797301776790782,
+     "pokrycie": 0.8255208333333333,
+     "w_lacie": 150.0,
+     "w_lacie_po_250": 24.5,
+     "zmarnowane": {
+      "brak_kandydatow": 2.0,
+      "kinematyka": 0.0,
+      "poza_stolem": 121.0,
+      "ruch_ponizej_2mm": 54.5
+     },
+     "najwiekszy_udzial_rejonu": 0.08758760952834956,
+     "czas_wyboru_ms": 0.6353101058339234,
+     "czas_s": 336.00170397758484,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "czas_symulacji_s": 5077.607999999598
+     }
+    },
+    "D0": {
+     "model_mm": 6.400352611094769,
+     "model_deg": 6.857841878300645,
+     "rzadkie_mm": 7.6070162123699845,
+     "rzadkie_deg": 11.670505548020515,
+     "srednia_mm": 21.811846611812292,
+     "srednia_deg": 15.963916328688336,
+     "pokrycie": 0.8645833333333333,
+     "w_lacie": 265.5,
+     "w_lacie_po_250": 39.5,
+     "zmarnowane": {
+      "brak_kandydatow": 3.5,
+      "kinematyka": 0.0,
+      "poza_stolem": 187.0,
+      "ruch_ponizej_2mm": 63.0
+     },
+     "najwiekszy_udzial_rejonu": 0.08264312801868132,
+     "czas_wyboru_ms": 2.527739766810555,
+     "czas_s": 360.2136890888214,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "czas_symulacji_s": 5358.67200000017
+     }
+    },
+    "D": {
+     "model_mm": 6.345726232669624,
+     "model_deg": 7.699594606679924,
+     "rzadkie_mm": 8.084405264193437,
+     "rzadkie_deg": 18.206499536622204,
+     "srednia_mm": 19.955056140761144,
+     "srednia_deg": 15.901477274424977,
+     "pokrycie": 0.6770833333333334,
+     "w_lacie": 197.5,
+     "w_lacie_po_250": 21.0,
+     "zmarnowane": {
+      "brak_kandydatow": 0.5,
+      "kinematyka": 0.0,
+      "poza_stolem": 47.0,
+      "ruch_ponizej_2mm": 113.0
+     },
+     "najwiekszy_udzial_rejonu": 0.07801975987993998,
+     "czas_wyboru_ms": 2.387669511430431,
+     "czas_s": 356.4672169685364,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "czas_symulacji_s": 4846.656000005057
+     }
+    },
+    "LP": {
+     "model_mm": 6.469640741640006,
+     "model_deg": 6.827248893559601,
+     "rzadkie_mm": 7.425334450182946,
+     "rzadkie_deg": 11.43082355609716,
+     "srednia_mm": 19.68200551745109,
+     "srednia_deg": 15.814536591378797,
+     "pokrycie": 0.8333333333333334,
+     "w_lacie": 229.5,
+     "w_lacie_po_250": 29.5,
+     "zmarnowane": {
+      "brak_kandydatow": 0.5,
+      "kinematyka": 0.0,
+      "poza_stolem": 65.5,
+      "ruch_ponizej_2mm": 102.0
+     },
+     "najwiekszy_udzial_rejonu": 0.09777563781890945,
+     "czas_wyboru_ms": 2.946553406683961,
+     "czas_s": 340.8200443983078,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "czas_symulacji_s": 4974.184000004082
+     }
+    }
+   },
+   "testy_poboczne": {
+    "model D < L": {
+     "srednia": -0.06604991945769512,
+     "p_jednostronne": 1.0,
+     "p_dwustronne": 0.5,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "pokrycie D > L": {
+     "srednia": -0.14843749999999994,
+     "p_jednostronne": 1.0,
+     "p_dwustronne": 0.5,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "w_lacie D > L": {
+     "srednia": 47.5,
+     "p_jednostronne": 0.25,
+     "p_dwustronne": 0.5,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "model D0 < L": {
+     "srednia": -0.01357482946075278,
+     "p_jednostronne": 1.0,
+     "p_dwustronne": 0.5,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "pokrycie D0 > L": {
+     "srednia": 0.0390625,
+     "p_jednostronne": 0.25,
+     "p_dwustronne": 0.5,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "w_lacie D0 > L": {
+     "srednia": 115.5,
+     "p_jednostronne": 0.25,
+     "p_dwustronne": 0.5,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "model LP < L": {
+     "srednia": -0.016154505847699008,
+     "p_jednostronne": 0.75,
+     "p_dwustronne": 1.0,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "pokrycie LP > L": {
+     "srednia": 0.007812500000000056,
+     "p_jednostronne": 0.5,
+     "p_dwustronne": 1.0,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    },
+    "w_lacie LP > L": {
+     "srednia": 79.5,
+     "p_jednostronne": 0.25,
+     "p_dwustronne": 0.5,
+     "n_par": 2,
+     "p_minimalne_osiagalne": 0.25,
+     "metoda": "dokladny"
+    }
+   }
+  },
+  "interakcja D": {
+   "srednia": 0.061000000000000054,
+   "p_jednostronne": 0.25,
+   "p_dwustronne": 0.5,
+   "n_par": 2,
+   "p_minimalne_osiagalne": 0.25,
+   "metoda": "dokladny"
+  },
+  "interakcja LP": {
+   "srednia": 0.02200000000000002,
+   "p_jednostronne": 0.5,
+   "p_dwustronne": 1.0,
+   "n_par": 2,
+   "p_minimalne_osiagalne": 0.25,
+   "metoda": "dokladny"
+  },
+  "interakcja D0": {
+   "srednia": -0.006499999999999895,
+   "p_jednostronne": 0.75,
+   "p_dwustronne": 1.0,
+   "n_par": 2,
+   "p_minimalne_osiagalne": 0.25,
+   "metoda": "dokladny"
+  },
+  "regula D": {
+   "stosunek_median": 0.7142857142857143,
+   "roznica_pola": 0.07750000000000012,
+   "p": 0.25,
+   "potwierdza": true,
+   "odrzuca": false
+  },
+  "regula LP": {
+   "stosunek_median": 0.7142857142857143,
+   "roznica_pola": 0.07400000000000012,
+   "p": 0.25,
+   "potwierdza": true,
+   "odrzuca": false
+  }
+ },
+ "werdykt": "pilot — bez werdyktu; z samych stosunków byłoby: NIEROZSTRZYGNIĘTE"
+}
