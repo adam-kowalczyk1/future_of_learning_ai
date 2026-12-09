@@ -1,0 +1,168 @@
+{
+ "KW": {
+  "krok_symulacji_ms": 2.0,
+  "tarcie x0.5": {
+   "n": 81,
+   "nieudane": 18,
+   "roznica_mm_srednia": 3.42,
+   "roznica_mm_q90": 7.91,
+   "roznica_deg_srednia": 7.84,
+   "ponad_5mm_lub_5deg": 0.321
+  },
+  "tarcie x2": {
+   "n": 68,
+   "nieudane": 26,
+   "roznica_mm_srednia": 11.54,
+   "roznica_mm_q90": 26.14,
+   "roznica_deg_srednia": 14.21,
+   "ponad_5mm_lub_5deg": 0.691
+  },
+  "masa x2": {
+   "n": 82,
+   "nieudane": 18,
+   "roznica_mm_srednia": 1.26,
+   "roznica_mm_q90": 3.24,
+   "roznica_deg_srednia": 1.7,
+   "ponad_5mm_lub_5deg": 0.073
+  },
+  "masa x5": {
+   "n": 82,
+   "nieudane": 16,
+   "roznica_mm_srednia": 2.61,
+   "roznica_mm_q90": 5.29,
+   "roznica_deg_srednia": 5.54,
+   "ponad_5mm_lub_5deg": 0.22
+  },
+  "opoznienie +3 kroki sym.": {
+   "n": 82,
+   "nieudane": 18,
+   "roznica_mm_srednia": 0.0,
+   "roznica_mm_q90": 0.0,
+   "roznica_deg_srednia": 0.0,
+   "ponad_5mm_lub_5deg": 0.0
+  },
+  "opoznienie +30 krokow sym.": {
+   "n": 82,
+   "nieudane": 18,
+   "roznica_mm_srednia": 0.0,
+   "roznica_mm_q90": 0.0,
+   "roznica_deg_srednia": 0.0,
+   "ponad_5mm_lub_5deg": 0.0
+  },
+  "opoznienie +150 krokow sym.": {
+   "n": 82,
+   "nieudane": 18,
+   "roznica_mm_srednia": 0.01,
+   "roznica_mm_q90": 0.0,
+   "roznica_deg_srednia": 0.01,
+   "ponad_5mm_lub_5deg": 0.0
+  },
+  "kamera +5 mm x": {
+   "n": 81,
+   "nieudane": 16,
+   "roznica_mm_srednia": 4.92,
+   "roznica_mm_q90": 8.29,
+   "roznica_deg_srednia": 9.69,
+   "ponad_5mm_lub_5deg": 0.519
+  },
+  "kamera +10 mm x": {
+   "n": 77,
+   "nieudane": 19,
+   "roznica_mm_srednia": 8.71,
+   "roznica_mm_q90": 18.05,
+   "roznica_deg_srednia": 13.66,
+   "ponad_5mm_lub_5deg": 0.766
+  },
+  "kamera obrot 3 st.": {
+   "n": 81,
+   "nieudane": 17,
+   "roznica_mm_srednia": 2.29,
+   "roznica_mm_q90": 4.08,
+   "roznica_deg_srednia": 5.72,
+   "ponad_5mm_lub_5deg": 0.123
+  }
+ },
+ "PR": {
+  "krok_symulacji_ms": 2.0,
+  "tarcie x0.5": {
+   "n": 74,
+   "nieudane": 25,
+   "roznica_mm_srednia": 2.08,
+   "roznica_mm_q90": 4.73,
+   "roznica_deg_srednia": 2.72,
+   "ponad_5mm_lub_5deg": 0.216
+  },
+  "tarcie x2": {
+   "n": 74,
+   "nieudane": 24,
+   "roznica_mm_srednia": 2.71,
+   "roznica_mm_q90": 6.03,
+   "roznica_deg_srednia": 2.49,
+   "ponad_5mm_lub_5deg": 0.257
+  },
+  "masa x2": {
+   "n": 75,
+   "nieudane": 24,
+   "roznica_mm_srednia": 0.93,
+   "roznica_mm_q90": 2.71,
+   "roznica_deg_srednia": 1.09,
+   "ponad_5mm_lub_5deg": 0.053
+  },
+  "masa x5": {
+   "n": 75,
+   "nieudane": 22,
+   "roznica_mm_srednia": 1.96,
+   "roznica_mm_q90": 4.26,
+   "roznica_deg_srednia": 1.8,
+   "ponad_5mm_lub_5deg": 0.12
+  },
+  "opoznienie +3 kroki sym.": {
+   "n": 75,
+   "nieudane": 25,
+   "roznica_mm_srednia": 0.0,
+   "roznica_mm_q90": 0.0,
+   "roznica_deg_srednia": 0.0,
+   "ponad_5mm_lub_5deg": 0.0
+  },
+  "opoznienie +30 krokow sym.": {
+   "n": 75,
+   "nieudane": 25,
+   "roznica_mm_srednia": 0.0,
+   "roznica_mm_q90": 0.0,
+   "roznica_deg_srednia": 0.0,
+   "ponad_5mm_lub_5deg": 0.0
+  },
+  "opoznienie +150 krokow sym.": {
+   "n": 75,
+   "nieudane": 25,
+   "roznica_mm_srednia": 0.0,
+   "roznica_mm_q90": 0.0,
+   "roznica_deg_srednia": 0.0,
+   "ponad_5mm_lub_5deg": 0.0
+  },
+  "kamera +5 mm x": {
+   "n": 75,
+   "nieudane": 23,
+   "roznica_mm_srednia": 4.21,
+   "roznica_mm_q90": 8.57,
+   "roznica_deg_srednia": 3.85,
+   "ponad_5mm_lub_5deg": 0.453
+  },
+  "kamera +10 mm x": {
+   "n": 75,
+   "nieudane": 23,
+   "roznica_mm_srednia": 8.24,
+   "roznica_mm_q90": 15.81,
+   "roznica_deg_srednia": 6.08,
+   "ponad_5mm_lub_5deg": 0.747
+  },
+  "kamera obrot 3 st.": {
+   "n": 75,
+   "nieudane": 23,
+   "roznica_mm_srednia": 2.45,
+   "roznica_mm_q90": 4.36,
+   "roznica_deg_srednia": 2.18,
+   "ponad_5mm_lub_5deg": 0.107
+  }
+ }
+}
