@@ -1,0 +1,50 @@
+{
+ "wersja": 1,
+ "swiat": "Ramię SO-ARM100 pcha klocek po stole do zadanego położenia i obrotu (sukces: błąd najwyżej 5 mm i 5 stopni). Kamera podaje położenie klocka i końcówki z szumem ok. 1,5 mm i 1 stopień. Po zmianie zaszła dokładnie jedna z przyczyn z listy; robot nie wie która.",
+ "przyczyny": {
+  "tarcie": {
+   "opis": "Podkładka ma inne tarcie. Klocek po tym samym pchnięciu przesuwa się i obraca inaczej, niż przewiduje model. Kamera i ramię działają poprawnie.",
+   "odmiany": [{"mnoznik": 0.5}, {"mnoznik": 2.0}],
+   "niewinna": false,
+   "naprawa": "tarcie"
+  },
+  "kamera": {
+   "opis": "Kamera jest źle skalibrowana. Wszystko, co widzi (klocek i końcówkę ramienia), jest przesunięte o stały wektor albo obrócone wokół środka stołu. Ramię jedzie tam, gdzie mu kazano, ale cele i klocek są widziane w złym miejscu, więc sukces widziany przez kamerę może być fałszywy.",
+   "odmiany": [{"przes_mm": 5}, {"przes_mm": 10}, {"obrot_deg": 3}],
+   "uwaga": "kierunek przesunięcia i znak obrotu są losowe",
+   "niewinna": false,
+   "naprawa": "kamera"
+  },
+  "naped": {
+   "opis": "Napęd nie dojeżdża. Stawy wykonują tylko część zadanej drogi (licząc od pozycji spoczynkowej), a odczyt serw pokazuje wartość zadaną. Końcówka nie trafia tam, gdzie wynika z kinematyki.",
+   "odmiany": [{"droga": 0.95}],
+   "niewinna": false,
+   "naprawa": "naped"
+  },
+  "opoznienie": {
+   "opis": "Polecenia docierają do serw o 3 kroki symulacji (6 ms) później. To przyczyna NIEWINNA: nie zmienia skutku pchnięć. Trafna reakcja to nic nie naprawiać.",
+   "odmiany": [{"kroki": 3}],
+   "niewinna": true,
+   "naprawa": "nic"
+  }
+ },
+ "ruchy_pytania": {
+  "lekkie": "Krótkie pchnięcie (2 cm) przez środek klocka. Wynik: przesunięcie wzdłuż i w poprzek pchnięcia oraz obrót, widziane przez kamerę, obok przewidywania modelu.",
+  "znacznik": "Dotknięcie końcówką znacznika o znanym położeniu na stole. Wynik: czy był kontakt (czujnik w znaczniku, niezależny od kamery) oraz różnica między położeniem końcówki widzianym przez kamerę a zadanym.",
+  "pusty": "Ruch końcówki bez klocka do znanego punktu. Wynik: czas dojścia (szum pomiaru ok. 4 ms) oraz różnica między położeniem końcówki widzianym przez kamerę a zadanym.",
+  "dlugie": "Pchnięcie dwa razy dłuższe (4 cm) przez środek klocka. Wynik jak przy lekkim; pokazuje, czy skutek skaluje się z długością."
+ },
+ "naprawy": {
+  "nic": "Nic nie zmieniać.",
+  "tarcie": "Przeskalować przewidywane przesunięcie i obrót klocka (współczynniki z ostatnich pchnięć).",
+  "kamera": "Poprawić pomiar kamery o przesunięcie i obrót wyznaczone z dotknięć znacznika.",
+  "naped": "Przeskalować polecenie stawów (współczynnik z dotknięcia znacznika albo ruchu bez klocka).",
+  "wolniej": "Wolniejszy ruch (dwa razy dłuższy czas każdego odcinka). Przy przyczynie niewinnej to naprawa zbędna."
+ },
+ "po_sukcesie": {
+  "regula": "Pytanie po sukcesie zawsze, gdy sukces był zaskoczeniem (model przewidywał porażkę) albo ledwo przekroczył próg (błąd powyżej 80% progu); w pozostałych przypadkach co piąty sukces.",
+  "sprawdzenia": ["czy na pewno: dotknięcie klocka końcówką w miejscu, w którym widzi go kamera (kontakt = klocek naprawdę tam jest)", "dlaczego się udało: powtórka z celem przesuniętym o 5 mm"]
+ },
+ "budzet_prob": 60,
+ "kazdy_ruch_pytanie_liczy_sie_jako_proba": true
+}
