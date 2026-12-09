@@ -1,0 +1,73 @@
+start pilot 22:29:25
+koniec BAZA KW 100 E 5
+koniec BAZA KW 101 E 1
+koniec BAZA KW 100 E 1
+koniec BAZA KW 101 E 5
+koniec BAZA PR 100 E 1
+koniec BAZA PR 100 E 5
+koniec BAZA PR 101 E 1
+koniec BAZA PR 101 E 5
+koniec B_JEDEN KW z0.5 100 przed 0.78 po [0.76, 0.74, 0.7, 0.76, 0.76, 0.8, 0.8, 0.76, 0.68, 0.76] powrot [0.76, 0.8] czas 93
+koniec A_KOREKTA KW z0.5 100 przed 0.58 po [0.62, 0.58, 0.62, 0.6, 0.66, 0.66, 0.7, 0.68, 0.66, 0.66] powrot [0.66, 0.62] czas 97
+koniec A0_HEUR KW z0.5 100 przed 0.66 po [0.66, 0.54, 0.58, 0.52, 0.66, 0.66, 0.6, 0.62, 0.58, 0.58] powrot [0.66, 0.6] czas 97
+koniec C_PIEC KW z0.5 100 przed 0.84 po [0.7, 0.78, 0.84, 0.8, 0.88, 0.78, 0.78, 0.94, 0.8, 0.86] powrot [0.9, 0.9] czas 94
+koniec C_SZUM KW z0.5 100 przed 0.84 po [0.7, 0.68, 0.8, 0.86, 0.78, 0.72, 0.8, 0.72, 0.74, 0.82] powrot [0.8, 0.84] czas 93
+koniec C_LOS KW z0.5 100 przed 0.84 po [0.7, 0.7, 0.76, 0.82, 0.88, 0.78, 0.7, 0.66, 0.8, 0.86] powrot [0.74, 0.8] czas 95
+koniec POMIESZANE KW z0.5 100 przed 0.84 po [0.7, 0.78, 0.84, 0.76, 0.8, 0.84, 0.86, 0.78, 0.66, 0.66] powrot [0.7, 0.76] czas 96
+koniec A0_HEUR KW z0.5 101 przed 0.64 po [0.68, 0.66, 0.58, 0.6, 0.62, 0.58, 0.5, 0.68, 0.58, 0.58] powrot [0.62, 0.56] czas 98
+koniec A_KOREKTA KW z0.5 101 przed 0.62 po [0.6, 0.66, 0.6, 0.64, 0.66, 0.6, 0.68, 0.54, 0.52, 0.64] powrot [0.78, 0.74] czas 101
+koniec BK_ZAMR KW z0.5 101 przed 0.8 po [0.64, 0.78, 0.7, 0.84, 0.82, 0.82, 0.76, 0.76, 0.72, 0.86] powrot [0.76, 0.8] czas 80
+koniec B_JEDEN KW z0.5 101 przed 0.74 po [0.82, 0.74, 0.72, 0.8, 0.8, 0.82, 0.84, 0.8, 0.82, 0.7] powrot [0.74, 0.8] czas 90
+koniec C_PIEC KW z0.5 101 przed 0.84 po [0.74, 0.76, 0.74, 0.78, 0.78, 0.78, 0.8, 0.8, 0.82, 0.86] powrot [0.8, 0.88] czas 93
+koniec C_LOS KW z0.5 101 przed 0.84 po [0.74, 0.74, 0.8, 0.7, 0.82, 0.7, 0.82, 0.8, 0.92, 0.82] powrot [0.76, 0.86] czas 96
+koniec C_SZUM KW z0.5 101 przed 0.84 po [0.74, 0.72, 0.68, 0.7, 0.86, 0.78, 0.9, 0.78, 0.7, 0.92] powrot [0.82, 0.8] czas 94
+koniec POMIESZANE KW z0.5 101 przed 0.84 po [0.74, 0.78, 0.78, 0.76, 0.78, 0.8, 0.64, 0.78, 0.72, 0.78] powrot [0.76, 0.66] czas 102
+koniec A_KOREKTA KW z2.0 100 przed 0.58 po [0.52, 0.6, 0.5, 0.62, 0.46, 0.48, 0.58, 0.44, 0.5, 0.54] powrot [0.6, 0.7] czas 87
+koniec A0_HEUR KW z2.0 100 przed 0.66 po [0.52, 0.36, 0.42, 0.4, 0.54, 0.5, 0.48, 0.6, 0.48, 0.36] powrot [0.74, 0.64] czas 87
+koniec BK_ZAMR KW z2.0 100 przed 0.74 po [0.5, 0.4, 0.46, 0.42, 0.48, 0.6, 0.6, 0.56, 0.44, 0.48] powrot [0.78, 0.64] czas 79
+koniec B_JEDEN KW z2.0 100 przed 0.78 po [0.54, 0.56, 0.46, 0.46, 0.36, 0.42, 0.56, 0.5, 0.54, 0.48] powrot [0.74, 0.82] czas 92
+koniec C_PIEC KW z2.0 100 przed 0.84 po [0.54, 0.66, 0.42, 0.58, 0.52, 0.6, 0.46, 0.4, 0.58, 0.58] powrot [0.86, 0.84] czas 92
+koniec C_LOS KW z2.0 100 przed 0.84 po [0.54, 0.5, 0.6, 0.44, 0.56, 0.5, 0.48, 0.64, 0.46, 0.56] powrot [0.86, 0.86] czas 93
+koniec C_SZUM KW z2.0 100 przed 0.84 po [0.54, 0.78, 0.52, 0.38, 0.58, 0.46, 0.58, 0.64, 0.54, 0.7] powrot [0.88, 0.76] czas 93
+koniec A_KOREKTA KW z2.0 101 przed 0.62 po [0.4, 0.36, 0.3, 0.44, 0.48, 0.44, 0.44, 0.44, 0.46, 0.56] powrot [0.56, 0.7] czas 87
+koniec POMIESZANE KW z2.0 100 przed 0.84 po [0.54, 0.72, 0.6, 0.6, 0.66, 0.46, 0.54, 0.48, 0.68, 0.42] powrot [0.74, 0.76] czas 98
+koniec A0_HEUR KW z2.0 101 przed 0.64 po [0.5, 0.42, 0.52, 0.46, 0.42, 0.36, 0.32, 0.48, 0.46, 0.38] powrot [0.64, 0.56] czas 89
+koniec BK_ZAMR KW z2.0 101 przed 0.8 po [0.46, 0.48, 0.58, 0.54, 0.56, 0.48, 0.52, 0.46, 0.56, 0.4] powrot [0.8, 0.68] czas 83
+koniec B_JEDEN KW z2.0 101 przed 0.74 po [0.52, 0.58, 0.58, 0.4, 0.62, 0.54, 0.4, 0.52, 0.52, 0.5] powrot [0.72, 0.76] czas 91
+koniec C_PIEC KW z2.0 101 przed 0.84 po [0.62, 0.56, 0.62, 0.62, 0.56, 0.48, 0.42, 0.5, 0.8, 0.54] powrot [0.92, 0.82] czas 93
+koniec C_LOS KW z2.0 101 przed 0.84 po [0.62, 0.54, 0.54, 0.5, 0.62, 0.58, 0.56, 0.62, 0.54, 0.5] powrot [0.72, 0.86] czas 94
+koniec C_SZUM KW z2.0 101 przed 0.84 po [0.62, 0.68, 0.64, 0.66, 0.54, 0.54, 0.62, 0.58, 0.44, 0.62] powrot [0.78, 0.82] czas 100
+koniec POMIESZANE KW z2.0 101 przed 0.84 po [0.62, 0.58, 0.56, 0.38, 0.54, 0.48, 0.52, 0.68, 0.5, 0.62] powrot [0.72, 0.76] czas 96
+koniec A_KOREKTA PR z0.5 100 przed 0.46 po [0.52, 0.44, 0.54, 0.46, 0.3, 0.52, 0.4, 0.44, 0.52, 0.44] powrot [0.48, 0.56] czas 122
+koniec A0_HEUR PR z0.5 100 przed 0.34 po [0.26, 0.4, 0.36, 0.42, 0.32, 0.34, 0.38, 0.32, 0.36, 0.38] powrot [0.38, 0.38] czas 124
+koniec BK_ZAMR PR z0.5 100 przed 0.76 po [0.66, 0.6, 0.72, 0.58, 0.66, 0.68, 0.48, 0.58, 0.68, 0.74] powrot [0.68, 0.54] czas 98
+koniec B_JEDEN PR z0.5 100 przed 0.76 po [0.66, 0.72, 0.62, 0.68, 0.68, 0.74, 0.7, 0.62, 0.64, 0.62] powrot [0.68, 0.64] czas 106
+koniec C_PIEC PR z0.5 100 przed 0.72 po [0.58, 0.66, 0.64, 0.7, 0.64, 0.68, 0.7, 0.68, 0.74, 0.74] powrot [0.66, 0.76] czas 106
+koniec C_LOS PR z0.5 100 przed 0.72 po [0.58, 0.74, 0.78, 0.68, 0.7, 0.8, 0.78, 0.76, 0.76, 0.8] powrot [0.72, 0.72] czas 105
+koniec C_SZUM PR z0.5 100 przed 0.72 po [0.58, 0.76, 0.72, 0.58, 0.56, 0.74, 0.74, 0.72, 0.64, 0.74] powrot [0.66, 0.78] czas 111
+koniec POMIESZANE PR z0.5 100 przed 0.72 po [0.58, 0.7, 0.62, 0.58, 0.6, 0.72, 0.7, 0.78, 0.56, 0.62] powrot [0.66, 0.52] czas 109
+koniec A_KOREKTA PR z0.5 101 przed 0.5 po [0.42, 0.44, 0.44, 0.36, 0.32, 0.42, 0.44, 0.36, 0.34, 0.46] powrot [0.5, 0.48] czas 124
+koniec A0_HEUR PR z0.5 101 przed 0.32 po [0.44, 0.3, 0.3, 0.32, 0.42, 0.36, 0.38, 0.3, 0.32, 0.44] powrot [0.4, 0.36] czas 124
+koniec BK_ZAMR PR z0.5 101 przed 0.52 po [0.58, 0.44, 0.56, 0.42, 0.62, 0.62, 0.54, 0.56, 0.58, 0.52] powrot [0.54, 0.62] czas 107
+koniec B_JEDEN PR z0.5 101 przed 0.52 po [0.58, 0.44, 0.46, 0.7, 0.46, 0.68, 0.64, 0.4, 0.48, 0.6] powrot [0.52, 0.62] czas 119
+koniec C_PIEC PR z0.5 101 przed 0.64 po [0.64, 0.62, 0.66, 0.66, 0.7, 0.8, 0.72, 0.64, 0.64, 0.72] powrot [0.82, 0.78] czas 106
+koniec C_LOS PR z0.5 101 przed 0.64 po [0.64, 0.7, 0.76, 0.78, 0.74, 0.74, 0.72, 0.64, 0.8, 0.7] powrot [0.78, 0.74] czas 110
+koniec C_SZUM PR z0.5 101 przed 0.64 po [0.64, 0.72, 0.68, 0.86, 0.66, 0.58, 0.8, 0.68, 0.76, 0.76] powrot [0.8, 0.72] czas 112
+koniec POMIESZANE PR z0.5 101 przed 0.64 po [0.64, 0.7, 0.82, 0.8, 0.74, 0.56, 0.72, 0.64, 0.78, 0.78] powrot [0.64, 0.6] czas 114
+koniec A_KOREKTA PR z2.0 100 przed 0.46 po [0.48, 0.58, 0.6, 0.46, 0.5, 0.48, 0.58, 0.5, 0.56, 0.48] powrot [0.5, 0.48] czas 112
+koniec A0_HEUR PR z2.0 100 przed 0.34 po [0.34, 0.42, 0.46, 0.48, 0.36, 0.46, 0.4, 0.46, 0.36, 0.48] powrot [0.42, 0.28] czas 117
+koniec BK_ZAMR PR z2.0 100 przed 0.76 po [0.6, 0.62, 0.6, 0.62, 0.54, 0.62, 0.44, 0.66, 0.62, 0.52] powrot [0.6, 0.68] czas 100
+koniec B_JEDEN PR z2.0 100 przed 0.76 po [0.6, 0.68, 0.58, 0.58, 0.62, 0.5, 0.62, 0.7, 0.58, 0.6] powrot [0.64, 0.7] czas 109
+koniec C_PIEC PR z2.0 100 przed 0.72 po [0.7, 0.7, 0.86, 0.7, 0.56, 0.7, 0.66, 0.58, 0.68, 0.68] powrot [0.8, 0.72] czas 105
+koniec C_LOS PR z2.0 100 przed 0.72 po [0.7, 0.62, 0.68, 0.7, 0.72, 0.7, 0.72, 0.64, 0.7, 0.68] powrot [0.78, 0.78] czas 105
+koniec C_SZUM PR z2.0 100 przed 0.72 po [0.7, 0.68, 0.78, 0.68, 0.64, 0.6, 0.7, 0.72, 0.84, 0.76] powrot [0.72, 0.76] czas 106
+koniec POMIESZANE PR z2.0 100 przed 0.72 po [0.7, 0.6, 0.6, 0.64, 0.68, 0.72, 0.68, 0.66, 0.72, 0.56] powrot [0.64, 0.56] czas 112
+koniec A_KOREKTA PR z2.0 101 przed 0.5 po [0.56, 0.58, 0.44, 0.56, 0.46, 0.54, 0.54, 0.4, 0.46, 0.32] powrot [0.4, 0.4] czas 117
+koniec A0_HEUR PR z2.0 101 przed 0.32 po [0.32, 0.28, 0.28, 0.42, 0.46, 0.42, 0.24, 0.36, 0.42, 0.34] powrot [0.5, 0.26] czas 122
+koniec BK_ZAMR PR z2.0 101 przed 0.52 po [0.4, 0.5, 0.42, 0.64, 0.54, 0.56, 0.54, 0.54, 0.64, 0.4] powrot [0.46, 0.48] czas 115
+koniec B_JEDEN PR z2.0 101 przed 0.52 po [0.4, 0.6, 0.6, 0.52, 0.6, 0.64, 0.62, 0.56, 0.52, 0.54] powrot [0.74, 0.7] czas 118
+koniec C_PIEC PR z2.0 101 przed 0.64 po [0.72, 0.7, 0.6, 0.8, 0.72, 0.66, 0.7, 0.6, 0.76, 0.8] powrot [0.64, 0.7] czas 111
+koniec C_LOS PR z2.0 101 przed 0.64 po [0.72, 0.6, 0.74, 0.66, 0.8, 0.76, 0.58, 0.74, 0.72, 0.8] powrot [0.68, 0.8] czas 110
+koniec C_SZUM PR z2.0 101 przed 0.64 po [0.72, 0.68, 0.58, 0.68, 0.78, 0.62, 0.66, 0.66, 0.7, 0.58] powrot [0.72, 0.76] czas 113
+koniec POMIESZANE PR z2.0 101 przed 0.64 po [0.72, 0.74, 0.56, 0.7, 0.74, 0.72, 0.72, 0.62, 0.64, 0.68] powrot [0.58, 0.74] czas 112
+koniec pilot 23:06:16

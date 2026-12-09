@@ -1,0 +1,2981 @@
+{
+ "etap": "pilot",
+ "progi": {
+  "C_PROSTA": 0.05,
+  "C_B": 0.03,
+  "PROSTA_DOROWNUJE": 0.02,
+  "P": 0.01,
+  "ODZYSKANIE": 0.9,
+  "SUSTAIN": 2
+ },
+ "KW": {
+  "tabela": {
+   "A_KOREKTA": {
+    "0.5": {
+     "n": 2,
+     "przed": 0.6,
+     "zaraz_po": 0.61,
+     "po_300": 0.65,
+     "pole": 0.6283333333333333,
+     "odzyskanie_mediana": 0.0,
+     "odzyskalo": 2,
+     "odzyskanie": [
+      0,
+      0
+     ],
+     "blad_mm_zaraz_po": 3.0715275876472496,
+     "blad_deg_zaraz_po": 3.705132599052653,
+     "blad_mm_po_300": 3.4330975632623426,
+     "blad_deg_po_300": 3.150245118329871,
+     "powrot_od_razu": 0.72,
+     "powrot_po_50": 0.6799999999999999,
+     "krzywa": [
+      0.61,
+      0.62,
+      0.61,
+      0.62,
+      0.66,
+      0.63,
+      0.69,
+      0.6100000000000001,
+      0.5900000000000001,
+      0.65
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 98.70804703235626,
+     "koszt_z_gory": {
+      "proby": 0,
+      "kroki_uczenia": 0
+     },
+     "pchniecia_cwiczebne": 0.0
+    },
+    "2.0": {
+     "n": 2,
+     "przed": 0.6,
+     "zaraz_po": 0.46,
+     "po_300": 0.55,
+     "pole": 0.48674999999999996,
+     "odzyskanie_mediana": null,
+     "odzyskalo": 0,
+     "odzyskanie": [
+      null,
+      null
+     ],
+     "blad_mm_zaraz_po": 3.8184870549102623,
+     "blad_deg_zaraz_po": 4.3863580208783395,
+     "blad_mm_po_300": 3.9147147925965897,
+     "blad_deg_po_300": 3.6133327894496876,
+     "powrot_od_razu": 0.5800000000000001,
+     "powrot_po_50": 0.7,
+     "krzywa": [
+      0.46,
+      0.48,
+      0.4,
+      0.53,
+      0.47,
+      0.45999999999999996,
+      0.51,
+      0.44,
+      0.48,
+      0.55
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 87.09215939044952,
+     "koszt_z_gory": {
+      "proby": 0,
+      "kroki_uczenia": 0
+     },
+     "pchniecia_cwiczebne": 0.0
+    }
+   },
+   "A0_HEUR": {
+    "0.5": {
+     "n": 2,
+     "przed": 0.65,
+     "zaraz_po": 0.67,
+     "po_300": 0.58,
+     "pole": 0.5959999999999999,
+     "odzyskanie_mediana": 25.0,
+     "odzyskalo": 2,
+     "odzyskanie": [
+      50,
+      0
+     ],
+     "blad_mm_zaraz_po": 3.3601405395605273,
+     "blad_deg_zaraz_po": 2.8990424614524724,
+     "blad_mm_po_300": 3.259378056838706,
+     "blad_deg_po_300": 3.283293349378746,
+     "powrot_od_razu": 0.64,
+     "powrot_po_50": 0.5800000000000001,
+     "krzywa": [
+      0.67,
+      0.6000000000000001,
+      0.58,
+      0.56,
+      0.64,
+      0.62,
+      0.55,
+      0.65,
+      0.58,
+      0.58
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 97.58890497684479,
+     "koszt_z_gory": {
+      "proby": 0,
+      "kroki_uczenia": 0
+     },
+     "pchniecia_cwiczebne": 0.0
+    },
+    "2.0": {
+     "n": 2,
+     "przed": 0.65,
+     "zaraz_po": 0.51,
+     "po_300": 0.37,
+     "pole": 0.45008333333333334,
+     "odzyskanie_mediana": null,
+     "odzyskalo": 0,
+     "odzyskanie": [
+      null,
+      null
+     ],
+     "blad_mm_zaraz_po": 3.9466673948105284,
+     "blad_deg_zaraz_po": 3.500659756041924,
+     "blad_mm_po_300": 4.475707627690201,
+     "blad_deg_po_300": 4.629733483546021,
+     "powrot_od_razu": 0.69,
+     "powrot_po_50": 0.6000000000000001,
+     "krzywa": [
+      0.51,
+      0.39,
+      0.47,
+      0.43000000000000005,
+      0.48,
+      0.43,
+      0.4,
+      0.54,
+      0.47,
+      0.37
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 87.85990858078003,
+     "koszt_z_gory": {
+      "proby": 0,
+      "kroki_uczenia": 0
+     },
+     "pchniecia_cwiczebne": 0.0
+    }
+   },
+   "BK_ZAMR": {
+    "0.5": {
+     "n": 2,
+     "przed": 0.77,
+     "zaraz_po": 0.75,
+     "po_300": 0.84,
+     "pole": 0.75275,
+     "odzyskanie_mediana": 12.5,
+     "odzyskalo": 2,
+     "odzyskanie": [
+      0,
+      25
+     ],
+     "blad_mm_zaraz_po": 3.2271071529824793,
+     "blad_deg_zaraz_po": 2.6744196833379603,
+     "blad_mm_po_300": 2.921676026545574,
+     "blad_deg_po_300": 2.275081457010862,
+     "powrot_od_razu": 0.74,
+     "powrot_po_50": 0.8,
+     "krzywa": [
+      0.75,
+      0.76,
+      0.77,
+      0.81,
+      0.78,
+      0.79,
+      0.74,
+      0.71,
+      0.69,
+      0.84
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 79.32881307601929,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "lr": 0.001,
+      "kroki": 300
+     },
+     "pchniecia_cwiczebne": 0.0
+    },
+    "2.0": {
+     "n": 2,
+     "przed": 0.77,
+     "zaraz_po": 0.48,
+     "po_300": 0.44,
+     "pole": 0.5023333333333333,
+     "odzyskanie_mediana": null,
+     "odzyskalo": 0,
+     "odzyskanie": [
+      null,
+      null
+     ],
+     "blad_mm_zaraz_po": 4.854471070796192,
+     "blad_deg_zaraz_po": 3.9618073235082654,
+     "blad_mm_po_300": 5.255116456642434,
+     "blad_deg_po_300": 3.663598881445272,
+     "powrot_od_razu": 0.79,
+     "powrot_po_50": 0.66,
+     "krzywa": [
+      0.48,
+      0.44,
+      0.52,
+      0.48,
+      0.52,
+      0.54,
+      0.56,
+      0.51,
+      0.5,
+      0.44
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 81.20092761516571,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "lr": 0.001,
+      "kroki": 300
+     },
+     "pchniecia_cwiczebne": 0.0
+    }
+   },
+   "B_JEDEN": {
+    "0.5": {
+     "n": 2,
+     "przed": 0.76,
+     "zaraz_po": 0.79,
+     "po_300": 0.73,
+     "pole": 0.76875,
+     "odzyskanie_mediana": 0.0,
+     "odzyskalo": 2,
+     "odzyskanie": [
+      0,
+      0
+     ],
+     "blad_mm_zaraz_po": 2.606867386958055,
+     "blad_deg_zaraz_po": 1.9763410634526686,
+     "blad_mm_po_300": 3.401811823968067,
+     "blad_deg_po_300": 2.9443039076703617,
+     "powrot_od_razu": 0.75,
+     "powrot_po_50": 0.8,
+     "krzywa": [
+      0.79,
+      0.74,
+      0.71,
+      0.78,
+      0.78,
+      0.81,
+      0.8200000000000001,
+      0.78,
+      0.75,
+      0.73
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 91.29547691345215,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "lr": 0.001,
+      "kroki": 300
+     },
+     "pchniecia_cwiczebne": 350.0,
+     "zgodnosc": null,
+     "blad_modelu_mm": {
+      "0-25": 6.521783550640403,
+      "25-100": 6.476516748553134,
+      "100-300": 6.1601888175528625
+     }
+    },
+    "2.0": {
+     "n": 2,
+     "przed": 0.76,
+     "zaraz_po": 0.53,
+     "po_300": 0.49,
+     "pole": 0.4999166666666667,
+     "odzyskanie_mediana": null,
+     "odzyskalo": 0,
+     "odzyskanie": [
+      null,
+      null
+     ],
+     "blad_mm_zaraz_po": 4.140810489669478,
+     "blad_deg_zaraz_po": 4.056623699977299,
+     "blad_mm_po_300": 4.528294383948708,
+     "blad_deg_po_300": 4.005482313637209,
+     "powrot_od_razu": 0.73,
+     "powrot_po_50": 0.79,
+     "krzywa": [
+      0.53,
+      0.5700000000000001,
+      0.52,
+      0.43000000000000005,
+      0.49,
+      0.48,
+      0.48000000000000004,
+      0.51,
+      0.53,
+      0.49
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 91.40905201435089,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "lr": 0.001,
+      "kroki": 300
+     },
+     "pchniecia_cwiczebne": 350.0,
+     "zgodnosc": null,
+     "blad_modelu_mm": {
+      "0-25": 8.800205315642783,
+      "25-100": 10.7192004279764,
+      "100-300": 10.742909493119166
+     }
+    }
+   },
+   "C_PIEC": {
+    "0.5": {
+     "n": 2,
+     "przed": 0.84,
+     "zaraz_po": 0.72,
+     "po_300": 0.86,
+     "pole": 0.8215833333333333,
+     "odzyskanie_mediana": 15.0,
+     "odzyskalo": 2,
+     "odzyskanie": [
+      5,
+      25
+     ],
+     "blad_mm_zaraz_po": 3.2804524725127338,
+     "blad_deg_zaraz_po": 2.5805481549199993,
+     "blad_mm_po_300": 3.239682763970156,
+     "blad_deg_po_300": 2.062740502839633,
+     "powrot_od_razu": 0.8500000000000001,
+     "powrot_po_50": 0.89,
+     "krzywa": [
+      0.72,
+      0.77,
+      0.79,
+      0.79,
+      0.8300000000000001,
+      0.78,
+      0.79,
+      0.87,
+      0.81,
+      0.86
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 93.35434544086456,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "lr": 0.001,
+      "kroki": 300
+     },
+     "pchniecia_cwiczebne": 349.0,
+     "zgodnosc": {
+      "caly": {
+       "n": 299.0,
+       "zgodna_pomylka_10proc": 0.5166666666666666,
+       "zgodna_pomylka_10mm": 0.5267857142857143,
+       "odsetek_ponad_10mm": 0.05017897091722595,
+       "spearman_U": 0.010578440273407055,
+       "spearman_V": 0.406360442171817,
+       "blad_mm": 4.234794526014686,
+       "blad_deg": 5.385360390285523
+      },
+      "start": {
+       "n": 25.0,
+       "zgodna_pomylka_10proc": 0.6666666666666666,
+       "zgodna_pomylka_10mm": null,
+       "odsetek_ponad_10mm": 0.02,
+       "spearman_U": -0.026923076923076925,
+       "spearman_V": 0.20423076923076922,
+       "blad_mm": 4.010224353947912,
+       "blad_deg": 4.304551040383466
+      },
+      "reszta": {
+       "n": 274.0,
+       "zgodna_pomylka_10proc": 0.5178571428571428,
+       "zgodna_pomylka_10mm": 0.5048076923076923,
+       "odsetek_ponad_10mm": 0.05294039294039294,
+       "spearman_U": 0.013294037435299763,
+       "spearman_V": 0.4262348016573566,
+       "blad_mm": 4.2553179695862555,
+       "blad_deg": 5.484159652738542
+      }
+     },
+     "blad_modelu_mm": {
+      "0-25": 4.010224353947912,
+      "25-100": 3.7538874784407406,
+      "100-300": 4.442380050656359
+     }
+    },
+    "2.0": {
+     "n": 2,
+     "przed": 0.84,
+     "zaraz_po": 0.5800000000000001,
+     "po_300": 0.56,
+     "pole": 0.5581666666666667,
+     "odzyskanie_mediana": null,
+     "odzyskalo": 0,
+     "odzyskanie": [
+      null,
+      null
+     ],
+     "blad_mm_zaraz_po": 4.048690417862091,
+     "blad_deg_zaraz_po": 3.5742098812825334,
+     "blad_mm_po_300": 3.737215656565538,
+     "blad_deg_po_300": 3.429737340715622,
+     "powrot_od_razu": 0.89,
+     "powrot_po_50": 0.83,
+     "krzywa": [
+      0.5800000000000001,
+      0.6100000000000001,
+      0.52,
+      0.6,
+      0.54,
+      0.54,
+      0.44,
+      0.45,
+      0.69,
+      0.56
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 92.66738402843475,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "lr": 0.001,
+      "kroki": 300
+     },
+     "pchniecia_cwiczebne": 350.0,
+     "zgodnosc": {
+      "caly": {
+       "n": 300.0,
+       "zgodna_pomylka_10proc": 0.48333333333333334,
+       "zgodna_pomylka_10mm": 0.5575757575757576,
+       "odsetek_ponad_10mm": 0.16666666666666666,
+       "spearman_U": 0.05052322803586706,
+       "spearman_V": 0.4811682352026133,
+       "blad_mm": 6.566742741132556,
+       "blad_deg": 6.455106351130089
+      },
+      "start": {
+       "n": 25.0,
+       "zgodna_pomylka_10proc": 0.5,
+       "zgodna_pomylka_10mm": 0.8333333333333333,
+       "odsetek_ponad_10mm": 0.18,
+       "spearman_U": 0.06076923076923077,
+       "spearman_V": 0.37730769230769234,
+       "blad_mm": 7.284291367355843,
+       "blad_deg": 5.90914041539688
+      },
+      "reszta": {
+       "n": 275.0,
+       "zgodna_pomylka_10proc": 0.4464285714285714,
+       "zgodna_pomylka_10mm": 0.5224358974358975,
+       "odsetek_ponad_10mm": 0.16545454545454547,
+       "spearman_U": 0.05154294451977728,
+       "spearman_V": 0.4886258330688671,
+       "blad_mm": 6.50151104783953,
+       "blad_deg": 6.504739618014927
+      }
+     },
+     "blad_modelu_mm": {
+      "0-25": 7.284291367355843,
+      "25-100": 6.9228172043890694,
+      "100-300": 6.3435212391334534
+     }
+    }
+   },
+   "C_LOS": {
+    "0.5": {
+     "n": 2,
+     "przed": 0.84,
+     "zaraz_po": 0.72,
+     "po_300": 0.84,
+     "pole": 0.7988333333333333,
+     "odzyskanie_mediana": 55.0,
+     "odzyskalo": 2,
+     "odzyskanie": [
+      10,
+      100
+     ],
+     "blad_mm_zaraz_po": 3.2804524725127338,
+     "blad_deg_zaraz_po": 2.5805481549199993,
+     "blad_mm_po_300": 2.583146830269813,
+     "blad_deg_po_300": 2.683006413628759,
+     "powrot_od_razu": 0.75,
+     "powrot_po_50": 0.8300000000000001,
+     "krzywa": [
+      0.72,
+      0.72,
+      0.78,
+      0.76,
+      0.85,
+      0.74,
+      0.76,
+      0.73,
+      0.8600000000000001,
+      0.84
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 95.54589188098907,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "lr": 0.001,
+      "kroki": 300
+     },
+     "pchniecia_cwiczebne": 350.0,
+     "zgodnosc": {
+      "caly": {
+       "n": 300.0,
+       "zgodna_pomylka_10proc": 0.18333333333333332,
+       "zgodna_pomylka_10mm": 0.2692307692307693,
+       "odsetek_ponad_10mm": 0.15166666666666667,
+       "spearman_U": 0.3156243958266203,
+       "spearman_V": 0.6335888176535294,
+       "blad_mm": 6.064059714599258,
+       "blad_deg": 10.341279129362455
+      },
+      "start": {
+       "n": 25.0,
+       "zgodna_pomylka_10proc": 0.3333333333333333,
+       "zgodna_pomylka_10mm": 0.3666666666666667,
+       "odsetek_ponad_10mm": 0.16,
+       "spearman_U": 0.2665384615384615,
+       "spearman_V": 0.5611538461538461,
+       "blad_mm": 6.184309704440837,
+       "blad_deg": 8.88407244154375
+      },
+      "reszta": {
+       "n": 275.0,
+       "zgodna_pomylka_10proc": 0.1607142857142857,
+       "zgodna_pomylka_10mm": 0.2548019207683073,
+       "odsetek_ponad_10mm": 0.1509090909090909,
+       "spearman_U": 0.3257326678399354,
+       "spearman_V": 0.6393318138541877,
+       "blad_mm": 6.053127897340932,
+       "blad_deg": 10.473752464618698
+      }
+     },
+     "blad_modelu_mm": {
+      "0-25": 6.184309704440837,
+      "25-100": 6.028590922195622,
+      "100-300": 6.062329263020423
+     }
+    },
+    "2.0": {
+     "n": 2,
+     "przed": 0.84,
+     "zaraz_po": 0.5800000000000001,
+     "po_300": 0.53,
+     "pole": 0.5413333333333333,
+     "odzyskanie_mediana": null,
+     "odzyskalo": 0,
+     "odzyskanie": [
+      null,
+      null
+     ],
+     "blad_mm_zaraz_po": 4.048690417862091,
+     "blad_deg_zaraz_po": 3.5742098812825334,
+     "blad_mm_po_300": 4.332155273552388,
+     "blad_deg_po_300": 3.0960088404049246,
+     "powrot_od_razu": 0.79,
+     "powrot_po_50": 0.86,
+     "krzywa": [
+      0.5800000000000001,
+      0.52,
+      0.5700000000000001,
+      0.47,
+      0.5900000000000001,
+      0.54,
+      0.52,
+      0.63,
+      0.5,
+      0.53
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 93.44572603702545,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "lr": 0.001,
+      "kroki": 300
+     },
+     "pchniecia_cwiczebne": 350.0,
+     "zgodnosc": {
+      "caly": {
+       "n": 300.0,
+       "zgodna_pomylka_10proc": 0.3833333333333333,
+       "zgodna_pomylka_10mm": 0.3685897435897436,
+       "odsetek_ponad_10mm": 0.36833333333333335,
+       "spearman_U": 0.3049802775586395,
+       "spearman_V": 0.5971026344737163,
+       "blad_mm": 10.154739100929657,
+       "blad_deg": 12.006320318692037
+      },
+      "start": {
+       "n": 25.0,
+       "zgodna_pomylka_10proc": 0.3333333333333333,
+       "zgodna_pomylka_10mm": 0.3666666666666667,
+       "odsetek_ponad_10mm": 0.28,
+       "spearman_U": 0.22000000000000003,
+       "spearman_V": 0.5357692307692308,
+       "blad_mm": 8.558076307331643,
+       "blad_deg": 11.700352034457055
+      },
+      "reszta": {
+       "n": 275.0,
+       "zgodna_pomylka_10proc": 0.375,
+       "zgodna_pomylka_10mm": 0.37962962962962965,
+       "odsetek_ponad_10mm": 0.37636363636363634,
+       "spearman_U": 0.3084181068059202,
+       "spearman_V": 0.6018216439225643,
+       "blad_mm": 10.299890263984022,
+       "blad_deg": 12.034135617258855
+      }
+     },
+     "blad_modelu_mm": {
+      "0-25": 8.558076307331643,
+      "25-100": 10.384810525917214,
+      "100-300": 10.268045165759073
+     }
+    }
+   },
+   "C_SZUM": {
+    "0.5": {
+     "n": 2,
+     "przed": 0.84,
+     "zaraz_po": 0.72,
+     "po_300": 0.87,
+     "pole": 0.7814166666666666,
+     "odzyskanie_mediana": 30.0,
+     "odzyskalo": 2,
+     "odzyskanie": [
+      10,
+      50
+     ],
+     "blad_mm_zaraz_po": 3.2804524725127338,
+     "blad_deg_zaraz_po": 2.5805481549199993,
+     "blad_mm_po_300": 3.1201928211088514,
+     "blad_deg_po_300": 2.1301655138013462,
+     "powrot_od_razu": 0.81,
+     "powrot_po_50": 0.8200000000000001,
+     "krzywa": [
+      0.72,
+      0.7,
+      0.74,
+      0.78,
+      0.8200000000000001,
+      0.75,
+      0.8500000000000001,
+      0.75,
+      0.72,
+      0.87
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 93.65503644943237,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "lr": 0.001,
+      "kroki": 300
+     },
+     "pchniecia_cwiczebne": 350.0,
+     "zgodnosc": {
+      "caly": {
+       "n": 300.0,
+       "zgodna_pomylka_10proc": 0.33333333333333337,
+       "zgodna_pomylka_10mm": 0.4295343137254902,
+       "odsetek_ponad_10mm": 0.33,
+       "spearman_U": 0.21875198613317925,
+       "spearman_V": 0.5686800964455161,
+       "blad_mm": 9.873993867743925,
+       "blad_deg": 30.827569671879818
+      },
+      "start": {
+       "n": 25.0,
+       "zgodna_pomylka_10proc": 0.5,
+       "zgodna_pomylka_10mm": 0.42083333333333334,
+       "odsetek_ponad_10mm": 0.45999999999999996,
+       "spearman_U": 0.23153846153846155,
+       "spearman_V": 0.6665384615384615,
+       "blad_mm": 13.216734794964925,
+       "blad_deg": 30.080968239803013
+      },
+      "reszta": {
+       "n": 275.0,
+       "zgodna_pomylka_10proc": 0.3392857142857143,
+       "zgodna_pomylka_10mm": 0.4349881796690307,
+       "odsetek_ponad_10mm": 0.3181818181818182,
+       "spearman_U": 0.21356539049652348,
+       "spearman_V": 0.5616156487118087,
+       "blad_mm": 9.570108328905652,
+       "blad_deg": 30.895442529341352
+      }
+     },
+     "blad_modelu_mm": {
+      "0-25": 13.216734794964925,
+      "25-100": 9.448411202118166,
+      "100-300": 9.61574475145096
+     }
+    },
+    "2.0": {
+     "n": 2,
+     "przed": 0.84,
+     "zaraz_po": 0.5800000000000001,
+     "po_300": 0.6599999999999999,
+     "pole": 0.5685,
+     "odzyskanie_mediana": null,
+     "odzyskalo": 0,
+     "odzyskanie": [
+      null,
+      null
+     ],
+     "blad_mm_zaraz_po": 4.048690417862091,
+     "blad_deg_zaraz_po": 3.5742098812825334,
+     "blad_mm_po_300": 3.656834672215796,
+     "blad_deg_po_300": 2.60097710106304,
+     "powrot_od_razu": 0.8300000000000001,
+     "powrot_po_50": 0.79,
+     "krzywa": [
+      0.5800000000000001,
+      0.73,
+      0.5800000000000001,
+      0.52,
+      0.56,
+      0.5,
+      0.6,
+      0.61,
+      0.49,
+      0.6599999999999999
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 96.39782404899597,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "lr": 0.001,
+      "kroki": 300
+     },
+     "pchniecia_cwiczebne": 350.0,
+     "zgodnosc": {
+      "caly": {
+       "n": 300.0,
+       "zgodna_pomylka_10proc": 0.4166666666666667,
+       "zgodna_pomylka_10mm": 0.455004455004455,
+       "odsetek_ponad_10mm": 0.6116666666666667,
+       "spearman_U": 0.2634055933954822,
+       "spearman_V": 0.38733674818609093,
+       "blad_mm": 15.304560056795156,
+       "blad_deg": 20.50196356227196
+      },
+      "start": {
+       "n": 25.0,
+       "zgodna_pomylka_10proc": 0.6666666666666666,
+       "zgodna_pomylka_10mm": 0.4869281045751634,
+       "odsetek_ponad_10mm": 0.7,
+       "spearman_U": 0.13499999999999998,
+       "spearman_V": 0.3946153846153846,
+       "blad_mm": 17.21149650099884,
+       "blad_deg": 19.632761075806233
+      },
+      "reszta": {
+       "n": 275.0,
+       "zgodna_pomylka_10proc": 0.375,
+       "zgodna_pomylka_10mm": 0.4638359644347668,
+       "odsetek_ponad_10mm": 0.6036363636363636,
+       "spearman_U": 0.27911658636507897,
+       "spearman_V": 0.39733994979948645,
+       "blad_mm": 15.131202198231186,
+       "blad_deg": 20.580981970132484
+      }
+     },
+     "blad_modelu_mm": {
+      "0-25": 17.21149650099884,
+      "25-100": 17.493341324258637,
+      "100-300": 14.245400025970891
+     }
+    }
+   },
+   "POMIESZANE": {
+    "0.5": {
+     "n": 2,
+     "przed": 0.84,
+     "zaraz_po": 0.72,
+     "po_300": 0.72,
+     "pole": 0.7470833333333333,
+     "odzyskanie_mediana": 5.0,
+     "odzyskalo": 2,
+     "odzyskanie": [
+      5,
+      5
+     ],
+     "blad_mm_zaraz_po": 3.2804524725127338,
+     "blad_deg_zaraz_po": 2.5805481549199993,
+     "blad_mm_po_300": 3.4650385032338216,
+     "blad_deg_po_300": 2.732831151300367,
+     "powrot_od_razu": 0.73,
+     "powrot_po_50": 0.71,
+     "krzywa": [
+      0.72,
+      0.78,
+      0.81,
+      0.76,
+      0.79,
+      0.8200000000000001,
+      0.75,
+      0.78,
+      0.69,
+      0.72
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 98.85395956039429,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "lr": 0.001,
+      "kroki": 300
+     },
+     "pchniecia_cwiczebne": 350.0,
+     "zgodnosc": {
+      "caly": {
+       "n": 300.0,
+       "zgodna_pomylka_10proc": 0.4666666666666667,
+       "zgodna_pomylka_10mm": 0.425,
+       "odsetek_ponad_10mm": 0.06333333333333332,
+       "spearman_U": -0.003572928588095424,
+       "spearman_V": 0.4213651262791809,
+       "blad_mm": 4.96275324531875,
+       "blad_deg": 5.557256485300611
+      },
+      "start": {
+       "n": 25.0,
+       "zgodna_pomylka_10proc": 0.6666666666666666,
+       "zgodna_pomylka_10mm": 1.0,
+       "odsetek_ponad_10mm": 0.06,
+       "spearman_U": -0.08923076923076921,
+       "spearman_V": 0.37692307692307686,
+       "blad_mm": 4.591472805535551,
+       "blad_deg": 5.491695962035365
+      },
+      "reszta": {
+       "n": 275.0,
+       "zgodna_pomylka_10proc": 0.4285714285714286,
+       "zgodna_pomylka_10mm": 0.3709150326797386,
+       "odsetek_ponad_10mm": 0.06363636363636364,
+       "spearman_U": -0.0052759585701508925,
+       "spearman_V": 0.42680620870719255,
+       "blad_mm": 4.996506012571768,
+       "blad_deg": 5.563216532870179
+      }
+     },
+     "blad_modelu_mm": {
+      "0-25": 4.591472805535551,
+      "25-100": 4.635473962338045,
+      "100-300": 5.131893031409414
+     }
+    },
+    "2.0": {
+     "n": 2,
+     "przed": 0.84,
+     "zaraz_po": 0.5800000000000001,
+     "po_300": 0.52,
+     "pole": 0.5539166666666666,
+     "odzyskanie_mediana": null,
+     "odzyskalo": 0,
+     "odzyskanie": [
+      null,
+      null
+     ],
+     "blad_mm_zaraz_po": 4.048690417862091,
+     "blad_deg_zaraz_po": 3.5742098812825334,
+     "blad_mm_po_300": 3.871649906810757,
+     "blad_deg_po_300": 3.583724972460251,
+     "powrot_od_razu": 0.73,
+     "powrot_po_50": 0.76,
+     "krzywa": [
+      0.5800000000000001,
+      0.6499999999999999,
+      0.5800000000000001,
+      0.49,
+      0.6000000000000001,
+      0.47,
+      0.53,
+      0.5800000000000001,
+      0.5900000000000001,
+      0.52
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 96.65250408649445,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "lr": 0.001,
+      "kroki": 300
+     },
+     "pchniecia_cwiczebne": 350.0,
+     "zgodnosc": {
+      "caly": {
+       "n": 300.0,
+       "zgodna_pomylka_10proc": 0.6,
+       "zgodna_pomylka_10mm": 0.5963317384370016,
+       "odsetek_ponad_10mm": 0.18666666666666665,
+       "spearman_U": -0.004437382637584861,
+       "spearman_V": 0.4394571050789453,
+       "blad_mm": 7.060788413567759,
+       "blad_deg": 6.694293251642879
+      },
+      "start": {
+       "n": 25.0,
+       "zgodna_pomylka_10proc": 0.8333333333333333,
+       "zgodna_pomylka_10mm": 0.5833333333333333,
+       "odsetek_ponad_10mm": 0.18,
+       "spearman_U": -0.08538461538461539,
+       "spearman_V": 0.35461538461538467,
+       "blad_mm": 7.53131068946346,
+       "blad_deg": 7.4560204255669955
+      },
+      "reszta": {
+       "n": 275.0,
+       "zgodna_pomylka_10proc": 0.5714285714285714,
+       "zgodna_pomylka_10mm": 0.5680272108843537,
+       "odsetek_ponad_10mm": 0.18727272727272726,
+       "spearman_U": 0.007371397247627016,
+       "spearman_V": 0.4678811921179423,
+       "blad_mm": 7.018013661213605,
+       "blad_deg": 6.625045326740686
+      }
+     },
+     "blad_modelu_mm": {
+      "0-25": 7.53131068946346,
+      "25-100": 7.039606533356349,
+      "100-300": 7.009916334160076
+     }
+    }
+   }
+  },
+  "pole_na_ziarno": {
+   "A_KOREKTA": [
+    0.5864166666666666,
+    0.5286666666666666
+   ],
+   "A0_HEUR": [
+    0.5380833333333332,
+    0.508
+   ],
+   "BK_ZAMR": [
+    0.6143333333333333,
+    0.6407499999999999
+   ],
+   "B_JEDEN": [
+    0.6195833333333334,
+    0.6490833333333333
+   ],
+   "C_PIEC": [
+    0.6816666666666666,
+    0.6980833333333334
+   ],
+   "C_LOS": [
+    0.6510833333333332,
+    0.6890833333333334
+   ],
+   "C_SZUM": [
+    0.67275,
+    0.6771666666666667
+   ],
+   "POMIESZANE": [
+    0.652,
+    0.649
+   ]
+  },
+  "testy": {
+   "pole C_PIEC - A_KOREKTA": {
+    "srednia": 0.1323333333333334,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "pole C_PIEC - B_JEDEN": {
+    "srednia": 0.055541666666666656,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "pole C_PIEC - BK_ZAMR": {
+    "srednia": 0.06233333333333341,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "pole C_PIEC - C_LOS": {
+    "srednia": 0.019791666666666707,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "pole C_PIEC - POMIESZANE": {
+    "srednia": 0.03937499999999999,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "pole C_PIEC - A0_HEUR": {
+    "srednia": 0.1668333333333334,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "pole A_KOREKTA - A0_HEUR": {
+    "srednia": 0.034499999999999975,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "pole C_LOS - B_JEDEN": {
+    "srednia": 0.03574999999999995,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "pole B_JEDEN - BK_ZAMR": {
+    "srednia": 0.006791666666666751,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "pole C_SZUM - C_PIEC": {
+    "srednia": -0.01491666666666669,
+    "p_jednostronne": 1.0,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 0
+   },
+   "pole C_SZUM - C_LOS": {
+    "srednia": 0.004875000000000018,
+    "p_jednostronne": 0.5,
+    "p_dwustronne": 1.0,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 1
+   },
+   "pole C_SZUM - BK_ZAMR": {
+    "srednia": 0.04741666666666672,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "pole BK_ZAMR - A_KOREKTA": {
+    "srednia": 0.07,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "spadek_zaraz_po C_PIEC": {
+    "srednia": 0.18999999999999997,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "strata_po_powrocie C_PIEC": {
+    "srednia": -0.030000000000000054,
+    "p_jednostronne": 1.0,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 0
+   },
+   "zysk_300_wobec_0 C_PIEC": {
+    "srednia": 0.06,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "spadek_zaraz_po C_LOS": {
+    "srednia": 0.18999999999999997,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "strata_po_powrocie C_LOS": {
+    "srednia": 0.06999999999999998,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "zysk_300_wobec_0 C_LOS": {
+    "srednia": 0.035,
+    "p_jednostronne": 0.5,
+    "p_dwustronne": 1.0,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 1
+   },
+   "spadek_zaraz_po C_SZUM": {
+    "srednia": 0.18999999999999997,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "strata_po_powrocie C_SZUM": {
+    "srednia": 0.019999999999999962,
+    "p_jednostronne": 0.5,
+    "p_dwustronne": 1.0,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 1
+   },
+   "zysk_300_wobec_0 C_SZUM": {
+    "srednia": 0.11499999999999999,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "spadek_zaraz_po B_JEDEN": {
+    "srednia": 0.1,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "strata_po_powrocie B_JEDEN": {
+    "srednia": 0.020000000000000018,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "zysk_300_wobec_0 B_JEDEN": {
+    "srednia": -0.05000000000000002,
+    "p_jednostronne": 1.0,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 0
+   },
+   "spadek_zaraz_po POMIESZANE": {
+    "srednia": 0.18999999999999997,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "strata_po_powrocie POMIESZANE": {
+    "srednia": 0.10999999999999999,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "zysk_300_wobec_0 POMIESZANE": {
+    "srednia": -0.029999999999999985,
+    "p_jednostronne": 0.75,
+    "p_dwustronne": 1.0,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 1
+   },
+   "spadek_zaraz_po A_KOREKTA": {
+    "srednia": 0.06499999999999997,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "strata_po_powrocie A_KOREKTA": {
+    "srednia": -0.050000000000000044,
+    "p_jednostronne": 1.0,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 0
+   },
+   "zysk_300_wobec_0 A_KOREKTA": {
+    "srednia": 0.06500000000000003,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "spadek_zaraz_po BK_ZAMR": {
+    "srednia": 0.155,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "strata_po_powrocie BK_ZAMR": {
+    "srednia": 0.0050000000000000044,
+    "p_jednostronne": 0.5,
+    "p_dwustronne": 1.0,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 1
+   },
+   "zysk_300_wobec_0 BK_ZAMR": {
+    "srednia": 0.02499999999999998,
+    "p_jednostronne": 0.5,
+    "p_dwustronne": 1.0,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 1
+   }
+  },
+  "regula": {
+   "potwierdza": false,
+   "prosta_dorownuje": false,
+   "C_nie_lepszy_od_B": false,
+   "wobec_reguly_A_potwierdza": false
+  }
+ },
+ "PR": {
+  "tabela": {
+   "A_KOREKTA": {
+    "0.5": {
+     "n": 2,
+     "przed": 0.48,
+     "zaraz_po": 0.47,
+     "po_300": 0.45,
+     "pole": 0.4215833333333333,
+     "odzyskanie_mediana": null,
+     "odzyskalo": 1,
+     "odzyskanie": [
+      0,
+      null
+     ],
+     "blad_mm_zaraz_po": 4.338655311801476,
+     "blad_deg_zaraz_po": 3.2200798618161217,
+     "blad_mm_po_300": 4.7161707604943555,
+     "blad_deg_po_300": 3.1655852923317727,
+     "powrot_od_razu": 0.49,
+     "powrot_po_50": 0.52,
+     "krzywa": [
+      0.47,
+      0.44,
+      0.49,
+      0.41000000000000003,
+      0.31,
+      0.47,
+      0.42000000000000004,
+      0.4,
+      0.43000000000000005,
+      0.45
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 122.76202273368835,
+     "koszt_z_gory": {
+      "proby": 0,
+      "kroki_uczenia": 0
+     },
+     "pchniecia_cwiczebne": 0.0
+    },
+    "2.0": {
+     "n": 2,
+     "przed": 0.48,
+     "zaraz_po": 0.52,
+     "po_300": 0.4,
+     "pole": 0.487,
+     "odzyskanie_mediana": 0.0,
+     "odzyskalo": 2,
+     "odzyskanie": [
+      0,
+      0
+     ],
+     "blad_mm_zaraz_po": 4.129500147122641,
+     "blad_deg_zaraz_po": 3.1714327405899922,
+     "blad_mm_po_300": 4.557427165710971,
+     "blad_deg_po_300": 3.044087570698817,
+     "powrot_od_razu": 0.45,
+     "powrot_po_50": 0.44,
+     "krzywa": [
+      0.52,
+      0.58,
+      0.52,
+      0.51,
+      0.48,
+      0.51,
+      0.56,
+      0.45,
+      0.51,
+      0.4
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 114.80170738697052,
+     "koszt_z_gory": {
+      "proby": 0,
+      "kroki_uczenia": 0
+     },
+     "pchniecia_cwiczebne": 0.0
+    }
+   },
+   "A0_HEUR": {
+    "0.5": {
+     "n": 2,
+     "przed": 0.33,
+     "zaraz_po": 0.35,
+     "po_300": 0.41000000000000003,
+     "pole": 0.35691666666666666,
+     "odzyskanie_mediana": 2.5,
+     "odzyskalo": 2,
+     "odzyskanie": [
+      5,
+      0
+     ],
+     "blad_mm_zaraz_po": 5.243507757408949,
+     "blad_deg_zaraz_po": 4.2969895186539695,
+     "blad_mm_po_300": 4.552221662653331,
+     "blad_deg_po_300": 3.6415016900019364,
+     "powrot_od_razu": 0.39,
+     "powrot_po_50": 0.37,
+     "krzywa": [
+      0.35,
+      0.35,
+      0.32999999999999996,
+      0.37,
+      0.37,
+      0.35,
+      0.38,
+      0.31,
+      0.33999999999999997,
+      0.41000000000000003
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 123.81681501865387,
+     "koszt_z_gory": {
+      "proby": 0,
+      "kroki_uczenia": 0
+     },
+     "pchniecia_cwiczebne": 0.0
+    },
+    "2.0": {
+     "n": 2,
+     "przed": 0.33,
+     "zaraz_po": 0.33,
+     "po_300": 0.41000000000000003,
+     "pole": 0.3959166666666667,
+     "odzyskanie_mediana": 12.5,
+     "odzyskalo": 2,
+     "odzyskanie": [
+      0,
+      25
+     ],
+     "blad_mm_zaraz_po": 4.8429491737824675,
+     "blad_deg_zaraz_po": 4.209291623379265,
+     "blad_mm_po_300": 4.798784494502925,
+     "blad_deg_po_300": 3.3801313397061583,
+     "powrot_od_razu": 0.45999999999999996,
+     "powrot_po_50": 0.27,
+     "krzywa": [
+      0.33,
+      0.35,
+      0.37,
+      0.44999999999999996,
+      0.41000000000000003,
+      0.44,
+      0.32,
+      0.41000000000000003,
+      0.39,
+      0.41000000000000003
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 119.48462343215942,
+     "koszt_z_gory": {
+      "proby": 0,
+      "kroki_uczenia": 0
+     },
+     "pchniecia_cwiczebne": 0.0
+    }
+   },
+   "BK_ZAMR": {
+    "0.5": {
+     "n": 2,
+     "przed": 0.64,
+     "zaraz_po": 0.62,
+     "po_300": 0.63,
+     "pole": 0.59725,
+     "odzyskanie_mediana": null,
+     "odzyskalo": 1,
+     "odzyskanie": [
+      null,
+      50
+     ],
+     "blad_mm_zaraz_po": 3.9173303493472513,
+     "blad_deg_zaraz_po": 3.231629646860753,
+     "blad_mm_po_300": 3.707098209694834,
+     "blad_deg_po_300": 2.5115292160019793,
+     "powrot_od_razu": 0.6100000000000001,
+     "powrot_po_50": 0.5800000000000001,
+     "krzywa": [
+      0.62,
+      0.52,
+      0.64,
+      0.5,
+      0.64,
+      0.65,
+      0.51,
+      0.5700000000000001,
+      0.63,
+      0.63
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 102.54349505901337,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "lr": 0.003,
+      "kroki": 300
+     },
+     "pchniecia_cwiczebne": 0.0
+    },
+    "2.0": {
+     "n": 2,
+     "przed": 0.64,
+     "zaraz_po": 0.5,
+     "po_300": 0.46,
+     "pole": 0.5620833333333333,
+     "odzyskanie_mediana": null,
+     "odzyskalo": 1,
+     "odzyskanie": [
+      null,
+      25
+     ],
+     "blad_mm_zaraz_po": 4.2057941505072645,
+     "blad_deg_zaraz_po": 3.2770534227645545,
+     "blad_mm_po_300": 4.782781081352644,
+     "blad_deg_po_300": 2.8302279558985375,
+     "powrot_od_razu": 0.53,
+     "powrot_po_50": 0.5800000000000001,
+     "krzywa": [
+      0.5,
+      0.56,
+      0.51,
+      0.63,
+      0.54,
+      0.5900000000000001,
+      0.49,
+      0.6000000000000001,
+      0.63,
+      0.46
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 107.1540995836258,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "lr": 0.003,
+      "kroki": 300
+     },
+     "pchniecia_cwiczebne": 0.0
+    }
+   },
+   "B_JEDEN": {
+    "0.5": {
+     "n": 2,
+     "przed": 0.64,
+     "zaraz_po": 0.62,
+     "po_300": 0.61,
+     "pole": 0.5959166666666667,
+     "odzyskanie_mediana": 75.0,
+     "odzyskalo": 2,
+     "odzyskanie": [
+      75,
+      75
+     ],
+     "blad_mm_zaraz_po": 3.9173303493472513,
+     "blad_deg_zaraz_po": 3.231629646860753,
+     "blad_mm_po_300": 3.6290005446671385,
+     "blad_deg_po_300": 2.4166804603264733,
+     "powrot_od_razu": 0.6000000000000001,
+     "powrot_po_50": 0.63,
+     "krzywa": [
+      0.62,
+      0.58,
+      0.54,
+      0.69,
+      0.5700000000000001,
+      0.71,
+      0.6699999999999999,
+      0.51,
+      0.56,
+      0.61
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 112.3046590089798,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "lr": 0.003,
+      "kroki": 300
+     },
+     "pchniecia_cwiczebne": 349.5,
+     "zgodnosc": null,
+     "blad_modelu_mm": {
+      "0-25": 6.895636477384763,
+      "25-100": 8.249686426500524,
+      "100-300": 8.268107468666123
+     }
+    },
+    "2.0": {
+     "n": 2,
+     "przed": 0.64,
+     "zaraz_po": 0.5,
+     "po_300": 0.5700000000000001,
+     "pole": 0.5845,
+     "odzyskanie_mediana": null,
+     "odzyskalo": 1,
+     "odzyskanie": [
+      null,
+      5
+     ],
+     "blad_mm_zaraz_po": 4.2057941505072645,
+     "blad_deg_zaraz_po": 3.2770534227645545,
+     "blad_mm_po_300": 3.5713629575792303,
+     "blad_deg_po_300": 3.136236455385876,
+     "powrot_od_razu": 0.69,
+     "powrot_po_50": 0.7,
+     "krzywa": [
+      0.5,
+      0.64,
+      0.59,
+      0.55,
+      0.61,
+      0.5700000000000001,
+      0.62,
+      0.63,
+      0.55,
+      0.5700000000000001
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 113.50606644153595,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "lr": 0.003,
+      "kroki": 300
+     },
+     "pchniecia_cwiczebne": 349.5,
+     "zgodnosc": null,
+     "blad_modelu_mm": {
+      "0-25": 7.516583503138535,
+      "25-100": 7.689832666455554,
+      "100-300": 7.954379908454788
+     }
+    }
+   },
+   "C_PIEC": {
+    "0.5": {
+     "n": 2,
+     "przed": 0.6799999999999999,
+     "zaraz_po": 0.61,
+     "po_300": 0.73,
+     "pole": 0.6931666666666667,
+     "odzyskanie_mediana": 37.5,
+     "odzyskalo": 2,
+     "odzyskanie": [
+      75,
+      0
+     ],
+     "blad_mm_zaraz_po": 3.527283322349735,
+     "blad_deg_zaraz_po": 2.6950067527502375,
+     "blad_mm_po_300": 3.1452367461265043,
+     "blad_deg_po_300": 2.5448794378974195,
+     "powrot_od_razu": 0.74,
+     "powrot_po_50": 0.77,
+     "krzywa": [
+      0.61,
+      0.64,
+      0.65,
+      0.6799999999999999,
+      0.6699999999999999,
+      0.74,
+      0.71,
+      0.66,
+      0.69,
+      0.73
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 105.81965839862823,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "lr": 0.003,
+      "kroki": 300
+     },
+     "pchniecia_cwiczebne": 350.0,
+     "zgodnosc": {
+      "caly": {
+       "n": 300.0,
+       "zgodna_pomylka_10proc": 0.5166666666666666,
+       "zgodna_pomylka_10mm": 0.5214285714285714,
+       "odsetek_ponad_10mm": 0.135,
+       "spearman_U": 0.07106078956432849,
+       "spearman_V": 0.37394748830542557,
+       "blad_mm": 5.948614399958657,
+       "blad_deg": 5.832272118771339
+      },
+      "start": {
+       "n": 25.0,
+       "zgodna_pomylka_10proc": 0.6666666666666666,
+       "zgodna_pomylka_10mm": 0.25,
+       "odsetek_ponad_10mm": 0.16,
+       "spearman_U": -0.08,
+       "spearman_V": 0.3926923076923077,
+       "blad_mm": 6.725672079099482,
+       "blad_deg": 7.496276305964333
+      },
+      "reszta": {
+       "n": 275.0,
+       "zgodna_pomylka_10proc": 0.5357142857142857,
+       "zgodna_pomylka_10mm": 0.5522273425499232,
+       "odsetek_ponad_10mm": 0.13272727272727275,
+       "spearman_U": 0.08288826058105653,
+       "spearman_V": 0.3719598395891636,
+       "blad_mm": 5.877972792764037,
+       "blad_deg": 5.680999010844703
+      }
+     },
+     "blad_modelu_mm": {
+      "0-25": 6.725672079099482,
+      "25-100": 5.253374078306694,
+      "100-300": 6.112197310685541
+     }
+    },
+    "2.0": {
+     "n": 2,
+     "przed": 0.6799999999999999,
+     "zaraz_po": 0.71,
+     "po_300": 0.74,
+     "pole": 0.6885833333333333,
+     "odzyskanie_mediana": 0.0,
+     "odzyskalo": 2,
+     "odzyskanie": [
+      0,
+      0
+     ],
+     "blad_mm_zaraz_po": 3.21792323482099,
+     "blad_deg_zaraz_po": 2.2907711082526774,
+     "blad_mm_po_300": 3.6063755373050785,
+     "blad_deg_po_300": 2.4004512631109307,
+     "powrot_od_razu": 0.72,
+     "powrot_po_50": 0.71,
+     "krzywa": [
+      0.71,
+      0.7,
+      0.73,
+      0.75,
+      0.64,
+      0.6799999999999999,
+      0.6799999999999999,
+      0.59,
+      0.72,
+      0.74
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 108.25654447078705,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "lr": 0.003,
+      "kroki": 300
+     },
+     "pchniecia_cwiczebne": 348.5,
+     "zgodnosc": {
+      "caly": {
+       "n": 298.5,
+       "zgodna_pomylka_10proc": 0.5,
+       "zgodna_pomylka_10mm": 0.5125,
+       "odsetek_ponad_10mm": 0.12062579964535028,
+       "spearman_U": 0.05209495915361104,
+       "spearman_V": 0.3016245687328266,
+       "blad_mm": 5.920078965867768,
+       "blad_deg": 5.59074143914212
+      },
+      "start": {
+       "n": 25.0,
+       "zgodna_pomylka_10proc": 0.5,
+       "zgodna_pomylka_10mm": 0.375,
+       "odsetek_ponad_10mm": 0.16,
+       "spearman_U": 0.048461538461538466,
+       "spearman_V": 0.14461538461538462,
+       "blad_mm": 6.52021336487805,
+       "blad_deg": 6.78667444519467
+      },
+      "reszta": {
+       "n": 273.5,
+       "zgodna_pomylka_10proc": 0.5535714285714286,
+       "zgodna_pomylka_10mm": 0.5218253968253967,
+       "odsetek_ponad_10mm": 0.11702895644501485,
+       "spearman_U": 0.031474459417782735,
+       "spearman_V": 0.3096733912287798,
+       "blad_mm": 5.865152656142697,
+       "blad_deg": 5.481263554872292
+      }
+     },
+     "blad_modelu_mm": {
+      "0-25": 6.52021336487805,
+      "25-100": 5.550320363931744,
+      "100-300": 5.982716230983646
+     }
+    }
+   },
+   "C_LOS": {
+    "0.5": {
+     "n": 2,
+     "przed": 0.6799999999999999,
+     "zaraz_po": 0.61,
+     "po_300": 0.75,
+     "pole": 0.746,
+     "odzyskanie_mediana": 2.5,
+     "odzyskalo": 2,
+     "odzyskanie": [
+      5,
+      0
+     ],
+     "blad_mm_zaraz_po": 3.527283322349735,
+     "blad_deg_zaraz_po": 2.6950067527502375,
+     "blad_mm_po_300": 3.3165756080782463,
+     "blad_deg_po_300": 2.4588737962578335,
+     "powrot_od_razu": 0.75,
+     "powrot_po_50": 0.73,
+     "krzywa": [
+      0.61,
+      0.72,
+      0.77,
+      0.73,
+      0.72,
+      0.77,
+      0.75,
+      0.7,
+      0.78,
+      0.75
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 107.44471192359924,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "lr": 0.003,
+      "kroki": 300
+     },
+     "pchniecia_cwiczebne": 349.5,
+     "zgodnosc": {
+      "caly": {
+       "n": 299.5,
+       "zgodna_pomylka_10proc": 0.21666666666666667,
+       "zgodna_pomylka_10mm": 0.37158808933002485,
+       "odsetek_ponad_10mm": 0.19034559643255294,
+       "spearman_U": 0.2529222360487078,
+       "spearman_V": 0.46337867810760913,
+       "blad_mm": 7.409848009408256,
+       "blad_deg": 7.625415731492785
+      },
+      "start": {
+       "n": 25.0,
+       "zgodna_pomylka_10proc": 0.3333333333333333,
+       "zgodna_pomylka_10mm": 0.3333333333333333,
+       "odsetek_ponad_10mm": 0.06,
+       "spearman_U": 0.18,
+       "spearman_V": 0.48269230769230764,
+       "blad_mm": 5.724508816531671,
+       "blad_deg": 7.961910621165023
+      },
+      "reszta": {
+       "n": 274.5,
+       "zgodna_pomylka_10proc": 0.19642857142857142,
+       "zgodna_pomylka_10mm": 0.37532594524119944,
+       "odsetek_ponad_10mm": 0.2022096881220969,
+       "spearman_U": 0.2609150069226236,
+       "spearman_V": 0.4643801802767211,
+       "blad_mm": 7.563242973431988,
+       "blad_deg": 7.594664915645206
+      }
+     },
+     "blad_modelu_mm": {
+      "0-25": 5.724508816531671,
+      "25-100": 7.594995426623985,
+      "100-300": 7.551058250089422
+     }
+    },
+    "2.0": {
+     "n": 2,
+     "przed": 0.6799999999999999,
+     "zaraz_po": 0.71,
+     "po_300": 0.74,
+     "pole": 0.7063333333333333,
+     "odzyskanie_mediana": 5.0,
+     "odzyskalo": 2,
+     "odzyskanie": [
+      10,
+      0
+     ],
+     "blad_mm_zaraz_po": 3.21792323482099,
+     "blad_deg_zaraz_po": 2.2907711082526774,
+     "blad_mm_po_300": 3.080189945186355,
+     "blad_deg_po_300": 2.7069795672926174,
+     "powrot_od_razu": 0.73,
+     "powrot_po_50": 0.79,
+     "krzywa": [
+      0.71,
+      0.61,
+      0.71,
+      0.6799999999999999,
+      0.76,
+      0.73,
+      0.6499999999999999,
+      0.69,
+      0.71,
+      0.74
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 107.51731896400452,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "lr": 0.003,
+      "kroki": 300
+     },
+     "pchniecia_cwiczebne": 349.5,
+     "zgodnosc": {
+      "caly": {
+       "n": 299.5,
+       "zgodna_pomylka_10proc": 0.2,
+       "zgodna_pomylka_10mm": 0.39999999999999997,
+       "odsetek_ponad_10mm": 0.18363991081382386,
+       "spearman_U": 0.23320787680638655,
+       "spearman_V": 0.4343785482776803,
+       "blad_mm": 7.046302428201357,
+       "blad_deg": 6.4608207232176795
+      },
+      "start": {
+       "n": 25.0,
+       "zgodna_pomylka_10proc": 0.16666666666666666,
+       "zgodna_pomylka_10mm": 0.5357142857142857,
+       "odsetek_ponad_10mm": 0.22000000000000003,
+       "spearman_U": 0.1423076923076923,
+       "spearman_V": 0.28500000000000003,
+       "blad_mm": 7.337620128660756,
+       "blad_deg": 7.141404926124099
+      },
+      "reszta": {
+       "n": 274.5,
+       "zgodna_pomylka_10proc": 0.25,
+       "zgodna_pomylka_10mm": 0.40808823529411764,
+       "odsetek_ponad_10mm": 0.1803384207033842,
+       "spearman_U": 0.23788783732928448,
+       "spearman_V": 0.44319265628056487,
+       "blad_mm": 7.019907909721075,
+       "blad_deg": 6.398821093343947
+      }
+     },
+     "blad_modelu_mm": {
+      "0-25": 7.337620128660756,
+      "25-100": 6.866930823446052,
+      "100-300": 7.077836343912555
+     }
+    }
+   },
+   "C_SZUM": {
+    "0.5": {
+     "n": 2,
+     "przed": 0.6799999999999999,
+     "zaraz_po": 0.61,
+     "po_300": 0.75,
+     "pole": 0.7075,
+     "odzyskanie_mediana": 2.5,
+     "odzyskalo": 2,
+     "odzyskanie": [
+      5,
+      0
+     ],
+     "blad_mm_zaraz_po": 3.527283322349735,
+     "blad_deg_zaraz_po": 2.6950067527502375,
+     "blad_mm_po_300": 3.3455430323501982,
+     "blad_deg_po_300": 2.747416064455212,
+     "powrot_od_razu": 0.73,
+     "powrot_po_50": 0.75,
+     "krzywa": [
+      0.61,
+      0.74,
+      0.7,
+      0.72,
+      0.6100000000000001,
+      0.6599999999999999,
+      0.77,
+      0.7,
+      0.7,
+      0.75
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 111.31627154350281,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "lr": 0.003,
+      "kroki": 300
+     },
+     "pchniecia_cwiczebne": 350.0,
+     "zgodnosc": {
+      "caly": {
+       "n": 300.0,
+       "zgodna_pomylka_10proc": 0.3833333333333333,
+       "zgodna_pomylka_10mm": 0.4393699654775604,
+       "odsetek_ponad_10mm": 0.2783333333333333,
+       "spearman_U": 0.2139123768041867,
+       "spearman_V": 0.5035642618251314,
+       "blad_mm": 8.957359293354955,
+       "blad_deg": 13.739622781703826
+      },
+      "start": {
+       "n": 25.0,
+       "zgodna_pomylka_10proc": 0.5,
+       "zgodna_pomylka_10mm": 0.38888888888888884,
+       "odsetek_ponad_10mm": 0.42,
+       "spearman_U": 0.2546153846153846,
+       "spearman_V": 0.5353846153846153,
+       "blad_mm": 9.058072939969833,
+       "blad_deg": 19.052704396487044
+      },
+      "reszta": {
+       "n": 275.0,
+       "zgodna_pomylka_10proc": 0.4107142857142857,
+       "zgodna_pomylka_10mm": 0.47424812030075186,
+       "odsetek_ponad_10mm": 0.26545454545454544,
+       "spearman_U": 0.19503014915899713,
+       "spearman_V": 0.4870892357404576,
+       "blad_mm": 8.948203507299056,
+       "blad_deg": 13.256615362178081
+      }
+     },
+     "blad_modelu_mm": {
+      "0-25": 9.058072939969833,
+      "25-100": 8.36443430185376,
+      "100-300": 9.16711695934104
+     }
+    },
+    "2.0": {
+     "n": 2,
+     "przed": 0.6799999999999999,
+     "zaraz_po": 0.71,
+     "po_300": 0.6699999999999999,
+     "pole": 0.6994166666666666,
+     "odzyskanie_mediana": 0.0,
+     "odzyskalo": 2,
+     "odzyskanie": [
+      0,
+      0
+     ],
+     "blad_mm_zaraz_po": 3.21792323482099,
+     "blad_deg_zaraz_po": 2.2907711082526774,
+     "blad_mm_po_300": 3.7760489093346647,
+     "blad_deg_po_300": 2.31120278277262,
+     "powrot_od_razu": 0.72,
+     "powrot_po_50": 0.76,
+     "krzywa": [
+      0.71,
+      0.68,
+      0.6799999999999999,
+      0.68,
+      0.71,
+      0.61,
+      0.6799999999999999,
+      0.69,
+      0.77,
+      0.6699999999999999
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 109.2732800245285,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "lr": 0.003,
+      "kroki": 300
+     },
+     "pchniecia_cwiczebne": 350.0,
+     "zgodnosc": {
+      "caly": {
+       "n": 300.0,
+       "zgodna_pomylka_10proc": 0.35,
+       "zgodna_pomylka_10mm": 0.4729064039408867,
+       "odsetek_ponad_10mm": 0.32166666666666666,
+       "spearman_U": 0.1650202780030889,
+       "spearman_V": 0.4239455993955489,
+       "blad_mm": 9.870840111266583,
+       "blad_deg": 10.326988303055028
+      },
+      "start": {
+       "n": 25.0,
+       "zgodna_pomylka_10proc": 0.3333333333333333,
+       "zgodna_pomylka_10mm": 0.23076923076923078,
+       "odsetek_ponad_10mm": 0.36,
+       "spearman_U": 0.14884615384615385,
+       "spearman_V": 0.5430769230769231,
+       "blad_mm": 10.386592124041911,
+       "blad_deg": 11.761519374385879
+      },
+      "reszta": {
+       "n": 275.0,
+       "zgodna_pomylka_10proc": 0.375,
+       "zgodna_pomylka_10mm": 0.4913025889967637,
+       "odsetek_ponad_10mm": 0.31818181818181823,
+       "spearman_U": 0.16255474452554744,
+       "spearman_V": 0.4156530394391391,
+       "blad_mm": 9.823953564650644,
+       "blad_deg": 10.196576387479496
+      }
+     },
+     "blad_modelu_mm": {
+      "0-25": 10.386592124041911,
+      "25-100": 9.663961618179044,
+      "100-300": 9.883950544577495
+     }
+    }
+   },
+   "POMIESZANE": {
+    "0.5": {
+     "n": 2,
+     "przed": 0.6799999999999999,
+     "zaraz_po": 0.61,
+     "po_300": 0.7,
+     "pole": 0.6871666666666667,
+     "odzyskanie_mediana": 37.5,
+     "odzyskalo": 2,
+     "odzyskanie": [
+      75,
+      0
+     ],
+     "blad_mm_zaraz_po": 3.527283322349735,
+     "blad_deg_zaraz_po": 2.6950067527502375,
+     "blad_mm_po_300": 3.3113651914032918,
+     "blad_deg_po_300": 2.6588001723570356,
+     "powrot_od_razu": 0.65,
+     "powrot_po_50": 0.56,
+     "krzywa": [
+      0.61,
+      0.7,
+      0.72,
+      0.69,
+      0.6699999999999999,
+      0.64,
+      0.71,
+      0.71,
+      0.67,
+      0.7
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 111.39437854290009,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "lr": 0.003,
+      "kroki": 300
+     },
+     "pchniecia_cwiczebne": 350.0,
+     "zgodnosc": {
+      "caly": {
+       "n": 300.0,
+       "zgodna_pomylka_10proc": 0.45,
+       "zgodna_pomylka_10mm": 0.49325236167341424,
+       "odsetek_ponad_10mm": 0.16,
+       "spearman_U": -0.010096334403715596,
+       "spearman_V": 0.27774864165157387,
+       "blad_mm": 6.534470718169491,
+       "blad_deg": 5.902942049460974
+      },
+      "start": {
+       "n": 25.0,
+       "zgodna_pomylka_10proc": 0.3333333333333333,
+       "zgodna_pomylka_10mm": 0.2,
+       "odsetek_ponad_10mm": 0.2,
+       "spearman_U": 0.08961538461538462,
+       "spearman_V": 0.2611538461538462,
+       "blad_mm": 6.469357432793206,
+       "blad_deg": 5.921628125721114
+      },
+      "reszta": {
+       "n": 275.0,
+       "zgodna_pomylka_10proc": 0.4285714285714286,
+       "zgodna_pomylka_10mm": 0.5101809954751131,
+       "odsetek_ponad_10mm": 0.15636363636363637,
+       "spearman_U": -0.01445630535760653,
+       "spearman_V": 0.2808326361039786,
+       "blad_mm": 6.540390107749152,
+       "blad_deg": 5.901243315255508
+      }
+     },
+     "blad_modelu_mm": {
+      "0-25": 6.469357432793206,
+      "25-100": 6.139115653544405,
+      "100-300": 6.690868028075933
+     }
+    },
+    "2.0": {
+     "n": 2,
+     "przed": 0.6799999999999999,
+     "zaraz_po": 0.71,
+     "po_300": 0.6200000000000001,
+     "pole": 0.6677500000000001,
+     "odzyskanie_mediana": 25.0,
+     "odzyskalo": 2,
+     "odzyskanie": [
+      50,
+      0
+     ],
+     "blad_mm_zaraz_po": 3.21792323482099,
+     "blad_deg_zaraz_po": 2.2907711082526774,
+     "blad_mm_po_300": 3.742494612065271,
+     "blad_deg_po_300": 2.7689115099742914,
+     "powrot_od_razu": 0.61,
+     "powrot_po_50": 0.65,
+     "krzywa": [
+      0.71,
+      0.6699999999999999,
+      0.5800000000000001,
+      0.6699999999999999,
+      0.71,
+      0.72,
+      0.7,
+      0.64,
+      0.6799999999999999,
+      0.6200000000000001
+     ],
+     "oceny": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+     ],
+     "czas_s": 112.21507966518402,
+     "koszt_z_gory": {
+      "proby": 2000,
+      "kroki_uczenia": 24000,
+      "lr": 0.003,
+      "kroki": 300
+     },
+     "pchniecia_cwiczebne": 350.0,
+     "zgodnosc": {
+      "caly": {
+       "n": 300.0,
+       "zgodna_pomylka_10proc": 0.4,
+       "zgodna_pomylka_10mm": 0.4342105263157895,
+       "odsetek_ponad_10mm": 0.14,
+       "spearman_U": 0.11295992177690864,
+       "spearman_V": 0.22796942188246533,
+       "blad_mm": 6.402258580045148,
+       "blad_deg": 5.540742772230382
+      },
+      "start": {
+       "n": 25.0,
+       "zgodna_pomylka_10proc": 0.3333333333333333,
+       "zgodna_pomylka_10mm": 0.25,
+       "odsetek_ponad_10mm": 0.12,
+       "spearman_U": 0.20576923076923076,
+       "spearman_V": 0.1626923076923077,
+       "blad_mm": 5.508740328517824,
+       "blad_deg": 6.157361342178399
+      },
+      "reszta": {
+       "n": 275.0,
+       "zgodna_pomylka_10proc": 0.3928571428571429,
+       "zgodna_pomylka_10mm": 0.4305555555555556,
+       "odsetek_ponad_10mm": 0.14181818181818184,
+       "spearman_U": 0.10200369291134126,
+       "spearman_V": 0.2529401921467932,
+       "blad_mm": 6.483487512002178,
+       "blad_deg": 5.484686538598743
+      }
+     },
+     "blad_modelu_mm": {
+      "0-25": 5.508740328517824,
+      "25-100": 6.504471870524304,
+      "100-300": 6.47561837755638
+     }
+    }
+   }
+  },
+  "pole_na_ziarno": {
+   "A_KOREKTA": [
+    0.48858333333333337,
+    0.42
+   ],
+   "A0_HEUR": [
+    0.39008333333333334,
+    0.36275
+   ],
+   "BK_ZAMR": [
+    0.6099166666666667,
+    0.5494166666666667
+   ],
+   "B_JEDEN": [
+    0.6314166666666666,
+    0.549
+   ],
+   "C_PIEC": [
+    0.6816666666666666,
+    0.7000833333333334
+   ],
+   "C_LOS": [
+    0.7249166666666667,
+    0.7274166666666666
+   ],
+   "C_SZUM": [
+    0.7101666666666666,
+    0.69675
+   ],
+   "POMIESZANE": [
+    0.6550833333333334,
+    0.6998333333333333
+   ]
+  },
+  "testy": {
+   "pole C_PIEC - A_KOREKTA": {
+    "srednia": 0.23658333333333334,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "pole C_PIEC - B_JEDEN": {
+    "srednia": 0.10066666666666668,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "pole C_PIEC - BK_ZAMR": {
+    "srednia": 0.11120833333333335,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "pole C_PIEC - C_LOS": {
+    "srednia": -0.03529166666666661,
+    "p_jednostronne": 1.0,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 0
+   },
+   "pole C_PIEC - POMIESZANE": {
+    "srednia": 0.013416666666666688,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "pole C_PIEC - A0_HEUR": {
+    "srednia": 0.31445833333333334,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "pole A_KOREKTA - A0_HEUR": {
+    "srednia": 0.077875,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "pole C_LOS - B_JEDEN": {
+    "srednia": 0.1359583333333333,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "pole B_JEDEN - BK_ZAMR": {
+    "srednia": 0.010541666666666671,
+    "p_jednostronne": 0.5,
+    "p_dwustronne": 1.0,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 1
+   },
+   "pole C_SZUM - C_PIEC": {
+    "srednia": 0.01258333333333328,
+    "p_jednostronne": 0.5,
+    "p_dwustronne": 1.0,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 1
+   },
+   "pole C_SZUM - C_LOS": {
+    "srednia": -0.02270833333333333,
+    "p_jednostronne": 1.0,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 0
+   },
+   "pole C_SZUM - BK_ZAMR": {
+    "srednia": 0.12379166666666663,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "pole BK_ZAMR - A_KOREKTA": {
+    "srednia": 0.125375,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "spadek_zaraz_po C_PIEC": {
+    "srednia": 0.020000000000000018,
+    "p_jednostronne": 0.5,
+    "p_dwustronne": 1.0,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 1
+   },
+   "strata_po_powrocie C_PIEC": {
+    "srednia": -0.05000000000000002,
+    "p_jednostronne": 1.0,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 0
+   },
+   "zysk_300_wobec_0 C_PIEC": {
+    "srednia": 0.07500000000000004,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "spadek_zaraz_po C_LOS": {
+    "srednia": 0.020000000000000018,
+    "p_jednostronne": 0.5,
+    "p_dwustronne": 1.0,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 1
+   },
+   "strata_po_powrocie C_LOS": {
+    "srednia": -0.060000000000000026,
+    "p_jednostronne": 1.0,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 0
+   },
+   "zysk_300_wobec_0 C_LOS": {
+    "srednia": 0.08500000000000005,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "spadek_zaraz_po C_SZUM": {
+    "srednia": 0.020000000000000018,
+    "p_jednostronne": 0.5,
+    "p_dwustronne": 1.0,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 1
+   },
+   "strata_po_powrocie C_SZUM": {
+    "srednia": -0.04500000000000001,
+    "p_jednostronne": 0.75,
+    "p_dwustronne": 1.0,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 1
+   },
+   "zysk_300_wobec_0 C_SZUM": {
+    "srednia": 0.05000000000000002,
+    "p_jednostronne": 0.5,
+    "p_dwustronne": 1.0,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 1
+   },
+   "spadek_zaraz_po B_JEDEN": {
+    "srednia": 0.08000000000000002,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "strata_po_powrocie B_JEDEN": {
+    "srednia": -0.0050000000000000044,
+    "p_jednostronne": 0.75,
+    "p_dwustronne": 1.0,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 1
+   },
+   "zysk_300_wobec_0 B_JEDEN": {
+    "srednia": 0.03,
+    "p_jednostronne": 0.5,
+    "p_dwustronne": 1.0,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 1
+   },
+   "spadek_zaraz_po POMIESZANE": {
+    "srednia": 0.020000000000000018,
+    "p_jednostronne": 0.5,
+    "p_dwustronne": 1.0,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 1
+   },
+   "strata_po_powrocie POMIESZANE": {
+    "srednia": 0.04999999999999999,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "zysk_300_wobec_0 POMIESZANE": {
+    "srednia": 5.551115123125783e-17,
+    "p_jednostronne": 0.75,
+    "p_dwustronne": 1.0,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 1
+   },
+   "spadek_zaraz_po A_KOREKTA": {
+    "srednia": -0.015,
+    "p_jednostronne": 0.75,
+    "p_dwustronne": 1.0,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 1
+   },
+   "strata_po_powrocie A_KOREKTA": {
+    "srednia": 0.010000000000000009,
+    "p_jednostronne": 0.5,
+    "p_dwustronne": 1.0,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 1
+   },
+   "zysk_300_wobec_0 A_KOREKTA": {
+    "srednia": -0.07,
+    "p_jednostronne": 1.0,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 0
+   },
+   "spadek_zaraz_po BK_ZAMR": {
+    "srednia": 0.08000000000000002,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "strata_po_powrocie BK_ZAMR": {
+    "srednia": 0.06999999999999999,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "zysk_300_wobec_0 BK_ZAMR": {
+    "srednia": -0.014999999999999986,
+    "p_jednostronne": 1.0,
+    "p_dwustronne": 1.0,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 0
+   }
+  },
+  "regula": {
+   "potwierdza": false,
+   "prosta_dorownuje": false,
+   "C_nie_lepszy_od_B": false,
+   "wobec_reguly_A_potwierdza": false
+  }
+ },
+ "werdykt": "NIEROZSTRZYGNIĘTE",
+ "obok_wobec_reguly_A_KOREKTA": "nie potwierdza"
+}
