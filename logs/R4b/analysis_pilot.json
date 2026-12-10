@@ -431,6 +431,66 @@
      "kroki": 300,
      "proby_kalibracji": 460
     }
+   },
+   "POMIESZANE": {
+    "n_ziaren": 1,
+    "przed": 0.6333333333333333,
+    "pole": 0.6625000000000001,
+    "pole_po_przyczynie": {
+     "kamera": 0.44583333333333336,
+     "naped": 0.7333333333333335,
+     "opoznienie": 0.6472222222222221,
+     "tarcie": 0.8236111111111112
+    },
+    "krzywa": [
+     0.667,
+     0.733,
+     0.733,
+     0.583,
+     0.633,
+     0.617,
+     0.65,
+     0.717
+    ],
+    "koncowy": 0.7166666666666666,
+    "odzyskalo": "3 z 4",
+    "odzyskanie_mediana": 0.0,
+    "trafne_deklaracje": 0.0,
+    "trafne_n": "0 z 4",
+    "trafne_po_przyczynie": {
+     "kamera": "0 z 1",
+     "naped": "0 z 1",
+     "opoznienie": "0 z 1",
+     "tarcie": "0 z 1"
+    },
+    "epizody_ze_zbedna_naprawa": 0.75,
+    "proby_ze_zbedna_naprawa": 27.0,
+    "pytania": 6.0,
+    "sprawdzenia": 6.0,
+    "falszywe_sukcesy": 11,
+    "falszywe_zlapane": 5,
+    "falszywe_w_ocenie_koncowej": 0.049999999999999996,
+    "przesuniete_5mm": 0.7000000000000001,
+    "czas_biegu_s": 1087.92054605484,
+    "koszt_z_gory": {
+     "proby": 2000,
+     "kroki_uczenia": 24000,
+     "lr": 0.001,
+     "kroki": 300,
+     "proby_kalibracji": 460
+    },
+    "llm": {
+     "model": "claude-haiku-5-5",
+     "effort": "low",
+     "skrot_zapytan": "dbe6a212262089ca",
+     "wywolan_na_epizod": 16.25,
+     "usd_na_epizod": 0.046298599999999995,
+     "usd_razem": 0.18519439999999998,
+     "sekund_na_epizod": 251.75321245193481,
+     "tokeny_we_na_epizod": 159908.25,
+     "tokeny_wy_na_epizod": 48016.75,
+     "ruch_rozroznial_hipotezy": 0.875
+    }
    }
   },
   "testy": {
@@ -458,6 +518,17 @@
    },
    "H - H_JEDEN": {
     "srednia": 0.01041666666666674,
+    "p_jednostronne": 0.5,
+    "p_dwustronne": 1.0,
+    "n_par": 1,
+    "p_minimalne_osiagalne": 0.5,
+    "metoda": "dokladny",
+    "p": 0.5,
+    "dodatnie": 1,
+    "n": 1
+   },
+   "H - POMIESZANE": {
+    "srednia": 0.08159722222222221,
     "p_jednostronne": 0.5,
     "p_dwustronne": 1.0,
     "n_par": 1,
@@ -691,6 +762,66 @@
      "proby_kalibracji": 0
     }
    },
+   "H_BEZ_PYTAN": {
+    "n_ziaren": 1,
+    "przed": 0.6333333333333333,
+    "pole": 0.578125,
+    "pole_po_przyczynie": {
+     "kamera": 0.5916666666666667,
+     "naped": 0.6125,
+     "opoznienie": 0.5041666666666667,
+     "tarcie": 0.6041666666666666
+    },
+    "krzywa": [
+     0.683,
+     0.675,
+     0.508,
+     0.558,
+     0.608,
+     0.567,
+     0.525,
+     0.617
+    ],
+    "koncowy": 0.6166666666666667,
+    "odzyskalo": "4 z 4",
+    "odzyskanie_mediana": 0.0,
+    "trafne_deklaracje": 0.5,
+    "trafne_n": "2 z 4",
+    "trafne_po_przyczynie": {
+     "kamera": "1 z 1",
+     "naped": "0 z 1",
+     "opoznienie": "0 z 1",
+     "tarcie": "1 z 1"
+    },
+    "epizody_ze_zbedna_naprawa": 0.5,
+    "proby_ze_zbedna_naprawa": 25.5,
+    "pytania": 0.0,
+    "sprawdzenia": 4.5,
+    "falszywe_sukcesy": 11,
+    "falszywe_zlapane": 2,
+    "falszywe_w_ocenie_koncowej": 0.10833333333333334,
+    "przesuniete_5mm": 0.6083333333333334,
+    "czas_biegu_s": 619.3556950092316,
+    "koszt_z_gory": {
+     "proby": 2000,
+     "kroki_uczenia": 24000,
+     "lr": 0.003,
+     "kroki": 300,
+     "proby_kalibracji": 460
+    },
+    "llm": {
+     "model": "claude-haiku-5-5",
+     "effort": "low",
+     "skrot_zapytan": "dbe6a212262089ca",
+     "wywolan_na_epizod": 8.75,
+     "usd_na_epizod": 0.024991895000000004,
+     "usd_razem": 0.09996758000000001,
+     "sekund_na_epizod": 130.50556045770645,
+     "tokeny_we_na_epizod": 82216.5,
+     "tokeny_wy_na_epizod": 24227.5,
+     "ruch_rozroznial_hipotezy": null
+    }
+   },
    "H": {
     "n_ziaren": 2,
     "przed": 0.7,
@@ -798,9 +929,91 @@
      "kroki": 300,
      "proby_kalibracji": 460
     }
+   },
+   "POMIESZANE": {
+    "n_ziaren": 1,
+    "przed": 0.6333333333333333,
+    "pole": 0.6211805555555555,
+    "pole_po_przyczynie": {
+     "kamera": 0.44722222222222224,
+     "naped": 0.6944444444444445,
+     "opoznienie": 0.6916666666666667,
+     "tarcie": 0.6513888888888888
+    },
+    "krzywa": [
+     0.683,
+     0.675,
+     0.583,
+     0.633,
+     0.658,
+     0.633,
+     0.583,
+     0.608
+    ],
+    "koncowy": 0.6083333333333333,
+    "odzyskalo": "3 z 4",
+    "odzyskanie_mediana": 0.0,
+    "trafne_deklaracje": 0.0,
+    "trafne_n": "0 z 4",
+    "trafne_po_przyczynie": {
+     "kamera": "0 z 1",
+     "naped": "0 z 1",
+     "opoznienie": "0 z 1",
+     "tarcie": "0 z 1"
+    },
+    "epizody_ze_zbedna_naprawa": 0.75,
+    "proby_ze_zbedna_naprawa": 21.75,
+    "pytania": 10.25,
+    "sprawdzenia": 3.25,
+    "falszywe_sukcesy": 5,
+    "falszywe_zlapane": 2,
+    "falszywe_w_ocenie_koncowej": 0.11666666666666665,
+    "przesuniete_5mm": 0.5666666666666667,
+    "czas_biegu_s": 1718.6370978355408,
+    "koszt_z_gory": {
+     "proby": 2000,
+     "kroki_uczenia": 24000,
+     "lr": 0.003,
+     "kroki": 300,
+     "proby_kalibracji": 460
+    },
+    "llm": {
+     "model": "claude-haiku-5-5",
+     "effort": "low",
+     "skrot_zapytan": "dbe6a212262089ca",
+     "wywolan_na_epizod": 27.5,
+     "usd_na_epizod": 0.077126965,
+     "usd_razem": 0.30850786,
+     "sekund_na_epizod": 407.72597205638885,
+     "tokeny_we_na_epizod": 251961.75,
+     "tokeny_wy_na_epizod": 77915.5,
+     "ruch_rozroznial_hipotezy": 0.7560975609756098
+    }
    }
   },
   "testy": {
+   "H - H_BEZ_PYTAN": {
+    "srednia": 0.08159722222222232,
+    "p_jednostronne": 0.5,
+    "p_dwustronne": 1.0,
+    "n_par": 1,
+    "p_minimalne_osiagalne": 0.5,
+    "metoda": "dokladny",
+    "p": 0.5,
+    "dodatnie": 1,
+    "n": 1
+   },
+   "H - POMIESZANE": {
+    "srednia": 0.03854166666666681,
+    "p_jednostronne": 0.5,
+    "p_dwustronne": 1.0,
+    "n_par": 1,
+    "p_minimalne_osiagalne": 0.5,
+    "metoda": "dokladny",
+    "p": 0.5,
+    "dodatnie": 1,
+    "n": 1
+   },
    "H - BAYES": {
     "srednia": 0.029687500000000033,
     "p_jednostronne": 0.25,
