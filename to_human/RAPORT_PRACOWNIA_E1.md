@@ -56,7 +56,7 @@ Wniosek: przy 12 prawach na warstwę różnic rzędu 0,1–0,2 nie wolno czytać
 2. **Mój limit zaszkodził.** Pozwoliłem modelowi z eliminacją na 15 pytań do modelu językowego na prawo. W 63 ze 144 praw to nie wystarczyło i dalej strzelał na oślep; łącznie na oślep było 53% jego ruchów. Werdykt pierwszy dotyczy więc tej okrojonej wersji.
 3. **Goły model gubi się po zmianie prawa:** spada z 0,28 do 0,14, a wersja z eliminacją nie spada. To największa różnica między nimi (+0,22 na drugim prawie), ale nie była zapisana wcześniej jako kryterium. Część przyczyny: kod sam czyści starą historię.
 
-Koszt: 35,80 USD, 5 h 19 min. Szacowałem ok. 40 USD i 5 h. Przewidywania: 4 trafne, 5 nietrafnych.
+Koszt: 35,80 USD, 5 h 19 min. Szacowałem ok. 40 USD i 5 h. Z 9 zapisanych przewidywań zaszły 4.
 
 ## Czego to nie mówi
 

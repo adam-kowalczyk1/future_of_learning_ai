@@ -90,6 +90,12 @@ def skrot_zapytan():
 
 # ---------- model językowy ----------
 _cli = {}
+LICZNIK_USD = os.environ.get("PRAC_LICZNIK")  # plik: jeden wiersz = koszt jednego NOWEGO wywołania (z pamięci podręcznej nic nie kosztuje)
+BUDZET_USD = float(os.environ.get("PRAC_BUDZET", "inf"))
+
+
+def wydano():
+    return sum(map(float, Path(LICZNIK_USD).read_text().split())) if LICZNIK_USD and Path(LICZNIK_USD).exists() else 0.0
 
 
 def pytaj(system, user, schema, model=None, effort=None):
@@ -99,6 +105,8 @@ def pytaj(system, user, schema, model=None, effort=None):
     f = PAMIEC / f"{klucz}.json"
     if f.exists():
         return dict(json.loads(f.read_text()), z_pamieci=True)
+    if wydano() >= BUDZET_USD:
+        raise RuntimeError(f"BUDZET: wydano {wydano():.2f} USD z {BUDZET_USD:.2f}")
     PAMIEC.mkdir(parents=True, exist_ok=True)
     exe = shutil.which("claude") or str(Path.home() / ".local" / "bin" / "claude")
     if "wersja" not in _cli:
@@ -119,6 +127,9 @@ def pytaj(system, user, schema, model=None, effort=None):
                 tmp = f.with_suffix(f".tmp{os.getpid()}")
                 tmp.write_text(json.dumps(z, ensure_ascii=False))
                 tmp.replace(f)
+                if LICZNIK_USD:
+                    with open(LICZNIK_USD, "a") as l:
+                        l.write(f"{z['koszt_usd']:.8f}\n")
                 return dict(z, z_pamieci=False)
             blad = str(o.get("result") or o.get("subtype"))[:300]
         except (subprocess.TimeoutExpired, json.JSONDecodeError) as e:
@@ -452,7 +463,7 @@ class LlmElim(_Licznik):
 
 
 UCZNIOWIE = {"WYCZERPUJACY": lambda **k: ZnawcaK(tryb="wycz", rng=k["rng"]), "BAYES_MAP": lambda **k: ZnawcaK(tryb="map", rng=k["rng"]),
-             "BAYES_EIG": lambda **k: ZnawcaK(tryb="eig", tau=k["tau_b"], eps=k["eps"], rng=k["rng"]), "LLM_GOLY": lambda **k: LlmGoly(), "LLM_ELIM": lambda **k: LlmElim(rng=k["rng"], tau=k["tau_e"])}
+             "BAYES_EIG": lambda **k: ZnawcaK(tryb="eig", tau=k["tau_b"], eps=k["eps"], rng=k["rng"]), "LLM_GOLY": lambda **k: LlmGoly(), "LLM_ELIM": lambda **k: LlmElim(rng=k["rng"], tau=k["tau_e"], limit=k.get("limit", 15))}
 Z_MODELEM = ("LLM_GOLY", "LLM_ELIM")
 
 
@@ -583,14 +594,16 @@ if __name__ == "__main__":
     ap.add_argument("--tau_e", type=float, default=0.5)
     ap.add_argument("--eps", type=float, default=0.05)
     ap.add_argument("--ukryty", default=None)
+    ap.add_argument("--limit", type=int, default=None, help="ile wywołań modelu na prawo (LLM_ELIM); domyślnie 15")
+    ap.add_argument("--tylko", default=None, help="tylko te warstwy, np. G+,T4,T0 (numery par jak w pełnym układzie)")
     ap.add_argument("-P", type=int, default=8)
     a = ap.parse_args()
     przestrzen()
     if a.etap == "generator":
         (LOGI / "generator_b12.json").write_text(json.dumps(E.test_generatora(), ensure_ascii=False, indent=1))
     else:
-        ust = dict(tau_b=a.tau_b, tau_e=a.tau_e, eps=a.eps, **({"ukryty": a.ukryty} if a.ukryty else {}))
-        zad = [(a.tag, int(s), nr, skad, x, y, w.split(":")[0], w.split(":")[1], ust) for s in a.seeds.split(",") for nr, (skad, x, y) in enumerate(uklad_warstwy(int(s), a.n_plus) if a.warstwy else uklad(int(s), a.n, a.n_plus)) for w in a.warunki.split(",")]
+        ust = dict(tau_b=a.tau_b, tau_e=a.tau_e, eps=a.eps, **({"ukryty": a.ukryty} if a.ukryty else {}), **({"limit": a.limit} if a.limit else {}))
+        zad = [(a.tag, int(s), nr, skad, x, y, w.split(":")[0], w.split(":")[1], ust) for s in a.seeds.split(",") for nr, (skad, x, y) in enumerate(uklad_warstwy(int(s), a.n_plus) if a.warstwy else uklad(int(s), a.n, a.n_plus)) for w in a.warunki.split(",") if not a.tylko or skad in a.tylko.split(",")]
         usd = 0.0
         with Pool(a.P) as pool:
             for nazwa, u in pool.imap_unordered(zadanie, zad):
