@@ -1,4 +1,4 @@
-# Stan pomiarów — gałąź `pomiary-lokalne` (2026-12-10 00:42 UTC)
+# Stan pomiarów — gałąź `pomiary-lokalne` (2026-12-10 01:30 UTC)
 
 Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny test ze zmianą znaku po ziarnach (12 ziaren → minimum 1/4096), chyba że napisano inaczej. Szczegóły i pełne liczby: `findings.md` (sekcje 1z–1zg), raporty `to_human/RAPORT_E*.md`.
 
@@ -132,6 +132,13 @@ Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny tes
 - **Omylny sędzia nie szkodzi:** gdy sędzia uznaje też część „prawie udanych” prób, wynik nie jest gorszy (0,79 i 0,75).
 - **Bramka „przyjmij tylko, jeśli nie gorzej” działa jak bezpiecznik:** przy pomieszanych danych zatrzymała robota na poziomie startu (bez niej spadłby do 0,15 i 0,11). Przy zwykłych danych nie poprawiła wyniku ani razu. Raport: `to_human/RAPORT_E10.md`.
 
+## R4 — po zmianie tarcia podkładki: pięć modeli czy prosta korekta? (Iteracja 103)
+- **Werdykt według zapisanej reguły: POTWIERDZONE.** Po zmianie tarcia uczeń z pięcioma modelami trafia częściej niż zamrożony model z korektą i niż jeden model: średni sukces po zmianie 0,67 wobec 0,61 i 0,62 (kwadrat) oraz 0,73 wobec 0,59 i 0,60 (prostokąt).
+- **Ważne zastrzeżenie:** pięć modeli jest lepszych już przed zmianą (prostokąt 0,74 wobec 0,60). Gdy liczyć względem własnego poziomu sprzed zmiany, na prostokącie różnicy nie ma, a na kwadracie jest mała i niepewna. To przewaga lepszego modelu, a nie szybszego powrotu do formy.
+- **Przy tarciu ×2 na kwadracie nikt nie wrócił do formy w 300 pchnięć** (pięć modeli: 0,79 przed, 0,53 zaraz po, 0,54 po 300 pchnięciach).
+- **Sposób wyboru pchnięć ćwiczebnych nie ma znaczenia.** Wybór po rozbieżności modeli nie bije losowych ćwiczeń; wybór po przewidzianym szumie jest na kwadracie gorszy od obu o 2,5 punktu procentowego.
+- Prosta korekta o ostatni błąd prawie nic nie daje. Kontrola z pomieszanymi skutkami jest wyraźnie gorsza, czyli uczenie po zmianie korzysta z prawdziwych danych. Raport: `to_human/RAPORT_R4.md`.
+
 ## Commity od ostatniego raportu (`git log --oneline 49d4022..HEAD`, przed tym commitem)
 ```
 2828d2d research(protocol): Iteracja 96c — dokładka E5
@@ -166,7 +173,7 @@ ab7c555 Korekta po przeglądzie (E1, E2, E5)
 - **Dławienie przez macOS:** procesy z aplikacji są dławione, gdy okno jest schowane, więc biegi idą przez launchd z ProcessType Interactive.
 
 ## Co liczę teraz i co dalej
-- **Teraz (2026-12-10 00:42 UTC):** (1) **R4 — bieg główny** trwa (222 z 384 wyników, bez błędów; koniec ok. 01:40 UTC); potem analiza, wpisy i raport. (2) **E10 skończony — NIEROZSTRZYGNIĘTE** (sekcja wyżej). (3) **R4b:** gotowy wspólny plik przyczyn i świat z ukrytą przyczyną; uczniowie do napisania, bieg dopiero po werdykcie R4. (4) E9: został osobny pomiar czasu wyboru pchnięcia na wolnym procesorze.
+- **Teraz (2026-12-10 01:30 UTC):** (1) **R4 skończony — POTWIERDZONE według reguły, z zastrzeżeniem** (sekcja wyżej). (2) **E10 skończony — NIEROZSTRZYGNIĘTE.** (3) **R4b:** gotowe są wspólny plik przyczyn, świat z ukrytą przyczyną i biblioteka hipotez; do napisania uczniowie, potem strojenie i pilot z kosztem modelu językowego → pytanie do użytkownika. (4) E9: osobny pomiar czasu wyboru pchnięcia — procesor jest teraz wolny.
 - **R4 w symulacji** (polecenie użytkownika po recenzji architektury): zmiana tarcia podkładki przy pchaniu; prosta korekta o ostatni błąd wobec jednego modelu wobec pięciu modeli; pełna lista kroków (plan, kod, testy, pilot, prerejestracja, bieg, raport). SmolVLA, EEG, E11b, E11c — nie teraz.
 - **Po werdykcie R4: R4b** (polecenie użytkownika 2026-12-09) — ukryta przyczyna zmiany losowana z czterech (tarcie, błąd kalibracji kamery, niedojazd napędu, niewinne opóźnienie); uczniowie bez diagnozy (A, C), diagnoza klasyczna (BAYES, IDENT) i dialog z hipotezami modelu językowego (H i jego kontrole), pytania także po sukcesie. Pilot z kosztem modelu → pytanie do użytkownika przed biegiem głównym.
 - **Dalej:** zadanie, w którym planista jest potrzebny (obiekt znika z kadru), E8 (uczenie z poprawkami nauczyciela). Dla sprzętu: pomiar opóźnienia toru kamery OV9281 (z Terminala użytkownika).
