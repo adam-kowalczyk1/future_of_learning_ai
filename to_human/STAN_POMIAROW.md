@@ -1,4 +1,4 @@
-# Stan pomiarów — gałąź `pomiary-lokalne` (2026-12-09 21:47 UTC)
+# Stan pomiarów — gałąź `pomiary-lokalne` (2026-12-10 00:42 UTC)
 
 Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny test ze zmianą znaku po ziarnach (12 ziaren → minimum 1/4096), chyba że napisano inaczej. Szczegóły i pełne liczby: `findings.md` (sekcje 1z–1zg), raporty `to_human/RAPORT_E*.md`.
 
@@ -125,6 +125,13 @@ Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny tes
 - Wszyscy uczniowie biją regułę wpisaną ręcznie przy dokładności 5 mm (0,61 na kwadracie, 0,32 na prostokącie); przy 15 mm reguła ręczna jest prawie tak dobra (0,89 i 0,82 wobec 0,93–0,97).
 - **Analiza dodatkowa (niezarejestrowana): 5 modeli często myli się zgodnie.** Od 16% do 45% dużych błędów poprzedzała niska rozbieżność modeli (0,50 = brak ostrzegania). Raport: `to_human/RAPORT_E9.md`.
 
+## E10 — pętla „ćwicz, sprawdź, doucz, przyjmij tylko, jeśli nie gorzej” (Iteracja 102)
+- **Werdykt: NIEROZSTRZYGNIĘTE.** Pętla pomaga, ale głównie w pierwszej rundzie. Trafienia (5 mm i 5°) po rundach 0 / 1 / 2 / 3: kwadrat 0,50 → 0,74 → 0,78 → 0,79; prostokąt 0,57 → 0,70 → 0,74 → 0,75. Trzecia runda prawie nic nie daje. Do ucznia po 10 000 pchnięć (0,85 i 0,84) zostaje 6 i 8 punktów procentowych.
+- **Sama pętla nie jest lepsza od prostszej wersji.** Gdy te same ćwiczenia zbiera cały czas wersja początkowa (D), wynik jest prawie taki sam: 0,78 i 0,75. Od losowej zabawy (0,73 i 0,70) pętla jest lepsza o 5–6 punktów — liczy się ćwiczenie do celów, nie to, kto zbiera.
+- **Porażki są przydatne, ale mniej, niż zakładał próg:** uczenie tylko z prób udanych daje 0,77 i 0,72, czyli o 2–4 punkty mniej (próg był 10).
+- **Omylny sędzia nie szkodzi:** gdy sędzia uznaje też część „prawie udanych” prób, wynik nie jest gorszy (0,79 i 0,75).
+- **Bramka „przyjmij tylko, jeśli nie gorzej” działa jak bezpiecznik:** przy pomieszanych danych zatrzymała robota na poziomie startu (bez niej spadłby do 0,15 i 0,11). Przy zwykłych danych nie poprawiła wyniku ani razu. Raport: `to_human/RAPORT_E10.md`.
+
 ## Commity od ostatniego raportu (`git log --oneline 49d4022..HEAD`, przed tym commitem)
 ```
 2828d2d research(protocol): Iteracja 96c — dokładka E5
@@ -159,7 +166,7 @@ ab7c555 Korekta po przeglądzie (E1, E2, E5)
 - **Dławienie przez macOS:** procesy z aplikacji są dławione, gdy okno jest schowane, więc biegi idą przez launchd z ProcessType Interactive.
 
 ## Co liczę teraz i co dalej
-- **Teraz (2026-12-09 21:47 UTC):** (1) **R4 — strojenie** (ziarna 90, 91) kończy się; potem wybór ustawień, pilot, prerejestracja i bieg główny. (2) **E10 — bieg główny** rusza po końcu strojenia R4 (decyzja użytkownika; pilot i prerejestracja Iteracja 102 gotowe; ok. 3–5 h). (3) **E6b skończony — POTWIERDZONE** (sekcja wyżej). (4) E9: został osobny pomiar czasu wyboru pchnięcia na wolnym procesorze.
+- **Teraz (2026-12-10 00:42 UTC):** (1) **R4 — bieg główny** trwa (222 z 384 wyników, bez błędów; koniec ok. 01:40 UTC); potem analiza, wpisy i raport. (2) **E10 skończony — NIEROZSTRZYGNIĘTE** (sekcja wyżej). (3) **R4b:** gotowy wspólny plik przyczyn i świat z ukrytą przyczyną; uczniowie do napisania, bieg dopiero po werdykcie R4. (4) E9: został osobny pomiar czasu wyboru pchnięcia na wolnym procesorze.
 - **R4 w symulacji** (polecenie użytkownika po recenzji architektury): zmiana tarcia podkładki przy pchaniu; prosta korekta o ostatni błąd wobec jednego modelu wobec pięciu modeli; pełna lista kroków (plan, kod, testy, pilot, prerejestracja, bieg, raport). SmolVLA, EEG, E11b, E11c — nie teraz.
 - **Po werdykcie R4: R4b** (polecenie użytkownika 2026-12-09) — ukryta przyczyna zmiany losowana z czterech (tarcie, błąd kalibracji kamery, niedojazd napędu, niewinne opóźnienie); uczniowie bez diagnozy (A, C), diagnoza klasyczna (BAYES, IDENT) i dialog z hipotezami modelu językowego (H i jego kontrole), pytania także po sukcesie. Pilot z kosztem modelu → pytanie do użytkownika przed biegiem głównym.
 - **Dalej:** zadanie, w którym planista jest potrzebny (obiekt znika z kadru), E8 (uczenie z poprawkami nauczyciela). Dla sprzętu: pomiar opóźnienia toru kamery OV9281 (z Terminala użytkownika).

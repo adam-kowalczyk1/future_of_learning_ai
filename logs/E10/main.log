@@ -1,0 +1,218 @@
+start main 21:56:05 runda0=LP
+koniec HEUR KW 0 sukces 0.664
+koniec C KW 0 test po rundach [0.608, 0.704, 0.784, 0.796] czas 250
+koniec CLOS KW 0 test po rundach [0.608, 0.752, 0.768, 0.788] czas 250
+koniec B KW 0 test po rundach [0.608, 0.716, 0.776, 0.816] czas 251
+koniec A KW 0 test po rundach [0.608, 0.732, 0.732, 0.796] czas 253
+koniec D KW 0 test po rundach [0.608, 0.732, 0.776, 0.776] czas 261
+koniec HEUR KW 1 sukces 0.532
+koniec LOS KW 0 test po rundach [0.608, 0.684, 0.748, 0.76] czas 271
+koniec NEG KW 0 test po rundach [0.608, 0.608, 0.608, 0.608] czas 408
+koniec SUFIT D KW 0 sukces 0.848
+koniec A KW 1 test po rundach [0.452, 0.84, 0.84, 0.788] czas 325
+koniec B KW 1 test po rundach [0.452, 0.732, 0.72, 0.768] czas 327
+koniec C KW 1 test po rundach [0.452, 0.692, 0.752, 0.8] czas 332
+koniec HEUR KW 2 sukces 0.596
+koniec D KW 1 test po rundach [0.452, 0.84, 0.78, 0.78] czas 328
+koniec CLOS KW 1 test po rundach [0.452, 0.716, 0.724, 0.796] czas 332
+koniec SUFIT D KW 1 sukces 0.848
+koniec LOS KW 1 test po rundach [0.452, 0.676, 0.676, 0.676] czas 333
+koniec NEG KW 1 test po rundach [0.452, 0.452, 0.452, 0.452] czas 484
+koniec A KW 2 test po rundach [0.512, 0.728, 0.82, 0.764] czas 318
+koniec B KW 2 test po rundach [0.512, 0.624, 0.764, 0.74] czas 318
+koniec CLOS KW 2 test po rundach [0.512, 0.688, 0.768, 0.792] czas 321
+koniec HEUR KW 3 sukces 0.592
+koniec C KW 2 test po rundach [0.512, 0.68, 0.792, 0.792] czas 329
+koniec D KW 2 test po rundach [0.512, 0.728, 0.796, 0.816] czas 316
+koniec SUFIT D KW 2 sukces 0.824
+koniec LOS KW 2 test po rundach [0.512, 0.64, 0.744, 0.744] czas 311
+koniec A KW 3 test po rundach [0.588, 0.78, 0.812, 0.828] czas 296
+koniec C KW 3 test po rundach [0.588, 0.732, 0.732, 0.836] czas 303
+koniec B KW 3 test po rundach [0.588, 0.732, 0.796, 0.808] czas 305
+koniec HEUR KW 4 sukces 0.656
+koniec NEG KW 2 test po rundach [0.512, 0.512, 0.512, 0.512] czas 457
+koniec CLOS KW 3 test po rundach [0.588, 0.772, 0.772, 0.792] czas 304
+koniec D KW 3 test po rundach [0.588, 0.78, 0.772, 0.772] czas 306
+koniec SUFIT D KW 3 sukces 0.892
+koniec LOS KW 3 test po rundach [0.588, 0.716, 0.76, 0.76] czas 311
+koniec A KW 4 test po rundach [0.484, 0.744, 0.792, 0.792] czas 315
+koniec B KW 4 test po rundach [0.484, 0.688, 0.764, 0.744] czas 324
+koniec NEG KW 3 test po rundach [0.588, 0.588, 0.588, 0.588] czas 451
+koniec HEUR KW 5 sukces 0.632
+koniec C KW 4 test po rundach [0.484, 0.7, 0.788, 0.796] czas 303
+koniec CLOS KW 4 test po rundach [0.484, 0.716, 0.796, 0.796] czas 304
+koniec D KW 4 test po rundach [0.484, 0.744, 0.74, 0.764] czas 314
+koniec SUFIT D KW 4 sukces 0.852
+koniec LOS KW 4 test po rundach [0.484, 0.692, 0.692, 0.692] czas 295
+koniec A KW 5 test po rundach [0.58, 0.716, 0.744, 0.852] czas 278
+koniec NEG KW 4 test po rundach [0.484, 0.484, 0.484, 0.484] czas 429
+koniec HEUR KW 6 sukces 0.612
+koniec B KW 5 test po rundach [0.58, 0.712, 0.772, 0.772] czas 277
+koniec C KW 5 test po rundach [0.58, 0.704, 0.704, 0.808] czas 282
+koniec CLOS KW 5 test po rundach [0.58, 0.624, 0.788, 0.768] czas 290
+koniec D KW 5 test po rundach [0.58, 0.716, 0.764, 0.764] czas 293
+koniec SUFIT D KW 5 sukces 0.848
+koniec LOS KW 5 test po rundach [0.58, 0.68, 0.68, 0.68] czas 314
+koniec A KW 6 test po rundach [0.464, 0.772, 0.796, 0.796] czas 328
+koniec B KW 6 test po rundach [0.464, 0.744, 0.76, 0.76] czas 320
+koniec NEG KW 5 test po rundach [0.58, 0.58, 0.58, 0.58] czas 462
+koniec HEUR KW 7 sukces 0.568
+koniec C KW 6 test po rundach [0.464, 0.756, 0.768, 0.768] czas 328
+koniec CLOS KW 6 test po rundach [0.464, 0.76, 0.76, 0.788] czas 322
+koniec D KW 6 test po rundach [0.464, 0.772, 0.736, 0.848] czas 326
+koniec SUFIT D KW 6 sukces 0.852
+koniec LOS KW 6 test po rundach [0.464, 0.752, 0.756, 0.72] czas 328
+koniec A KW 7 test po rundach [0.432, 0.716, 0.808, 0.768] czas 325
+koniec NEG KW 6 test po rundach [0.464, 0.464, 0.464, 0.464] czas 463
+koniec B KW 7 test po rundach [0.432, 0.632, 0.664, 0.76] czas 327
+koniec C KW 7 test po rundach [0.432, 0.628, 0.628, 0.728] czas 329
+koniec HEUR KW 8 sukces 0.628
+koniec CLOS KW 7 test po rundach [0.432, 0.588, 0.716, 0.784] czas 324
+koniec D KW 7 test po rundach [0.432, 0.716, 0.796, 0.796] czas 334
+koniec SUFIT D KW 7 sukces 0.84
+koniec LOS KW 7 test po rundach [0.432, 0.692, 0.756, 0.788] czas 332
+koniec A KW 8 test po rundach [0.528, 0.728, 0.788, 0.788] czas 321
+koniec B KW 8 test po rundach [0.528, 0.672, 0.72, 0.8] czas 321
+koniec NEG KW 7 test po rundach [0.432, 0.432, 0.432, 0.432] czas 446
+koniec C KW 8 test po rundach [0.528, 0.748, 0.76, 0.784] czas 320
+koniec HEUR KW 9 sukces 0.58
+koniec CLOS KW 8 test po rundach [0.528, 0.68, 0.68, 0.764] czas 319
+koniec D KW 8 test po rundach [0.528, 0.728, 0.728, 0.792] czas 328
+koniec SUFIT D KW 8 sukces 0.84
+koniec LOS KW 8 test po rundach [0.528, 0.66, 0.7, 0.7] czas 336
+koniec B KW 9 test po rundach [0.42, 0.648, 0.648, 0.724] czas 323
+koniec A KW 9 test po rundach [0.42, 0.712, 0.712, 0.788] czas 325
+koniec HEUR KW 10 sukces 0.568
+koniec NEG KW 8 test po rundach [0.528, 0.528, 0.528, 0.528] czas 476
+koniec C KW 9 test po rundach [0.42, 0.648, 0.776, 0.776] czas 317
+koniec CLOS KW 9 test po rundach [0.42, 0.648, 0.732, 0.732] czas 324
+koniec D KW 9 test po rundach [0.42, 0.712, 0.716, 0.716] czas 329
+koniec SUFIT D KW 9 sukces 0.836
+koniec LOS KW 9 test po rundach [0.42, 0.676, 0.676, 0.692] czas 322
+koniec A KW 10 test po rundach [0.496, 0.732, 0.768, 0.76] czas 316
+koniec NEG KW 9 test po rundach [0.42, 0.42, 0.42, 0.42] czas 468
+koniec B KW 10 test po rundach [0.496, 0.648, 0.736, 0.768] czas 324
+koniec C KW 10 test po rundach [0.496, 0.696, 0.744, 0.744] czas 320
+koniec HEUR KW 11 sukces 0.616
+koniec CLOS KW 10 test po rundach [0.496, 0.684, 0.784, 0.784] czas 324
+koniec D KW 10 test po rundach [0.496, 0.732, 0.772, 0.776] czas 319
+koniec SUFIT D KW 10 sukces 0.864
+koniec LOS KW 10 test po rundach [0.496, 0.672, 0.776, 0.776] czas 324
+koniec B KW 11 test po rundach [0.42, 0.756, 0.776, 0.776] czas 305
+koniec NEG KW 10 test po rundach [0.496, 0.496, 0.496, 0.496] czas 453
+koniec A KW 11 test po rundach [0.42, 0.692, 0.772, 0.764] czas 317
+koniec HEUR PR 0 sukces 0.284
+koniec C KW 11 test po rundach [0.42, 0.728, 0.756, 0.796] czas 292
+koniec CLOS KW 11 test po rundach [0.42, 0.72, 0.756, 0.756] czas 290
+koniec D KW 11 test po rundach [0.42, 0.692, 0.692, 0.756] czas 293
+koniec SUFIT D KW 11 sukces 0.816
+koniec LOS KW 11 test po rundach [0.42, 0.712, 0.768, 0.768] czas 326
+koniec NEG KW 11 test po rundach [0.42, 0.404, 0.404, 0.404] czas 445
+koniec A PR 0 test po rundach [0.496, 0.708, 0.8, 0.764] czas 346
+koniec B PR 0 test po rundach [0.496, 0.68, 0.616, 0.728] czas 348
+koniec C PR 0 test po rundach [0.496, 0.692, 0.692, 0.692] czas 359
+koniec HEUR PR 1 sukces 0.316
+koniec CLOS PR 0 test po rundach [0.496, 0.68, 0.692, 0.676] czas 370
+koniec D PR 0 test po rundach [0.496, 0.708, 0.74, 0.74] czas 370
+koniec SUFIT D PR 0 sukces 0.86
+koniec NEG PR 0 test po rundach [0.496, 0.496, 0.496, 0.496] czas 375
+koniec LOS PR 0 test po rundach [0.496, 0.644, 0.688, 0.688] czas 376
+koniec A PR 1 test po rundach [0.56, 0.656, 0.76, 0.812] czas 387
+koniec B PR 1 test po rundach [0.56, 0.636, 0.636, 0.636] czas 387
+koniec HEUR PR 2 sukces 0.336
+koniec C PR 1 test po rundach [0.56, 0.612, 0.652, 0.752] czas 389
+koniec CLOS PR 1 test po rundach [0.56, 0.616, 0.72, 0.744] czas 383
+koniec D PR 1 test po rundach [0.56, 0.656, 0.736, 0.736] czas 389
+koniec SUFIT D PR 1 sukces 0.896
+koniec LOS PR 1 test po rundach [0.56, 0.68, 0.68, 0.68] czas 384
+koniec A PR 2 test po rundach [0.456, 0.72, 0.748, 0.748] czas 375
+koniec NEG PR 1 test po rundach [0.56, 0.56, 0.56, 0.56] czas 561
+koniec B PR 2 test po rundach [0.456, 0.456, 0.68, 0.708] czas 376
+koniec HEUR PR 3 sukces 0.388
+koniec C PR 2 test po rundach [0.456, 0.652, 0.812, 0.812] czas 373
+koniec CLOS PR 2 test po rundach [0.456, 0.624, 0.748, 0.768] czas 376
+koniec D PR 2 test po rundach [0.456, 0.72, 0.76, 0.76] czas 377
+koniec SUFIT D PR 2 sukces 0.816
+koniec LOS PR 2 test po rundach [0.456, 0.64, 0.704, 0.704] czas 377
+koniec NEG PR 2 test po rundach [0.456, 0.456, 0.456, 0.456] czas 532
+koniec A PR 3 test po rundach [0.668, 0.672, 0.76, 0.76] czas 359
+koniec B PR 3 test po rundach [0.668, 0.676, 0.736, 0.736] czas 365
+koniec HEUR PR 4 sukces 0.388
+koniec C PR 3 test po rundach [0.668, 0.736, 0.712, 0.776] czas 354
+koniec CLOS PR 3 test po rundach [0.668, 0.728, 0.768, 0.752] czas 365
+koniec D PR 3 test po rundach [0.668, 0.672, 0.724, 0.724] czas 364
+koniec SUFIT D PR 3 sukces 0.844
+koniec LOS PR 3 test po rundach [0.668, 0.688, 0.676, 0.696] czas 373
+koniec A PR 4 test po rundach [0.664, 0.68, 0.74, 0.744] czas 374
+koniec NEG PR 3 test po rundach [0.668, 0.668, 0.668, 0.668] czas 520
+koniec B PR 4 test po rundach [0.664, 0.724, 0.732, 0.752] czas 365
+koniec C PR 4 test po rundach [0.664, 0.704, 0.744, 0.824] czas 358
+koniec HEUR PR 5 sukces 0.392
+koniec CLOS PR 4 test po rundach [0.664, 0.668, 0.768, 0.768] czas 365
+koniec D PR 4 test po rundach [0.664, 0.68, 0.744, 0.744] czas 374
+koniec SUFIT D PR 4 sukces 0.828
+koniec LOS PR 4 test po rundach [0.664, 0.612, 0.648, 0.72] czas 384
+koniec A PR 5 test po rundach [0.62, 0.676, 0.748, 0.768] czas 360
+koniec B PR 5 test po rundach [0.62, 0.628, 0.628, 0.728] czas 363
+koniec NEG PR 4 test po rundach [0.664, 0.664, 0.664, 0.664] czas 535
+koniec C PR 5 test po rundach [0.62, 0.692, 0.728, 0.728] czas 366
+koniec HEUR PR 6 sukces 0.308
+koniec CLOS PR 5 test po rundach [0.62, 0.656, 0.656, 0.752] czas 367
+koniec D PR 5 test po rundach [0.62, 0.676, 0.676, 0.76] czas 369
+koniec SUFIT D PR 5 sukces 0.856
+koniec LOS PR 5 test po rundach [0.62, 0.692, 0.692, 0.692] czas 364
+koniec A PR 6 test po rundach [0.608, 0.78, 0.78, 0.78] czas 365
+koniec B PR 6 test po rundach [0.608, 0.704, 0.744, 0.744] czas 362
+koniec NEG PR 5 test po rundach [0.62, 0.62, 0.62, 0.62] czas 518
+koniec HEUR PR 7 sukces 0.348
+koniec C PR 6 test po rundach [0.608, 0.744, 0.744, 0.812] czas 366
+koniec CLOS PR 6 test po rundach [0.608, 0.768, 0.74, 0.78] czas 359
+koniec D PR 6 test po rundach [0.608, 0.78, 0.792, 0.792] czas 365
+koniec SUFIT D PR 6 sukces 0.844
+koniec LOS PR 6 test po rundach [0.608, 0.704, 0.688, 0.688] czas 374
+koniec NEG PR 6 test po rundach [0.608, 0.608, 0.608, 0.608] czas 530
+koniec A PR 7 test po rundach [0.5, 0.664, 0.724, 0.768] czas 378
+koniec B PR 7 test po rundach [0.5, 0.572, 0.632, 0.724] czas 376
+koniec HEUR PR 8 sukces 0.42
+koniec C PR 7 test po rundach [0.5, 0.532, 0.692, 0.696] czas 388
+koniec CLOS PR 7 test po rundach [0.5, 0.632, 0.712, 0.7] czas 383
+koniec D PR 7 test po rundach [0.5, 0.664, 0.768, 0.712] czas 389
+koniec SUFIT D PR 7 sukces 0.776
+koniec LOS PR 7 test po rundach [0.5, 0.616, 0.652, 0.652] czas 391
+koniec NEG PR 7 test po rundach [0.5, 0.5, 0.5, 0.5] czas 522
+koniec B PR 8 test po rundach [0.528, 0.704, 0.704, 0.704] czas 362
+koniec A PR 8 test po rundach [0.528, 0.7, 0.7, 0.7] czas 368
+koniec C PR 8 test po rundach [0.528, 0.7, 0.728, 0.768] czas 361
+koniec HEUR PR 9 sukces 0.264
+koniec CLOS PR 8 test po rundach [0.528, 0.656, 0.656, 0.712] czas 371
+koniec D PR 8 test po rundach [0.528, 0.7, 0.7, 0.764] czas 369
+koniec SUFIT D PR 8 sukces 0.844
+koniec LOS PR 8 test po rundach [0.528, 0.652, 0.712, 0.764] czas 379
+koniec A PR 9 test po rundach [0.568, 0.664, 0.728, 0.748] czas 371
+koniec B PR 9 test po rundach [0.568, 0.596, 0.728, 0.688] czas 370
+koniec NEG PR 8 test po rundach [0.528, 0.528, 0.528, 0.528] czas 535
+koniec HEUR PR 10 sukces 0.332
+koniec C PR 9 test po rundach [0.568, 0.664, 0.712, 0.72] czas 375
+koniec CLOS PR 9 test po rundach [0.568, 0.644, 0.664, 0.736] czas 364
+koniec D PR 9 test po rundach [0.568, 0.664, 0.76, 0.764] czas 365
+koniec SUFIT D PR 9 sukces 0.82
+koniec LOS PR 9 test po rundach [0.568, 0.648, 0.676, 0.676] czas 367
+koniec A PR 10 test po rundach [0.524, 0.696, 0.696, 0.732] czas 378
+koniec NEG PR 9 test po rundach [0.568, 0.568, 0.568, 0.568] czas 529
+koniec B PR 10 test po rundach [0.524, 0.536, 0.692, 0.7] czas 381
+koniec C PR 10 test po rundach [0.524, 0.672, 0.68, 0.712] czas 378
+koniec HEUR PR 11 sukces 0.38
+koniec CLOS PR 10 test po rundach [0.524, 0.648, 0.708, 0.708] czas 378
+koniec D PR 10 test po rundach [0.524, 0.696, 0.744, 0.764] czas 386
+koniec SUFIT D PR 10 sukces 0.836
+koniec LOS PR 10 test po rundach [0.524, 0.628, 0.628, 0.752] czas 392
+koniec A PR 11 test po rundach [0.608, 0.744, 0.716, 0.724] czas 372
+koniec NEG PR 10 test po rundach [0.524, 0.524, 0.524, 0.524] czas 533
+koniec B PR 11 test po rundach [0.608, 0.66, 0.66, 0.748] czas 369
+koniec C PR 11 test po rundach [0.608, 0.58, 0.58, 0.748] czas 362
+koniec CLOS PR 11 test po rundach [0.608, 0.648, 0.724, 0.764] czas 350
+koniec D PR 11 test po rundach [0.608, 0.744, 0.744, 0.74] czas 333
+koniec SUFIT D PR 11 sukces 0.832
+koniec LOS PR 11 test po rundach [0.608, 0.596, 0.596, 0.732] czas 286
+koniec NEG PR 11 test po rundach [0.608, 0.608, 0.608, 0.608] czas 378
+koniec main 00:40:04

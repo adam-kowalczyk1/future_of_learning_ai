@@ -1,0 +1,345 @@
+{
+ "KW": {
+  "runda0": 0.4987,
+  "sufit": 0.8467,
+  "heur": 0.6037,
+  "odch_miedzy_ziarnami": {
+   "A": [
+    0.0661,
+    0.0396,
+    0.038,
+    0.0272
+   ],
+   "B": [
+    0.0661,
+    0.0462,
+    0.0461,
+    0.0276
+   ],
+   "C": [
+    0.0661,
+    0.0377,
+    0.0456,
+    0.0287
+   ],
+   "CLOS": [
+    0.0661,
+    0.0556,
+    0.0342,
+    0.0196
+   ],
+   "D": [
+    0.0661,
+    0.0396,
+    0.0329,
+    0.0325
+   ],
+   "LOS": [
+    0.0661,
+    0.0289,
+    0.0392,
+    0.0407
+   ],
+   "NEG": [
+    0.0661,
+    0.0679,
+    0.0679,
+    0.0679
+   ]
+  },
+  "odch_sufit": 0.0192,
+  "luka_zamknieta_po_rundzie_3": {
+   "A": 0.838,
+   "B": 0.779,
+   "C": 0.824,
+   "CLOS": 0.804,
+   "D": 0.807,
+   "LOS": 0.664,
+   "NEG": -0.004
+  },
+  "testy": {
+   "A3 − B3 > 0": {
+    "srednia": 0.0207,
+    "p_jednostronne": 0.025634765625,
+    "ziaren_powyzej_zera": 8
+   },
+   "C3 − B3 > 0": {
+    "srednia": 0.0157,
+    "p_jednostronne": 0.060546875,
+    "ziaren_powyzej_zera": 8
+   },
+   "A3 − C3 > 0": {
+    "srednia": 0.005,
+    "p_jednostronne": 0.255859375,
+    "ziaren_powyzej_zera": 6
+   },
+   "D3 − LOS3 > 0": {
+    "srednia": 0.05,
+    "p_jednostronne": 0.001953125,
+    "ziaren_powyzej_zera": 10
+   },
+   "SUFIT − A3 > 0": {
+    "srednia": 0.0563,
+    "p_jednostronne": 0.00048828125,
+    "ziaren_powyzej_zera": 11
+   },
+   "A2 − A1 > 0": {
+    "srednia": 0.041,
+    "p_jednostronne": 0.001953125,
+    "ziaren_powyzej_zera": 9
+   },
+   "A3 − A2 > 0": {
+    "srednia": 0.0083,
+    "p_jednostronne": 0.294921875,
+    "ziaren_powyzej_zera": 4
+   },
+   "A3 z bramką − A3 bez bramki > 0": {
+    "srednia": -0.003,
+    "p_jednostronne": 1.0,
+    "ziaren_powyzej_zera": 0
+   },
+   "runda 0 − kandydat NEG rundy 1 > 0": {
+    "srednia": 0.1417,
+    "p_jednostronne": 0.000244140625,
+    "ziaren_powyzej_zera": 12
+   },
+   "D3 − D2 > 0": {
+    "srednia": 0.024,
+    "p_jednostronne": 0.015625,
+    "ziaren_powyzej_zera": 6
+   },
+   "LOS3 − LOS2 > 0": {
+    "srednia": 0.002,
+    "p_jednostronne": 0.375,
+    "ziaren_powyzej_zera": 3
+   }
+  },
+  "zatrzymane": {
+   "A": [],
+   "B": [],
+   "C": [],
+   "CLOS": [],
+   "D": [],
+   "LOS": [],
+   "NEG": []
+  },
+  "czas_h": {
+   "A": 1.03,
+   "B": 1.03,
+   "C": 1.03,
+   "CLOS": 1.03,
+   "D": 1.04,
+   "LOS": 1.06,
+   "NEG": 1.51
+  }
+ },
+ "PR": {
+  "runda0": 0.5667,
+  "sufit": 0.8377,
+  "heur": 0.3463,
+  "odch_miedzy_ziarnami": {
+   "A": [
+    0.0681,
+    0.0369,
+    0.0311,
+    0.0287
+   ],
+   "B": [
+    0.0681,
+    0.0792,
+    0.047,
+    0.0323
+   ],
+   "C": [
+    0.0681,
+    0.0628,
+    0.0564,
+    0.0459
+   ],
+   "CLOS": [
+    0.0681,
+    0.0439,
+    0.0399,
+    0.0324
+   ],
+   "D": [
+    0.0681,
+    0.0369,
+    0.0306,
+    0.0215
+   ],
+   "LOS": [
+    0.0681,
+    0.0346,
+    0.0334,
+    0.0327
+   ],
+   "NEG": [
+    0.0681,
+    0.0681,
+    0.0681,
+    0.0681
+   ]
+  },
+  "odch_sufit": 0.0287,
+  "luka_zamknieta_po_rundzie_3": {
+   "A": 0.691,
+   "B": 0.552,
+   "C": 0.689,
+   "CLOS": 0.633,
+   "D": 0.677,
+   "LOS": 0.506,
+   "NEG": 0.0
+  },
+  "testy": {
+   "A3 − B3 > 0": {
+    "srednia": 0.0377,
+    "p_jednostronne": 0.00390625,
+    "ziaren_powyzej_zera": 9
+   },
+   "C3 − B3 > 0": {
+    "srednia": 0.037,
+    "p_jednostronne": 0.0126953125,
+    "ziaren_powyzej_zera": 8
+   },
+   "A3 − C3 > 0": {
+    "srednia": 0.0007,
+    "p_jednostronne": 0.49169921875,
+    "ziaren_powyzej_zera": 6
+   },
+   "D3 − LOS3 > 0": {
+    "srednia": 0.0463,
+    "p_jednostronne": 0.00048828125,
+    "ziaren_powyzej_zera": 11
+   },
+   "SUFIT − A3 > 0": {
+    "srednia": 0.0837,
+    "p_jednostronne": 0.000244140625,
+    "ziaren_powyzej_zera": 12
+   },
+   "A2 − A1 > 0": {
+    "srednia": 0.045,
+    "p_jednostronne": 0.005859375,
+    "ziaren_powyzej_zera": 8
+   },
+   "A3 − A2 > 0": {
+    "srednia": 0.0123,
+    "p_jednostronne": 0.0546875,
+    "ziaren_powyzej_zera": 7
+   },
+   "A3 z bramką − A3 bez bramki > 0": {
+    "srednia": -0.0127,
+    "p_jednostronne": 1.0,
+    "ziaren_powyzej_zera": 0
+   },
+   "runda 0 − kandydat NEG rundy 1 > 0": {
+    "srednia": 0.3247,
+    "p_jednostronne": 0.000244140625,
+    "ziaren_powyzej_zera": 12
+   },
+   "D3 − D2 > 0": {
+    "srednia": 0.0093,
+    "p_jednostronne": 0.171875,
+    "ziaren_powyzej_zera": 4
+   },
+   "LOS3 − LOS2 > 0": {
+    "srednia": 0.0337,
+    "p_jednostronne": 0.03125,
+    "ziaren_powyzej_zera": 5
+   }
+  },
+  "zatrzymane": {
+   "A": [
+    {
+     "ziarno": 8,
+     "po_rundzie": {
+      "runda": 3,
+      "alarmy": [
+       "pokrycie"
+      ],
+      "wersja": 1
+     },
+     "alarmy": [
+      [],
+      [],
+      [],
+      [
+       "pokrycie"
+      ]
+     ]
+    }
+   ],
+   "B": [
+    {
+     "ziarno": 0,
+     "po_rundzie": {
+      "runda": 3,
+      "alarmy": [
+       "pokrycie"
+      ],
+      "wersja": 3
+     },
+     "alarmy": [
+      [],
+      [],
+      [],
+      [
+       "pokrycie"
+      ]
+     ]
+    }
+   ],
+   "C": [],
+   "CLOS": [],
+   "D": [],
+   "LOS": [],
+   "NEG": [
+    {
+     "ziarno": 0,
+     "po_rundzie": {
+      "runda": 2,
+      "alarmy": [
+       "pokrycie"
+      ],
+      "wersja": 0
+     },
+     "alarmy": [
+      [],
+      [],
+      [
+       "pokrycie"
+      ],
+      []
+     ]
+    },
+    {
+     "ziarno": 4,
+     "po_rundzie": {
+      "runda": 3,
+      "alarmy": [
+       "pokrycie"
+      ],
+      "wersja": 0
+     },
+     "alarmy": [
+      [],
+      [],
+      [],
+      [
+       "pokrycie"
+      ]
+     ]
+    }
+   ]
+  },
+  "czas_h": {
+   "A": 1.23,
+   "B": 1.23,
+   "C": 1.23,
+   "CLOS": 1.23,
+   "D": 1.24,
+   "LOS": 1.24,
+   "NEG": 1.69
+  }
+ }
+}
