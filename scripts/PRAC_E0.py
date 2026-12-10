@@ -120,13 +120,22 @@ UCZNIOWIE = {"WYCZERPUJACY": dict(tryb="wycz"), "BAYES_EIG": dict(tryb="eig"), "
              "BAYES_EIG_BEZ_WIEDZY_O_GENERATORZE": dict(tryb="eig", wie=False), "WYCZERPUJACY_BEZ_WIEDZY_O_GENERATORZE": dict(tryb="wycz", wie=False)}
 
 
+def nowa_runda(prawo, *klucz):
+    """Runda wyznaczona kluczem (ziarno, numer prawa, numer próby); gdy generator zawiedzie, kolejne podejścia z tym samym kluczem."""
+    for dod in range(50):
+        r = G.runda(prawo, np.random.default_rng(list(klucz) + [dod] * (dod > 0)))
+        if r is not None:
+            return r
+    raise RuntimeError(f"generator nie znalazł rundy: {prawo.opis}")
+
+
 def sesja(uczen, prawa, seed, budzet=BUDZET):
     """Kolejne prawa bez ostrzeżenia (następne po kryterium albo po wyczerpaniu budżetu). Rundy zależą tylko od ziarna, numeru prawa
     i liczby dotychczasowych prób „Gotowe”, więc różni uczniowie dostają te same plansze."""
     wyn, stare = [], None
     for nr, prawo in enumerate(prawa):
         n_got, seria, do_kryt, pytan, trafien, persew, ops0 = 0, 0, None, 0, 0, 0, uczen.ops
-        r = G.runda(prawo, np.random.default_rng([seed, nr, 0]))
+        r = nowa_runda(prawo, seed, nr, 0)
         for proba in range(1, budzet + 1):
             rodzaj, w = uczen.akcja(r)
             if rodzaj == "pytanie":
@@ -140,7 +149,7 @@ def sesja(uczen, prawa, seed, budzet=BUDZET):
                 do_kryt = proba
                 break
             if rodzaj == "gotowe":
-                r = G.runda(prawo, np.random.default_rng([seed, nr, n_got]))
+                r = nowa_runda(prawo, seed, nr, n_got)
         wyn.append(dict(prawo=prawo.opis, proby_do_kryterium=do_kryt, pole=0.0 if do_kryt is None else (budzet - do_kryt + 1) / budzet, pytan=pytan, trafien=trafien, prob_gotowe=n_got,
                         perseweracje=persew, ops=uczen.ops - ops0))
         stare = prawo
@@ -193,7 +202,7 @@ def test_generatora(seed=1000, n_praw=40, n_rund=20):
             p = G.poprawne(prawo, r["przyklady"], r["zapas"])
             ile.append(int(p.sum()))
             rozne.append(len(np.unique(r["zapas"][G.PERM][p], axis=0)))
-            s = Bayes(slepy=True, rng=rng)
+            s = Bayes(tryb="map", slepy=True, rng=rng)  # poprawka po pierwszym odczycie: wcześniej domyślny tryb eig (czasem wskazywał pytanie zamiast najlepszego wypełnienia)
             slepy.append(bool(p[s.akcja(r)[1]]))
             b = Bayes(tryb="map")
             b._wczytaj(r)

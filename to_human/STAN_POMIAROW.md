@@ -140,6 +140,13 @@ Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny tes
 - **Sposób wyboru pchnięć ćwiczebnych nie ma znaczenia.** Wybór po rozbieżności modeli nie bije losowych ćwiczeń; wybór po przewidzianym szumie jest na kwadracie gorszy od obu o 2,5 punktu procentowego.
 - Prosta korekta o ostatni błąd prawie nic nie daje. Kontrola z pomieszanymi skutkami jest wyraźnie gorsza, czyli uczenie po zmianie korzysta z prawdziwych danych. Raport: `to_human/RAPORT_R4.md`.
 
+## Pracownia, etap 0 — gra z ukrytym prawem, wersja tekstowa (Iteracja 105, 2026-12-10 08:24 UTC)
+- **Gra w tej postaci jest za łatwa.** Uczeń znający gramatykę praw osiąga kryterium średnio w 3,7 próby (minimum to 3), a zwykły przegląd praw po kolei w 3,8. Asekurant bez pytań jest identyczny z uczniem bayesowskim; pytania nic nie dają.
+- **Zapas zdradza prawo.** „Ślepy" uczeń, który widzi tylko zapas, trafia w 29% prób wobec 1,1% losowego. Test losowego ucznia przechodzi, test ślepego i test antyasekuracyjny nie.
+- Prawa spoza gramatyki uczniowie osiągają w ponad połowie sesji — przez ten sam przeciek.
+- Przestrzeń: 22 997 grywalnych praw do głębokości 2; głębokość 3 (76 mln zapisów) policzona, nie rozegrana.
+- **Czeka na decyzję:** poprawić grę (wersja 0b) przed etapem 1 z modelem językowym. Raport: `to_human/RAPORT_PRACOWNIA_E0.md`.
+
 ## Commity od ostatniego raportu (`git log --oneline 49d4022..HEAD`, przed tym commitem)
 ```
 2828d2d research(protocol): Iteracja 96c — dokładka E5
