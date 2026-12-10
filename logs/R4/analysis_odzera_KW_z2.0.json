@@ -1,0 +1,58 @@
+{
+ "cialo": "KW",
+ "zmiana": 2.0,
+ "ziarna": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11
+ ],
+ "regula": {
+  "sufit": 0.05,
+  "odzysk": 0.9
+ },
+ "E5": {
+  "uczen_R4": "C_PIEC",
+  "od_zera": 0.4483333333333334,
+  "R4_przed": 0.7850000000000001,
+  "R4_po0": 0.5316666666666667,
+  "R4_po300": 0.5433333333333333,
+  "od_zera_minus_po300": {
+   "srednia": -0.09499999999999999,
+   "p_jednostronne": 0.999755859375,
+   "p_dwustronne": 0.00146484375,
+   "n_par": 12,
+   "p_minimalne_osiagalne": 0.000244140625,
+   "metoda": "dokladny",
+   "dodatnie": 1
+  },
+  "od_zera_do_poziomu_starej": 0.5711252653927813,
+  "odczyt": "sufit podkładki"
+ },
+ "E1": {
+  "uczen_R4": "B_JEDEN",
+  "od_zera": 0.40666666666666673,
+  "R4_przed": 0.7516666666666666,
+  "R4_po0": 0.48000000000000004,
+  "R4_po300": 0.515,
+  "od_zera_minus_po300": {
+   "srednia": -0.10833333333333334,
+   "p_jednostronne": 0.97998046875,
+   "p_dwustronne": 0.0458984375,
+   "n_par": 12,
+   "p_minimalne_osiagalne": 0.000244140625,
+   "metoda": "dokladny",
+   "dodatnie": 3
+  },
+  "od_zera_do_poziomu_starej": 0.5410199556541021,
+  "odczyt": "sufit podkładki"
+ }
+}

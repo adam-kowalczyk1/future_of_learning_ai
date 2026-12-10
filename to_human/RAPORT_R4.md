@@ -47,7 +47,7 @@ To zastrzeżenie zapisałem jeszcze przed biegiem, po pilocie. Teraz widać je w
 
 1. **Pięć modeli jest lepszych już przed zmianą.** Na prostokącie 0,74 wobec 0,60 — to dokładnie tyle, ile wynosi ich przewaga po zmianie. Gdy liczyć każdego ucznia względem jego własnego poziomu sprzed zmiany, na prostokącie różnicy nie ma, a na kwadracie zostaje ok. 5 punktów, których nie uznaję za pewne.
 2. **Na prostokącie zmiana tarcia prawie nie szkodzi** (spadek o 1–4 punkty), więc ten klocek słabo sprawdza „powrót po zmianie".
-3. **Przy tarciu ×2 na kwadracie nikt nie wrócił do formy.** Pięć modeli: 0,79 przed, 0,53 zaraz po, 0,54 po 300 pchnięciach. Żadne z 12 ziaren nie odzyskało 90% własnego poziomu. Nie wiem, czy 300 pchnięć to za mało, czy na tej podkładce po prostu nie da się trafiać tak często.
+3. **Przy tarciu ×2 na kwadracie nikt nie wrócił do formy.** Pięć modeli: 0,79 przed, 0,53 zaraz po, 0,54 po 300 pchnięciach. Żadne z 12 ziaren nie odzyskało 90% własnego poziomu. Dokładka na końcu raportu pokazuje, że to sufit tej podkładki, a nie brak czasu.
 
 Uczciwy wniosek: **więcej modeli daje lepsze przewidywanie skutków pchnięcia, przed zmianą i po niej. Nie pokazaliśmy, że daje szybszą naukę po zmianie.** Miara, którą wybraliśmy, tych dwóch rzeczy nie rozdziela.
 
@@ -85,12 +85,31 @@ Bieg główny nie był nimi dotknięty: 384 biegi, 0 błędów.
 - To symulacja i jedna zmiana (tarcie). Nic nie mówi o innych przyczynach — tym zajmie się R4b.
 - „Jeden model" ma tu pięć razy mniej wag niż „pięć modeli". Nie wiem, czy liczy się liczba modeli, czy po prostu wielkość.
 - Ustawienia uczniów stroiłem na 2 ziarnach przy małych różnicach.
-- Budżet 300 pchnięć; przy tarciu ×2 na kwadracie to mogło być za mało.
+- Budżet 300 pchnięć; przy tarciu ×2 na kwadracie dokładka niżej pokazuje, że to nie budżet był przeszkodą.
+
+## Dokładka: uczeń od zera na nowej podkładce (2026-12-10 06:09 UTC)
+
+Pytanie było takie: przy tarciu ×2 na kwadracie nikt nie wrócił do formy (0,79 przed zmianą, 0,54 po 300 pchnięciach). Czy to sufit tej podkładki, czy za mało czasu na naukę?
+
+Sprawdziłem to uczniem, który nigdy nie widział starej podkładki: 2000 pchnięć od zera na nowej, te same ustawienia, te same 50 celów, 12 ziaren.
+
+| Uczeń | Sukces na podkładce ×2 |
+|---|---|
+| Od zera na nowej, pięć modeli | 0,45 |
+| Od zera na nowej, jeden model | 0,41 |
+| Pięć modeli z R4: zaraz po zmianie / po 300 pchnięciach | 0,53 / 0,54 |
+| Jeden model z R4: zaraz po zmianie / po 300 pchnięciach | 0,48 / 0,52 |
+
+**Odczyt według reguły zapisanej przed biegiem: sufit podkładki.** Uczeń od zera nie jest lepszy od uczniów R4 — jest gorszy o ok. 0,10 (pięć modeli: w 11 z 12 ziaren).
+
+Co z tego wynika:
+- Wynik 0,54 po zmianie to nie nieudany powrót do formy. Na tej podkładce ta metoda po prostu trafia rzadziej, a próg „0,9 poziomu sprzed zmiany" był tam poza zasięgiem.
+- Stare dane pomagają: model ze starej podkładki, nawet bez żadnej nauki po zmianie (0,53), jest lepszy niż 2000 pchnięć od zera na nowej (0,45).
+
+Czego to nie mówi: uczeń od zera ćwiczy losowymi pchnięciami, więc to punkt odniesienia, a nie górna granica — więcej pchnięć albo mądrzejszy wybór prób mogłyby dać więcej. Jeden klocek, jedna zmiana. Werdykt R4 się nie zmienia.
 
 ## Co dalej
 
-Jedna propozycja: dokładka „uczeń od zera na nowej podkładce" dla kwadratu przy tarciu ×2. Rozstrzygnie, czy 0,54 to sufit tej podkładki, czy brak czasu na naukę — bez tego nie wiadomo, czy ktokolwiek mógł tam wrócić do formy. Koszt: ok. 1 godziny. Powiedz „tak", jeśli chcesz.
+Trwa R4b (ukryta przyczyna zmiany): bieg główny na rdzeniu uczniów, potem wersja trudniejsza z pochylonym stołem.
 
-Niezależnie od tego ruszam z R4b (ukryta przyczyna zmiany), bo warunek „po werdykcie R4" jest spełniony. Zatrzymam się po pilocie z kosztem modelu językowego.
-
-Pełne liczby: `findings.md`, sekcja 1zp; pliki `logs/R4/analysis_main.json` i `logs/R4/dodatkowe_main.json`.
+Pełne liczby: `findings.md`, sekcja 1zp (z dopiskiem 103b); pliki `logs/R4/analysis_main.json`, `logs/R4/dodatkowe_main.json`, `logs/R4/analysis_odzera_KW_z2.0.json`.

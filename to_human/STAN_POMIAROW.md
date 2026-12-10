@@ -136,6 +136,7 @@ Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny tes
 - **Werdykt według zapisanej reguły: POTWIERDZONE.** Po zmianie tarcia uczeń z pięcioma modelami trafia częściej niż zamrożony model z korektą i niż jeden model: średni sukces po zmianie 0,67 wobec 0,61 i 0,62 (kwadrat) oraz 0,73 wobec 0,59 i 0,60 (prostokąt).
 - **Ważne zastrzeżenie:** pięć modeli jest lepszych już przed zmianą (prostokąt 0,74 wobec 0,60). Gdy liczyć względem własnego poziomu sprzed zmiany, na prostokącie różnicy nie ma, a na kwadracie jest mała i niepewna. To przewaga lepszego modelu, a nie szybszego powrotu do formy.
 - **Przy tarciu ×2 na kwadracie nikt nie wrócił do formy w 300 pchnięć** (pięć modeli: 0,79 przed, 0,53 zaraz po, 0,54 po 300 pchnięciach).
+- **Dokładka (2026-12-10 06:09 UTC): to sufit tej podkładki, nie brak czasu.** Uczeń uczony od zera na nowej podkładce (2000 pchnięć) trafia w 0,45 celów (pięć modeli) i 0,41 (jeden) — mniej niż uczniowie R4 po 300 pchnięciach (0,54 i 0,52). Na podkładce o tarciu ×2 ta metoda po prostu trafia rzadziej; stare dane pomagają tam bardziej niż nauka od zera.
 - **Sposób wyboru pchnięć ćwiczebnych nie ma znaczenia.** Wybór po rozbieżności modeli nie bije losowych ćwiczeń; wybór po przewidzianym szumie jest na kwadracie gorszy od obu o 2,5 punktu procentowego.
 - Prosta korekta o ostatni błąd prawie nic nie daje. Kontrola z pomieszanymi skutkami jest wyraźnie gorsza, czyli uczenie po zmianie korzysta z prawdziwych danych. Raport: `to_human/RAPORT_R4.md`.
 
