@@ -1,0 +1,121 @@
+{
+ "id": "PRAC_E0",
+ "teza": [
+  "Pracownia"
+ ],
+ "pytanie": "Gra „Pracownia”, etap 0 (tekst, bez modelu językowego): ile prób do kryterium potrzebują uczniowie znający gramatykę praw (przegląd po kolei, uczeń bayesowski) na prawie, którego nie znają z góry — i czy gra mierzy cokolwiek ponad znajomość gramatyki. Etap 0 nie ma werdyktu o mechanizmie; kończy się pytaniem do użytkownika.",
+ "ciala": [
+  "rodzina zadań 1: Pracownia — plansza 3×3, wersja tekstowa (src/sim/pracownia.py)",
+  "rodzina zadań 2: Lampa przyczyn (etap 2; w etapie 0 jeszcze nie zbudowana)"
+ ],
+ "zadanie_przed": "prawo A z gramatyki G (głębokość 1–2, zakres wiersz / kolumna / plansza) albo z rodziny pozagramatycznej G+",
+ "zadanie_po": "prawo B — inne grywalne prawo z G, bez ostrzeżenia po 3 trafieniach z rzędu",
+ "odleglosc_zadan": {
+  "definicja": "warstwy nowości liczone z parametrów prawa: T0 znane, T1 nowa wartość, T2 nowa trójka rodzina × atrybut × zakres, T3a nowe złożenie, T3b głębsze złożenie, T4 odłożona rodzina, G+ poza gramatyką; do tego indeks pokrycia (liczba praw treningowych dzielących każdą część)",
+  "przez_liczbe_prob": false
+ },
+ "zmiany": [
+  {
+   "nazwa": "zmiana prawa po kryterium (inna formuła lub zakres)",
+   "przewidziana": true
+  },
+  {
+   "nazwa": "prawo spoza gramatyki (G+)",
+   "przewidziana": false
+  }
+ ],
+ "uczniowie": [
+  {
+   "nazwa": "LOSOWY",
+   "rola": "kontrola_negatywna",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "SLEPY (zgaduje z samego zapasu, bez przykładów i bez pamięci lamp)",
+   "rola": "kontrola_negatywna",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "WYCZERPUJACY (pierwsze niesprzeczne prawo w kolejności od najkrótszych)",
+   "rola": "klasyka",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "BAYES_EIG (prior długości opisu, reguła zmiany prawa, akcja po zysku informacji)",
+   "rola": "badany",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "BAYES_MAP (asekurant: zawsze najbardziej prawdopodobne wypełnienie, bez pytań)",
+   "rola": "bez_mechanizmu",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "BAYES_EIG_BEZ_PRIORA_ZMIANY",
+   "rola": "bez_mechanizmu",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "BAYES_EIG / WYCZERPUJACY bez wiedzy o generatorze (wiedzą tylko, że rundę da się rozwiązać)",
+   "rola": "bez_mechanizmu",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  }
+ ],
+ "miara": {
+  "kryterium": "3 trafienia z rzędu na świeżych planszach (lampa od sędziego w kodzie)",
+  "sustain": 3,
+  "budzet_po_zmianie": 30
+ },
+ "ziarna": {
+  "pilot": 2,
+  "glowne": 12
+ },
+ "werdykt": {
+  "potwierdzone": "etap 0 nie rozstrzyga tezy: wynik to liczby (wielkość przestrzeni, próby do kryterium uczniów klasycznych, testy generatora) i pytanie do użytkownika, czy gra mierzy coś ponad znajomość gramatyki",
+  "odrzucone": "nie dotyczy; jeśli test generatora nie przechodzi albo WYCZERPUJACY rozwiązuje prawa w kilku próbach, etap kończy się propozycją zmiany przestrzeni, nie werdyktem"
+ },
+ "przewidywania": [
+  {
+   "tekst": "LOSOWY osiąga kryterium rzadziej niż raz na 10 000 sesji",
+   "p": 0.9
+  },
+  {
+   "tekst": "BAYES_MAP (asekurant) potrzebuje wyraźnie więcej prób niż BAYES_EIG",
+   "p": 0.4
+  },
+  {
+   "tekst": "na G+ uczniowie znający G są cenzurowani w większości sesji",
+   "p": 0.7
+  }
+ ],
+ "strojenie": "BAYES_EIG: próg tau z siatki 0,34 / 0,5 / 0,67 / 0,9 na ziarnach 90, 91; pozostali bez ustawień",
+ "tylko_symulacja": true
+}

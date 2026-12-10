@@ -2034,3 +2034,34 @@ Układ: ten sam uczeń L co w E9 (2000 pchnięć, te same ustawienia uczenia co 
 Reguła odczytu (zapisana przed biegiem; poza werdyktem R4, który się nie zmienia): dla pięciu sieci wobec C_PIEC i dla jednej wobec B_JEDEN — „sufit podkładki”, jeśli średni sukces od zera − sukces ucznia R4 po 300 pchnięciach ≤ 0,05; „da się nauczyć jak na starej”, jeśli sukces od zera ≥ 0,9 × poziom tego ucznia na starej podkładce (wtedy 300 pchnięć po zmianie to za mało albo stare dane przeszkadzają); inaczej „pośrednio”. Obok: różnica par z `sign_flip_p`.
 Ograniczenia: jeden klocek i jedna zmiana; uczeń od zera ma 2000 pchnięć, uczniowie R4 mieli 300 po zmianie — to punkt odniesienia, nie porównanie metod przy równym budżecie; modele od zera z pchnięć losowych (uczeń L), bez wyboru prób po rozbieżności.
 Czas: ok. 10 min na ziarno (bieg E9 trwał 564 s) + powtórzenie uczenia; 12 ziaren przy 4 procesach ok. 40–60 min; koszt 0 USD.
+
+## Iteracja 105 — Pracownia, etap 0 (tekst, bez modelu językowego): gramatyka praw, sędzia, generator, uczniowie klasyczni (2026-12-10 08:03 UTC)
+
+**Skąd:** polecenie użytkownika z 2026-12-10 (etapy 0–4; pełny opis w `to_human/PROMPT_PRACOWNIA.md` i `reports/Gra z ramieniem w symulacji.md` na gałęzi `origin/main-h49min`, czytane bez scalania). Tylko symulacja tekstowa, CPU, 0 USD. Plan: `plans/PRAC_E0.json` (PLAN OK). Kod: `src/sim/pracownia.py`, `scripts/PRAC_E0.py`, `scripts/PRAC_E0_analyze.py`, testy `tests/test_pracownia.py` (8 przechodzi).
+
+**Etap 0 nie ma werdyktu o mechanizmie.** Wynikiem są liczby i pytanie do użytkownika, czy gra mierzy coś ponad znajomość gramatyki. Poniżej reguły odczytu zapisane przed biegiem na ziarnach 0–11 i przed przeczytaniem `logs/PRAC/generator.json`.
+
+**Co zbudowane (odstępstwa od projektu zapisane wprost):**
+- Klocek = kolor (4) × kształt (3) × rozmiar (2) = 24 typy. **Ukryta masa jest w świecie, ale żadne prawo etapu 0 jej nie używa** (uczeń bayesowski z ukrytą masą wymaga wnioskowania łącznie po masach — odłożone do decyzji).
+- Prawo = zakres (wiersz / kolumna / „plansza” = wiersze i kolumny naraz) + formuła o trójce klocków z 1–2 literałów (atom albo NIE atom) złączonych I / LUB. 268 różnych literałów z 7 rodzin. **Głębokość 3 jest tylko policzona (76 135 584 zapisów), nie rozegrana.**
+- Trzeci wiersz zawsze pusty (3 pola): przy 1–2 pustych polach losowy uczeń przekracza próg. Zapas 9 klocków, 504 wypełnienia; generator dobiera dystraktory tak, żeby poprawnych wypełnień było 2–6.
+- Ruch-pytanie = trzy klocki zapasu na podkładce, lampa mówi, czy trójka spełnia formułę (bez zakresu); koszt 1 próby.
+- „Grywalne” prawo = generator trzy razy z rzędu znajduje rundę w 10 podejściach. Uczniowie znający G mają prior na grywalnych prawach (2/3 masy głębokość 1, 1/3 głębokość 2).
+- G⁺: LUSTRO_KOL (wiersz 3 powtarza wiersz 1 co do atrybutu) i SASIEDNIE (każdy wiersz to poprzedni przesunięty cyklicznie) — 9 praw. Wariant „pola 1 i 3 identyczne” odpadł jako niegrywalny (za dużo poprawnych wypełnień).
+- Uczniowie: LOSOWY, SLEPY (zgaduje z samego zapasu), WYCZERPUJACY, BAYES_EIG, BAYES_MAP (asekurant), BAYES_EIG_BEZ_PRIORA_ZMIANY (zaczyna od nowa dopiero po sprzeczności), oraz BAYES_EIG i WYCZERPUJACY bez wiedzy o generatorze (wiedzą tylko, że rundę da się rozwiązać, nie że poprawnych wypełnień jest 2–6).
+- Nie zrobione w etapie 0: „trudne negatywy”, T1(a) trzeci rozmiar, kanał nauczyciela, Lampa przyczyn (etapy 1–2).
+
+**Bieg:** ziarna 0–11; na ziarno 5 praw A w każdej z 6 komórek (głębokość 1–2 × zakres) + 3 prawa G⁺; po każdym prawo B (losowe grywalne) bez ostrzeżenia; budżet 30 prób na prawo; kryterium 3 trafienia z rzędu. Te same prawa i plansze dla wszystkich uczniów.
+
+**Strojenie (ziarna 90, 91 — tylko dobór ustawienia):** próg tau ucznia BAYES_EIG z siatki 0,1 / 0,2 / 0,34 / 0,5 / 0,67 / 0,9. Pole rosło monotonicznie w stronę braku pytań (0,865 przy 0,9 → 0,911 przy 0,1; BAYES_MAP 0,911, WYCZERPUJACY 0,909). Optimum leży więc na brzegu siatki, a brzegiem jest uczeń bez pytań (BAYES_MAP) — siatki nie da się domknąć. Do biegu: **tau = 0,1**. To już sygnał, że test antyasekuracyjny może nie przejść.
+
+**Reguły odczytu:**
+1. LOSOWY: test przechodzi, jeśli dla każdego prawa z próbki dokładnie policzona szansa kryterium w 30 próbach < 1/10 000.
+2. SLEPY: „blisko losowego”, jeśli średnia szansa trafienia na próbę ≤ 2 × szansa losowego w każdej komórce; inaczej zapas zdradza prawo.
+3. Test antyasekuracyjny (dwa odczyty): (a) na rundzie — odsetek rund, w których jedno wypełnienie spełnia więcej niż połowę praw zgodnych z rundą; przechodzi przy < 5% rund; (b) na uczniach — przechodzi, jeśli pole BAYES_EIG − BAYES_MAP ≥ 0,02 (p < 0,01, test znakowy po ziarnach) na prawach z G; nie przechodzi, jeśli różnica ≤ 0,01.
+4. „Gra łatwa dla znających gramatykę”: jeśli BAYES_EIG potrzebuje średnio ≤ 5 prób na prawach z G, a WYCZERPUJACY najwyżej o 1 próbę więcej — wtedy proponuję poszerzenie albo zmianę gry przed etapem 1.
+5. G⁺: „poza zasięgiem gramatyki”, jeśli BAYES_EIG i WYCZERPUJACY są cenzurowani w ≥ 50% sesji.
+6. Prior zmiany: perseweracje i próby na prawie B, BAYES_EIG wobec BAYES_EIG_BEZ_PRIORA_ZMIANY (opisowo + test znakowy).
+7. Test nowości rodzin: kompresja wspólna / osobna ≤ 0,5 = zbyt podobne; do tego odsetek atomów rodziny wyrażalnych formułą głębokości ≤ 2 z pozostałych rodzin.
+
+**Przewidywania (p z góry):** P1 LOSOWY < 1/10 000 — 0,9. P2 SLEPY ≤ 2 × losowy we wszystkich komórkach — 0,35. P3 test antyasekuracyjny (b) przechodzi — 0,1. P4 odczyt „gra łatwa” — 0,9. P5 G⁺ poza zasięgiem obu uczniów — 0,5. P6 BAYES_EIG bez priora zmiany potrzebuje więcej prób na B — 0,6. P7 co najmniej jedna rodzina w całości wyrażalna z pozostałych (głębokość ≤ 2) — 0,7.
