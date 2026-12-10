@@ -2157,3 +2157,4 @@ Czas: ok. 10 min na ziarno (bieg E9 trwał 564 s) + powtórzenie uczenia; 12 zia
 **Przewidywania:** POTWIERDZONE 0,45; G⁺ odkryte ≥ 1 z 12 — 0,15; ruchy na oślep poniżej 35% — 0,6; bezpiecznik 13 USD zadziała — 0,3.
 **Co widziałem:** wyniki wersji z limitem na tych samych prawach (Iteracja 106); wersji bez limitu jeszcze nie.
 
+**Dopisek 106b-1 (2026-12-10 22:06 UTC) — błąd w kodzie, bieg przerwany po 21 z 36 sesji i wznowiony.** Model zaproponował wyrażenie Pythona, które wysypuje się dopiero na części plansz (niezdefiniowana nazwa za `or`), i to zatrzymywało cały bieg. Poprawka: taka hipoteza odpada jak każda sprzeczna z historią (test w `tests/test_pracownia_e1.py`). Gotowe sesje bez zmian, ich wyników nie czytałem; reguły bez zmian.

@@ -138,3 +138,12 @@ def test_uklad_warstwowy_kazda_warstwa_rozni_sie_od_treningu_jedna_rzecza(M):
         assert ip[d["T3b"]] > 0 and P.g[d["T3b"]] == 3                               # znane części, głębiej niż trening
         assert rot in rodz(d["T4"]) and P.g[d["T4"]] <= 2                            # odłożona rodzina, głębokość jak w treningu
     assert M.uklad_warstwy(5) == M.uklad_warstwy(5)
+
+
+def test_hipoteza_psujaca_sie_w_trakcie_odpada(M):
+    h = M.HipPython("p[0][0][0] == p[1][0][0] or r > 1")  # na planszy z samych zer pierwszy człon jest prawdziwy, więc błąd wychodzi dopiero później
+    u = M.LlmElim(rng=np.random.default_rng(0))
+    B = np.array([[0, 1, 2], [20, 21, 22], [5, 6, 7]])
+    assert not u._zgodna(h, ("gotowe", B, False)) and not u._zgodna(h, ("gotowe", B, True)) and h.zepsuta
+    with pytest.raises(NameError):
+        M.HipPython("r > 1")

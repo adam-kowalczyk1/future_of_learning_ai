@@ -328,7 +328,7 @@ _KROTKI = [tuple(ATR[a][v] for a, v in zip(ATR, t)) for t in TYPY]
 
 class HipPython:
     """Hipoteza spoza gramatyki: wyrażenie Pythona o całej planszy p. Tylko dozwolone węzły składni, bez atrybutów i bez wbudowanych funkcji poza listą."""
-    z, czesci = -1, None
+    z, czesci, zepsuta = -1, None, False
 
     def __init__(s, wyr):
         wyr = wyr.strip()
@@ -340,10 +340,20 @@ class HipPython:
                     or (isinstance(w, ast.Call) and not (isinstance(w.func, ast.Name) and w.func.id in _FUNKCJE)):
                 raise ValueError("niedozwolona składnia")
         s.kod, s.opis = compile(drzewo, "<hipoteza>", "eval"), "python: " + wyr
-        s.plansze(np.zeros((1, 3, 3), int))
+        s._jedna(np.zeros((3, 3), int).tolist())
+
+    def _jedna(s, b):
+        return bool(eval(s.kod, dict(_FUNKCJE, __builtins__={}, p=[[_KROTKI[x] for x in r] for r in b])))  # jeden słownik: wyrażenia generatorowe widzą tylko globalne
 
     def plansze(s, Bd):
-        return np.array([bool(eval(s.kod, dict(_FUNKCJE, __builtins__={}, p=[[_KROTKI[x] for x in r] for r in b]))) for b in np.asarray(Bd).tolist()])  # jeden słownik: wyrażenia generatorowe widzą tylko globalne
+        out = []
+        for b in np.asarray(Bd).tolist():
+            try:
+                out.append(s._jedna(b))
+            except Exception:  # wyrażenie, które wysypuje się dopiero na tej planszy (np. niezdefiniowana nazwa za „and”): hipoteza odpada przy najbliższym sprawdzeniu
+                s.zepsuta = True
+                out.append(False)
+        return np.array(out)
 
     def wypelnij(s, e, rng):
         los = np.array([rng.permutation(N)[:6].reshape(2, 3) for _ in range(3000)])
@@ -395,7 +405,7 @@ class LlmElim(_Licznik):
             return not gram or ((h.z == 1 or bool(h.tab[ind(*ev[1])])) and B.wypelnienie(h.tab, h.z, ev[1], s.rng) is not None)
         if ev[0] == "pytanie":
             return not gram or bool(h.tab[ind(*ev[1])]) == ev[2]
-        return bool(h.plansze(ev[1][None])[0]) == ev[2]
+        return bool(h.plansze(ev[1][None])[0]) == ev[2] and not getattr(h, "zepsuta", False)
 
     def _dodaj(s, ev):
         s.ev.append(ev)
