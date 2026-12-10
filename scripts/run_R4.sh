@@ -13,6 +13,7 @@ mkdir -p $L
 etap=$1
 echo "start $etap $(date -u +%H:%M:%S)"
 job() {  # plik_wyniku, potem argumenty R4.py; pomija bieg, którego wynik już jest
+  [ -f "$L/$1" ] && return; if [ -n "${NA_PRADZIE:-}" ]; then until pmset -g batt | grep -q "AC Power"; do sleep 30; done; fi
   [ -f "$L/$1" ] || $PY scripts/R4.py "${@:2}" 2>&1 | grep -E "^koniec|[Ee]rror|Traceback"
 }
 export -f job
@@ -33,6 +34,8 @@ case $etap in
       for f in ${FS:-brak 0.25 0.5 0.75 1.0}; do biegi "stroj-f${f}" stroj "$S" "B_JEDEN C_PIEC" "--f $f"; done; } | run ;;
   pilot) S=${SEEDS:-"100 101"}; przygotuj pilot "$S" "1 5"; biegi pilot pilot "$S" "$UCZ" "" | run ;;
   main)  S=${SEEDS:-"0 1 2 3 4 5 6 7 8 9 10 11"}; przygotuj main "$S" "1 5"; biegi main main "$S" "$UCZ" "" | run ;;
+  odtw)  # odtworzenie wag po zmianie (pierwszy bieg ich nie zapisał); NA_PRADZIE=1: każdy bieg czeka na zasilacz
+    S=${SEEDS:-"0 1 2 3 4 5 6 7 8 9 10 11"}; biegi odtw main "$S" "B_JEDEN C_PIEC C_LOS C_SZUM POMIESZANE" "" | run; $PY scripts/R4_odtworz.py ;;
   dod)   S=${SEEDS:-"0"}; przygotuj main "$S" "3 10"; for e in 3 10; do biegi "dod-E$e" main "$S" C_PIEC "--E $e"; done | run ;;
 esac
 echo "koniec $etap $(date -u +%H:%M:%S)"

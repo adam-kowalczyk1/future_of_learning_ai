@@ -254,6 +254,8 @@ def bieg(uczen, body, seed, zmiana, zrodlo="main", f=None, K=1.0, forma="stala",
             if (t + 1) % CO_UCZ == 0 and len(M.X) > M.od:
                 M.ucz_mix(kroki_ad, f)
                 n_ucz += kroki_ad
+        if uczy and okres == 1:  # wagi po zmianie podkładki (po n_po pchnięciach, przed powrotem na starą); pierwszy bieg R4 ich nie zapisywał
+            _zapisz(OUT / f"{tag}_{body}_z{zmiana}_{uczen}_s{seed}_po.pt", lambda p: torch.save(M.Z.state_dict(), p))
     out = dict(uczen=uczen, cialo=body, seed=seed, zmiana=zmiana, zrodlo=zrodlo, f=f, K=K, forma=forma, E=0 if M is None else M.Z.E, cele=skrot, n_celow=n_celow,
                oceny=list(oceny), n_po=n_po, n_powrot=n_powrot, kolumny_pchniec=["okres", "t", "U", "V", "blad2", "blad_mm", "blad_deg", "w_lacie", "poza"], **log,
                koszt_z_gory=koszt, kroki_uczenia_po_zmianie=n_ucz, pchniecia_cwiczebne=len(log["pchniecia"]), czas_symulacji_s=w.czas_sym, czas_symulacji_ocen_s=we.czas_sym, czas_s=time.time() - t0)

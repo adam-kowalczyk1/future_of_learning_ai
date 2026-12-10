@@ -94,6 +94,11 @@ def test_podkladka_zmienia_tarcie():
 @pytest.mark.parametrize("uczen", R4.UCZNIOWIE)
 def test_bieg_kazdego_ucznia(kat, uczen):
     o = R4.bieg(uczen, "KW", 3, 0.5, "main", f=0.5, K=0.5, forma="prop", tag="t", n_po=10, oceny=(0, 5, 10), n_powrot=5, n_celow=2)
+    po = R4.OUT / f"t_KW_z0.5_{uczen}_s3_po.pt"  # wagi po zmianie zapisane tylko u uczniów, którzy się douczają, i różne od wag sprzed zmiany
+    assert po.exists() == (uczen in R4.UCZY_SIE)
+    if po.exists():
+        przed = torch.load(R4.OUT / f"baza_main_KW_lata1_L_s3_E{1 if uczen == 'B_JEDEN' else 5}.pt")
+        assert any(not torch.equal(v, przed[k]) for k, v in torch.load(po).items())
     z = json.loads((R4.OUT / f"t_KW_z0.5_{uczen}_s3.json").read_text())
     assert set(z["po"]) == {"0", "5", "10"} and set(z["powrot"]) == {"0", "5"} and 0 <= z["przed"]["sukces"] <= 1
     assert z["cele"] == R4.cele("KW", 3, 2)[1]
