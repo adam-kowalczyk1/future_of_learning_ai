@@ -924,7 +924,7 @@
      },
      "najwiekszy_udzial_rejonu": 0.08728038425152829,
      "czas_wyboru_ms_nieporownywalny": 1.1110398448387666,
-     "czas_wyboru_ms_osobno": null,
+     "czas_wyboru_ms_osobno": 0.3917754286279281,
      "czas_s": 558.0377534826597,
      "koszt_z_gory": {
       "proby": 2000,
@@ -950,7 +950,7 @@
      },
      "najwiekszy_udzial_rejonu": 0.08813742289665912,
      "czas_wyboru_ms_nieporownywalny": 4.524955880614773,
-     "czas_wyboru_ms_osobno": null,
+     "czas_wyboru_ms_osobno": 1.5032274978390585,
      "czas_s": 629.5502080917358,
      "koszt_z_gory": {
       "proby": 2000,
@@ -976,7 +976,7 @@
      },
      "najwiekszy_udzial_rejonu": 0.08292759610751435,
      "czas_wyboru_ms_nieporownywalny": 4.2668275293059805,
-     "czas_wyboru_ms_osobno": null,
+     "czas_wyboru_ms_osobno": 1.4705023815622553,
      "czas_s": 567.4309659202894,
      "koszt_z_gory": {
       "proby": 2000,
@@ -1002,7 +1002,7 @@
      },
      "najwiekszy_udzial_rejonu": 0.08716586089591342,
      "czas_wyboru_ms_nieporownywalny": 5.2602637501986464,
-     "czas_wyboru_ms_osobno": null,
+     "czas_wyboru_ms_osobno": 1.7688249156344682,
      "czas_s": 563.921766102314,
      "koszt_z_gory": {
       "proby": 2000,
@@ -2966,7 +2966,7 @@
      },
      "najwiekszy_udzial_rejonu": 0.08799211873265433,
      "czas_wyboru_ms_nieporownywalny": 1.6624631427403074,
-     "czas_wyboru_ms_osobno": null,
+     "czas_wyboru_ms_osobno": 0.3947794223980357,
      "czas_s": 918.7569654583931,
      "koszt_z_gory": {
       "proby": 2000,
@@ -2992,7 +2992,7 @@
      },
      "najwiekszy_udzial_rejonu": 0.09060690195470782,
      "czas_wyboru_ms_nieporownywalny": 6.420264645127948,
-     "czas_wyboru_ms_osobno": null,
+     "czas_wyboru_ms_osobno": 1.5538211106710758,
      "czas_s": 969.3618957599004,
      "koszt_z_gory": {
       "proby": 2000,
@@ -3018,7 +3018,7 @@
      },
      "najwiekszy_udzial_rejonu": 0.0782500909727716,
      "czas_wyboru_ms_nieporownywalny": 6.105318650237071,
-     "czas_wyboru_ms_osobno": null,
+     "czas_wyboru_ms_osobno": 1.498380362172611,
      "czas_s": 943.6259811719259,
      "koszt_z_gory": {
       "proby": 2000,
@@ -3044,7 +3044,7 @@
      },
      "najwiekszy_udzial_rejonu": 0.09764576587950775,
      "czas_wyboru_ms_nieporownywalny": 7.668489981112846,
-     "czas_wyboru_ms_osobno": null,
+     "czas_wyboru_ms_osobno": 1.7739824900248398,
      "czas_s": 923.9006018638611,
      "koszt_z_gory": {
       "proby": 2000,

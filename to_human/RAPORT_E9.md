@@ -78,7 +78,7 @@ Zastrzeżenie: to pchnięcia, które uczeń sam wybrał, a progi „niska” i �
 - To symulacja: jeden stół, dwa klocki, pchanie zamkniętym chwytakiem, położenie klocka znane z małym szumem (1,5 mm, 1°), bez kamery.
 - Egzamin co 100 pchnięć, więc „pchnięć do 60%” ma dokładność 100.
 - Zespół ma zawsze 5 modeli; 3 i 10 nie mierzyłem.
-- Czas obliczeń na wybór pchnięcia z tego biegu jest nieporównywalny (dzielony procesor: L ok. 1–2 ms, pozostali 4–8 ms). Osobny pomiar na wolnym procesorze dopiszę.
+- Czas obliczeń na wybór pchnięcia z tego biegu jest nieporównywalny (dzielony procesor: L ok. 1–2 ms, pozostali 4–8 ms). Osobny pomiar na wolnym procesorze (2026-12-10 01:36 UTC, jeden proces naraz): losowy wybór z jedną siecią ok. 0,4 ms, wybór z pięcioma sieciami 1,5–1,8 ms na pchnięcie — na obu klockach. To ok. 4 razy więcej obliczeń, ale nadal bez znaczenia wobec czasu samego pchnięcia.
 - Bieg był wstrzymany na 47 minut i wznowiony; gotowe wyniki się nie zmieniły. W przerwie, na prośbę, podałem częściowy obraz kwadratu — analiza końcowa szła według zapisanych kryteriów.
 
 ## Co dalej
