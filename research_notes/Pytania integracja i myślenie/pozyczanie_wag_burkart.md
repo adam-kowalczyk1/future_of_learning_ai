@@ -25,3 +25,10 @@
 ## Co to może dać projektowi
 - **Ścieżka modeli językowych od zera** (`reports/Oszczędny trening modeli od zera.md`): bezpośredni kandydat do porównania przy równym czasie — ale tylko z tekstem testowym spoza danych dawców i z kontrolami jak wyżej.
 - **Robot, szybka droga (E6/E6b):** analogia — mała sieć 30–100 Hz startuje z wag „pożyczonych” z gotowych modeli widzenia (np. DINOv3-S, Depth Anything V2 Small) i po złożeniu nie jest wolniejsza. Nasza miara: prawdziwe próby do kryterium wobec sieci od zera, wobec destylacji z tych samych modeli i wobec atrapy banku. Na razie BEZ eksperymentu — czekamy na pracę i kod.
+
+## Pytanie użytkownika (2026-12-10): czy pożyczyć wagi z modelu skanów mózgu (UBM, Meta) do sieci robota? [WNIOSEK]
+- **Brak wspólnego wejścia.** Obrót liczy się z tych samych danych puszczonych przez obu dawców (u Burkarta: ten sam tekst). UBM czyta sygnały mózgu, sieć robota — kąty stawów i obraz. Para danych musiałaby być „ten sam ruch widziany przez mózg i przez robota” (EEG/ECoG człowieka przy sięganiu + przeniesiona kinematyka) — rzadka i zaszumiona (UBM: jedyny pokaz ciągłego dekodowania ruchu to ECoG, siła chwytu r = 0,65).
+- **To, co UBM dzieli ze światem robota, pochodzi z modeli maszynowych.** UBM uczono przewidywać cechy bodźców z DINOv2-L, Llama-3.2-3B i w2v-BERT. Część jego przestrzeni jest więc „echem” DINOv2. Taniej i dokładniej pożyczyć wprost z DINOv2 / DINOv3.
+- **To, co w UBM jest naprawdę mózgowe** (struktura sygnałów EEG/MEG/fMRI), nie mówi nic o tarciu, masie ani własnym ciele robota.
+- **Gdzie mózg ma sens:** (1) struktura połączeń inspirowana biologią (np. sieci o małej liczbie neuronów wzorowane na C. elegans, sieci ograniczone konektomem muszki — [PAM, niesprawdzone tu]); (2) UBM jako czytnik sygnałów człowieka-nauczyciela (EEG jako sędzia, E8) — odłożone.
+- **Jeśli kiedyś test:** bank z UBM wobec banku z DINOv3 wobec atrapy (macierze losowe o tym samym widmie) wobec startu od zera, miara: prawdziwe próby do kryterium. Przewidywanie: UBM ≈ atrapa. Nie teraz (brak kodu Burkarta, większe UBM niewydane).
