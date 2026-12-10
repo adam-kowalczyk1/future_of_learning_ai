@@ -26,7 +26,7 @@ PRZYCISKI = {"gotowe": np.array([0.1, -0.228]), "pytanie": np.array([-0.1, -0.22
 ZAPAS = np.array([(sx * x, y) for sx in (-1, 1) for y, xs in ((-0.084, 4), (-0.12, 4), (-0.156, 3), (-0.192, 1)) for x in (0.106, 0.14, 0.174, 0.205)[:xs]])
 Z_GORA, TOL = 0.075, 0.012  # wysokość przenoszenia; klocek „leży w gnieździe”, gdy jego środek jest bliżej niż TOL [m]
 WNEKA, TIP_Y = 0.0079, -0.1014  # wewnętrzna ściana stałej szczęki i środek jej końcówki w układzie szczęki [m]
-SZEROKO, ZAMKNIJ = 0.55, -0.15  # kąt ruchomej szczęki: otwarta, zaciśnięta [rad]
+LUZ, SZEROKO, ZAMKNIJ = 0.005, 0.2, -0.17  # odstęp stałej szczęki od klocka przy zejściu [m]; kąt ruchomej szczęki: otwarta, zaciśnięta [rad]
 RUCHY = ("pick", "place", "probe", "weigh", "press")
 
 
@@ -39,7 +39,7 @@ def wymiary(typ):
 
 def _xml(idealny):
     txt = XML.read_text().replace('meshdir="assets/"', f'meshdir="{XML.parent / "assets"}/"')
-    g = ['<geom name="stol" type="plane" size="0.45 0.45 0.05" rgba="0.88 0.86 0.82 1" contype="1" conaffinity="0" friction="0.6 0.005 0.0001"/>',
+    g = ['<geom name="stol" type="plane" size="0 0 0.05" rgba="0.88 0.86 0.82 1" contype="1" conaffinity="0" friction="0.6 0.005 0.0001"/>',
          '<light pos="0 -0.2 0.9" dir="0 0 -1" diffuse="0.7 0.7 0.7"/>']
     pole = lambda nazwa, x, y, kolor, r=0.015: g.append(f'<geom name="{nazwa}" type="box" pos="{x} {y} 0.0003" size="{r} {r} 0.0003" rgba="{kolor}" contype="0" conaffinity="0"/>')
     for w in range(3):
@@ -65,6 +65,7 @@ def _xml(idealny):
 class Stol:
     def __init__(s, tryb="idealny", seed=0):
         assert tryb in ("idealny", "realny")
+        s.luz = LUZ if tryb == "realny" else 0.0005
         s.tryb, s.rng = tryb, np.random.default_rng(seed)
         s.m = m = mujoco.MjModel.from_xml_string(_xml(tryb == "idealny"))
         id_ = lambda typ, n: mujoco.mj_name2id(m, typ, n)
@@ -86,6 +87,7 @@ class Stol:
                 g = s.gid(f"k{t}")
                 m.geom_contype[g] = m.geom_conaffinity[g] = 0
         s.d, s._dik = mujoco.MjData(m), mujoco.MjData(m)
+        s.taca = set(range(N))  # klocki w grze
         s.klatka = None  # wywoływane po każdym kroku symulacji (np. do nagrania)
         s._qc = {}  # pamięć kinematyki odwrotnej: (x, y, szerokość, z) → kąty nad i przy klocku
         s.licz = dict.fromkeys(RUCHY + ("reset", "nieudane_pick", "nieudane_place"), 0)
@@ -97,13 +99,13 @@ class Stol:
         mujoco.mj_resetData(s.m, s.d)
         s.d.qpos[:6] = s.d.ctrl[:6] = HOME
         s.q = HOME.copy()
-        for t in range(N):
-            s._postaw(t, ZAPAS[t])
+        s.do_zapasu()
+        s.licz["reset"] -= 1
         s.lampa(None)
         mujoco.mj_forward(s.m, s.d)
 
-    def _postaw(s, t, xy):
-        s.d.qpos[s.qa[t]: s.qa[t] + 7] = [xy[0], xy[1], s.wys[t], 1, 0, 0, 0]
+    def _postaw(s, t, xy, kat=0.0):
+        s.d.qpos[s.qa[t]: s.qa[t] + 7] = [xy[0], xy[1], s.wys[t], np.cos(kat / 2), 0, 0, np.sin(kat / 2)]
         s.d.qvel[s.va[t]: s.va[t] + 6] = 0
 
     def do_zapasu(s):
@@ -111,7 +113,12 @@ class Stol:
         s.licz["reset"] += 1
         s.d.eq_active[:] = 0
         for t in range(N):
-            s._postaw(t, ZAPAS[t])
+            if t not in s.taca:  # Lampa przyczyn: klocki spoza tacy czekają poza stołem
+                s._postaw(t, (2.0 + 0.1 * t, 2.0))
+            elif s.tryb == "realny":  # nikt nie odkłada klocków co do milimetra
+                s._postaw(t, ZAPAS[t] + s.rng.uniform(-0.002, 0.002, 2), s.rng.uniform(-0.09, 0.09))
+            else:
+                s._postaw(t, ZAPAS[t])
         mujoco.mj_forward(s.m, s.d)
 
     def poz(s, t):
@@ -143,7 +150,7 @@ class Stol:
     def _ik(s, xyz, pol, kat, q0):
         """Kąty 5 stawów: środek chwytu (dla klocka o połowie szerokości pol) w xyz, szczęki pionowo w dół, oś rozwarcia pod kątem `kat` do osi x; None = nie da się."""
         m, dd, q = s.m, s._dik, np.array(q0, float)
-        G, os_ = np.array([WNEKA - pol - 0.0015, TIP_Y, 0.0]), np.array([np.cos(kat), np.sin(kat), 0.0])
+        G, os_ = np.array([WNEKA - pol - s.luz, TIP_Y, 0.0]), np.array([np.cos(kat), np.sin(kat), 0.0])
         jp, jr = np.zeros((3, m.nv)), np.zeros((3, m.nv))
         for _ in range(150):
             dd.qpos[:6] = q
@@ -219,7 +226,8 @@ class Stol:
             mujoco.mju_mulQuat(kw, kj, s.d.xquat[s.bid[t]])
             s.m.eq_data[e, :3], s.m.eq_data[e, 3:6], s.m.eq_data[e, 6:10] = 0, R.T @ (s.d.xpos[s.bid[t]] - p), kw
             s.d.eq_active[e] = 1
-        s._jedz(dol, 0.1 if idealny else 0.4, ZAMKNIJ)
+        # tryb idealny: bez zderzeń szczęka weszłaby w klocek, więc zatrzymuje się na jego ściance
+        s._jedz(dol, 0.2 if idealny else 0.4, float(np.arcsin((2 * pol + s.luz - 2 * WNEKA) / 0.077)) if idealny else ZAMKNIJ)
         s._jedz(nad, 0.35 if idealny else 0.5)
         ok = s.poz(t)[2] > s.wys[t] + 0.03
         s.licz["nieudane_pick"] += not ok

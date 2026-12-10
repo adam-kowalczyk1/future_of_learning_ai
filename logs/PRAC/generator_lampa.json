@@ -1,0 +1,16 @@
+{
+ "losowy_szansa_kryterium": 4.0745362639427185e-10,
+ "losowy_ok": true,
+ "asekuracja_ponad_polowe": 0.015,
+ "asekuracja_ok": true,
+ "najlepsza_odpowiedz_po_przykladzie": {
+  "mediana": 0.30358901515150993,
+  "max": 0.5741666666666447
+ },
+ "grywalnych_praw": {
+  "min": 206,
+  "mediana": 270.0,
+  "z": 516
+ },
+ "tac": 40
+}
