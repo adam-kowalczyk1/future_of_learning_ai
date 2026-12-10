@@ -697,6 +697,7 @@
     "B_pole": 0.6333333333333333,
     "pokrycie": 14.5,
     "pokrycie_lit": 14.5,
+    "z_kryterium": 2,
     "znormalizowany": 1.0
    },
    "T1": {
@@ -714,6 +715,7 @@
     "B_pole": 0.7833333333333333,
     "pokrycie": 0.0,
     "pokrycie_lit": 0.0,
+    "z_kryterium": 2,
     "znormalizowany": 1.0
    },
    "T2": {
@@ -731,6 +733,7 @@
     "B_pole": 0.75,
     "pokrycie": 0.0,
     "pokrycie_lit": 5.5,
+    "z_kryterium": 2,
     "znormalizowany": 1.0
    },
    "T3a": {
@@ -748,6 +751,7 @@
     "B_pole": 0.75,
     "pokrycie": 6.5,
     "pokrycie_lit": 6.5,
+    "z_kryterium": 2,
     "znormalizowany": 1.0
    },
    "T3b": {
@@ -765,6 +769,7 @@
     "B_pole": 0.6166666666666667,
     "pokrycie": 5.0,
     "pokrycie_lit": 5.0,
+    "z_kryterium": 2,
     "znormalizowany": 1.0
    },
    "T4": {
@@ -782,6 +787,7 @@
     "B_pole": 0.7166666666666667,
     "pokrycie": 0.0,
     "pokrycie_lit": 0.0,
+    "z_kryterium": 2,
     "osobna_rodzina": 0.6833333333333333,
     "wyrazalna_rodzina": null,
     "znormalizowany": 1.0
@@ -801,6 +807,7 @@
     "B_pole": 0.5666666666666667,
     "pokrycie": null,
     "pokrycie_lit": null,
+    "z_kryterium": 0,
     "znormalizowany": null
    }
   },
@@ -820,6 +827,7 @@
     "B_pole": 0.7,
     "pokrycie": 14.5,
     "pokrycie_lit": 14.5,
+    "z_kryterium": 2,
     "znormalizowany": 1.0
    },
    "T1": {
@@ -837,6 +845,7 @@
     "B_pole": 0.7833333333333333,
     "pokrycie": 0.0,
     "pokrycie_lit": 0.0,
+    "z_kryterium": 2,
     "znormalizowany": 1.0
    },
    "T2": {
@@ -854,6 +863,7 @@
     "B_pole": 0.7666666666666666,
     "pokrycie": 0.0,
     "pokrycie_lit": 5.5,
+    "z_kryterium": 2,
     "znormalizowany": 1.0
    },
    "T3a": {
@@ -871,6 +881,7 @@
     "B_pole": 0.7666666666666666,
     "pokrycie": 6.5,
     "pokrycie_lit": 6.5,
+    "z_kryterium": 2,
     "znormalizowany": 1.0
    },
    "T3b": {
@@ -888,6 +899,7 @@
     "B_pole": 0.6499999999999999,
     "pokrycie": 5.0,
     "pokrycie_lit": 5.0,
+    "z_kryterium": 2,
     "znormalizowany": 1.0
    },
    "T4": {
@@ -905,6 +917,7 @@
     "B_pole": 0.7166666666666667,
     "pokrycie": 0.0,
     "pokrycie_lit": 0.0,
+    "z_kryterium": 2,
     "osobna_rodzina": 0.6833333333333333,
     "wyrazalna_rodzina": null,
     "znormalizowany": 1.0
@@ -924,6 +937,7 @@
     "B_pole": 0.5833333333333333,
     "pokrycie": null,
     "pokrycie_lit": null,
+    "z_kryterium": 0,
     "znormalizowany": null
    }
   },
@@ -943,6 +957,7 @@
     "B_pole": 0.8166666666666667,
     "pokrycie": 14.5,
     "pokrycie_lit": 14.5,
+    "z_kryterium": 2,
     "znormalizowany": 1.1020408163265307
    },
    "T1": {
@@ -960,6 +975,7 @@
     "B_pole": 0.8333333333333333,
     "pokrycie": 0.0,
     "pokrycie_lit": 0.0,
+    "z_kryterium": 2,
     "znormalizowany": 1.2173913043478262
    },
    "T2": {
@@ -977,6 +993,7 @@
     "B_pole": 0.9,
     "pokrycie": 0.0,
     "pokrycie_lit": 5.5,
+    "z_kryterium": 2,
     "znormalizowany": 1.1956521739130437
    },
    "T3a": {
@@ -994,6 +1011,7 @@
     "B_pole": 0.9333333333333333,
     "pokrycie": 6.5,
     "pokrycie_lit": 6.5,
+    "z_kryterium": 2,
     "znormalizowany": 1.2444444444444445
    },
    "T3b": {
@@ -1011,6 +1029,7 @@
     "B_pole": 0.9166666666666667,
     "pokrycie": 5.0,
     "pokrycie_lit": 5.0,
+    "z_kryterium": 2,
     "znormalizowany": 1.7857142857142856
    },
    "T4": {
@@ -1028,6 +1047,7 @@
     "B_pole": 0.9,
     "pokrycie": 0.0,
     "pokrycie_lit": 0.0,
+    "z_kryterium": 2,
     "osobna_rodzina": 0.9,
     "wyrazalna_rodzina": null,
     "znormalizowany": 1.3170731707317074
@@ -1047,6 +1067,7 @@
     "B_pole": 0.8,
     "pokrycie": null,
     "pokrycie_lit": null,
+    "z_kryterium": 0,
     "znormalizowany": null
    }
   },
@@ -1066,6 +1087,7 @@
     "B_pole": 0.26666666666666666,
     "pokrycie": 14.5,
     "pokrycie_lit": 14.5,
+    "z_kryterium": 2,
     "znormalizowany": 0.5510204081632653
    },
    "T1": {
@@ -1083,6 +1105,7 @@
     "B_pole": 0.5833333333333334,
     "pokrycie": 0.0,
     "pokrycie_lit": 0.0,
+    "z_kryterium": 2,
     "znormalizowany": 0.7391304347826088
    },
    "T2": {
@@ -1100,6 +1123,7 @@
     "B_pole": 0.26666666666666666,
     "pokrycie": 0.0,
     "pokrycie_lit": 5.5,
+    "z_kryterium": 2,
     "znormalizowany": 0.9130434782608696
    },
    "T3a": {
@@ -1117,6 +1141,7 @@
     "B_pole": 0.5833333333333334,
     "pokrycie": 6.5,
     "pokrycie_lit": 6.5,
+    "z_kryterium": 2,
     "znormalizowany": 0.7555555555555555
    },
    "T3b": {
@@ -1134,6 +1159,7 @@
     "B_pole": 0.4833333333333333,
     "pokrycie": 5.0,
     "pokrycie_lit": 5.0,
+    "z_kryterium": 2,
     "znormalizowany": 0.4285714285714286
    },
    "T4": {
@@ -1151,6 +1177,7 @@
     "B_pole": 0.43333333333333335,
     "pokrycie": 0.0,
     "pokrycie_lit": 0.0,
+    "z_kryterium": 2,
     "osobna_rodzina": 0.4666666666666667,
     "wyrazalna_rodzina": null,
     "znormalizowany": 0.6829268292682927
@@ -1170,6 +1197,7 @@
     "B_pole": 0.4666666666666667,
     "pokrycie": null,
     "pokrycie_lit": null,
+    "z_kryterium": 0,
     "znormalizowany": null
    }
   },
@@ -1189,6 +1217,7 @@
     "B_pole": 0.9,
     "pokrycie": 14.5,
     "pokrycie_lit": 14.5,
+    "z_kryterium": 2,
     "znormalizowany": 1.0
    },
    "T1": {
@@ -1206,6 +1235,7 @@
     "B_pole": 0.8166666666666667,
     "pokrycie": 0.0,
     "pokrycie_lit": 0.0,
+    "z_kryterium": 2,
     "znormalizowany": 0.9782608695652175
    },
    "T2": {
@@ -1223,6 +1253,7 @@
     "B_pole": 0.9166666666666667,
     "pokrycie": 0.0,
     "pokrycie_lit": 5.5,
+    "z_kryterium": 2,
     "znormalizowany": 1.0434782608695654
    },
    "T3a": {
@@ -1240,6 +1271,7 @@
     "B_pole": 0.9166666666666667,
     "pokrycie": 6.5,
     "pokrycie_lit": 6.5,
+    "z_kryterium": 2,
     "znormalizowany": 0.9777777777777779
    },
    "T3b": {
@@ -1257,6 +1289,7 @@
     "B_pole": 0.8833333333333333,
     "pokrycie": 5.0,
     "pokrycie_lit": 5.0,
+    "z_kryterium": 2,
     "znormalizowany": 1.7857142857142858
    },
    "T4": {
@@ -1274,6 +1307,7 @@
     "B_pole": 0.8333333333333334,
     "pokrycie": 0.0,
     "pokrycie_lit": 0.0,
+    "z_kryterium": 2,
     "osobna_rodzina": 0.7666666666666666,
     "wyrazalna_rodzina": null,
     "znormalizowany": 1.121951219512195
@@ -1293,6 +1327,7 @@
     "B_pole": 0.6,
     "pokrycie": null,
     "pokrycie_lit": null,
+    "z_kryterium": 0,
     "znormalizowany": null
    }
   },
@@ -1312,6 +1347,7 @@
     "B_pole": 0.45,
     "pokrycie": 14.5,
     "pokrycie_lit": 14.5,
+    "z_kryterium": 1,
     "znormalizowany": 0.5510204081632654
    },
    "T1": {
@@ -1329,6 +1365,7 @@
     "B_pole": 0.19999999999999998,
     "pokrycie": 0.0,
     "pokrycie_lit": 0.0,
+    "z_kryterium": 2,
     "znormalizowany": 1.0869565217391304
    },
    "T2": {
@@ -1346,6 +1383,7 @@
     "B_pole": 0.35,
     "pokrycie": 0.0,
     "pokrycie_lit": 5.5,
+    "z_kryterium": 2,
     "znormalizowany": 0.7391304347826088
    },
    "T3a": {
@@ -1363,6 +1401,7 @@
     "B_pole": 0.4666666666666667,
     "pokrycie": 6.5,
     "pokrycie_lit": 6.5,
+    "z_kryterium": 1,
     "znormalizowany": 0.6222222222222222
    },
    "T3b": {
@@ -1380,6 +1419,7 @@
     "B_pole": 0.4166666666666667,
     "pokrycie": 5.0,
     "pokrycie_lit": 5.0,
+    "z_kryterium": 1,
     "znormalizowany": 0.9642857142857143
    },
    "T4": {
@@ -1397,6 +1437,7 @@
     "B_pole": 0.4166666666666667,
     "pokrycie": 0.0,
     "pokrycie_lit": 0.0,
+    "z_kryterium": 1,
     "osobna_rodzina": 0.1,
     "wyrazalna_rodzina": null,
     "znormalizowany": 0.14634146341463414
@@ -1416,6 +1457,7 @@
     "B_pole": 0.43333333333333335,
     "pokrycie": null,
     "pokrycie_lit": null,
+    "z_kryterium": 0,
     "znormalizowany": null
    }
   },
@@ -1435,6 +1477,7 @@
     "B_pole": 0.5333333333333333,
     "pokrycie": 14.5,
     "pokrycie_lit": 14.5,
+    "z_kryterium": 1,
     "znormalizowany": 0.46938775510204084
    },
    "T1": {
@@ -1452,6 +1495,7 @@
     "B_pole": 0.8500000000000001,
     "pokrycie": 0.0,
     "pokrycie_lit": 0.0,
+    "z_kryterium": 1,
     "znormalizowany": 0.4782608695652174
    },
    "T2": {
@@ -1469,6 +1513,7 @@
     "B_pole": 0.3333333333333333,
     "pokrycie": 0.0,
     "pokrycie_lit": 5.5,
+    "z_kryterium": 1,
     "znormalizowany": 0.5000000000000001
    },
    "T3a": {
@@ -1486,6 +1531,7 @@
     "B_pole": 0.8166666666666667,
     "pokrycie": 6.5,
     "pokrycie_lit": 6.5,
+    "z_kryterium": 1,
     "znormalizowany": 0.6
    },
    "T3b": {
@@ -1503,6 +1549,7 @@
     "B_pole": 0.0,
     "pokrycie": 5.0,
     "pokrycie_lit": 5.0,
+    "z_kryterium": 1,
     "znormalizowany": 0.8928571428571429
    },
    "T4": {
@@ -1520,6 +1567,7 @@
     "B_pole": 0.35,
     "pokrycie": 0.0,
     "pokrycie_lit": 0.0,
+    "z_kryterium": 0,
     "osobna_rodzina": 0.0,
     "wyrazalna_rodzina": null,
     "znormalizowany": 0.0
@@ -1539,6 +1587,7 @@
     "B_pole": 0.4166666666666667,
     "pokrycie": null,
     "pokrycie_lit": null,
+    "z_kryterium": 0,
     "znormalizowany": null
    }
   },
@@ -1558,6 +1607,7 @@
     "B_pole": 0.6166666666666667,
     "pokrycie": 14.5,
     "pokrycie_lit": 14.5,
+    "z_kryterium": 2,
     "znormalizowany": 0.8775510204081632
    },
    "T1": {
@@ -1575,6 +1625,7 @@
     "B_pole": 0.6666666666666667,
     "pokrycie": 0.0,
     "pokrycie_lit": 0.0,
+    "z_kryterium": 2,
     "znormalizowany": 1.1956521739130437
    },
    "T2": {
@@ -1592,6 +1643,7 @@
     "B_pole": 0.5666666666666667,
     "pokrycie": 0.0,
     "pokrycie_lit": 5.5,
+    "z_kryterium": 2,
     "znormalizowany": 0.9565217391304349
    },
    "T3a": {
@@ -1609,6 +1661,7 @@
     "B_pole": 0.5333333333333333,
     "pokrycie": 6.5,
     "pokrycie_lit": 6.5,
+    "z_kryterium": 1,
     "znormalizowany": 0.6
    },
    "T3b": {
@@ -1626,6 +1679,7 @@
     "B_pole": 0.4166666666666667,
     "pokrycie": 5.0,
     "pokrycie_lit": 5.0,
+    "z_kryterium": 1,
     "znormalizowany": 0.7142857142857142
    },
    "T4": {
@@ -1643,6 +1697,7 @@
     "B_pole": 0.31666666666666665,
     "pokrycie": 0.0,
     "pokrycie_lit": 0.0,
+    "z_kryterium": 2,
     "osobna_rodzina": 0.4666666666666667,
     "wyrazalna_rodzina": null,
     "znormalizowany": 0.6829268292682927
@@ -1662,8 +1717,51 @@
     "B_pole": 0.3833333333333333,
     "pokrycie": null,
     "pokrycie_lit": null,
+    "z_kryterium": 0,
     "znormalizowany": null
    }
+  }
+ },
+ "pokrycie_a_pole": {
+  "BAYES_EIG:alias": {
+   "rho": 0.32530120481927705,
+   "p_permutacyjne": 0.4176,
+   "n": 8
+  },
+  "BAYES_EIG:brak": {
+   "rho": 0.32530120481927705,
+   "p_permutacyjne": 0.4176,
+   "n": 8
+  },
+  "BAYES_EIG:pokaz": {
+   "rho": -0.2606901174755145,
+   "p_permutacyjne": 0.5324,
+   "n": 8
+  },
+  "BAYES_EIG:przemieszane": {
+   "rho": 0.4096385542168674,
+   "p_permutacyjne": 0.3136,
+   "n": 8
+  },
+  "BAYES_EIG:slownik": {
+   "rho": 0.351521607434994,
+   "p_permutacyjne": 0.3996,
+   "n": 8
+  },
+  "BAYES_MAP:brak": {
+   "rho": 0.0,
+   "p_permutacyjne": 1.0,
+   "n": 8
+  },
+  "LLM_ELIM:brak": {
+   "rho": -0.21839789347557076,
+   "p_permutacyjne": 0.593,
+   "n": 8
+  },
+  "WYCZERPUJACY:brak": {
+   "rho": 0.3734939759036144,
+   "p_permutacyjne": 0.359,
+   "n": 8
   }
  },
  "roznice_warstwy": {

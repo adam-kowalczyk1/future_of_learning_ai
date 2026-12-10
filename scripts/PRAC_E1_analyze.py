@@ -18,6 +18,12 @@ OSOBNE = ("KOLEJNOSC", "LICZBA", "MIEJSCE")  # jak w src/sim/pracownia_b.py: poz
 POROWNANIA = (("LLM_ELIM:brak", "LLM_GOLY:brak"), ("LLM_ELIM:brak", "BAYES_EIG:brak"), ("LLM_ELIM:brak", "WYCZERPUJACY:brak"), ("LLM_ELIM:slownik", "LLM_ELIM:brak"), ("LLM_ELIM:przemieszane", "LLM_ELIM:brak"))
 
 
+def rangi(v):
+    """Rangi ze średnią dla remisów (korelacja rangowa bez scipy)."""
+    u, odw, ile = np.unique(v, return_inverse=True, return_counts=True)
+    return (np.cumsum(ile) - (ile - 1) / 2)[odw]
+
+
 def wczytaj(tag):
     return [json.loads(f.read_text()) for f in sorted(OUT.glob(f"{tag}_*.json"))]
 
@@ -58,9 +64,19 @@ def analiza(tag):
             if Y:
                 o = opis(Y, "A")
                 o.update(B_pole=sr([s["B"]["pole"] for s in Y]), pokrycie=sr([s["pokrycie"] for s in Y if "pokrycie" in s]), pokrycie_lit=sr([s["pokrycie_lit"] for s in Y if "pokrycie_lit" in s]))
+                o["z_kryterium"] = sum(s["A"]["proby_do_kryterium"] is not None for s in Y)
                 if w == "T4":
                     o["osobna_rodzina"], o["wyrazalna_rodzina"] = (sr([s["A"]["pole"] for s in Y if (s["rodzina_T4"] in OSOBNE) == t]) for t in (True, False))
                 wyn["warstwy"].setdefault(f"{u}:{k}", {})[w] = o
+    # R4: korelacja rangowa indeksu pokrycia (po literałach) z polem na A w warstwach, gdzie indeks się zmienia
+    wyn["pokrycie_a_pole"] = {}
+    for u, k in war:
+        Y = [(s["pokrycie_lit"], s["A"]["pole"]) for s in S if (s["uczen"], s["kanal"]) == (u, k) and s["skad"] in ("T0", "T2", "T3a", "T3b") and "pokrycie_lit" in s]
+        if len(Y) > 3:
+            x, y = (rangi(np.array(v, float)) for v in zip(*Y))
+            if x.std() > 0 and y.std() > 0:
+                rho, rng = float(np.corrcoef(x, y)[0, 1]), np.random.default_rng(0)
+                wyn["pokrycie_a_pole"][f"{u}:{k}"] = dict(rho=rho, p_permutacyjne=float(np.mean([abs(np.corrcoef(rng.permutation(x), y)[0, 1]) >= abs(rho) for _ in range(5000)])), n=len(Y))
     odn = wyn["warstwy"].get("BAYES_EIG:brak", {})
     for v in wyn["warstwy"].values():
         for w, o in v.items():
