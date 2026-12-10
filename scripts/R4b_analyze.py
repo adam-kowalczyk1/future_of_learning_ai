@@ -76,7 +76,7 @@ def opis_biegu(o):
     ep, przed, budzet = o["epizody"], o["przed"]["sukces"], o["budzet"]
     odz = [odzyskanie(e, przed) for e in ep]
     zb = [zbedne(e, budzet) for e in ep]
-    d = dict(przed=przed, pole=float(np.mean([pole(e) for e in ep])), pole_wzgl=float(np.mean([pole(e) for e in ep])) - przed, pole_po_przyczynie={p: float(np.mean([pole(e) for e in ep if PRAWDA(e["zmiana"]) == p])) for p in {PRAWDA(e["zmiana"]) for e in ep}},  # wersja (b): dwa epizody „zadna” na ziarno → średnia krzywa=np.mean([krzywa(e)[1] for e in ep], 0).tolist(),
+    d = dict(przed=przed, pole=float(np.mean([pole(e) for e in ep])), pole_wzgl=float(np.mean([pole(e) for e in ep])) - przed, pole_po_przyczynie={p: float(np.mean([pole(e) for e in ep if PRAWDA(e["zmiana"]) == p])) for p in {PRAWDA(e["zmiana"]) for e in ep}}, krzywa=np.mean([krzywa(e)[1] for e in ep], 0).tolist(),
              odzyskanie=odz, trafne=[None if e["deklaracja_koncowa"] is None else e["deklaracja_koncowa"] == PRAWDA(e["zmiana"]) for e in ep],
              deklaracje=[(PRAWDA(e["zmiana"]), e["deklaracja_koncowa"]) for e in ep], zbedna_naprawa=[z[0] for z in zb], proby_ze_zbedna_naprawa=[z[1] for z in zb],
              pytania=[e["liczniki"]["pytania"] for e in ep], sprawdzenia=[e["liczniki"]["sprawdzenia"] for e in ep],

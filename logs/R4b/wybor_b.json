@@ -1,0 +1,342 @@
+{
+ "KW": {
+  "BAYES": 0.5,
+  "_BAYES": {
+   "na_brzegu": true,
+   "tabela": {
+    "0.5": {
+     "pole": 0.7411458333333334,
+     "pole_stol": 0.7913194444444445,
+     "trafne": "5 z 8",
+     "trafne_po_przyczynie": {
+      "kamera": "0 z 1",
+      "naped": "1 z 1",
+      "opoznienie": "0 z 1",
+      "tarcie": "0 z 1",
+      "zadna": "4 z 4"
+     },
+     "n_biegow": 2
+    },
+    "1.0": {
+     "pole": 0.6920138888888889,
+     "pole_stol": 0.7208333333333334,
+     "trafne": "3 z 8",
+     "trafne_po_przyczynie": {
+      "kamera": "1 z 1",
+      "naped": "1 z 1",
+      "opoznienie": "1 z 1",
+      "tarcie": "0 z 1",
+      "zadna": "0 z 4"
+     },
+     "n_biegow": 2
+    },
+    "1.5": {
+     "pole": 0.6802083333333333,
+     "pole_stol": 0.6972222222222222,
+     "trafne": "3 z 8",
+     "trafne_po_przyczynie": {
+      "kamera": "1 z 1",
+      "naped": "1 z 1",
+      "opoznienie": "1 z 1",
+      "tarcie": "0 z 1",
+      "zadna": "0 z 4"
+     },
+     "n_biegow": 2
+    },
+    "2.0": {
+     "pole": 0.6802083333333333,
+     "pole_stol": 0.6972222222222222,
+     "trafne": "3 z 8",
+     "trafne_po_przyczynie": {
+      "kamera": "1 z 1",
+      "naped": "1 z 1",
+      "opoznienie": "1 z 1",
+      "tarcie": "0 z 1",
+      "zadna": "0 z 4"
+     },
+     "n_biegow": 2
+    },
+    "2.5": {
+     "pole": 0.6802083333333333,
+     "pole_stol": 0.6972222222222222,
+     "trafne": "3 z 8",
+     "trafne_po_przyczynie": {
+      "kamera": "1 z 1",
+      "naped": "1 z 1",
+      "opoznienie": "1 z 1",
+      "tarcie": "0 z 1",
+      "zadna": "0 z 4"
+     },
+     "n_biegow": 2
+    },
+    "3.0": {
+     "pole": 0.6802083333333333,
+     "pole_stol": 0.6972222222222222,
+     "trafne": "3 z 8",
+     "trafne_po_przyczynie": {
+      "kamera": "1 z 1",
+      "naped": "1 z 1",
+      "opoznienie": "1 z 1",
+      "tarcie": "0 z 1",
+      "zadna": "0 z 4"
+     },
+     "n_biegow": 2
+    }
+   }
+  },
+  "IDENT": 1.0,
+  "_IDENT": {
+   "na_brzegu": false,
+   "tabela": {
+    "0.5": {
+     "pole": 0.7505208333333333,
+     "pole_stol": 0.803125,
+     "trafne": "6 z 8",
+     "trafne_po_przyczynie": {
+      "kamera": "1 z 1",
+      "naped": "1 z 1",
+      "opoznienie": "0 z 1",
+      "tarcie": "0 z 1",
+      "zadna": "4 z 4"
+     },
+     "n_biegow": 2
+    },
+    "1.0": {
+     "pole": 0.7741319444444444,
+     "pole_stol": 0.8190972222222221,
+     "trafne": "3 z 8",
+     "trafne_po_przyczynie": {
+      "kamera": "1 z 1",
+      "naped": "1 z 1",
+      "opoznienie": "0 z 1",
+      "tarcie": "1 z 1",
+      "zadna": "0 z 4"
+     },
+     "n_biegow": 2
+    },
+    "1.5": {
+     "pole": 0.7640625,
+     "pole_stol": 0.8190972222222221,
+     "trafne": "3 z 8",
+     "trafne_po_przyczynie": {
+      "kamera": "1 z 1",
+      "naped": "1 z 1",
+      "opoznienie": "0 z 1",
+      "tarcie": "1 z 1",
+      "zadna": "0 z 4"
+     },
+     "n_biegow": 2
+    },
+    "2.0": {
+     "pole": 0.7640625,
+     "pole_stol": 0.8190972222222221,
+     "trafne": "3 z 8",
+     "trafne_po_przyczynie": {
+      "kamera": "1 z 1",
+      "naped": "1 z 1",
+      "opoznienie": "0 z 1",
+      "tarcie": "1 z 1",
+      "zadna": "0 z 4"
+     },
+     "n_biegow": 2
+    },
+    "2.5": {
+     "pole": 0.7640625,
+     "pole_stol": 0.8190972222222221,
+     "trafne": "3 z 8",
+     "trafne_po_przyczynie": {
+      "kamera": "1 z 1",
+      "naped": "1 z 1",
+      "opoznienie": "0 z 1",
+      "tarcie": "1 z 1",
+      "zadna": "0 z 4"
+     },
+     "n_biegow": 2
+    },
+    "3.0": {
+     "pole": 0.7640625,
+     "pole_stol": 0.8190972222222221,
+     "trafne": "3 z 8",
+     "trafne_po_przyczynie": {
+      "kamera": "1 z 1",
+      "naped": "1 z 1",
+      "opoznienie": "0 z 1",
+      "tarcie": "1 z 1",
+      "zadna": "0 z 4"
+     },
+     "n_biegow": 2
+    }
+   }
+  }
+ },
+ "PR": {
+  "BAYES": 0.5,
+  "_BAYES": {
+   "na_brzegu": true,
+   "tabela": {
+    "0.5": {
+     "pole": 0.6788194444444444,
+     "pole_stol": 0.6815972222222222,
+     "trafne": "3 z 8",
+     "trafne_po_przyczynie": {
+      "kamera": "0 z 1",
+      "naped": "1 z 1",
+      "opoznienie": "0 z 1",
+      "tarcie": "0 z 1",
+      "zadna": "2 z 4"
+     },
+     "n_biegow": 2
+    },
+    "1.0": {
+     "pole": 0.6605902777777778,
+     "pole_stol": 0.6295138888888889,
+     "trafne": "3 z 8",
+     "trafne_po_przyczynie": {
+      "kamera": "1 z 1",
+      "naped": "1 z 1",
+      "opoznienie": "0 z 1",
+      "tarcie": "1 z 1",
+      "zadna": "0 z 4"
+     },
+     "n_biegow": 2
+    },
+    "1.5": {
+     "pole": 0.5883680555555555,
+     "pole_stol": 0.570138888888889,
+     "trafne": "3 z 8",
+     "trafne_po_przyczynie": {
+      "kamera": "1 z 1",
+      "naped": "1 z 1",
+      "opoznienie": "0 z 1",
+      "tarcie": "1 z 1",
+      "zadna": "0 z 4"
+     },
+     "n_biegow": 2
+    },
+    "2.0": {
+     "pole": 0.5883680555555555,
+     "pole_stol": 0.570138888888889,
+     "trafne": "3 z 8",
+     "trafne_po_przyczynie": {
+      "kamera": "1 z 1",
+      "naped": "1 z 1",
+      "opoznienie": "0 z 1",
+      "tarcie": "1 z 1",
+      "zadna": "0 z 4"
+     },
+     "n_biegow": 2
+    },
+    "2.5": {
+     "pole": 0.5883680555555555,
+     "pole_stol": 0.570138888888889,
+     "trafne": "3 z 8",
+     "trafne_po_przyczynie": {
+      "kamera": "1 z 1",
+      "naped": "1 z 1",
+      "opoznienie": "0 z 1",
+      "tarcie": "1 z 1",
+      "zadna": "0 z 4"
+     },
+     "n_biegow": 2
+    },
+    "3.0": {
+     "pole": 0.5883680555555555,
+     "pole_stol": 0.570138888888889,
+     "trafne": "3 z 8",
+     "trafne_po_przyczynie": {
+      "kamera": "1 z 1",
+      "naped": "1 z 1",
+      "opoznienie": "0 z 1",
+      "tarcie": "1 z 1",
+      "zadna": "0 z 4"
+     },
+     "n_biegow": 2
+    }
+   }
+  },
+  "IDENT": 1.0,
+  "_IDENT": {
+   "na_brzegu": false,
+   "tabela": {
+    "0.5": {
+     "pole": 0.6715277777777778,
+     "pole_stol": 0.6746527777777778,
+     "trafne": "4 z 8",
+     "trafne_po_przyczynie": {
+      "kamera": "0 z 1",
+      "naped": "0 z 1",
+      "opoznienie": "0 z 1",
+      "tarcie": "0 z 1",
+      "zadna": "4 z 4"
+     },
+     "n_biegow": 2
+    },
+    "1.0": {
+     "pole": 0.6994791666666667,
+     "pole_stol": 0.6923611111111112,
+     "trafne": "4 z 8",
+     "trafne_po_przyczynie": {
+      "kamera": "1 z 1",
+      "naped": "1 z 1",
+      "opoznienie": "0 z 1",
+      "tarcie": "1 z 1",
+      "zadna": "1 z 4"
+     },
+     "n_biegow": 2
+    },
+    "1.5": {
+     "pole": 0.679861111111111,
+     "pole_stol": 0.653125,
+     "trafne": "3 z 8",
+     "trafne_po_przyczynie": {
+      "kamera": "1 z 1",
+      "naped": "1 z 1",
+      "opoznienie": "0 z 1",
+      "tarcie": "1 z 1",
+      "zadna": "0 z 4"
+     },
+     "n_biegow": 2
+    },
+    "2.0": {
+     "pole": 0.679861111111111,
+     "pole_stol": 0.653125,
+     "trafne": "3 z 8",
+     "trafne_po_przyczynie": {
+      "kamera": "1 z 1",
+      "naped": "1 z 1",
+      "opoznienie": "0 z 1",
+      "tarcie": "1 z 1",
+      "zadna": "0 z 4"
+     },
+     "n_biegow": 2
+    },
+    "2.5": {
+     "pole": 0.679861111111111,
+     "pole_stol": 0.653125,
+     "trafne": "3 z 8",
+     "trafne_po_przyczynie": {
+      "kamera": "1 z 1",
+      "naped": "1 z 1",
+      "opoznienie": "0 z 1",
+      "tarcie": "1 z 1",
+      "zadna": "0 z 4"
+     },
+     "n_biegow": 2
+    },
+    "3.0": {
+     "pole": 0.679861111111111,
+     "pole_stol": 0.653125,
+     "trafne": "3 z 8",
+     "trafne_po_przyczynie": {
+      "kamera": "1 z 1",
+      "naped": "1 z 1",
+      "opoznienie": "0 z 1",
+      "tarcie": "1 z 1",
+      "zadna": "0 z 4"
+     },
+     "n_biegow": 2
+    }
+   }
+  }
+ }
+}
