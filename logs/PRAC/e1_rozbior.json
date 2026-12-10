@@ -1,0 +1,137 @@
+{
+ "LLM_ELIM:brak": {
+  "praw": 144,
+  "prawda_zaproponowana": 24,
+  "kryterium": 68,
+  "kryterium_z_prawda": 24,
+  "kryterium_bez_prawdy": 44,
+  "prawda_a_brak_kryterium": 0,
+  "ruchow": 2901,
+  "ruchow_na_oslep": 1529,
+  "na_oslep_po_limicie": 945,
+  "limit_15_wyczerpany": 63,
+  "ruchow_bez_kryt": 2280,
+  "na_oslep_bez_kryt": 1488
+ },
+ "LLM_ELIM:slownik": {
+  "praw": 144,
+  "prawda_zaproponowana": 24,
+  "kryterium": 78,
+  "kryterium_z_prawda": 24,
+  "kryterium_bez_prawdy": 54,
+  "prawda_a_brak_kryterium": 0,
+  "ruchow": 2699,
+  "ruchow_na_oslep": 1268,
+  "na_oslep_po_limicie": 719,
+  "limit_15_wyczerpany": 52,
+  "ruchow_bez_kryt": 1980,
+  "na_oslep_bez_kryt": 1210
+ },
+ "LLM_ELIM:przemieszane": {
+  "praw": 144,
+  "prawda_zaproponowana": 17,
+  "kryterium": 60,
+  "kryterium_z_prawda": 17,
+  "kryterium_bez_prawdy": 43,
+  "prawda_a_brak_kryterium": 0,
+  "ruchow": 3095,
+  "ruchow_na_oslep": 1739,
+  "na_oslep_po_limicie": 1102,
+  "limit_15_wyczerpany": 70,
+  "ruchow_bez_kryt": 2520,
+  "na_oslep_bez_kryt": 1684
+ },
+ "ELIM−GOLY": {
+  "A": {
+   "srednia": 0.0476851851851852,
+   "p_jednostronne": 0.1123046875,
+   "p_dwustronne": 0.224609375,
+   "n_par": 12,
+   "p_minimalne_osiagalne": 0.000244140625,
+   "metoda": "dokladny",
+   "dodatnie": 8
+  },
+  "B": {
+   "srednia": 0.22129629629629632,
+   "p_jednostronne": 0.002197265625,
+   "p_dwustronne": 0.00439453125,
+   "n_par": 12,
+   "p_minimalne_osiagalne": 0.000244140625,
+   "metoda": "dokladny",
+   "dodatnie": 11
+  }
+ },
+ "GOLY_B−A": {
+  "srednia": -0.14629629629629629,
+  "p_jednostronne": 0.99853515625,
+  "p_dwustronne": 0.0048828125,
+  "n_par": 12,
+  "p_minimalne_osiagalne": 0.000244140625,
+  "metoda": "dokladny",
+  "dodatnie": 2
+ },
+ "pole_wg_zakresu": {
+  "LLM_ELIM:brak": {
+   "wiersz": [
+    27,
+    0.5271604938271606
+   ],
+   "kolumna": [
+    22,
+    0.19696969696969696
+   ],
+   "plansza": [
+    23,
+    0.22753623188405797
+   ]
+  },
+  "LLM_ELIM:przemieszane": {
+   "wiersz": [
+    27,
+    0.46913580246913583
+   ],
+   "kolumna": [
+    22,
+    0.19545454545454544
+   ],
+   "plansza": [
+    23,
+    0.20579710144927532
+   ]
+  },
+  "LLM_ELIM:slownik": {
+   "wiersz": [
+    27,
+    0.588888888888889
+   ],
+   "kolumna": [
+    22,
+    0.31363636363636366
+   ],
+   "plansza": [
+    23,
+    0.1826086956521739
+   ]
+  },
+  "LLM_GOLY:brak": {
+   "wiersz": [
+    27,
+    0.46913580246913583
+   ],
+   "kolumna": [
+    22,
+    0.19999999999999998
+   ],
+   "plansza": [
+    23,
+    0.14347826086956522
+   ]
+  }
+ },
+ "GOLY_przewidywania": {
+  "n": 1165,
+  "pewnosc": 0.4710729613733905,
+  "trafne": 0.6137339055793991,
+  "lampa_TAK": 0.26609442060085836
+ }
+}
