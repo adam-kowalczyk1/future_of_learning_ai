@@ -89,6 +89,26 @@ def analiza(tag):
             g = lambda s: s["skad"] != "G+"
             wyn["roznice"][f"{u}:{k} − {u}:brak"] = dict(A=pary([s for s in S if g(s)], (u, k), (u, "brak"), lambda s: s["A"]["pole"]), B=pary([s for s in S if g(s)], (u, k), (u, "brak"), lambda s: s["B"]["pole"]),
                                                          roznica_roznic=pary([s for s in S if g(s)], (u, k), (u, "brak"), lambda s: s["B"]["pole"] - s["A"]["pole"]))
+    # werdykty i reguły z prerejestracji (Iteracja 106)
+    ma = lambda *w: all((x, y) in war for x, y in w)
+    G, E, L, BE = [s for s in S if s["skad"] != "G+"], ("LLM_ELIM", "brak"), ("LLM_GOLY", "brak"), ("BAYES_EIG", "brak")
+    wyn["werdykty"] = {}
+    if ma(E, L):
+        x = pary(G, E, L, lambda s: s["A"]["pole"])
+        wyn["werdykty"]["1_eliminacja"] = dict(x, wynik="POTWIERDZONE" if x["srednia"] >= 0.05 and x["p_dwustronne"] < 0.05 else "ODRZUCONE" if x["srednia"] <= 0.025 else "NIEROZSTRZYGNIĘTE")
+    r = wyn["roznice"]
+    sl, pm = (r.get(f"LLM_ELIM:{k} − LLM_ELIM:brak", {}).get("roznica_roznic") for k in ("slownik", "przemieszane"))
+    if sl and pm and "p_dwustronne" in sl and "p_dwustronne" in pm:
+        poz = lambda x: x["srednia"] > 0 and x["p_dwustronne"] < 0.05
+        wyn["werdykty"]["2_kanal"] = dict(slownik=sl, przemieszane=pm, wynik="POTWIERDZONE" if poz(sl) and not poz(pm) else "ODRZUCONE" if sl["srednia"] <= 0 or pm["srednia"] >= sl["srednia"] else "NIEROZSTRZYGNIĘTE")
+    for n, u in (("R2_BAYES−ELIM", E), ("R2_BAYES−GOLY", L)):
+        if ma(u, BE):
+            x = pary(G, BE, u, lambda s: s["A"]["pole"])
+            wyn["werdykty"][n] = dict(x, zachodzi=bool(x["srednia"] >= 0.10 and x["p_dwustronne"] < 0.05))
+    if ma(("LLM_ELIM", "slownik"), ("LLM_ELIM", "przemieszane")):  # słownik wobec kontroli: czy liczy się treść wiadomości
+        wyn["werdykty"]["slownik−przemieszane"] = {k: pary(G, ("LLM_ELIM", "slownik"), ("LLM_ELIM", "przemieszane"), lambda s, k=k: s[k]["pole"]) for k in ("A", "B")}
+    for n, x in wyn["werdykty"].items():
+        print("WERDYKT/REGUŁA", n, json.dumps(x, ensure_ascii=False))
     (ROOT / "logs" / "PRAC" / f"analysis_e1_{tag}.json").write_text(json.dumps(wyn, ensure_ascii=False, indent=1))
     print(f"== {tag}: {len(S)} sesji, ziarna {wyn['ziarna']}, {wyn['usd']:.2f} USD")
     for w, v in wyn["warunki"].items():

@@ -8,6 +8,7 @@ import sys
 import numpy as np
 
 import R4b_analyze as A
+from src.analysis.trials import sign_flip_p
 
 PROGI = dict(V=0.05, V_ODRZ=0.02, P=0.01)
 PARY = [("H", "BAYES"), ("H", "IDENT"), ("H", "C_PIEC"), ("BAYES", "IDENT"), ("BAYES", "C_PIEC"), ("IDENT", "C_PIEC")]
@@ -48,7 +49,18 @@ if __name__ == "__main__":
         r = A.roznica(R, b, "H", kd, "pole_zadna") if kd else None
         if r:
             v[b] = dict(wobec=kd, roznica=r["srednia"], p=r["p"], potwierdza=bool(r["srednia"] >= PROGI["V"] and r["p"] < PROGI["P"]), odrzuca=bool(r["srednia"] <= PROGI["V_ODRZ"]))
-        wyn[b] = dict(tabela=T, testy=testy)
+        # reguły odczytu R1–R3 z prerejestracji 104b
+        reg = {}
+        if "C_PIEC" in T:
+            c = R[(b, "C_PIEC")]
+            f = sign_flip_p(np.array([d["przed"] - d["pole_zadna"] for d in c.values()]))
+            reg["R1_stol_szkodzi"] = dict(spadek=f["srednia"], p=f["p_jednostronne"], zachodzi=bool(f["srednia"] >= 0.05 and f["p_jednostronne"] < 0.01))
+            dg = max((u for u in ("H",) + tuple(A.KLASYCZNE_DIAGNOZY) if u in T), key=lambda u: T[u]["pole_stol"], default=None)
+            if dg:
+                f = sign_flip_p(np.array([c[s]["pole_zadna"] - R[(b, dg)][s]["pole_zadna"] for s in c if s in R[(b, dg)]]))
+                reg["R2_diagnoza_szkodzi"] = dict(wobec=dg, roznica=f["srednia"], p=f["p_jednostronne"], zachodzi=bool(f["srednia"] >= 0.03 and f["p_jednostronne"] < 0.01))
+        wyn[b] = dict(tabela=T, testy=testy, reguly=reg)
+        print("   REGUŁY", reg)
         print(f"\n== {b} ==")
         for u, t in sorted(T.items(), key=lambda kv: -kv[1]["pole_stol"]):
             print(f"{u:8s} przed {t['przed']:.3f} | pole stół {t['pole_stol']:.3f} lista {t['pole_lista']:.3f} razem {t['pole']:.3f} końc. {t['koncowy']:.3f} | trafne {t['trafne_n']} {t['trafne_po_przyczynie']} | zbędna napr. {t['epizody_ze_zbedna_naprawa']:.2f} ep."
