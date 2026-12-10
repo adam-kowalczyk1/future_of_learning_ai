@@ -172,6 +172,7 @@ class Biblioteka:
             r0 = reszty(v)
             J = np.stack([(reszty(v + e) - r0) / e[j] for j, e in enumerate(np.diag(1e-3 * s.SKALE))], 1)
             v = np.clip(v - np.linalg.solve(J.T @ J + 1e-6 * np.eye(7), J.T @ r0), lo, hi)
+        s.reszta = float(np.sqrt((reszty(v)[:-7] ** 2).mean())) if len(zn) + len(pch) else 0.0  # średni kwadratowy błąd dopasowania w odchyleniach szumu
         return s.z_wektora(v, max(0.0, s.dopasuj_opoznienie([m for m in zn if "czas" in m]))), (v - v0) / s.SKALE
 
     def dopasuj_opoznienie(s, zn):
@@ -179,7 +180,7 @@ class Biblioteka:
         return float(np.mean([(m["czas"] - s.kal.t0[m["i"]]) / s.dt for m in zn])) if zn else 0.0
 
     # ---------- klasyczna diagnoza: rozkład po hipotezach ze wspólnego pliku ----------
-    def hipotezy(s, skale=(0.5, 0.67, 0.8, 1.0, 1.25, 1.5, 2.0), kierunki=8):
+    def hipotezy(s, skale=(0.5, 0.67, 0.8, 1.0, 1.25, 1.5, 2.0), kierunki=8, pary=False):
         """Lista (przyczyna, opis odmiany, Teta, waga a priori): każda przyczyna z pliku ma 1/4, podzieloną równo między odmiany.
         Tarcie: plik nie mówi, jak mnożnik tarcia zmienia skutek pchnięcia, więc odmiany to siatka skal skutku w poprzek i w obrocie
         (przesunięcie wzdłuż pchnięcia wyznacza końcówka, nie tarcie); skala 1 = zmiana tarcia niewidoczna w pojedynczym pchnięciu."""
@@ -198,6 +199,9 @@ class Biblioteka:
             # tarcie: połowa masy na „zmiana niewidoczna w pojedynczym pchnięciu” (skala 1), reszta równo; inne przyczyny: równo między odmiany
             wagi = [0.5 if t.a == (1.0, 1.0, 1.0) else 0.5 / (len(odm) - 1) for _, t in odm] if p == "tarcie" else [1.0 / len(odm)] * len(odm)
             H += [(p, n, t, q / len(U.LISTA)) for (n, t), q in zip(odm, wagi)]
+        if pary:  # wersja trudniejsza: także dwie przyczyny naraz (tarcie + kamera); każda z 6 możliwości (4 pojedyncze, para, „żadna z listy”) po 1/6
+            T, K = ([h for h in H if h[0] == p] for p in ("tarcie", "kamera"))
+            H = [(p, n, t, q * 4 / 6) for p, n, t, q in H] + [("tarcie+kamera", f"{a[1]} + {b[1]}", replace(b[2], a=a[2].a), a[3] * 4 * b[3] * 4 / 6) for a in T for b in K]
         return H
 
     def przewidz(s, th, ruch, obs=None, skala=1.0):
@@ -225,12 +229,19 @@ def wiarygodnosc(blad, sigma, obciecie=3.0):
 class Bayes:
     """Rozkład po hipotezach, aktualizowany po każdym pchnięciu i ruchu-pytaniu. Start epizodu: rozkład a priori z pliku (zero pamięci)."""
 
-    def __init__(s, bib):
-        s.b, s.H = bib, bib.hipotezy()
+    def __init__(s, bib, zadna=None):
+        """zadna = c (wersja trudniejsza): dodatkowa możliwość „żadna z listy” o stałej wiarygodności jak przy błędzie c odchyleń w każdym
+        wymiarze pomiaru — wygrywa, gdy żadna hipoteza z listy nie tłumaczy pomiarów lepiej niż ten próg."""
+        s.b, s.zadna = bib, zadna
+        s.H = bib.hipotezy(pary=zadna is not None)
         s.reset()
 
     def reset(s):
-        s.lp = np.log([h[3] for h in s.H])
+        s.lp, s.lz = np.log([h[3] for h in s.H]), np.log(1 / 6)
+
+    def _z(s, wymiary):
+        if s.zadna is not None:
+            s.lz -= 0.5 * s.zadna ** 2 * wymiary
 
     @property
     def post(s):
@@ -238,21 +249,29 @@ class Bayes:
         return p / p.sum()
 
     def przyczyny(s):
-        return {p: float(sum(q for q, h in zip(s.post, s.H) if h[0] == p)) for p in U.LISTA}
+        if s.zadna is None:
+            return {p: float(sum(q for q, h in zip(s.post, s.H) if h[0] == p)) for p in U.LISTA}
+        m = max(s.lp.max(), s.lz)
+        w, z = np.exp(s.lp - m), np.exp(s.lz - m)
+        return dict({p: float(sum(q for q, h in zip(w, s.H) if h[0] == p) / (w.sum() + z)) for p in U.LISTA + ("tarcie+kamera",)}, zadna=float(z / (w.sum() + z)))
 
     def po_ruchu(s, ruch, wynik, obs=None, skala=1.0):
         """wynik: wektor pomiaru w tym samym układzie co Biblioteka.przewidz."""
         for j, h in enumerate(s.H):
             m, sg = s.b.przewidz(h[2], ruch, obs, skala)
             s.lp[j] += wiarygodnosc(np.asarray(wynik) - m, sg)
+        s._z(3)
 
     def po_pchnieciu(s, p):
         for j, h in enumerate(s.H):
             s.lp[j] += wiarygodnosc(s.b.blad_pchniecia(h[2], p), np.asarray(s.b.kal.s_p))
+        s._z(3)
 
     def po_dotyku(s, obs, styki, uzyte=None, skala=1.0, sigma=0.002):
         """Sprawdzenie po sukcesie: styk w punkcie z prawdopodobieństwem zależnym od zapasu (szum kamery i reszta uchybu serw ok. 2 mm)."""
         from math import erf
+        if s.zadna is not None:
+            s.lz += np.log(0.5) * sum(k is not None for k in styki)
         for j, h in enumerate(s.H):
             for m, k in zip(s.b.dotyk(h[2], obs, uzyte, skala), styki):
                 if k is not None:

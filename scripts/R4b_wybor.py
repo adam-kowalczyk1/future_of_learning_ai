@@ -36,12 +36,10 @@ if __name__ == "__main__":
                                 proby_pytan=float(np.mean([e["liczniki"]["pytania"] + e["liczniki"]["sprawdzenia"] for e in ep])))
             if not tab:
                 continue
-            naj = max(tab, key=lambda k: tab[k]["pole"])
-            ust = json.loads(naj)
-            brzeg = {}
-            for os_ in OSIE.get(u, ()):
-                w = sorted({json.loads(k)[os_] for k in tab}, key=lambda v: (isinstance(v, str), v))
-                brzeg[os_] = (not isinstance(ust[os_], str)) and ust[os_] in (w[0], w[-1])
+            zakres = {os_: sorted({json.loads(k)[os_] for k in tab}, key=lambda v: (isinstance(v, str), v)) for os_ in OSIE.get(u, ())}
+            na_brzegu = lambda k: {os_: (not isinstance(json.loads(k)[os_], str)) and json.loads(k)[os_] in (w[0], w[-1]) for os_, w in zakres.items()}
+            naj = max(tab, key=lambda k: (round(tab[k]["pole"], 6), -sum(na_brzegu(k).values())))  # przy remisie: ustawienie dalej od brzegu siatki
+            ust, brzeg = json.loads(naj), na_brzegu(naj)
             wyb[b][u] = dict(ust, _pole=tab[naj]["pole"], _na_brzegu=brzeg, _tabela=tab)
             print(b, u, "wybór", ust, f"pole {tab[naj]['pole']:.3f}", "brzeg", brzeg)
             for k, v in sorted(tab.items(), key=lambda kv: -kv[1]["pole"]):

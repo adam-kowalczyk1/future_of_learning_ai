@@ -41,7 +41,19 @@ OUT = Path("logs/R4b")
 BUDZET, OCENY, N_CELOW, KRYT = 60, (0, 5, 10, 15, 20, 30, 40, 60), 30, (5.0, 5.0)
 PORAZKA_PO, MAX_PYTAN = 5, 8  # porażka = cel roboczy nieosiągnięty w tylu pchnięciach (IDENT, H); najwyżej tyle pytań z rzędu
 UCZNIOWIE = ("A_KOREKTA", "C_PIEC", "BAYES", "IDENT")
-NR = {p: i for i, p in enumerate(U.LISTA + ("stol", "brak"))}
+DODATKOWI = {}  # uczniowie z modelem językowym: nazwa → fabryka(w, stos, rng, bib, kal, kontekst, **ustawienia); wypełnia scripts/R4b_h.py
+NR = {p: i for i, p in enumerate(U.LISTA + ("stol", "brak", "tarcie+kamera"))}
+
+
+def losuj_epizody_trudne(seed):
+    """Wersja trudniejsza: na ziarno 4 epizody w losowej kolejności — dwa z dwiema przyczynami naraz (tarcie ×0,5 i ×2, każde z losową odmianą
+    błędu kamery), jeden z przyczyną SPOZA listy (stół pochylony o 10°, losowa oś i znak) i jeden z jedną przyczyną z listy (losową)."""
+    rng = np.random.default_rng([seed, 777])
+    kam = lambda: [x for x in U.losuj_epizody(int(rng.integers(1 << 30))) if x["przyczyna"] == "kamera"][0]
+    ep = [dict(przyczyna="tarcie+kamera", skladowe=[dict(przyczyna="tarcie", mnoznik=m), kam()]) for m in (0.5, 2.0)]
+    ep.append(dict(przyczyna="stol", deg=float(10 * rng.choice([-1, 1])), os=str(rng.choice(["x", "y"]))))
+    ep.append(U.losuj_epizody(int(rng.integers(1 << 30)))[0])
+    return [ep[i] for i in rng.permutation(4)]
 
 
 def cele(body, seed, n=N_CELOW):
@@ -74,7 +86,7 @@ class Stos:
     """Sterowanie z warstwą napraw: poprawka obrazu kamery, skala poleceń stawów, skala przewidywanego skutku pchnięcia."""
 
     def __init__(s, przew, sym, po=None):
-        s.przew0, s.sym, s.po, s.n = przew, sym, po, L.NOMINALNA
+        s.przew0, s.sym, s.po, s.n, s.tempo = przew, sym, po, L.NOMINALNA, 1.0
 
     def widz(s, obs):
         return np.r_[U.obraz_odwr(obs[:2], np.asarray(s.n.przes), s.n.obrot), obs[2] - s.n.obrot]
@@ -100,7 +112,7 @@ class Stos:
 def ocen(stos, we, zad, rng, przesun=0.0):
     """PRAWDZIWY sukces (sędzia z prawdziwego stanu) na celach testowych; robot steruje przez własną kamerę i bieżące naprawy.
     przesun > 0: cele przesunięte o tyle metrów w losowym kierunku (odporność)."""
-    we.skala_polecen, wyn, sym = stos.skala, [], stos.sym
+    we.skala_polecen, we.tempo, wyn, sym = stos.skala, stos.tempo, [], stos.sym
     for st0, cel in zad:
         if przesun:
             f = rng.uniform(-np.pi, np.pi)
@@ -159,11 +171,12 @@ class Uczen:
         r = w.pchnij(phi, sk, d, przed=st)
         s.n_cel += 1
         s.licz["pchniecia"] += 1
-        wpis = dict(typ="pchniecie", wykonane=bool(r["wykonane"]), poza=bool(r["poza"]))
+        wpis = dict(typ="pchniecie", wykonane=bool(r["wykonane"]), poza=bool(r["poza"]), polecenie=[round(phi, 4), round(sk, 4), round(d, 4)])
         if r["wykonane"]:
             po = s.stos.widz(r["po"])
-            e = E9.skutek(st, po, phi, s.sym) - E9.skutek(st, nxt, phi, s.sym)
-            wpis.update(blad_mm=float(1e3 * np.hypot(e[0], e[1])), blad_deg=float(np.degrees(abs(e[2]))))
+            zm, prz = E9.skutek(st, po, phi, s.sym), E9.skutek(st, nxt, phi, s.sym)
+            e = zm - prz
+            wpis.update(blad_mm=float(1e3 * np.hypot(e[0], e[1])), blad_deg=float(np.degrees(abs(e[2]))), przewidziany=np.round(prz, 4).tolist(), zmierzony=np.round(zm, 4).tolist())
             s.po_pchnieciu(dict(obs=surowe, phi=phi, sk=sk, d=d, uzyte=st, skala=s.stos.skala, po=np.asarray(r["po"], float)), st, po)
         if r["poza"]:
             w.reset()
@@ -247,7 +260,8 @@ class CPiec(Uczen):
                 if len(s.bledy[reg0]) >= 10 and np.mean(s.bledy[reg0][-5:]) >= np.mean(s.bledy[reg0][-10:-5]):
                     s.bramka[reg0] = t + 50
                 M.dodaj(x, y)
-                wpis.update(blad_mm=float(1e3 * np.hypot(e[0], e[1])), blad_deg=float(np.degrees(abs(e[2]))), U=float(Un[0]), V=float(V[0]))
+                wpis.update(blad_mm=float(1e3 * np.hypot(e[0], e[1])), blad_deg=float(np.degrees(abs(e[2]))), U=float(Un[0]), V=float(V[0]), polecenie=[round(float(phi[i]), 4), round(float(sk[i]), 4), round(float(d[i]), 4)],
+                            przewidziany=np.round(mu[0], 4).tolist(), zmierzony=np.round(y, 4).tolist())
                 if r["poza"]:
                     w.reset()
         if (t + 1) % R4.CO_UCZ == 0 and len(M.X) > M.od:
@@ -332,9 +346,9 @@ class Diagnosta(Uczen):
 
 
 class Bayes(Diagnosta):
-    def __init__(s, w, stos, rng, bib, kal=None, prog=PORAZKA_PO, pewnosc=0.8, n_tarcie=10):
+    def __init__(s, w, stos, rng, bib, kal=None, prog=PORAZKA_PO, pewnosc=0.8, n_tarcie=10, zadna=None):
         super().__init__(w, stos, rng, bib, kal)
-        s.B, s.porazka_po, s.pewnosc, s.n_tarcie = L.Bayes(bib), prog, pewnosc, n_tarcie
+        s.B, s.porazka_po, s.pewnosc, s.n_tarcie = L.Bayes(bib, zadna), prog, pewnosc, n_tarcie
 
     def krok(s):
         if s.tryb_pytan:
@@ -353,23 +367,25 @@ class Bayes(Diagnosta):
 
     def napraw(s, przyczyna):
         """Naprawa dla rozpoznanej przyczyny; wielkość z pomiarów, a gdy ich brak — z najbardziej prawdopodobnej odmiany."""
+        if przyczyna == "zadna":  # wersja trudniejsza: nic z listy nie pasuje — żadnej naprawy
+            return s.ustaw_naprawe(przyczyna, L.NOMINALNA)
         th = max(((q, h[2]) for q, h in zip(s.B.post, s.B.H) if h[0] == przyczyna), key=lambda x: x[0])[1]
         n = L.NOMINALNA
-        if przyczyna == "kamera":
+        if "kamera" in przyczyna:
             zn = [m for m in s.zn if m["skala"] == 1.0]
             pz, ob = s.bib.dopasuj_kamere(zn) if zn else (th.przes, th.obrot)
             n = replace(n, przes=tuple(pz), obrot=ob)
         elif przyczyna == "naped":
             n = replace(n, droga=s.bib.dopasuj_naped(s.zn) if s.zn else th.droga)
-        elif przyczyna == "tarcie":
-            n = replace(n, a=s.bib.dopasuj_tarcie(s.pch[-s.n_tarcie:]) if s.pch else th.a)
+        if "tarcie" in przyczyna:  # przy parze: skala skutku liczona już z poprawką kamery
+            n = replace(n, a=s.bib.dopasuj_tarcie(s.pch[-s.n_tarcie:], n) if s.pch else th.a)
         s.ustaw_naprawe(przyczyna, n)
 
     def po_pchnieciu(s, p, st, po):
         super().po_pchnieciu(p, st, po)
         s.B.po_pchnieciu(p)
-        if s.deklaracja == "tarcie":  # skala skutku liczona na bieżąco z ostatnich pchnięć
-            s.ustaw_naprawe("tarcie", replace(L.NOMINALNA, a=s.bib.dopasuj_tarcie(s.pch[-s.n_tarcie:])))
+        if s.deklaracja in ("tarcie", "tarcie+kamera"):  # skala skutku liczona na bieżąco z ostatnich pchnięć
+            s.ustaw_naprawe(s.deklaracja, replace(s.stos.n, a=s.bib.dopasuj_tarcie(s.pch[-s.n_tarcie:], s.stos.n)))
 
     def po_pytaniu(s, ruch, wynik, pch):
         if pch is None:
@@ -396,9 +412,9 @@ class Ident(Diagnosta):
     """Klasyczna identyfikacja bez wyboru: po pierwszej porażce stały zestaw ruchów-pytań, potem dopasowanie wszystkich parametrów naraz
     (po każdej kolejnej porażce i złym sprawdzeniu dopasowanie od nowa, już bez ruchów-pytań)."""
 
-    def __init__(s, w, stos, rng, bib, kal=None, lam=1.0, n_pch=10):
+    def __init__(s, w, stos, rng, bib, kal=None, lam=1.0, n_pch=10, zadna=None):
         super().__init__(w, stos, rng, bib, kal)
-        s.lam, s.n_pch, s.kolejka, s.zestaw_zrobiony, s.odch = lam, n_pch, [], False, None
+        s.lam, s.n_pch, s.kolejka, s.zestaw_zrobiony, s.odch, s.zadna = lam, n_pch, [], False, None, zadna
 
     def po_porazce(s):
         if not s.zestaw_zrobiony:
@@ -433,6 +449,11 @@ class Ident(Diagnosta):
         naj = max(grupy, key=grupy.get)
         # deklaracja: odchylenie o co najmniej połowę najmniejszej odmiany z pliku; inaczej opóźnienie (≥ połowa z 3 kroków); inaczej — przez
         # wykluczenie — tarcie (plik mówi, że zaszła jedna z czterech przyczyn; BAYES ma tę samą wiedzę w rozkładzie a priori)
+        if s.zadna is not None:  # wersja trudniejsza: „żadna z listy”, gdy reszta dopasowania zostaje ponad progiem; para, gdy odchylają się obie grupy
+            if s.bib.reszta > s.zadna:
+                return "zadna", L.NOMINALNA
+            if grupy["tarcie"] >= 0.5 and grupy["kamera"] >= 0.5:
+                return "tarcie+kamera", th
         return (naj if grupy[naj] >= 0.5 else ("opoznienie" if th.opozn >= 1.5 else "tarcie")), th
 
     def dopasuj(s):
@@ -480,12 +501,13 @@ def kalibracja(body, powt=5, n_pch=100):
     return L.Kalibracja(e0=d["e0"], t0=d["t0"], s_zn=d["s_zn"], s_t=d["s_t"], s_p=tuple(d["s_p"]), mapa=d["mapa"]), d["proby"]
 
 
-def epizod(uczen, body, seed, z, zrodlo="main", ust=None, budzet=BUDZET, oceny=OCENY, n_celow=N_CELOW, lata=True):
+def epizod(uczen, body, seed, z, zrodlo="main", ust=None, budzet=BUDZET, oceny=OCENY, n_celow=N_CELOW, lata=True, kontekst=None):
     """Jeden epizod z ukrytą przyczyną z. Wszystko tworzone od nowa; losowania zależą tylko od (ziarno, przyczyna) — zero pamięci."""
     ust, k, nr = ust or {}, E9.BODIES[body], NR[z["przyczyna"]]
     torch.manual_seed(1000 * seed + nr)
     zad, _ = cele(body, seed, n_celow)
-    w, we = U.Ukryty(k, seed=[seed, nr, 1], zmiany=[z], lata=lata), U.Ukryty(k, seed=[seed, nr, 2], zmiany=[z], lata=lata)
+    zm = z.get("skladowe", [z])
+    w, we = U.Ukryty(k, seed=[seed, nr, 1], zmiany=zm, lata=lata), U.Ukryty(k, seed=[seed, nr, 2], zmiany=zm, lata=lata)
     rng, rng_o = np.random.default_rng([seed, nr, 3]), np.random.default_rng([seed, nr, 4])
     kal, n_kal, koszt = None, 0, dict(proby=0, kroki_uczenia=0)
     if uczen == "A_KOREKTA":
@@ -502,7 +524,10 @@ def epizod(uczen, body, seed, z, zrodlo="main", ust=None, budzet=BUDZET, oceny=O
         else:
             kal, n_kal = kalibracja(body)
             bib = L.Biblioteka(w, przew, k.sym, kal)
-            U_ = Bayes(w, stos, rng, bib, kal, **ust) if uczen == "BAYES" else Ident(w, stos, rng, bib, kal, **ust)
+            if uczen in DODATKOWI:
+                U_ = DODATKOWI[uczen](w, stos, rng, bib, kal, dict(kontekst or {}, body=body, seed=seed, budzet=budzet), **ust)
+            else:
+                U_ = Bayes(w, stos, rng, bib, kal, **ust) if uczen == "BAYES" else Ident(w, stos, rng, bib, kal, **ust)
     w.reset()
     log, krzywa = [], {}
     for t in range(budzet + 1):
@@ -517,8 +542,8 @@ def epizod(uczen, body, seed, z, zrodlo="main", ust=None, budzet=BUDZET, oceny=O
         log.append(dict(t=t, deklaracja=U_.deklaracja, **wpis, **U_.stan_dziennika()))
     if stos.po is not None:
         stos.przew0.reset()
-    return dict(zmiana=z, oceny=krzywa, przesuniete_5mm=ocen(stos, we, zad, rng_o, przesun=0.005), deklaracja=U_.deklaracja, deklaracja_koncowa=U_.koniec(), naprawy=U_.naprawy, liczniki=U_.licz, proby=w.proby,
-                dziennik=log, kroki_uczenia_po_zmianie=getattr(U_, "n_ucz", 0), koszt_z_gory=dict(koszt, proby_kalibracji=n_kal), czas_symulacji_s=w.czas_sym + we.czas_sym)
+    return dict(zmiana=z, oceny=krzywa, przesuniete_5mm=ocen(stos, we, zad, rng_o, przesun=0.005), deklaracja=U_.deklaracja, deklaracja_koncowa=U_.koniec() if budzet else None, naprawy=U_.naprawy, liczniki=U_.licz, proby=w.proby,
+                dziennik=log, kroki_uczenia_po_zmianie=getattr(U_, "n_ucz", 0), koszt_z_gory=dict(koszt, proby_kalibracji=n_kal), czas_symulacji_s=w.czas_sym + we.czas_sym, **(U_.dodatkowe() if budzet and hasattr(U_, "dodatkowe") else {}))
 
 
 def przed_zmiana(uczen, body, seed, zrodlo="main", ust=None, n_celow=N_CELOW):
@@ -530,11 +555,12 @@ def plik(tag, body, uczen, ust, seed):
     return OUT / (f"{tag}_{body}_{uczen}" + "".join(f"_{k}{v}" for k, v in (ust or {}).items()) + f"_s{seed}.json")
 
 
-def bieg(uczen, body, seed, zrodlo="main", ust=None, tag="R4b", epizody=None, **kw):
+def bieg(uczen, body, seed, zrodlo="main", ust=None, tag="R4b", epizody=None, numery=None, trudna=False, **kw):
+    epizody = epizody or (losuj_epizody_trudne(seed) if trudna else None)
     t0 = time.time()
     OUT.mkdir(parents=True, exist_ok=True)
     out = dict(uczen=uczen, cialo=body, seed=seed, zrodlo=zrodlo, ustawienia=ust or {}, plik_przyczyn=U.skrot(), cele=cele(body, seed, kw.get("n_celow", N_CELOW))[1], budzet=kw.get("budzet", BUDZET),
-               przed=przed_zmiana(uczen, body, seed, zrodlo, ust, kw.get("n_celow", N_CELOW)), epizody=[epizod(uczen, body, seed, z, zrodlo, ust, **kw) for z in (epizody or U.losuj_epizody(seed))])
+               przed=przed_zmiana(uczen, body, seed, zrodlo, ust, kw.get("n_celow", N_CELOW)), epizody=[epizod(uczen, body, seed, z, zrodlo, ust, kontekst=dict(tag=tag, nr_epizodu=i), **kw) for i, z in enumerate(epizody or U.losuj_epizody(seed)) if numery is None or i in numery])
     out["czas_s"] = time.time() - t0
     R4._zapisz(plik(tag, body, uczen, ust, seed), lambda p: Path(p).write_text(json.dumps(out, default=lambda o: o.tolist() if hasattr(o, "tolist") else float(o))))
     return out
@@ -544,6 +570,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("tag"); ap.add_argument("--body", required=True); ap.add_argument("--uczen", required=True, choices=UCZNIOWIE); ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--zrodlo", default="main"); ap.add_argument("--ust", default="", help="ustawienia ucznia: K=0.5,forma=stala")
+    ap.add_argument("--trudna", action="store_true", help="wersja trudniejsza: dwie przyczyny naraz i przyczyna spoza listy")
     a = ap.parse_args()
 
     def liczba(v):
@@ -557,5 +584,5 @@ if __name__ == "__main__":
     ust = {k: liczba(v) for k, v in (x.split("=") for x in a.ust.split(",") if x)}
     if plik(a.tag, a.body, a.uczen, ust, a.seed).exists():  # bieg wznawialny: gotowy wynik pomijam
         sys.exit(0)
-    o = bieg(a.uczen, a.body, a.seed, a.zrodlo, ust, a.tag)
+    o = bieg(a.uczen, a.body, a.seed, a.zrodlo, ust, a.tag, trudna=a.trudna)
     print(f"koniec {a.uczen} {a.body} {a.seed} przed {o['przed']['sukces']:.2f} " + " | ".join(f"{e['zmiana']['przyczyna']}: {[round(v['sukces'], 2) for v in e['oceny'].values()]} dekl {e['deklaracja']}" for e in o["epizody"]) + f" czas {o['czas_s']:.0f}", flush=True)

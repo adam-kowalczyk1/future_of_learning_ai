@@ -1,0 +1,996 @@
+{
+ "KW": {
+  "A_KOREKTA": {
+   "K": 0.25,
+   "forma": "prop",
+   "_pole": 0.5546875,
+   "_na_brzegu": {
+    "K": false,
+    "forma": false
+   },
+   "_tabela": {
+    "{\"K\": 0.0, \"forma\": \"stala\"}": {
+     "pole": 0.5416666666666666,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.372,
+      "naped": 0.64,
+      "opoznienie": 0.608,
+      "tarcie": 0.547
+     },
+     "trafne_deklaracje": null,
+     "proby_pytan": 0.0
+    },
+    "{\"K\": 0.125, \"forma\": \"prop\"}": {
+     "pole": 0.5413194444444445,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.377,
+      "naped": 0.617,
+      "opoznienie": 0.648,
+      "tarcie": 0.523
+     },
+     "trafne_deklaracje": null,
+     "proby_pytan": 0.0
+    },
+    "{\"K\": 0.125, \"forma\": \"srednia3\"}": {
+     "pole": 0.5456597222222221,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.398,
+      "naped": 0.658,
+      "opoznienie": 0.617,
+      "tarcie": 0.51
+     },
+     "trafne_deklaracje": null,
+     "proby_pytan": 0.0
+    },
+    "{\"K\": 0.125, \"forma\": \"stala\"}": {
+     "pole": 0.5329861111111112,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.344,
+      "naped": 0.653,
+      "opoznienie": 0.627,
+      "tarcie": 0.508
+     },
+     "trafne_deklaracje": null,
+     "proby_pytan": 0.0
+    },
+    "{\"K\": 0.25, \"forma\": \"prop\"}": {
+     "pole": 0.5546875,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.391,
+      "naped": 0.637,
+      "opoznienie": 0.633,
+      "tarcie": 0.558
+     },
+     "trafne_deklaracje": null,
+     "proby_pytan": 0.0
+    },
+    "{\"K\": 0.25, \"forma\": \"srednia3\"}": {
+     "pole": 0.5340277777777778,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.378,
+      "naped": 0.646,
+      "opoznienie": 0.594,
+      "tarcie": 0.519
+     },
+     "trafne_deklaracje": null,
+     "proby_pytan": 0.0
+    },
+    "{\"K\": 0.25, \"forma\": \"stala\"}": {
+     "pole": 0.525,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.352,
+      "naped": 0.609,
+      "opoznienie": 0.597,
+      "tarcie": 0.542
+     },
+     "trafne_deklaracje": null,
+     "proby_pytan": 0.0
+    },
+    "{\"K\": 0.5, \"forma\": \"prop\"}": {
+     "pole": 0.5243055555555556,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.349,
+      "naped": 0.651,
+      "opoznienie": 0.59,
+      "tarcie": 0.508
+     },
+     "trafne_deklaracje": null,
+     "proby_pytan": 0.0
+    },
+    "{\"K\": 0.5, \"forma\": \"srednia3\"}": {
+     "pole": 0.5190972222222222,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.381,
+      "naped": 0.645,
+      "opoznienie": 0.6,
+      "tarcie": 0.45
+     },
+     "trafne_deklaracje": null,
+     "proby_pytan": 0.0
+    },
+    "{\"K\": 0.5, \"forma\": \"stala\"}": {
+     "pole": 0.5302083333333334,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.387,
+      "naped": 0.66,
+      "opoznienie": 0.606,
+      "tarcie": 0.468
+     },
+     "trafne_deklaracje": null,
+     "proby_pytan": 0.0
+    },
+    "{\"K\": 1.0, \"forma\": \"prop\"}": {
+     "pole": 0.3109375,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.215,
+      "naped": 0.419,
+      "opoznienie": 0.381,
+      "tarcie": 0.228
+     },
+     "trafne_deklaracje": null,
+     "proby_pytan": 0.0
+    },
+    "{\"K\": 1.0, \"forma\": \"srednia3\"}": {
+     "pole": 0.38402777777777775,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.286,
+      "naped": 0.531,
+      "opoznienie": 0.43,
+      "tarcie": 0.29
+     },
+     "trafne_deklaracje": null,
+     "proby_pytan": 0.0
+    },
+    "{\"K\": 1.0, \"forma\": \"stala\"}": {
+     "pole": 0.3446180555555556,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.267,
+      "naped": 0.428,
+      "opoznienie": 0.401,
+      "tarcie": 0.282
+     },
+     "trafne_deklaracje": null,
+     "proby_pytan": 0.0
+    }
+   }
+  },
+  "BAYES": {
+   "pewnosc": 0.8,
+   "prog": 10,
+   "_pole": 0.6968749999999999,
+   "_na_brzegu": {
+    "prog": true,
+    "pewnosc": false
+   },
+   "_tabela": {
+    "{\"pewnosc\": 0.7, \"prog\": 10}": {
+     "pole": 0.6968749999999999,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.526,
+      "naped": 0.81,
+      "opoznienie": 0.788,
+      "tarcie": 0.663
+     },
+     "trafne_deklaracje": 1.0,
+     "proby_pytan": 6.75
+    },
+    "{\"pewnosc\": 0.8, \"prog\": 10}": {
+     "pole": 0.6968749999999999,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.526,
+      "naped": 0.81,
+      "opoznienie": 0.788,
+      "tarcie": 0.663
+     },
+     "trafne_deklaracje": 1.0,
+     "proby_pytan": 6.875
+    },
+    "{\"pewnosc\": 0.95, \"prog\": 10}": {
+     "pole": 0.6803819444444446,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.523,
+      "naped": 0.798,
+      "opoznienie": 0.788,
+      "tarcie": 0.613
+     },
+     "trafne_deklaracje": 1.0,
+     "proby_pytan": 8.125
+    },
+    "{\"pewnosc\": 0.9, \"prog\": 10}": {
+     "pole": 0.6842013888888889,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.526,
+      "naped": 0.81,
+      "opoznienie": 0.788,
+      "tarcie": 0.613
+     },
+     "trafne_deklaracje": 0.875,
+     "proby_pytan": 7.125
+    },
+    "{\"pewnosc\": 0.7, \"prog\": 3}": {
+     "pole": 0.6467013888888888,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.458,
+      "naped": 0.793,
+      "opoznienie": 0.694,
+      "tarcie": 0.641
+     },
+     "trafne_deklaracje": 1.0,
+     "proby_pytan": 9.0
+    },
+    "{\"pewnosc\": 0.8, \"prog\": 3}": {
+     "pole": 0.6767361111111111,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.496,
+      "naped": 0.793,
+      "opoznienie": 0.788,
+      "tarcie": 0.63
+     },
+     "trafne_deklaracje": 1.0,
+     "proby_pytan": 8.125
+    },
+    "{\"pewnosc\": 0.95, \"prog\": 3}": {
+     "pole": 0.6465277777777777,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.496,
+      "naped": 0.793,
+      "opoznienie": 0.703,
+      "tarcie": 0.594
+     },
+     "trafne_deklaracje": 0.75,
+     "proby_pytan": 9.375
+    },
+    "{\"pewnosc\": 0.9, \"prog\": 3}": {
+     "pole": 0.6701388888888888,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.496,
+      "naped": 0.793,
+      "opoznienie": 0.762,
+      "tarcie": 0.63
+     },
+     "trafne_deklaracje": 0.875,
+     "proby_pytan": 9.875
+    },
+    "{\"pewnosc\": 0.7, \"prog\": 5}": {
+     "pole": 0.6708333333333334,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.667,
+      "naped": 0.782,
+      "opoznienie": 0.678,
+      "tarcie": 0.557
+     },
+     "trafne_deklaracje": 0.75,
+     "proby_pytan": 8.0
+    },
+    "{\"pewnosc\": 0.8, \"prog\": 5}": {
+     "pole": 0.6526041666666667,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.526,
+      "naped": 0.782,
+      "opoznienie": 0.745,
+      "tarcie": 0.557
+     },
+     "trafne_deklaracje": 0.75,
+     "proby_pytan": 9.0
+    },
+    "{\"pewnosc\": 0.95, \"prog\": 5}": {
+     "pole": 0.6578125,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.56,
+      "naped": 0.782,
+      "opoznienie": 0.735,
+      "tarcie": 0.554
+     },
+     "trafne_deklaracje": 0.75,
+     "proby_pytan": 9.625
+    },
+    "{\"pewnosc\": 0.9, \"prog\": 5}": {
+     "pole": 0.6776041666666667,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.629,
+      "naped": 0.782,
+      "opoznienie": 0.745,
+      "tarcie": 0.554
+     },
+     "trafne_deklaracje": 0.75,
+     "proby_pytan": 10.125
+    }
+   }
+  },
+  "IDENT": {
+   "lam": 1.0,
+   "n_pch": 10,
+   "_pole": 0.7357638888888889,
+   "_na_brzegu": {
+    "lam": false,
+    "n_pch": false
+   },
+   "_tabela": {
+    "{\"lam\": 0.1, \"n_pch\": 10}": {
+     "pole": 0.6748263888888889,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.626,
+      "naped": 0.758,
+      "opoznienie": 0.715,
+      "tarcie": 0.6
+     },
+     "trafne_deklaracje": 0.5,
+     "proby_pytan": 12.375
+    },
+    "{\"lam\": 0.1, \"n_pch\": 20}": {
+     "pole": 0.6918402777777777,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.627,
+      "naped": 0.769,
+      "opoznienie": 0.744,
+      "tarcie": 0.626
+     },
+     "trafne_deklaracje": 0.5,
+     "proby_pytan": 12.5
+    },
+    "{\"lam\": 0.1, \"n_pch\": 5}": {
+     "pole": 0.6673611111111111,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.709,
+      "naped": 0.701,
+      "opoznienie": 0.742,
+      "tarcie": 0.517
+     },
+     "trafne_deklaracje": 0.375,
+     "proby_pytan": 12.625
+    },
+    "{\"lam\": 1.0, \"n_pch\": 10}": {
+     "pole": 0.7357638888888889,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.726,
+      "naped": 0.78,
+      "opoznienie": 0.741,
+      "tarcie": 0.697
+     },
+     "trafne_deklaracje": 0.625,
+     "proby_pytan": 12.75
+    },
+    "{\"lam\": 1.0, \"n_pch\": 20}": {
+     "pole": 0.7178819444444444,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.669,
+      "naped": 0.762,
+      "opoznienie": 0.73,
+      "tarcie": 0.71
+     },
+     "trafne_deklaracje": 0.625,
+     "proby_pytan": 12.375
+    },
+    "{\"lam\": 1.0, \"n_pch\": 5}": {
+     "pole": 0.7053819444444445,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.68,
+      "naped": 0.751,
+      "opoznienie": 0.769,
+      "tarcie": 0.622
+     },
+     "trafne_deklaracje": 0.75,
+     "proby_pytan": 13.0
+    },
+    "{\"lam\": 10.0, \"n_pch\": 10}": {
+     "pole": 0.71875,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.696,
+      "naped": 0.75,
+      "opoznienie": 0.763,
+      "tarcie": 0.666
+     },
+     "trafne_deklaracje": 0.75,
+     "proby_pytan": 12.5
+    },
+    "{\"lam\": 10.0, \"n_pch\": 20}": {
+     "pole": 0.7201388888888889,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.688,
+      "naped": 0.774,
+      "opoznienie": 0.755,
+      "tarcie": 0.665
+     },
+     "trafne_deklaracje": 0.75,
+     "proby_pytan": 13.875
+    },
+    "{\"lam\": 10.0, \"n_pch\": 5}": {
+     "pole": 0.7045138888888889,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.658,
+      "naped": 0.755,
+      "opoznienie": 0.749,
+      "tarcie": 0.656
+     },
+     "trafne_deklaracje": 0.75,
+     "proby_pytan": 13.25
+    },
+    "{\"lam\": 100.0, \"n_pch\": 10}": {
+     "pole": 0.6954861111111111,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.597,
+      "naped": 0.781,
+      "opoznienie": 0.756,
+      "tarcie": 0.649
+     },
+     "trafne_deklaracje": 0.25,
+     "proby_pytan": 14.125
+    },
+    "{\"lam\": 100.0, \"n_pch\": 20}": {
+     "pole": 0.6927083333333333,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.603,
+      "naped": 0.767,
+      "opoznienie": 0.758,
+      "tarcie": 0.642
+     },
+     "trafne_deklaracje": 0.25,
+     "proby_pytan": 11.375
+    },
+    "{\"lam\": 100.0, \"n_pch\": 5}": {
+     "pole": 0.7038194444444444,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.59,
+      "naped": 0.756,
+      "opoznienie": 0.776,
+      "tarcie": 0.694
+     },
+     "trafne_deklaracje": 0.25,
+     "proby_pytan": 13.25
+    }
+   }
+  },
+  "C_PIEC": {
+   "_pole": 0.6815972222222222,
+   "_na_brzegu": {},
+   "_tabela": {
+    "{}": {
+     "pole": 0.6815972222222222,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.496,
+      "naped": 0.78,
+      "opoznienie": 0.757,
+      "tarcie": 0.694
+     },
+     "trafne_deklaracje": null,
+     "proby_pytan": 0.0
+    }
+   }
+  }
+ },
+ "PR": {
+  "A_KOREKTA": {
+   "K": 0.5,
+   "forma": "prop",
+   "_pole": 0.3975694444444444,
+   "_na_brzegu": {
+    "K": false,
+    "forma": false
+   },
+   "_tabela": {
+    "{\"K\": 0.0, \"forma\": \"stala\"}": {
+     "pole": 0.2989583333333333,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.217,
+      "naped": 0.348,
+      "opoznienie": 0.307,
+      "tarcie": 0.324
+     },
+     "trafne_deklaracje": null,
+     "proby_pytan": 0.0
+    },
+    "{\"K\": 0.125, \"forma\": \"prop\"}": {
+     "pole": 0.3206597222222222,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.224,
+      "naped": 0.362,
+      "opoznienie": 0.34,
+      "tarcie": 0.357
+     },
+     "trafne_deklaracje": null,
+     "proby_pytan": 0.0
+    },
+    "{\"K\": 0.125, \"forma\": \"srednia3\"}": {
+     "pole": 0.2911458333333333,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.203,
+      "naped": 0.309,
+      "opoznienie": 0.309,
+      "tarcie": 0.344
+     },
+     "trafne_deklaracje": null,
+     "proby_pytan": 0.0
+    },
+    "{\"K\": 0.125, \"forma\": \"stala\"}": {
+     "pole": 0.32187499999999997,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.231,
+      "naped": 0.355,
+      "opoznienie": 0.358,
+      "tarcie": 0.344
+     },
+     "trafne_deklaracje": null,
+     "proby_pytan": 0.0
+    },
+    "{\"K\": 0.25, \"forma\": \"prop\"}": {
+     "pole": 0.38437499999999997,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.256,
+      "naped": 0.448,
+      "opoznienie": 0.388,
+      "tarcie": 0.446
+     },
+     "trafne_deklaracje": null,
+     "proby_pytan": 0.0
+    },
+    "{\"K\": 0.25, \"forma\": \"srednia3\"}": {
+     "pole": 0.3331597222222222,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.209,
+      "naped": 0.368,
+      "opoznienie": 0.36,
+      "tarcie": 0.395
+     },
+     "trafne_deklaracje": null,
+     "proby_pytan": 0.0
+    },
+    "{\"K\": 0.25, \"forma\": \"stala\"}": {
+     "pole": 0.36493055555555554,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.212,
+      "naped": 0.444,
+      "opoznienie": 0.385,
+      "tarcie": 0.419
+     },
+     "trafne_deklaracje": null,
+     "proby_pytan": 0.0
+    },
+    "{\"K\": 0.5, \"forma\": \"prop\"}": {
+     "pole": 0.3975694444444444,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.24,
+      "naped": 0.455,
+      "opoznienie": 0.467,
+      "tarcie": 0.428
+     },
+     "trafne_deklaracje": null,
+     "proby_pytan": 0.0
+    },
+    "{\"K\": 0.5, \"forma\": \"srednia3\"}": {
+     "pole": 0.33576388888888886,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.247,
+      "naped": 0.393,
+      "opoznienie": 0.364,
+      "tarcie": 0.34
+     },
+     "trafne_deklaracje": null,
+     "proby_pytan": 0.0
+    },
+    "{\"K\": 0.5, \"forma\": \"stala\"}": {
+     "pole": 0.3887152777777778,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.249,
+      "naped": 0.47,
+      "opoznienie": 0.399,
+      "tarcie": 0.436
+     },
+     "trafne_deklaracje": null,
+     "proby_pytan": 0.0
+    },
+    "{\"K\": 1.0, \"forma\": \"prop\"}": {
+     "pole": 0.24131944444444448,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.153,
+      "naped": 0.29,
+      "opoznienie": 0.254,
+      "tarcie": 0.268
+     },
+     "trafne_deklaracje": null,
+     "proby_pytan": 0.0
+    },
+    "{\"K\": 1.0, \"forma\": \"srednia3\"}": {
+     "pole": 0.2373263888888889,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.174,
+      "naped": 0.24,
+      "opoznienie": 0.256,
+      "tarcie": 0.278
+     },
+     "trafne_deklaracje": null,
+     "proby_pytan": 0.0
+    },
+    "{\"K\": 1.0, \"forma\": \"stala\"}": {
+     "pole": 0.21857638888888892,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.17,
+      "naped": 0.238,
+      "opoznienie": 0.24,
+      "tarcie": 0.226
+     },
+     "trafne_deklaracje": null,
+     "proby_pytan": 0.0
+    }
+   }
+  },
+  "BAYES": {
+   "pewnosc": 0.9,
+   "prog": 5,
+   "_pole": 0.6836805555555556,
+   "_na_brzegu": {
+    "prog": false,
+    "pewnosc": false
+   },
+   "_tabela": {
+    "{\"pewnosc\": 0.7, \"prog\": 10}": {
+     "pole": 0.6788194444444444,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.6,
+      "naped": 0.726,
+      "opoznienie": 0.703,
+      "tarcie": 0.687
+     },
+     "trafne_deklaracje": 0.5,
+     "proby_pytan": 8.125
+    },
+    "{\"pewnosc\": 0.8, \"prog\": 10}": {
+     "pole": 0.6729166666666666,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.599,
+      "naped": 0.726,
+      "opoznienie": 0.675,
+      "tarcie": 0.692
+     },
+     "trafne_deklaracje": 0.625,
+     "proby_pytan": 9.5
+    },
+    "{\"pewnosc\": 0.95, \"prog\": 10}": {
+     "pole": 0.6652777777777777,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.599,
+      "naped": 0.726,
+      "opoznienie": 0.647,
+      "tarcie": 0.69
+     },
+     "trafne_deklaracje": 0.625,
+     "proby_pytan": 10.5
+    },
+    "{\"pewnosc\": 0.9, \"prog\": 10}": {
+     "pole": 0.6708333333333333,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.599,
+      "naped": 0.726,
+      "opoznienie": 0.669,
+      "tarcie": 0.69
+     },
+     "trafne_deklaracje": 0.625,
+     "proby_pytan": 10.375
+    },
+    "{\"pewnosc\": 0.7, \"prog\": 3}": {
+     "pole": 0.656076388888889,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.539,
+      "naped": 0.724,
+      "opoznienie": 0.69,
+      "tarcie": 0.672
+     },
+     "trafne_deklaracje": 0.875,
+     "proby_pytan": 9.125
+    },
+    "{\"pewnosc\": 0.8, \"prog\": 3}": {
+     "pole": 0.6694444444444445,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.592,
+      "naped": 0.724,
+      "opoznienie": 0.69,
+      "tarcie": 0.672
+     },
+     "trafne_deklaracje": 0.75,
+     "proby_pytan": 10.0
+    },
+    "{\"pewnosc\": 0.95, \"prog\": 3}": {
+     "pole": 0.6746527777777778,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.615,
+      "naped": 0.724,
+      "opoznienie": 0.65,
+      "tarcie": 0.71
+     },
+     "trafne_deklaracje": 0.75,
+     "proby_pytan": 11.0
+    },
+    "{\"pewnosc\": 0.9, \"prog\": 3}": {
+     "pole": 0.6428819444444445,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.483,
+      "naped": 0.724,
+      "opoznienie": 0.681,
+      "tarcie": 0.685
+     },
+     "trafne_deklaracje": 0.75,
+     "proby_pytan": 10.0
+    },
+    "{\"pewnosc\": 0.7, \"prog\": 5}": {
+     "pole": 0.6800347222222223,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.643,
+      "naped": 0.683,
+      "opoznienie": 0.703,
+      "tarcie": 0.69
+     },
+     "trafne_deklaracje": 0.75,
+     "proby_pytan": 8.75
+    },
+    "{\"pewnosc\": 0.8, \"prog\": 5}": {
+     "pole": 0.6666666666666667,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.643,
+      "naped": 0.683,
+      "opoznienie": 0.65,
+      "tarcie": 0.69
+     },
+     "trafne_deklaracje": 0.625,
+     "proby_pytan": 9.75
+    },
+    "{\"pewnosc\": 0.95, \"prog\": 5}": {
+     "pole": 0.6453125,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.675,
+      "naped": 0.683,
+      "opoznienie": 0.647,
+      "tarcie": 0.576
+     },
+     "trafne_deklaracje": 0.875,
+     "proby_pytan": 11.75
+    },
+    "{\"pewnosc\": 0.9, \"prog\": 5}": {
+     "pole": 0.6836805555555556,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.662,
+      "naped": 0.683,
+      "opoznienie": 0.669,
+      "tarcie": 0.719
+     },
+     "trafne_deklaracje": 0.875,
+     "proby_pytan": 11.625
+    }
+   }
+  },
+  "IDENT": {
+   "lam": 10.0,
+   "n_pch": 10,
+   "_pole": 0.7048611111111112,
+   "_na_brzegu": {
+    "lam": false,
+    "n_pch": false
+   },
+   "_tabela": {
+    "{\"lam\": 0.1, \"n_pch\": 10}": {
+     "pole": 0.6321180555555556,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.581,
+      "naped": 0.628,
+      "opoznienie": 0.672,
+      "tarcie": 0.648
+     },
+     "trafne_deklaracje": 0.5,
+     "proby_pytan": 12.25
+    },
+    "{\"lam\": 0.1, \"n_pch\": 20}": {
+     "pole": 0.6607638888888889,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.626,
+      "naped": 0.654,
+      "opoznienie": 0.688,
+      "tarcie": 0.676
+     },
+     "trafne_deklaracje": 0.625,
+     "proby_pytan": 12.125
+    },
+    "{\"lam\": 0.1, \"n_pch\": 5}": {
+     "pole": 0.6019097222222222,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.542,
+      "naped": 0.616,
+      "opoznienie": 0.613,
+      "tarcie": 0.636
+     },
+     "trafne_deklaracje": 0.625,
+     "proby_pytan": 12.625
+    },
+    "{\"lam\": 1.0, \"n_pch\": 10}": {
+     "pole": 0.6689236111111111,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.673,
+      "naped": 0.66,
+      "opoznienie": 0.659,
+      "tarcie": 0.684
+     },
+     "trafne_deklaracje": 0.625,
+     "proby_pytan": 13.125
+    },
+    "{\"lam\": 1.0, \"n_pch\": 20}": {
+     "pole": 0.6758680555555556,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.633,
+      "naped": 0.685,
+      "opoznienie": 0.699,
+      "tarcie": 0.687
+     },
+     "trafne_deklaracje": 0.75,
+     "proby_pytan": 12.875
+    },
+    "{\"lam\": 1.0, \"n_pch\": 5}": {
+     "pole": 0.6814236111111112,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.644,
+      "naped": 0.713,
+      "opoznienie": 0.68,
+      "tarcie": 0.688
+     },
+     "trafne_deklaracje": 0.75,
+     "proby_pytan": 12.0
+    },
+    "{\"lam\": 10.0, \"n_pch\": 10}": {
+     "pole": 0.7048611111111112,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.727,
+      "naped": 0.703,
+      "opoznienie": 0.694,
+      "tarcie": 0.696
+     },
+     "trafne_deklaracje": 0.625,
+     "proby_pytan": 13.0
+    },
+    "{\"lam\": 10.0, \"n_pch\": 20}": {
+     "pole": 0.6602430555555554,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.631,
+      "naped": 0.636,
+      "opoznienie": 0.724,
+      "tarcie": 0.649
+     },
+     "trafne_deklaracje": 0.75,
+     "proby_pytan": 13.125
+    },
+    "{\"lam\": 10.0, \"n_pch\": 5}": {
+     "pole": 0.6842013888888888,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.668,
+      "naped": 0.696,
+      "opoznienie": 0.699,
+      "tarcie": 0.674
+     },
+     "trafne_deklaracje": 0.75,
+     "proby_pytan": 13.375
+    },
+    "{\"lam\": 100.0, \"n_pch\": 10}": {
+     "pole": 0.6734375,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.551,
+      "naped": 0.744,
+      "opoznienie": 0.706,
+      "tarcie": 0.692
+     },
+     "trafne_deklaracje": 0.25,
+     "proby_pytan": 11.75
+    },
+    "{\"lam\": 100.0, \"n_pch\": 20}": {
+     "pole": 0.6631944444444444,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.553,
+      "naped": 0.711,
+      "opoznienie": 0.702,
+      "tarcie": 0.687
+     },
+     "trafne_deklaracje": 0.25,
+     "proby_pytan": 12.875
+    },
+    "{\"lam\": 100.0, \"n_pch\": 5}": {
+     "pole": 0.6770833333333333,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.562,
+      "naped": 0.693,
+      "opoznienie": 0.686,
+      "tarcie": 0.767
+     },
+     "trafne_deklaracje": 0.25,
+     "proby_pytan": 12.875
+    }
+   }
+  },
+  "C_PIEC": {
+   "_pole": 0.6789930555555556,
+   "_na_brzegu": {},
+   "_tabela": {
+    "{}": {
+     "pole": 0.6789930555555556,
+     "n_biegow": 2,
+     "po_przyczynie": {
+      "kamera": 0.526,
+      "naped": 0.681,
+      "opoznienie": 0.734,
+      "tarcie": 0.775
+     },
+     "trafne_deklaracje": null,
+     "proby_pytan": 0.0
+    }
+   }
+  }
+ }
+}
