@@ -1,0 +1,115 @@
+{
+ "id": "PRAC_E0b",
+ "teza": [
+  "Pracownia"
+ ],
+ "pytanie": "Gra „Pracownia”, wersja 0b (po decyzji użytkownika „Popraw grę”, 2026-12-10): po usunięciu przecieku z zapasu (zawsze pełny zestaw 24 typów), z jednym wierszem przykładu, pytaniami o dowolną trójkę i głębokością 3 — ile ruchów do kryterium potrzebują uczniowie znający gramatykę, czy pytania zaczęły coś dawać i czy przegląd po kolei nadal kończy w 3–5 próbach. Bez werdyktu o mechanizmie; kończy się pytaniem do użytkownika przed etapem 1.",
+ "ciala": [
+  "rodzina zadań 1: Pracownia — plansza 3×3, wersja tekstowa 0b (src/sim/pracownia_b.py)",
+  "rodzina zadań 2: Lampa przyczyn (etap 2; jeszcze nie zbudowana)"
+ ],
+ "zadanie_przed": "prawo A z gramatyki G (głębokość 1–3, zakres wiersz / kolumna / plansza) albo z rodziny pozagramatycznej G+",
+ "zadanie_po": "prawo B — inne grywalne prawo z G (głębokość ≤ 2), bez ostrzeżenia po 3 trafieniach z rzędu",
+ "odleglosc_zadan": {
+  "definicja": "warstwy nowości liczone z parametrów prawa: T0 znane, T1 nowa wartość, T2 nowa trójka rodzina × atrybut × zakres, T3a nowe złożenie, T3b głębsze złożenie, T4 odłożona rodzina, G+ poza gramatyką; do tego indeks pokrycia (liczba praw treningowych dzielących każdą część)",
+  "przez_liczbe_prob": false
+ },
+ "zmiany": [
+  {
+   "nazwa": "zmiana prawa po kryterium (inna formuła lub zakres)",
+   "przewidziana": true
+  },
+  {
+   "nazwa": "prawo spoza gramatyki (G+)",
+   "przewidziana": false
+  }
+ ],
+ "uczniowie": [
+  {
+   "nazwa": "LOSOWY",
+   "rola": "kontrola_negatywna",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "WYCZERPUJACY (pierwsze niesprzeczne prawo w kolejności od najkrótszych, bez pytań)",
+   "rola": "klasyka",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "BAYES_EIG (prior długości opisu, reguła zmiany prawa, próba albo pytanie po zysku informacji)",
+   "rola": "badany",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "BAYES_MAP (asekurant: zawsze najbardziej prawdopodobne wypełnienie, bez pytań)",
+   "rola": "bez_mechanizmu",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "BAYES_EIG_BEZ_PRIORA_ZMIANY",
+   "rola": "bez_mechanizmu",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  }
+ ],
+ "miara": {
+  "kryterium": "3 trafienia z rzędu na świeżych planszach (lampa od sędziego w kodzie)",
+  "sustain": 3,
+  "budzet_po_zmianie": 30
+ },
+ "ziarna": {
+  "pilot": 2,
+  "glowne": 12
+ },
+ "werdykt": {
+  "potwierdzone": "wersja 0b nie rozstrzyga tezy: wynik to liczby (wielkość przestrzeni, ruchy do kryterium uczniów klasycznych, testy generatora) i odpowiedź, czy gra po poprawkach mierzy coś ponad znajomość gramatyki",
+  "odrzucone": "nie dotyczy; jeśli WYCZERPUJACY nadal kończy w 3–5 próbach albo pytania nadal nic nie dają, etap kończy się propozycją innej gry, nie werdyktem"
+ },
+ "przewidywania": [
+  {
+   "tekst": "LOSOWY osiąga kryterium rzadziej niż raz na 10 000 sesji",
+   "p": 0.9
+  },
+  {
+   "tekst": "BAYES_EIG potrzebuje mniej ruchów niż BAYES_MAP (pytania pomagają)",
+   "p": 0.7
+  },
+  {
+   "tekst": "WYCZERPUJACY na prawach głębokości 2–3 potrzebuje średnio ponad 5 ruchów albo jest cenzurowany",
+   "p": 0.85
+  },
+  {
+   "tekst": "na G+ uczniowie znający G są cenzurowani w ponad 90% sesji",
+   "p": 0.8
+  }
+ ],
+ "strojenie": "BAYES_EIG: próg tau z siatki 0,1 / 0,2 / 0,34 / 0,5 / 0,67 / 0,9 na ziarnach 90, 91 (ta sama wartość dla BAYES_EIG_BEZ_PRIORA_ZMIANY); pozostali bez ustawień",
+ "tylko_symulacja": true,
+ "zmiany_wobec_etapu_0": [
+  "zapas neutralny: zawsze pełny zestaw 24 typów, po jednym klocku — nic nie zależy od prawa",
+  "jeden wiersz przykładu; uczeń wypełnia wiersze 2 i 3 (sześć różnych klocków)",
+  "pytanie = dowolna trójka różnych klocków z pełnego zestawu (12 144 możliwości)",
+  "głębokość 3 w grze",
+  "grywalność z doboru praw: szansa losowego trafienia na próbę ≤ 0,015",
+  "rodziny odkładane w rotacji: tylko KOLEJNOSC, LICZBA, MIEJSCE"
+ ]
+}
