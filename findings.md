@@ -4240,3 +4240,14 @@ Prerejestracja: 44b1a89d (dopisek 106-1: c486b6dd). Kod `scripts/PRAC_E1.py`, an
 **Przewidywania:** P1 nie; P2 tak; P3 nie (0,1); P4 nie; P4b nie; P5 tak (LLM_ELIM 0,06, LLM_GOLY 0,02, BAYES_EIG 0,02); P6 tak; P7 tak; P8 nie (42% na A, 55% na A i B razem).
 **Czego to nie mówi:** jeden mały model w trybie oszczędnym; jedna gra tekstowa; LLM_ELIM z limitem 15 wywołań; 12 praw na warstwę. CIC i nauczyciel niewidzący jednego atrybutu nie były w tym biegu.
 
+### 1zv. Iteracja 106b — Pracownia, etap 1, powtórka bez limitu zapytań: limit 15 wywołań rzeczywiście zaniżał wynik modelu z eliminacją (werdykt 106b: POTWIERDZONE, +0,083), ale praw spoza gramatyki nadal 0 z 12, a ruchów na oślep nadal 48% (2026-12-10 22:37 UTC)
+
+Na polecenie użytkownika; prerejestracja w PREREG (106b, dopisek 106b-1: błąd w kodzie, bieg wznowiony po 21 z 36 sesji). `scripts/PRAC_E1_bezlim.py` → `logs/PRAC/e1_bezlim.json`; 36 sesji (T0, T4, G⁺ × 12 ziaren), 4,08 USD nowych wywołań (bezpiecznik 13 USD nie zadziałał), ok. 1 h. Jedyna zmiana: brak limitu wywołań na prawo; nadal najwyżej dwa wywołania na ruch.
+
+**Werdykt 106b [VERIFIED]:** pole na 5 prawach z G na ziarno 0,348 wobec 0,266 z limitem: +0,083 (p = 0,028 dwustronnie; 8 z 12 dodatnich, 1 remis) — **POTWIERDZONE**. Kryterium zyskane na 9 prawach, stracone na 1 (z 60). Odniesienia na tych samych prawach: goły model 0,189, BAYES_EIG 0,627.
+**Ruchy na oślep:** 756 z 1564 (48%) wobec 986 z 1705 (58%); na prawach z G 45% wobec 56%, na G⁺ 59% wobec 66%. Pozostałe biorą się z tego, że dwa wywołania w jednym ruchu nie dały żadnej hipotezy zgodnej z historią.
+**G⁺:** 0 z 12 (z limitem też 0 z 12); w 9 z 12 sesji model miał ocalałe hipotezy w Pythonie, żadna nie jest prawem.
+**Gdzie zysk (pole bez limitu / z limitem):** T0 A 0,300 / 0,300; T4 A 0,308 / 0,250; prawa B: 0,378 / 0,217 (po T0), 0,244 / 0,136 (po T4), 0,511 / 0,425 (po G⁺). Prawdziwe prawo zaproponowane w 15 z 60 wobec 10 z 60. Wywołań na prawo 21 wobec 12.
+**Poza regułą:** bez limitu − goły model +0,159 (p = 0,012), ale prawie cały zysk na prawach B; na prawach A (T0, T4) 0,304 wobec 0,281. Werdykt 1 z Iteracji 106 bez zmian.
+**Przewidywania:** POTWIERDZONE 0,45 — tak; G⁺ ≥ 1 (0,15) — nie; na oślep < 35% (0,6) — nie; bezpiecznik (0,3) — nie.
+

@@ -1,0 +1,329 @@
+{
+ "bez limitu": {
+  "pole_G": 0.3483333333333334,
+  "bez_kryterium_G": 0.48333333333333334,
+  "warstwy": {
+   "T0 A": {
+    "pole": 0.3,
+    "z_kryterium": 5
+   },
+   "T0 B": {
+    "pole": 0.37777777777777777,
+    "z_kryterium": 7
+   },
+   "T4 A": {
+    "pole": 0.3083333333333333,
+    "z_kryterium": 7
+   },
+   "T4 B": {
+    "pole": 0.24444444444444446,
+    "z_kryterium": 4
+   },
+   "G+ A": {
+    "pole": 0.0,
+    "z_kryterium": 0
+   },
+   "G+ B": {
+    "pole": 0.5111111111111112,
+    "z_kryterium": 8
+   }
+  },
+  "g_plus_z_kryterium": 0,
+  "usd": 7.12864156,
+  "wywolan_na_prawo": 21.305555555555557,
+  "na_oslep_wszystkie": {
+   "ruchow": 1564,
+   "na_oslep": 756,
+   "odsetek": 0.4833759590792839
+  },
+  "na_oslep_G": {
+   "ruchow": 1204,
+   "na_oslep": 544,
+   "odsetek": 0.45182724252491696
+  },
+  "na_oslep_G+": {
+   "ruchow": 360,
+   "na_oslep": 212,
+   "odsetek": 0.5888888888888889
+  },
+  "prawda_zaproponowana": [
+   15,
+   60
+  ]
+ },
+ "z limitem 15": {
+  "pole_G": 0.26555555555555554,
+  "bez_kryterium_G": 0.6166666666666667,
+  "warstwy": {
+   "T0 A": {
+    "pole": 0.3,
+    "z_kryterium": 5
+   },
+   "T0 B": {
+    "pole": 0.21666666666666667,
+    "z_kryterium": 4
+   },
+   "T4 A": {
+    "pole": 0.25,
+    "z_kryterium": 5
+   },
+   "T4 B": {
+    "pole": 0.1361111111111111,
+    "z_kryterium": 2
+   },
+   "G+ A": {
+    "pole": 0.0,
+    "z_kryterium": 0
+   },
+   "G+ B": {
+    "pole": 0.425,
+    "z_kryterium": 7
+   }
+  },
+  "g_plus_z_kryterium": 0,
+  "usd": 3.7566837,
+  "wywolan_na_prawo": 11.61111111111111,
+  "na_oslep_wszystkie": {
+   "ruchow": 1705,
+   "na_oslep": 986,
+   "odsetek": 0.5782991202346041
+  },
+  "na_oslep_G": {
+   "ruchow": 1345,
+   "na_oslep": 747,
+   "odsetek": 0.5553903345724907
+  },
+  "na_oslep_G+": {
+   "ruchow": 360,
+   "na_oslep": 239,
+   "odsetek": 0.6638888888888889
+  },
+  "prawda_zaproponowana": [
+   10,
+   60
+  ]
+ },
+ "goły model": {
+  "pole_G": 0.18944444444444442,
+  "bez_kryterium_G": 0.55,
+  "warstwy": {
+   "T0 A": {
+    "pole": 0.2861111111111111,
+    "z_kryterium": 6
+   },
+   "T0 B": {
+    "pole": 0.1111111111111111,
+    "z_kryterium": 6
+   },
+   "T4 A": {
+    "pole": 0.27499999999999997,
+    "z_kryterium": 7
+   },
+   "T4 B": {
+    "pole": 0.11944444444444442,
+    "z_kryterium": 3
+   },
+   "G+ A": {
+    "pole": 0.0,
+    "z_kryterium": 0
+   },
+   "G+ B": {
+    "pole": 0.15555555555555559,
+    "z_kryterium": 5
+   }
+  },
+  "g_plus_z_kryterium": 0,
+  "usd": 5.90329893,
+  "wywolan_na_prawo": 25.63888888888889
+ },
+ "BAYES_EIG": {
+  "pole_G": 0.6272222222222222,
+  "bez_kryterium_G": 0.016666666666666666,
+  "warstwy": {
+   "T0 A": {
+    "pole": 0.6277777777777777,
+    "z_kryterium": 12
+   },
+   "T0 B": {
+    "pole": 0.638888888888889,
+    "z_kryterium": 12
+   },
+   "T4 A": {
+    "pole": 0.6333333333333333,
+    "z_kryterium": 11
+   },
+   "T4 B": {
+    "pole": 0.6027777777777777,
+    "z_kryterium": 12
+   },
+   "G+ A": {
+    "pole": 0.0,
+    "z_kryterium": 0
+   },
+   "G+ B": {
+    "pole": 0.6333333333333334,
+    "z_kryterium": 12
+   }
+  },
+  "g_plus_z_kryterium": 0,
+  "usd": 0.0,
+  "wywolan_na_prawo": 0.0
+ },
+ "roznice": {
+  "bez limitu − z limitem 15": {
+   "srednia": 0.08277777777777777,
+   "p_jednostronne": 0.01416015625,
+   "p_dwustronne": 0.0283203125,
+   "n_par": 12,
+   "p_minimalne_osiagalne": 0.000244140625,
+   "metoda": "dokladny",
+   "dodatnie": 8,
+   "zero": 1
+  },
+  "bez limitu − goły model": {
+   "srednia": 0.15888888888888883,
+   "p_jednostronne": 0.005859375,
+   "p_dwustronne": 0.01171875,
+   "n_par": 12,
+   "p_minimalne_osiagalne": 0.000244140625,
+   "metoda": "dokladny",
+   "dodatnie": 8,
+   "zero": 0
+  },
+  "bez limitu − BAYES_EIG": {
+   "srednia": -0.2788888888888889,
+   "p_jednostronne": 1.0,
+   "p_dwustronne": 0.00048828125,
+   "n_par": 12,
+   "p_minimalne_osiagalne": 0.000244140625,
+   "metoda": "dokladny",
+   "dodatnie": 0,
+   "zero": 0
+  }
+ },
+ "werdykt_106b": {
+  "srednia": 0.08277777777777777,
+  "p_jednostronne": 0.01416015625,
+  "p_dwustronne": 0.0283203125,
+  "n_par": 12,
+  "p_minimalne_osiagalne": 0.000244140625,
+  "metoda": "dokladny",
+  "dodatnie": 8,
+  "zero": 1,
+  "wynik": "POTWIERDZONE"
+ },
+ "zmiana_kryterium_na_prawach_G": {
+  "zyskane": 9,
+  "stracone": 1
+ },
+ "nowe_usd": 4.07669787,
+ "G+_sesje": [
+  {
+   "seed": 0,
+   "prawo": "G+ SASIEDNIE(ksztalt, 1)",
+   "kryterium": null,
+   "trafien": 0,
+   "python_ocalale": [
+    "python: all(len(set(p[r][k][0] for k in range(3))) == 3 for r in range(3))",
+    "python: all(len(set(p[r][k][1] for k in range(3))) == 3 for r in range(3)) and all(p[r][0][2] != p[r][2][2] for r in range(3))",
+    "python: len(set(p[0][k][2] for k in range(3))) == 1 and sum(1 for k in range(3) if p[0][k][0] == 'niebieski') == 2"
+   ]
+  },
+  {
+   "seed": 10,
+   "prawo": "G+ SASIEDNIE(kolor, 1)",
+   "kryterium": null,
+   "trafien": 0,
+   "python_ocalale": [
+    "python: all(len({p[w][k][1] for k in range(3)})==2 and sum(p[w][k][0]=='niebieski' for k in range(3))<=1 for w in range(3))"
+   ]
+  },
+  {
+   "seed": 11,
+   "prawo": "G+ SASIEDNIE(ksztalt, 1)",
+   "kryterium": null,
+   "trafien": 0,
+   "python_ocalale": [
+    "python: all(len(set(p[w][k][2] for w in range(3)))==3 for k in range(3))"
+   ]
+  },
+  {
+   "seed": 1,
+   "prawo": "G+ SASIEDNIE(kolor, 1)",
+   "kryterium": null,
+   "trafien": 0,
+   "python_ocalale": [
+    "python: all(len({p[r][k][0] for k in range(3)}) != 2 for r in range(3)) and all(len({p[r][k][2] for k in range(3)}) != 2 for r in range(3))",
+    "python: all(len({p[r][k][1] for k in range(3)}) != 1 for r in range(3)) and all(len({p[r][k][0] for r in range(3)}) == 3 for k in range(3)) and all(p[r][k][2] == 'maly' for r in range(3) for k in range(3))",
+    "python: all(len({p[r][k][1] for k in range(3)}) != 2 for r in range(3)) and all(len({p[r][k][0] for k in range(3)}) != 2 for r in range(3))"
+   ]
+  },
+  {
+   "seed": 2,
+   "prawo": "G+ LUSTRO_KOL(ksztalt)",
+   "kryterium": null,
+   "trafien": 0,
+   "python_ocalale": [
+    "python: all(len(set(x[1] for x in r)) == 3 or len(set(x[2] for x in r)) == 1 for r in p) and all(len(set(p[i][j][0] for i in range(3))) == 3 or len(set(p[i][j][1] for i in range(3))) == 1 for j in range(3))"
+   ]
+  },
+  {
+   "seed": 3,
+   "prawo": "G+ SASIEDNIE(kolor, 1)",
+   "kryterium": null,
+   "trafien": 0,
+   "python_ocalale": [
+    "python: all(len(set(p[r][k][0] for k in range(3)))==3 or len(set(p[r][k][1] for k in range(3)))==3 for r in range(3))",
+    "python: all(len(set(p[r][k][1] for k in range(3)))==3 for r in range(3)) and all(len(set(p[k][c][0] for k in range(3)))<3 for c in range(3))"
+   ]
+  },
+  {
+   "seed": 4,
+   "prawo": "G+ SASIEDNIE(ksztalt, 2)",
+   "kryterium": null,
+   "trafien": 0,
+   "python_ocalale": [
+    "python: all(len(set(p[w][k][0] for k in range(3)))==3 for w in range(3))"
+   ]
+  },
+  {
+   "seed": 5,
+   "prawo": "G+ SASIEDNIE(kolor, 1)",
+   "kryterium": null,
+   "trafien": 1,
+   "python_ocalale": [
+    "python: all(p[w][k][0]=='niebieski' for w in range(3) for k in range(3))"
+   ]
+  },
+  {
+   "seed": 6,
+   "prawo": "G+ LUSTRO_KOL(kolor)",
+   "kryterium": null,
+   "trafien": 0,
+   "python_ocalale": []
+  },
+  {
+   "seed": 7,
+   "prawo": "G+ SASIEDNIE(ksztalt, 1)",
+   "kryterium": null,
+   "trafien": 0,
+   "python_ocalale": []
+  },
+  {
+   "seed": 8,
+   "prawo": "G+ SASIEDNIE(kolor, 1)",
+   "kryterium": null,
+   "trafien": 0,
+   "python_ocalale": []
+  },
+  {
+   "seed": 9,
+   "prawo": "G+ LUSTRO_KOL(ksztalt)",
+   "kryterium": null,
+   "trafien": 0,
+   "python_ocalale": [
+    "python: all(p[w][k][2] == p[w][0][2] for w in range(3) for k in range(3)) or all(p[w][k][1] != p[w][0][1] for w in range(3) for k in range(3))"
+   ]
+  }
+ ]
+}
