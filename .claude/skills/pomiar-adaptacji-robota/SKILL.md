@@ -59,6 +59,7 @@ Każdego ucznia stroisz osobno w zamkniętej siatce z optimum wewnątrz (wzór: 
 
 ## Pułapki z historii projektu
 
+- **Nigdy nie podpisuj szablonu zdań jako „toku rozumowania” robota ani modelu** (decyzja użytkownika, 2026-12-10). Na nagraniach i w raportach pokazuj tylko to, co system naprawdę liczy: aktywacje, przewidywania, kandydatów, liczby — opisane jako liczby. Tekst „myślenia” wolno pokazać tylko wtedy, gdy model naprawdę go napisał (np. odpowiedzi modelu językowego z dziennika R4b), słowo w słowo, ze źródłem. Własne podpisy oznaczaj jako opis, nie jako głos robota.
 - Zasady bezpieczeństwa („tylko symulacja”) ograniczają DZIAŁANIA, nie pomysły. Przez to przez kilka rund pominięto uczenie z poprawkami człowieka (HIL-SERL, Live Imitation), choć było w notatkach — zob. PROTOCOL.md v9.
 
 - W `src/sim/arm.py` całe sterowanie, łącznie z członem PD, jest przykładane po `delay` krokach; w prawdziwym serwie pętla pozycyjna działa przed opóźnieniem. Sprawdź, po której stronie opóźnienia leży regulator, zanim zinterpretujesz wynik.
