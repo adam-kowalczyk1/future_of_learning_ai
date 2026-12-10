@@ -1,0 +1,1243 @@
+{
+ "etap": "main",
+ "progi": {
+  "V1": 0.05,
+  "V1_ODRZ": 0.02,
+  "V2": 0.05,
+  "V2_ODRZ": 0.02,
+  "P": 0.01,
+  "P_V2": 0.0033333333333333335,
+  "ODZYSKANIE": 0.9,
+  "SUSTAIN": 2
+ },
+ "KW": {
+  "tabela": {
+   "A_KOREKTA": {
+    "n_ziaren": 12,
+    "przed": 0.5916666666666667,
+    "pole": 0.5074074074074073,
+    "pole_wzgl": -0.08425925925925926,
+    "pole_po_przyczynie": {
+     "kamera": 0.21469907407407407,
+     "naped": 0.6494212962962963,
+     "opoznienie": 0.63125,
+     "tarcie": 0.5342592592592593
+    },
+    "krzywa": [
+     0.496,
+     0.529,
+     0.514,
+     0.5,
+     0.531,
+     0.499,
+     0.498,
+     0.506
+    ],
+    "koncowy": 0.5055555555555555,
+    "odzyskalo": "32 z 48",
+    "odzyskanie_mediana": 5.0,
+    "trafne_deklaracje": null,
+    "trafne_n": null,
+    "trafne_po_przyczynie": null,
+    "epizody_ze_zbedna_naprawa": 0.0,
+    "proby_ze_zbedna_naprawa": 0.0,
+    "pytania": 0.0,
+    "sprawdzenia": 0.0,
+    "falszywe_sukcesy": 116,
+    "falszywe_zlapane": 0,
+    "falszywe_w_ocenie_koncowej": 0.1111111111111111,
+    "przesuniete_5mm": 0.5222222222222223,
+    "czas_biegu_s": 104.1972103913625,
+    "koszt_z_gory": {
+     "proby": 0,
+     "kroki_uczenia": 0,
+     "proby_kalibracji": 0
+    }
+   },
+   "BAYES": {
+    "n_ziaren": 12,
+    "przed": 0.7611111111111111,
+    "pole": 0.6920428240740741,
+    "pole_wzgl": -0.06906828703703706,
+    "pole_po_przyczynie": {
+     "kamera": 0.5925925925925926,
+     "naped": 0.7702546296296298,
+     "opoznienie": 0.7697916666666668,
+     "tarcie": 0.6355324074074075
+    },
+    "krzywa": [
+     0.619,
+     0.626,
+     0.673,
+     0.678,
+     0.693,
+     0.701,
+     0.7,
+     0.739
+    ],
+    "koncowy": 0.7388888888888889,
+    "odzyskalo": "37 z 48",
+    "odzyskanie_mediana": 10.0,
+    "trafne_deklaracje": 0.8125,
+    "trafne_n": "39 z 48",
+    "trafne_po_przyczynie": {
+     "kamera": "12 z 12",
+     "naped": "12 z 12",
+     "opoznienie": "8 z 12",
+     "tarcie": "7 z 12"
+    },
+    "epizody_ze_zbedna_naprawa": 0.125,
+    "proby_ze_zbedna_naprawa": 3.8541666666666665,
+    "pytania": 1.3958333333333333,
+    "sprawdzenia": 7.041666666666667,
+    "falszywe_sukcesy": 138,
+    "falszywe_zlapane": 33,
+    "falszywe_w_ocenie_koncowej": 0.06180555555555556,
+    "przesuniete_5mm": 0.7118055555555555,
+    "czas_biegu_s": 147.90406493345895,
+    "koszt_z_gory": {
+     "proby": 2000,
+     "kroki_uczenia": 24000,
+     "lr": 0.001,
+     "kroki": 300,
+     "proby_kalibracji": 460
+    }
+   },
+   "C_PIEC": {
+    "n_ziaren": 12,
+    "przed": 0.7611111111111111,
+    "pole": 0.6316550925925926,
+    "pole_wzgl": -0.12945601851851848,
+    "pole_po_przyczynie": {
+     "kamera": 0.3241898148148148,
+     "naped": 0.7724537037037037,
+     "opoznienie": 0.7667824074074073,
+     "tarcie": 0.6631944444444445
+    },
+    "krzywa": [
+     0.619,
+     0.603,
+     0.633,
+     0.649,
+     0.624,
+     0.624,
+     0.631,
+     0.654
+    ],
+    "koncowy": 0.6541666666666668,
+    "odzyskalo": "30 z 48",
+    "odzyskanie_mediana": 10.0,
+    "trafne_deklaracje": null,
+    "trafne_n": null,
+    "trafne_po_przyczynie": null,
+    "epizody_ze_zbedna_naprawa": 0.0,
+    "proby_ze_zbedna_naprawa": 0.0,
+    "pytania": 0.0,
+    "sprawdzenia": 0.0,
+    "falszywe_sukcesy": 0,
+    "falszywe_zlapane": 0,
+    "falszywe_w_ocenie_koncowej": 0.11597222222222221,
+    "przesuniete_5mm": 0.6513888888888889,
+    "czas_biegu_s": 135.5283673008283,
+    "koszt_z_gory": {
+     "proby": 2000,
+     "kroki_uczenia": 24000,
+     "lr": 0.001,
+     "kroki": 300,
+     "proby_kalibracji": 0
+    }
+   },
+   "H_BEZ_PYTAN": {
+    "n_ziaren": 12,
+    "przed": 0.7611111111111111,
+    "pole": 0.6237847222222221,
+    "pole_wzgl": -0.1373263888888889,
+    "pole_po_przyczynie": {
+     "kamera": 0.5318287037037037,
+     "naped": 0.603125,
+     "opoznienie": 0.7283564814814815,
+     "tarcie": 0.6318287037037037
+    },
+    "krzywa": [
+     0.619,
+     0.623,
+     0.657,
+     0.623,
+     0.601,
+     0.617,
+     0.626,
+     0.63
+    ],
+    "koncowy": 0.629861111111111,
+    "odzyskalo": "32 z 48",
+    "odzyskanie_mediana": 12.5,
+    "trafne_deklaracje": 0.4583333333333333,
+    "trafne_n": "22 z 48",
+    "trafne_po_przyczynie": {
+     "kamera": "10 z 12",
+     "naped": "1 z 12",
+     "opoznienie": "3 z 12",
+     "tarcie": "8 z 12"
+    },
+    "epizody_ze_zbedna_naprawa": 0.625,
+    "proby_ze_zbedna_naprawa": 19.833333333333332,
+    "pytania": 0.0,
+    "sprawdzenia": 6.958333333333333,
+    "falszywe_sukcesy": 171,
+    "falszywe_zlapane": 53,
+    "falszywe_w_ocenie_koncowej": 0.13333333333333336,
+    "przesuniete_5mm": 0.6229166666666667,
+    "czas_biegu_s": 292.09864723682404,
+    "koszt_z_gory": {
+     "proby": 2000,
+     "kroki_uczenia": 24000,
+     "lr": 0.001,
+     "kroki": 300,
+     "proby_kalibracji": 460
+    },
+    "llm": {
+     "model": "claude-haiku-5-5",
+     "effort": "low",
+     "skrot_zapytan": "dbe6a212262089ca",
+     "wywolan_na_epizod": 3.375,
+     "usd_na_epizod": 0.009895957708333335,
+     "usd_razem": 0.47500597000000006,
+     "sekund_na_epizod": 50.47910568614801,
+     "tokeny_we_na_epizod": 32892.3125,
+     "tokeny_wy_na_epizod": 9445.833333333334,
+     "ruch_rozroznial_hipotezy": null
+    }
+   },
+   "H": {
+    "n_ziaren": 12,
+    "przed": 0.7611111111111111,
+    "pole": 0.6777488425925927,
+    "pole_wzgl": -0.08336226851851851,
+    "pole_po_przyczynie": {
+     "kamera": 0.611111111111111,
+     "naped": 0.6736111111111112,
+     "opoznienie": 0.7866898148148148,
+     "tarcie": 0.6395833333333334
+    },
+    "krzywa": [
+     0.619,
+     0.626,
+     0.681,
+     0.667,
+     0.699,
+     0.665,
+     0.684,
+     0.709
+    ],
+    "koncowy": 0.7090277777777777,
+    "odzyskalo": "35 z 48",
+    "odzyskanie_mediana": 10.0,
+    "trafne_deklaracje": 0.6666666666666666,
+    "trafne_n": "32 z 48",
+    "trafne_po_przyczynie": {
+     "kamera": "10 z 12",
+     "naped": "7 z 12",
+     "opoznienie": "6 z 12",
+     "tarcie": "9 z 12"
+    },
+    "epizody_ze_zbedna_naprawa": 0.3541666666666667,
+    "proby_ze_zbedna_naprawa": 9.1875,
+    "pytania": 4.354166666666667,
+    "sprawdzenia": 6.75,
+    "falszywe_sukcesy": 133,
+    "falszywe_zlapane": 28,
+    "falszywe_w_ocenie_koncowej": 0.0701388888888889,
+    "przesuniete_5mm": 0.7034722222222222,
+    "czas_biegu_s": 839.5014772216479,
+    "koszt_z_gory": {
+     "proby": 2000,
+     "kroki_uczenia": 24000,
+     "lr": 0.001,
+     "kroki": 300,
+     "proby_kalibracji": 460
+    },
+    "llm": {
+     "model": "claude-haiku-5-5",
+     "effort": "low",
+     "skrot_zapytan": "dbe6a212262089ca",
+     "wywolan_na_epizod": 11.583333333333334,
+     "usd_na_epizod": 0.03326758979166667,
+     "usd_razem": 1.59684431,
+     "sekund_na_epizod": 183.84085843960443,
+     "tokeny_we_na_epizod": 107291.08333333333,
+     "tokeny_wy_na_epizod": 34564.645833333336,
+     "ruch_rozroznial_hipotezy": 0.8038277511961722
+    }
+   },
+   "IDENT": {
+    "n_ziaren": 12,
+    "przed": 0.7611111111111111,
+    "pole": 0.6891493055555555,
+    "pole_wzgl": -0.07196180555555555,
+    "pole_po_przyczynie": {
+     "kamera": 0.6412037037037036,
+     "naped": 0.7606481481481483,
+     "opoznienie": 0.7303240740740741,
+     "tarcie": 0.6244212962962963
+    },
+    "krzywa": [
+     0.619,
+     0.626,
+     0.659,
+     0.692,
+     0.718,
+     0.704,
+     0.7,
+     0.699
+    ],
+    "koncowy": 0.6986111111111112,
+    "odzyskalo": "38 z 48",
+    "odzyskanie_mediana": 10.0,
+    "trafne_deklaracje": 0.7708333333333334,
+    "trafne_n": "37 z 48",
+    "trafne_po_przyczynie": {
+     "kamera": "11 z 12",
+     "naped": "11 z 12",
+     "opoznienie": "4 z 12",
+     "tarcie": "11 z 12"
+    },
+    "epizody_ze_zbedna_naprawa": 0.9375,
+    "proby_ze_zbedna_naprawa": 38.583333333333336,
+    "pytania": 6.854166666666667,
+    "sprawdzenia": 6.375,
+    "falszywe_sukcesy": 119,
+    "falszywe_zlapane": 26,
+    "falszywe_w_ocenie_koncowej": 0.07986111111111112,
+    "przesuniete_5mm": 0.6895833333333333,
+    "czas_biegu_s": 135.58805217345557,
+    "koszt_z_gory": {
+     "proby": 2000,
+     "kroki_uczenia": 24000,
+     "lr": 0.001,
+     "kroki": 300,
+     "proby_kalibracji": 460
+    }
+   },
+   "POMIESZANE": {
+    "n_ziaren": 12,
+    "przed": 0.7611111111111111,
+    "pole": 0.6153067129629629,
+    "pole_wzgl": -0.14580439814814816,
+    "pole_po_przyczynie": {
+     "kamera": 0.34965277777777776,
+     "naped": 0.71875,
+     "opoznienie": 0.7506944444444444,
+     "tarcie": 0.6421296296296297
+    },
+    "krzywa": [
+     0.619,
+     0.626,
+     0.647,
+     0.604,
+     0.607,
+     0.605,
+     0.608,
+     0.627
+    ],
+    "koncowy": 0.6270833333333332,
+    "odzyskalo": "30 z 48",
+    "odzyskanie_mediana": 12.5,
+    "trafne_deklaracje": 0.020833333333333332,
+    "trafne_n": "1 z 48",
+    "trafne_po_przyczynie": {
+     "kamera": "0 z 12",
+     "naped": "0 z 12",
+     "opoznienie": "1 z 12",
+     "tarcie": "0 z 12"
+    },
+    "epizody_ze_zbedna_naprawa": 0.4583333333333333,
+    "proby_ze_zbedna_naprawa": 13.104166666666666,
+    "pytania": 5.458333333333333,
+    "sprawdzenia": 6.145833333333333,
+    "falszywe_sukcesy": 142,
+    "falszywe_zlapane": 39,
+    "falszywe_w_ocenie_koncowej": 0.12569444444444447,
+    "przesuniete_5mm": 0.6006944444444443,
+    "czas_biegu_s": 897.5772067507108,
+    "koszt_z_gory": {
+     "proby": 2000,
+     "kroki_uczenia": 24000,
+     "lr": 0.001,
+     "kroki": 300,
+     "proby_kalibracji": 460
+    },
+    "llm": {
+     "model": "claude-haiku-5-5",
+     "effort": "low",
+     "skrot_zapytan": "dbe6a212262089ca",
+     "wywolan_na_epizod": 13.875,
+     "usd_na_epizod": 0.03667507479166667,
+     "usd_razem": 1.7604035900000001,
+     "sekund_na_epizod": 192.22012081742287,
+     "tokeny_we_na_epizod": 124847.04166666667,
+     "tokeny_wy_na_epizod": 35573.791666666664,
+     "ruch_rozroznial_hipotezy": 0.8435114503816794
+    }
+   }
+  },
+  "testy": {
+   "H - H_BEZ_PYTAN": {
+    "srednia": 0.053964120370370385,
+    "p_jednostronne": 0.00048828125,
+    "p_dwustronne": 0.0009765625,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.00048828125,
+    "dodatnie": 11,
+    "n": 12
+   },
+   "H - POMIESZANE": {
+    "srednia": 0.06244212962962967,
+    "p_jednostronne": 0.005615234375,
+    "p_dwustronne": 0.01123046875,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.005615234375,
+    "dodatnie": 9,
+    "n": 12
+   },
+   "H - BAYES": {
+    "srednia": -0.01429398148148145,
+    "p_jednostronne": 0.9287109375,
+    "p_dwustronne": 0.14306640625,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.9287109375,
+    "dodatnie": 5,
+    "n": 12
+   },
+   "H - IDENT": {
+    "srednia": -0.01140046296296296,
+    "p_jednostronne": 0.899169921875,
+    "p_dwustronne": 0.2041015625,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.899169921875,
+    "dodatnie": 3,
+    "n": 12
+   },
+   "BAYES - IDENT": {
+    "srednia": 0.0028935185185184897,
+    "p_jednostronne": 0.3857421875,
+    "p_dwustronne": 0.771484375,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.3857421875,
+    "dodatnie": 7,
+    "n": 12
+   },
+   "BAYES - A_KOREKTA": {
+    "srednia": 0.1846354166666667,
+    "p_jednostronne": 0.000244140625,
+    "p_dwustronne": 0.00048828125,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.000244140625,
+    "dodatnie": 12,
+    "n": 12
+   },
+   "IDENT - A_KOREKTA": {
+    "srednia": 0.18174189814814815,
+    "p_jednostronne": 0.000244140625,
+    "p_dwustronne": 0.00048828125,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.000244140625,
+    "dodatnie": 12,
+    "n": 12
+   },
+   "BAYES - C_PIEC": {
+    "srednia": 0.060387731481481445,
+    "p_jednostronne": 0.005859375,
+    "p_dwustronne": 0.01171875,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.005859375,
+    "dodatnie": 9,
+    "n": 12
+   },
+   "IDENT - C_PIEC": {
+    "srednia": 0.057494212962962955,
+    "p_jednostronne": 0.0029296875,
+    "p_dwustronne": 0.005859375,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.0029296875,
+    "dodatnie": 10,
+    "n": 12
+   },
+   "A_KOREKTA - C_PIEC": {
+    "srednia": -0.12424768518518521,
+    "p_jednostronne": 1.0,
+    "p_dwustronne": 0.00048828125,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 1.0,
+    "dodatnie": 0,
+    "n": 12
+   }
+  },
+  "testy_wzgledem_wlasnego_poziomu": {
+   "H - H_BEZ_PYTAN": {
+    "srednia": 0.053964120370370385,
+    "p_jednostronne": 0.00048828125,
+    "p_dwustronne": 0.0009765625,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.00048828125,
+    "dodatnie": 11,
+    "n": 12
+   },
+   "H - POMIESZANE": {
+    "srednia": 0.06244212962962967,
+    "p_jednostronne": 0.005615234375,
+    "p_dwustronne": 0.01123046875,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.005615234375,
+    "dodatnie": 9,
+    "n": 12
+   },
+   "H - BAYES": {
+    "srednia": -0.01429398148148145,
+    "p_jednostronne": 0.9287109375,
+    "p_dwustronne": 0.14306640625,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.9287109375,
+    "dodatnie": 5,
+    "n": 12
+   },
+   "H - IDENT": {
+    "srednia": -0.01140046296296296,
+    "p_jednostronne": 0.899169921875,
+    "p_dwustronne": 0.2041015625,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.899169921875,
+    "dodatnie": 3,
+    "n": 12
+   },
+   "BAYES - IDENT": {
+    "srednia": 0.0028935185185184897,
+    "p_jednostronne": 0.3857421875,
+    "p_dwustronne": 0.771484375,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.3857421875,
+    "dodatnie": 7,
+    "n": 12
+   },
+   "BAYES - A_KOREKTA": {
+    "srednia": 0.01519097222222219,
+    "p_jednostronne": 0.336669921875,
+    "p_dwustronne": 0.67333984375,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.336669921875,
+    "dodatnie": 7,
+    "n": 12
+   },
+   "IDENT - A_KOREKTA": {
+    "srednia": 0.012297453703703701,
+    "p_jednostronne": 0.36328125,
+    "p_dwustronne": 0.7265625,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.36328125,
+    "dodatnie": 7,
+    "n": 12
+   },
+   "BAYES - C_PIEC": {
+    "srednia": 0.060387731481481445,
+    "p_jednostronne": 0.005859375,
+    "p_dwustronne": 0.01171875,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.005859375,
+    "dodatnie": 9,
+    "n": 12
+   },
+   "IDENT - C_PIEC": {
+    "srednia": 0.057494212962962955,
+    "p_jednostronne": 0.0029296875,
+    "p_dwustronne": 0.005859375,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.0029296875,
+    "dodatnie": 10,
+    "n": 12
+   },
+   "A_KOREKTA - C_PIEC": {
+    "srednia": 0.045196759259259256,
+    "p_jednostronne": 0.095703125,
+    "p_dwustronne": 0.19140625,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.095703125,
+    "dodatnie": 7,
+    "n": 12
+   }
+  }
+ },
+ "PR": {
+  "tabela": {
+   "A_KOREKTA": {
+    "n_ziaren": 12,
+    "przed": 0.4277777777777778,
+    "pole": 0.36796875,
+    "pole_wzgl": -0.059809027777777767,
+    "pole_po_przyczynie": {
+     "kamera": 0.14363425925925927,
+     "naped": 0.4434027777777778,
+     "opoznienie": 0.4427083333333333,
+     "tarcie": 0.44212962962962954
+    },
+    "krzywa": [
+     0.365,
+     0.37,
+     0.383,
+     0.363,
+     0.356,
+     0.364,
+     0.365,
+     0.381
+    ],
+    "koncowy": 0.38055555555555554,
+    "odzyskalo": "34 z 48",
+    "odzyskanie_mediana": 0.0,
+    "trafne_deklaracje": null,
+    "trafne_n": null,
+    "trafne_po_przyczynie": null,
+    "epizody_ze_zbedna_naprawa": 0.0,
+    "proby_ze_zbedna_naprawa": 0.0,
+    "pytania": 0.0,
+    "sprawdzenia": 0.0,
+    "falszywe_sukcesy": 68,
+    "falszywe_zlapane": 0,
+    "falszywe_w_ocenie_koncowej": 0.09236111111111112,
+    "przesuniete_5mm": 0.3819444444444444,
+    "czas_biegu_s": 168.5857147971789,
+    "koszt_z_gory": {
+     "proby": 0,
+     "kroki_uczenia": 0,
+     "proby_kalibracji": 0
+    }
+   },
+   "BAYES": {
+    "n_ziaren": 12,
+    "przed": 0.7222222222222222,
+    "pole": 0.6604456018518519,
+    "pole_wzgl": -0.06177662037037037,
+    "pole_po_przyczynie": {
+     "kamera": 0.5488425925925925,
+     "naped": 0.7108796296296296,
+     "opoznienie": 0.7107638888888889,
+     "tarcie": 0.6712962962962963
+    },
+    "krzywa": [
+     0.603,
+     0.616,
+     0.658,
+     0.663,
+     0.672,
+     0.678,
+     0.667,
+     0.662
+    ],
+    "koncowy": 0.6618055555555555,
+    "odzyskalo": "42 z 48",
+    "odzyskanie_mediana": 5.0,
+    "trafne_deklaracje": 0.9375,
+    "trafne_n": "45 z 48",
+    "trafne_po_przyczynie": {
+     "kamera": "12 z 12",
+     "naped": "12 z 12",
+     "opoznienie": "9 z 12",
+     "tarcie": "12 z 12"
+    },
+    "epizody_ze_zbedna_naprawa": 0.08333333333333333,
+    "proby_ze_zbedna_naprawa": 3.0,
+    "pytania": 2.9166666666666665,
+    "sprawdzenia": 6.208333333333333,
+    "falszywe_sukcesy": 122,
+    "falszywe_zlapane": 23,
+    "falszywe_w_ocenie_koncowej": 0.08750000000000001,
+    "przesuniete_5mm": 0.6847222222222222,
+    "czas_biegu_s": 162.86056141058603,
+    "koszt_z_gory": {
+     "proby": 2000,
+     "kroki_uczenia": 24000,
+     "lr": 0.003,
+     "kroki": 300,
+     "proby_kalibracji": 460
+    }
+   },
+   "C_PIEC": {
+    "n_ziaren": 12,
+    "przed": 0.7222222222222222,
+    "pole": 0.617650462962963,
+    "pole_wzgl": -0.10457175925925927,
+    "pole_po_przyczynie": {
+     "kamera": 0.31446759259259255,
+     "naped": 0.6994212962962961,
+     "opoznienie": 0.7238425925925926,
+     "tarcie": 0.7328703703703704
+    },
+    "krzywa": [
+     0.603,
+     0.612,
+     0.595,
+     0.624,
+     0.59,
+     0.628,
+     0.622,
+     0.637
+    ],
+    "koncowy": 0.6368055555555555,
+    "odzyskalo": "32 z 48",
+    "odzyskanie_mediana": 5.0,
+    "trafne_deklaracje": null,
+    "trafne_n": null,
+    "trafne_po_przyczynie": null,
+    "epizody_ze_zbedna_naprawa": 0.0,
+    "proby_ze_zbedna_naprawa": 0.0,
+    "pytania": 0.0,
+    "sprawdzenia": 0.0,
+    "falszywe_sukcesy": 0,
+    "falszywe_zlapane": 0,
+    "falszywe_w_ocenie_koncowej": 0.10972222222222222,
+    "przesuniete_5mm": 0.6222222222222222,
+    "czas_biegu_s": 159.91640456517538,
+    "koszt_z_gory": {
+     "proby": 2000,
+     "kroki_uczenia": 24000,
+     "lr": 0.003,
+     "kroki": 300,
+     "proby_kalibracji": 0
+    }
+   },
+   "H_BEZ_PYTAN": {
+    "n_ziaren": 12,
+    "przed": 0.7222222222222222,
+    "pole": 0.5827546296296297,
+    "pole_wzgl": -0.1394675925925926,
+    "pole_po_przyczynie": {
+     "kamera": 0.5207175925925925,
+     "naped": 0.5715277777777777,
+     "opoznienie": 0.669675925925926,
+     "tarcie": 0.5690972222222223
+    },
+    "krzywa": [
+     0.603,
+     0.599,
+     0.574,
+     0.544,
+     0.588,
+     0.572,
+     0.59,
+     0.59
+    ],
+    "koncowy": 0.5895833333333332,
+    "odzyskalo": "31 z 48",
+    "odzyskanie_mediana": 7.5,
+    "trafne_deklaracje": 0.2916666666666667,
+    "trafne_n": "14 z 48",
+    "trafne_po_przyczynie": {
+     "kamera": "9 z 12",
+     "naped": "0 z 12",
+     "opoznienie": "0 z 12",
+     "tarcie": "5 z 12"
+    },
+    "epizody_ze_zbedna_naprawa": 0.9166666666666666,
+    "proby_ze_zbedna_naprawa": 34.0,
+    "pytania": 0.0,
+    "sprawdzenia": 6.604166666666667,
+    "falszywe_sukcesy": 187,
+    "falszywe_zlapane": 58,
+    "falszywe_w_ocenie_koncowej": 0.1513888888888889,
+    "przesuniete_5mm": 0.5784722222222223,
+    "czas_biegu_s": 587.9105271895727,
+    "koszt_z_gory": {
+     "proby": 2000,
+     "kroki_uczenia": 24000,
+     "lr": 0.003,
+     "kroki": 300,
+     "proby_kalibracji": 460
+    },
+    "llm": {
+     "model": "claude-haiku-5-5",
+     "effort": "low",
+     "skrot_zapytan": "dbe6a212262089ca",
+     "wywolan_na_epizod": 7.895833333333333,
+     "usd_na_epizod": 0.022429558750000005,
+     "usd_razem": 1.0766188200000002,
+     "sekund_na_epizod": 117.63450222214063,
+     "tokeny_we_na_epizod": 74026.5,
+     "tokeny_wy_na_epizod": 21984.333333333332,
+     "ruch_rozroznial_hipotezy": null
+    }
+   },
+   "H": {
+    "n_ziaren": 12,
+    "przed": 0.7222222222222222,
+    "pole": 0.6553530092592592,
+    "pole_wzgl": -0.06686921296296298,
+    "pole_po_przyczynie": {
+     "kamera": 0.5943287037037036,
+     "naped": 0.6377314814814814,
+     "opoznienie": 0.6927083333333334,
+     "tarcie": 0.6966435185185186
+    },
+    "krzywa": [
+     0.603,
+     0.616,
+     0.642,
+     0.642,
+     0.64,
+     0.661,
+     0.672,
+     0.682
+    ],
+    "koncowy": 0.6819444444444445,
+    "odzyskalo": "35 z 48",
+    "odzyskanie_mediana": 5.0,
+    "trafne_deklaracje": 0.6666666666666666,
+    "trafne_n": "32 z 48",
+    "trafne_po_przyczynie": {
+     "kamera": "11 z 12",
+     "naped": "7 z 12",
+     "opoznienie": "5 z 12",
+     "tarcie": "9 z 12"
+    },
+    "epizody_ze_zbedna_naprawa": 0.4375,
+    "proby_ze_zbedna_naprawa": 13.604166666666666,
+    "pytania": 8.104166666666666,
+    "sprawdzenia": 5.604166666666667,
+    "falszywe_sukcesy": 91,
+    "falszywe_zlapane": 13,
+    "falszywe_w_ocenie_koncowej": 0.06805555555555555,
+    "przesuniete_5mm": 0.6673611111111111,
+    "czas_biegu_s": 1560.5314168532689,
+    "koszt_z_gory": {
+     "proby": 2000,
+     "kroki_uczenia": 24000,
+     "lr": 0.003,
+     "kroki": 300,
+     "proby_kalibracji": 460
+    },
+    "llm": {
+     "model": "claude-haiku-5-5",
+     "effort": "low",
+     "skrot_zapytan": "dbe6a212262089ca",
+     "wywolan_na_epizod": 22.020833333333332,
+     "usd_na_epizod": 0.06364474375000001,
+     "usd_razem": 3.0549477000000005,
+     "sekund_na_epizod": 361.7506587555011,
+     "tokeny_we_na_epizod": 196981.97916666666,
+     "tokeny_wy_na_epizod": 69275.10416666667,
+     "ruch_rozroznial_hipotezy": 0.8354755784061697
+    }
+   },
+   "IDENT": {
+    "n_ziaren": 12,
+    "przed": 0.7222222222222222,
+    "pole": 0.6594039351851851,
+    "pole_wzgl": -0.06281828703703705,
+    "pole_po_przyczynie": {
+     "kamera": 0.5181712962962963,
+     "naped": 0.703935185185185,
+     "opoznienie": 0.7143518518518519,
+     "tarcie": 0.7011574074074073
+    },
+    "krzywa": [
+     0.603,
+     0.616,
+     0.618,
+     0.664,
+     0.683,
+     0.669,
+     0.666,
+     0.676
+    ],
+    "koncowy": 0.6763888888888888,
+    "odzyskalo": "35 z 48",
+    "odzyskanie_mediana": 5.0,
+    "trafne_deklaracje": 0.7291666666666666,
+    "trafne_n": "35 z 48",
+    "trafne_po_przyczynie": {
+     "kamera": "10 z 12",
+     "naped": "8 z 12",
+     "opoznienie": "6 z 12",
+     "tarcie": "11 z 12"
+    },
+    "epizody_ze_zbedna_naprawa": 0.8333333333333334,
+    "proby_ze_zbedna_naprawa": 25.291666666666668,
+    "pytania": 7.0,
+    "sprawdzenia": 5.145833333333333,
+    "falszywe_sukcesy": 111,
+    "falszywe_zlapane": 24,
+    "falszywe_w_ocenie_koncowej": 0.09374999999999999,
+    "przesuniete_5mm": 0.6708333333333333,
+    "czas_biegu_s": 155.0049665570259,
+    "koszt_z_gory": {
+     "proby": 2000,
+     "kroki_uczenia": 24000,
+     "lr": 0.003,
+     "kroki": 300,
+     "proby_kalibracji": 460
+    }
+   },
+   "POMIESZANE": {
+    "n_ziaren": 12,
+    "przed": 0.7222222222222222,
+    "pole": 0.5770254629629629,
+    "pole_wzgl": -0.14519675925925926,
+    "pole_po_przyczynie": {
+     "kamera": 0.3270833333333333,
+     "naped": 0.6087962962962963,
+     "opoznienie": 0.6766203703703705,
+     "tarcie": 0.6956018518518517
+    },
+    "krzywa": [
+     0.603,
+     0.616,
+     0.578,
+     0.551,
+     0.549,
+     0.562,
+     0.573,
+     0.606
+    ],
+    "koncowy": 0.6055555555555555,
+    "odzyskalo": "32 z 48",
+    "odzyskanie_mediana": 5.0,
+    "trafne_deklaracje": 0.0625,
+    "trafne_n": "3 z 48",
+    "trafne_po_przyczynie": {
+     "kamera": "2 z 12",
+     "naped": "0 z 12",
+     "opoznienie": "0 z 12",
+     "tarcie": "1 z 12"
+    },
+    "epizody_ze_zbedna_naprawa": 0.6875,
+    "proby_ze_zbedna_naprawa": 22.4375,
+    "pytania": 8.8125,
+    "sprawdzenia": 5.916666666666667,
+    "falszywe_sukcesy": 161,
+    "falszywe_zlapane": 57,
+    "falszywe_w_ocenie_koncowej": 0.12291666666666666,
+    "przesuniete_5mm": 0.6,
+    "czas_biegu_s": 1726.1978156367938,
+    "koszt_z_gory": {
+     "proby": 2000,
+     "kroki_uczenia": 24000,
+     "lr": 0.003,
+     "kroki": 300,
+     "proby_kalibracji": 460
+    },
+    "llm": {
+     "model": "claude-haiku-5-5",
+     "effort": "low",
+     "skrot_zapytan": "dbe6a212262089ca",
+     "wywolan_na_epizod": 24.3125,
+     "usd_na_epizod": 0.06843333125,
+     "usd_razem": 3.2847999000000003,
+     "sekund_na_epizod": 385.3338440358639,
+     "tokeny_we_na_epizod": 217550.27083333334,
+     "tokeny_wy_na_epizod": 72427.16666666667,
+     "ruch_rozroznial_hipotezy": 0.8486997635933806
+    }
+   }
+  },
+  "testy": {
+   "H - H_BEZ_PYTAN": {
+    "srednia": 0.07259837962962962,
+    "p_jednostronne": 0.001708984375,
+    "p_dwustronne": 0.00341796875,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.001708984375,
+    "dodatnie": 11,
+    "n": 12
+   },
+   "H - POMIESZANE": {
+    "srednia": 0.07832754629629628,
+    "p_jednostronne": 0.000244140625,
+    "p_dwustronne": 0.00048828125,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.000244140625,
+    "dodatnie": 12,
+    "n": 12
+   },
+   "H - BAYES": {
+    "srednia": -0.005092592592592621,
+    "p_jednostronne": 0.619140625,
+    "p_dwustronne": 0.7646484375,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.619140625,
+    "dodatnie": 4,
+    "n": 12
+   },
+   "H - IDENT": {
+    "srednia": -0.00405092592592594,
+    "p_jednostronne": 0.672119140625,
+    "p_dwustronne": 0.66357421875,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.672119140625,
+    "dodatnie": 5,
+    "n": 12
+   },
+   "BAYES - IDENT": {
+    "srednia": 0.0010416666666666814,
+    "p_jednostronne": 0.471435546875,
+    "p_dwustronne": 0.94287109375,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.471435546875,
+    "dodatnie": 8,
+    "n": 12
+   },
+   "BAYES - A_KOREKTA": {
+    "srednia": 0.29247685185185185,
+    "p_jednostronne": 0.000244140625,
+    "p_dwustronne": 0.00048828125,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.000244140625,
+    "dodatnie": 12,
+    "n": 12
+   },
+   "IDENT - A_KOREKTA": {
+    "srednia": 0.29143518518518513,
+    "p_jednostronne": 0.000244140625,
+    "p_dwustronne": 0.00048828125,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.000244140625,
+    "dodatnie": 12,
+    "n": 12
+   },
+   "BAYES - C_PIEC": {
+    "srednia": 0.042795138888888896,
+    "p_jednostronne": 0.0078125,
+    "p_dwustronne": 0.015625,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.0078125,
+    "dodatnie": 10,
+    "n": 12
+   },
+   "IDENT - C_PIEC": {
+    "srednia": 0.04175347222222222,
+    "p_jednostronne": 0.001708984375,
+    "p_dwustronne": 0.00341796875,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.001708984375,
+    "dodatnie": 10,
+    "n": 12
+   },
+   "A_KOREKTA - C_PIEC": {
+    "srednia": -0.24968171296296293,
+    "p_jednostronne": 1.0,
+    "p_dwustronne": 0.00048828125,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 1.0,
+    "dodatnie": 0,
+    "n": 12
+   }
+  },
+  "testy_wzgledem_wlasnego_poziomu": {
+   "H - H_BEZ_PYTAN": {
+    "srednia": 0.07259837962962962,
+    "p_jednostronne": 0.001708984375,
+    "p_dwustronne": 0.00341796875,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.001708984375,
+    "dodatnie": 11,
+    "n": 12
+   },
+   "H - POMIESZANE": {
+    "srednia": 0.07832754629629628,
+    "p_jednostronne": 0.000244140625,
+    "p_dwustronne": 0.00048828125,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.000244140625,
+    "dodatnie": 12,
+    "n": 12
+   },
+   "H - BAYES": {
+    "srednia": -0.005092592592592621,
+    "p_jednostronne": 0.619140625,
+    "p_dwustronne": 0.7646484375,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.619140625,
+    "dodatnie": 4,
+    "n": 12
+   },
+   "H - IDENT": {
+    "srednia": -0.00405092592592594,
+    "p_jednostronne": 0.672119140625,
+    "p_dwustronne": 0.66357421875,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.672119140625,
+    "dodatnie": 5,
+    "n": 12
+   },
+   "BAYES - IDENT": {
+    "srednia": 0.0010416666666666814,
+    "p_jednostronne": 0.471435546875,
+    "p_dwustronne": 0.94287109375,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.471435546875,
+    "dodatnie": 8,
+    "n": 12
+   },
+   "BAYES - A_KOREKTA": {
+    "srednia": -0.0019675925925925902,
+    "p_jednostronne": 0.529541015625,
+    "p_dwustronne": 0.94189453125,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.529541015625,
+    "dodatnie": 6,
+    "n": 12
+   },
+   "IDENT - A_KOREKTA": {
+    "srednia": -0.003009259259259272,
+    "p_jednostronne": 0.550537109375,
+    "p_dwustronne": 0.90087890625,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.550537109375,
+    "dodatnie": 6,
+    "n": 12
+   },
+   "BAYES - C_PIEC": {
+    "srednia": 0.042795138888888896,
+    "p_jednostronne": 0.0078125,
+    "p_dwustronne": 0.015625,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.0078125,
+    "dodatnie": 10,
+    "n": 12
+   },
+   "IDENT - C_PIEC": {
+    "srednia": 0.04175347222222222,
+    "p_jednostronne": 0.001708984375,
+    "p_dwustronne": 0.00341796875,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.001708984375,
+    "dodatnie": 10,
+    "n": 12
+   },
+   "A_KOREKTA - C_PIEC": {
+    "srednia": 0.04476273148148149,
+    "p_jednostronne": 0.029541015625,
+    "p_dwustronne": 0.05908203125,
+    "n_par": 12,
+    "p_minimalne_osiagalne": 0.000244140625,
+    "metoda": "dokladny",
+    "p": 0.029541015625,
+    "dodatnie": 10,
+    "n": 12
+   }
+  }
+ },
+ "werdykt_1": {
+  "wynik": "ODRZUCONE",
+  "ciala": {
+   "KW": {
+    "wobec": "BAYES",
+    "roznica": -0.01429398148148145,
+    "p": 0.9287109375,
+    "potwierdza": false,
+    "odrzuca": true
+   },
+   "PR": {
+    "wobec": "BAYES",
+    "roznica": -0.005092592592592621,
+    "p": 0.619140625,
+    "potwierdza": false,
+    "odrzuca": true
+   }
+  }
+ },
+ "werdykt_2": {
+  "wynik": "NIEROZSTRZYGNIĘTE",
+  "ciala": {
+   "KW": {
+    "diagnoza": "BAYES",
+    "bez": "C_PIEC",
+    "roznica": 0.060387731481481445,
+    "p": 0.005859375,
+    "potwierdza": false,
+    "odrzuca": false
+   },
+   "PR": {
+    "diagnoza": "BAYES",
+    "bez": "C_PIEC",
+    "roznica": 0.042795138888888896,
+    "p": 0.0078125,
+    "potwierdza": false,
+    "odrzuca": false
+   }
+  }
+ }
+}

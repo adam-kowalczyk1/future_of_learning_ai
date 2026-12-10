@@ -4168,3 +4168,37 @@ Prerejestracja reguł odczytu: abd08fc, dopisek 58cf539 (błąd w kodzie ucznia 
 **Warstwy dla „mózgu” (etap 3; tylko rozmiary) [VERIFIED]:** przy odłożonej KOLEJNOSC / LICZBA / MIEJSCE trening ma 1321 / 1297 / 2205 praw, T1 1254 / 675 / 1993, T2 869 / 938 / 1401, T3a 389 / 366 / 634, T3b 470 558 / 276 629 / 814 369, T4 958 853 / 2 164 868 / 1 648 628. Trening jest mały, bo dwie z trzech osobnych rodzin (testowa i walidacyjna) są odłożone.
 
 **Nie zrobione:** ukryta masa w prawach, „trudne negatywy”, kanał nauczyciela, Lampa przyczyn; próg grywalności do zaostrzenia przed etapem 1 (jedno prawo ponad progiem losowego).
+
+
+### 1zs. Iteracja 104 — R4b: ukryta przyczyna zmiany losowana z czterech — model językowy stawiający hipotezy nie bije klasycznej diagnozy (werdykt 1: ODRZUCONE); diagnoza wobec braku diagnozy: NIEROZSTRZYGNIĘTE (2026-12-10 11:07 UTC)
+
+Prerejestracja: 6c3529a (rdzeń na claude-haiku-5-5, decyzja użytkownika). Kod `scripts/R4b.py`, `scripts/R4b_h.py`, `scripts/R4b_lib.py`, `scripts/R4b_analyze.py`; wyniki `logs/R4b/main_*.json` (168 plików: 96 biegów klasycznych + 72 z modelem językowym), `logs/R4b/analysis_main.json`, wywołania modelu w `logs/R4b/llm/`. 12 ziaren (0–11) × 2 klocki (kwadrat KW, prostokąt PR) × 4 epizody (po jednym na przyczynę: tarcie, kamera, napęd, niewinne opóźnienie) = 48 epizodów na ucznia i klocek; budżet 60 prawdziwych prób; ocena na 30 stałych celach po 0, 5, 10, 15, 20, 30, 40, 60 próbach; miara główna = pole pod krzywą prawdziwego sukcesu. 0 błędów. Model językowy: 11,25 USD, 17,2 h czasu modelu, 5 h 25 min zegarowo (05:39–11:05 UTC). Tylko symulacja.
+
+**Pole, KW / PR [VERIFIED]** (poziom sprzed zmiany 0,761 / 0,722; A_KOREKTA 0,592 / 0,428):
+- BAYES 0,692 / 0,660; IDENT 0,689 / 0,659; H 0,678 / 0,655; C_PIEC 0,632 / 0,618; H_BEZ_PYTAN 0,624 / 0,583; POMIESZANE 0,615 / 0,577; A_KOREKTA 0,507 / 0,368.
+- Sukces po 60 próbach: BAYES 0,739 / 0,662; IDENT 0,699 / 0,676; H 0,709 / 0,682; C_PIEC 0,654 / 0,637. Średnio nikt nie wrócił do poziomu sprzed zmiany. 90% własnego poziomu odzyskało: BAYES 37 i 42 z 48 epizodów, IDENT 38 i 35, H 35 i 35, C_PIEC 30 i 32.
+
+**Różnice pola w parach po ziarnie (test znakowy, 12 ziaren; p jednostronne) [VERIFIED]:**
+- H − BAYES (lepszy z klasyków na obu klockach): −0,014 (p 0,93; 5 z 12 dodatnich) / −0,005 (p 0,62; 4 z 12). H − IDENT: −0,011 / −0,004.
+- H − H_BEZ_PYTAN: +0,054 (p 0,0005; 11 z 12) / +0,073 (p 0,0017; 11 z 12). H − POMIESZANE: +0,062 (p 0,0056; 9 z 12) / +0,078 (p 0,0002; 12 z 12).
+- BAYES − C_PIEC: +0,060 (p 0,0059; 9 z 12) / +0,043 (p 0,0078; 10 z 12). IDENT − C_PIEC: +0,057 (p 0,0029) / +0,042 (p 0,0017). BAYES − IDENT: +0,003 (p 0,39) / +0,001 (p 0,47).
+- A_KOREKTA − C_PIEC: −0,124 / −0,250 (0 z 12); liczone względem własnego poziomu sprzed zmiany: +0,045 (p 0,096) / +0,045 (p 0,030). BAYES − A_KOREKTA względem własnego poziomu: +0,015 (p 0,34) / −0,002 (p 0,53).
+
+**Werdykty według zapisanych reguł:** werdykt 1 (model językowy) — **ODRZUCONE** (na obu klockach H − lepszy klasyk ≤ 0,02). Werdykt 2 (diagnoza wobec lepszego z A_KOREKTA, C_PIEC) — **NIEROZSTRZYGNIĘTE** (KW +0,060 przy p 0,0059 > 0,0033; PR +0,043 < 0,05).
+
+**Pole według przyczyny, KW / PR [VERIFIED]:**
+- kamera: BAYES 0,59 / 0,55; IDENT 0,64 / 0,52; H 0,61 / 0,59; H_BEZ_PYTAN 0,53 / 0,52; C_PIEC 0,32 / 0,31; POMIESZANE 0,35 / 0,33; A_KOREKTA 0,21 / 0,14.
+- napęd: BAYES 0,77 / 0,71; IDENT 0,76 / 0,70; H 0,67 / 0,64; C_PIEC 0,77 / 0,70; H_BEZ_PYTAN 0,60 / 0,57.
+- opóźnienie: BAYES 0,77 / 0,71; IDENT 0,73 / 0,71; H 0,79 / 0,69; C_PIEC 0,77 / 0,72.
+- tarcie: BAYES 0,64 / 0,67; IDENT 0,62 / 0,70; H 0,64 / 0,70; C_PIEC 0,66 / 0,73.
+- [INFERRED] Cała przewaga diagnozy nad douczaniem bez diagnozy pochodzi z błędu kamery (+0,24 do +0,32 pola); przy pozostałych trzech przyczynach C_PIEC jest równy albo lepszy.
+
+**Rozpoznanie przyczyny i naprawy [VERIFIED]:** trafne deklaracje końcowe — BAYES 39 i 45 z 48, IDENT 37 i 35, H 32 i 32 (KW: kamera 10, napęd 7, opóźnienie 6, tarcie 9 z 12), H_BEZ_PYTAN 22 i 14, POMIESZANE 1 i 3. Epizody ze zbędną naprawą — BAYES 12% / 8%, H 35% / 44% (przy napędzie 10 i 9 z 12; przy niewinnym opóźnieniu 6 i 8 z 12), H_BEZ_PYTAN 62% / 92%, IDENT 94% / 83% (dopasowuje wszystkie parametry naraz). Fałszywe sukcesy złapane sprawdzeniem po sukcesie — BAYES 33 ze 138 i 23 ze 122; H 28 ze 133 i 13 z 91; w epizodach z błędem kamery H 10 z 36 i 4 z 22.
+
+**Koszt modelu [VERIFIED]:** H — 11,6 wywołania, 0,033 USD i 184 s na epizod (KW); 22,0 wywołania, 0,064 USD i 362 s (PR). Ruch-pytanie wybrany przez model rozróżniał żywe hipotezy w 80% / 84% przypadków. Koszt z góry uczniów z diagnozą: 2000 pchnięć treningu + 460 pchnięć kalibracji; A_KOREKTA 0.
+
+**Przewidywania:** P1 (werdykt 1 POTWIERDZONE, 0,06) nie; P2 (ODRZUCONE, 0,6) tak; P3 (werdykt 2 POTWIERDZONE, 0,45) nie; P4 (ODRZUCONE, 0,15) nie; P5 nie (pilot); P6 (IDENT ≥ BAYES, 0,4) nie — o 0,003 i 0,001; P7 (H − H_BEZ_PYTAN, 0,35) tak; P9 (POMIESZANE < H, 0,5) tak; P12 (≥ 50% fałszywych sukcesów złapanych przy kamerze, 0,45) nie — 28% / 18%; P15 (H trafne ≥ 70%, 0,5) nie — 67% / 67%; P16 (H więcej zbędnych napraw niż BAYES, 0,55) tak; P17 (naprawa przy przyczynie niewinnej w ≥ 25% epizodów, 0,5) tak — 50% / 67%; P19 (A_KOREKTA > C_PIEC, 0,5) nie. P8, P13, P14 (warianty poza rdzeniem) i P10, P11 (dodatek z liczbą przyczyn) nierozstrzygnięte; P18 dotyczy pełnego układu — rdzeń kosztował 11,25 USD.
+
+**Odczyt [INFERRED]:** (1) hipotezy pisane przez model językowy nie dają nic ponad klasyczną diagnozę, która kosztuje 0 USD i liczy się 5–10 razy szybciej; (2) tym, co czyni model językowy użytecznym, jest ruch-pytanie — bez niego model częściej szkodzi, niż pomaga (zbędne naprawy; na prostokącie gorszy od ucznia bez diagnozy o 0,035 pola); (3) diagnoza opłaca się tam, gdzie douczanie modelu świata nie może pomóc (przesunięty obraz kamery), a nie przy tarciu, napędzie i opóźnieniu.
+
+**Czego to nie mówi:** wynik H dotyczy jednego modelu (claude-haiku-5-5, tryb low) i jednego sposobu rozmowy; lista czterech przyczyn była znana wszystkim uczniom z diagnozą — nie sprawdziliśmy przyczyny spoza listy (to wersja (b)); warianty H_BEZ_PO_SUKCESIE i H_JEDEN oraz dodatek z liczbą przyczyn nie weszły do rdzenia; ustawienia strojone na 2 ziarnach; tylko symulacja, jedno zadanie (pchanie) na dwóch klockach.

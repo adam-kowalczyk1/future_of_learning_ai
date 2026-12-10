@@ -140,6 +140,14 @@ Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny tes
 - **Sposób wyboru pchnięć ćwiczebnych nie ma znaczenia.** Wybór po rozbieżności modeli nie bije losowych ćwiczeń; wybór po przewidzianym szumie jest na kwadracie gorszy od obu o 2,5 punktu procentowego.
 - Prosta korekta o ostatni błąd prawie nic nie daje. Kontrola z pomieszanymi skutkami jest wyraźnie gorsza, czyli uczenie po zmianie korzysta z prawdziwych danych. Raport: `to_human/RAPORT_R4.md`.
 
+## R4b — ukryta przyczyna zmiany: model językowy z hipotezami czy klasyczna diagnoza? (Iteracja 104, 2026-12-10 11:07 UTC)
+- **Werdykt 1: ODRZUCONE.** Robot, któremu model językowy pisze hipotezy, nie jest lepszy od klasycznej diagnozy: średni sukces po zmianie 0,68 wobec 0,69 (kwadrat) i 0,66 wobec 0,66 (prostokąt).
+- **Werdykt 2: NIEROZSTRZYGNIĘTE.** Diagnoza wobec douczania bez diagnozy: +0,06 (kwadrat) i +0,04 (prostokąt) — tuż przy progu 0,05.
+- **Pytania ruchem pomagają.** Ten sam model językowy bez ruchów-pytań jest gorszy o 0,05 i 0,07 i częściej naprawia nie to, co trzeba (62% i 92% epizodów wobec 35% i 44%).
+- **Diagnoza opłaca się tylko przy błędzie kamery** (0,6 wobec 0,3). Przy tarciu, napędzie i opóźnieniu douczanie bez diagnozy jest równie dobre.
+- Trafne rozpoznanie przyczyny: klasyczna diagnoza 39 i 45 z 48 epizodów, model językowy 32 i 32.
+- Koszt modelu językowego: 11,25 USD, 5 h 25 min. Klasyczna diagnoza: 0 USD, ok. 30 minut. Raport: `to_human/RAPORT_R4b.md`.
+
 ## Pracownia, etap 0 — gra z ukrytym prawem, wersja tekstowa (Iteracja 105, 2026-12-10 08:24 UTC)
 - **Gra w tej postaci jest za łatwa.** Uczeń znający gramatykę praw osiąga kryterium średnio w 3,7 próby (minimum to 3), a zwykły przegląd praw po kolei w 3,8. Asekurant bez pytań jest identyczny z uczniem bayesowskim; pytania nic nie dają.
 - **Zapas zdradza prawo.** „Ślepy" uczeń, który widzi tylko zapas, trafia w 29% prób wobec 1,1% losowego. Test losowego ucznia przechodzi, test ślepego i test antyasekuracyjny nie.
@@ -189,6 +197,7 @@ ab7c555 Korekta po przeglądzie (E1, E2, E5)
 - **Dławienie przez macOS:** procesy z aplikacji są dławione, gdy okno jest schowane, więc biegi idą przez launchd z ProcessType Interactive.
 
 ## Co liczę teraz i co dalej
+- **Teraz (2026-12-10 11:07 UTC):** (1) **R4b skończony** — werdykt 1 ODRZUCONE, werdykt 2 NIEROZSTRZYGNIĘTE (sekcja wyżej); następna jest wersja (b) ze stołem pochylonym o 10°. (2) **Pracownia, etap 1:** kod i testy gotowe, próg grywalności zaostrzony do 0,012 (test losowego ucznia przechodzi dla 173 praw), trwa strojenie ucznia z modelem językowym; potem pilot na 2 ziarnach i pytanie o rdzeń, jeśli koszt przekroczy 20 USD albo 6 h.
 - **Teraz (2026-12-10 02:50 UTC):** (1) **R4 skończony — POTWIERDZONE według reguły, z zastrzeżeniem** (sekcja wyżej). (2) **E10 skończony — NIEROZSTRZYGNIĘTE.** (3) **R4b:** uczniowie klasyczni dostrojeni i po pilocie (działa; rozpoznawanie przyczyny przez ucznia z rachunkiem prawdopodobieństwa trafne w 13 z 16 epizodów pilota — to tylko sprawdzenie działania); kod wersji trudniejszej gotowy; trwa mały pilot uczniów z modelem językowym, żeby zmierzyć czas i koszt → potem pytanie do użytkownika, na jakim modelu i w jakim zakresie puścić bieg główny. (4) E9: osobny pomiar czasu wyboru pchnięcia zrobiony.
 - **R4 w symulacji** (polecenie użytkownika po recenzji architektury): zmiana tarcia podkładki przy pchaniu; prosta korekta o ostatni błąd wobec jednego modelu wobec pięciu modeli; pełna lista kroków (plan, kod, testy, pilot, prerejestracja, bieg, raport). SmolVLA, EEG, E11b, E11c — nie teraz.
 - **Po werdykcie R4: R4b** (polecenie użytkownika 2026-12-09) — ukryta przyczyna zmiany losowana z czterech (tarcie, błąd kalibracji kamery, niedojazd napędu, niewinne opóźnienie); uczniowie bez diagnozy (A, C), diagnoza klasyczna (BAYES, IDENT) i dialog z hipotezami modelu językowego (H i jego kontrole), pytania także po sukcesie. Pilot z kosztem modelu → pytanie do użytkownika przed biegiem głównym.
