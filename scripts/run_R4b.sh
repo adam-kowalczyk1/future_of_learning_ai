@@ -3,6 +3,7 @@
 # stroj: ziarna 90, 91 (dane L ze strojenia E9); siatki 3 × 3: A_KOREKTA (K × postać), BAYES (próg pytania × pewność naprawy),
 #        IDENT (siła przyciągania × liczba pchnięć w dopasowaniu); C_PIEC z ustawieniami z R4 (bez strojenia).
 # pilot: ziarna 100, 101; main: ziarna 0–11; ustawienia z logs/R4b/wybor.json. Gotowe wyniki są pomijane (bieg wznawialny).
+# piloth | mainh: uczniowie z modelem językowym (wywołania przez CLI); UCZH = lista wariantów, PH = wywołania naraz.
 # Przełączniki: P (procesy naraz), BODIES, SEEDS, UCZ.
 set -u
 cd "$(dirname "$0")/.."
@@ -32,5 +33,14 @@ case $etap in
   pilot|main)
     [ $etap = pilot ] && S=${SEEDS:-"100 101"} || S=${SEEDS:-"0 1 2 3 4 5 6 7 8 9 10 11"}
     for u in $UCZ; do for b in $BODIES; do BODIES=$b biegi $etap $etap "$S" $u "$(ust $b $u)"; done; done | run ;;
+  piloth|mainh)  # uczniowie z modelem językowym (CLI): R4B_MODEL i R4B_EFFORT muszą być podane; próg pytania = dostrojony próg BAYES tego ciała
+    : "${R4B_MODEL:?podaj R4B_MODEL}" "${R4B_EFFORT:?podaj R4B_EFFORT}"
+    [ $etap = piloth ] && { S=${SEEDS:-"100 101"}; T=pilot; } || { S=${SEEDS:-"0 1 2 3 4 5 6 7 8 9 10 11"}; T=main; }
+    runh() { xargs -P ${PH:-4} -L 1 $PY scripts/R4b_h.py 2>&1 | grep --line-buffered -E "^koniec|[Ee]rror|Traceback"; }
+    prog() { $PY -c "import json; print(json.load(open('$L/wybor.json'))['$1']['BAYES']['prog'])"; }
+    wiersze() { for s in $S; do for b in $BODIES; do for u in $1; do echo "$T --zrodlo $T --body $b --seed $s --uczen $u --prog $(prog $b)"; done; done; done; }
+    WH=${UCZH:-"H H_BEZ_PYTAN POMIESZANE"}
+    wiersze "$(echo $WH | tr ' ' '\n' | grep -v POMIESZANE | tr '\n' ' ')" | runh   # POMIESZANE czyta gotowy wynik H tego samego ziarna, więc idzie po nim
+    case " $WH " in *" POMIESZANE "*) wiersze POMIESZANE | runh ;; esac ;;
 esac
 echo "koniec $etap $(date -u +%H:%M:%S)"
