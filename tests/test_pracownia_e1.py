@@ -105,3 +105,14 @@ def test_bayes_slucha_slownika_i_nie_gubi_prawa(M):
         assert h in u.zyw
         if kanal == "slownik":
             assert u.w[h] / u.w.sum() > w0
+
+
+def test_przyklad_w_opisie_nie_zdradza_praw_spoza_gramatyki(M):
+    """Przykład wyrażenia w opisie dla modelu nie może wynikać z żadnego prawa G⁺ ani być z nim zgodny częściej niż na losowych planszach + 0,2."""
+    assert M.PRZYKLAD_PY in M.ROLA_ELIM and "p[2][k]" not in M.WSTEP + M.ROLA_ELIM + M.ROLA_GOLY
+    h, rng = M.HipPython(M.PRZYKLAD_PY), np.random.default_rng(5)
+    pl = rng.integers(M.N, size=(400000, 3, 3))
+    baza = h.plansze(pl[:20000]).mean()
+    for prawo in M.B.G_PLUS_B:
+        ok = pl[prawo.plansze(pl)]
+        assert len(ok) > 50 and abs(h.plansze(ok[:3000]).mean() - baza) < 0.2, (prawo.opis, len(ok))

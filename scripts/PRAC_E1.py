@@ -65,10 +65,11 @@ ROLA_GOLY = """Twoja rola: gracz. Dostajesz historię gry i podajesz jeden nast�
 „klocki”: 6 różnych nazw dla próby (wiersz 2, potem wiersz 3) albo 3 różne nazwy dla pytania."""
 
 FORMY_M = ("a", "a I b", "a LUB b", "a I b I c", "a LUB b LUB c", "(a I b) LUB c", "(a LUB b) I c", "python")
+PRZYKLAD_PY = "p[0][0][2] != p[2][2][2]"  # przykład składni: przeciwległe rogi różnej wielkości — celowo NIEzwiązany z żadnym prawem G⁺ (pierwszy przykład zdradzał LUSTRO_KOL; test w tests/)
 ROLA_ELIM = """Twoja rola: proponujesz hipotezy o ukrytym prawie. Program sprawdzi każdą na całej historii, odrzuci sprzeczne i sam wybierze ruchy.
 Podaj do 8 RÓŻNYCH hipotez zgodnych z całą historią, od najprostszych. Nie powtarzaj hipotez już odrzuconych.
 Hipoteza: „zakres” (wiersz / kolumna / plansza), „forma” (jak połączone są warunki a, b, c) oraz warunki a, b, c: „warunek” = dokładna nazwa z listy, „nie” = true dla negacji. Nieużywane warunki: „warunek”: "-".
-Dla prawa spoza listy wybierz formę "python" i w polu „python” podaj jedno wyrażenie Pythona o wartości True/False dla całej planszy p: p[w][k] to klocek w wierszu w i kolumnie k (0–2) jako krotka (kolor, ksztalt, rozmiar), np. all(p[2][k][0] == p[0][k][0] for k in range(3)). Dozwolone: all, any, len, range, set, sum, sorted, min, max, zip. W pozostałych hipotezach pole „python” zostaw puste."""
+Dla prawa spoza listy wybierz formę "python" i w polu „python” podaj jedno wyrażenie Pythona o wartości True/False dla całej planszy p: p[w][k] to klocek w wierszu w i kolumnie k (0–2) jako krotka (kolor, ksztalt, rozmiar), np. """ + PRZYKLAD_PY + """. Dozwolone: all, any, len, range, set, sum, sorted, min, max, zip. W pozostałych hipotezach pole „python” zostaw puste."""
 
 ROLA_NAUCZ = """Twoja rola: nauczyciel. Znasz ukryte prawo, uczeń nie. Napisz 6 krótkich wskazówek po polsku, każda najwyżej 8 słów. Uczeń dostanie jedną wskazówkę na rundę, w tej kolejności, więc najważniejsze daj najpierw."""
 
