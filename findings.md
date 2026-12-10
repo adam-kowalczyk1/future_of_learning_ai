@@ -4170,6 +4170,8 @@ Prerejestracja reguł odczytu: abd08fc, dopisek 58cf539 (błąd w kodzie ucznia 
 **Nie zrobione:** ukryta masa w prawach, „trudne negatywy”, kanał nauczyciela, Lampa przyczyn; próg grywalności do zaostrzenia przed etapem 1 (jedno prawo ponad progiem losowego).
 
 
+**Dopisek do 1zr (2026-12-10 19:17 UTC), symulacja losowego ucznia w grze 0b [VERIFIED]:** 0 z 5000 sesji z kryterium na prawach z G i 0 z 5000 na G⁺ (`logs/PRAC/losowy_symulacja_b.json`; zamiast planowanych 20 000, bo restart komputera przerwał pierwszy bieg). Sama symulacja daje tylko górną granicę ok. 6·10⁻⁴ (95%); warunek < 10⁻⁴ opiera się na dokładnym rachunku.
+
 ### 1zs. Iteracja 104 — R4b: ukryta przyczyna zmiany losowana z czterech — model językowy stawiający hipotezy nie bije klasycznej diagnozy (werdykt 1: ODRZUCONE); diagnoza wobec braku diagnozy: NIEROZSTRZYGNIĘTE (2026-12-10 11:07 UTC)
 
 Prerejestracja: 6c3529a (rdzeń na claude-haiku-5-5, decyzja użytkownika). Kod `scripts/R4b.py`, `scripts/R4b_h.py`, `scripts/R4b_lib.py`, `scripts/R4b_analyze.py`; wyniki `logs/R4b/main_*.json` (168 plików: 96 biegów klasycznych + 72 z modelem językowym), `logs/R4b/analysis_main.json`, wywołania modelu w `logs/R4b/llm/`. 12 ziaren (0–11) × 2 klocki (kwadrat KW, prostokąt PR) × 4 epizody (po jednym na przyczynę: tarcie, kamera, napęd, niewinne opóźnienie) = 48 epizodów na ucznia i klocek; budżet 60 prawdziwych prób; ocena na 30 stałych celach po 0, 5, 10, 15, 20, 30, 40, 60 próbach; miara główna = pole pod krzywą prawdziwego sukcesu. 0 błędów. Model językowy: 11,25 USD, 17,2 h czasu modelu, 5 h 25 min zegarowo (05:39–11:05 UTC). Tylko symulacja.
