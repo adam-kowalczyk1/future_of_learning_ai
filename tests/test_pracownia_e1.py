@@ -116,3 +116,25 @@ def test_przyklad_w_opisie_nie_zdradza_praw_spoza_gramatyki(M):
     for prawo in M.B.G_PLUS_B:
         ok = pl[prawo.plansze(pl)]
         assert len(ok) > 50 and abs(h.plansze(ok[:3000]).mean() - baza) < 0.2, (prawo.opis, len(ok))
+
+
+def test_uklad_warstwowy_kazda_warstwa_rozni_sie_od_treningu_jedna_rzecza(M):
+    P = M.przestrzen()
+    fam = np.array([M.RODZINY.index(m["rodzina"]) for m in M.META] + [-1])
+    for seed in (0, 3, 6):  # trzy różne rodziny odłożone
+        rot = seed % 7
+        et, ip, il = M.warstwy(rot)
+        u = M.uklad_warstwy(seed)
+        assert [w for w, _, _ in u] == list(M.WARSTWY) + ["G+"]
+        rodz = lambda h: {int(fam[x]) for x in (P.i[h], P.j[h], P.k[h]) if x >= 0}
+        d = {w: a for w, a, _ in u}
+        odl = {rot, (rot + 1) % 7}  # rodzina testowa i walidacyjna
+        for w, a, b in u:
+            assert et[b] == 0 and P.g[b] <= 2 and not rodz(b) & odl  # prawo B zawsze z treningu
+        assert et[d["T0"]] == 0 and ip[d["T0"]] > 0
+        assert ip[d["T1"]] == 0 and il[d["T1"]] == 0 and P.g[d["T1"]] <= 2          # nowa wartość: literał nieznany z treningu
+        assert ip[d["T2"]] == 0 and il[d["T2"]] > 0 and P.g[d["T2"]] <= 2           # nowa trójka, ale każdy literał znany
+        assert ip[d["T3a"]] > 0 and P.g[d["T3a"]] == 2                               # znane części, nowe złożenie
+        assert ip[d["T3b"]] > 0 and P.g[d["T3b"]] == 3                               # znane części, głębiej niż trening
+        assert rot in rodz(d["T4"]) and P.g[d["T4"]] <= 2                            # odłożona rodzina, głębokość jak w treningu
+    assert M.uklad_warstwy(5) == M.uklad_warstwy(5)

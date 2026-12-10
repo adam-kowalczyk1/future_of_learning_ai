@@ -517,18 +517,51 @@ def uklad(seed, n=1, n_plus=1):
     return pary
 
 
+WARSTWY = ("T0", "T1", "T2", "T3a", "T3b", "T4")
+_W = {}
+
+
+def warstwy(rot):
+    """(etykiety, indeks pokrycia, indeks pokrycia po samych literałach) dla rotacji rot: rodzina testowa T4 = RODZINY[rot], walidacyjna następna. Podział stały (seed 0) —
+    ten sam dla wszystkich uczniów i dla „mózgu” z etapu 3, który na „trening” będzie uczony."""
+    if rot not in _W:
+        P, et = przestrzen(), B.podzial(przestrzen(), rot=rot, rodziny=RODZINY)
+        _W[rot] = et, B.indeks_pokrycia(P, et), B.indeks_pokrycia(P, et, trojki=False)
+    return _W[rot]
+
+
+def uklad_warstwy(seed, n_plus=1):
+    """Na ziarno: po jednym prawie A z każdej warstwy T0–T4 (rotacja rodzin: seed % 7) + n_plus praw G⁺; prawo B zawsze z treningu (T0).
+    Żeby warstwa różniła się od treningu JEDNĄ rzeczą: T4 losowane z głębokości ≤ 2, T3b tylko z praw, których każda część wystąpiła w treningu (pokrycie > 0), T2 tylko z praw, których każdy literał wystąpił w treningu."""
+    P, rng = przestrzen(), np.random.default_rng([seed, 211])
+    et, ip, il = warstwy(seed % len(RODZINY))
+    da = lambda h: P.prawo(h).przyklad(np.random.default_rng([seed, 98, int(h)])) is not None
+    kod = dict(T0="trening", T1="T1", T2="T2", T3a="T3a", T3b="T3b", T4="T4")
+    pula = {w: (et == B.ETYKIETY.index(kod[w])) & {"T4": P.g <= 2, "T3b": ip > 0, "T2": il > 0}.get(w, True) for w in WARSTWY}
+
+    def los(kom, nie=-1):
+        while True:
+            h = int(rng.choice(kom))
+            if h != nie and da(h):
+                return h
+    out = [(w, los(np.flatnonzero(pula[w]))) for w in WARSTWY] + [("G+", int(i)) for i in rng.choice(len(B.G_PLUS_B), n_plus, replace=False)]
+    tren = np.flatnonzero(pula["T0"])
+    return [(w, a, los(tren, a if w != "G+" else -1)) for w, a in out]
+
+
 def zadanie(arg):
     tag, seed, nr, skad, a, b, nazwa, kanal, ust = arg
     f = OUT / f"{tag}_{nazwa}_{kanal}_s{seed}_p{nr}.json"
     if f.exists():
         return f.name, 0.0
     P = przestrzen()
-    A = P.prawo(a) if skad == "G" else B.G_PLUS_B[a]
+    A = P.prawo(a) if skad != "G+" else B.G_PLUS_B[a]
     u = UCZNIOWIE[nazwa](rng=np.random.default_rng([seed, nr, 5]), **ust)
     naucz = Nauczyciel(kanal, seed * 1000 + nr, ukryty=ust.get("ukryty"))
     t0 = time.time()
     w = sesja(u, [A, P.prawo(b)], seed * 1000 + nr, naucz, P)
-    o = dict(tag=tag, seed=seed, para=nr, skad=skad, a=a, b=b, uczen=nazwa, kanal=kanal, ustawienia=ust, gleb=int(P.g[a]) if skad == "G" else None, zakres=int(P.z[a]) if skad == "G" else None,
+    o = dict(tag=tag, seed=seed, para=nr, skad=skad, a=a, b=b, uczen=nazwa, kanal=kanal, ustawienia=ust, gleb=int(P.g[a]) if skad != "G+" else None, zakres=int(P.z[a]) if skad != "G+" else None,
+             **(dict(rot=seed % len(RODZINY), rodzina_T4=RODZINY[seed % len(RODZINY)], pokrycie=int(warstwy(seed % len(RODZINY))[1][a]), pokrycie_lit=int(warstwy(seed % len(RODZINY))[2][a])) if skad in WARSTWY else {}),
              model=MODEL if nazwa in Z_MODELEM or kanal == "tekst" else None, effort=EFFORT, zapytania=skrot_zapytan(), A=w[0], B=w[1], od_nowa=getattr(u, "od_nowa", None), czas_s=round(time.time() - t0, 1))
     OUT.mkdir(parents=True, exist_ok=True)
     tmp = f.with_suffix(f".tmp{os.getpid()}")
@@ -543,6 +576,7 @@ if __name__ == "__main__":
     ap.add_argument("--seeds", default="100,101")
     ap.add_argument("--n", type=int, default=1)
     ap.add_argument("--n_plus", type=int, default=1)
+    ap.add_argument("--warstwy", type=int, default=0, help="1 = układ warstwowy: po jednym prawie z T0, T1, T2, T3a, T3b, T4 + G⁺ na ziarno")
     ap.add_argument("--tag", default="pilot")
     ap.add_argument("--warunki", default="LLM_ELIM:brak", help="lista uczeń:kanał po przecinku")
     ap.add_argument("--tau_b", type=float, default=0.34)
@@ -556,7 +590,7 @@ if __name__ == "__main__":
         (LOGI / "generator_b12.json").write_text(json.dumps(E.test_generatora(), ensure_ascii=False, indent=1))
     else:
         ust = dict(tau_b=a.tau_b, tau_e=a.tau_e, eps=a.eps, **({"ukryty": a.ukryty} if a.ukryty else {}))
-        zad = [(a.tag, int(s), nr, skad, x, y, w.split(":")[0], w.split(":")[1], ust) for s in a.seeds.split(",") for nr, (skad, x, y) in enumerate(uklad(int(s), a.n, a.n_plus)) for w in a.warunki.split(",")]
+        zad = [(a.tag, int(s), nr, skad, x, y, w.split(":")[0], w.split(":")[1], ust) for s in a.seeds.split(",") for nr, (skad, x, y) in enumerate(uklad_warstwy(int(s), a.n_plus) if a.warstwy else uklad(int(s), a.n, a.n_plus)) for w in a.warunki.split(",")]
         usd = 0.0
         with Pool(a.P) as pool:
             for nazwa, u in pool.imap_unordered(zadanie, zad):

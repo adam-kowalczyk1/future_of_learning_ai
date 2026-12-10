@@ -8,10 +8,10 @@
   "rodzina zadań 1: Pracownia — plansza 3×3, wersja tekstowa 0b z progiem grywalności 0,012 (src/sim/pracownia_b.py, scripts/PRAC_E1.py)",
   "rodzina zadań 2: Lampa przyczyn (etap 2; jeszcze nie zbudowana) — etap 1 nie daje więc werdyktu o tezie ogólnej, tylko o tej grze"
  ],
- "zadanie_przed": "prawo A z gramatyki G (głębokość 1–3, zakres wiersz / kolumna / plansza) albo z rodziny pozagramatycznej G+",
- "zadanie_po": "prawo B — inne grywalne prawo z G (głębokość ≤ 2), bez ostrzeżenia po 3 trafieniach z rzędu",
+ "zadanie_przed": "prawo A: na każde ziarno po jednym z każdej warstwy nowości — T0 (prawo treningowe, nowe plansze), T1 (nowa wartość: żółty jako parametr), T2 (nowa trójka rodzina × atrybut × zakres, każdy literał znany), T3a (nowe złożenie głębokości 2 ze znanych części), T3b (głębokość 3 ze znanych części, trening kończy się na 2), T4 (rodzina odłożona w całości, rotacja po 7 rodzinach: ziarno mod 7, głębokość ≤ 2) — oraz jedno prawo z rodziny pozagramatycznej G+. Podział na warstwy jest stały (scripts/PRAC_E1.py: warstwy, uklad_warstwy) i ten sam posłuży „mózgowi” w etapie 3; dla uczniów etapu 1, którzy nie byli uczeni na zbiorze treningowym, warstwy są tylko grupami praw, a nie nowością.",
+ "zadanie_po": "prawo B — inne grywalne prawo z warstwy treningowej (głębokość ≤ 2), bez ostrzeżenia po 3 trafieniach z rzędu",
  "odleglosc_zadan": {
-  "definicja": "warstwy nowości liczone z parametrów prawa: T0 znane, T1 nowa wartość, T2 nowa trójka rodzina × atrybut × zakres, T3a nowe złożenie, T3b głębsze złożenie, T4 odłożona rodzina, G+ poza gramatyką; do tego indeks pokrycia (liczba praw treningowych dzielących każdą część)",
+  "definicja": "warstwy nowości liczone z parametrów prawa: T0 znane, T1 nowa wartość, T2 nowa trójka rodzina × atrybut × zakres, T3a nowe złożenie, T3b głębsze złożenie, T4 odłożona rodzina, G+ poza gramatyką; do tego indeks pokrycia (liczba praw treningowych dzielących każdą część); wyniki raportowane osobno dla każdej warstwy i dla G+, T4 dodatkowo osobno dla trzech rodzin naprawdę osobnych (KOLEJNOSC, LICZBA, MIEJSCE) i czterech wyrażalnych atomami innych rodzin; drugi indeks pokrycia liczony po samych literałach (zmienia się także wewnątrz T2)",
   "przez_liczbe_prob": false
  },
  "zmiany": [
@@ -109,6 +109,14 @@
   {
    "tekst": "słownik znaczący daje dodatnią różnicę różnic dla LLM_ELIM, a przemieszane nie",
    "p": 0.5
+  },
+  {
+   "tekst": "u uczniów, którzy nie byli uczeni na zbiorze treningowym (LLM_ELIM, LLM_GOLY, BAYES_EIG), warstwy tej samej głębokości nie różnią się: |pole na T0 − średnie pole na T1, T2, T3a, T4| < 0,10",
+   "p": 0.7
+  },
+  {
+   "tekst": "T3b (głębokość 3) ma u obu uczniów z modelem niższe pole niż T0",
+   "p": 0.8
   }
  ],
  "strojenie": "ziarna 90, 91. LLM_ELIM: próg tau z siatki 0,2 / 0,5 / 0,9 (K = 8 hipotez i limit 15 wywołań na prawo ustalone z góry jako ograniczenie kosztu). BAYES_EIG: tau = 0,34 z wersji 0b; eps kanału z siatki 0,001 / 0,003 / 0,01 / 0,05 / 0,2 na kanale „słownik”. LLM_GOLY, WYCZERPUJACY, BAYES_MAP nie mają ustawień.",

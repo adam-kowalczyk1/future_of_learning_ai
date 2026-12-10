@@ -200,8 +200,9 @@ class PrzestrzenB:
         return np.where(z == 0, w, np.where(z == 1, k, w & k))
 
 
-def podzial(P, rot=0, seed=0):
-    """Warstwy testu dla „mózgu” (kody w ETYKIETY): T4 — rodzina OSOBNE[rot] odłożona w całości (walidacyjna: następna z trzech); T3b — głębokość 3;
+def podzial(P, rot=0, seed=0, rodziny=OSOBNE):
+    """Warstwy testu dla „mózgu” (kody w ETYKIETY): T4 — rodzina rodziny[rot] odłożona w całości (walidacyjna: następna w rotacji; domyślnie rotacja po trzech
+    naprawdę osobnych rodzinach, rodziny=RODZINY daje pełną rotację po siedmiu); T0 = „trening” na nowych planszach; T3b — głębokość 3;
     T1 — kolor żółty jako parametr (walidacja: kolor zielony jako parametr); T2 — odłożone trójki rodzina × atrybut × zakres; T3a — odłożone
     złożenia głębokości 2; reszta — trening."""
     fam = np.array([RODZINY.index(m["rodzina"]) for m in META] + [-1])
@@ -215,15 +216,16 @@ def podzial(P, rot=0, seed=0):
     ma = lambda cecha: (cecha[L] & jest).any(0)
     u2 = np.where(jest, U[fam[L], atr[L], P.z[None, :].astype(int)], 1.0).min(0)
     u3 = ((P.i.astype(np.int64) * 7919 + P.j.astype(np.int64) * 104729 + P.f * 31 + P.z * 17 + seed * 1009) * 2654435761 % 2 ** 32) / 2 ** 32
-    t, v = RODZINY.index(OSOBNE[rot]), RODZINY.index(OSOBNE[(rot + 1) % 3])
+    t, v = RODZINY.index(rodziny[rot]), RODZINY.index(rodziny[(rot + 1) % len(rodziny)])
     return np.select([ma(fam == t), ma(fam == v), P.g == 3, ma(zolty), ma(prog2), u2 < 0.1, u2 < 0.15, (P.g == 2) & (u3 < 0.2), (P.g == 2) & (u3 < 0.3)], [1, 2, 3, 4, 5, 6, 7, 8, 9], 0).astype(np.int8)
 
 
 ETYKIETY = ("trening", "T4", "wal_T4", "T3b", "T1", "wal_T1", "T2", "wal_T2", "T3a", "wal_T3a")
 
 
-def indeks_pokrycia(P, et):
-    """Dla każdego prawa: najmniejsza (po jego literałach i trójkach rodzina × atrybut × zakres) liczba praw TRENINGOWYCH z tą częścią."""
+def indeks_pokrycia(P, et, trojki=True):
+    """Dla każdego prawa: najmniejsza (po jego literałach i trójkach rodzina × atrybut × zakres) liczba praw TRENINGOWYCH z tą częścią.
+    trojki=False: tylko literały (zmienia się także wewnątrz T2, gdzie indeks z trójkami jest z definicji zerem)."""
     fam = np.array([RODZINY.index(m["rodzina"]) for m in META] + [0])
     atr = np.array([list(ATR).index(m["atrybut"]) for m in META] + [0])
     L = np.stack([P.i, P.j, P.k]).astype(int)
@@ -232,4 +234,4 @@ def indeks_pokrycia(P, et):
     tren = et == 0
     il = np.bincount(L[:, tren][jest[:, tren]], minlength=K + 1)
     it = np.bincount(tr[:, tren][jest[:, tren]], minlength=len(RODZINY) * 9)
-    return np.where(jest, np.minimum(il[L], it[tr]), 10 ** 9).min(0)
+    return np.where(jest, np.minimum(il[L], it[tr]) if trojki else il[L], 10 ** 9).min(0)

@@ -91,6 +91,17 @@ class Ukryty(P.Pchanie):
         elif p == "stol":  # przyczyna SPOZA listy (wersja trudniejsza): stół pochylony o kąt wokół osi x albo y
             a, g = np.radians(z["deg"]), 9.81
             s.m.opt.gravity[:] = [g * np.sin(a), 0, -g * np.cos(a)] if z.get("os", "x") == "x" else [0, g * np.sin(a), -g * np.cos(a)]
+        elif p == "srodek":  # kandydaci SPOZA listy (rozpoznanie 7): środek masy klocka przesunięty w układzie klocka [mm]
+            b = s.m.geom_bodyid[s.gk]
+            s.m.body_ipos[b, :2] = 1e-3 * np.array(z["mm"])
+            s.m.body_simple[b] = s.m.body_sameframe[b] = 0  # bez tego MuJoCo idzie skrótem i pomija body_ipos (pierwsze podejście rozpoznania 7 było przez to puste)
+        elif p == "rozmiar":  # klocek większy albo mniejszy w planie (kamera nadal widzi tylko położenie i kąt)
+            s.m.geom_size[s.gk, :2] *= z["mnoznik"]
+            s.m.geom_rbound[s.gk] = np.linalg.norm(s.m.geom_size[s.gk])
+        elif p == "masa":
+            b = s.m.geom_bodyid[s.gk]
+            s.m.body_mass[b] *= z["mnoznik"]
+            s.m.body_inertia[b] *= z["mnoznik"]
         elif p != "brak":
             raise ValueError(p)
 

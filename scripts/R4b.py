@@ -42,7 +42,7 @@ BUDZET, OCENY, N_CELOW, KRYT = 60, (0, 5, 10, 15, 20, 30, 40, 60), 30, (5.0, 5.0
 PORAZKA_PO, MAX_PYTAN = 5, 8  # porażka = cel roboczy nieosiągnięty w tylu pchnięciach (IDENT, H); najwyżej tyle pytań z rzędu
 UCZNIOWIE = ("A_KOREKTA", "C_PIEC", "BAYES", "IDENT")
 DODATKOWI = {}  # uczniowie z modelem językowym: nazwa → fabryka(w, stos, rng, bib, kal, kontekst, **ustawienia); wypełnia scripts/R4b_h.py
-NR = {p: i for i, p in enumerate(U.LISTA + ("stol", "brak", "tarcie+kamera"))}
+NR = {p: i for i, p in enumerate(U.LISTA + ("stol", "brak", "tarcie+kamera", "srodek", "rozmiar", "masa"))}
 
 
 def losuj_epizody_trudne(seed):
