@@ -33,6 +33,18 @@ case $etap in
   pilot|main)
     [ $etap = pilot ] && S=${SEEDS:-"100 101"} || S=${SEEDS:-"0 1 2 3 4 5 6 7 8 9 10 11"}
     for u in $UCZ; do for b in $BODIES; do BODIES=$b biegi $etap $etap "$S" $u "$(ust $b $u)"; done; done | run ;;
+  strojb)  # wersja (b): stół 10° (przyczyna spoza listy), bez łaty szumu, bez par; próg „żadna z listy” z siatki (BAYES i IDENT ta sama siatka), reszta ustawień z wybor.json
+    S=${SEEDS:-"90 91"}
+    for c in ${ZADNE:-1.5 2.0 2.5 3.0}; do for u in BAYES IDENT; do for b in $BODIES; do BODIES=$b biegi strojb$c stroj "$S" $u "$(ust $b $u),zadna=$c,pary=0"; done; done; done | sed 's/$/ --stol --lata 0/' | run ;;
+  pilotb|mainb)  # wersja (b), uczniowie klasyczni: BAYES i IDENT z progiem z wybor_b.json, C_PIEC bez diagnozy
+    [ $etap = pilotb ] && { S=${SEEDS:-"100 101"}; Z=pilot; } || { S=${SEEDS:-"0 1 2 3 4 5 6 7 8 9 10 11"}; Z=main; }
+    zadna() { $PY -c "import json; print(json.load(open('$L/wybor_b.json'))['$1']['$2'])"; }
+    for b in $BODIES; do for u in BAYES IDENT; do BODIES=$b biegi $etap $Z "$S" $u "$(ust $b $u),zadna=$(zadna $b $u),pary=0"; done; BODIES=$b biegi $etap $Z "$S" C_PIEC ""; done | sed 's/$/ --stol --lata 0/' | run ;;
+  pilotbh|mainbh)  # wersja (b), uczeń z modelem językowym H: próg pytania i próg „żadna z listy” jak BAYES tego ciała
+    : "${R4B_MODEL:?podaj R4B_MODEL}" "${R4B_EFFORT:?podaj R4B_EFFORT}"
+    [ $etap = pilotbh ] && { S=${SEEDS:-"100 101"}; T=pilotb; Z=pilot; } || { S=${SEEDS:-"0 1 2 3 4 5 6 7 8 9 10 11"}; T=mainb; Z=main; }
+    for s in $S; do for b in $BODIES; do echo "$T --zrodlo $Z --body $b --seed $s --uczen H --prog $($PY -c "import json; print(json.load(open('$L/wybor.json'))['$b']['BAYES']['prog'])") --zadna $($PY -c "import json; print(json.load(open('$L/wybor_b.json'))['$b']['BAYES'])") --stol --lata 0"; done; done |
+      xargs -P ${PH:-4} -L 1 $PY scripts/R4b_h.py 2>&1 | grep --line-buffered -E "^koniec|[Ee]rror|Traceback" ;;
   piloth|mainh)  # uczniowie z modelem językowym (CLI): R4B_MODEL i R4B_EFFORT muszą być podane; próg pytania = dostrojony próg BAYES tego ciała
     : "${R4B_MODEL:?podaj R4B_MODEL}" "${R4B_EFFORT:?podaj R4B_EFFORT}"
     [ $etap = piloth ] && { S=${SEEDS:-"100 101"}; T=pilot; } || { S=${SEEDS:-"0 1 2 3 4 5 6 7 8 9 10 11"}; T=main; }

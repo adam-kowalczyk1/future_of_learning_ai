@@ -54,6 +54,9 @@ WSTEP_T = """
 W TEJ WERSJI zdanie pliku przyczyn „dokładnie jedna z przyczyn z listy” NIE obowiązuje. Mogła zajść: jedna przyczyna z listy, DWIE naraz
 (tarcie i błąd kamery: przyczyna „tarcie+kamera”, naprawa „tarcie+kamera”) albo przyczyna SPOZA listy (wtedy przyczyna „zadna_z_listy”
 i naprawa „nic”)."""
+WSTEP_B = """
+W TEJ WERSJI zdanie pliku przyczyn „dokładnie jedna z przyczyn z listy” NIE obowiązuje. Mogła zajść jedna przyczyna z listy albo
+przyczyna SPOZA listy (wtedy przyczyna „zadna_z_listy” i naprawa „nic”)."""
 ROLA_AUTOR = """Twoja rola — AUTOR. Napisz od 2 do 4 hipotez o przyczynie (różne przyczyny albo różne odmiany), każdą z prawdopodobieństwem
 (suma 1) i z przewidywanym wynikiem każdego z czterech ruchów-pytań. Potem zdecyduj:
 - „pytaj”, jeśli wynik ruchu-pytania może jeszcze zmienić wybór naprawy (ruch wybierze krytyk);
@@ -91,9 +94,9 @@ def naprawy_dla(mozliwe):
 def schemat(decyzje=("pytaj", "napraw"), z_ruchem=False, sam_ruch=False, trudna=False, mozliwe=None):
     if sam_ruch:
         return {"type": "object", "additionalProperties": False, "properties": _ruch, "required": ["ruch", "znacznik_nr", "kierunek_deg", "uzasadnienie_ruchu"]}
-    hip = dict(_hip, properties=dict(_hip["properties"], przyczyna={"type": "string", "enum": list(U.LISTA) + ["tarcie+kamera", "zadna_z_listy"]})) if trudna else _hip
+    hip = dict(_hip, properties=dict(_hip["properties"], przyczyna={"type": "string", "enum": list(U.LISTA) + ([] if trudna == "stol" else ["tarcie+kamera"]) + ["zadna_z_listy"]})) if trudna else _hip
     p = {"hipotezy": {"type": "array", "minItems": 2, "maxItems": 4, "items": hip}, "decyzja": {"type": "string", "enum": list(decyzje)},
-         "naprawa": {"type": "string", "enum": list(NAPRAWY) + (["tarcie+kamera"] if trudna else [])}}
+         "naprawa": {"type": "string", "enum": list(NAPRAWY) + (["tarcie+kamera"] if trudna and trudna != "stol" else [])}}
     if mozliwe:  # dodatek z krótszą listą przyczyn
         p["hipotezy"]["items"] = dict(_hip, properties=dict(_hip["properties"], przyczyna={"type": "string", "enum": list(mozliwe)}))
         p["naprawa"]["enum"] = naprawy_dla(mozliwe)
@@ -163,8 +166,8 @@ class H(R4b.Bayes):
     w dzienniku, ale o pytaniach i naprawach decyduje model językowy."""
     bez_pytan, jeden = False, False
 
-    def __init__(s, w, stos, rng, bib, kal=None, kontekst=None, prog=R4b.PORAZKA_PO, model=None, effort=None, obca=None, trudna=False, mozliwe=None):
-        super().__init__(w, stos, rng, bib, kal, prog=prog, zadna=2.5 if trudna else None, mozliwe=mozliwe)  # przy wersji trudniejszej biblioteka liczy też wielkość naprawy pary
+    def __init__(s, w, stos, rng, bib, kal=None, kontekst=None, prog=R4b.PORAZKA_PO, model=None, effort=None, obca=None, trudna=False, mozliwe=None, zadna=2.5):
+        super().__init__(w, stos, rng, bib, kal, prog=prog, zadna=zadna if trudna else None, mozliwe=mozliwe, pary=None if trudna != "stol" else False)  # przy wersji trudniejszej biblioteka liczy też wielkość naprawy pary
         s.kon, s.model, s.effort, s.obca, s.trudna = kontekst or {}, model or MODEL, effort or EFFORT, obca, trudna
         s.hist, s.wyw, s.hip, s.n_hist_hip, s.nowe, s.rodzaj = [], [], None, -1, [], None
 
@@ -221,7 +224,7 @@ class H(R4b.Bayes):
 
     # ---------- wywołania ----------
     def wolaj(s, nazwa, rola, tresc, schema):
-        z = pytaj(WSTEP + (WSTEP_T if s.trudna else "") + "\n\n" + rola, tresc, schema, s.model, s.effort)
+        z = pytaj(WSTEP + (WSTEP_B if s.trudna == "stol" else WSTEP_T if s.trudna else "") + "\n\n" + rola, tresc, schema, s.model, s.effort)
         s.wyw.append(dict(t=s.t, rola=nazwa, **z))
         s.nowe.append(z["klucz"])
         return z["odpowiedz"]
@@ -342,10 +345,12 @@ if __name__ == "__main__":
     ap.add_argument("--zrodlo", default="main"); ap.add_argument("--prog", type=int, default=R4b.PORAZKA_PO); ap.add_argument("--epizody", default="", help="numery epizodów, np. 0,2 (domyślnie wszystkie)")
     ap.add_argument("--trudna", action="store_true", help="wersja trudniejsza: dwie przyczyny naraz i przyczyna spoza listy")
     ap.add_argument("--mozliwe", default="", help="dodatek z liczbą przyczyn: krótsza lista, np. tarcie albo tarcie+kamera")
+    ap.add_argument("--stol", action="store_true", help="wersja trudniejsza (b): stół pochylony o 10° (spoza listy) i przyczyny z listy, bez par")
+    ap.add_argument("--lata", type=int, default=1, help="0 = bez łaty szumu"); ap.add_argument("--zadna", type=float, default=2.5, help="próg „żadna z listy” biblioteki (jak dostrojony BAYES)")
     a = ap.parse_args()
-    ust = dict(prog=a.prog, **(dict(trudna=True) if a.trudna else {}), **(dict(mozliwe=a.mozliwe) if a.mozliwe else {}))
+    ust = dict(prog=a.prog, **(dict(trudna="stol", zadna=a.zadna) if a.stol else dict(trudna=True) if a.trudna else {}), **(dict(mozliwe=a.mozliwe) if a.mozliwe else {}))
     if R4b.plik(a.tag, a.body, a.uczen, ust, a.seed).exists():
         sys.exit(0)
-    o = R4b.bieg(a.uczen, a.body, a.seed, a.zrodlo, ust, a.tag, numery=[int(x) for x in a.epizody.split(",") if x] or None, trudna=a.trudna)
+    o = R4b.bieg(a.uczen, a.body, a.seed, a.zrodlo, ust, a.tag, numery=[int(x) for x in a.epizody.split(",") if x] or None, trudna="stol" if a.stol else a.trudna, lata=bool(a.lata))
     print(f"koniec {a.uczen} {a.body} {a.seed} " + " | ".join(f"{e['zmiana']['przyczyna']}: {[round(v['sukces'], 2) for v in e['oceny'].values()]} dekl {e['deklaracja_koncowa']} wyw {e['n_wywolan']} {e['koszt_usd']:.2f} USD"
                                                                   for e in o["epizody"]) + f" czas {o['czas_s']:.0f}", flush=True)

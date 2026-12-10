@@ -229,15 +229,16 @@ def wiarygodnosc(blad, sigma, obciecie=3.0):
 class Bayes:
     """Rozkład po hipotezach, aktualizowany po każdym pchnięciu i ruchu-pytaniu. Start epizodu: rozkład a priori z pliku (zero pamięci)."""
 
-    def __init__(s, bib, zadna=None, mozliwe=None):
+    def __init__(s, bib, zadna=None, mozliwe=None, pary=None):
         """zadna = c (wersja trudniejsza): dodatkowa możliwość „żadna z listy” o stałej wiarygodności jak przy błędzie c odchyleń w każdym
         wymiarze pomiaru — wygrywa, gdy żadna hipoteza z listy nie tłumaczy pomiarów lepiej niż ten próg."""
         s.b, s.zadna = bib, zadna
-        s.H = bib.hipotezy(pary=zadna is not None, mozliwe=mozliwe)
+        s.pary = (zadna is not None) if pary is None else bool(pary)  # wersja (b): „żadna z listy” bez par przyczyn
+        s.H = bib.hipotezy(pary=s.pary, mozliwe=mozliwe)
         s.reset()
 
     def reset(s):
-        s.lp, s.lz = np.log([h[3] for h in s.H]), np.log(1 / 6)
+        s.lp, s.lz = np.log([h[3] for h in s.H]), np.log(1 / 6 if s.pary else 1 / 4)  # bez par: 5 możliwości po 1/5 (hipotezy z listy sumują się do 1)
 
     def _z(s, wymiary):
         if s.zadna is not None:

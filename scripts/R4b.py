@@ -346,10 +346,10 @@ class Diagnosta(Uczen):
 
 
 class Bayes(Diagnosta):
-    def __init__(s, w, stos, rng, bib, kal=None, prog=PORAZKA_PO, pewnosc=0.8, n_tarcie=10, zadna=None, mozliwe=None):
+    def __init__(s, w, stos, rng, bib, kal=None, prog=PORAZKA_PO, pewnosc=0.8, n_tarcie=10, zadna=None, mozliwe=None, pary=None):
         super().__init__(w, stos, rng, bib, kal)
         s.mozliwe = tuple(mozliwe.split("+")) if mozliwe else None  # dodatek z liczbą przyczyn: krótsza lista, np. "tarcie" albo "tarcie+kamera"
-        s.B, s.porazka_po, s.pewnosc, s.n_tarcie = L.Bayes(bib, zadna, s.mozliwe), prog, pewnosc, n_tarcie
+        s.B, s.porazka_po, s.pewnosc, s.n_tarcie = L.Bayes(bib, zadna, s.mozliwe, pary), prog, pewnosc, n_tarcie
 
     def krok(s):
         if s.tryb_pytan:
@@ -413,9 +413,9 @@ class Ident(Diagnosta):
     """Klasyczna identyfikacja bez wyboru: po pierwszej porażce stały zestaw ruchów-pytań, potem dopasowanie wszystkich parametrów naraz
     (po każdej kolejnej porażce i złym sprawdzeniu dopasowanie od nowa, już bez ruchów-pytań)."""
 
-    def __init__(s, w, stos, rng, bib, kal=None, lam=1.0, n_pch=10, zadna=None):
+    def __init__(s, w, stos, rng, bib, kal=None, lam=1.0, n_pch=10, zadna=None, pary=True):
         super().__init__(w, stos, rng, bib, kal)
-        s.lam, s.n_pch, s.kolejka, s.zestaw_zrobiony, s.odch, s.zadna = lam, n_pch, [], False, None, zadna
+        s.lam, s.n_pch, s.kolejka, s.zestaw_zrobiony, s.odch, s.zadna, s.pary = lam, n_pch, [], False, None, zadna, pary
 
     def po_porazce(s):
         if not s.zestaw_zrobiony:
@@ -453,7 +453,7 @@ class Ident(Diagnosta):
         if s.zadna is not None:  # wersja trudniejsza: „żadna z listy”, gdy reszta dopasowania zostaje ponad progiem; para, gdy odchylają się obie grupy
             if s.bib.reszta > s.zadna:
                 return "zadna", L.NOMINALNA
-            if grupy["tarcie"] >= 0.5 and grupy["kamera"] >= 0.5:
+            if s.pary and grupy["tarcie"] >= 0.5 and grupy["kamera"] >= 0.5:
                 return "tarcie+kamera", th
         return (naj if grupy[naj] >= 0.5 else ("opoznienie" if th.opozn >= 1.5 else "tarcie")), th
 
@@ -547,9 +547,17 @@ def epizod(uczen, body, seed, z, zrodlo="main", ust=None, budzet=BUDZET, oceny=O
                 dziennik=log, kroki_uczenia_po_zmianie=getattr(U_, "n_ucz", 0), koszt_z_gory=dict(koszt, proby_kalibracji=n_kal), czas_symulacji_s=w.czas_sym + we.czas_sym, **(U_.dodatkowe() if budzet and hasattr(U_, "dodatkowe") else {}))
 
 
-def przed_zmiana(uczen, body, seed, zrodlo="main", ust=None, n_celow=N_CELOW):
+def przed_zmiana(uczen, body, seed, zrodlo="main", ust=None, n_celow=N_CELOW, lata=True):
     """Własny PRAWDZIWY sukces sprzed zmiany: świat bez przyczyny, te same cele, zero prób."""
-    return epizod(uczen, body, seed, dict(przyczyna="brak"), zrodlo, ust, budzet=0, oceny=(0,), n_celow=n_celow)["oceny"]["0"]
+    return epizod(uczen, body, seed, dict(przyczyna="brak"), zrodlo, ust, budzet=0, oceny=(0,), n_celow=n_celow, lata=lata)["oceny"]["0"]
+
+
+def losuj_epizody_stol(seed):
+    """Wersja trudniejsza (b): na ziarno 4 epizody w losowej kolejności — dwa ze stołem pochylonym o 10° (wokół osi x i wokół osi y, znak losowy;
+    przyczyna SPOZA listy) i dwa z przyczyną z listy (dwie różne, losowe, z losową odmianą)."""
+    rng = np.random.default_rng([seed, 778])
+    ep = [dict(przyczyna="stol", deg=float(10 * rng.choice([-1, 1])), os=o) for o in ("x", "y")] + U.losuj_epizody(int(rng.integers(1 << 30)))[:2]
+    return [ep[i] for i in rng.permutation(4)]
 
 
 def plik(tag, body, uczen, ust, seed):
@@ -557,13 +565,13 @@ def plik(tag, body, uczen, ust, seed):
 
 
 def bieg(uczen, body, seed, zrodlo="main", ust=None, tag="R4b", epizody=None, numery=None, trudna=False, **kw):
-    epizody = epizody or (losuj_epizody_trudne(seed) if trudna else None)
+    epizody = epizody or (losuj_epizody_stol(seed) if trudna == "stol" else losuj_epizody_trudne(seed) if trudna else None)
     if (ust or {}).get("mozliwe") and numery is None:  # dodatek: TE SAME epizody co w biegu głównym (ten sam numer, więc to samo losowanie świata), tylko o przyczynach z krótszej listy
         numery = [i for i, z in enumerate(U.losuj_epizody(seed)) if z["przyczyna"] in ust["mozliwe"].split("+")]
     t0 = time.time()
     OUT.mkdir(parents=True, exist_ok=True)
     out = dict(uczen=uczen, cialo=body, seed=seed, zrodlo=zrodlo, ustawienia=ust or {}, plik_przyczyn=U.skrot(), cele=cele(body, seed, kw.get("n_celow", N_CELOW))[1], budzet=kw.get("budzet", BUDZET),
-               przed=przed_zmiana(uczen, body, seed, zrodlo, ust, kw.get("n_celow", N_CELOW)), epizody=[epizod(uczen, body, seed, z, zrodlo, ust, kontekst=dict(tag=tag, nr_epizodu=i), **kw) for i, z in enumerate(epizody or U.losuj_epizody(seed)) if numery is None or i in numery])
+               przed=przed_zmiana(uczen, body, seed, zrodlo, ust, kw.get("n_celow", N_CELOW), kw.get("lata", True)), epizody=[epizod(uczen, body, seed, z, zrodlo, ust, kontekst=dict(tag=tag, nr_epizodu=i), **kw) for i, z in enumerate(epizody or U.losuj_epizody(seed)) if numery is None or i in numery])
     out["czas_s"] = time.time() - t0
     R4._zapisz(plik(tag, body, uczen, ust, seed), lambda p: Path(p).write_text(json.dumps(out, default=lambda o: o.tolist() if hasattr(o, "tolist") else float(o))))
     return out
@@ -574,6 +582,8 @@ if __name__ == "__main__":
     ap.add_argument("tag"); ap.add_argument("--body", required=True); ap.add_argument("--uczen", required=True, choices=UCZNIOWIE); ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--zrodlo", default="main"); ap.add_argument("--ust", default="", help="ustawienia ucznia: K=0.5,forma=stala")
     ap.add_argument("--trudna", action="store_true", help="wersja trudniejsza: dwie przyczyny naraz i przyczyna spoza listy")
+    ap.add_argument("--stol", action="store_true", help="wersja trudniejsza (b): stół pochylony o 10° (spoza listy) i przyczyny z listy, bez par")
+    ap.add_argument("--lata", type=int, default=1, help="0 = bez łaty szumu")
     a = ap.parse_args()
 
     def liczba(v):
@@ -587,5 +597,5 @@ if __name__ == "__main__":
     ust = {k: liczba(v) for k, v in (x.split("=") for x in a.ust.split(",") if x)}
     if plik(a.tag, a.body, a.uczen, ust, a.seed).exists():  # bieg wznawialny: gotowy wynik pomijam
         sys.exit(0)
-    o = bieg(a.uczen, a.body, a.seed, a.zrodlo, ust, a.tag, trudna=a.trudna)
+    o = bieg(a.uczen, a.body, a.seed, a.zrodlo, ust, a.tag, trudna="stol" if a.stol else a.trudna, lata=bool(a.lata))
     print(f"koniec {a.uczen} {a.body} {a.seed} przed {o['przed']['sukces']:.2f} " + " | ".join(f"{e['zmiana']['przyczyna']}: {[round(v['sukces'], 2) for v in e['oceny'].values()]} dekl {e['deklaracja']}" for e in o["epizody"]) + f" czas {o['czas_s']:.0f}", flush=True)
