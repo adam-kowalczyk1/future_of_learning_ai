@@ -1,5 +1,22 @@
 # R4b — raport końcowy: czy model językowy pomaga robotowi dojść, co się zepsuło? (2026-12-10)
 
+**Status: R4b zamknięte** decyzją użytkownika (2026-12-10), bez dodatku z kilkoma przyczynami naraz.
+
+## Wniosek końcowy
+
+1. **Pętla z kamerą wyrównuje przyczyny spoza listy:** pochylenie stołu, przesunięty środek masy, inny rozmiar klocka. Robot widzi, gdzie klocek wylądował, i poprawia kolejnym pchnięciem, więc nie musi znać przyczyny.
+   - Dla **pochylenia o 10°** to wynik pełnego biegu (12 ziaren).
+   - Dla **środka masy i rozmiaru** to tylko darmowe rozpoznanie na 2 ziarnach, więc wskazówka, nie wynik.
+   - **Prawdopodobny wyjątek: klocek mniejszy o 30%.** W rozpoznaniu trafienia spadły z 0,63 do 0,47 (kwadrat) i z 0,75 do 0,53 (prostokąt), na obu ziarnach i obu klockach. Tego pętla chyba nie wyrównuje.
+2. **Deklaracja „żadna z listy" jest źle skalibrowana u obu uczniów, każdego w inną stronę.** Model językowy mówi ją za rzadko, BAYES za często, a żaden nie odróżnia dobrze przyczyny spoza listy od przyczyny z listy:
+
+| Uczeń mówi „żadna z listy", gdy… | …to prawda (stół) | …to nieprawda (przyczyna z listy) |
+|---|---|---|
+| Model językowy | 8 z 48 (17%) | 6 z 48 (12%) |
+| BAYES | 46 z 48 (96%) | 35 z 48 (73%) |
+
+U BAYES to częściowo skutek strojenia: próg wypadł na brzegu sprawdzanego zakresu.
+
 **Co sprawdzaliśmy:** ramię (w symulacji) umie pchać klocek do celu. Nagle coś się zmienia, a robot nie wie co. Ma 60 prób, żeby wrócić do formy. Czy robot, któremu model językowy podpowiada hipotezy i ruchy-pytania, radzi sobie lepiej niż robot z klasyczną diagnozą? Zrobiliśmy dwa biegi:
 
 1. **Bieg główny:** przyczyna jest jedną z czterech znanych (tarcie, kamera, napęd, opóźnienie).
@@ -40,9 +57,9 @@ Koszt modelu językowego: 11,25 USD (bieg główny) i 3,74 USD (wersja (b)).
 ## Czego to nie mówi
 
 - Wynik dotyczy jednego modelu językowego (claude-haiku-5-5, tryb oszczędny).
-- W wersji (b) była jedna przyczyna spoza listy i okazała się za słaba. Cztery inne kandydatki (większe pochylenie oraz środek masy, rozmiar i masa klocka) też nie nadawały się na lepszy test.
+- W wersji (b) była jedna przyczyna spoza listy i okazała się za słaba. Z innych sprawdzonych na 2 ziarnach (większe pochylenie, środek masy, rozmiar, masa) jedynym sensownym kandydatem na mocniejszy test byłby mniejszy klocek.
 - To symulacja i jedno zadanie: pchanie klocka.
 
 ## Co dalej
 
-Zamknąć R4b. Do ramienia wziąć klasyczną diagnozę z ruchami-pytaniami i nie wracać do modelu językowego w tym zadaniu.
+R4b jest zamknięte. Następny krok to Pracownia, etap 1.
