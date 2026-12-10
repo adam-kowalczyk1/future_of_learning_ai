@@ -17,7 +17,7 @@ Zmierzyć, **ile prób potrzebuje uczeń, żeby odkryć prawo, którego nigdy ni
 ## Etap 0 — wersja tekstowa, bez modelu językowego (CPU, ~0 USD)
 1. Gramatyka praw G (7 rodzin: STAŁE, RÓŻNE, KOLEJNOŚĆ, LICZBA, MIEJSCE, ODWZOROWANIE, WARUNEK; spójniki I/LUB/NIE; zakres wiersz/kolumna/plansza; głębokość 1–3), sędzia w kodzie (nigdy LLM), generator plansz 3×3 z zapasem klocków (kolor, kształt, rozmiar widoczne; masa ukryta), ruch-pytanie na podkładce z kosztem 1 próby, zmiana prawa bez ostrzeżenia po 3 trafieniach z rzędu.
 2. Rodzina pozagramatyczna G⁺ (np. symetria lustrzana kolumn, relacja między sąsiednimi wierszami), znana tylko generatorowi.
-3. Podziały testowe, raportowane OSOBNO: T0 te same prawa, nowe plansze; T1 nowe wartości atrybutu; T2 znane rodziny × atrybut w nowej parze; T3 nowe złożenia znanych atomów (I, LUB, NIE, głębokość 2–3); T4 cała rodzina nigdy niewidziana; G⁺. Walidacja (dobór ustawień) wyłącznie na osobnej puli rodzin — nigdy na rozkładzie treningowym.
+3. Podziały testowe, raportowane OSOBNO (według `reports/Uogólnianie na nowe reguły.md`): T0 znane prawa, nowe plansze; T1 nowe wartości atrybutu (ekstrapolacja); T2 nowe pary rodzina × atrybut × zakres; T3a nowe złożenia tej samej głębokości; T3b złożenia głębsze niż w treningu; T4 cała rodzina odłożona, w rotacji (rodzina testowa + osobna rodzina walidacyjna, trening na pozostałych 5); G⁺ (nowe dla wszystkich, także dla BAYES i WYCZERPUJĄCEGO, które znają G). Walidacja (dobór ustawień) wyłącznie na odłożonych elementach, osobno dla każdej warstwy — wynik z rozkładu treningowego tylko jako miara luki. Dla każdego prawa testowego licz **indeks pokrycia** (w ilu różnych prawach i kontekstach treningowych wystąpił każdy jego atom).
 4. Testy generatora (muszą przejść przed czymkolwiek dalej): losowy uczeń osiąga kryterium z prawdopodobieństwem < 1/10 000; „ślepy” (bez przykładów) ≈ losowy; **test antyasekuracyjny** (żadne jedno wypełnienie nie spełnia więcej niż połowy praw zgodnych z przykładami — lekcja z pilota R4b, gdzie „naprawiaj wszystko naraz” wygrywał); test nowości przez kompresję dla rodzin T4 i G⁺; każda runda ma ≥ 2 poprawne wypełnienia.
 5. Uczniowie: LOSOWY, WYCZERPUJĄCY, BAYES-EIG (z priorem długości opisu i priorem zmiany prawa), BAYES-MAP (asekurant, kontrola testu antyasekuracyjnego), BAYES bez priora zmiany (perseweracje, P6).
 6. Policz dokładnie: wielkość przestrzeni praw na każdej głębokości i liczbę prób BAYES-EIG i WYCZERPUJĄCEGO do kryterium.
@@ -39,20 +39,22 @@ Zmierzyć, **ile prób potrzebuje uczeń, żeby odkryć prawo, którego nigdy ni
 - Wspólny format logów (tabela w raporcie gry; baza LeRobot v3 Parquet + flagi RLDS + kolumny `obs_text`, `act_text`, `intended_state`, `achieved_state`, `eff_text`, `outcome`, `is_question`, `hyp_text`, `pred_outcome`, `pred_prob`, `msg`, koszty). Ukryte etykiety (prawo, rodzina, przyczyna) w osobnym katalogu `hidden/`, nigdy na wejściu mózgu. Konwerter E9, R4, R4b do tego formatu (bez nowych biegów).
 - Dane: miliony epizodów z wersji tekstowej (graczy LOSOWEGO i BAYES-EIG) TYLKO z rodzin treningowych.
 - Warianty mózgu (transformer 5–25 mln parametrów, trening na Macu/MPS; **wynajem GPU tylko po mojej zgodzie**):
-  1. MÓZG-ZWYKŁY — przewiduje następny token zdań zdarzeń;
-  2. MÓZG-CEL — + dodatkowy cel „przewidź rodzinę i parametry prawa” (w PGM pomógł na nowych parach, nie na ekstrapolacji);
-  3. MÓZG-META — meta-uczony na epizodach z losowymi gramatykami w stylu MLC (Lake i Baroni 2023), żeby uczył się uczyć, a nie zapamiętywał rodziny;
-  4. MÓZG-OBIEKTY — wejście jako tokeny obiektów z atrybutami (zamiast płaskiego tekstu);
-  5. MÓZG-POMIESZANY — uczony na logach z przemieszanymi lampami (kontrola negatywna; przewaga musi zniknąć).
+  - M0 — zwykły: przewiduje następny token zdań zdarzeń;
+  - M1 — M0 + cel pomocniczy „nazwij rodzinę i parametry prawa” (w PGM pomógł na nowych parach, nie na ekstrapolacji);
+  - M2 — meta-uczony w stylu MLC (Lake i Baroni 2023) na epizodach z losowymi gramatykami i **losowymi aliasami wartości**, żeby uczył się uczyć, a nie zapamiętywał rodziny;
+  - M3 — wejście jako tokeny obiektów z atrybutami + współdzielony moduł reguły;
+  - M4 — mózg proponuje hipotezy-programy, kod je sprawdza na historii (szukanie + weryfikacja), opcjonalnie uczenie w czasie testu — raportuj koszt na próbę;
+  - kontrola negatywna — mózg uczony na logach z przemieszanymi lampami (przewaga musi zniknąć).
+  Rdzeń porównania: układ 2×2 (meta-uczenie tak/nie × tokeny obiektów tak/nie); M1 i M4 obok. Dodatkowo **eksperyment dawki pokrycia**: ta sama liczba epizodów, różna liczba różnych praw w treningu.
+- Kontrole: „ta sama plansza, inne prawo” (mózg musi zmienić akcję — inaczej czyta prawo ze sceny, nie z przykładów); poprawne odpowiedzi alternatywne liczone jako trafienie (sędzia sprawdza prawo, nie wzorzec).
 - Sondy w stylu MetaOthello: czy z aktywacji da się odczytać, które prawo obowiązuje, i czy mózg trzyma kilka hipotez, dopóki dane ich nie rozróżnią.
 - W teście wagi mózgu zamrożone (bez uczenia w czasie testu) — osobno raportuj wariant z uczeniem w czasie testu, jeśli go dodasz.
 
 ## Etap 4 — bieg główny
 ≥ 12 ziaren (24, jeśli efekty są rzędu kilku procent), obie rodziny zadań, tryb idealny jako główny; pary po ziarnie (te same prawa i plansze dla wszystkich uczniów), `sign_flip_p` i bootstrap mediany. Prerejestracja w `PREREG.md` PRZED pierwszym wynikiem, z przewidywaniami P1–P7 z raportu gry (z prawdopodobieństwami) i dodatkowo:
-- P8: na T2–T3 MÓZG-META lub MÓZG-OBIEKTY wyraźnie lepszy od MÓZG-ZWYKŁEGO; na T4 i G⁺ wszystkie mózgi blisko losowego;
-- P9: na T4 i G⁺ jedynym uczniem z szansą na kryterium jest LLM + ELIMINACJA (szukanie i sprawdzanie), kosztem dużej liczby tokenów.
+- przewidywania U1–U11 z `reports/Uogólnianie na nowe reguły.md` (każde z warunkiem obalenia), w szczególności: M2 osiąga ≥ 0,8 wyniku znormalizowanego na T2 i T3a, ale nie na T3b i T4; tylko szukanie z weryfikacją (M4, LLM + ELIMINACJA) przechodzi T4, przy co najmniej 10× wyższym koszcie; na G⁺ wszystkie mózgi cenzurowane; żaden uczeń nie pobija BAYES-EIG na G. Progi ustal po etapie 0 i pilocie.
 
-**Miary:** główna — próby do kryterium (3 trafienia z rzędu na świeżych planszach; budżet 30; brak kryterium = wynik cenzurowany) na prawie z podziału T2/T3/T4/G⁺; współgłówna — pole pod krzywą skumulowanego sukcesu; dalej: wynik znormalizowany między losowym a BAYES-EIG, bity na akcję, odsetek pytań falsyfikujących, perseweracje po zmianie prawa, odzyskanie prawa (równoważność `HYP` z prawdą na całej przestrzeni), pętle powtórzeń, błąd wykonania vs rozumowania, koszt (USD, sekundy, kroki symulacji, godziny trenowania; koszt z góry generowania danych i treningu mózgu osobno). Nowe miary w nowym pliku — `src/eval/` jest zamrożone.
+**Miary:** główna — próby do kryterium (3 trafienia z rzędu na świeżych planszach; budżet 30; brak kryterium = wynik cenzurowany) osobno na T0, T1, T2, T3a, T3b, T4 i G⁺; współgłówna — pole pod krzywą skumulowanego sukcesu; dalej: wynik znormalizowany między losowym a BAYES-EIG, bity na akcję, odsetek pytań falsyfikujących, perseweracje po zmianie prawa, odzyskanie prawa (równoważność `HYP` z prawdą na całej przestrzeni), pętle powtórzeń, błąd wykonania vs rozumowania, koszt (USD, sekundy, kroki symulacji, godziny trenowania; koszt z góry generowania danych i treningu mózgu osobno). Nowe miary w nowym pliku — `src/eval/` jest zamrożone.
 
 ## Etap 5 — prawdziwe ramię
 NIE uruchamiaj. Przygotuj tylko listę tego, co byłoby potrzebne (klocki z drukarki 3D, plansza z gniazdami, minuty resetu jako koszt), i czekaj na wyraźną zgodę użytkownika.
