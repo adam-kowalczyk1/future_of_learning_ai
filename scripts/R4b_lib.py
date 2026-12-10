@@ -180,12 +180,12 @@ class Biblioteka:
         return float(np.mean([(m["czas"] - s.kal.t0[m["i"]]) / s.dt for m in zn])) if zn else 0.0
 
     # ---------- klasyczna diagnoza: rozkład po hipotezach ze wspólnego pliku ----------
-    def hipotezy(s, skale=(0.5, 0.67, 0.8, 1.0, 1.25, 1.5, 2.0), kierunki=8, pary=False):
+    def hipotezy(s, skale=(0.5, 0.67, 0.8, 1.0, 1.25, 1.5, 2.0), kierunki=8, pary=False, mozliwe=None):
         """Lista (przyczyna, opis odmiany, Teta, waga a priori): każda przyczyna z pliku ma 1/4, podzieloną równo między odmiany.
         Tarcie: plik nie mówi, jak mnożnik tarcia zmienia skutek pchnięcia, więc odmiany to siatka skal skutku w poprzek i w obrocie
         (przesunięcie wzdłuż pchnięcia wyznacza końcówka, nie tarcie); skala 1 = zmiana tarcia niewidoczna w pojedynczym pchnięciu."""
-        o, H = U.opis()["przyczyny"], []
-        for p in U.LISTA:
+        o, H, lista = U.opis()["przyczyny"], [], tuple(mozliwe or U.LISTA)  # mozliwe: dodatek z krótszą listą przyczyn (uczeń o niej wie)
+        for p in lista:
             if p == "tarcie":
                 odm = [(f"skala {a}", Teta(a=(1.0, a, a))) for a in skale]
             elif p == "kamera":
@@ -198,7 +198,7 @@ class Biblioteka:
                 odm = [(f"kroki {v['kroki']}", Teta(opozn=v["kroki"])) for v in o[p]["odmiany"]]
             # tarcie: połowa masy na „zmiana niewidoczna w pojedynczym pchnięciu” (skala 1), reszta równo; inne przyczyny: równo między odmiany
             wagi = [0.5 if t.a == (1.0, 1.0, 1.0) else 0.5 / (len(odm) - 1) for _, t in odm] if p == "tarcie" else [1.0 / len(odm)] * len(odm)
-            H += [(p, n, t, q / len(U.LISTA)) for (n, t), q in zip(odm, wagi)]
+            H += [(p, n, t, q / len(lista)) for (n, t), q in zip(odm, wagi)]
         if pary:  # wersja trudniejsza: także dwie przyczyny naraz (tarcie + kamera); każda z 6 możliwości (4 pojedyncze, para, „żadna z listy”) po 1/6
             T, K = ([h for h in H if h[0] == p] for p in ("tarcie", "kamera"))
             H = [(p, n, t, q * 4 / 6) for p, n, t, q in H] + [("tarcie+kamera", f"{a[1]} + {b[1]}", replace(b[2], a=a[2].a), a[3] * 4 * b[3] * 4 / 6) for a in T for b in K]
@@ -229,11 +229,11 @@ def wiarygodnosc(blad, sigma, obciecie=3.0):
 class Bayes:
     """Rozkład po hipotezach, aktualizowany po każdym pchnięciu i ruchu-pytaniu. Start epizodu: rozkład a priori z pliku (zero pamięci)."""
 
-    def __init__(s, bib, zadna=None):
+    def __init__(s, bib, zadna=None, mozliwe=None):
         """zadna = c (wersja trudniejsza): dodatkowa możliwość „żadna z listy” o stałej wiarygodności jak przy błędzie c odchyleń w każdym
         wymiarze pomiaru — wygrywa, gdy żadna hipoteza z listy nie tłumaczy pomiarów lepiej niż ten próg."""
         s.b, s.zadna = bib, zadna
-        s.H = bib.hipotezy(pary=zadna is not None)
+        s.H = bib.hipotezy(pary=zadna is not None, mozliwe=mozliwe)
         s.reset()
 
     def reset(s):

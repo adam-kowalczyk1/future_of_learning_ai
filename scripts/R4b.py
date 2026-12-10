@@ -346,9 +346,10 @@ class Diagnosta(Uczen):
 
 
 class Bayes(Diagnosta):
-    def __init__(s, w, stos, rng, bib, kal=None, prog=PORAZKA_PO, pewnosc=0.8, n_tarcie=10, zadna=None):
+    def __init__(s, w, stos, rng, bib, kal=None, prog=PORAZKA_PO, pewnosc=0.8, n_tarcie=10, zadna=None, mozliwe=None):
         super().__init__(w, stos, rng, bib, kal)
-        s.B, s.porazka_po, s.pewnosc, s.n_tarcie = L.Bayes(bib, zadna), prog, pewnosc, n_tarcie
+        s.mozliwe = tuple(mozliwe.split("+")) if mozliwe else None  # dodatek z liczbą przyczyn: krótsza lista, np. "tarcie" albo "tarcie+kamera"
+        s.B, s.porazka_po, s.pewnosc, s.n_tarcie = L.Bayes(bib, zadna, s.mozliwe), prog, pewnosc, n_tarcie
 
     def krok(s):
         if s.tryb_pytan:
@@ -557,6 +558,8 @@ def plik(tag, body, uczen, ust, seed):
 
 def bieg(uczen, body, seed, zrodlo="main", ust=None, tag="R4b", epizody=None, numery=None, trudna=False, **kw):
     epizody = epizody or (losuj_epizody_trudne(seed) if trudna else None)
+    if (ust or {}).get("mozliwe") and numery is None:  # dodatek: TE SAME epizody co w biegu głównym (ten sam numer, więc to samo losowanie świata), tylko o przyczynach z krótszej listy
+        numery = [i for i, z in enumerate(U.losuj_epizody(seed)) if z["przyczyna"] in ust["mozliwe"].split("+")]
     t0 = time.time()
     OUT.mkdir(parents=True, exist_ok=True)
     out = dict(uczen=uczen, cialo=body, seed=seed, zrodlo=zrodlo, ustawienia=ust or {}, plik_przyczyn=U.skrot(), cele=cele(body, seed, kw.get("n_celow", N_CELOW))[1], budzet=kw.get("budzet", BUDZET),

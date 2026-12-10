@@ -43,3 +43,14 @@ def test_wersja_trudniejsza():
         assert o["deklaracja_koncowa"] in R4b.U.LISTA + ("tarcie+kamera", "zadna")
         r = [d["rozklad"] for d in o["dziennik"] if d.get("rozklad")]
         assert not r or (abs(sum(r[-1].values()) - 1) < 1e-6 and "zadna" in r[-1])
+
+
+def test_dodatek_krotsza_lista():
+    """Krótsza lista przyczyn: BAYES ma hipotezy tylko z niej, a bieg bierze te same epizody co bieg główny (te same numery)."""
+    ep = R4b.U.losuj_epizody(90)
+    o = R4b.bieg("BAYES", "KW", 90, "stroj", dict(mozliwe="tarcie"), tag="test_dodatek", budzet=12, oceny=(0, 12), n_celow=2)
+    R4b.plik("test_dodatek", "KW", "BAYES", dict(mozliwe="tarcie"), 90).unlink()
+    assert [e["zmiana"] for e in o["epizody"]] == [z for z in ep if z["przyczyna"] == "tarcie"]
+    assert o["epizody"][0]["deklaracja_koncowa"] == "tarcie"
+    r = [d["rozklad"] for d in o["epizody"][0]["dziennik"] if d.get("rozklad")]
+    assert all(abs(x["tarcie"] - 1) < 1e-9 for x in r)

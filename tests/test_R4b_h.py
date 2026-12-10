@@ -29,6 +29,9 @@ def atrapa(monkeypatch):
                    dict(przyczyna="naped", odmiana="0,95", prawdopodobienstwo=0.4, uzasadnienie="", przewidywania=PRZEW)]
             pytac = "pytaj" in schema["properties"]["decyzja"]["enum"] and user.count("RUCH-PYTANIE") < 2
             o = dict(hipotezy=hip, decyzja="pytaj" if pytac else "napraw", naprawa="kamera")
+            dozwolone = schema["properties"]["hipotezy"]["items"]["properties"]["przyczyna"]["enum"]
+            if "kamera" not in dozwolone:  # dodatek z krótszą listą przyczyn: atrapa trzyma się schematu
+                o.update(hipotezy=[dict(h, przyczyna=dozwolone[0]) for h in hip], naprawa=schema["properties"]["naprawa"]["enum"][-1])
             if "ruch" in schema["properties"]:
                 o.update(ruch="pusty", znacznik_nr=1, kierunek_deg=0, uzasadnienie_ruchu="")
         return dict(klucz=str(len(zap)), odpowiedz=o, koszt_usd=0.01, opoznienie_s=0.0, tokeny_we=10, tokeny_wy=5, tokeny_myslenia=0, z_pamieci=False, model="atrapa", effort="-")
@@ -69,3 +72,10 @@ def test_pomieszane_czyta_cudza_historie(atrapa):
 
 def test_skrot_zapytan_staly():
     assert Hm.skrot_zapytan() == Hm.skrot_zapytan() and len(Hm.skrot_zapytan()) == 16
+
+
+def test_dodatek_krotsza_lista(atrapa):
+    """Przy krótszej liście przyczyn zapytanie pokazuje tylko ją, a schemat nie pozwala na inne przyczyny ani naprawy."""
+    o = R4b.epizod("H", "KW", 90, dict(przyczyna="tarcie", mnoznik=2.0), **dict(MALE, ust=dict(prog=2, mozliwe="tarcie")))
+    assert atrapa and all("możliwe są tylko tarcie" in z and '"naped"' not in z.split("KALIBRACJA")[0] for z in atrapa)
+    assert o["deklaracja_koncowa"] == "tarcie" and Hm.schemat(mozliwe=("tarcie",))["properties"]["naprawa"]["enum"] == ["nic", "tarcie"]

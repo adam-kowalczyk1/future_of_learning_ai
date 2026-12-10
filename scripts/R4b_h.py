@@ -84,12 +84,19 @@ _ruch = {"ruch": {"type": "string", "enum": list(RUCHY)}, "znacznik_nr": {"type"
          "uzasadnienie_ruchu": {"type": "string"}}
 
 
-def schemat(decyzje=("pytaj", "napraw"), z_ruchem=False, sam_ruch=False, trudna=False):
+def naprawy_dla(mozliwe):
+    return ["nic"] + [p for p in mozliwe if p != "opoznienie"] + (["wolniej"] if "opoznienie" in mozliwe else [])
+
+
+def schemat(decyzje=("pytaj", "napraw"), z_ruchem=False, sam_ruch=False, trudna=False, mozliwe=None):
     if sam_ruch:
         return {"type": "object", "additionalProperties": False, "properties": _ruch, "required": ["ruch", "znacznik_nr", "kierunek_deg", "uzasadnienie_ruchu"]}
     hip = dict(_hip, properties=dict(_hip["properties"], przyczyna={"type": "string", "enum": list(U.LISTA) + ["tarcie+kamera", "zadna_z_listy"]})) if trudna else _hip
     p = {"hipotezy": {"type": "array", "minItems": 2, "maxItems": 4, "items": hip}, "decyzja": {"type": "string", "enum": list(decyzje)},
          "naprawa": {"type": "string", "enum": list(NAPRAWY) + (["tarcie+kamera"] if trudna else [])}}
+    if mozliwe:  # dodatek z krótszą listą przyczyn
+        p["hipotezy"]["items"] = dict(_hip, properties=dict(_hip["properties"], przyczyna={"type": "string", "enum": list(mozliwe)}))
+        p["naprawa"]["enum"] = naprawy_dla(mozliwe)
     return {"type": "object", "additionalProperties": False, "properties": dict(p, **_ruch) if z_ruchem else p, "required": list(p) + (list(_ruch) if z_ruchem else [])}
 
 
@@ -156,8 +163,8 @@ class H(R4b.Bayes):
     w dzienniku, ale o pytaniach i naprawach decyduje model językowy."""
     bez_pytan, jeden = False, False
 
-    def __init__(s, w, stos, rng, bib, kal=None, kontekst=None, prog=R4b.PORAZKA_PO, model=None, effort=None, obca=None, trudna=False):
-        super().__init__(w, stos, rng, bib, kal, prog=prog, zadna=2.5 if trudna else None)  # przy wersji trudniejszej biblioteka liczy też wielkość naprawy pary
+    def __init__(s, w, stos, rng, bib, kal=None, kontekst=None, prog=R4b.PORAZKA_PO, model=None, effort=None, obca=None, trudna=False, mozliwe=None):
+        super().__init__(w, stos, rng, bib, kal, prog=prog, zadna=2.5 if trudna else None, mozliwe=mozliwe)  # przy wersji trudniejszej biblioteka liczy też wielkość naprawy pary
         s.kon, s.model, s.effort, s.obca, s.trudna = kontekst or {}, model or MODEL, effort or EFFORT, obca, trudna
         s.hist, s.wyw, s.hip, s.n_hist_hip, s.nowe, s.rodzaj = [], [], None, -1, [], None
 
@@ -194,8 +201,11 @@ class H(R4b.Bayes):
         super().po_dobrym_dotyku(obs, st, styki)
 
     def naglowek(s):
-        k = s.kal
-        return ("PLIK PRZYCZYN:\n" + json.dumps(U.opis(), ensure_ascii=False) + "\n\nKALIBRACJA (świat bez zmiany, ziarna strojenia): szum różnicy położenia końcówki "
+        k, o, krotsza = s.kal, U.opis(), ""
+        if s.mozliwe:
+            o = dict(o, przyczyny={p: o["przyczyny"][p] for p in s.mozliwe}, naprawy={n: o["naprawy"][n] for n in naprawy_dla(s.mozliwe)})
+            krotsza = f"\n\nW TYM UKŁADZIE lista przyczyn jest krótsza niż zwykle: możliwe są tylko {', '.join(s.mozliwe)} (plik wyżej pokazuje tylko je)."
+        return ("PLIK PRZYCZYN:\n" + json.dumps(o, ensure_ascii=False) + krotsza + "\n\nKALIBRACJA (świat bez zmiany, ziarna strojenia): szum różnicy położenia końcówki "
                 f"{1e3 * k.s_zn:.1f} mm; szum czasu dojścia {1e3 * k.s_t:.1f} ms; typowy błąd modelu skutku pchnięcia (wzdłuż, w poprzek, obrót): "
                 f"{1e3 * k.s_p[0]:.1f} mm, {1e3 * k.s_p[1]:.1f} mm, {np.degrees(k.s_p[2]):.1f}°. Znaczniki nr 0, 1, 2 w punktach {np.asarray(U.ZNACZNIKI).tolist()} m. "
                 f"Sprawdzenie po sukcesie w świecie bez zmiany daje komplet czterech styków w {100 * styk4(s.kon.get('body', 'KW')):.0f}% prób (reszta to szum kamery wobec zapasu 3 mm). "
@@ -216,7 +226,7 @@ class H(R4b.Bayes):
         s.nowe.append(z["klucz"])
         return z["odpowiedz"]
 
-    def mozliwe(s):
+    def mozliwe_ruchy(s):
         obs = s.w.obs()
         zn = [i for i in range(len(U.ZNACZNIKI)) if np.linalg.norm(np.asarray(U.ZNACZNIKI[i]) - obs[:2]) > 0.06]
         kier = {n: [k for k in KIERUNKI if s.w.mozna(obs, np.array([np.radians(k)]), np.array([0.0]), np.array([d]))[0]] for n, d in (("lekkie", U.D_LEKKIE), ("dlugie", U.D_DLUGIE))}
@@ -224,9 +234,9 @@ class H(R4b.Bayes):
 
     def autor(s, koniec=False):
         if s.jeden and not koniec:
-            o = s.wolaj("autor i krytyk", ROLA_JEDEN, s.tekst() + "\n\n" + s.mozliwe()[3], schemat(z_ruchem=True, trudna=s.trudna))
+            o = s.wolaj("autor i krytyk", ROLA_JEDEN, s.tekst() + "\n\n" + s.mozliwe_ruchy()[3], schemat(z_ruchem=True, trudna=s.trudna, mozliwe=s.mozliwe))
         else:
-            o = s.wolaj("deklaracja końcowa" if koniec else "autor", ROLA_KONIEC if koniec else ROLA_AUTOR_BEZ if s.bez_pytan else ROLA_AUTOR, s.tekst(), schemat(("napraw",) if s.bez_pytan or koniec else ("pytaj", "napraw"), trudna=s.trudna))
+            o = s.wolaj("deklaracja końcowa" if koniec else "autor", ROLA_KONIEC if koniec else ROLA_AUTOR_BEZ if s.bez_pytan else ROLA_AUTOR, s.tekst(), schemat(("napraw",) if s.bez_pytan or koniec else ("pytaj", "napraw"), trudna=s.trudna, mozliwe=s.mozliwe))
         s.hip, s.n_hist_hip = sorted(o["hipotezy"], key=lambda h: -h["prawdopodobienstwo"]), len(s.hist)
         for h in s.hip:
             h["przyczyna"] = h["przyczyna"].replace("zadna_z_listy", "zadna")
@@ -234,7 +244,7 @@ class H(R4b.Bayes):
 
     def ruch_z(s, o):
         """Wybór modelu → wykonalny ruch-pytanie i miara, na ile ruch rozróżnia dwie najbardziej prawdopodobne hipotezy (w odchyleniach szumu)."""
-        obs, zn, kier, _ = s.mozliwe()
+        obs, zn, kier, _ = s.mozliwe_ruchy()
         r = o["ruch"]
         if r in ("lekkie", "dlugie") and not kier[r]:
             r = "znacznik"
@@ -273,7 +283,7 @@ class H(R4b.Bayes):
                 if o["decyzja"] == "napraw":
                     s.zastosuj(o)
             else:
-                ruch, roz = s.ruch_z(o if s.jeden else s.wolaj("krytyk", ROLA_KRYTYK, s.tekst() + "\n\nHIPOTEZY AUTORA:\n" + json.dumps(s.hip, ensure_ascii=False) + "\n\n" + s.mozliwe()[3], schemat(sam_ruch=True)))
+                ruch, roz = s.ruch_z(o if s.jeden else s.wolaj("krytyk", ROLA_KRYTYK, s.tekst() + "\n\nHIPOTEZY AUTORA:\n" + json.dumps(s.hip, ensure_ascii=False) + "\n\n" + s.mozliwe_ruchy()[3], schemat(sam_ruch=True)))
                 if ruch[1] is not None:
                     return dict(s.zadaj(ruch), rozroznienie_sigma=roz)
                 s.tryb_pytan = False
@@ -331,8 +341,9 @@ if __name__ == "__main__":
     ap.add_argument("tag"); ap.add_argument("--body", required=True); ap.add_argument("--uczen", required=True, choices=WARIANTY); ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--zrodlo", default="main"); ap.add_argument("--prog", type=int, default=R4b.PORAZKA_PO); ap.add_argument("--epizody", default="", help="numery epizodów, np. 0,2 (domyślnie wszystkie)")
     ap.add_argument("--trudna", action="store_true", help="wersja trudniejsza: dwie przyczyny naraz i przyczyna spoza listy")
+    ap.add_argument("--mozliwe", default="", help="dodatek z liczbą przyczyn: krótsza lista, np. tarcie albo tarcie+kamera")
     a = ap.parse_args()
-    ust = dict(prog=a.prog, **(dict(trudna=True) if a.trudna else {}))
+    ust = dict(prog=a.prog, **(dict(trudna=True) if a.trudna else {}), **(dict(mozliwe=a.mozliwe) if a.mozliwe else {}))
     if R4b.plik(a.tag, a.body, a.uczen, ust, a.seed).exists():
         sys.exit(0)
     o = R4b.bieg(a.uczen, a.body, a.seed, a.zrodlo, ust, a.tag, numery=[int(x) for x in a.epizody.split(",") if x] or None, trudna=a.trudna)
