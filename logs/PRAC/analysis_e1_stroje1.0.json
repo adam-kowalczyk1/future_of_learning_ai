@@ -1,0 +1,96 @@
+{
+ "tag": "stroje1.0",
+ "sesji": 8,
+ "ziarna": [
+  90,
+  91
+ ],
+ "usd": 0.64946981,
+ "warunki": {
+  "LLM_ELIM:brak": {
+   "A_G": {
+    "n": 6,
+    "pole": 0.6777777777777777,
+    "bez_kryterium": 0.16666666666666666,
+    "ruchy_z_kryterium": 6.6,
+    "pytan": 0.0,
+    "perseweracje": 0.0,
+    "niewazne": 0.0,
+    "wywolan": 5.833333333333333,
+    "usd": 0.025528785,
+    "s_modelu": 192.01782131195068,
+    "czas_s": 83.78333333333333
+   },
+   "B_po_G": {
+    "n": 6,
+    "pole": 0.11666666666666665,
+    "bez_kryterium": 0.8333333333333334,
+    "ruchy_z_kryterium": 10.0,
+    "pytan": 0.3333333333333333,
+    "perseweracje": 0.0,
+    "niewazne": 0.0,
+    "wywolan": 11.833333333333334,
+    "usd": 0.050497708333333335,
+    "s_modelu": 372.1900054216385,
+    "czas_s": 105.01666666666667
+   },
+   "A_Gplus": {
+    "n": 2,
+    "pole": 0.0,
+    "bez_kryterium": 1.0,
+    "ruchy_z_kryterium": null,
+    "pytan": 0.5,
+    "perseweracje": 0.0,
+    "niewazne": 0.0,
+    "wywolan": 15.0,
+    "usd": 0.06340865,
+    "s_modelu": 466.7797886133194,
+    "czas_s": 155.20000000000002
+   },
+   "A_gleb": {
+    "1": {
+     "n": 2,
+     "pole": 0.8833333333333333,
+     "bez_kryterium": 0.0,
+     "ruchy_z_kryterium": 4.5,
+     "pytan": 0.0,
+     "perseweracje": 0.0,
+     "niewazne": 0.0,
+     "wywolan": 1.5,
+     "usd": 0.00281008,
+     "s_modelu": 24.494038820266724,
+     "czas_s": 13.0
+    },
+    "2": {
+     "n": 2,
+     "pole": 0.8333333333333334,
+     "bez_kryterium": 0.0,
+     "ruchy_z_kryterium": 6.0,
+     "pytan": 0.0,
+     "perseweracje": 0.0,
+     "niewazne": 0.0,
+     "wywolan": 3.0,
+     "usd": 0.009196725,
+     "s_modelu": 68.88503789901733,
+     "czas_s": 0.0
+    },
+    "3": {
+     "n": 2,
+     "pole": 0.31666666666666665,
+     "bez_kryterium": 0.5,
+     "ruchy_z_kryterium": 12.0,
+     "pytan": 0.0,
+     "perseweracje": 0.0,
+     "niewazne": 0.0,
+     "wywolan": 13.0,
+     "usd": 0.06457955,
+     "s_modelu": 482.674387216568,
+     "czas_s": 238.35
+    }
+   },
+   "usd": 0.64946981,
+   "godzin_modelu": 1.340016288889779
+  }
+ },
+ "roznice": {}
+}

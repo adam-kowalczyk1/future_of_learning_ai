@@ -1,0 +1,378 @@
+{
+ "tag": "stroj0",
+ "sesji": 104,
+ "ziarna": [
+  90,
+  91
+ ],
+ "usd": 0,
+ "warunki": {
+  "BAYES_EIG:brak": {
+   "A_G": {
+    "n": 24,
+    "pole": 0.6708333333333334,
+    "bez_kryterium": 0.0,
+    "ruchy_z_kryterium": 10.875,
+    "pytan": 5.958333333333333,
+    "perseweracje": 0.0,
+    "niewazne": 0.0,
+    "wywolan": 0.0,
+    "usd": 0.0,
+    "s_modelu": 0.0,
+    "czas_s": 1.754166666666667
+   },
+   "B_po_G": {
+    "n": 24,
+    "pole": 0.5583333333333332,
+    "bez_kryterium": 0.041666666666666664,
+    "ruchy_z_kryterium": 13.521739130434783,
+    "pytan": 9.083333333333334,
+    "perseweracje": 0.0,
+    "niewazne": 0.0,
+    "wywolan": 0.0,
+    "usd": 0.0,
+    "s_modelu": 0.0,
+    "czas_s": 2.8375
+   },
+   "A_Gplus": {
+    "n": 2,
+    "pole": 0.0,
+    "bez_kryterium": 1.0,
+    "ruchy_z_kryterium": null,
+    "pytan": 15.5,
+    "perseweracje": 0.0,
+    "niewazne": 0.0,
+    "wywolan": 0.0,
+    "usd": 0.0,
+    "s_modelu": 0.0,
+    "czas_s": 3.2
+   },
+   "A_gleb": {
+    "1": {
+     "n": 8,
+     "pole": 0.8791666666666667,
+     "bez_kryterium": 0.0,
+     "ruchy_z_kryterium": 4.625,
+     "pytan": 1.5,
+     "perseweracje": 0.0,
+     "niewazne": 0.0,
+     "wywolan": 0.0,
+     "usd": 0.0,
+     "s_modelu": 0.0,
+     "czas_s": 0.6125
+    },
+    "2": {
+     "n": 8,
+     "pole": 0.5583333333333333,
+     "bez_kryterium": 0.0,
+     "ruchy_z_kryterium": 14.25,
+     "pytan": 9.25,
+     "perseweracje": 0.0,
+     "niewazne": 0.0,
+     "wywolan": 0.0,
+     "usd": 0.0,
+     "s_modelu": 0.0,
+     "czas_s": 2.75
+    },
+    "3": {
+     "n": 8,
+     "pole": 0.575,
+     "bez_kryterium": 0.0,
+     "ruchy_z_kryterium": 13.75,
+     "pytan": 7.125,
+     "perseweracje": 0.0,
+     "niewazne": 0.0,
+     "wywolan": 0.0,
+     "usd": 0.0,
+     "s_modelu": 0.0,
+     "czas_s": 1.9
+    }
+   },
+   "usd": 0,
+   "godzin_modelu": 0.0
+  },
+  "BAYES_EIG:pokaz": {
+   "A_G": {
+    "n": 24,
+    "pole": 0.9,
+    "bez_kryterium": 0.0,
+    "ruchy_z_kryterium": 4.0,
+    "pytan": 0.041666666666666664,
+    "perseweracje": 0.0,
+    "niewazne": 0.0,
+    "wywolan": 0.0,
+    "usd": 0.0,
+    "s_modelu": 0.0,
+    "czas_s": 0.375
+   },
+   "B_po_G": {
+    "n": 24,
+    "pole": 0.888888888888889,
+    "bez_kryterium": 0.0,
+    "ruchy_z_kryterium": 4.333333333333333,
+    "pytan": 0.25,
+    "perseweracje": 0.0,
+    "niewazne": 0.0,
+    "wywolan": 0.0,
+    "usd": 0.0,
+    "s_modelu": 0.0,
+    "czas_s": 0.4875
+   },
+   "A_Gplus": {
+    "n": 2,
+    "pole": 0.0,
+    "bez_kryterium": 1.0,
+    "ruchy_z_kryterium": null,
+    "pytan": 14.0,
+    "perseweracje": 0.0,
+    "niewazne": 0.0,
+    "wywolan": 0.0,
+    "usd": 0.0,
+    "s_modelu": 0.0,
+    "czas_s": 3.4499999999999997
+   },
+   "A_gleb": {
+    "1": {
+     "n": 8,
+     "pole": 0.9333333333333333,
+     "bez_kryterium": 0.0,
+     "ruchy_z_kryterium": 3.0,
+     "pytan": 0.0,
+     "perseweracje": 0.0,
+     "niewazne": 0.0,
+     "wywolan": 0.0,
+     "usd": 0.0,
+     "s_modelu": 0.0,
+     "czas_s": 0.3125
+    },
+    "2": {
+     "n": 8,
+     "pole": 0.9041666666666668,
+     "bez_kryterium": 0.0,
+     "ruchy_z_kryterium": 3.875,
+     "pytan": 0.125,
+     "perseweracje": 0.0,
+     "niewazne": 0.0,
+     "wywolan": 0.0,
+     "usd": 0.0,
+     "s_modelu": 0.0,
+     "czas_s": 0.4125
+    },
+    "3": {
+     "n": 8,
+     "pole": 0.8625,
+     "bez_kryterium": 0.0,
+     "ruchy_z_kryterium": 5.125,
+     "pytan": 0.0,
+     "perseweracje": 0.0,
+     "niewazne": 0.0,
+     "wywolan": 0.0,
+     "usd": 0.0,
+     "s_modelu": 0.0,
+     "czas_s": 0.4
+    }
+   },
+   "usd": 0,
+   "godzin_modelu": 0.0
+  },
+  "BAYES_MAP:brak": {
+   "A_G": {
+    "n": 24,
+    "pole": 0.5402777777777777,
+    "bez_kryterium": 0.3333333333333333,
+    "ruchy_z_kryterium": 6.6875,
+    "pytan": 0.0,
+    "perseweracje": 0.0,
+    "niewazne": 0.0,
+    "wywolan": 0.0,
+    "usd": 0.0,
+    "s_modelu": 0.0,
+    "czas_s": 1.9375
+   },
+   "B_po_G": {
+    "n": 24,
+    "pole": 0.25416666666666665,
+    "bez_kryterium": 0.6666666666666666,
+    "ruchy_z_kryterium": 8.125,
+    "pytan": 0.0,
+    "perseweracje": 0.2916666666666667,
+    "niewazne": 0.0,
+    "wywolan": 0.0,
+    "usd": 0.0,
+    "s_modelu": 0.0,
+    "czas_s": 3.0416666666666665
+   },
+   "A_Gplus": {
+    "n": 2,
+    "pole": 0.016666666666666666,
+    "bez_kryterium": 0.5,
+    "ruchy_z_kryterium": 30.0,
+    "pytan": 0.0,
+    "perseweracje": 0.0,
+    "niewazne": 0.0,
+    "wywolan": 0.0,
+    "usd": 0.0,
+    "s_modelu": 0.0,
+    "czas_s": 3.8
+   },
+   "A_gleb": {
+    "1": {
+     "n": 8,
+     "pole": 0.9041666666666668,
+     "bez_kryterium": 0.0,
+     "ruchy_z_kryterium": 3.875,
+     "pytan": 0.0,
+     "perseweracje": 0.0,
+     "niewazne": 0.0,
+     "wywolan": 0.0,
+     "usd": 0.0,
+     "s_modelu": 0.0,
+     "czas_s": 0.4375
+    },
+    "2": {
+     "n": 8,
+     "pole": 0.3125,
+     "bez_kryterium": 0.625,
+     "ruchy_z_kryterium": 6.0,
+     "pytan": 0.0,
+     "perseweracje": 0.0,
+     "niewazne": 0.0,
+     "wywolan": 0.0,
+     "usd": 0.0,
+     "s_modelu": 0.0,
+     "czas_s": 3.175
+    },
+    "3": {
+     "n": 8,
+     "pole": 0.4041666666666667,
+     "bez_kryterium": 0.375,
+     "ruchy_z_kryterium": 11.6,
+     "pytan": 0.0,
+     "perseweracje": 0.0,
+     "niewazne": 0.0,
+     "wywolan": 0.0,
+     "usd": 0.0,
+     "s_modelu": 0.0,
+     "czas_s": 2.1999999999999997
+    }
+   },
+   "usd": 0,
+   "godzin_modelu": 0.0
+  },
+  "WYCZERPUJACY:brak": {
+   "A_G": {
+    "n": 24,
+    "pole": 0.501388888888889,
+    "bez_kryterium": 0.25,
+    "ruchy_z_kryterium": 10.944444444444445,
+    "pytan": 0.0,
+    "perseweracje": 0.0,
+    "niewazne": 0.0,
+    "wywolan": 0.0,
+    "usd": 0.0,
+    "s_modelu": 0.0,
+    "czas_s": 1.8583333333333332
+   },
+   "B_po_G": {
+    "n": 24,
+    "pole": 0.28055555555555556,
+    "bez_kryterium": 0.5,
+    "ruchy_z_kryterium": 14.166666666666666,
+    "pytan": 0.0,
+    "perseweracje": 0.20833333333333334,
+    "niewazne": 0.0,
+    "wywolan": 0.0,
+    "usd": 0.0,
+    "s_modelu": 0.0,
+    "czas_s": 2.9583333333333335
+   },
+   "A_Gplus": {
+    "n": 2,
+    "pole": 0.0,
+    "bez_kryterium": 1.0,
+    "ruchy_z_kryterium": null,
+    "pytan": 0.0,
+    "perseweracje": 0.0,
+    "niewazne": 0.0,
+    "wywolan": 0.0,
+    "usd": 0.0,
+    "s_modelu": 0.0,
+    "czas_s": 4.199999999999999
+   },
+   "A_gleb": {
+    "1": {
+     "n": 8,
+     "pole": 0.8416666666666667,
+     "bez_kryterium": 0.0,
+     "ruchy_z_kryterium": 5.75,
+     "pytan": 0.0,
+     "perseweracje": 0.0,
+     "niewazne": 0.0,
+     "wywolan": 0.0,
+     "usd": 0.0,
+     "s_modelu": 0.0,
+     "czas_s": 0.6375
+    },
+    "2": {
+     "n": 8,
+     "pole": 0.3208333333333333,
+     "bez_kryterium": 0.5,
+     "ruchy_z_kryterium": 11.75,
+     "pytan": 0.0,
+     "perseweracje": 0.0,
+     "niewazne": 0.0,
+     "wywolan": 0.0,
+     "usd": 0.0,
+     "s_modelu": 0.0,
+     "czas_s": 2.8125
+    },
+    "3": {
+     "n": 8,
+     "pole": 0.3416666666666667,
+     "bez_kryterium": 0.25,
+     "ruchy_z_kryterium": 17.333333333333332,
+     "pytan": 0.0,
+     "perseweracje": 0.0,
+     "niewazne": 0.0,
+     "wywolan": 0.0,
+     "usd": 0.0,
+     "s_modelu": 0.0,
+     "czas_s": 2.125
+    }
+   },
+   "usd": 0,
+   "godzin_modelu": 0.0
+  }
+ },
+ "roznice": {
+  "BAYES_EIG:pokaz − BAYES_EIG:brak": {
+   "A": {
+    "srednia": 0.22916666666666669,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "B": {
+    "srednia": 0.3305555555555556,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   },
+   "roznica_roznic": {
+    "srednia": 0.10138888888888889,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "dodatnie": 2
+   }
+  }
+ }
+}

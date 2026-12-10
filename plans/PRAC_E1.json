@@ -1,0 +1,125 @@
+{
+ "id": "PRAC_E1",
+ "teza": [
+  "Pracownia"
+ ],
+ "pytanie": "Pracownia, etap 1 (tekst): czy model językowy stawiający hipotezy, które kod eliminuje na historii (LLM_ELIM), potrzebuje mniej ruchów do kryterium niż ten sam model grający sam (LLM_GOLY); gdzie obaj leżą między przeglądem po kolei a uczniem bayesowskim; czy LLM_ELIM osiąga prawa spoza gramatyki (G+); oraz czy kanał nauczyciela (pokaz, słownik znaczący, słownik z aliasami, swobodny tekst) przyspiesza naukę następnego prawa — różnica różnic (B − A) względem tego samego ucznia bez kanału, z kontrolą na wiadomościach przemieszanych.",
+ "ciala": [
+  "rodzina zadań 1: Pracownia — plansza 3×3, wersja tekstowa 0b z progiem grywalności 0,012 (src/sim/pracownia_b.py, scripts/PRAC_E1.py)",
+  "rodzina zadań 2: Lampa przyczyn (etap 2; jeszcze nie zbudowana) — etap 1 nie daje więc werdyktu o tezie ogólnej, tylko o tej grze"
+ ],
+ "zadanie_przed": "prawo A z gramatyki G (głębokość 1–3, zakres wiersz / kolumna / plansza) albo z rodziny pozagramatycznej G+",
+ "zadanie_po": "prawo B — inne grywalne prawo z G (głębokość ≤ 2), bez ostrzeżenia po 3 trafieniach z rzędu",
+ "odleglosc_zadan": {
+  "definicja": "warstwy nowości liczone z parametrów prawa: T0 znane, T1 nowa wartość, T2 nowa trójka rodzina × atrybut × zakres, T3a nowe złożenie, T3b głębsze złożenie, T4 odłożona rodzina, G+ poza gramatyką; do tego indeks pokrycia (liczba praw treningowych dzielących każdą część)",
+  "przez_liczbe_prob": false
+ },
+ "zmiany": [
+  {
+   "nazwa": "zmiana prawa po kryterium (inna formuła lub zakres)",
+   "przewidziana": true
+  },
+  {
+   "nazwa": "prawo spoza gramatyki (G+)",
+   "przewidziana": false
+  }
+ ],
+ "uczniowie": [
+  {
+   "nazwa": "LLM_ELIM (model proponuje do 8 hipotez na wywołanie w składni gramatyki albo jako wyrażenie Pythona; kod odrzuca sprzeczne z historią i wybiera ruch po zysku informacji nad ocalałymi; najwyżej 15 wywołań na prawo)",
+   "rola": "badany",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "LLM_GOLY (ten sam model, opis gry i historia, sam wybiera każdy ruch)",
+   "rola": "bez_mechanizmu",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "BAYES_EIG (zna gramatykę; także z kanałem nauczyciela: pokaz, słownik, aliasy, przemieszane)",
+   "rola": "klasyka",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "WYCZERPUJACY i BAYES_MAP (bez pytań)",
+   "rola": "klasyka",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "kanał „przemieszane” (słowa o innym, losowym prawie) dla każdego ucznia z kanałem",
+   "rola": "kontrola_negatywna",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "LOSOWY (test generatora na zaostrzonej przestrzeni)",
+   "rola": "kontrola_negatywna",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  }
+ ],
+ "miara": {
+  "kryterium": "3 trafienia z rzędu na świeżych planszach (lampa od sędziego w kodzie)",
+  "sustain": 3,
+  "budzet_po_zmianie": 30
+ },
+ "ziarna": {
+  "pilot": 2,
+  "glowne": 12
+ },
+ "werdykt": {
+  "potwierdzone": "LLM_ELIM ma wyższe pole niż LLM_GOLY na prawach z G o co najmniej próg ustalony po pilocie (test znakowy po ziarnach, p < 0,05) ORAZ przewaga znika na kontroli; osobno: kanał działa, jeśli różnica różnic jest dodatnia przy p < 0,05, a przy wiadomościach przemieszanych nie",
+  "odrzucone": "LLM_ELIM nie jest lepszy od LLM_GOLY (różnica ≤ połowa progu) albo kanał daje ten sam efekt przy wiadomościach przemieszanych"
+ },
+ "przewidywania": [
+  {
+   "tekst": "LLM_ELIM ma wyższe pole niż LLM_GOLY na prawach z G",
+   "p": 0.7
+  },
+  {
+   "tekst": "oba warianty z modelem są wyraźnie poniżej BAYES_EIG na G",
+   "p": 0.9
+  },
+  {
+   "tekst": "LLM_ELIM osiąga kryterium na G+ w co najmniej jednej sesji na pięć",
+   "p": 0.3
+  },
+  {
+   "tekst": "słownik znaczący daje dodatnią różnicę różnic dla LLM_ELIM, a przemieszane nie",
+   "p": 0.5
+  }
+ ],
+ "strojenie": "ziarna 90, 91. LLM_ELIM: próg tau z siatki 0,2 / 0,5 / 0,9 (K = 8 hipotez i limit 15 wywołań na prawo ustalone z góry jako ograniczenie kosztu). BAYES_EIG: tau = 0,34 z wersji 0b; eps kanału z siatki 0,001 / 0,003 / 0,01 / 0,05 / 0,2 na kanale „słownik”. LLM_GOLY, WYCZERPUJACY, BAYES_MAP nie mają ustawień.",
+ "tylko_symulacja": true,
+ "model_jezykowy": {
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "wywolanie": "CLI claude -p z wymuszonym schematem JSON; każde wywołanie zapisane (tokeny, USD, sekundy) w logs/PRAC/llm/"
+ },
+ "zatrzymania": [
+  "przed biegiem głównym, jeśli koszt > 20 USD albo czas > 6 h — z propozycją rdzenia",
+  "przed czymkolwiek poza symulacją"
+ ]
+}

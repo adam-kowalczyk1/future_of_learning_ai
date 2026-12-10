@@ -1,0 +1,69 @@
+"""Pracownia, etap 1 — analiza. Użycie: .venv/bin/python scripts/PRAC_E1_analyze.py <tag> [<tag> …]  → logs/PRAC/analysis_e1_<tag>.json
+Tabela: uczeń × kanał → pole na A i B, odsetek bez kryterium, pytania, koszt; różnica różnic (B − A) względem tego samego ucznia bez kanału."""
+import collections
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from src.analysis.trials import sign_flip_p  # noqa: E402
+
+OUT = ROOT / "logs" / "PRAC" / "e1"
+sr = lambda x: None if len(x) == 0 else float(np.mean(x))
+
+
+def wczytaj(tag):
+    return [json.loads(f.read_text()) for f in sorted(OUT.glob(f"{tag}_*.json"))]
+
+
+def opis(S, k):
+    d = [s[k]["proby_do_kryterium"] for s in S]
+    return dict(n=len(S), pole=sr([s[k]["pole"] for s in S]), bez_kryterium=sr([x is None for x in d]), ruchy_z_kryterium=sr([x for x in d if x is not None]), pytan=sr([s[k]["pytan"] for s in S]),
+                perseweracje=sr([s[k]["perseweracje"] for s in S]), niewazne=sr([s[k]["niewazne"] for s in S]), wywolan=sr([s[k]["wywolan"] for s in S]), usd=sr([s[k]["usd"] for s in S]),
+                s_modelu=sr([s[k]["s_modelu"] for s in S]), czas_s=sr([s[k]["czas_s"] for s in S]))
+
+
+def pary(S, a, b, f):
+    """Średnia po ziarnach różnicy f(sesja) między warunkami a i b (te same prawa), test znakowy po ziarnach."""
+    d = collections.defaultdict(lambda: collections.defaultdict(dict))
+    for s in S:
+        w = (s["uczen"], s["kanal"])
+        if w in (a, b):
+            d[s["seed"]][s["para"]][w] = f(s)
+    r = [np.mean([v[a] - v[b] for v in p.values() if a in v and b in v]) for p in d.values() if any(a in v and b in v for v in p.values())]
+    return dict(sign_flip_p(np.array(r)), dodatnie=int((np.array(r) > 0).sum())) if len(r) > 1 else dict(srednia=sr(r), n_par=len(r))
+
+
+def analiza(tag):
+    S = wczytaj(tag)
+    war = sorted({(s["uczen"], s["kanal"]) for s in S})
+    wyn = dict(tag=tag, sesji=len(S), ziarna=sorted({s["seed"] for s in S}), usd=sum(s["A"]["usd"] + s["B"]["usd"] for s in S), warunki={})
+    for u, k in war:
+        X = [s for s in S if (s["uczen"], s["kanal"]) == (u, k)]
+        G = [s for s in X if s["skad"] == "G"]
+        wyn["warunki"][f"{u}:{k}"] = dict(A_G=opis(G, "A"), B_po_G=opis(G, "B"), A_Gplus=opis([s for s in X if s["skad"] == "G+"], "A"), A_gleb={str(g): opis([s for s in G if s["gleb"] == g], "A") for g in (1, 2, 3)},
+                                         usd=sum(s["A"]["usd"] + s["B"]["usd"] for s in X), godzin_modelu=sum(s["A"]["s_modelu"] + s["B"]["s_modelu"] for s in X) / 3600)
+    wyn["roznice"] = {}
+    for u, k in war:
+        if k != "brak" and (u, "brak") in war:
+            g = lambda s: s["skad"] == "G"
+            wyn["roznice"][f"{u}:{k} − {u}:brak"] = dict(A=pary([s for s in S if g(s)], (u, k), (u, "brak"), lambda s: s["A"]["pole"]), B=pary([s for s in S if g(s)], (u, k), (u, "brak"), lambda s: s["B"]["pole"]),
+                                                         roznica_roznic=pary([s for s in S if g(s)], (u, k), (u, "brak"), lambda s: s["B"]["pole"] - s["A"]["pole"]))
+    (ROOT / "logs" / "PRAC" / f"analysis_e1_{tag}.json").write_text(json.dumps(wyn, ensure_ascii=False, indent=1))
+    print(f"== {tag}: {len(S)} sesji, ziarna {wyn['ziarna']}, {wyn['usd']:.2f} USD")
+    for w, v in wyn["warunki"].items():
+        a, b, p = v["A_G"], v["B_po_G"], v["A_Gplus"]
+        f = lambda x: "—" if x is None else f"{x:.3f}"
+        print(f"{w:28s} A: pole {f(a['pole'])} bez {f(a['bez_kryterium'])} pyt {f(a['pytan'])} | B: pole {f(b['pole'])} bez {f(b['bez_kryterium'])} | G+: bez {f(p['bez_kryterium'])} (n {p['n']}) | "
+              f"gł. 1/2/3: {' / '.join(f(v['A_gleb'][g]['pole']) for g in '123')} | n {a['n']} | {v['usd']:.2f} USD, {v['godzin_modelu']:.2f} h modelu, wyw./prawo {f(a['wywolan'])}, nieważne {f(a['niewazne'])}")
+    for w, v in wyn["roznice"].items():
+        print("RÓŻNICA", w, {k: (None if x.get("srednia") is None else round(x["srednia"], 3), x.get("p_dwustronne") and round(x["p_dwustronne"], 4), x.get("n_par")) for k, x in v.items()})
+    return wyn
+
+
+if __name__ == "__main__":
+    for t in sys.argv[1:]:
+        analiza(t)

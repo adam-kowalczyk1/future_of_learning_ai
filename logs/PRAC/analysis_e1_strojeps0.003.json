@@ -1,0 +1,264 @@
+{
+ "tag": "strojeps0.003",
+ "sesji": 78,
+ "ziarna": [
+  90,
+  91
+ ],
+ "usd": 0,
+ "warunki": {
+  "BAYES_EIG:alias": {
+   "A_G": {
+    "n": 24,
+    "pole": 0.6708333333333334,
+    "bez_kryterium": 0.0,
+    "ruchy_z_kryterium": 10.875,
+    "pytan": 5.958333333333333,
+    "perseweracje": 0.0,
+    "niewazne": 0.0,
+    "wywolan": 0.0,
+    "usd": 0.0,
+    "s_modelu": 0.0,
+    "czas_s": 2.4125
+   },
+   "B_po_G": {
+    "n": 24,
+    "pole": 0.5722222222222223,
+    "bez_kryterium": 0.0,
+    "ruchy_z_kryterium": 13.833333333333334,
+    "pytan": 8.708333333333334,
+    "perseweracje": 0.041666666666666664,
+    "niewazne": 0.0,
+    "wywolan": 0.0,
+    "usd": 0.0,
+    "s_modelu": 0.0,
+    "czas_s": 3.3333333333333335
+   },
+   "A_Gplus": {
+    "n": 2,
+    "pole": 0.0,
+    "bez_kryterium": 1.0,
+    "ruchy_z_kryterium": null,
+    "pytan": 16.5,
+    "perseweracje": 0.0,
+    "niewazne": 0.0,
+    "wywolan": 0.0,
+    "usd": 0.0,
+    "s_modelu": 0.0,
+    "czas_s": 4.85
+   },
+   "A_gleb": {
+    "1": {
+     "n": 8,
+     "pole": 0.8791666666666667,
+     "bez_kryterium": 0.0,
+     "ruchy_z_kryterium": 4.625,
+     "pytan": 1.5,
+     "perseweracje": 0.0,
+     "niewazne": 0.0,
+     "wywolan": 0.0,
+     "usd": 0.0,
+     "s_modelu": 0.0,
+     "czas_s": 0.975
+    },
+    "2": {
+     "n": 8,
+     "pole": 0.5583333333333333,
+     "bez_kryterium": 0.0,
+     "ruchy_z_kryterium": 14.25,
+     "pytan": 9.25,
+     "perseweracje": 0.0,
+     "niewazne": 0.0,
+     "wywolan": 0.0,
+     "usd": 0.0,
+     "s_modelu": 0.0,
+     "czas_s": 3.4375
+    },
+    "3": {
+     "n": 8,
+     "pole": 0.575,
+     "bez_kryterium": 0.0,
+     "ruchy_z_kryterium": 13.75,
+     "pytan": 7.125,
+     "perseweracje": 0.0,
+     "niewazne": 0.0,
+     "wywolan": 0.0,
+     "usd": 0.0,
+     "s_modelu": 0.0,
+     "czas_s": 2.825
+    }
+   },
+   "usd": 0,
+   "godzin_modelu": 0.0
+  },
+  "BAYES_EIG:przemieszane": {
+   "A_G": {
+    "n": 24,
+    "pole": 0.6263888888888889,
+    "bez_kryterium": 0.041666666666666664,
+    "ruchy_z_kryterium": 11.391304347826088,
+    "pytan": 6.083333333333333,
+    "perseweracje": 0.0,
+    "niewazne": 0.0,
+    "wywolan": 0.0,
+    "usd": 0.0,
+    "s_modelu": 0.0,
+    "czas_s": 2.2708333333333335
+   },
+   "B_po_G": {
+    "n": 24,
+    "pole": 0.47222222222222215,
+    "bez_kryterium": 0.041666666666666664,
+    "ruchy_z_kryterium": 16.217391304347824,
+    "pytan": 9.25,
+    "perseweracje": 0.25,
+    "niewazne": 0.0,
+    "wywolan": 0.0,
+    "usd": 0.0,
+    "s_modelu": 0.0,
+    "czas_s": 3.7374999999999994
+   },
+   "A_Gplus": {
+    "n": 2,
+    "pole": 0.0,
+    "bez_kryterium": 1.0,
+    "ruchy_z_kryterium": null,
+    "pytan": 14.0,
+    "perseweracje": 0.0,
+    "niewazne": 0.0,
+    "wywolan": 0.0,
+    "usd": 0.0,
+    "s_modelu": 0.0,
+    "czas_s": 4.15
+   },
+   "A_gleb": {
+    "1": {
+     "n": 8,
+     "pole": 0.8333333333333333,
+     "bez_kryterium": 0.0,
+     "ruchy_z_kryterium": 6.0,
+     "pytan": 2.25,
+     "perseweracje": 0.0,
+     "niewazne": 0.0,
+     "wywolan": 0.0,
+     "usd": 0.0,
+     "s_modelu": 0.0,
+     "czas_s": 1.075
+    },
+    "2": {
+     "n": 8,
+     "pole": 0.47916666666666663,
+     "bez_kryterium": 0.125,
+     "ruchy_z_kryterium": 14.571428571428571,
+     "pytan": 9.25,
+     "perseweracje": 0.0,
+     "niewazne": 0.0,
+     "wywolan": 0.0,
+     "usd": 0.0,
+     "s_modelu": 0.0,
+     "czas_s": 3.125
+    },
+    "3": {
+     "n": 8,
+     "pole": 0.5666666666666667,
+     "bez_kryterium": 0.0,
+     "ruchy_z_kryterium": 14.0,
+     "pytan": 6.75,
+     "perseweracje": 0.0,
+     "niewazne": 0.0,
+     "wywolan": 0.0,
+     "usd": 0.0,
+     "s_modelu": 0.0,
+     "czas_s": 2.6125000000000003
+    }
+   },
+   "usd": 0,
+   "godzin_modelu": 0.0
+  },
+  "BAYES_EIG:slownik": {
+   "A_G": {
+    "n": 24,
+    "pole": 0.7652777777777778,
+    "bez_kryterium": 0.0,
+    "ruchy_z_kryterium": 8.041666666666666,
+    "pytan": 3.625,
+    "perseweracje": 0.0,
+    "niewazne": 0.0,
+    "wywolan": 0.0,
+    "usd": 0.0,
+    "s_modelu": 0.0,
+    "czas_s": 1.5916666666666668
+   },
+   "B_po_G": {
+    "n": 24,
+    "pole": 0.75,
+    "bez_kryterium": 0.0,
+    "ruchy_z_kryterium": 8.5,
+    "pytan": 4.208333333333333,
+    "perseweracje": 0.041666666666666664,
+    "niewazne": 0.0,
+    "wywolan": 0.0,
+    "usd": 0.0,
+    "s_modelu": 0.0,
+    "czas_s": 1.9333333333333333
+   },
+   "A_Gplus": {
+    "n": 2,
+    "pole": 0.0,
+    "bez_kryterium": 1.0,
+    "ruchy_z_kryterium": null,
+    "pytan": 12.0,
+    "perseweracje": 0.0,
+    "niewazne": 0.0,
+    "wywolan": 0.0,
+    "usd": 0.0,
+    "s_modelu": 0.0,
+    "czas_s": 4.7
+   },
+   "A_gleb": {
+    "1": {
+     "n": 8,
+     "pole": 0.8708333333333333,
+     "bez_kryterium": 0.0,
+     "ruchy_z_kryterium": 4.875,
+     "pytan": 1.75,
+     "perseweracje": 0.0,
+     "niewazne": 0.0,
+     "wywolan": 0.0,
+     "usd": 0.0,
+     "s_modelu": 0.0,
+     "czas_s": 0.7125
+    },
+    "2": {
+     "n": 8,
+     "pole": 0.7375,
+     "bez_kryterium": 0.0,
+     "ruchy_z_kryterium": 8.875,
+     "pytan": 4.125,
+     "perseweracje": 0.0,
+     "niewazne": 0.0,
+     "wywolan": 0.0,
+     "usd": 0.0,
+     "s_modelu": 0.0,
+     "czas_s": 1.7375000000000003
+    },
+    "3": {
+     "n": 8,
+     "pole": 0.6875,
+     "bez_kryterium": 0.0,
+     "ruchy_z_kryterium": 10.375,
+     "pytan": 5.0,
+     "perseweracje": 0.0,
+     "niewazne": 0.0,
+     "wywolan": 0.0,
+     "usd": 0.0,
+     "s_modelu": 0.0,
+     "czas_s": 2.325
+    }
+   },
+   "usd": 0,
+   "godzin_modelu": 0.0
+  }
+ },
+ "roznice": {}
+}

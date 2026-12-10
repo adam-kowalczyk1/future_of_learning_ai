@@ -1,0 +1,107 @@
+"""Testy etapu 1 Pracowni: hipotezy modelu, piaskownica wyrażeń, nauczyciel, uczniowie z podstawionym modelem (bez wywołań sieciowych)."""
+import importlib.util
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+pytestmark = pytest.mark.skipif(not (ROOT / "logs" / "PRAC" / "przestrzen_b12.npz").exists(), reason="brak policzonej przestrzeni praw")
+
+
+@pytest.fixture(scope="module")
+def M():
+    spec = importlib.util.spec_from_file_location("PRAC_E1", ROOT / "scripts" / "PRAC_E1.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    m.przestrzen()
+    return m
+
+
+def jako_odpowiedz(M, P, h):
+    """Prawo h z przestrzeni zapisane tak, jak podałby je model."""
+    lit = lambda l: dict(nie=bool(M.META[l]["neg"]), warunek=M.nazwa_literalu(l).removeprefix("NIE ")) if l >= 0 else dict(nie=False, warunek="-")
+    i, j, k, f = int(P.i[h]), int(P.j[h]), int(P.k[h]), int(P.f[h])
+    forma, (a, b, c) = {0: ("a", (i, -1, -1)), 1: ("a I b", (i, j, -1)), 2: ("a LUB b", (i, j, -1)), 3: ("a I b I c", (i, j, k)), 4: ("a LUB b LUB c", (i, j, k)), 5: ("(a I b) LUB c", (i, j, k)),
+                         6: ("(a I b) LUB c", (i, k, j)), 7: ("(a I b) LUB c", (j, k, i)), 8: ("(a LUB b) I c", (i, j, k)), 9: ("(a LUB b) I c", (i, k, j)), 10: ("(a LUB b) I c", (j, k, i))}[f]
+    return dict(zakres=M.ZAKRESY[int(P.z[h])], forma=forma, a=lit(a), b=lit(b), c=lit(c), python="")
+
+
+def test_hipoteza_z_gramatyki_ma_te_sama_tablice(M):
+    P, rng = M.przestrzen(), np.random.default_rng(0)
+    for h in rng.integers(len(P.z), size=60):
+        hip = M.hipoteza(jako_odpowiedz(M, P, int(h)))
+        assert hip.z == P.z[h] and (hip.tab == P.tab(int(h))).all()
+    with pytest.raises(ValueError):
+        M.hipoteza(dict(zakres="wiersz", forma="a", a=dict(nie=False, warunek="STALE(masa)"), b=None, c=None, python=""))
+
+
+def test_piaskownica_wyrazen(M):
+    h = M.HipPython("all(p[2][k][0] == p[0][k][0] and p[1][k][0] != p[0][k][0] for k in range(3))")
+    rng = np.random.default_rng(1)
+    pl = rng.integers(M.N, size=(300, 3, 3))
+    assert (h.plansze(pl) == M.B.G_PLUS_B[0].plansze(pl)).all()
+    for zle in ("__import__('os').system('true')", "p.__class__", "open('x')", "(lambda: 1)()", "[x for x in range(10**9)]", "p[0][0][0].upper()", ""):
+        with pytest.raises((ValueError, SyntaxError)):
+            M.HipPython(zle)
+
+
+def test_nauczyciel_i_tokeny(M):
+    P, rng = M.przestrzen(), np.random.default_rng(2)
+    T = M.macierz_tokenow(P)
+    for h in rng.integers(len(P.z), size=40):
+        prawo = P.prawo(int(h))
+        tok = M.tokeny_prawa(prawo)
+        assert tok[0] == M.ZAKRESY[prawo.z] and sorted(tok) == sorted(np.array(M.TOKENY)[T[h]].tolist())
+    prawo = P.prawo(int(np.flatnonzero(P.g == 2)[5]))
+    slowa = [M.Nauczyciel("slownik", 7).wiadomosc(0, r, prawo, P)[1] for r in range(3)]
+    al = M.Nauczyciel("alias", 7)
+    assert slowa == M.tokeny_prawa(prawo)[:3] and [al.wiadomosc(0, r, prawo, P)[1] for r in range(3)] == [al.alias[t] for t in slowa]
+    assert M.Nauczyciel("alias", 8).alias != al.alias and M.Nauczyciel("brak", 7).wiadomosc(0, 0, prawo, P) is None
+    typ, pl, txt = M.Nauczyciel("pokaz", 7).wiadomosc(0, 0, prawo, P)
+    assert prawo.plansze(pl[None])[0] and M.Nauczyciel("pokaz", 7).wiadomosc(0, 1, prawo, P) is None
+    bez = M.Nauczyciel("slownik", 7, ukryty="kolor")._tokeny(prawo)
+    assert "kolor" not in bez and not set(bez) & set(M.ATR["kolor"])
+    assert M.tokeny_prawa(M.B.G_PLUS_B[0]) == ["plansza", "kolor"]
+
+
+def test_uczen_z_eliminacja_i_goly_na_podstawionym_modelu(M, monkeypatch):
+    P = M.przestrzen()
+    h = int(np.flatnonzero((P.g == 1) & (P.z == 0))[0])
+    prawo, b = P.prawo(h), int(np.flatnonzero((P.g == 1) & (P.z == 0))[3])
+    zla = dict(zakres="wiersz", forma="a", a=dict(nie=False, warunek="ROZNE(kolor)"), b=dict(nie=False, warunek="-"), c=dict(nie=False, warunek="-"), python="")
+    smiec = dict(zla, a=dict(nie=False, warunek="cokolwiek"))
+    wolania = []
+
+    def udawany(system, user, schema, model=None, effort=None):
+        wolania.append(user)
+        if schema is M.S_ELIM:
+            odp = dict(hipotezy=[smiec, zla, jako_odpowiedz(M, P, h if "Runda 4" not in user.split("Już odrzucone")[0][-400:] or len(wolania) < 2 else b), jako_odpowiedz(M, P, b)])
+        else:
+            odp = dict(hipoteza="?", ruch="proba", klocki=[M.NAZWY[0]] * 6, przewidywanie="TAK", pewnosc=0.5)
+        return dict(klucz=str(len(wolania)), odpowiedz=odp, koszt_usd=0.001, tokeny_we=10, tokeny_wy=5, opoznienie_s=0.1, z_pamieci=False)
+
+    monkeypatch.setattr(M, "pytaj", udawany)
+    u = M.LlmElim(rng=np.random.default_rng(3), tau=0.5)
+    w = M.sesja(u, [prawo, P.prawo(b)], 11, M.Nauczyciel("slownik", 11), P)
+    assert w[0]["proby_do_kryterium"] is not None and w[0]["proby_do_kryterium"] <= 8 and w[0]["usd"] > 0 and u.nieczytelne >= 0
+    assert w[0]["ruchy"][0]["hipotezy"] and "Nauczyciel mówi" in wolania[0] and w[0]["ruchy"][0]["wiadomosc"]
+    assert w[1]["proby_do_kryterium"] is not None
+    g = M.sesja(M.LlmGoly(), [prawo], 12, M.Nauczyciel("brak", 12), P, budzet=4)
+    assert g[0]["niewazne"] == 4 and g[0]["proby_do_kryterium"] is None and g[0]["ruchy"][0]["hipoteza"] == "?"
+
+
+def test_bayes_slucha_slownika_i_nie_gubi_prawa(M):
+    P = M.przestrzen()
+    h = int(np.flatnonzero((P.g == 2) & (P.z == 0))[11])
+    prawo = P.prawo(h)
+    for kanal in ("slownik", "alias", "pokaz", "przemieszane"):
+        u = M.ZnawcaK(tryb="eig", tau=0.34, eps=0.05, rng=np.random.default_rng(4))
+        w0 = u.w[h] / u.w.sum()
+        naucz = M.Nauczyciel(kanal, 5)
+        e = M.E.przyklad(prawo, 5, 0, 0)
+        u.wiadomosc(*naucz.wiadomosc(0, 0, prawo, P))
+        u.akcja(e)
+        assert h in u.zyw
+        if kanal == "slownik":
+            assert u.w[h] / u.w.sum() > w0

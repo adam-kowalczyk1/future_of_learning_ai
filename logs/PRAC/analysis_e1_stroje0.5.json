@@ -1,0 +1,96 @@
+{
+ "tag": "stroje0.5",
+ "sesji": 8,
+ "ziarna": [
+  90,
+  91
+ ],
+ "usd": 0.78999835,
+ "warunki": {
+  "LLM_ELIM:brak": {
+   "A_G": {
+    "n": 6,
+    "pole": 0.6,
+    "bez_kryterium": 0.16666666666666666,
+    "ruchy_z_kryterium": 9.4,
+    "pytan": 0.0,
+    "perseweracje": 0.0,
+    "niewazne": 0.0,
+    "wywolan": 8.333333333333334,
+    "usd": 0.03753519166666667,
+    "s_modelu": 279.78635998566943,
+    "czas_s": 278.5
+   },
+   "B_po_G": {
+    "n": 6,
+    "pole": 0.09999999999999999,
+    "bez_kryterium": 0.8333333333333334,
+    "ruchy_z_kryterium": 13.0,
+    "pytan": 0.0,
+    "perseweracje": 0.5,
+    "niewazne": 0.0,
+    "wywolan": 14.666666666666666,
+    "usd": 0.06281729999999999,
+    "s_modelu": 466.1828058560689,
+    "czas_s": 456.3
+   },
+   "A_Gplus": {
+    "n": 2,
+    "pole": 0.0,
+    "bez_kryterium": 1.0,
+    "ruchy_z_kryterium": null,
+    "pytan": 0.5,
+    "perseweracje": 0.0,
+    "niewazne": 0.0,
+    "wywolan": 15.0,
+    "usd": 0.061056400000000004,
+    "s_modelu": 449.6863958835602,
+    "czas_s": 440.7
+   },
+   "A_gleb": {
+    "1": {
+     "n": 2,
+     "pole": 0.9,
+     "bez_kryterium": 0.0,
+     "ruchy_z_kryterium": 4.0,
+     "pytan": 0.0,
+     "perseweracje": 0.0,
+     "niewazne": 0.0,
+     "wywolan": 1.0,
+     "usd": 0.0011623,
+     "s_modelu": 10.03170108795166,
+     "czas_s": 10.100000000000001
+    },
+    "2": {
+     "n": 2,
+     "pole": 0.65,
+     "bez_kryterium": 0.0,
+     "ruchy_z_kryterium": 11.5,
+     "pytan": 0.0,
+     "perseweracje": 0.0,
+     "niewazne": 0.0,
+     "wywolan": 9.0,
+     "usd": 0.038946625,
+     "s_modelu": 291.29289877414703,
+     "czas_s": 287.2
+    },
+    "3": {
+     "n": 2,
+     "pole": 0.25,
+     "bez_kryterium": 0.5,
+     "ruchy_z_kryterium": 16.0,
+     "pytan": 0.0,
+     "perseweracje": 0.0,
+     "niewazne": 0.0,
+     "wywolan": 15.0,
+     "usd": 0.07249665,
+     "s_modelu": 538.0344800949097,
+     "czas_s": 538.2
+    }
+   },
+   "usd": 0.78999835,
+   "godzin_modelu": 1.6269286151064766
+  }
+ },
+ "roznice": {}
+}

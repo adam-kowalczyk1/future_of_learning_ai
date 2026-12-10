@@ -1,0 +1,95 @@
+{
+ "tag": "probny",
+ "sesji": 3,
+ "ziarna": [
+  90
+ ],
+ "usd": 0.33913252,
+ "warunki": {
+  "LLM_GOLY:brak": {
+   "A_G": {
+    "n": 3,
+    "pole": 0.24444444444444444,
+    "bez_kryterium": 0.6666666666666666,
+    "ruchy_z_kryterium": 9.0,
+    "pytan": 11.0,
+    "perseweracje": 0.0,
+    "niewazne": 0.3333333333333333,
+    "wywolan": 23.0,
+    "usd": 0.04649378666666667,
+    "s_modelu": 330.5984620253245,
+    "czas_s": 330.7
+   },
+   "B_po_G": {
+    "n": 3,
+    "pole": 0.3,
+    "bez_kryterium": 0.6666666666666666,
+    "ruchy_z_kryterium": 4.0,
+    "pytan": 16.333333333333332,
+    "perseweracje": 0.3333333333333333,
+    "niewazne": 0.0,
+    "wywolan": 21.333333333333332,
+    "usd": 0.06655038666666667,
+    "s_modelu": 392.1901698907216,
+    "czas_s": 392.3
+   },
+   "A_Gplus": {
+    "n": 0,
+    "pole": null,
+    "bez_kryterium": null,
+    "ruchy_z_kryterium": null,
+    "pytan": null,
+    "perseweracje": null,
+    "niewazne": null,
+    "wywolan": null,
+    "usd": null,
+    "s_modelu": null,
+    "czas_s": null
+   },
+   "A_gleb": {
+    "1": {
+     "n": 1,
+     "pole": 0.7333333333333333,
+     "bez_kryterium": 0.0,
+     "ruchy_z_kryterium": 9.0,
+     "pytan": 0.0,
+     "perseweracje": 0.0,
+     "niewazne": 0.0,
+     "wywolan": 9.0,
+     "usd": 0.013151079999999999,
+     "s_modelu": 99.74155068397522,
+     "czas_s": 99.8
+    },
+    "2": {
+     "n": 1,
+     "pole": 0.0,
+     "bez_kryterium": 1.0,
+     "ruchy_z_kryterium": null,
+     "pytan": 12.0,
+     "perseweracje": 0.0,
+     "niewazne": 0.0,
+     "wywolan": 30.0,
+     "usd": 0.08356049,
+     "s_modelu": 593.5100545883179,
+     "czas_s": 593.6
+    },
+    "3": {
+     "n": 1,
+     "pole": 0.0,
+     "bez_kryterium": 1.0,
+     "ruchy_z_kryterium": null,
+     "pytan": 21.0,
+     "perseweracje": 0.0,
+     "niewazne": 1.0,
+     "wywolan": 30.0,
+     "usd": 0.04276979,
+     "s_modelu": 298.5437808036804,
+     "czas_s": 298.7
+    }
+   },
+   "usd": 0.33913252,
+   "godzin_modelu": 0.6023238599300385
+  }
+ },
+ "roznice": {}
+}

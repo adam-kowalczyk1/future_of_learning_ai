@@ -110,13 +110,13 @@ class PlusB:
 G_PLUS_B = [PlusB("LUSTRO_KOL", a) for a in ("kolor", "ksztalt")] + [PlusB("SASIEDNIE", a, d) for a in ("kolor", "ksztalt") for d in (1, 2)]
 
 
-def _flagi(ne, nD):
+def _flagi(ne, nD, p_max=P_MAX):
     """Grywalność z dokładnych liczności: ne[e, …] — ile par (x ≠ y) dopełnia kolumnę zaczynającą się typem e; nD — ile trójek różnych typów
     spełnia formułę. Szansa losowego: wiersz ≈ (nD / 12 144)², kolumna ≈ (średni udział dopełnień)³; plansza — nie więcej niż mniejsza z nich."""
     s = ne.sum(0)
     pk = np.where(s > 0, (ne ** 2).sum(0) / np.maximum(s, 1) / len(PARY), 1.0) ** 3
     pw = (nD / len(QTR)) ** 2
-    return ((nD >= 2) & (pw <= P_MAX)).astype(np.uint8) | (((s > 0) & (pk <= P_MAX)).astype(np.uint8) << 1) | (((nD >= 2) & (s > 0) & (np.minimum(pw, pk) <= P_MAX)).astype(np.uint8) << 2)
+    return ((nD >= 2) & (pw <= p_max)).astype(np.uint8) | (((s > 0) & (pk <= p_max)).astype(np.uint8) << 1) | (((nD >= 2) & (s > 0) & (np.minimum(pw, pk) <= p_max)).astype(np.uint8) << 2)
 
 
 def _skroty(a):
@@ -128,10 +128,11 @@ class PrzestrzenB:
     Tablice: z, i, j, k (−1 = brak), f (kod formy), g (głębokość); n12 — ile praw ma głębokość ≤ 2; liczby — rozmiary po drodze."""
     POLA = ("z", "i", "j", "k", "f", "g")
 
-    def __init__(s, plik=None, log=print, procesy=6):
+    def __init__(s, plik=None, log=print, procesy=6, p_max=P_MAX):
+        s.p_max = p_max
         if plik is not None and plik.exists():
             d = np.load(plik, allow_pickle=True)
-            if d["lit"].tobytes() == np.packbits(LIT).tobytes():
+            if d["lit"].tobytes() == np.packbits(LIT).tobytes() and float(d["p_max"] if "p_max" in d else P_MAX) == p_max:
                 s.__dict__.update({k: d[k] for k in s.POLA}, n12=int(d["n12"]), liczby=d["liczby"].item())
                 return
         Lf, Le = LIT.astype(np.float32), LIT.astype(np.float32).reshape(K, N, N * N)
@@ -144,7 +145,7 @@ class PrzestrzenB:
         J = [-np.ones(K, int), iu[1], iu[1]]
         Kk = [-np.ones(K, int), -np.ones(len(iu[0]), int), -np.ones(len(iu[0]), int)]
         F = [np.zeros(K, int), np.ones(len(iu[0]), int), 2 * np.ones(len(iu[0]), int)]
-        Fl = [_flagi(N1e, N1D), _flagi(N2e, N2D)[iu], _flagi(N1e[:, :, None] + N1e[:, None, :] - N2e, N1D[:, None] + N1D[None, :] - N2D)[iu]]
+        Fl = [_flagi(N1e, N1D, p_max), _flagi(N2e, N2D, p_max)[iu], _flagi(N1e[:, :, None] + N1e[:, None, :] - N2e, N1D[:, None] + N1D[None, :] - N2D, p_max)[iu]]
         for i in range(K - 2):  # głębokość 3: liczności z wzoru włączeń i wyłączeń, bez budowania tablic
             N3e = np.matmul((LIT & LIT[i] & M2).astype(np.float32).reshape(K, N, N * N).transpose(1, 0, 2), Le.transpose(1, 2, 0))
             N3d = (LIT & LIT[i] & D3).astype(np.float32) @ Lf.T
@@ -155,7 +156,7 @@ class PrzestrzenB:
             m = np.triu(np.ones((K, K), bool), 1)
             m[:i + 1] = False
             for kd, (ne, nD) in enumerate(formy):
-                fl = _flagi(ne, nD)
+                fl = _flagi(ne, nD, p_max)
                 jj, kk = np.nonzero(m & (fl > 0))
                 I.append(np.full(len(jj), i)), J.append(jj), Kk.append(kk), F.append(np.full(len(jj), kd + 3)), Fl.append(fl[jj, kk])
         I, J, Kk, F, Fl = (np.concatenate(x) for x in (I, J, Kk, F, Fl))
@@ -178,7 +179,7 @@ class PrzestrzenB:
         s.n12 = int((s.g <= 2).sum())
         s.liczby["grywalnych_praw"] = {int(g): [int(((s.g == g) & (s.z == z)).sum()) for z in range(3)] for g in (1, 2, 3)}
         if plik is not None:
-            np.savez_compressed(plik, lit=np.packbits(LIT), n12=s.n12, liczby=np.array(s.liczby, dtype=object), **{p: getattr(s, p) for p in s.POLA})
+            np.savez_compressed(plik, lit=np.packbits(LIT), p_max=p_max, n12=s.n12, liczby=np.array(s.liczby, dtype=object), **{p: getattr(s, p) for p in s.POLA})
 
     def tab(s, h):
         return FORMY[s.f[h]](LIT[s.i[h]], LIT[s.j[h]], LIT[s.k[h]])
