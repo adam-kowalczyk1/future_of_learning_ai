@@ -1,0 +1,440 @@
+{
+ "tag": "pilot2",
+ "sesji": 270,
+ "ziarna": [
+  100,
+  101
+ ],
+ "idealny_jak_tekst": {
+  "pracownia": [
+   42,
+   42
+  ],
+  "lampa": [
+   48,
+   48
+  ]
+ },
+ "warunki": {
+  "lampa:idealny:BAYES_EIG": {
+   "praw_G": 20,
+   "pole_G": 0.6666666666666667,
+   "bez_kryterium_G": 0.0,
+   "g_plus_z_kryterium": [
+    0,
+    2
+   ],
+   "pytan": 4.2,
+   "wazen": 3.0,
+   "ruchow": 304,
+   "niewykonanych": 0,
+   "nieudanych_prob": 36,
+   "przez_wykonanie": 0,
+   "pick": 351,
+   "nieudane_pick": 0,
+   "nieudane_place": 0,
+   "czas_symulacji_h": 0.8183888888888888,
+   "czas_zegara_min": 1.1316666666666668
+  },
+  "lampa:idealny:BAYES_MAP": {
+   "praw_G": 20,
+   "pole_G": 0.42666666666666664,
+   "bez_kryterium_G": 0.35,
+   "g_plus_z_kryterium": [
+    0,
+    2
+   ],
+   "pytan": 0.0,
+   "wazen": 0.0,
+   "ruchow": 477,
+   "niewykonanych": 0,
+   "nieudanych_prob": 430,
+   "przez_wykonanie": 0,
+   "pick": 0,
+   "nieudane_pick": 0,
+   "nieudane_place": 0,
+   "czas_symulacji_h": 2.047972222222222,
+   "czas_zegara_min": 2.6816666666666666
+  },
+  "lampa:idealny:LOSOWY": {
+   "praw_G": 20,
+   "pole_G": 0.0,
+   "bez_kryterium_G": 1.0,
+   "g_plus_z_kryterium": [
+    0,
+    2
+   ],
+   "pytan": 0.0,
+   "wazen": 0.0,
+   "ruchow": 720,
+   "niewykonanych": 0,
+   "nieudanych_prob": 720,
+   "przez_wykonanie": 0,
+   "pick": 0,
+   "nieudane_pick": 0,
+   "nieudane_place": 0,
+   "czas_symulacji_h": 3.091333333333333,
+   "czas_zegara_min": 3.881666666666667
+  },
+  "lampa:idealny:WYCZERPUJACY": {
+   "praw_G": 20,
+   "pole_G": 0.16833333333333333,
+   "bez_kryterium_G": 0.7,
+   "g_plus_z_kryterium": [
+    0,
+    2
+   ],
+   "pytan": 0.0,
+   "wazen": 0.0,
+   "ruchow": 625,
+   "niewykonanych": 0,
+   "nieudanych_prob": 603,
+   "przez_wykonanie": 0,
+   "pick": 0,
+   "nieudane_pick": 0,
+   "nieudane_place": 0,
+   "czas_symulacji_h": 2.6834166666666666,
+   "czas_zegara_min": 3.46
+  },
+  "lampa:realny:BAYES_EIG": {
+   "praw_G": 20,
+   "pole_G": 0.6666666666666667,
+   "bez_kryterium_G": 0.0,
+   "g_plus_z_kryterium": [
+    0,
+    2
+   ],
+   "pytan": 4.2,
+   "wazen": 3.0,
+   "ruchow": 307,
+   "niewykonanych": 0,
+   "nieudanych_prob": 38,
+   "przez_wykonanie": 0,
+   "pick": 351,
+   "nieudane_pick": 3,
+   "nieudane_place": 0,
+   "czas_symulacji_h": 1.4764722222222222,
+   "czas_zegara_min": 4.095000000000001
+  },
+  "lampa:realny:BAYES_MAP": {
+   "praw_G": 20,
+   "pole_G": 0.42666666666666664,
+   "bez_kryterium_G": 0.35,
+   "g_plus_z_kryterium": [
+    0,
+    2
+   ],
+   "pytan": 0.0,
+   "wazen": 0.0,
+   "ruchow": 477,
+   "niewykonanych": 0,
+   "nieudanych_prob": 430,
+   "przez_wykonanie": 0,
+   "pick": 0,
+   "nieudane_pick": 0,
+   "nieudane_place": 0,
+   "czas_symulacji_h": 3.5267222222222223,
+   "czas_zegara_min": 9.328333333333335
+  },
+  "lampa:realny:LOSOWY": {
+   "praw_G": 20,
+   "pole_G": 0.0,
+   "bez_kryterium_G": 1.0,
+   "g_plus_z_kryterium": [
+    0,
+    2
+   ],
+   "pytan": 0.0,
+   "wazen": 0.0,
+   "ruchow": 720,
+   "niewykonanych": 0,
+   "nieudanych_prob": 720,
+   "przez_wykonanie": 0,
+   "pick": 0,
+   "nieudane_pick": 0,
+   "nieudane_place": 0,
+   "czas_symulacji_h": 5.323333333333333,
+   "czas_zegara_min": 13.92
+  },
+  "lampa:realny:WYCZERPUJACY": {
+   "praw_G": 20,
+   "pole_G": 0.16833333333333333,
+   "bez_kryterium_G": 0.7,
+   "g_plus_z_kryterium": [
+    0,
+    2
+   ],
+   "pytan": 0.0,
+   "wazen": 0.0,
+   "ruchow": 625,
+   "niewykonanych": 0,
+   "nieudanych_prob": 603,
+   "przez_wykonanie": 0,
+   "pick": 0,
+   "nieudane_pick": 0,
+   "nieudane_place": 0,
+   "czas_symulacji_h": 4.6209444444444445,
+   "czas_zegara_min": 12.313333333333333
+  },
+  "lampa:tekst:BAYES_EIG": {
+   "praw_G": 20,
+   "pole_G": 0.6666666666666667,
+   "bez_kryterium_G": 0.0,
+   "g_plus_z_kryterium": [
+    0,
+    2
+   ],
+   "pytan": 4.2,
+   "wazen": 3.0,
+   "ruchow": 304,
+   "niewykonanych": 0,
+   "nieudanych_prob": 36,
+   "przez_wykonanie": 0,
+   "pick": 0,
+   "nieudane_pick": 0,
+   "nieudane_place": 0,
+   "czas_symulacji_h": 0.0,
+   "czas_zegara_min": 0.07666666666666666
+  },
+  "lampa:tekst:BAYES_MAP": {
+   "praw_G": 20,
+   "pole_G": 0.42666666666666664,
+   "bez_kryterium_G": 0.35,
+   "g_plus_z_kryterium": [
+    0,
+    2
+   ],
+   "pytan": 0.0,
+   "wazen": 0.0,
+   "ruchow": 477,
+   "niewykonanych": 0,
+   "nieudanych_prob": 430,
+   "przez_wykonanie": 0,
+   "pick": 0,
+   "nieudane_pick": 0,
+   "nieudane_place": 0,
+   "czas_symulacji_h": 0.0,
+   "czas_zegara_min": 0.043333333333333335
+  },
+  "lampa:tekst:LOSOWY": {
+   "praw_G": 20,
+   "pole_G": 0.0,
+   "bez_kryterium_G": 1.0,
+   "g_plus_z_kryterium": [
+    0,
+    2
+   ],
+   "pytan": 0.0,
+   "wazen": 0.0,
+   "ruchow": 720,
+   "niewykonanych": 0,
+   "nieudanych_prob": 720,
+   "przez_wykonanie": 0,
+   "pick": 0,
+   "nieudane_pick": 0,
+   "nieudane_place": 0,
+   "czas_symulacji_h": 0.0,
+   "czas_zegara_min": 0.0
+  },
+  "lampa:tekst:WYCZERPUJACY": {
+   "praw_G": 20,
+   "pole_G": 0.16833333333333333,
+   "bez_kryterium_G": 0.7,
+   "g_plus_z_kryterium": [
+    0,
+    2
+   ],
+   "pytan": 0.0,
+   "wazen": 0.0,
+   "ruchow": 625,
+   "niewykonanych": 0,
+   "nieudanych_prob": 603,
+   "przez_wykonanie": 0,
+   "pick": 0,
+   "nieudane_pick": 0,
+   "nieudane_place": 0,
+   "czas_symulacji_h": 0.0,
+   "czas_zegara_min": 0.05
+  },
+  "pracownia:idealny:BAYES_EIG": {
+   "praw_G": 24,
+   "pole_G": 0.7194444444444444,
+   "bez_kryterium_G": 0.0,
+   "g_plus_z_kryterium": [
+    0,
+    2
+   ],
+   "pytan": 4.75,
+   "wazen": 0.0,
+   "ruchow": 313,
+   "niewykonanych": 0,
+   "nieudanych_prob": 79,
+   "przez_wykonanie": 0,
+   "pick": 1422,
+   "nieudane_pick": 0,
+   "nieudane_place": 0,
+   "czas_symulacji_h": 1.448611111111111,
+   "czas_zegara_min": 4.153333333333333
+  },
+  "pracownia:idealny:BAYES_MAP": {
+   "praw_G": 24,
+   "pole_G": 0.4305555555555556,
+   "bez_kryterium_G": 0.375,
+   "g_plus_z_kryterium": [
+    0,
+    2
+   ],
+   "pytan": 0.0,
+   "wazen": 0.0,
+   "ruchow": 520,
+   "niewykonanych": 0,
+   "nieudanych_prob": 462,
+   "przez_wykonanie": 0,
+   "pick": 3120,
+   "nieudane_pick": 0,
+   "nieudane_place": 0,
+   "czas_symulacji_h": 3.1190555555555552,
+   "czas_zegara_min": 7.985
+  },
+  "pracownia:idealny:WYCZERPUJACY": {
+   "praw_G": 24,
+   "pole_G": 0.5611111111111111,
+   "bez_kryterium_G": 0.16666666666666666,
+   "g_plus_z_kryterium": [
+    0,
+    2
+   ],
+   "pytan": 0.0,
+   "wazen": 0.0,
+   "ruchow": 435,
+   "niewykonanych": 0,
+   "nieudanych_prob": 356,
+   "przez_wykonanie": 0,
+   "pick": 2610,
+   "nieudane_pick": 0,
+   "nieudane_place": 0,
+   "czas_symulacji_h": 2.6092222222222223,
+   "czas_zegara_min": 6.475
+  },
+  "pracownia:realny:BAYES_EIG": {
+   "praw_G": 24,
+   "pole_G": 0.44722222222222224,
+   "bez_kryterium_G": 0.125,
+   "g_plus_z_kryterium": [
+    0,
+    2
+   ],
+   "pytan": 7.541666666666667,
+   "wazen": 0.0,
+   "ruchow": 539,
+   "niewykonanych": 202,
+   "nieudanych_prob": 161,
+   "przez_wykonanie": 70,
+   "pick": 2439,
+   "nieudane_pick": 223,
+   "nieudane_place": 10,
+   "czas_symulacji_h": 4.408833333333334,
+   "czas_zegara_min": 20.16
+  },
+  "pracownia:realny:BAYES_MAP": {
+   "praw_G": 24,
+   "pole_G": 0.3541666666666667,
+   "bez_kryterium_G": 0.375,
+   "g_plus_z_kryterium": [
+    0,
+    2
+   ],
+   "pytan": 0.0,
+   "wazen": 0.0,
+   "ruchow": 598,
+   "niewykonanych": 227,
+   "nieudanych_prob": 510,
+   "przez_wykonanie": 46,
+   "pick": 3588,
+   "nieudane_pick": 240,
+   "nieudane_place": 17,
+   "czas_symulacji_h": 6.4454722222222225,
+   "czas_zegara_min": 27.285
+  },
+  "pracownia:realny:WYCZERPUJACY": {
+   "praw_G": 24,
+   "pole_G": 0.34027777777777773,
+   "bez_kryterium_G": 0.25,
+   "g_plus_z_kryterium": [
+    0,
+    2
+   ],
+   "pytan": 0.0,
+   "wazen": 0.0,
+   "ruchow": 613,
+   "niewykonanych": 203,
+   "nieudanych_prob": 503,
+   "przez_wykonanie": 57,
+   "pick": 3678,
+   "nieudane_pick": 214,
+   "nieudane_place": 9,
+   "czas_symulacji_h": 6.632027777777777,
+   "czas_zegara_min": 27.98
+  },
+  "pracownia:tekst:BAYES_EIG": {
+   "praw_G": 24,
+   "pole_G": 0.7194444444444444,
+   "bez_kryterium_G": 0.0,
+   "g_plus_z_kryterium": [
+    0,
+    2
+   ],
+   "pytan": 4.75,
+   "wazen": 0.0,
+   "ruchow": 313,
+   "niewykonanych": 0,
+   "nieudanych_prob": 79,
+   "przez_wykonanie": 0,
+   "pick": 0,
+   "nieudane_pick": 0,
+   "nieudane_place": 0,
+   "czas_symulacji_h": 0.0,
+   "czas_zegara_min": 1.65
+  },
+  "pracownia:tekst:BAYES_MAP": {
+   "praw_G": 24,
+   "pole_G": 0.4305555555555556,
+   "bez_kryterium_G": 0.375,
+   "g_plus_z_kryterium": [
+    0,
+    2
+   ],
+   "pytan": 0.0,
+   "wazen": 0.0,
+   "ruchow": 520,
+   "niewykonanych": 0,
+   "nieudanych_prob": 462,
+   "przez_wykonanie": 0,
+   "pick": 0,
+   "nieudane_pick": 0,
+   "nieudane_place": 0,
+   "czas_symulacji_h": 0.0,
+   "czas_zegara_min": 2.525
+  },
+  "pracownia:tekst:WYCZERPUJACY": {
+   "praw_G": 24,
+   "pole_G": 0.5611111111111111,
+   "bez_kryterium_G": 0.16666666666666666,
+   "g_plus_z_kryterium": [
+    0,
+    2
+   ],
+   "pytan": 0.0,
+   "wazen": 0.0,
+   "ruchow": 435,
+   "niewykonanych": 0,
+   "nieudanych_prob": 356,
+   "przez_wykonanie": 0,
+   "pick": 0,
+   "nieudane_pick": 0,
+   "nieudane_place": 0,
+   "czas_symulacji_h": 0.0,
+   "czas_zegara_min": 1.965
+  }
+ }
+}
