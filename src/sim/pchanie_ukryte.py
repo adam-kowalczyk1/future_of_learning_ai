@@ -17,6 +17,8 @@ SRODEK = np.array([0.0, -0.195])  # środek stołu: punkt, wokół którego obra
 ZNACZNIKI = np.array([[-0.10, -0.23], [0.10, -0.23], [0.0, -0.15]])  # znane położenia znaczników na stole [m]
 R_STYKU = 0.004  # końcówka dotyka znacznika, gdy jest bliżej niż 4 mm
 D_LEKKIE, D_DLUGIE = 0.02, 0.04
+NAD_KLOCKIEM = 0.010  # sprawdzenie po sukcesie: końcówka 10 mm nad klockiem (niżej ugięcie serw potrąca klocek)
+WCIECIE = 0.003  # sprawdzenie po sukcesie: punkty dotyku 3 mm od krawędzi klocka
 SIGMA_T = 0.004  # szum pomiaru czasu dojścia [s]
 LISTA = ("tarcie", "kamera", "naped", "opoznienie")
 
@@ -52,6 +54,12 @@ def obraz(xy, przes, obrot):
 def obraz_odwr(xy, przes, obrot):
     c, s = np.cos(obrot), np.sin(obrot)
     return np.array([[c, s], [-s, c]]) @ (np.asarray(xy) - SRODEK - przes) + SRODEK
+
+
+def punkty_dotyku(klocek):
+    """Cztery punkty sprawdzenia po sukcesie w układzie klocka: WCIECIE od krawędzi, po dwa na każdej osi."""
+    hx, hy = klocek.half[0] - WCIECIE, klocek.half[1] - WCIECIE
+    return np.array([[hx, 0.0], [-hx, 0.0], [0.0, hy], [0.0, -hy]])
 
 
 class Ukryty(P.Pchanie):
@@ -124,11 +132,11 @@ class Ukryty(P.Pchanie):
         s.proby += 1
         return super().pchnij(phi, sk, d, przed=przed)
 
-    def _dotknij(s, xy):
+    def _dotknij(s, xy, z=P.Z_PUSH):
         """Końcówka nad punkt xy, w dół na wysokość pchania, postój, powrót. Zwraca None, gdy kinematyka się nie udała; inaczej
         prawdziwe położenie końcówki w dole, położenie widziane przez kamerę i czas dojścia (od polecenia zejścia do zatrzymania)."""
         qs, q = [], P.HOME
-        for p in (np.r_[xy, P.Z_UP], np.r_[xy, P.Z_PUSH]):
+        for p in (np.r_[xy, max(P.Z_UP, z + 0.01)], np.r_[xy, z]):
             q, ok = s.ik(p, q)
             if not ok:
                 return None
@@ -172,25 +180,34 @@ class Ukryty(P.Pchanie):
             return dict(ruch="pusty", wykonane=False)
         return dict(ruch="pusty", wykonane=True, i=i, punkt=z.tolist(), czas=r["czas"], roznica=(r["widziane"] - z).tolist(), poza=not s.lezy())
 
+    def ruch_do_punktu(s, xy, z):
+        """Ruch końcówki do dowolnego punktu (do kalibracji uchybu serw w świecie nominalnym): końcówka widziana przez kamerę minus zadana [m]."""
+        s.proby += 1
+        r = s._dotknij(np.asarray(xy, float), z)
+        return dict(ruch="punkt", wykonane=r is not None, roznica=None if r is None else (r["widziane"] - np.asarray(xy)).tolist())
+
     def pytanie_pchniecie(s, phi, dlugie=False, przed=None):
         """Ruch-pytanie: lekkie (2 cm) albo dwa razy dłuższe (4 cm) pchnięcie przez środek klocka. Wynik jak z pchnij()."""
         r = s.pchnij(phi, 0.0, D_DLUGIE if dlugie else D_LEKKIE, przed=przed)
         return dict(ruch="dlugie" if dlugie else "lekkie", phi=float(phi), **r)
 
-    def dotknij_klocka(s, klocek_obs=None):
-        """Sprawdzenie po sukcesie („czy na pewno?”): końcówka zjeżdża nad miejsce, w którym kamera widzi środek klocka, tylko do wysokości
-        tuż nad klockiem. Kontakt = prawdziwy klocek jest pod końcówką (czujnik styku, niezależny od kamery)."""
+    def dotknij_klocka(s, klocek_obs=None, poprawka=None):
+        """Sprawdzenie po sukcesie („czy na pewno?”), jedna próba: końcówka zjeżdża kolejno nad cztery punkty WCIECIE od krawędzi klocka
+        (po dwa na każdej osi klocka) w miejscu, w którym kamera widzi klocek. Styk w punkcie = prawdziwy klocek jest pod końcówką
+        (czujnik styku, niezależny od kamery). Cztery styki = klocek leży tam, gdzie go widać, z dokładnością ok. WCIECIE.
+        poprawka(xy) → przesunięcie polecenia [m] (robot może odjąć znany uchyb serw)."""
         s.proby += 1
-        o = s.obs() if klocek_obs is None else klocek_obs
-        q, ok = s.ik(np.r_[o[:2], 2 * s.k.half[2] + 0.004], P.HOME)
-        if not ok:
-            return dict(ruch="dotknij_klocka", wykonane=False)
-        t0 = s.d.time
-        cur = s._jedz(P.HOME, q, 0.8)
-        s._jedz(cur, cur, 0.2)
-        tip, st = s._tip(s.d).copy(), s.stan()
-        c, si = np.cos(st[2]), np.sin(st[2])
-        lok = np.array([[c, si], [-si, c]]) @ (tip[:2] - st[:2])  # końcówka w układzie klocka
-        s._jedz(cur, P.HOME, 0.8)
-        s.czas_sym += s.d.time - t0
-        return dict(ruch="dotknij_klocka", wykonane=True, kontakt=bool(abs(lok[0]) <= s.k.half[0] and abs(lok[1]) <= s.k.half[1]), poza=not s.lezy())
+        o = np.asarray(s.obs() if klocek_obs is None else klocek_obs, float)
+        c, si = np.cos(o[2]), np.sin(o[2])
+        pkt = [o[:2] + np.array([[c, -si], [si, c]]) @ p for p in punkty_dotyku(s.k)]
+        styki = []
+        for p in pkt:  # każdy punkt: nad punkt, pionowo w dół tuż nad klocek, w górę (dojazd z boku potrącałby klocek)
+            r = s._dotknij(p if poprawka is None else p + poprawka(p), 2 * s.k.half[2] + NAD_KLOCKIEM)
+            if r is None:
+                styki.append(None)
+                continue
+            st = s.stan()
+            ct, st_ = np.cos(st[2]), np.sin(st[2])
+            lok = np.array([[ct, st_], [-st_, ct]]) @ (r["prawda"][:2] - st[:2])  # końcówka w układzie prawdziwego klocka
+            styki.append(bool(abs(lok[0]) <= s.k.half[0] and abs(lok[1]) <= s.k.half[1]))
+        return dict(ruch="dotknij_klocka", wykonane=any(x is not None for x in styki), styki=styki, kontakt=all(x for x in styki if x is not None), poza=not s.lezy())

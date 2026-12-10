@@ -64,8 +64,23 @@ def test_tarcie_zmienia_skutek_pchniecia():
 
 
 def test_dotkniecie_klocka_lapie_falszywy_obraz():
-    assert swiat().dotknij_klocka()["kontakt"]
-    w = swiat(dict(przyczyna="kamera", przes_mm=10, kierunek_rad=0.0))
+    """Cztery punkty 3 mm od krawędzi: bez przyczyny cztery styki (po odjęciu znanego uchybu serw), przy obrazie przesuniętym o 5 albo 10 mm — brak styku."""
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location("R4b_lib", Path(__file__).resolve().parents[1] / "scripts/R4b_lib.py")
+    L = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(L)
+    kal, n = L.kalibruj(swiat())  # uchyb serw (do ok. 3 mm) zmierzony w świecie nominalnym
+    popr = lambda p: -kal.uchyb(p)[0]
+    assert n == 2 * 3 + 20
+    w = swiat()
     w.reset(np.array([0.0, -0.20, 0.0]))
-    assert w.dotknij_klocka()["kontakt"]  # 10 mm przy klocku 40 mm: końcówka wciąż nad klockiem — sprawdzenie łapie tylko duże błędy
-    assert not w.dotknij_klocka(klocek_obs=np.array([0.03, -0.20, 0.0]))["kontakt"]
+    r = w.dotknij_klocka(poprawka=popr)
+    assert r["kontakt"] and r["styki"] == [True] * 4 and w.proby == 1
+    for mm, kier in ((10, 0.0), (5, 0.0), (10, np.pi / 4), (5, -2.0)):  # 5 mm dokładnie po przekątnej (3,5 mm na oś) jest na granicy wykrycia
+        w = swiat(dict(przyczyna="kamera", przes_mm=mm, kierunek_rad=kier))
+        w.reset(np.array([0.0, -0.20, 0.0]))
+        assert not w.dotknij_klocka(poprawka=popr)["kontakt"], (mm, kier)
+    w = swiat(dict(przyczyna="opoznienie", kroki=3))
+    w.reset(np.array([0.05, -0.18, 0.4]))
+    assert w.dotknij_klocka(poprawka=popr)["kontakt"]

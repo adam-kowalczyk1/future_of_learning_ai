@@ -26,7 +26,7 @@ def swiat(*zm, szum=False, seed=0):
 @pytest.fixture(scope="module")
 def bib():
     kal, n = L.kalibruj(swiat())
-    assert n == 2 * L.NZ and np.linalg.norm(kal.e0, axis=1).max() < 0.004
+    assert n == 2 * L.NZ + 20 and np.linalg.norm(kal.e0, axis=1).max() < 0.004
     return L.Biblioteka(swiat(), PRZEW, P.KWADRAT.sym, kal)
 
 

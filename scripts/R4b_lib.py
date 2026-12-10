@@ -35,6 +35,11 @@ class Teta:
 NOMINALNA = Teta()
 
 
+def _wiel(xy):
+    x, y = xy[:, 0], xy[:, 1] - U.SRODEK[1]
+    return np.c_[np.ones(len(xy)), x, y, x * x, x * y, y * y]
+
+
 @dataclass
 class Kalibracja:
     """Z ruchów-pytań w świecie nominalnym (ziarna 90–91): uchyb serw i czas dojścia przy znacznikach, szumy pomiarów."""
@@ -43,10 +48,16 @@ class Kalibracja:
     s_zn: float = 0.002  # szum różnicy przy znaczniku [m]
     s_t: float = U.SIGMA_T  # szum czasu dojścia [s]
     s_p: tuple = (0.006, 0.006, 0.12)  # błąd modelu skutku pchnięcia: wzdłuż, w poprzek [m], obrót [rad]
+    mapa: np.ndarray = None  # (6, 2) uchyb serw na wysokości sprawdzenia po sukcesie: wielomian 2. stopnia w (x, y)
 
     def __post_init__(s):
         s.e0 = np.zeros((NZ, 2)) if s.e0 is None else np.asarray(s.e0, float)
         s.t0 = np.zeros(NZ) if s.t0 is None else np.asarray(s.t0, float)
+        s.mapa = np.zeros((6, 2)) if s.mapa is None else np.asarray(s.mapa, float)
+
+    def uchyb(s, xy):
+        """Uchyb serw (końcówka minus polecenie) w punkcie stołu na wysokości sprawdzenia po sukcesie."""
+        return _wiel(np.atleast_2d(xy)) @ s.mapa
 
 
 class Biblioteka:
@@ -209,8 +220,8 @@ def pomiar(r):
 
 
 def kalibruj(w, powt=1):
-    """Kalibracja w świecie NOMINALNYM: uchyb serw i czas dojścia przy każdym znaczniku (powt dotknięć i ruchów bez klocka na znacznik).
-    Zwraca Kalibracja i liczbę zużytych prób (koszt z góry)."""
+    """Kalibracja w świecie NOMINALNYM: uchyb serw i czas dojścia przy każdym znaczniku (powt dotknięć i ruchów bez klocka na znacznik)
+    oraz mapa uchybu serw na wysokości sprawdzenia po sukcesie (siatka 5 × 4 punktów × powt). Zwraca Kalibracja i liczbę zużytych prób (koszt z góry)."""
     e, t, n = [[] for _ in range(NZ)], [[] for _ in range(NZ)], w.proby
     for i in range(NZ):
         for _ in range(powt):
@@ -219,5 +230,14 @@ def kalibruj(w, powt=1):
             assert a["i"] == i and b["i"] == i and a["wykonane"] and b["wykonane"]
             e[i] += [a["roznica"], b["roznica"]]
             t[i].append(b["czas"])
+    pkt, roz, z = [], [], 2 * w.k.half[2] + U.NAD_KLOCKIEM
+    for x in np.linspace(-0.10, 0.10, 5):
+        for y in np.linspace(-0.24, -0.15, 4):
+            for _ in range(powt):
+                w.reset(np.array([-0.10 if x > 0 else 0.10, -0.15 if y < -0.195 else -0.24, 0.0]))  # klocek w przeciwnym rogu
+                r = w.ruch_do_punktu((x, y), z)
+                if r["wykonane"]:
+                    pkt.append([x, y]); roz.append(r["roznica"])
+    mapa = np.linalg.lstsq(_wiel(np.array(pkt)), np.array(roz), rcond=None)[0]
     E, T = np.array(e), np.array(t)
-    return Kalibracja(e0=E.mean(1), t0=T.mean(1), s_zn=max(0.002, float(E.std(1).mean())), s_t=max(U.SIGMA_T, float(T.std(1).mean()))), w.proby - n
+    return Kalibracja(e0=E.mean(1), t0=T.mean(1), s_zn=max(0.002, float(E.std(1).mean())), s_t=max(U.SIGMA_T, float(T.std(1).mean())), mapa=mapa), w.proby - n
