@@ -4138,3 +4138,33 @@ Pełny tekst: `reports/Tani trening robotów mapa i tezy.md`; notatki: `research
 
 ## 3. Otwarte pytania
 (uzupełniane po iteracjach)
+
+### 1zr. Iteracja 105b — Pracownia, wersja 0b (neutralny zapas, jeden przykład, pytania o dowolną trójkę, głębokość 3): gra po poprawkach rozróżnia uczniów znających gramatykę; pytania dają +0,12 pola; test losowego nie przechodzi dla 1 prawa ze 177 (2026-12-10 10:17 UTC)
+
+Prerejestracja reguł odczytu: abd08fc, dopisek 58cf539 (błąd w kodzie ucznia poprawiony przed pierwszym zapisanym wynikiem; strojenie powtórzone, liczby identyczne). Kod `src/sim/pracownia_b.py`, `scripts/PRAC_E0b.py`, `scripts/PRAC_E0b_analyze.py`; wyniki `logs/PRAC/mainb_tau0.34_s0..11.json`, `logs/PRAC/generator_b.json`, `logs/PRAC/analysis_e0b.json`. 12 ziaren, 1872 sesje (468 par praw A→B × 4 uczniów), 0 błędów; ok. 3,9 h pracy procesów (43 min zegarowo, 6 procesów); 0 USD. Bez werdyktu o tezie.
+
+**Co zmienione wobec etapu 0 (1zq):** zapas = zawsze pełny zestaw 24 typów; jeden wiersz przykładu, uczeń wypełnia wiersze 2 i 3 (96 909 120 wypełnień); pytanie = dowolna trójka różnych klocków (12 144); głębokość 3 w grze; grywalność z doboru praw (szansa losowego trafienia na próbę ≤ 0,015); budżet 30 ruchów liczy próby i pytania razem.
+
+**Przestrzeń praw [VERIFIED]:** grywalnych praw 59 (głębokość 1: wiersz 17, kolumna 21, plansza 21), 20 296 (głębokość 2: 6301 / 6103 / 7892), 3 031 775 (głębokość 3: 904 754 / 937 217 / 1 189 804); razem 3 052 130 (21,5 bitu). Po jednym przykładzie zostaje średnio ok. 1,13 mln niesprzecznych praw.
+
+**Uczniowie, prawa z G, 144 sesje na głębokość [VERIFIED]** (pole; ruchy do kryterium wśród sesji z kryterium; odsetek bez kryterium):
+- BAYES_EIG (tau = 0,34): głębokość 1 — 0,872; 4,83; 0%. Głębokość 2 — 0,588; 12,33; 5,6%. Głębokość 3 — 0,472; 16,01; 5,6%. Pytań średnio 1,57 / 8,42 / 10,89. Razem na G: pole 0,644, bez kryterium 3,7%.
+- BAYES_MAP: 0,889; 4,33; 0% / 0,350; 11,62; 45,8% / 0,346; 11,09; 47,9%. Razem 0,528, bez kryterium 31,2%.
+- WYCZERPUJACY: 0,850; 5,49; 0% / 0,393; 11,70; 38,9% / 0,332; 13,50; 43,1%. Razem 0,525, bez kryterium 27,3%. Na głębokości 2–3 kryterium w ≤ 5 ruchach w 13,5% sesji (BAYES_MAP 11,8%, BAYES_EIG 7,6%).
+- Najtrudniejszy dla uczniów bez pytań jest zakres „plansza”: bez kryterium 75–79% (głębokość 2) i 56–71% (głębokość 3); BAYES_EIG 2–4%.
+
+**Różnice pola w parach po ziarnie (test znakowy, 12 ziaren) [VERIFIED]:** BAYES_EIG − BAYES_MAP na G: +0,116 (p dwustronne 0,0005; 12 z 12 dodatnich); na głębokości 1: −0,016 (p = 0,008; 2 z 12); głębokości 2: +0,238 (p = 0,0005; 12 z 12); głębokości 3: +0,126 (p = 0,0015; 11 z 12). BAYES_EIG − WYCZERPUJACY: +0,119 (p = 0,0005). BAYES_MAP − WYCZERPUJACY: +0,003 (p = 0,77).
+
+**Zmiana prawa (prawo B po prawie z G) [VERIFIED]:** BAYES_EIG pole 0,594, bez kryterium 5,3%, perseweracji 0,044 na prawo; BAYES_EIG_BEZ_PRIORA_ZMIANY 0,468, 10,2%, 0,734; różnica +0,125 (p = 0,0005; 12 z 12). BAYES_MAP 0,361 (43,1% bez kryterium), WYCZERPUJACY 0,342 (43,8%).
+
+**G⁺ [VERIFIED]:** 36 sesji na ucznia, wszyscy czterej bez kryterium w 100%. Po prawie spoza gramatyki prawo B: BAYES_EIG bez kryterium 13,9%, BAYES_MAP 75%, WYCZERPUJACY 77,8% (36 sesji, opisowo).
+
+**Testy generatora [VERIFIED]:** (1) LOSOWY — 177 praw, 8 przykładów na prawo, szansa kryterium w 30 próbach liczona dokładnie: średnio 4,9·10⁻⁶, maksimum 1,21·10⁻⁴; 1 prawo (głębokość 3, kolumna) ponad progiem 10⁻⁴ → test w brzmieniu „dla każdego prawa” NIE przechodzi. Symulacja przez kod sesji (2 × 20 000 sesji) w chwili wpisu jeszcze liczy. (2a) Antyasekuracyjny na rundzie — najlepszy z 40 kandydatów spełnia średnio 15% masy praw zgodnych z przykładem; ponad połowę w 0% rund → przechodzi. (2b) na uczniach — +0,116 ≥ 0,02 przy p < 0,01 → przechodzi.
+
+**Odczyt według reguł z prerejestracji:** reguła 3 („nadal za łatwa”) nie zachodzi (13,5% < 50%); reguła 4 (odczyt pozytywny) spełniona: 2(b) przechodzi, BAYES_EIG na głębokości 2–3 ma pole 0,530 i 5,6% sesji bez kryterium; reguła 5: G⁺ poza zasięgiem; reguła 7: głębokość 3 nie jest za trudna na 30 ruchów. Przewidywania: P1 nie, P2–P8 tak.
+
+**Czego to nie mówi [INFERRED]:** wszyscy uczniowie znają gramatykę — gra rozróżnia sposób używania ruchów, nie zdolność nauczenia się gramatyki. BAYES_EIG jest przybliżony (próbka 4000 praw, 16 kandydatów), więc nie wyznacza sufitu gry. Strojenie tau (ziarna 90, 91) służyło tylko do wyboru ustawienia.
+
+**Warstwy dla „mózgu” (etap 3; tylko rozmiary) [VERIFIED]:** przy odłożonej KOLEJNOSC / LICZBA / MIEJSCE trening ma 1321 / 1297 / 2205 praw, T1 1254 / 675 / 1993, T2 869 / 938 / 1401, T3a 389 / 366 / 634, T3b 470 558 / 276 629 / 814 369, T4 958 853 / 2 164 868 / 1 648 628. Trening jest mały, bo dwie z trzech osobnych rodzin (testowa i walidacyjna) są odłożone.
+
+**Nie zrobione:** ukryta masa w prawach, „trudne negatywy”, kanał nauczyciela, Lampa przyczyn; próg grywalności do zaostrzenia przed etapem 1 (jedno prawo ponad progiem losowego).

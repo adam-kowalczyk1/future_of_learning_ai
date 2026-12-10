@@ -147,6 +147,14 @@ Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny tes
 - Przestrzeń: 22 997 grywalnych praw do głębokości 2; głębokość 3 (76 mln zapisów) policzona, nie rozegrana.
 - **Czeka na decyzję:** poprawić grę (wersja 0b) przed etapem 1 z modelem językowym. Raport: `to_human/RAPORT_PRACOWNIA_E0.md`.
 
+## Pracownia, wersja 0b — gra po poprawkach (Iteracja 105b, 2026-12-10 10:17 UTC)
+- **Gra teraz coś mierzy.** Uczeń z pytaniami: pole 0,87 / 0,59 / 0,47 na głębokości 1 / 2 / 3; asekurant bez pytań 0,89 / 0,35 / 0,35; przegląd po kolei 0,85 / 0,39 / 0,33.
+- **Pytania pomagają:** +0,12 pola, w każdym z 12 ziaren. Wiedza o zmianie prawa: +0,13 na drugim prawie.
+- Przegląd po kolei kończy w 5 ruchach tylko w 14% sesji na prawach głębokości 2–3. Prawa spoza gramatyki: nikt nie doszedł do kryterium.
+- Test losowego ucznia nie przechodzi dla 1 prawa ze 177 (1,2 na 10 000) — próg grywalności do zaostrzenia.
+- Przestrzeń: 3 052 130 grywalnych praw do głębokości 3.
+- **Czeka na decyzję:** etap 1 (model językowy i nauczyciel). Raport: `to_human/RAPORT_PRACOWNIA_E0b.md`.
+
 ## Commity od ostatniego raportu (`git log --oneline 49d4022..HEAD`, przed tym commitem)
 ```
 2828d2d research(protocol): Iteracja 96c — dokładka E5
