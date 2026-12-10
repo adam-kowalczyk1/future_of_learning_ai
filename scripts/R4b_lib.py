@@ -109,6 +109,22 @@ class Biblioteka:
         pr = s.pchniecie(th, p["obs"], p["phi"], p["sk"], p["d"], p.get("uzyte"), p.get("skala", 1.0))
         return E9.skutek(np.asarray(p["obs"], float), np.asarray(p["po"], float), p["phi"], s.sym) - E9.skutek(np.asarray(p["obs"], float), pr, p["phi"], s.sym)
 
+    def dotyk(s, th, obs, uzyte=None, skala=1.0):
+        """Sprawdzenie po sukcesie: dla czterech punktów dotyku zapas [m], z jakim końcówka trafia w prawdziwy klocek (ujemny = obok).
+        Robot celuje w punkty względem stanu `uzyte` (domyślnie surowy obraz) i odejmuje znany uchyb serw."""
+        obs = np.asarray(obs, float)
+        u = obs if uzyte is None else np.asarray(uzyte, float)
+        c, si, g, h = np.cos(u[2]), np.sin(u[2]), th.droga * skala, s.w.k.half
+        st = np.r_[U.obraz_odwr(obs[:2], np.asarray(th.przes), th.obrot), obs[2] - th.obrot]
+        ct, st_, z = np.cos(st[2]), np.sin(st[2]), 2 * h[2] + U.NAD_KLOCKIEM
+        out = []
+        for p in U.punkty_dotyku(s.w.k):
+            cel = u[:2] + np.array([[c, -si], [si, c]]) @ p
+            tip = cel if g == 1.0 else s.koncowka(np.r_[cel, z], g)[:2]
+            lok = np.array([[ct, st_], [-st_, ct]]) @ (tip - st[:2])
+            out.append(min(h[0] - abs(lok[0]), h[1] - abs(lok[1])))
+        return np.array(out)
+
     # ---------- jak duża naprawa ----------
     def dopasuj_kamere(s, zn):
         """Przesunięcie i obrót obrazu z pomiarów przy znacznikach (słowniki: i, roznica). Jeden znacznik: samo przesunięcie."""
@@ -133,18 +149,44 @@ class Biblioteka:
         m = np.array([E9.skutek(np.asarray(p["obs"], float), s.pchniecie(th1, p["obs"], p["phi"], p["sk"], p["d"], p.get("uzyte"), p.get("skala", 1.0)), p["phi"], s.sym) for p in pch])
         return tuple(np.clip(((m * z).sum(0) + sp ** 2) / ((m * m).sum(0) + sp ** 2), 0.3, 3.0))
 
+    SKALE = np.array([0.3, 0.3, 0.3, 0.005, 0.005, np.radians(3.0), 0.05])  # najmniejsza odmiana z pliku przyczyn: przesunięcie 5 mm, obrót 3°, droga 0,05; skale skutku 0,3
+
+    @staticmethod
+    def z_wektora(v, opozn=0.0):
+        return Teta(a=tuple(v[:3]), przes=tuple(v[3:5]), obrot=float(v[5]), droga=float(v[6]), opozn=opozn)
+
+    def dopasuj_wszystko(s, zn, pch, lam=1.0, iteracje=6):
+        """Klasyczna identyfikacja: wszystkie parametry naraz (skale skutku, przesunięcie i obrót obrazu, droga stawów) z pomiarów przy
+        znacznikach i z pchnięć, z przyciąganiem do wartości nominalnych siłą lam (metoda Gaussa–Newtona z tłumieniem, pochodne liczbowo)."""
+        v0 = np.array([1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 1.0])
+        sp, lo, hi = np.asarray(s.kal.s_p), np.array([0.3, 0.3, 0.3, -0.02, -0.02, -0.1, 0.85]), np.array([3.0, 3.0, 3.0, 0.02, 0.02, 0.1, 1.05])
+
+        def reszty(v):
+            th = s.z_wektora(v)
+            r = [(s.znacznik(th, m["i"], m.get("skala", 1.0))[1] - m["roznica"]) / s.kal.s_zn for m in zn]
+            r += [np.clip(s.blad_pchniecia(th, p) / sp, -3, 3) for p in pch]
+            return np.concatenate(r + [np.sqrt(lam) * (v - v0) / s.SKALE])
+
+        v = v0.copy()
+        for _ in range(iteracje):
+            r0 = reszty(v)
+            J = np.stack([(reszty(v + e) - r0) / e[j] for j, e in enumerate(np.diag(1e-3 * s.SKALE))], 1)
+            v = np.clip(v - np.linalg.solve(J.T @ J + 1e-6 * np.eye(7), J.T @ r0), lo, hi)
+        return s.z_wektora(v, max(0.0, s.dopasuj_opoznienie([m for m in zn if "czas" in m]))), (v - v0) / s.SKALE
+
     def dopasuj_opoznienie(s, zn):
         """Opóźnienie w krokach symulacji ze średniego czasu dojścia (słowniki: i, czas)."""
         return float(np.mean([(m["czas"] - s.kal.t0[m["i"]]) / s.dt for m in zn])) if zn else 0.0
 
     # ---------- klasyczna diagnoza: rozkład po hipotezach ze wspólnego pliku ----------
-    def hipotezy(s, skale=(0.5, 0.67, 0.8, 1.25, 1.5, 2.0), kierunki=8):
+    def hipotezy(s, skale=(0.5, 0.67, 0.8, 1.0, 1.25, 1.5, 2.0), kierunki=8):
         """Lista (przyczyna, opis odmiany, Teta, waga a priori): każda przyczyna z pliku ma 1/4, podzieloną równo między odmiany.
-        Tarcie: plik nie mówi, jak mnożnik tarcia zmienia skutek pchnięcia, więc odmiany to siatka skal skutku."""
+        Tarcie: plik nie mówi, jak mnożnik tarcia zmienia skutek pchnięcia, więc odmiany to siatka skal skutku w poprzek i w obrocie
+        (przesunięcie wzdłuż pchnięcia wyznacza końcówka, nie tarcie); skala 1 = zmiana tarcia niewidoczna w pojedynczym pchnięciu."""
         o, H = U.opis()["przyczyny"], []
         for p in U.LISTA:
             if p == "tarcie":
-                odm = [(f"skala {a}", Teta(a=(a, a, a))) for a in skale]
+                odm = [(f"skala {a}", Teta(a=(1.0, a, a))) for a in skale]
             elif p == "kamera":
                 odm = [(f"przes {v['przes_mm']} mm kier {k}", Teta(przes=tuple(1e-3 * v["przes_mm"] * np.array([np.cos(f), np.sin(f)])))) for v in o[p]["odmiany"] if "przes_mm" in v
                        for k, f in enumerate(np.arange(kierunki) * 2 * np.pi / kierunki)]
@@ -153,7 +195,9 @@ class Biblioteka:
                 odm = [(f"droga {v['droga']}", Teta(droga=v["droga"])) for v in o[p]["odmiany"]]
             else:
                 odm = [(f"kroki {v['kroki']}", Teta(opozn=v["kroki"])) for v in o[p]["odmiany"]]
-            H += [(p, n, t, 1.0 / len(U.LISTA) / len(odm)) for n, t in odm]
+            # tarcie: połowa masy na „zmiana niewidoczna w pojedynczym pchnięciu” (skala 1), reszta równo; inne przyczyny: równo między odmiany
+            wagi = [0.5 if t.a == (1.0, 1.0, 1.0) else 0.5 / (len(odm) - 1) for _, t in odm] if p == "tarcie" else [1.0 / len(odm)] * len(odm)
+            H += [(p, n, t, q / len(U.LISTA)) for (n, t), q in zip(odm, wagi)]
         return H
 
     def przewidz(s, th, ruch, obs=None, skala=1.0):
@@ -205,6 +249,15 @@ class Bayes:
     def po_pchnieciu(s, p):
         for j, h in enumerate(s.H):
             s.lp[j] += wiarygodnosc(s.b.blad_pchniecia(h[2], p), np.asarray(s.b.kal.s_p))
+
+    def po_dotyku(s, obs, styki, uzyte=None, skala=1.0, sigma=0.002):
+        """Sprawdzenie po sukcesie: styk w punkcie z prawdopodobieństwem zależnym od zapasu (szum kamery i reszta uchybu serw ok. 2 mm)."""
+        from math import erf
+        for j, h in enumerate(s.H):
+            for m, k in zip(s.b.dotyk(h[2], obs, uzyte, skala), styki):
+                if k is not None:
+                    p = min(0.98, max(0.02, 0.5 * (1 + erf(m / sigma / np.sqrt(2)))))
+                    s.lp[j] += np.log(p if k else 1 - p)
 
     def najlepszy_ruch(s, obs, skala=1.0, phi=(0.0, np.pi / 2, np.pi, -np.pi / 2)):
         """Ruch-pytanie o największym oczekiwanym zysku informacji (pchnięcia tylko te, które mieszczą się w zasięgu)."""

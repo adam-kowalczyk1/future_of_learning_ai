@@ -43,7 +43,7 @@
  },
  "po_sukcesie": {
   "regula": "Pytanie po sukcesie zawsze, gdy sukces był zaskoczeniem (model przewidywał porażkę) albo ledwo przekroczył próg (błąd powyżej 80% progu); w pozostałych przypadkach co piąty sukces.",
-  "sprawdzenia": ["czy na pewno: dotknięcie klocka końcówką w miejscu, w którym widzi go kamera (kontakt = klocek naprawdę tam jest)", "dlaczego się udało: powtórka z celem przesuniętym o 5 mm"]
+  "sprawdzenia": ["czy na pewno: jedna próba — końcówka zjeżdża kolejno nad cztery punkty 3 mm od krawędzi klocka w miejscu, w którym widzi go kamera; cztery styki = klocek naprawdę tam leży (z dokładnością ok. 3 mm)", "dlaczego się udało: powtórka z celem przesuniętym o 5 mm"]
  },
  "budzet_prob": 60,
  "kazdy_ruch_pytanie_liczy_sie_jako_proba": true
