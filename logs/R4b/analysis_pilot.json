@@ -16,6 +16,7 @@
     "n_ziaren": 2,
     "przed": 0.6333333333333333,
     "pole": 0.577951388888889,
+    "pole_wzgl": -0.055381944444444386,
     "pole_po_przyczynie": {
      "kamera": 0.4361111111111111,
      "naped": 0.6555555555555554,
@@ -57,6 +58,7 @@
     "n_ziaren": 2,
     "przed": 0.75,
     "pole": 0.7255208333333334,
+    "pole_wzgl": -0.024479166666666663,
     "pole_po_przyczynie": {
      "kamera": 0.5291666666666666,
      "naped": 0.7944444444444445,
@@ -105,6 +107,7 @@
     "n_ziaren": 2,
     "przed": 0.75,
     "pole": 0.7338541666666667,
+    "pole_wzgl": -0.01614583333333336,
     "pole_po_przyczynie": {
      "kamera": 0.5541666666666666,
      "naped": 0.7930555555555556,
@@ -148,6 +151,7 @@
     "n_ziaren": 1,
     "przed": 0.6333333333333333,
     "pole": 0.6802083333333333,
+    "pole_wzgl": 0.046875,
     "pole_po_przyczynie": {
      "kamera": 0.46388888888888885,
      "naped": 0.6611111111111112,
@@ -208,6 +212,7 @@
     "n_ziaren": 1,
     "przed": 0.6333333333333333,
     "pole": 0.6402777777777777,
+    "pole_wzgl": 0.00694444444444442,
     "pole_po_przyczynie": {
      "kamera": 0.5680555555555556,
      "naped": 0.4944444444444444,
@@ -268,6 +273,7 @@
     "n_ziaren": 1,
     "przed": 0.6333333333333333,
     "pole": 0.7336805555555556,
+    "pole_wzgl": 0.10034722222222225,
     "pole_po_przyczynie": {
      "kamera": 0.6583333333333333,
      "naped": 0.6805555555555555,
@@ -328,6 +334,7 @@
     "n_ziaren": 2,
     "przed": 0.75,
     "pole": 0.7394097222222222,
+    "pole_wzgl": -0.010590277777777768,
     "pole_po_przyczynie": {
      "kamera": 0.6847222222222222,
      "naped": 0.679861111111111,
@@ -388,6 +395,7 @@
     "n_ziaren": 2,
     "przed": 0.75,
     "pole": 0.7583333333333333,
+    "pole_wzgl": 0.008333333333333304,
     "pole_po_przyczynie": {
      "kamera": 0.7381944444444444,
      "naped": 0.7881944444444444,
@@ -436,6 +444,7 @@
     "n_ziaren": 1,
     "przed": 0.6333333333333333,
     "pole": 0.6625000000000001,
+    "pole_wzgl": 0.029166666666666785,
     "pole_po_przyczynie": {
      "kamera": 0.44583333333333336,
      "naped": 0.7333333333333335,
@@ -626,6 +635,140 @@
     "dodatnie": 0,
     "n": 2
    }
+  },
+  "testy_wzgledem_wlasnego_poziomu": {
+   "H - H_BEZ_PYTAN": {
+    "srednia": 0.10381944444444458,
+    "p_jednostronne": 0.5,
+    "p_dwustronne": 1.0,
+    "n_par": 1,
+    "p_minimalne_osiagalne": 0.5,
+    "metoda": "dokladny",
+    "p": 0.5,
+    "dodatnie": 1,
+    "n": 1
+   },
+   "H - H_BEZ_PO_SUKCESIE": {
+    "srednia": 0.063888888888889,
+    "p_jednostronne": 0.5,
+    "p_dwustronne": 1.0,
+    "n_par": 1,
+    "p_minimalne_osiagalne": 0.5,
+    "metoda": "dokladny",
+    "p": 0.5,
+    "dodatnie": 1,
+    "n": 1
+   },
+   "H - H_JEDEN": {
+    "srednia": 0.01041666666666674,
+    "p_jednostronne": 0.5,
+    "p_dwustronne": 1.0,
+    "n_par": 1,
+    "p_minimalne_osiagalne": 0.5,
+    "metoda": "dokladny",
+    "p": 0.5,
+    "dodatnie": 1,
+    "n": 1
+   },
+   "H - POMIESZANE": {
+    "srednia": 0.08159722222222221,
+    "p_jednostronne": 0.5,
+    "p_dwustronne": 1.0,
+    "n_par": 1,
+    "p_minimalne_osiagalne": 0.5,
+    "metoda": "dokladny",
+    "p": 0.5,
+    "dodatnie": 1,
+    "n": 1
+   },
+   "H - BAYES": {
+    "srednia": 0.013888888888888895,
+    "p_jednostronne": 0.5,
+    "p_dwustronne": 1.0,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "p": 0.5,
+    "dodatnie": 1,
+    "n": 2
+   },
+   "H - IDENT": {
+    "srednia": -0.01892361111111107,
+    "p_jednostronne": 0.75,
+    "p_dwustronne": 1.0,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "p": 0.75,
+    "dodatnie": 1,
+    "n": 2
+   },
+   "BAYES - IDENT": {
+    "srednia": -0.03281249999999997,
+    "p_jednostronne": 1.0,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "p": 1.0,
+    "dodatnie": 0,
+    "n": 2
+   },
+   "BAYES - A_KOREKTA": {
+    "srednia": 0.030902777777777724,
+    "p_jednostronne": 0.5,
+    "p_dwustronne": 1.0,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "p": 0.5,
+    "dodatnie": 1,
+    "n": 2
+   },
+   "IDENT - A_KOREKTA": {
+    "srednia": 0.06371527777777769,
+    "p_jednostronne": 0.5,
+    "p_dwustronne": 1.0,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "p": 0.5,
+    "dodatnie": 1,
+    "n": 2
+   },
+   "BAYES - C_PIEC": {
+    "srednia": -0.008333333333333304,
+    "p_jednostronne": 0.75,
+    "p_dwustronne": 1.0,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "p": 0.75,
+    "dodatnie": 1,
+    "n": 2
+   },
+   "IDENT - C_PIEC": {
+    "srednia": 0.024479166666666663,
+    "p_jednostronne": 0.5,
+    "p_dwustronne": 1.0,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "p": 0.5,
+    "dodatnie": 1,
+    "n": 2
+   },
+   "A_KOREKTA - C_PIEC": {
+    "srednia": -0.03923611111111103,
+    "p_jednostronne": 0.75,
+    "p_dwustronne": 1.0,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "p": 0.75,
+    "dodatnie": 1,
+    "n": 2
+   }
   }
  },
  "PR": {
@@ -634,6 +777,7 @@
     "n_ziaren": 2,
     "przed": 0.5666666666666667,
     "pole": 0.3807291666666667,
+    "pole_wzgl": -0.1859375,
     "pole_po_przyczynie": {
      "kamera": 0.2291666666666667,
      "naped": 0.4618055555555556,
@@ -675,6 +819,7 @@
     "n_ziaren": 2,
     "przed": 0.7,
     "pole": 0.5986111111111112,
+    "pole_wzgl": -0.10138888888888886,
     "pole_po_przyczynie": {
      "kamera": 0.3923611111111111,
      "naped": 0.7166666666666668,
@@ -723,6 +868,7 @@
     "n_ziaren": 2,
     "przed": 0.7,
     "pole": 0.6635416666666667,
+    "pole_wzgl": -0.03645833333333326,
     "pole_po_przyczynie": {
      "kamera": 0.4916666666666667,
      "naped": 0.7534722222222223,
@@ -766,6 +912,7 @@
     "n_ziaren": 1,
     "przed": 0.6333333333333333,
     "pole": 0.578125,
+    "pole_wzgl": -0.055208333333333304,
     "pole_po_przyczynie": {
      "kamera": 0.5916666666666667,
      "naped": 0.6125,
@@ -826,6 +973,7 @@
     "n_ziaren": 2,
     "przed": 0.7,
     "pole": 0.6282986111111112,
+    "pole_wzgl": -0.07170138888888883,
     "pole_po_przyczynie": {
      "kamera": 0.6722222222222223,
      "naped": 0.5583333333333333,
@@ -886,6 +1034,7 @@
     "n_ziaren": 2,
     "przed": 0.7,
     "pole": 0.6723958333333333,
+    "pole_wzgl": -0.027604166666666652,
     "pole_po_przyczynie": {
      "kamera": 0.6395833333333334,
      "naped": 0.6527777777777778,
@@ -934,6 +1083,7 @@
     "n_ziaren": 1,
     "przed": 0.6333333333333333,
     "pole": 0.6211805555555555,
+    "pole_wzgl": -0.01215277777777779,
     "pole_po_przyczynie": {
      "kamera": 0.44722222222222224,
      "naped": 0.6944444444444445,
@@ -1093,6 +1243,118 @@
    },
    "A_KOREKTA - C_PIEC": {
     "srednia": -0.28281250000000013,
+    "p_jednostronne": 1.0,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "p": 1.0,
+    "dodatnie": 0,
+    "n": 2
+   }
+  },
+  "testy_wzgledem_wlasnego_poziomu": {
+   "H - H_BEZ_PYTAN": {
+    "srednia": 0.08159722222222232,
+    "p_jednostronne": 0.5,
+    "p_dwustronne": 1.0,
+    "n_par": 1,
+    "p_minimalne_osiagalne": 0.5,
+    "metoda": "dokladny",
+    "p": 0.5,
+    "dodatnie": 1,
+    "n": 1
+   },
+   "H - POMIESZANE": {
+    "srednia": 0.03854166666666681,
+    "p_jednostronne": 0.5,
+    "p_dwustronne": 1.0,
+    "n_par": 1,
+    "p_minimalne_osiagalne": 0.5,
+    "metoda": "dokladny",
+    "p": 0.5,
+    "dodatnie": 1,
+    "n": 1
+   },
+   "H - BAYES": {
+    "srednia": 0.029687500000000033,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "p": 0.25,
+    "dodatnie": 2,
+    "n": 2
+   },
+   "H - IDENT": {
+    "srednia": -0.04409722222222218,
+    "p_jednostronne": 1.0,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "p": 1.0,
+    "dodatnie": 0,
+    "n": 2
+   },
+   "BAYES - IDENT": {
+    "srednia": -0.07378472222222221,
+    "p_jednostronne": 1.0,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "p": 1.0,
+    "dodatnie": 0,
+    "n": 2
+   },
+   "BAYES - A_KOREKTA": {
+    "srednia": 0.08454861111111114,
+    "p_jednostronne": 0.5,
+    "p_dwustronne": 1.0,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "p": 0.5,
+    "dodatnie": 1,
+    "n": 2
+   },
+   "IDENT - A_KOREKTA": {
+    "srednia": 0.15833333333333335,
+    "p_jednostronne": 0.25,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "p": 0.25,
+    "dodatnie": 2,
+    "n": 2
+   },
+   "BAYES - C_PIEC": {
+    "srednia": -0.0649305555555556,
+    "p_jednostronne": 1.0,
+    "p_dwustronne": 0.5,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "p": 1.0,
+    "dodatnie": 0,
+    "n": 2
+   },
+   "IDENT - C_PIEC": {
+    "srednia": 0.008854166666666607,
+    "p_jednostronne": 0.5,
+    "p_dwustronne": 1.0,
+    "n_par": 2,
+    "p_minimalne_osiagalne": 0.25,
+    "metoda": "dokladny",
+    "p": 0.5,
+    "dodatnie": 1,
+    "n": 2
+   },
+   "A_KOREKTA - C_PIEC": {
+    "srednia": -0.14947916666666675,
     "p_jednostronne": 1.0,
     "p_dwustronne": 0.5,
     "n_par": 2,

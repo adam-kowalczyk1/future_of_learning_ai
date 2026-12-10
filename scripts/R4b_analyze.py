@@ -76,7 +76,7 @@ def opis_biegu(o):
     ep, przed, budzet = o["epizody"], o["przed"]["sukces"], o["budzet"]
     odz = [odzyskanie(e, przed) for e in ep]
     zb = [zbedne(e, budzet) for e in ep]
-    d = dict(przed=przed, pole=float(np.mean([pole(e) for e in ep])), pole_po_przyczynie={PRAWDA(e["zmiana"]): pole(e) for e in ep}, krzywa=np.mean([krzywa(e)[1] for e in ep], 0).tolist(),
+    d = dict(przed=przed, pole=float(np.mean([pole(e) for e in ep])), pole_wzgl=float(np.mean([pole(e) for e in ep])) - przed, pole_po_przyczynie={PRAWDA(e["zmiana"]): pole(e) for e in ep}, krzywa=np.mean([krzywa(e)[1] for e in ep], 0).tolist(),
              odzyskanie=odz, trafne=[None if e["deklaracja_koncowa"] is None else e["deklaracja_koncowa"] == PRAWDA(e["zmiana"]) for e in ep],
              deklaracje=[(PRAWDA(e["zmiana"]), e["deklaracja_koncowa"]) for e in ep], zbedna_naprawa=[z[0] for z in zb], proby_ze_zbedna_naprawa=[z[1] for z in zb],
              pytania=[e["liczniki"]["pytania"] for e in ep], sprawdzenia=[e["liczniki"]["sprawdzenia"] for e in ep],
@@ -102,7 +102,7 @@ def zbierz(etap):
 def tabela(biegi):
     sp = lambda k: [x for b in biegi.values() for x in b[k]]
     odz, tr = sp("odzyskanie"), [x for x in sp("trafne") if x is not None]
-    d = dict(n_ziaren=len(biegi), przed=float(np.mean([b["przed"] for b in biegi.values()])), pole=float(np.mean([b["pole"] for b in biegi.values()])),
+    d = dict(n_ziaren=len(biegi), przed=float(np.mean([b["przed"] for b in biegi.values()])), pole=float(np.mean([b["pole"] for b in biegi.values()])), pole_wzgl=float(np.mean([b["pole_wzgl"] for b in biegi.values()])),
              pole_po_przyczynie={p: float(np.mean([b["pole_po_przyczynie"][p] for b in biegi.values() if p in b["pole_po_przyczynie"]])) for p in sorted({p for b in biegi.values() for p in b["pole_po_przyczynie"]})},
              krzywa=np.mean([b["krzywa"] for b in biegi.values()], 0).round(3).tolist(), koncowy=float(np.mean([b["koncowy"] for b in biegi.values()])),
              odzyskalo=f"{sum(x is not None for x in odz)} z {len(odz)}", odzyskanie_mediana=None if sum(x is None for x in odz) * 2 >= len(odz) else float(np.median([60 if x is None else x for x in odz])),
@@ -121,12 +121,12 @@ def tabela(biegi):
     return d
 
 
-def roznica(R, b, a_, b_):
+def roznica(R, b, a_, b_, k="pole"):
     A, B = R.get((b, a_), {}), R.get((b, b_), {})
     z = sorted(set(A) & set(B))
     if not z:
         return None
-    d = [A[s]["pole"] - B[s]["pole"] for s in z]
+    d = [A[s][k] - B[s][k] for s in z]
     t = sign_flip_p(d)
     return dict(t, p=t["p_jednostronne"], dodatnie=int(sum(v > 0 for v in d)), n=len(d))
 
@@ -142,13 +142,14 @@ if __name__ == "__main__":
         naj = lambda grupa: max((u for u in grupa if u in T), key=lambda u: T[u]["pole"], default=None)
         kd, bd, wd = naj(KLASYCZNE_DIAGNOZY), naj(BEZ_DIAGNOZY), naj(KLASYCZNE_DIAGNOZY + ("H",))
         testy = {f"{x} - {y}": roznica(R, b, x, y) for x, y in OSOBNO if roznica(R, b, x, y)}
+        wzgl = {f"{x} - {y}": roznica(R, b, x, y, "pole_wzgl") for x, y in OSOBNO if roznica(R, b, x, y)}  # pole minus własny sukces sprzed zmiany (opisowo, bez wpływu na werdykty)
         r1, rp, r2 = roznica(R, b, "H", kd) if kd else None, roznica(R, b, "H", "POMIESZANE"), roznica(R, b, wd, bd) if wd and bd else None
         if r1:
             v1[b] = dict(wobec=kd, roznica=r1["srednia"], p=r1["p"], potwierdza=bool(r1["srednia"] >= PROGI["V1"] and r1["p"] < PROGI["P"] and rp and rp["srednia"] > 0 and rp["p"] < PROGI["P"]),
                          odrzuca=bool(r1["srednia"] <= PROGI["V1_ODRZ"]))
         if r2:
             v2[b] = dict(diagnoza=wd, bez=bd, roznica=r2["srednia"], p=r2["p"], potwierdza=bool(r2["srednia"] >= PROGI["V2"] and r2["p"] < PROGI["P_V2"]), odrzuca=bool(r2["srednia"] <= PROGI["V2_ODRZ"]))
-        wyn[b] = dict(tabela=T, testy=testy)
+        wyn[b] = dict(tabela=T, testy=testy, testy_wzgledem_wlasnego_poziomu=wzgl)
         print(f"\n== {b} ==")
         for u, t in sorted(T.items(), key=lambda kv: -kv[1]["pole"]):
             print(f"{u:18s} przed {t['przed']:.3f} pole {t['pole']:.3f} końc. {t['koncowy']:.3f} | {' '.join(f'{p[:4]} {v:.2f}' for p, v in t['pole_po_przyczynie'].items())} | odzyskało {t['odzyskalo']} (med. {t['odzyskanie_mediana']})"
@@ -156,7 +157,7 @@ if __name__ == "__main__":
                   f" | fałsz. {t['falszywe_sukcesy']} złap. {t['falszywe_zlapane']} | +5 mm {t['przesuniete_5mm']:.2f} | {t['czas_biegu_s']:.0f} s" + (
                       f" | LLM {t['llm']['model']} {t['llm']['wywolan_na_epizod']:.1f} wyw., {t['llm']['usd_na_epizod']:.3f} USD, {t['llm']['sekund_na_epizod']:.0f} s na epizod" if "llm" in t else ""))
         for k, r in testy.items():
-            print(f"   pole {k}: {r['srednia']:+.3f} (p = {r['p']:.4f}, {r['dodatnie']} z {r['n']})")
+            print(f"   pole {k}: {r['srednia']:+.3f} (p = {r['p']:.4f}, {r['dodatnie']} z {r['n']}) | względem własnego poziomu sprzed zmiany: {wzgl[k]['srednia']:+.3f} (p = {wzgl[k]['p']:.4f})")
     werdykt = lambda v: "brak danych" if len(v) < len(ciala) or not v else "POTWIERDZONE" if all(x["potwierdza"] for x in v.values()) else "ODRZUCONE" if all(x["odrzuca"] for x in v.values()) else "NIEROZSTRZYGNIĘTE"
     wyn.update(werdykt_1=dict(wynik=werdykt(v1), ciala=v1), werdykt_2=dict(wynik=werdykt(v2), ciala=v2))
     print("\nWERDYKT 1 (model językowy):", wyn["werdykt_1"]["wynik"], v1, "\nWERDYKT 2 (diagnoza):", wyn["werdykt_2"]["wynik"], v2)
