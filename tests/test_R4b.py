@@ -30,3 +30,16 @@ def test_budzet_i_deklaracje(uczen):
     assert o["proby"] == sum(o["liczniki"][k] for k in ("pchniecia", "pytania", "sprawdzenia"))
     assert (o["deklaracja_koncowa"] in R4b.U.LISTA) == (uczen in ("BAYES", "IDENT"))
     assert set(o["oceny"]) == {"0", "12"} and 0 <= o["oceny"]["12"]["sukces"] <= 1
+
+
+def test_wersja_trudniejsza():
+    """Dwa epizody z parą tarcie + kamera, jeden spoza listy, jeden z listy; deklaracje z poszerzonego zbioru; rozkład BAYES sumuje się do 1."""
+    ep = R4b.losuj_epizody_trudne(90)
+    p = [z["przyczyna"] for z in ep]
+    assert p.count("tarcie+kamera") == 2 and p.count("stol") == 1 and len(set(p) & set(R4b.U.LISTA)) == 1 and ep == R4b.losuj_epizody_trudne(90)
+    para = next(z for z in ep if z["przyczyna"] == "tarcie+kamera")
+    for u, ust in (("BAYES", dict(zadna=2.5)), ("IDENT", dict(zadna=1.5))):
+        o = R4b.epizod(u, "KW", 90, para, ust=ust, **MALE)
+        assert o["deklaracja_koncowa"] in R4b.U.LISTA + ("tarcie+kamera", "zadna")
+        r = [d["rozklad"] for d in o["dziennik"] if d.get("rozklad")]
+        assert not r or (abs(sum(r[-1].values()) - 1) < 1e-6 and "zadna" in r[-1])
