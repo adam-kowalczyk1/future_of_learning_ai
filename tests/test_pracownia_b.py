@@ -100,3 +100,15 @@ def test_podzial_odklada_tylko_osobne_rodziny(P):
     assert ma(B.OSOBNE[0])[et == 1].all() and not ma(B.OSOBNE[0])[et != 1].any()
     assert not (ma(B.OSOBNE[0]) | ma(B.OSOBNE[1]))[et == 0].any() and (P.g[et == 3] == 3).all() and (P.g[et == 0] <= 2).all()
     assert (np.bincount(et, minlength=len(B.ETYKIETY)) > 0).all()
+
+
+def test_przyklad_sprzeczny_z_posteriorem_nie_gubi_przykladu(E, P):
+    """Błąd z pierwszego podejścia do biegu głównego: gdy nowy przykład przeczy wszystkim pozostałym prawom, uczeń zaczyna od nowa i MA nadal ten przykład."""
+    rng = np.random.default_rng(7)
+    u = E.Znawca(tryb="map", rng=rng)
+    h = int(np.flatnonzero((P.g == 1) & (P.z == 0))[0])
+    e = P.prawo(h).przyklad(rng)
+    u.zyw = np.flatnonzero((P.z != 1) & ~P.linie(np.arange(len(P.z)), [B.ind(*e)])[:, 0])[:50]  # same prawa sprzeczne z przykładem
+    rodzaj, co = u.akcja(e)
+    assert u.od_nowa == 1 and u.e is e and h in u.zyw
+    u.wynik(rodzaj, co, False)

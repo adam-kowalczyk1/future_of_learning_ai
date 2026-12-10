@@ -75,12 +75,14 @@ class Znawca:
     def _dodaj(s, ev):
         s.zyw = s.zyw[s._zgodne(s.zyw, ev)]
         if len(s.zyw) == 0:  # nic z gramatyki nie pasuje → od nowa, z bieżącym przykładem
-            e = s.e
-            s.reset()
-            s.od_nowa += 1
-            if e is not None and ev[0] != "przyklad":
-                s.e = e
-                s.zyw = s.zyw[s._zgodne(s.zyw, ("przyklad", e))]
+            s._od_nowa(s.e)
+
+    def _od_nowa(s, e):
+        s.reset()
+        s.od_nowa += 1
+        s.e = e
+        if e is not None:
+            s.zyw = s.zyw[s._zgodne(s.zyw, ("przyklad", e))]
 
     def _kandydaci(s, e, zrodla):
         """Wypełnienia od praw-źródeł. Prawo, które przy tym przykładzie nie ma żadnego poprawnego wypełnienia, odpada (runda zawsze jest rozwiązywalna)."""
@@ -91,10 +93,7 @@ class Znawca:
         if zle:
             s.zyw = s.zyw[~np.isin(s.zyw, zle)]
             if len(s.zyw) == 0:
-                s.od_nowa += 1
-                s.reset()
-                s.e = e
-                s.zyw = s.zyw[s._zgodne(s.zyw, ("przyklad", e))]
+                s._od_nowa(e)
         return out
 
     def _probka(s):
