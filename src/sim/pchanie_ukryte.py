@@ -146,28 +146,31 @@ class Ukryty(P.Pchanie):
         s.czas_sym += s.d.time - t0
         return dict(prawda=prawda, widziane=widziane, czas=float(t_doj + s.sigma_t * s.rng.standard_normal()))
 
-    def _wolny_znacznik(s, klocek_obs):
-        """Znacznik najdalszy od klocka widzianego przez kamerę (żeby go nie potrącić)."""
-        return ZNACZNIKI[int(np.argmax(np.linalg.norm(ZNACZNIKI - np.asarray(klocek_obs)[:2], axis=1)))]
+    def _wolny_znacznik(s, klocek_obs, ktory=None):
+        """Numer znacznika: wskazany, jeśli leży dalej niż 6 cm od klocka widzianego przez kamerę; inaczej najdalszy od klocka (żeby go nie potrącić)."""
+        odl = np.linalg.norm(ZNACZNIKI - np.asarray(klocek_obs)[:2], axis=1)
+        return int(ktory) if ktory is not None and odl[int(ktory)] > 0.06 else int(np.argmax(odl))
 
-    def pytanie_znacznik(s, klocek_obs=None):
+    def pytanie_znacznik(s, klocek_obs=None, ktory=None):
         """Ruch-pytanie: dotknięcie znacznika. Wynik: kontakt (czujnik w znaczniku) i końcówka widziana przez kamerę minus zadana [m]."""
         s.proby += 1
-        z = s._wolny_znacznik(s.obs() if klocek_obs is None else klocek_obs)
+        i = s._wolny_znacznik(s.obs() if klocek_obs is None else klocek_obs, ktory)
+        z = ZNACZNIKI[i]
         r = s._dotknij(z)
         if r is None:
             return dict(ruch="znacznik", wykonane=False)
-        return dict(ruch="znacznik", wykonane=True, znacznik=z.tolist(), kontakt=bool(np.linalg.norm(r["prawda"][:2] - z) < R_STYKU and r["prawda"][2] < P.Z_PUSH + 0.004),
+        return dict(ruch="znacznik", wykonane=True, i=i, znacznik=z.tolist(), kontakt=bool(np.linalg.norm(r["prawda"][:2] - z) < R_STYKU and r["prawda"][2] < P.Z_PUSH + 0.004),
                     roznica=(r["widziane"] - z).tolist(), poza=not s.lezy())
 
-    def pytanie_pusty(s, klocek_obs=None):
+    def pytanie_pusty(s, klocek_obs=None, ktory=None):
         """Ruch-pytanie: ruch bez klocka do znanego punktu. Wynik: czas dojścia [s] i końcówka widziana przez kamerę minus zadana [m]."""
         s.proby += 1
-        z = s._wolny_znacznik(s.obs() if klocek_obs is None else klocek_obs)
+        i = s._wolny_znacznik(s.obs() if klocek_obs is None else klocek_obs, ktory)
+        z = ZNACZNIKI[i]
         r = s._dotknij(z)
         if r is None:
             return dict(ruch="pusty", wykonane=False)
-        return dict(ruch="pusty", wykonane=True, punkt=z.tolist(), czas=r["czas"], roznica=(r["widziane"] - z).tolist(), poza=not s.lezy())
+        return dict(ruch="pusty", wykonane=True, i=i, punkt=z.tolist(), czas=r["czas"], roznica=(r["widziane"] - z).tolist(), poza=not s.lezy())
 
     def pytanie_pchniecie(s, phi, dlugie=False, przed=None):
         """Ruch-pytanie: lekkie (2 cm) albo dwa razy dłuższe (4 cm) pchnięcie przez środek klocka. Wynik jak z pchnij()."""
