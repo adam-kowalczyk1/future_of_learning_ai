@@ -317,6 +317,8 @@ class HJeden(H):
 def pomieszane(w, stos, rng, bib, kal=None, kontekst=None, **ust):
     """H z historią INNEGO epizodu tego samego ziarna (następnego w kolejności) w miejsce własnej; potrzebny gotowy wynik H."""
     k = kontekst
+    if "tag" not in k:  # ocena sprzed zmiany (zero prób): historii nie ma, więc nie ma czego podmieniać
+        return H(w, stos, rng, bib, kal, kontekst, **ust)
     o = json.loads(R4b.plik(k["tag"], k["body"], "H", {x: v for x, v in ust.items() if x != "obca"}, k["seed"]).read_text())
     obca = o["epizody"][(k["nr_epizodu"] + 1) % len(o["epizody"])]["historia"]
     return H(w, stos, rng, bib, kal, kontekst, obca=obca, **ust)
