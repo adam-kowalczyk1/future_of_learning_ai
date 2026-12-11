@@ -1,0 +1,122 @@
+{
+ "id": "E14",
+ "teza": [
+  "Pracownia",
+  "uczenie się uczenia"
+ ],
+ "pytanie": "Czy mała sieć sama odkrywa nieznane prawo Pracowni, eksperymentując, i czy uczy się uczyć: czy liczba ruchów do kryterium na świecie N+1 z rodziny odłożonej (T4) albo spoza gramatyki (G+) maleje z liczbą poznanych światów N (1, 3, 10, 30, 100, 300, wszystkie 856) — osobno dla doświadczeń z własnych eksperymentów (A), losowych (B), gracza bayesowskiego (C) i własnych z przemieszaną lampą (D), przy równym budżecie ruchów i kroków gradientu.",
+ "ciala": [
+  "rodzina zadań 1: Pracownia, wersja tekstowa 0b (src/sim/pracownia_b.py, scripts/E14.py), rotacja 2 (rodzina odłożona T4 = KOLEJNOSC)",
+  "rodzina zadań 2: Lampa przyczyn (src/sim/lampa.py) — w pilocie jeszcze nie; transfer Pracownia ↔ Lampa i drugi świat dopiero po wyniku na Pracowni, więc pilot nie daje werdyktu o tezie ogólnej"
+ ],
+ "zadanie_przed": "N praw treningowych (pula z warstwy treningowej rotacji 2, losowanie zależne od ziarna)",
+ "zadanie_po": "prawo z warstw T0 (z puli), T1, T2, T3a, T3b, T4 (rodzina odłożona), G+ (poza gramatyką); po 30 gier na warstwę, wagi zamrożone",
+ "odleglosc_zadan": {
+  "definicja": "warstwy nowości z parametrów prawa (jak w etapie 1 i 3): T0 znane … T4 odłożona rodzina, G+ poza gramatyką",
+  "przez_liczbe_prob": false
+ },
+ "zmiany": [
+  {
+   "nazwa": "nowe prawo z rodziny odłożonej (T4)",
+   "przewidziana": false
+  },
+  {
+   "nazwa": "prawo spoza gramatyki (G+)",
+   "przewidziana": false
+  },
+  {
+   "nazwa": "zmiana prawa w połowie gry bez ostrzeżenia (perseweracje) — po pilocie",
+   "przewidziana": false
+  }
+ ],
+ "uczniowie": [
+  {
+   "nazwa": "A: sieć ucząca się z własnych eksperymentów (runda 0 losowa, potem 4 rundy własnych gier; lampa zawsze uczona, ruchy ważone wynikiem całego epizodu, AWR)",
+   "rola": "badany",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "B: ta sama sieć z losowych eksperymentów, ten sam budżet",
+   "rola": "bez_mechanizmu",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "C: ta sama sieć z eksperymentów gracza bayesowskiego znającego pulę (naśladowanie)",
+   "rola": "klasyka",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "BAYES_EIG (zna gramatykę), BAYES_PRIOR (rachunek bez sieci z częstości praw treningowych), TREN_BEZ_LAMP, WYCZERPUJACY — z etapu 3, te same gry",
+   "rola": "klasyka",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "D: jak A, ale lampa w danych treningowych przemieszana",
+   "rola": "kontrola_negatywna",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  }
+ ],
+ "miara": {
+  "kryterium": "3 trafienia z rzędu (lampa od sędziego w kodzie); miara: liczba ruchów do kryterium (31 = brak w 30, wynik cenzurowany) i pole",
+  "sustain": 3,
+  "budzet_po_zmianie": 30
+ },
+ "ziarna": {
+  "pilot": 1,
+  "glowne": 12
+ },
+ "werdykt": {
+  "potwierdzone": "na T4 A potrzebuje mniej ruchów niż B i niż D (test permutacyjny par po ziarnie, p < 0,05, przy N = wszystkie) ORAZ nachylenie krzywej ruchów na T4 od log N jest ujemne u A (przedział bootstrap 95% poniżej 0)",
+  "odrzucone": "A nie lepsze od B ani od D na T4 przy N = wszystkie (różnica ≤ 0 albo p ≥ 0,05 przy 12 ziarnach), albo krzywa A na T4 płaska (przedział nachylenia obejmuje 0) przy spadającej krzywej T0",
+  "nierozstrzygniete": "inne przypadki; także gdy żadne ramię nie odstaje od TREN_BEZ_LAMP na T4"
+ },
+ "przewidywania": [
+  {
+   "tekst": "C najlepsze na T0 przy każdym N",
+   "p": 0.7
+  },
+  {
+   "tekst": "krzywa ruchów na T4 płaska u wszystkich ramion przy N ≤ 100",
+   "p": 0.6
+  },
+  {
+   "tekst": "A lepsze od B na T4 przy N = wszystkie",
+   "p": 0.35
+  },
+  {
+   "tekst": "D nie lepsze od TREN_BEZ_LAMP na żadnej warstwie",
+   "p": 0.8
+  },
+  {
+   "tekst": "na G+ żadne ramię nie dochodzi do kryterium w więcej niż 2 z 30 gier",
+   "p": 0.85
+  }
+ ],
+ "strojenie": "pilot: 1 ziarno, N = 10 i wszystkie, budżet 60 tys. ruchów i 2000 kroków; lr i wielkość sieci wspólne dla ramion (lr 6e-4 jak w etapie 3); strojenie lr w siatce 3e-4 / 6e-4 / 1,2e-3 dla każdego ramienia osobno przed biegiem głównym na ziarnach 90, 91",
+ "tylko_symulacja": true,
+ "model_jezykowy": null,
+ "zatrzymania": [
+  "po pilocie: szacunek czasu i pytanie do użytkownika",
+  "przed czymkolwiek płatnym (serwer, GPU, model językowy) i poza symulacją"
+ ]
+}
