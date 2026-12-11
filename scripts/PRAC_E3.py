@@ -94,7 +94,7 @@ def epizod(prawo, przyklady, gracz, rng, losowy=False, p_los=0.15):
     gracz.reset()
     for ruch in range(30):
         if e is None:
-            e = przyklady[rng.integers(len(przyklady))]
+            e = daj_przyklad(prawo, przyklady, rng)
             zn = Z.znaki("przyklad", e)
             x += zn; w += [True] + [False] * 3  # znak PRZYKŁAD po próbie jest przewidywalny, klocki przykładu nie
             gracz.widzi("przyklad", e, None, None)
@@ -117,31 +117,47 @@ def epizod(prawo, przyklady, gracz, rng, losowy=False, p_los=0.15):
     return x, w
 
 
-N_PRZ = 12  # przykładów na prawo w banku (losowanie przykładu dla praw „plansza” trwa dziesiątki ms, a gra kilka)
+N_PRZ = 120  # tyle przykładów ma w banku prawo o zakresie „plansza” (tam losowanie trwa dziesiątki ms); przy wierszach i kolumnach przykład jest losowany na świeżo.
+# Do 2026-12-11 KAŻDE prawo miało tylko 12 przykładów: mózg mógł wykuć „przykład → prawo” (strata lampy M1 spadła poniżej najlepszej możliwej) zamiast uczyć się gry.
 
 
 def _bank(a):
+    """[(prawo, przykłady [N_PRZ, 3] dla zakresu plansza albo None)] — tylko prawa, dla których runda da się ułożyć."""
     P, out = M.przestrzen(), []
     for h in a:
-        pr, rng = P.prawo(h), np.random.default_rng([9, int(h)])
-        x = [pr.przyklad(rng) for _ in range(N_PRZ)]
-        x = [y for y in x if y is not None]
-        if x:
-            out.append((h, (x * N_PRZ)[:N_PRZ]))
+        pr, rng, e = P.prawo(h), np.random.default_rng([9, int(h)]), None
+        if pr.przyklad(rng) is None:
+            continue
+        if P.z[h] == 2:
+            x = [pr.przyklad(rng) for _ in range(N_PRZ)]
+            x = [y for y in x if y is not None]
+            e = np.array((x * N_PRZ)[:N_PRZ])
+        out.append((h, e))
     return out
 
 
 def bank(rot, P=8):
-    """Grywalne prawa treningowe rotacji i po 12 przykładów do każdego: (h [n], przykłady [n, 12, 3])."""
-    f = OUT / f"bank_r{rot}.npz"
+    f = OUT / f"bank2_r{rot}.npz"
     if not f.exists():
         OUT.mkdir(parents=True, exist_ok=True)
         h = np.flatnonzero(M.warstwy(rot)[0] == 0).tolist()
         with Pool(P) as pool:
-            r = list(itertools.chain.from_iterable(pool.imap(_bank, [h[a:a + 20] for a in range(0, len(h), 20)])))
-        np.savez_compressed(f, h=np.array([x[0] for x in r]), e=np.array([x[1] for x in r]))
+            r = list(itertools.chain.from_iterable(pool.imap(_bank, [h[a:a + 5] for a in range(0, len(h), 5)])))
+        np.savez_compressed(f, h=np.array([x[0] for x in r]), e=np.array([x[1] if x[1] is not None else np.full((N_PRZ, 3), -1) for x in r]))
     d = np.load(f)
     return d["h"], d["e"]
+
+
+def daj_przyklad(prawo, bank_e, rng):
+    """Świeży przykład: plansza — z banku; wiersz — dowolna trójka spełniająca regułę (rozwiązywalność nie zależy od przykładu); kolumna — losowany do skutku."""
+    if prawo.z == 2:
+        return bank_e[rng.integers(len(bank_e))]
+    if prawo.z == 0:
+        return TR[rng.choice(prawo.idx)]
+    e = None
+    while e is None:
+        e = prawo.przyklad(rng)
+    return e
 
 
 def pula(rot, nazwa):
@@ -168,7 +184,7 @@ def porcja(a):
 
 
 def dane(rot, nazwa, ep, P=8):
-    f = OUT / f"dane_r{rot}_{nazwa}.npz"
+    f = OUT / f"dane_r{rot}_{nazwa}{'' if ep == 60000 else f'_{ep // 1000}k'}_v2.npz"
     if f.exists():
         return f
     OUT.mkdir(parents=True, exist_ok=True)
@@ -199,10 +215,10 @@ def zamiany():
 
 
 # ---------- trening ----------
-def trening(rot, wariant, kroki=4000, ep=60000, d=256, wsad=12000, lr=6e-4, seed=0, log=print):
+def trening(rot, wariant, kroki=4000, ep=60000, d=256, wsad=12000, lr=6e-4, seed=0, log=print, dopisek=""):
     ust, dev = WARIANTY[wariant], "mps"
     torch.mps.set_per_process_memory_fraction(0.5)
-    f = OUT / f"mozg_r{rot}_{wariant}.pt"
+    f = OUT / f"mozg_r{rot}_{wariant}{dopisek}.pt"
     z = np.load(dane(rot, ust["pula"], ep))
     X, W, h = z["X"].astype(np.int64), z["W"], z["h"]
     rng = np.random.default_rng([seed, 51])
@@ -277,6 +293,7 @@ def trening(rot, wariant, kroki=4000, ep=60000, d=256, wsad=12000, lr=6e-4, seed
 def wczytaj(rot, wariant, dev="mps"):
     torch.mps.set_per_process_memory_fraction(0.5)
     z = torch.load(OUT / f"mozg_r{rot}_{wariant}.pt", weights_only=False)
+    wariant = z["wariant"]
     m = Z.Mozg(d=z["d"], obiekty=WARIANTY[wariant].get("obiekty", False), cel=WARIANTY[wariant].get("cel", False))
     m.load_state_dict(z["stan"])
     return m.to(dev).eval()
@@ -291,7 +308,7 @@ def prawa_testowe(rot, n, ktore="test"):
     kod = {"T0": "trening", "T1": w + "T1", "T2": w + "T2", "T3a": w + "T3a", "T3b": "T3b", "T4": w + "T4"}
     out = []
     for k, e in kod.items():
-        maska = (et == B.ETYKIETY.index(e)) & {"T4": P.g <= 2, "T3b": ip > 0, "T2": il > 0}.get(k, True)
+        maska = np.isin(np.arange(len(et)), pula(rot, "300")[0]) if k == "T0" else (et == B.ETYKIETY.index(e)) & {"T4": P.g <= 2, "T3b": ip > 0, "T2": il > 0}.get(k, True)
         kom, got = np.flatnonzero(maska), []
         for h in rng.permutation(kom):
             if P.prawo(h).przyklad(np.random.default_rng([rot, 98, int(h)])) is not None:
@@ -486,6 +503,7 @@ if __name__ == "__main__":
     ap.add_argument("--pula", default="300")
     ap.add_argument("--ep", type=int, default=60000)
     ap.add_argument("--kroki", type=int, default=4000)
+    ap.add_argument("--dopisek", default="", help="dopisek do nazwy pliku wag, np. _dl")
     ap.add_argument("--n", type=int, default=50)
     ap.add_argument("--tau", type=float, default=0.34)
     ap.add_argument("-P", type=int, default=8)
@@ -493,7 +511,7 @@ if __name__ == "__main__":
     if a.etap == "dane":
         dane(a.rot, a.pula, a.ep, a.P)
     elif a.etap == "trening":
-        trening(a.rot, a.wariant, a.kroki, a.ep)
+        trening(a.rot, a.wariant, a.kroki, a.ep, dopisek=a.dopisek)
     else:
         t0, lista, lm = time.time(), prawa_testowe(a.rot, a.n), None
         if a.wariant in ODNIESIENIA:
@@ -501,7 +519,7 @@ if __name__ == "__main__":
             with Pool(a.P) as pool:
                 w = pool.map(gra_odniesienia, [(a.rot, a.wariant, el) for el in lista], chunksize=1)
         else:
-            G = Z.Gracz(wczytaj(a.rot, a.wariant.split("_")[0]), tau=a.tau)
+            G = Z.Gracz(wczytaj(a.rot, a.wariant if a.wariant != "M4_OBCA" else "M4"), tau=a.tau)
             if a.wariant.startswith("M4"):
                 lm = M4(G, np.random.default_rng([a.rot, 71]), a.tau, obca=a.wariant == "M4_OBCA")
                 w = gra(a.rot, lista, lambda akt, hist, e: lm.ruchy(hist, e))

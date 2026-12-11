@@ -93,10 +93,23 @@ def test_hipotezy_mozgu_sprawdza_kod(P, monkeypatch):
 
 def test_warstwy_sa_nowe_dla_gracza_znajacego_tylko_trening(P):
     """Prawo odłożonej rodziny w ogóle nie występuje w puli treningowej, a pula ma tylko prawa z etykietą trening."""
-    if not (E.OUT / "bank_r2.npz").exists():
+    if not (E.OUT / "bank2_r2.npz").exists():
         pytest.skip("brak banku przykładów")
     h = set(E.pula(2, "wszystkie")[0].tolist())
     et = M.warstwy(2)[0]
     assert all(et[x] == 0 for x in h) and len(E.pula(2, "300")[0]) == 300
     for w, x, _ in E.prawa_testowe(2, 3):
         assert (x in h) if w == "T0" else w == "G+" or x not in h
+
+
+def test_przyklad_nie_zdradza_prawa(P):
+    """Dane treningowe: prawo wierszowe i kolumnowe ma setki różnych przykładów (przy 12 mózg uczył się ich na pamięć), a każdy przykład jest poprawny."""
+    rng = np.random.default_rng(4)
+    for z in (0, 1):
+        for h in rng.choice(np.flatnonzero((P.g == 2) & (P.z == z)), 6, replace=False):
+            pr = P.prawo(int(h))
+            if pr.przyklad(np.random.default_rng(0)) is None:
+                continue
+            x = [tuple(E.daj_przyklad(pr, None, rng)) for _ in range(150)]
+            assert len(set(x)) > 60 or len(set(x)) >= 0.5 * len(pr.idx)
+            assert all(B.wypelnienie(pr.tab, pr.z, np.array(e), rng) is not None for e in list(dict.fromkeys(x))[:8])
