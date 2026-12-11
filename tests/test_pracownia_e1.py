@@ -147,3 +147,59 @@ def test_hipoteza_psujaca_sie_w_trakcie_odpada(M):
     assert not u._zgodna(h, ("gotowe", B, False)) and not u._zgodna(h, ("gotowe", B, True)) and h.zepsuta
     with pytest.raises(NameError):
         M.HipPython("r > 1")
+
+
+ZAPIS_GPLUS = dict(LUSTRO_KOL="all(p[2][k][{a}] == p[0][k][{a}] and p[1][k][{a}] != p[0][k][{a}] for k in range(3))", SASIEDNIE="all(p[w][k][{a}] == p[w-1][(k-{d})%3][{a}] for w in range(1,3) for k in range(3))")
+
+
+def zapis(prawo):
+    return ZAPIS_GPLUS[prawo.rodzaj].format(a=prawo.a, d=prawo.d)
+
+
+def test_pytanie_przy_prawie_spoza_gramatyki_cos_mowi(M):
+    """Dla każdego prawa G⁺ i każdego przykładu są pytania z odpowiedzią TAK i z odpowiedzią NIE, odpowiedź zgadza się z definicją, a każde dwa prawa da się rozróżnić pytaniem."""
+    B, rng = M.B, np.random.default_rng(1)
+    q = B.TR[B.QTR]
+    for _ in range(25):
+        e = rng.integers(24, size=3)
+        odp = [p.rzedy(q, e) for p in B.G_PLUS_B]
+        for p, o in zip(B.G_PLUS_B, odp):
+            assert 0.003 < o.mean() < 0.9, (p.opis, o.mean())
+    rozne = np.zeros((6, 6), bool)
+    for _ in range(25):
+        e = rng.integers(24, size=3)
+        odp = [p.rzedy(q, e) for p in B.G_PLUS_B]
+        rozne |= np.array([[(a != b).any() for a in odp] for b in odp])
+    assert (rozne | np.eye(6, dtype=bool)).all()
+    w3 = np.array([[a, b, c] for a in range(24) for b in range(24) for c in range(24)])
+    for p in B.G_PLUS_B:  # definicja: istnieje wiersz 3, z którym plansza spełnia prawo
+        e = rng.integers(24, size=3)
+        o = p.rzedy(q, e)
+        for i in [*np.flatnonzero(o)[:3], *np.flatnonzero(~o)[:3]]:
+            pl = np.stack([np.broadcast_to(e, w3.shape), np.broadcast_to(q[i], w3.shape), w3], 1)
+            assert p.plansze(pl).any() == o[i]
+
+
+def test_kod_umie_zagrac_kazde_trafnie_zaproponowane_prawo_spoza_gramatyki(M, monkeypatch):
+    """Model, który od razu podaje prawdziwe prawo G⁺ (jako wyrażenie Pythona), musi wygrać w 3 ruchach; prawda nigdy nie odpada po pytaniach."""
+    B, P = M.B, M.przestrzen()
+    for j, prawo in enumerate(B.G_PLUS_B):
+        h, rng = M.HipPython(zapis(prawo)), np.random.default_rng(j)
+        for _ in range(12):
+            e = prawo.przyklad(rng)
+            x = h.wypelnij(e, rng)
+            assert x is not None and prawo.plansze(np.vstack([e, x])[None])[0] and len(set(x.ravel().tolist())) == 6, prawo.opis
+            t = rng.permutation(24)[:3]
+            assert h.w_wierszu_2(e, t) == bool(prawo.rzedy(t[None], e)[0])
+        pusty = dict(nie=False, warunek="-")
+        odp = dict(hipotezy=[dict(zakres="plansza", forma="python", a=pusty, b=pusty, c=pusty, python=zapis(prawo))])
+        monkeypatch.setattr(M, "pytaj", lambda *a, **k: dict(klucz="x", odpowiedz=odp, koszt_usd=0.0, tokeny_we=1, tokeny_wy=1, opoznienie_s=0.0, z_pamieci=False))
+        u = M.LlmElim(rng=np.random.default_rng(j), tau=1.0, slepy="pytanie")
+        w = M.sesja(u, [prawo], 50 + j, M.Nauczyciel("brak", 50 + j), P)[0]
+        assert w["proby_do_kryterium"] == 3, (prawo.opis, w["proby_do_kryterium"])
+        zly = dict(hipotezy=[dict(odp["hipotezy"][0], python="p[0][0][0] != p[0][0][0]")])
+        kolej = iter([zly, zly, odp, odp])  # pierwsze dwa wywołania (oba w ruchu 1) dają tylko hipotezę nie do zagrania: odpada, uczeń pyta, potem dostaje prawdę
+        monkeypatch.setattr(M, "pytaj", lambda *a, **k: dict(klucz="x", odpowiedz=next(kolej), koszt_usd=0.0, tokeny_we=1, tokeny_wy=1, opoznienie_s=0.0, z_pamieci=False))
+        u = M.LlmElim(rng=np.random.default_rng(j), tau=1.0, slepy="pytanie")
+        w = M.sesja(u, [prawo], 70 + j, M.Nauczyciel("brak", 70 + j), P, budzet=6)[0]
+        assert w["ruchy"][0]["rodzaj"] == "pytanie" and w["proby_do_kryterium"] is not None and w["proby_do_kryterium"] <= 5

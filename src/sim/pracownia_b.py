@@ -87,7 +87,7 @@ class PrawoB(Prawo):
 
 class PlusB:
     """G⁺ w wersji 0b (znane tylko generatorowi): LUSTRO_KOL — wiersz 3 powtarza wiersz 1 co do atrybutu, a wiersz 2 różni się od niego
-    w każdej kolumnie; SASIEDNIE — każdy wiersz to poprzedni przesunięty cyklicznie o d pól (co do atrybutu). Pytanie o samą trójkę nic nie mówi."""
+    w każdej kolumnie; SASIEDNIE — każdy wiersz to poprzedni przesunięty cyklicznie o d pól (co do atrybutu)."""
     z = -1
 
     def __init__(s, rodzaj, atr, d=1):
@@ -100,8 +100,11 @@ class PlusB:
             return (x[:, 2] == x[:, 0]).all(1) & (x[:, 1] != x[:, 0]).all(1)
         return (x[:, 1] == np.roll(x[:, 0], s.d, 1)).all(1) & (x[:, 2] == np.roll(x[:, 1], s.d, 1)).all(1)
 
-    def rzedy(s, t):
-        return np.ones(len(t), bool)
+    def rzedy(s, t, e):
+        """Pytanie przy prawie spoza gramatyki: czy ta trójka mogłaby stać w wierszu 2 pod przykładem e (czyli czy istnieje wiersz 3, z którym plansza spełni prawo).
+        Do 2026-12-11 lampa mówiła tu zawsze TAK, więc pytanie nic nie dawało — patrz findings 1zw."""
+        x, w = TYPY[t][..., s.a], TYPY[np.asarray(e)][:, s.a]
+        return (x != w).all(1) if s.rodzaj == "LUSTRO_KOL" else (x == np.roll(w, s.d)).all(1)
 
     def przyklad(s, rng):
         return rng.integers(N, size=3)

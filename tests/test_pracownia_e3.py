@@ -30,7 +30,7 @@ def test_zapis_gry_zgadza_sie_z_sedzia_i_daje_sie_odczytac(P):
         assert len(x) == len(w) <= E.DL and x[0] == Z.START and not any(v for v, t in zip(w, x) if t == Z.START)
         ev, pr = E.zdarzenia(x)
         for rodzaj, e, co, lampa in ev:
-            assert lampa == (bool(prawo.rzedy(co[None])[0]) if rodzaj == "pytanie" else bool(prawo.plansze(np.vstack([e, co])[None])[0]))
+            assert lampa == (bool(prawo.rzedy(co[None], e)[0]) if rodzaj == "pytanie" else bool(prawo.plansze(np.vstack([e, co])[None])[0]))
         ok = E.zgodne(np.arange(0, P.n12), ev, pr)
         assert ok[i] and ok.mean() < 0.5  # prawda zawsze zostaje, reszta odpada
 

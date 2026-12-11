@@ -56,7 +56,7 @@ if __name__ == "__main__":
                     seria, n_got = (seria + 1 if lampa else 0), n_got + 1
                 else:
                     o = S.wykonaj_pytanie(co)
-                    lampa = bool((o >= 0).all() and prawo.rzedy(o[None])[0])
+                    lampa = bool((o >= 0).all() and prawo.rzedy(o[None], e)[0])
                 S.lampa(lampa)
                 tekst("Ruch\nRodzaj\nLampa\nSeria", f"{ruch} / {M.BUDZET}\n{'PROBA' if rodzaj == 'gotowe' else 'PYTANIE'}\n{'TAK' if lampa else 'NIE'}\n{seria} / 3")
                 S._krok(500)  # sekunda na obejrzenie lampy

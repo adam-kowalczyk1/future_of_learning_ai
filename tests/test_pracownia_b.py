@@ -87,7 +87,7 @@ def test_losowy_i_g_plus(E):
         e = prawo.przyklad(rng)
         los = np.array([np.vstack([e, rng.permutation(N)[:6].reshape(2, 3)]) for _ in range(20000)])
         assert prawo.plansze(los).mean() <= B.P_MAX
-        assert prawo.rzedy(los[:, 0]).all()
+        assert prawo.rzedy(los[:, 1], e).shape == (len(los),)
     rodzaj, co = E.Losowy(rng).akcja(None)
     assert rodzaj == "gotowe" and len(set(co.ravel().tolist())) == 6
 

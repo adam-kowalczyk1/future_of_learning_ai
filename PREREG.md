@@ -2158,3 +2158,12 @@ Czas: ok. 10 min na ziarno (bieg E9 trwał 564 s) + powtórzenie uczenia; 12 zia
 **Co widziałem:** wyniki wersji z limitem na tych samych prawach (Iteracja 106); wersji bez limitu jeszcze nie.
 
 **Dopisek 106b-1 (2026-12-10 22:06 UTC) — błąd w kodzie, bieg przerwany po 21 z 36 sesji i wznowiony.** Model zaproponował wyrażenie Pythona, które wysypuje się dopiero na części plansz (niezdefiniowana nazwa za `or`), i to zatrzymywało cały bieg. Poprawka: taka hipoteza odpada jak każda sprzeczna z historią (test w `tests/test_pracownia_e1.py`). Gotowe sesje bez zmian, ich wyników nie czytałem; reguły bez zmian.
+
+## Iteracja 106c — Pracownia, G⁺ po naprawie: model z eliminacją tylko na prawach spoza gramatyki (2026-12-11 09:10 UTC, zegar systemowy; gałąź pomiary-lokalne)
+
+**Skąd:** polecenie użytkownika po analizie 1zw („pytania w G⁺ muszą być informacyjne, a kod musi umieć zagrać każde trafnie zaproponowane prawo; potem tanio powtórz model z eliminacją tylko na G⁺; zapytaj, jeśli > 10 USD”).
+**Co zmienione w grze i uczniu (wszystko przed pierwszym wynikiem):** (1) pytanie przy prawie G⁺ znaczy teraz „czy ta trójka mogłaby stać w wierszu 2 pod bieżącym przykładem” (dotąd zawsze TAK); to zdanie jest w opisie gry dla modelu; (2) kod szuka planszy dla hipotezy w Pythonie w do 240 tys. losowaniach zamiast 3 tys.; (3) hipoteza w Pythonie jest sprawdzana także na pytaniach i odpada, gdy przy bieżącym przykładzie nie da się jej zagrać (dotąd żyła i blokowała nowe wywołania modelu); (4) bez pomysłu uczeń zadaje losowe pytanie zamiast losowej próby. Testy w `tests/test_pracownia_e1.py`: model podający prawdziwe prawo wygrywa w 3 ruchach przy każdym z 6 praw G⁺. **Wyniki nie są wprost porównywalne z 106 i 106b** (inna gra na G⁺).
+**Bieg:** ziarna 0–11, jedno prawo G⁺ na ziarno (te same co w 106), tylko prawo A, LLM_ELIM bez nauczyciela, bez limitu wywołań na prawo (najwyżej dwa na ruch), claude-haiku-5-5 low; tag `gplus2`. Bezpiecznik 10 USD.
+**Odczyt:** liczba praw odkrytych z 12; przy każdym sprawdzam w zapisie, czy ocalała hipoteza jest prawem. „Model sięga poza gramatykę”: ≥ 3 z 12. 0 z 12 przy naprawionej grze = model nie wymyśla takich praw (już nie: gra nie dawała szansy). Obok: ile propozycji łączy wiersze ze sobą, ruchy na oślep, koszt.
+**Przewidywania:** ≥ 1 z 12 — 0,3; ≥ 3 z 12 — 0,1; koszt > 10 USD — 0,05.
+

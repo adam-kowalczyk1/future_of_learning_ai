@@ -161,7 +161,7 @@ def sesja(uczen, prawa, seed, budzet=BUDZET):
         for proba in range(1, budzet + 1):
             rodzaj, co = uczen.akcja(e)
             if rodzaj == "pytanie":
-                lampa, pytan = bool(prawo.rzedy(co[None])[0]), pytan + 1
+                lampa, pytan = bool(prawo.rzedy(co[None], e)[0]), pytan + 1
             else:
                 assert len(set(co.ravel().tolist())) == 6
                 pl = np.vstack([e, co])[None]

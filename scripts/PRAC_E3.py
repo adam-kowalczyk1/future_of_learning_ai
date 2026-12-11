@@ -103,7 +103,7 @@ def epizod(prawo, przyklady, gracz, rng, losowy=False, p_los=0.15):
             rodzaj, co = ("pytanie", rng.permutation(N)[:3]) if not losowy or rng.random() < 0.5 else ("gotowe", rng.permutation(N)[:6].reshape(2, 3))
         else:
             rodzaj, co = gracz.akcja(e)
-        lampa = bool(prawo.rzedy(co[None])[0]) if rodzaj == "pytanie" else bool(prawo.plansze(np.vstack([e, co])[None])[0])
+        lampa = bool(prawo.rzedy(co[None], e)[0]) if rodzaj == "pytanie" else bool(prawo.plansze(np.vstack([e, co])[None])[0])
         zn = Z.znaki(rodzaj, co, lampa)
         x += zn; w += [not los] * (len(zn) - 1) + [True]
         if not losowy:
@@ -317,7 +317,7 @@ def gra(rot, lista, ruchy_f, budzet=30):
         R = ruchy_f(akt, [hist[i] for i in akt], [e[i] for i in akt])
         for i, (rodzaj, co) in zip(akt, R):
             co = np.asarray(co)
-            lampa = bool(pr[i].rzedy(co[None])[0]) if rodzaj == "pytanie" else bool(pr[i].plansze(np.vstack([e[i], co])[None])[0])
+            lampa = bool(pr[i].rzedy(co[None], e[i])[0]) if rodzaj == "pytanie" else bool(pr[i].plansze(np.vstack([e[i], co])[None])[0])
             hist[i] += Z.znaki(rodzaj, co, lampa)
             if rodzaj == "pytanie":
                 pyt[i] += 1

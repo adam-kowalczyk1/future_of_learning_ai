@@ -47,7 +47,7 @@ class GraPracownia:
         return o, o if (o >= 0).all() else None
 
     def sedzia(s, k, e, rodzaj, co):
-        return bool(s.prawa[k].plansze(np.vstack([e, co])[None])[0]) if rodzaj == "gotowe" else bool(s.prawa[k].rzedy(np.asarray(co)[None])[0])
+        return bool(s.prawa[k].plansze(np.vstack([e, co])[None])[0]) if rodzaj == "gotowe" else bool(s.prawa[k].rzedy(np.asarray(co)[None], e)[0])
 
     def opis_ruchu(s, rodzaj, co):
         return [M.NAZWY[int(t)] if t >= 0 else "—" for t in np.ravel(co)]

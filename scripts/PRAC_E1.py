@@ -59,7 +59,7 @@ LICZBA(atrybut: wartość = k albo <= k) — ile z trzech klocków ma tę warto�
 ODWZOROWANIE(rozmiar: takie same => v) — gdy pola 1 i 2 mają ten sam rozmiar, pole 3 ma v, inaczej drugi rozmiar. WARUNEK(a: pierwszy v => wszystkie w) — jeśli pole 1 ma wartość v, to wszystkie trzy mają wartość w.
 Pełna lista warunków (pisownia dokładna):
 {chr(10).join(sorted(ATOMY))}
-Zdarzają się też prawa spoza tej listy."""
+Zdarzają się też prawa spoza tej listy; przy nich PYTANIE znaczy: czy ta trójka mogłaby stać w wierszu 2 pod bieżącym przykładem."""
 
 ROLA_GOLY = """Twoja rola: gracz. Dostajesz historię gry i podajesz jeden następny ruch. W polu „hipoteza” zapisz krótko, jakie prawo teraz podejrzewasz; w „przewidywanie” — czy lampa powie TAK czy NIE po Twoim ruchu; w „pewnosc” — szansę (0–1), że przewidywanie jest trafne.
 „klocki”: 6 różnych nazw dla próby (wiersz 2, potem wiersz 3) albo 3 różne nazwy dla pytania."""
@@ -341,6 +341,7 @@ class HipPython:
                 raise ValueError("niedozwolona składnia")
         s.kod, s.opis = compile(drzewo, "<hipoteza>", "eval"), "python: " + wyr
         s._jedna(np.zeros((3, 3), int).tolist())
+        s.bez_wyjscia = set()
 
     def _jedna(s, b):
         return bool(eval(s.kod, dict(_FUNKCJE, __builtins__={}, p=[[_KROTKI[x] for x in r] for r in b])))  # jeden słownik: wyrażenia generatorowe widzą tylko globalne
@@ -356,9 +357,23 @@ class HipPython:
         return np.array(out)
 
     def wypelnij(s, e, rng):
-        los = np.array([rng.permutation(N)[:6].reshape(2, 3) for _ in range(3000)])
-        ok = np.flatnonzero(s.plansze(np.concatenate([np.broadcast_to(e, (len(los), 1, 3)), los], 1)))
-        return los[rng.choice(ok)] if len(ok) else None
+        """Losowe wypełnienie spełniające hipotezę. Szuka do 240 tys. losowań (kilka sekund): prawo z szansą 2 na 10 000 musi dać się zagrać — przy dawnych 3000 udawało się
+        tylko w 43% rund (findings 1zw)."""
+        if tuple(e) in s.bez_wyjscia:
+            return None
+        for n in (3000,) * 4 + (12000,) * 19:
+            los = rng.random((n, N)).argpartition(5, 1)[:, :6]
+            los = rng.permuted(los, axis=1).reshape(n, 2, 3)
+            ok = np.flatnonzero(s.plansze(np.concatenate([np.broadcast_to(e, (n, 1, 3)), los], 1)))
+            if len(ok):
+                return los[rng.choice(ok)]
+        s.bez_wyjscia.add(tuple(e))
+        return None
+
+    def w_wierszu_2(s, e, t):
+        """Odpowiedź na pytanie, gdyby hipoteza była prawem: czy trójka t w wierszu 2 pod przykładem e da się dokończyć jakimś wierszem 3."""
+        los = np.random.default_rng(0).integers(N, size=(1500, 3))
+        return bool(s.plansze(np.stack([np.broadcast_to(e, los.shape), np.broadcast_to(t, los.shape), los], 1)).any())
 
 
 def hipoteza(o):
@@ -388,9 +403,9 @@ class LlmElim(_Licznik):
     """Badany: model proponuje hipotezy (do K na wywołanie), kod odrzuca sprzeczne z historią epoki i wybiera ruch jak BAYES_EIG, tylko nad ocalałymi
     hipotezami (równe wagi). Epoka kończy się po kryterium albo po 30 ruchach. Model jest wołany, gdy nie ma żadnej ocalałej hipotezy (najwyżej `limit` razy na epokę)."""
 
-    def __init__(s, rng=None, tau=0.5, model=None, effort=None, K=8, limit=15, **_):
+    def __init__(s, rng=None, tau=0.5, model=None, effort=None, K=8, limit=15, slepy="proba", **_):
         s.rng, s.tau, s.model, s.effort, s.K, s.limit, s.wyw = rng or np.random.default_rng(0), tau, model or MODEL, effort or EFFORT, K, limit, []
-        s.e, s.nr, s.seria, s.runda, s.czeka, s.ost = None, 0, 0, 0, None, {}
+        s.e, s.nr, s.seria, s.runda, s.czeka, s.ost, s.slepy = None, 0, 0, 0, None, {}, slepy
         s._epoka()
 
     def _epoka(s):
@@ -402,9 +417,11 @@ class LlmElim(_Licznik):
     def _zgodna(s, h, ev):
         gram = h.czesci is None and h.z >= 0
         if ev[0] == "przyklad":
-            return not gram or ((h.z == 1 or bool(h.tab[ind(*ev[1])])) and B.wypelnienie(h.tab, h.z, ev[1], s.rng) is not None)
+            if not gram:  # runda zawsze jest rozwiązywalna, więc hipoteza, której przy tym przykładzie nie da się zagrać, odpada (wcześniej żyła i blokowała nowe pomysły)
+                return h.wypelnij(ev[1], s.rng) is not None
+            return (h.z == 1 or bool(h.tab[ind(*ev[1])])) and B.wypelnienie(h.tab, h.z, ev[1], s.rng) is not None
         if ev[0] == "pytanie":
-            return not gram or bool(h.tab[ind(*ev[1])]) == ev[2]
+            return (bool(h.tab[ind(*ev[1])]) if gram else h.w_wierszu_2(ev[3], ev[1])) == ev[2]
         return bool(h.plansze(ev[1][None])[0]) == ev[2] and not getattr(h, "zepsuta", False)
 
     def _dodaj(s, ev):
@@ -445,6 +462,8 @@ class LlmElim(_Licznik):
         s.ost = dict(hipotezy=[h.opis for h in s.hip], odrzuconych=len(s.odrz), wolan_w_epoce=s.wolan)
         if not kand:
             s.ost["szansa"] = None
+            if s.slepy == "pytanie":  # brak pomysłu: pytanie o losową trójkę mówi więcej niż losowa plansza (która prawie zawsze daje NIE)
+                return "pytanie", s.rng.permutation(N)[:3]
             return "gotowe", s.rng.permutation(N)[:6].reshape(2, 3)
         pf = np.array([np.mean([h.plansze(np.vstack([e, k])[None])[0] for h in s.hip]) for k in kand])
         gram = [h for h in s.hip if h.z >= 0]
@@ -466,14 +485,14 @@ class LlmElim(_Licznik):
         s.linie.append(ruch_txt(s.nr, rodzaj, co, lampa))
         if rodzaj == "gotowe":
             s.seria = s.seria + 1 if lampa else 0
-        s._dodaj((rodzaj, np.vstack([s.e, co]) if rodzaj == "gotowe" else co, bool(lampa)))
+        s._dodaj((rodzaj, np.vstack([s.e, co]) if rodzaj == "gotowe" else co, bool(lampa), s.e))
         if s.seria == Z_RZEDU or s.ruchow >= BUDZET:
             s.seria = 0
             s._epoka()
 
 
 UCZNIOWIE = {"WYCZERPUJACY": lambda **k: ZnawcaK(tryb="wycz", rng=k["rng"]), "BAYES_MAP": lambda **k: ZnawcaK(tryb="map", rng=k["rng"]),
-             "BAYES_EIG": lambda **k: ZnawcaK(tryb="eig", tau=k["tau_b"], eps=k["eps"], rng=k["rng"]), "LLM_GOLY": lambda **k: LlmGoly(), "LLM_ELIM": lambda **k: LlmElim(rng=k["rng"], tau=k["tau_e"], limit=k.get("limit", 15))}
+             "BAYES_EIG": lambda **k: ZnawcaK(tryb="eig", tau=k["tau_b"], eps=k["eps"], rng=k["rng"]), "LLM_GOLY": lambda **k: LlmGoly(), "LLM_ELIM": lambda **k: LlmElim(rng=k["rng"], tau=k["tau_e"], limit=k.get("limit", 15), slepy=k.get("slepy", "proba"))}
 Z_MODELEM = ("LLM_GOLY", "LLM_ELIM")
 
 
@@ -491,7 +510,7 @@ def sesja(uczen, prawa, seed, naucz, P, budzet=BUDZET):
             rodzaj, co = uczen.akcja(e)
             lampa = None
             if rodzaj == "pytanie":
-                lampa, pytan = bool(prawo.rzedy(co[None])[0]), pytan + 1
+                lampa, pytan = bool(prawo.rzedy(co[None], e)[0]), pytan + 1
             elif rodzaj == "gotowe":
                 pl = np.vstack([e, co])[None]
                 lampa = bool(prawo.plansze(pl)[0])
@@ -572,6 +591,8 @@ def uklad_warstwy(seed, n_plus=1):
 
 def zadanie(arg):
     tag, seed, nr, skad, a, b, nazwa, kanal, ust = arg
+    ust = dict(ust)
+    bez_b = ust.pop("bez_b", False)
     f = OUT / f"{tag}_{nazwa}_{kanal}_s{seed}_p{nr}.json"
     if f.exists():
         return f.name, 0.0
@@ -580,7 +601,8 @@ def zadanie(arg):
     u = UCZNIOWIE[nazwa](rng=np.random.default_rng([seed, nr, 5]), **ust)
     naucz = Nauczyciel(kanal, seed * 1000 + nr, ukryty=ust.get("ukryty"))
     t0 = time.time()
-    w = sesja(u, [A, P.prawo(b)], seed * 1000 + nr, naucz, P)
+    w = sesja(u, [A] if bez_b else [A, P.prawo(b)], seed * 1000 + nr, naucz, P)
+    w += [dict(w[0], prawo=None, ruchy=[], usd=0.0, s_modelu=0.0)] if bez_b else []
     o = dict(tag=tag, seed=seed, para=nr, skad=skad, a=a, b=b, uczen=nazwa, kanal=kanal, ustawienia=ust, gleb=int(P.g[a]) if skad != "G+" else None, zakres=int(P.z[a]) if skad != "G+" else None,
              **(dict(rot=seed % len(RODZINY), rodzina_T4=RODZINY[seed % len(RODZINY)], pokrycie=int(warstwy(seed % len(RODZINY))[1][a]), pokrycie_lit=int(warstwy(seed % len(RODZINY))[2][a])) if skad in WARSTWY else {}),
              model=MODEL if nazwa in Z_MODELEM or kanal == "tekst" else None, effort=EFFORT, zapytania=skrot_zapytan(), A=w[0], B=w[1], od_nowa=getattr(u, "od_nowa", None), czas_s=round(time.time() - t0, 1))
@@ -605,6 +627,8 @@ if __name__ == "__main__":
     ap.add_argument("--eps", type=float, default=0.05)
     ap.add_argument("--ukryty", default=None)
     ap.add_argument("--limit", type=int, default=None, help="ile wywołań modelu na prawo (LLM_ELIM); domyślnie 15")
+    ap.add_argument("--slepy", default=None, choices=["proba", "pytanie"], help="co robi LLM_ELIM bez pomysłu (domyślnie: losowa próba)")
+    ap.add_argument("--bez_b", type=int, default=0, help="1 = tylko prawo A")
     ap.add_argument("--tylko", default=None, help="tylko te warstwy, np. G+,T4,T0 (numery par jak w pełnym układzie)")
     ap.add_argument("-P", type=int, default=8)
     a = ap.parse_args()
@@ -612,7 +636,7 @@ if __name__ == "__main__":
     if a.etap == "generator":
         (LOGI / "generator_b12.json").write_text(json.dumps(E.test_generatora(), ensure_ascii=False, indent=1))
     else:
-        ust = dict(tau_b=a.tau_b, tau_e=a.tau_e, eps=a.eps, **({"ukryty": a.ukryty} if a.ukryty else {}), **({"limit": a.limit} if a.limit else {}))
+        ust = dict(tau_b=a.tau_b, tau_e=a.tau_e, eps=a.eps, **({"ukryty": a.ukryty} if a.ukryty else {}), **({"limit": a.limit} if a.limit else {}), **({"slepy": a.slepy} if a.slepy else {}), **({"bez_b": True} if a.bez_b else {}))
         zad = [(a.tag, int(s), nr, skad, x, y, w.split(":")[0], w.split(":")[1], ust) for s in a.seeds.split(",") for nr, (skad, x, y) in enumerate(uklad_warstwy(int(s), a.n_plus) if a.warstwy else uklad(int(s), a.n, a.n_plus)) for w in a.warunki.split(",") if not a.tylko or skad in a.tylko.split(",")]
         usd = 0.0
         with Pool(a.P) as pool:

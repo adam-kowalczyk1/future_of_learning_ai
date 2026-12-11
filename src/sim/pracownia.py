@@ -143,8 +143,8 @@ class Prawo:
             ok &= s.tab[ind(B[:, 0, :], B[:, 1, :], B[:, 2, :])].all(1)
         return ok
 
-    def rzedy(s, t):
-        """Lampa po ruchu-pytaniu: t[m, 3] typy trójki na podkładce."""
+    def rzedy(s, t, e=None):
+        """Lampa po ruchu-pytaniu: t[m, 3] typy trójki na podkładce. (e — bieżący przykład — ma znaczenie tylko dla praw spoza gramatyki.)"""
         return s.tab[ind(t[:, 0], t[:, 1], t[:, 2])]
 
     def plansza_losowa(s, rng):
