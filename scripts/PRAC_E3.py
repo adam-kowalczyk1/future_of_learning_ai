@@ -268,6 +268,7 @@ def trening(rot, wariant, kroki=4000, ep=60000, d=256, wsad=12000, lr=6e-4, seed
                 r = dict(krok=krok, min=round((time.time() - t0) / 60, 2), strata=float(torch.stack(sr).mean()), **{k: float(np.mean([float(q[k]) for q in v])) for k in v[0]})
                 sr = []
                 hist.append(r)
+                assert np.isfinite(r["strata"]), f"{wariant}: trening się rozsypał w kroku {krok}"
                 log(wariant, r, flush=True)
     torch.save(dict(stan={k: v.cpu() for k, v in m.state_dict().items()}, d=d, wariant=wariant, rot=rot, kroki=krok, minut=(time.time() - t0) / 60, hist=hist, seed=seed, parametry=sum(p.numel() for p in m.parameters())), f)
     log(f"koniec treningu {wariant} r{rot}: {krok} kroków, {sum(p.numel() for p in m.parameters()) / 1e6:.2f} mln parametrów", flush=True)

@@ -74,7 +74,11 @@ class Mozg(nn.Module):
         h, nowa, j = s._wejscie(x, zd, mi), [], 0
         m3 = maska.repeat(3, 1, 1, 1) if s.obiekty and maska is not None else None
         for w in s.wspolne:
-            h, p = w(h, m3, None if pam is None else pam[j])
+            if pam is None:  # kanały po kolei: przy paczce > ok. 256 karta Maca (MPS, torch 2.11) liczy złe gradienty uwagi — sprawdzone wobec procesora
+                cz = [w(q, maska) for q in h.chunk(3)]
+                h, p = torch.cat([q[0] for q in cz]), tuple(torch.cat([q[1][k] for q in cz]) for k in (0, 1))
+            else:
+                h, p = w(h, m3, pam[j])
             nowa.append(p); j += 1
         if s.obiekty:
             h = h.view(3, x.shape[0], *h.shape[1:]).sum(0)
