@@ -1,0 +1,35 @@
+{
+ "z limitem 15 (36 sesji)": {
+  "sesji": 36,
+  "propozycji_wszystkich": 2416,
+  "jako_spoza_listy": 157,
+  "sesji_z_taka": 34,
+  "w_tym_i_tak_w_gramatyce_co_najmniej": 88,
+  "osobno_dla_kazdej_linii": 109,
+  "prawdziwych": 0,
+  "losy": {
+   "ocalała: sprawdzona próbą i obalona": 31,
+   "sprzeczna z historią": 119,
+   "ocalała: niesprawdzona (nie dała się zagrać albo skończył się budżet)": 5,
+   "nieczytelna": 2
+  },
+  "sesji_z_lampa_TAK_w_probie": 8
+ },
+ "bez limitu (12 sesji)": {
+  "sesji": 12,
+  "propozycji_wszystkich": 2177,
+  "jako_spoza_listy": 144,
+  "sesji_z_taka": 12,
+  "w_tym_i_tak_w_gramatyce_co_najmniej": 85,
+  "osobno_dla_kazdej_linii": 107,
+  "prawdziwych": 0,
+  "losy": {
+   "ocalała: sprawdzona próbą i obalona": 10,
+   "sprzeczna z historią": 123,
+   "nieczytelna": 4,
+   "ocalała: niesprawdzona (nie dała się zagrać albo skończył się budżet)": 4,
+   "powtórka": 3
+  },
+  "sesji_z_lampa_TAK_w_probie": 1
+ }
+}
