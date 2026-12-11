@@ -353,3 +353,20 @@ Komórki: (niska D, wysokie F) — „trzeba pytać”; (niska D, niskie F) — 
 **Przewidywania do prerejestracji:** zysk pytania największy w (niska D, wysokie F), ≈ 0 w (niska D, niskie F) i w komórkach o wysokiej D; zmierzony zysk rośnie z EVPI. Obalenie: zysk podobny we wszystkich komórkach albo brak związku z EVPI.
 
 **Powiązanie z R4 (analiza 2 wyżej):** w R4 sprawdzić odsetek stanów, w których 1 i 5 modeli wybierają RÓŻNE pchnięcie — jeśli mały, brak zysku z lepszej prognozy ma to samo wyjaśnienie co E13: dokładność, która nie zmienia decyzji, nic nie daje.
+
+## E11P — Alicja i Bob w Pracowni: rywalizacja, która tworzy trudność (PROPOZYCJA, 2026-12-11, decyzja użytkownika „Tak”)
+
+**Skąd:** pomysł użytkownika „dodajmy rywalizację”. Zwykły wyścig dwóch sieci na tej samej lampie nie daje nowej informacji (por. R4: 5 modeli obok siebie — lepszy model, nie szybszy powrót). Rywalizacja ma sens, gdy jeden gracz TWORZY trudność dla drugiego (asymetryczna gra ze sobą: Sukhbaatar i in. 2017, OpenAI 2021; nauczyciel–uczeń z programem nauczania: Matiisen i in. 2017; GoalGAN). E11 (pchanie) przeniesione do Pracowni.
+
+**Gracze:**
+- **Bob** — mały mózg z etapu 3 (ten wariant, który na T0 naprawdę nauczył się gry; WARUNEK WSTĘPNY: najpierw naprawić niedouczenie M0–M3 na T0). Uczy się z partii na prawach, które daje Alicja.
+- **Alicja** — generator praw w SZERSZYM języku niż gramatyka G (G + nowe prymitywy, np. symetria kolumn, relacja między sąsiednimi wierszami, liczenie po planszy). Nagroda Alicji: Bob odgaduje prawo, ale z wysiłkiem (liczba prób w zadanym paśmie, np. 8–30) albo postęp Boba na danym typie praw; 0 za prawo nieodgadnione (żeby nie wymyślała prawa niemożliwego) i 0 za zbyt łatwe. Sprawdzian „da się odgadnąć”: uczeń bayesowski znający język Alicji osiąga kryterium w budżecie.
+- **Zakaz przecieku:** rodziny G⁺ i T4 użyte w teście NIE mogą należeć do języka Alicji (rotacja rodzin odkładanych jak w etapie 1; test nowości przez kompresję między regułami Alicji a regułami testowymi).
+
+**Ramiona (ta sama liczba partii i ten sam czas obliczeń):** BOB_Z_ALICJA (badany); BOB_LOSOWE (prawa losowane z języka Alicji bez nauczyciela — bez_mechanizmu); BOB_PROGRAM (prosty program nauczania: rosnąca głębokość — klasyka); BOB_ALICJA_POMIESZANA (Alicja z przemieszaną nagrodą — kontrola_negatywna). Druga rodzina zadań: „Lampa przyczyn” z etapu 2.
+
+**Miary:** wynik 0–1 i próby do kryterium osobno na T0, T1, T2, T3a, T3b, T4, G⁺; indeks pokrycia praw testowych przez to, co pokazała Alicja; rozkład trudności praw Alicji w czasie (czy rośnie); koszt (partie, godziny CPU). Ziarna: trening co najmniej 3 ziarna na ramię (koszt), ocena 12 ziaren sesji; zapisane jako ograniczenie, jeśli mniej niż 12 ziaren treningu.
+
+**Przewidywania [WNIOSEK]:** BOB_Z_ALICJA > BOB_LOSOWE na T2–T4 (Alicja trafia w słabe miejsca); na G⁺ przewaga tylko wtedy, gdy język Alicji zawiera prymitywy, z których G⁺ da się złożyć — inaczej 0 (to rozróżnia „nie umie” od „nie ma z czego”); BOB_ALICJA_POMIESZANA ≈ BOB_LOSOWE.
+
+**Później (osobno):** przeciwnik psujący świat w R4/R4b (szuka zmiany tarcia/kamery/napędu, przy której robot radzi sobie najgorzej) — trening odporności.
