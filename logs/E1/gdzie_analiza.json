@@ -1,0 +1,584 @@
+{
+ "zgodnych": 36,
+ "biegow": 36,
+ "przyklady_z_gaworzenia": {
+  "odleglosc_cm": {
+   "<1": [
+    2091.0,
+    0.139
+   ],
+   "1–3": [
+    5345.167,
+    0.356
+   ],
+   ">3": [
+    7563.833,
+    0.504
+   ]
+  },
+  "korekta_Nm": {
+   "<0,1": [
+    1310.5,
+    0.087
+   ],
+   "0,1–0,3": [
+    4522.417,
+    0.301
+   ],
+   ">0,3": [
+    9167.083,
+    0.611
+   ]
+  }
+ },
+ "nowe gaworzenie|kor|U1": [
+  {
+   "okien": 109.25,
+   "blad_mm": 4.864,
+   "ruch_mm": 3.654,
+   "wzgledny": 0.295
+  },
+  {
+   "okien": 396.333,
+   "blad_mm": 4.994,
+   "ruch_mm": 4.168,
+   "wzgledny": 0.156
+  },
+  {
+   "okien": 844.417,
+   "blad_mm": 6.207,
+   "ruch_mm": 21.814,
+   "wzgledny": 0.052
+  }
+ ],
+ "nowe gaworzenie|odl|U1": [
+  {
+   "okien": 183.333,
+   "blad_mm": 5.1,
+   "ruch_mm": 6.623,
+   "wzgledny": 0.109
+  },
+  {
+   "okien": 488.333,
+   "blad_mm": 5.151,
+   "ruch_mm": 6.477,
+   "wzgledny": 0.093
+  },
+  {
+   "okien": 678.333,
+   "blad_mm": 6.342,
+   "ruch_mm": 25.956,
+   "wzgledny": 0.068
+  }
+ ],
+ "po 16 próbach|czas|U1": [
+  0.524,
+  0.284,
+  0.192
+ ],
+ "po 16 próbach|czas|U2": [
+  0.03,
+  0.074,
+  0.896
+ ],
+ "po 16 próbach|czas|U6": [
+  0.66,
+  0.23,
+  0.11
+ ],
+ "po 16 próbach|ramię z usterką|kor|U1": [
+  {
+   "okien": 14.667,
+   "blad_mm": 21.684,
+   "ruch_mm": 33.575,
+   "wzgledny": 0.393
+  },
+  {
+   "okien": 198.333,
+   "blad_mm": 25.545,
+   "ruch_mm": 40.864,
+   "wzgledny": 0.473
+  },
+  {
+   "okien": 597.0,
+   "blad_mm": 30.469,
+   "ruch_mm": 59.935,
+   "wzgledny": 0.413
+  }
+ ],
+ "po 16 próbach|ramię z usterką|kor|U2": [
+  {
+   "okien": 4.667,
+   "blad_mm": 109.378,
+   "ruch_mm": 37.851,
+   "wzgledny": 1.433
+  },
+  {
+   "okien": 47.75,
+   "blad_mm": 86.807,
+   "ruch_mm": 63.714,
+   "wzgledny": 1.058
+  },
+  {
+   "okien": 757.583,
+   "blad_mm": 119.383,
+   "ruch_mm": 59.082,
+   "wzgledny": 1.056
+  }
+ ],
+ "po 16 próbach|ramię z usterką|kor|U6": [
+  {
+   "okien": 11.25,
+   "blad_mm": 29.507,
+   "ruch_mm": 52.968,
+   "wzgledny": 1.234
+  },
+  {
+   "okien": 118.25,
+   "blad_mm": 27.98,
+   "ruch_mm": 36.058,
+   "wzgledny": 0.992
+  },
+  {
+   "okien": 680.5,
+   "blad_mm": 23.341,
+   "ruch_mm": 56.677,
+   "wzgledny": 0.695
+  }
+ ],
+ "po 16 próbach|ramię z usterką|odl|U1": [
+  {
+   "okien": 404.75,
+   "blad_mm": 19.967,
+   "ruch_mm": 44.219,
+   "wzgledny": 0.465
+  },
+  {
+   "okien": 219.917,
+   "blad_mm": 34.033,
+   "ruch_mm": 57.314,
+   "wzgledny": 0.531
+  },
+  {
+   "okien": 185.333,
+   "blad_mm": 62.53,
+   "ruch_mm": 114.043,
+   "wzgledny": 0.255
+  }
+ ],
+ "po 16 próbach|ramię z usterką|odl|U2": [
+  {
+   "okien": 24.417,
+   "blad_mm": 61.756,
+   "ruch_mm": 56.775,
+   "wzgledny": 3.052
+  },
+  {
+   "okien": 55.583,
+   "blad_mm": 51.533,
+   "ruch_mm": 51.083,
+   "wzgledny": 3.207
+  },
+  {
+   "okien": 730.0,
+   "blad_mm": 122.661,
+   "ruch_mm": 59.551,
+   "wzgledny": 0.935
+  }
+ ],
+ "po 16 próbach|ramię z usterką|odl|U6": [
+  {
+   "okien": 524.583,
+   "blad_mm": 21.582,
+   "ruch_mm": 45.583,
+   "wzgledny": 0.965
+  },
+  {
+   "okien": 173.167,
+   "blad_mm": 35.063,
+   "ruch_mm": 62.139,
+   "wzgledny": 0.661
+  },
+  {
+   "okien": 112.25,
+   "blad_mm": 21.566,
+   "ruch_mm": 153.449,
+   "wzgledny": 0.199
+  }
+ ],
+ "po 16 próbach|zdrowe ramię|kor|U1": [
+  {
+   "okien": 14.667,
+   "blad_mm": 27.848,
+   "ruch_mm": 47.275,
+   "wzgledny": 0.473
+  },
+  {
+   "okien": 198.333,
+   "blad_mm": 26.099,
+   "ruch_mm": 56.172,
+   "wzgledny": 0.502
+  },
+  {
+   "okien": 597.0,
+   "blad_mm": 72.013,
+   "ruch_mm": 160.932,
+   "wzgledny": 0.693
+  }
+ ],
+ "po 16 próbach|zdrowe ramię|kor|U2": [
+  {
+   "okien": 4.667,
+   "blad_mm": 24.659,
+   "ruch_mm": 105.043,
+   "wzgledny": 0.932
+  },
+  {
+   "okien": 47.75,
+   "blad_mm": 18.871,
+   "ruch_mm": 79.795,
+   "wzgledny": 0.52
+  },
+  {
+   "okien": 757.583,
+   "blad_mm": 37.37,
+   "ruch_mm": 108.744,
+   "wzgledny": 0.73
+  }
+ ],
+ "po 16 próbach|zdrowe ramię|kor|U6": [
+  {
+   "okien": 11.25,
+   "blad_mm": 16.067,
+   "ruch_mm": 45.278,
+   "wzgledny": 0.398
+  },
+  {
+   "okien": 118.25,
+   "blad_mm": 16.995,
+   "ruch_mm": 51.178,
+   "wzgledny": 0.485
+  },
+  {
+   "okien": 680.5,
+   "blad_mm": 23.113,
+   "ruch_mm": 80.821,
+   "wzgledny": 0.63
+  }
+ ],
+ "po 16 próbach|zdrowe ramię|odl|U1": [
+  {
+   "okien": 404.75,
+   "blad_mm": 36.393,
+   "ruch_mm": 76.08,
+   "wzgledny": 0.636
+  },
+  {
+   "okien": 219.917,
+   "blad_mm": 91.652,
+   "ruch_mm": 180.254,
+   "wzgledny": 0.775
+  },
+  {
+   "okien": 185.333,
+   "blad_mm": 75.933,
+   "ruch_mm": 249.441,
+   "wzgledny": 0.419
+  }
+ ],
+ "po 16 próbach|zdrowe ramię|odl|U2": [
+  {
+   "okien": 24.417,
+   "blad_mm": 19.02,
+   "ruch_mm": 67.055,
+   "wzgledny": 0.483
+  },
+  {
+   "okien": 55.583,
+   "blad_mm": 20.551,
+   "ruch_mm": 66.599,
+   "wzgledny": 0.541
+  },
+  {
+   "okien": 730.0,
+   "blad_mm": 38.938,
+   "ruch_mm": 112.863,
+   "wzgledny": 0.739
+  }
+ ],
+ "po 16 próbach|zdrowe ramię|odl|U6": [
+  {
+   "okien": 524.583,
+   "blad_mm": 21.76,
+   "ruch_mm": 64.709,
+   "wzgledny": 0.678
+  },
+  {
+   "okien": 173.167,
+   "blad_mm": 25.641,
+   "ruch_mm": 100.648,
+   "wzgledny": 0.596
+  },
+  {
+   "okien": 112.25,
+   "blad_mm": 16.514,
+   "ruch_mm": 156.46,
+   "wzgledny": 0.133
+  }
+ ],
+ "po gaworzeniu|czas|U1": [
+  0.329,
+  0.329,
+  0.342
+ ],
+ "po gaworzeniu|czas|U2": [
+  0.035,
+  0.073,
+  0.892
+ ],
+ "po gaworzeniu|czas|U6": [
+  0.678,
+  0.213,
+  0.109
+ ],
+ "po gaworzeniu|ramię z usterką|kor|U1": [
+  {
+   "okien": 12.583,
+   "blad_mm": 36.48,
+   "ruch_mm": 36.081,
+   "wzgledny": 0.616
+  },
+  {
+   "okien": 122.333,
+   "blad_mm": 38.833,
+   "ruch_mm": 41.249,
+   "wzgledny": 0.645
+  },
+  {
+   "okien": 675.083,
+   "blad_mm": 98.968,
+   "ruch_mm": 57.81,
+   "wzgledny": 1.416
+  }
+ ],
+ "po gaworzeniu|ramię z usterką|kor|U2": [
+  {
+   "okien": 3.083,
+   "blad_mm": 137.823,
+   "ruch_mm": 43.788,
+   "wzgledny": 1.049
+  },
+  {
+   "okien": 30.833,
+   "blad_mm": 120.523,
+   "ruch_mm": 66.698,
+   "wzgledny": 1.619
+  },
+  {
+   "okien": 776.083,
+   "blad_mm": 207.671,
+   "ruch_mm": 57.094,
+   "wzgledny": 17.641
+  }
+ ],
+ "po gaworzeniu|ramię z usterką|kor|U6": [
+  {
+   "okien": 13.083,
+   "blad_mm": 24.954,
+   "ruch_mm": 53.409,
+   "wzgledny": 0.783
+  },
+  {
+   "okien": 95.417,
+   "blad_mm": 29.141,
+   "ruch_mm": 44.625,
+   "wzgledny": 0.761
+  },
+  {
+   "okien": 701.5,
+   "blad_mm": 27.998,
+   "ruch_mm": 53.426,
+   "wzgledny": 0.681
+  }
+ ],
+ "po gaworzeniu|ramię z usterką|odl|U1": [
+  {
+   "okien": 253.333,
+   "blad_mm": 27.576,
+   "ruch_mm": 44.448,
+   "wzgledny": 0.788
+  },
+  {
+   "okien": 251.333,
+   "blad_mm": 92.966,
+   "ruch_mm": 47.933,
+   "wzgledny": 1.391
+  },
+  {
+   "okien": 305.333,
+   "blad_mm": 164.354,
+   "ruch_mm": 94.107,
+   "wzgledny": 3.262
+  }
+ ],
+ "po gaworzeniu|ramię z usterką|odl|U2": [
+  {
+   "okien": 27.083,
+   "blad_mm": 88.346,
+   "ruch_mm": 55.33,
+   "wzgledny": 5.593
+  },
+  {
+   "okien": 55.833,
+   "blad_mm": 70.781,
+   "ruch_mm": 54.292,
+   "wzgledny": 9.381
+  },
+  {
+   "okien": 727.083,
+   "blad_mm": 209.109,
+   "ruch_mm": 57.485,
+   "wzgledny": 18.409
+  }
+ ],
+ "po gaworzeniu|ramię z usterką|odl|U6": [
+  {
+   "okien": 541.167,
+   "blad_mm": 23.813,
+   "ruch_mm": 42.5,
+   "wzgledny": 0.732
+  },
+  {
+   "okien": 156.833,
+   "blad_mm": 55.037,
+   "ruch_mm": 92.067,
+   "wzgledny": 1.146
+  },
+  {
+   "okien": 112.0,
+   "blad_mm": 24.933,
+   "ruch_mm": 150.72,
+   "wzgledny": 0.282
+  }
+ ],
+ "po gaworzeniu|zdrowe ramię|kor|U1": [
+  {
+   "okien": 12.583,
+   "blad_mm": 4.844,
+   "ruch_mm": 50.866,
+   "wzgledny": 0.263
+  },
+  {
+   "okien": 122.333,
+   "blad_mm": 5.288,
+   "ruch_mm": 64.157,
+   "wzgledny": 0.225
+  },
+  {
+   "okien": 675.083,
+   "blad_mm": 5.805,
+   "ruch_mm": 152.81,
+   "wzgledny": 0.075
+  }
+ ],
+ "po gaworzeniu|zdrowe ramię|kor|U2": [
+  {
+   "okien": 3.083,
+   "blad_mm": 4.639,
+   "ruch_mm": 160.33,
+   "wzgledny": 0.267
+  },
+  {
+   "okien": 30.833,
+   "blad_mm": 7.848,
+   "ruch_mm": 87.918,
+   "wzgledny": 0.153
+  },
+  {
+   "okien": 776.083,
+   "blad_mm": 7.991,
+   "ruch_mm": 199.295,
+   "wzgledny": 0.035
+  }
+ ],
+ "po gaworzeniu|zdrowe ramię|kor|U6": [
+  {
+   "okien": 13.083,
+   "blad_mm": 5.33,
+   "ruch_mm": 56.832,
+   "wzgledny": 0.201
+  },
+  {
+   "okien": 95.417,
+   "blad_mm": 5.139,
+   "ruch_mm": 60.941,
+   "wzgledny": 0.143
+  },
+  {
+   "okien": 701.5,
+   "blad_mm": 4.825,
+   "ruch_mm": 76.207,
+   "wzgledny": 0.092
+  }
+ ],
+ "po gaworzeniu|zdrowe ramię|odl|U1": [
+  {
+   "okien": 253.333,
+   "blad_mm": 4.938,
+   "ruch_mm": 52.137,
+   "wzgledny": 0.15
+  },
+  {
+   "okien": 251.333,
+   "blad_mm": 5.25,
+   "ruch_mm": 140.039,
+   "wzgledny": 0.092
+  },
+  {
+   "okien": 305.333,
+   "blad_mm": 7.261,
+   "ruch_mm": 239.53,
+   "wzgledny": 0.056
+  }
+ ],
+ "po gaworzeniu|zdrowe ramię|odl|U2": [
+  {
+   "okien": 27.083,
+   "blad_mm": 5.895,
+   "ruch_mm": 93.73,
+   "wzgledny": 0.095
+  },
+  {
+   "okien": 55.833,
+   "blad_mm": 6.706,
+   "ruch_mm": 88.637,
+   "wzgledny": 0.057
+  },
+  {
+   "okien": 727.083,
+   "blad_mm": 8.207,
+   "ruch_mm": 208.142,
+   "wzgledny": 0.034
+  }
+ ],
+ "po gaworzeniu|zdrowe ramię|odl|U6": [
+  {
+   "okien": 541.167,
+   "blad_mm": 4.783,
+   "ruch_mm": 55.2,
+   "wzgledny": 0.098
+  },
+  {
+   "okien": 156.833,
+   "blad_mm": 4.572,
+   "ruch_mm": 140.74,
+   "wzgledny": 0.107
+  },
+  {
+   "okien": 112.0,
+   "blad_mm": 6.056,
+   "ruch_mm": 156.152,
+   "wzgledny": 0.069
+  }
+ ]
+}

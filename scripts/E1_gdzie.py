@@ -1,6 +1,6 @@
 """Analiza dodatkowa „E1: błąd modelu ciała tam, gdzie potrzebna precyzja” (skill, eksperymenty.md). Tylko symulacja.
   bieg     — odtwarza ucznia L2 (wagi z E1 nie były zapisane), sprawdza krzywą z zapisanym wynikiem i zapisuje wagi modelu i polityki: logs/E1/wagi_L2_<usterka>_s<ziarno>.pt
-             (migawki: po gaworzeniu i po każdym douczaniu: 1, 2, 4, 8, 16 prób)
+             (migawki: po gaworzeniu i po ostatnim douczaniu, 16 prób)
   analiza  — błąd przewidywania w przedziałach odległości końcówki od celu (<1, 1–3, >3 cm) i wielkości korekty; liczba przykładów z gaworzenia → logs/E1/gdzie_analiza.json"""
 import copy
 import json
@@ -33,6 +33,7 @@ def odtworz(a):
     finally:
         E1.train_in_model = org
     z = json.loads((OUT / f"L2_{fault}_s{seed}.json").read_text())
+    mig = [mig[0], mig[-1]]  # po gaworzeniu i po 16 próbach
     torch.save(dict(migawki=mig, krzywa=r["curve"], zgodna=r["curve"] == z["curve"], najwieksza_roznica=max(abs(x - y) for x, y in zip(r["curve"], z["curve"]))), f)
     return f"{f.name} zgodna {r['curve'] == z['curve']}"
 
@@ -120,7 +121,7 @@ def jedno(a):
     q0b, tgb = E2.moving_tasks()
     g2 = torch.Generator().manual_seed(1)
     swiat = E1.FaultArm(fault)
-    for nazwa, i in (("po gaworzeniu", 0), ("po 16 próbach", 5)):
+    for nazwa, i in (("po gaworzeniu", 0), ("po 16 próbach", -1)):
         m = W["migawki"][i]
         ens, L = zespol(m), E2.make("NN", seed)
         L.load_state_dict(m["polityka"])
