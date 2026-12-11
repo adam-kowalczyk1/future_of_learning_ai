@@ -64,6 +64,10 @@ Gaworzenie dało ok. 15 000 przykładów:
 - W E1 związek z porażką wobec klasyki to wniosek pośredni, nie pomiar.
 - W R4 część błędu to szum, którego nikt nie przewidzi.
 
-## Co dalej
+## Dopisek: G⁺ po naprawie (2026-12-11)
 
-Poprawić G⁺ przed biegiem głównym: pytanie ma coś mówić, a kod ma umieć zagrać każde prawo. Bez tego zero na G⁺ niczego nie mierzy.
+Naprawiłem obie wady gry i powtórzyłem model z eliminacją na 12 prawach G⁺ (2,67 USD).
+
+- **Wynik: nadal 0 z 12.** Tym razem to wina modelu, nie gry.
+- **Gra jest do wygrania:** uczeń, który zna listę sześciu praw G⁺, wygrywa w 5–6 ruchach na każdym z tych 12 praw.
+- **Model próbował:** 309 propozycji spoza listy, żadna prawdziwa.

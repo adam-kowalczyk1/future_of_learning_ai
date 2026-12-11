@@ -1,6 +1,6 @@
 """Analiza dodatkowa „Pracownia G⁺: dwa rodzaje zera” (skill, eksperymenty.md): czy uczniowie z modelem językowym w ogóle proponowali prawa spoza gramatyki i co się z nimi stało.
 Odtwarza sesje G⁺ z pamięci odpowiedzi modelu (PRAC_BUDZET=0: żadnego nowego wywołania), porównuje ruchy z zapisanymi i zbiera WSZYSTKIE propozycje, także odrzucone od razu.
-Wynik: logs/PRAC/gplus_analiza.json. Tylko prawo A (z G⁺)."""
+Wynik: logs/PRAC/gplus_analiza.json (sesje z Iteracji 106 i 106b; działa tylko na kodzie sprzed naprawy G⁺, bo potem zmienił się opis gry dla modelu) albo, z argumentem gplus2, logs/PRAC/gplus2_analiza.json. Tylko prawo A (z G⁺)."""
 import json
 import os
 import sys
@@ -106,13 +106,13 @@ def po_liniach(h, rng):
 
 if __name__ == "__main__":
     P, wyn, rng = M.przestrzen(), [], np.random.default_rng(0)
-    zad = [("main", "LLM_ELIM", k, 15) for k in ("brak", "slownik", "przemieszane")] + [("bezlim", "LLM_ELIM", "brak", 10 ** 6)]
+    zad = [("gplus2", "LLM_ELIM", "brak", 10 ** 6)] if "gplus2" in sys.argv else [("main", "LLM_ELIM", k, 15) for k in ("brak", "slownik", "przemieszane")] + [("bezlim", "LLM_ELIM", "brak", 10 ** 6)]
     for tag, ucz, kan, limit in zad:
         for seed in range(12):
             nr, (skad, a, _) = 6, M.uklad_warstwy(seed)[6]
             assert skad == "G+"
             p, s0 = B.G_PLUS_B[a], json.loads((M.OUT / f"{tag}_{ucz}_{kan}_s{seed}_p{nr}.json").read_text())
-            u = Dziennik(rng=np.random.default_rng([seed, nr, 5]), tau=1.0, limit=limit)
+            u = Dziennik(rng=np.random.default_rng([seed, nr, 5]), tau=1.0, limit=limit, **({"slepy": "pytanie"} if tag == "gplus2" else {}))
             try:
                 w = M.sesja(u, [p], seed * 1000 + nr, M.Nauczyciel(kan, seed * 1000 + nr), P)[0]
             except RuntimeError:  # dwie sesje zadały naraz to samo pytanie i w pamięci została odpowiedź drugiej: odtworzenie się rozjeżdża, biorę zapis sesji (tylko hipotezy ocalałe)
@@ -134,4 +134,4 @@ if __name__ == "__main__":
             py = [r for r in u.log if r["python"]]
             print(tag, kan, seed, p.opis, "odtworzona", zgodne, "propozycji", len(u.log), "python", len(py), "nieczytelne", sum(str(r["los"]).startswith("niecz") for r in py), "ocalałe", sum(r["los"] == "ocalała" for r in py),
                   "łączące linie", sum("po_liniach" in r and r["po_liniach"] is None for r in py), "prawda", sum(bool(r.get("rowna_prawdzie")) for r in py), "trafień", w["trafien"], flush=True)
-    (M.LOGI / "gplus_analiza.json").write_text(json.dumps(wyn, ensure_ascii=False, indent=1))
+    (M.LOGI / ("gplus2_analiza.json" if "gplus2" in sys.argv else "gplus_analiza.json")).write_text(json.dumps(wyn, ensure_ascii=False, indent=1))

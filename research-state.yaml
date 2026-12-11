@@ -2,6 +2,7 @@
 faza: POMIARY (gałąź pomiary-lokalne, M1 Max)
 ostatni_zapis: "2026-12-10 11:07 UTC"
 iteracje_zakonczone:
+  106c: "0 z 12 praw G⁺ (Pracownia, gra naprawiona: pytania mówią, kod gra każde prawo; model z eliminacją bez limitu, 2,67 USD); uczeń znający listę 6 praw wygrywa w 5–6 ruchach, więc zero jest po stronie modelu; findings 1zx"
   106b: "POTWIERDZONE (Pracownia etap 1, powtórka bez limitu zapytań, T0 / T4 / G⁺, 12 ziaren): +0,083 wobec wersji z limitem (p 0,028); ruchy na oślep 48% wobec 58%; G⁺ 0 z 12; 4,08 USD; findings 1zv; to_human/RAPORT_PRACOWNIA_E1b.md"
   106: "WERDYKT 1 NIEROZSTRZYGNIĘTE, WERDYKT 2 NIEROZSTRZYGNIĘTE (Pracownia etap 1, 12 ziaren × 7 praw): LLM_ELIM − LLM_GOLY +0,048 (p 0,22); różnica różnic słownika +0,009; oba modele językowe daleko za BAYES_EIG (0,331 i 0,283 wobec 0,613); G⁺ 0 z 12 u wszystkich; wąskie gardło: wymyślenie prawa (24 ze 144); limit 15 wywołań zaważył; 35,80 USD; findings 1zu; to_human/RAPORT_PRACOWNIA_E1.md"
   104b: "ODRZUCONE (R4b wersja (b), stół pochylony o 10° jako przyczyna spoza listy, 12 ziaren × 2 klocki): H wobec lepszego klasyka −0,006 / −0,021; stół prawie nie szkodzi (0,049 / 0,017; reguła R1 nie zachodzi), więc świat nie rozróżnia uczniów; H mówi „żadna z listy” w 1 i 7 z 24 epizodów; 3,74 USD; findings 1zt; to_human/RAPORT_R4b_KONCOWY.md"
