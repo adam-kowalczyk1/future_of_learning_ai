@@ -123,7 +123,7 @@ class Gracz:
     """Wiele gier naraz. historia: lista ciągów znaków (jedna na grę)."""
 
     def __init__(s, m, K=16, tau=0.34, seed=0, kawalek=32):
-        s.m, s.K, s.tau, s.kaw, s.dev = m.eval(), K, tau, kawalek, next(m.parameters()).device
+        s.m, s.K, s.tau, s.kaw, s.dev = m.eval(), K, tau, kawalek if not m.obiekty else min(kawalek, 10), next(m.parameters()).device
         s.gen = torch.Generator(device=s.dev).manual_seed(seed)
 
     @torch.no_grad()
@@ -186,8 +186,8 @@ class Gracz:
                 else:
                     out.append(("pytanie", kq[i, q]))
             del pam
-        if s.dev.type == "mps":
-            torch.mps.empty_cache()
+            if s.dev.type == "mps":
+                torch.mps.empty_cache()
         return out
 
 

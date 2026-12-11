@@ -362,8 +362,9 @@ class M4:
     """Mózg proponuje, kod sprawdza: 2000 praw z całej gramatyki najlepiej ocenionych przez mózg → zostają zgodne z historią → ruch jak u ucznia bayesowskiego z wagami mózgu.
     Gdy żadna propozycja nie przetrwa: przegląd gramatyki od najkrótszych praw (w obrębie głębokości w losowej kolejności)."""
 
-    def __init__(s, gracz, rng, tau=0.34, n=2000):
-        P = M.przestrzen()
+    def __init__(s, gracz, rng, tau=0.34, n=2000, obca=False):
+        """obca: kontrola — mózg dostaje historię INNEJ gry, kod nadal sprawdza na właściwej."""
+        P, s.obca = M.przestrzen(), obca
         s.g, s.rng, s.tau, s.n, s.licz = gracz, rng, tau, n, dict(ruchow=0, sprawdzonych=0, przeglad=0)
         s.L = np.stack([P.i, P.j, P.k]).astype(np.int32)
         s.L[s.L < 0] = len(LIT)
@@ -371,7 +372,7 @@ class M4:
 
     def ruchy(s, hist, es):
         P, out = M.przestrzen(), []
-        lit, zak = s.g.prawo(hist)
+        lit, zak = s.g.prawo(hist if not s.obca else hist[1:] + hist[:1])
         for x, l, z, e in zip(hist, lit, zak, es):
             ev, prz = zdarzenia(x)
             oc = np.append(l, 0.0)[s.L].sum(0) + (z - np.log(np.exp(z).sum()))[P.z]
@@ -389,7 +390,8 @@ class M4:
                 out.append(("gotowe", s.rng.permutation(N)[:6].reshape(2, 3)))
                 continue
             t = Tren(naj, s.rng, s.tau)
-            t.w0 = t.w = w.astype(np.float32)
+            t.w0 = w.astype(np.float32)
+            t.reset()  # kopia: gracz zeruje wagi praw, których przy tym przykładzie nie da się spełnić
             out.append(t.akcja(e))
         return out
 
@@ -411,6 +413,20 @@ class TrenU:
         s.t.widzi(rodzaj, s.e, co, lampa)
 
 
+def bayes_prior(rot, rng):
+    """Kontrola dla M4: dokładny uczeń bayesowski na CAŁEJ gramatyce, ale z nastawieniem policzonym z praw treningowych (częstość głębokości, zakresu i każdego literału;
+    wygładzone o 0,5) — bez sieci. Jeśli dorówna M4, to M4 niczego nie zyskuje na czytaniu historii przez mózg."""
+    u = M.ZnawcaK(tryb="eig", tau=0.34, rng=rng)
+    P, h = u.P, pula(rot, "wszystkie")[0]
+    L = np.stack([P.i, P.j, P.k]).astype(int)
+    cz = np.bincount(L[:, h][L[:, h] >= 0], minlength=len(LIT)) + 0.5
+    lf = np.append(np.log(cz / cz.sum()), 0.0)  # indeks −1 = brak literału
+    gl = np.log(np.bincount(P.g[h], minlength=4) + 0.5) - np.log(np.bincount(P.g, minlength=4) + 1e-9)
+    w = np.exp(lf[L].sum(0) * 1.0 - np.array([0, 1, 2, 3])[P.g] * lf[:-1].mean() + gl[P.g] + np.log((np.bincount(P.z[h], minlength=3) + 0.5) / len(h))[P.z])
+    u.w = u.w0 = w / w.sum()
+    return u
+
+
 class Wycz(M.ZnawcaK):
     """Przegląd po kolei od najkrótszych, w obrębie głębokości w losowej kolejności (w etapie 1 zaczynał zawsze od praw wierszowych)."""
 
@@ -430,7 +446,14 @@ class Wycz(M.ZnawcaK):
         return "gotowe", s.rng.permutation(N)[:6].reshape(2, 3)
 
 
-ODNIESIENIA = dict(TREN=lambda rot, rng: TrenU(rot, rng), BAYES_EIG=lambda rot, rng: M.ZnawcaK(tryb="eig", tau=0.34, rng=rng), WYCZERPUJACY=lambda rot, rng: Wycz(rng))
+class TrenBezLamp(TrenU):
+    """TREN, który nie widzi lampy: uczy się tylko z przykładów — ile da się ugrać bez patrzenia na odpowiedzi świata (odczyt kontroli POM)."""
+
+    def wynik(s, *_):
+        pass
+
+
+ODNIESIENIA = dict(BAYES_PRIOR=bayes_prior, TREN_BEZ_LAMP=lambda rot, rng: TrenBezLamp(rot, rng), TREN=lambda rot, rng: TrenU(rot, rng), BAYES_EIG=lambda rot, rng: M.ZnawcaK(tryb="eig", tau=0.34, rng=rng), WYCZERPUJACY=lambda rot, rng: Wycz(rng))
 
 
 def gra_odniesienia(a):
@@ -478,9 +501,9 @@ if __name__ == "__main__":
             with Pool(a.P) as pool:
                 w = pool.map(gra_odniesienia, [(a.rot, a.wariant, el) for el in lista], chunksize=1)
         else:
-            G = Z.Gracz(wczytaj(a.rot, a.wariant), tau=a.tau)
-            if a.wariant == "M4":
-                lm = M4(G, np.random.default_rng([a.rot, 71]), a.tau)
+            G = Z.Gracz(wczytaj(a.rot, a.wariant.split("_")[0]), tau=a.tau)
+            if a.wariant.startswith("M4"):
+                lm = M4(G, np.random.default_rng([a.rot, 71]), a.tau, obca=a.wariant == "M4_OBCA")
                 w = gra(a.rot, lista, lambda akt, hist, e: lm.ruchy(hist, e))
             else:
                 w = gra(a.rot, lista, lambda akt, hist, e: G.ruchy(hist))

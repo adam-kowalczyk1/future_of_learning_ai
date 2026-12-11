@@ -1,0 +1,103 @@
+M3 {'krok': 250, 'min': 3.26, 'strata': 1.6990915536880493, 'lampa': 0.5299717776477337, 'ruch': 1.9716767099453136}
+M3 {'krok': 500, 'min': 6.57, 'strata': 1.1952170133590698, 'lampa': 0.48461300134658813, 'ruch': 1.8135859665504541}
+M3 {'krok': 750, 'min': 10.79, 'strata': 1.1278679370880127, 'lampa': 0.5094518892467021, 'ruch': 1.729979345243737}
+M3 {'krok': 1000, 'min': 14.31, 'strata': 1.110620141029358, 'lampa': 0.49665437191724776, 'ruch': 1.6646090165807437}
+M3 {'krok': 1250, 'min': 17.72, 'strata': 0.9782798290252686, 'lampa': 0.43377494663000105, 'ruch': 1.6117491022550894}
+M3 {'krok': 1500, 'min': 21.0, 'strata': 1.0050193071365356, 'lampa': 0.39899245649576187, 'ruch': 1.5623400495755277}
+M3 {'krok': 1750, 'min': 24.3, 'strata': 0.9811945557594299, 'lampa': 0.39618815332651136, 'ruch': 1.5035410853592566}
+M3 {'krok': 2000, 'min': 27.55, 'strata': 0.9372990727424622, 'lampa': 0.3863184150308371, 'ruch': 1.4748618228638861}
+M3 {'krok': 2250, 'min': 30.81, 'strata': 0.9324215054512024, 'lampa': 0.3932491563260555, 'ruch': 1.4464218927265846}
+M3 {'krok': 2500, 'min': 34.03, 'strata': 0.937297523021698, 'lampa': 0.353647942841053, 'ruch': 1.4259466585418068}
+M3 {'krok': 2750, 'min': 37.3, 'strata': 0.8599604368209839, 'lampa': 0.3360299292951822, 'ruch': 1.4141105842842507}
+M3 {'krok': 3000, 'min': 40.6, 'strata': 0.86581951379776, 'lampa': 0.3765414163470268, 'ruch': 1.4017919346777603}
+M3 {'krok': 3250, 'min': 43.96, 'strata': 0.8680654168128967, 'lampa': 0.3749387886375189, 'ruch': 1.3941568095988146}
+M3 {'krok': 3500, 'min': 47.32, 'strata': 0.8300631046295166, 'lampa': 0.35498836599290373, 'ruch': 1.3896005141584737}
+M3 {'krok': 3750, 'min': 50.61, 'strata': 0.8655840158462524, 'lampa': 0.33604459948837756, 'ruch': 1.3873319957670673}
+M3 {'krok': 4000, 'min': 53.87, 'strata': 0.899470329284668, 'lampa': 0.34107769913971425, 'ruch': 1.3868381445478122}
+koniec treningu M3 r2: 4000 kroków, 4.77 mln parametrów
+Traceback (most recent call last):
+  File "/Users/admin/future_of_learning_ai/scripts/PRAC_E3.py", line 493, in <module>
+    w = gra(a.rot, lista, lambda akt, hist, e: G.ruchy(hist))
+  File "/Users/admin/future_of_learning_ai/scripts/PRAC_E3.py", line 317, in gra
+    R = ruchy_f(akt, [hist[i] for i in akt], [e[i] for i in akt])
+  File "/Users/admin/future_of_learning_ai/scripts/PRAC_E3.py", line 493, in <lambda>
+    w = gra(a.rot, lista, lambda akt, hist, e: G.ruchy(hist))
+                                               ~~~~~~~^^^^^^
+  File "/Users/admin/future_of_learning_ai/src/learning/mozg.py", line 179, in ruchy
+    kp, pp = s._probki(x, zd, pam, PRO)
+             ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/Users/admin/future_of_learning_ai/src/learning/mozg.py", line 163, in _probki
+    l, _, pam = s.m(zn, z, torch.full_like(z, j), ok[:, None, None, :], pam)
+                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/admin/future_of_learning_ai/src/learning/mozg.py", line 81, in forward
+    h, p = w(h, m3, pam[j])
+           ~^^^^^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/admin/future_of_learning_ai/src/learning/mozg.py", line 40, in forward
+    a = F.scaled_dot_product_attention(q, k, v, attn_mask=maska, is_causal=maska is None).transpose(1, 2).reshape(B, T, d)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: MPS backend out of memory (MPS allocated: 11.03 GiB, other allocations: 1.50 GiB, max allowed: 12.48 GiB). Tried to allocate 256 bytes on shared pool. Use PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.0 to disable upper limit for memory allocations (may cause system failure).
+M23 {'krok': 250, 'min': 4.52, 'strata': 1.7143378257751465, 'lampa': 0.5284296169877052, 'ruch': 2.205148226511665}
+M23 {'krok': 500, 'min': 9.13, 'strata': 1.262585163116455, 'lampa': 0.4992624133825302, 'ruch': 1.9491758934287646}
+M23 {'krok': 750, 'min': 13.6, 'strata': 1.1495720148086548, 'lampa': 0.529081416875124, 'ruch': 1.858417781620119}
+M23 {'krok': 1000, 'min': 18.19, 'strata': 1.1769219636917114, 'lampa': 0.49718140065670013, 'ruch': 1.8029052503290586}
+M23 {'krok': 1250, 'min': 22.82, 'strata': 1.041998028755188, 'lampa': 0.47905032336711884, 'ruch': 1.7541856797556648}
+M23 {'krok': 1500, 'min': 27.31, 'strata': 1.066309928894043, 'lampa': 0.5222480952739715, 'ruch': 1.6946729958477988}
+M23 {'krok': 1750, 'min': 31.76, 'strata': 1.022554636001587, 'lampa': 0.45504833236336706, 'ruch': 1.6864669637332554}
+M23 {'krok': 2000, 'min': 36.23, 'strata': 1.0110903978347778, 'lampa': 0.4338508121669292, 'ruch': 1.6294651381462244}
+M23 {'krok': 2250, 'min': 40.73, 'strata': 0.9772180318832397, 'lampa': 0.4362161912024021, 'ruch': 1.6083327202932423}
+M23 {'krok': 2500, 'min': 45.2, 'strata': 0.981137752532959, 'lampa': 0.4767145484685898, 'ruch': 1.5855395763259366}
+M23 {'krok': 2750, 'min': 49.69, 'strata': 0.9562382698059082, 'lampa': 0.4233889371156693, 'ruch': 1.569309367185633}
+M23 {'krok': 3000, 'min': 54.14, 'strata': 0.9972773194313049, 'lampa': 0.44043985158205035, 'ruch': 1.557990536485886}
+M23 {'krok': 3250, 'min': 58.54, 'strata': 0.918489396572113, 'lampa': 0.4143755413591862, 'ruch': 1.5493131527678998}
+M23 {'krok': 3500, 'min': 63.09, 'strata': 0.8868521451950073, 'lampa': 0.4026792421936989, 'ruch': 1.5440046141351558}
+M23 {'krok': 3750, 'min': 67.77, 'strata': 0.9428816437721252, 'lampa': 0.4085682097822428, 'ruch': 1.541383152529852}
+M23 {'krok': 4000, 'min': 72.41, 'strata': 0.9715249538421631, 'lampa': 0.4050143610686064, 'ruch': 1.5403426944215426}
+koniec treningu M23 r2: 4000 kroków, 4.77 mln parametrów
+M23 {'T0': (0.387, 0.48, 9.4), 'T1': (0.467, 0.56, 8.7), 'T2': (0.129, 0.16, 17.4), 'T3a': (0.364, 0.42, 11.5), 'T3b': (0.252, 0.32, 14.1), 'T4': (0.019, 0.02, 21.7), 'G+': (0.0, 0.0, 19.4)} 901 s 
+M4 {'krok': 250, 'min': 4.78, 'strata': 6.788697719573975, 'lampa': 0.5366797313094139, 'ruch': 2.2826837996952234, 'prawo': 10.620945978164674}
+M4 {'krok': 500, 'min': 10.38, 'strata': 2.293937921524048, 'lampa': 0.4840063601732254, 'ruch': 1.99297390752472, 'prawo': 9.493799543380737}
+M4 {'krok': 750, 'min': 16.55, 'strata': 2.0772924423217773, 'lampa': 0.47006723657250404, 'ruch': 1.8869362703175283, 'prawo': 8.620294237136841}
+M4 {'krok': 1000, 'min': 23.49, 'strata': 2.0175163745880127, 'lampa': 0.4703610934317112, 'ruch': 1.8098065093641025, 'prawo': 8.185096335411071}
+M4 {'krok': 1250, 'min': 27.13, 'strata': 1.8484994173049927, 'lampa': 0.45379201844334605, 'ruch': 1.7717982971735182, 'prawo': 7.80695161819458}
+M4 {'krok': 1500, 'min': 31.03, 'strata': 1.8428682088851929, 'lampa': 0.48627801463007925, 'ruch': 1.7478115271653223, 'prawo': 7.632609581947326}
+M4 {'krok': 1750, 'min': 34.0, 'strata': 1.7769804000854492, 'lampa': 0.42962401956319807, 'ruch': 1.7121718078531558, 'prawo': 7.198366713523865}
+M4 {'krok': 2000, 'min': 36.68, 'strata': 1.7158701419830322, 'lampa': 0.3987362585961819, 'ruch': 1.6700834913164726, 'prawo': 6.875166010856629}
+M4 {'krok': 2250, 'min': 39.38, 'strata': 1.6534831523895264, 'lampa': 0.39625861719250677, 'ruch': 1.6456949692063063, 'prawo': 6.693593144416809}
+M4 {'krok': 2500, 'min': 42.19, 'strata': 1.6323199272155762, 'lampa': 0.4464572504162788, 'ruch': 1.6254446265957085, 'prawo': 6.557288980484008}
+M4 {'krok': 2750, 'min': 44.96, 'strata': 1.5918534994125366, 'lampa': 0.39223711267113687, 'ruch': 1.6075745206588181, 'prawo': 6.323701500892639}
+M4 {'krok': 3000, 'min': 47.63, 'strata': 1.6234028339385986, 'lampa': 0.4237806092947721, 'ruch': 1.59852956370014, 'prawo': 6.22615613937378}
+M4 {'krok': 3250, 'min': 50.32, 'strata': 1.5292048454284668, 'lampa': 0.4008660864084959, 'ruch': 1.5915369936996284, 'prawo': 6.1393595933914185}
+M4 {'krok': 3500, 'min': 52.97, 'strata': 1.4910166263580322, 'lampa': 0.3861036729067564, 'ruch': 1.586301432496839, 'prawo': 6.08117458820343}
+M4 {'krok': 3750, 'min': 55.62, 'strata': 1.5434865951538086, 'lampa': 0.3960769731551409, 'ruch': 1.5838308895152295, 'prawo': 6.052097630500794}
+M4 {'krok': 4000, 'min': 58.27, 'strata': 1.5755246877670288, 'lampa': 0.3918018523603678, 'ruch': 1.5832968276154133, 'prawo': 6.0551029920578}
+koniec treningu M4 r2: 4000 kroków, 4.84 mln parametrów
+/Users/admin/future_of_learning_ai/scripts/PRAC_E3.py:68: RuntimeWarning: invalid value encountered in divide
+  src = s.rng.choice(len(s.w), s.C, p=s.w / s.w.sum())
+Traceback (most recent call last):
+  File "/Users/admin/future_of_learning_ai/scripts/PRAC_E3.py", line 491, in <module>
+    w = gra(a.rot, lista, lambda akt, hist, e: lm.ruchy(hist, e))
+  File "/Users/admin/future_of_learning_ai/scripts/PRAC_E3.py", line 317, in gra
+    R = ruchy_f(akt, [hist[i] for i in akt], [e[i] for i in akt])
+  File "/Users/admin/future_of_learning_ai/scripts/PRAC_E3.py", line 491, in <lambda>
+    w = gra(a.rot, lista, lambda akt, hist, e: lm.ruchy(hist, e))
+                                               ~~~~~~~~^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/scripts/PRAC_E3.py", line 393, in ruchy
+    out.append(t.akcja(e))
+               ~~~~~~~^^^
+  File "/Users/admin/future_of_learning_ai/scripts/PRAC_E3.py", line 68, in akcja
+    src = s.rng.choice(len(s.w), s.C, p=s.w / s.w.sum())
+  File "numpy/random/_generator.pyx", line 892, in numpy.random._generator.Generator.choice
+ValueError: Probabilities contain NaN
+koniec e3pilot 06:45:30
