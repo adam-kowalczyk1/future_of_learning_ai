@@ -334,3 +334,22 @@ Decyzje agenta przyjmowane bez zmian (zalecenie): budżet 60 prób i 4 epizody d
 1. **E1 — błąd modelu ciała tam, gdzie potrzebna precyzja.** Średni błąd przewidywania ze wszystkich ruchów może ukryć brak przykładów przy drobnych korektach blisko celu. Policzyć błąd modelu z gaworzenia osobno w przedziałach: odległość od celu (np. < 1 cm, 1–3 cm, > 3 cm) i wielkość komendy (drobna korekta vs duży ruch), plus liczbę przykładów z gaworzenia w każdym przedziale. Jeśli błąd przy celu jest duży, a przykładów tam mało — to wyjaśnia porażkę z klasyką.
 2. **R4 — jeden model vs pięć na tych samych obserwacjach tuż po zmianie tarcia.** Na zapisanych (albo odtworzonych, zweryfikowanych) wagach: dla identycznych stanów z pierwszych pchnięć po zmianie porównać (a) trafność przewidywań jednego i pięciu modeli, (b) wybrane komendy (różnica kąta, punktu styku, długości), (c) jeśli komendy się różnią — który wariant wcześniej zaczyna zmniejszać błąd do celu. Interpretacja: lepsze przewidywania + prawie te same komendy = przewaga ginie w wyborze ruchu; różne komendy bez szybszej poprawy = przewaga ginie w wykonaniu albo w sprzężeniu.
 3. **Pracownia G⁺ — rozdzielić dwa rodzaje zera.** Dla każdej sesji G⁺: (a) czy uczeń KIEDYKOLWIEK zaproponował prawo spoza gramatyki (z dosłownych hipotez w dzienniku); (b) jeśli tak — czy było zgodne z prawdą, czy zostało sprawdzone pytaniem/próbą, czy zostało błędnie odrzucone, czy zabrakło budżetu, czy nie zostało wybrane do próby. Dla M4 i uczniów opartych na gramatyce zapisać wprost, czy w ogóle MOGĄ zaproponować prawo spoza G (jeśli nie — zero jest z konstrukcji).
+
+## E13 — Kiedy ruch-pytanie się opłaca? (PROPOZYCJA, 2026-12-11; hipoteza z uwag użytkownika)
+
+**Pytanie:** ruch-pytanie pomógł w R4b i w Pracowni (+0,12 pola, każde ziarno), a jednocześnie pętla z kamerą sama wyrównuje część nieznanych zmian. Hipoteza: **ruch-pytanie daje największy zysk wtedy, gdy ta sama obserwacja pasuje do dwóch przyczyn wymagających RÓŻNYCH korekt**; gdy obie przyczyny wymagają tej samej korekty — zysk ≈ 0. Wspólna zasada z R4 [WNIOSEK]: **dokładniejsza wiedza (prognoza albo diagnoza) pomaga tylko wtedy, gdy zmienia wybrany ruch** — to klasyczna wartość informacji (EVPI) z teorii decyzji.
+
+**Literatura (bramka nowości):** interactive perception (przegląd Bohg i in. 2017), wybór ćwiczeń według postępu (Oudeyer i in. 2007, IAC), hipotezy z LLM + bayesowski dobór eksperymentów (BoxingGym, BED-LLM), wartość informacji (teoria decyzji). Wkład projektu: **warunki**, w których to pomaga, zmierzone na tanim ramieniu przy równym budżecie.
+
+**Układ 2 × 2 w świecie R4b (`src/sim/pchanie_ukryte.py`):** pary przyczyn dobrane z rozpoznania technicznego według dwóch zmierzonych osi:
+- **D — rozróżnialność bez pytania:** jak szybko zwykłe pchnięcia rozróżniają obie przyczyny (np. iloraz wiarygodności po k pchnięciach);
+- **F — koszt złej naprawy:** o ile spada sukces, gdy zastosować naprawę drugiej przyczyny.
+Komórki: (niska D, wysokie F) — „trzeba pytać”; (niska D, niskie F) — „wszystko jedno, ta sama korekta”; (wysoka D, wysokie F) i (wysoka D, niskie F) — „widać bez pytania”. Kandydaci [do sprawdzenia rozpoznaniem]: tarcie ×2 vs niedojazd napędu (podobny objaw, może podobna korekta „pchaj dłużej”); przesunięcie kamery vs niedojazd napędu (podobny objaw przy kilku pchnięciach, różne naprawy).
+
+**Uczniowie (równy budżet ruchów i czasu):** BAYES z ruchami-pytaniami; ten sam BAYES bez pytań (tylko zwykłe pchnięcia); IDENT; bez diagnozy. Kontrola negatywna: pytania z przemieszanymi wynikami.
+
+**Miary:** zysk pytania = pole(z pytaniami) − pole(bez pytań) w każdej komórce; trafność rozpoznania; liczba złych napraw; **EVPI policzone z góry** dla każdej komórki (przewidywanie zysku z teorii) i jego korelacja ze zmierzonym zyskiem.
+
+**Przewidywania do prerejestracji:** zysk pytania największy w (niska D, wysokie F), ≈ 0 w (niska D, niskie F) i w komórkach o wysokiej D; zmierzony zysk rośnie z EVPI. Obalenie: zysk podobny we wszystkich komórkach albo brak związku z EVPI.
+
+**Powiązanie z R4 (analiza 2 wyżej):** w R4 sprawdzić odsetek stanów, w których 1 i 5 modeli wybierają RÓŻNE pchnięcie — jeśli mały, brak zysku z lepszej prognozy ma to samo wyjaśnienie co E13: dokładność, która nie zmienia decyzji, nic nie daje.
