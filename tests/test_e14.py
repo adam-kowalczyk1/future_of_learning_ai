@@ -58,3 +58,31 @@ def test_aliasy_zachowuja_lampe():
     y = al[5][x]
     assert ((x < Z.KL) == (y < Z.KL)).all() and (x[x < Z.KL] == y[y < Z.KL]).all()
     assert len(set(per[5].tolist())) == 24
+
+
+def test_D_wagi_tylko_z_lamp_po_przemieszaniu():
+    """Kontrola D: nagroda i wagi zależą wyłącznie od zapisu PO przemieszaniu lamp — podmiana prawdziwego pola niczego nie zmienia."""
+    def gra(trafienia):
+        x = [Z.START] + Z.znaki("przyklad", [0, 1, 2])
+        for t in trafienia:
+            x += Z.znaki("gotowe", [[0, 1, 2], [3, 4, 5]], t) + Z.znaki("przyklad", [0, 1, 2])
+        return np.array(x, np.int8)
+    out = [(gra([True] * 3), 0.9), (gra([False] * 5), 0.0), (gra([True, False, True]), 0.0)]
+    out_klamstwo = [(x, 1.0 - p) for x, p in out]  # inne „prawdziwe” wyniki, ten sam zapis
+    a = E14.wazone(out, True, np.random.default_rng(3))
+    b = E14.wazone(out_klamstwo, True, np.random.default_rng(3))
+    assert all((wa == wb).all() and (xa == xb).all() for (xa, wa), (xb, wb) in zip(a[0], b[0])) and a[1] == b[1]
+    c = E14.wazone(out, False, np.random.default_rng(3))
+    d = E14.wazone(out_klamstwo, False, np.random.default_rng(3))
+    assert c[1] != d[1]  # bez mieszania prawdziwy wynik się liczy
+
+
+def test_pole_z_zapisu():
+    x = [Z.START] + Z.znaki("przyklad", [0, 1, 2])
+    for _ in range(3):
+        x += Z.znaki("pytanie", [3, 4, 5], False) + Z.znaki("gotowe", [[0, 1, 2], [3, 4, 5]], True) + Z.znaki("przyklad", [0, 1, 2])
+    assert abs(E14.pole_z_zapisu(x) - 25 / 30) < 1e-9
+
+
+def test_urzadzenie():
+    assert E14.urzadzenie() in ("cuda", "mps", "cpu")

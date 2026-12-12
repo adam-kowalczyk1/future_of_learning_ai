@@ -13,6 +13,7 @@ N = liczba praw (światów) w puli treningowej; 0 = wszystkie prawa treningowe. 
 """
 import argparse
 import json
+import os
 import sys
 import time
 from multiprocessing import Pool
@@ -29,10 +30,37 @@ from src.sim.pracownia import ind  # noqa: E402
 
 M, OUT, DL = E3.M, Path("logs/E14"), E3.DL
 USTAW = dict(ruchow=200_000, kroki=3000, rund=5, d=128, warstw=4, glow=4, lr=6e-4, wsad=12000, n_test=30)
+ZAPIS_CO = 900  # [s] co ile zapis stanu (wznawianie)
 MALE = dict(ruchow=3000, kroki=12, rund=2, d=32, warstw=2, glow=2, lr=1e-3, wsad=2000, n_test=2)  # sprawdzenie działania
 
 
+def bank_T4(rot, n=856, P=8):
+    """Kontrola pozytywna: pula n praw z rodziny T4 (głębokość ≤ 2), bez praw z testu — sieć uczona wprost na rodzinie, którą potem sprawdzamy."""
+    f = OUT / f"bank_T4_r{rot}.npz"
+    if not f.exists():
+        Pp, B = M.przestrzen(), E3.B
+        et = M.warstwy(rot)[0]
+        test = {h for k, h, _ in E3.prawa_testowe(rot, 50) if k == "T4"}
+        kand = [int(h) for h in np.flatnonzero((et == B.ETYKIETY.index("T4")) & (Pp.g <= 2)) if int(h) not in test]
+        kand = np.random.default_rng([rot, 44]).permutation(kand)[:int(1.2 * n)].tolist()
+        with Pool(P) as pool:
+            r = [x for c in pool.imap(E3._bank, [kand[a:a + 5] for a in range(0, len(kand), 5)]) for x in c][:n]
+        OUT.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(f, h=np.array([x[0] for x in r]), e=np.array([x[1] if x[1] is not None else np.full((E3.N_PRZ, 3), -1) for x in r]))
+    d = np.load(f)
+    return d["h"], d["e"]
+
+
+def urzadzenie():
+    """Jawny wybór: karta NVIDIA (cuda), potem karta Maca (mps), potem procesor."""
+    if torch.cuda.is_available():
+        return "cuda"
+    return "mps" if torch.backends.mps.is_available() else "cpu"
+
+
 def pula_N(rot, N, seed):
+    if N == -4:
+        return bank_T4(rot)
     h, e = E3.bank(rot)
     i = np.arange(len(h)) if N == 0 else np.sort(np.random.default_rng([rot, seed, 14]).permutation(len(h))[:N])
     return h[i], e[i]
@@ -159,6 +187,23 @@ def pytan_z_rzedu(h):
     return n
 
 
+def pole_z_zapisu(x, budzet=30):
+    """Pole policzone z samego zapisu (3 trafione próby z rzędu według lamp w zapisie) — dla kontroli D po przemieszaniu lamp."""
+    x, ruch, seria, i = np.asarray(x), 0, 0, 1
+    while i < len(x):
+        n = Z.ILE[int(x[i])]
+        if x[i] == Z.PRZ:
+            i += 1 + n
+            continue
+        ruch += 1
+        if i + 1 + n < len(x) and x[i] == Z.PRO:
+            seria = seria + 1 if x[i + 1 + n] == Z.TAK else 0
+            if seria == 3:
+                return (budzet - ruch + 1) / budzet
+        i += 2 + n
+    return 0.0
+
+
 def nagroda(x, pole):
     """Wynik całego epizodu: pole, gdy kryterium; inaczej 0,3 × odsetek trafionych prób (bez kary za odpowiedzi na pytania)."""
     if pole > 0:
@@ -194,22 +239,40 @@ def gra_puli(G, h, e_bank, rng, budzet=30):
     return [(x, 0.0 if c is None else (budzet - c + 1) / budzet) for x, c in zip(hist, kryt)]
 
 
-def gra_wlasna(m, rot, N, budzet, seed, runda, dev):
-    """Sieć gra sama na prawach z puli; zwraca zapisy z wagami ruchów = wynik całego epizodu (ważenie AWR) i średnie pole."""
+def gra_wlasna(m, rot, N, budzet, seed, runda, dev, pomieszane=False, stan=None, zapisz=None):
+    """Sieć gra sama na prawach z puli; zwraca zapisy z wagami ruchów = wynik całego epizodu (ważenie AWR) i średnie pole.
+    pomieszane (kontrola D): lampy w zapisach mieszane PRZED policzeniem nagrody i wag — wynik prawdziwej gry nie przecieka do treningu.
+    stan / zapisz: wznawianie — (zapisy, stan losowania, licznik ruchów) i funkcja wołana co ok. 15 min."""
     h, eb = pula_N(rot, N, seed)
     G, rng, out, n = Gracz(m, kawalek=32, seed=seed * 100 + runda), np.random.default_rng([rot, seed, runda, 15]), [], 0
+    if stan is not None:
+        out, n = stan[0], stan[2]
+        rng.bit_generator.state = stan[1]
+    t = time.time()
     while n < budzet:
         j = rng.integers(len(h), size=256)
         for x, pole in gra_puli(G, h[j], eb[j], rng):
-            x = x[:DL]
-            out.append((np.array(x, np.int8), maska_gry(x), nagroda(x, pole)))
-            n += ruchow(x)
+            out.append((np.array(x[:DL], np.int8), pole))
+            n += ruchow(x[:DL])
             if n >= budzet:
                 break
-    R = np.array([o[2] for o in out])
+        if zapisz is not None and time.time() - t > ZAPIS_CO:
+            zapisz((out, rng.bit_generator.state, n)); t = time.time()
+    return wazone(out, pomieszane, rng)
+
+
+def wazone(out, pomieszane, rng):
+    """[(zapis, pole prawdziwe)] → [(zapis, wagi)], średnia nagroda. Przy kontroli D lampy mieszane NAJPIERW, a nagroda i wagi liczone z zapisu po
+    przemieszaniu (do 2026-12-12 wagi liczono z prawdziwych wyników, więc informacja o sukcesie przeciekała do D)."""
+    X = [x for x, _ in out]
+    if pomieszane:
+        X = [x for x, _ in pomieszaj([(x, None) for x in X], rng)]
+        R = np.array([nagroda(x, pole_z_zapisu(x)) for x in X])
+    else:
+        R = np.array([nagroda(x, p) for x, p in out])
     a = np.exp(np.clip((R - R.mean()) / max(R.std(), 0.05), -5, 2))
     a = a / a.mean()
-    return [(x, wagi(x, u, ai)) for (x, u, _), ai in zip(out, a)], float(R.mean())
+    return [(x, wagi(x, maska_gry(x), ai)) for x, ai in zip(X, a)], float(R.mean())
 
 
 def pomieszaj(D, rng):
@@ -230,11 +293,11 @@ def strata(m, x, w):
     return (ce * w[:, 1:]).sum() / w[:, 1:].sum().clamp(min=1e-6), (ce * lam).sum() / lam.sum().clamp(min=1)
 
 
-def ucz(m, opt, D, od, ile, kroki, u, rng, dev, log, alias=None):
+def ucz(m, opt, D, od, ile, kroki, u, rng, dev, log, alias=None, zapisz=None):
     """ile kroków na danych D (lista (x, w)); paczki z gier o podobnej długości, długość w górę do wielokrotności 32 (stałe kształty dla karty)."""
     dl = np.array([len(x) for x, _ in D])
     T = np.minimum(-(-dl // 32) * 32, DL)
-    hist = []
+    hist, t_zap = [], time.time()
     for krok in range(od, od + ile):
         for g in opt.param_groups:
             g["lr"] = u["lr"] * min(1, (krok + 1) / 200) * 0.5 * (1 + np.cos(np.pi * krok / kroki))
@@ -252,6 +315,8 @@ def ucz(m, opt, D, od, ile, kroki, u, rng, dev, log, alias=None):
         torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0)
         opt.step()
         hist.append((float(st.detach()), float(sl.detach())))
+        if zapisz is not None and time.time() - t_zap > ZAPIS_CO:
+            zapisz(krok + 1); t_zap = time.time()
         if (krok + 1) % 250 == 0 or krok + 1 == od + ile:
             h = np.array(hist[-250:])
             log(f"  krok {krok + 1}: strata {h[:, 0].mean():.3f}, lampa {h[:, 1].mean():.3f}")
@@ -275,13 +340,17 @@ def ocena(m, rot, h, n, dev):
 
 
 def bieg(ramie, N, seed, rot=2, male=False, dev=None, **zmiany):
+    """Jedna komórka (ramię × pula × ziarno × rotacja). Stan zapisywany co ok. 15 min do .ckpt; ponowne uruchomienie wznawia."""
     u = dict(MALE if male else USTAW, **{k: v for k, v in zmiany.items() if v is not None})
-    dev = dev or ("mps" if torch.backends.mps.is_available() else "cpu")
+    dev = dev or urzadzenie()
     if dev == "mps":
         torch.mps.set_per_process_memory_fraction(0.5)
     OUT.mkdir(parents=True, exist_ok=True)
     nazwa = f"r{rot}_{ramie}_N{N}_s{seed}" + ("_male" if male else "") + ("" if u["ruchow"] == USTAW["ruchow"] or male else f"_b{u['ruchow'] // 1000}k")
-    logf = open(OUT / f"{nazwa}.log", "w")
+    if (OUT / f"{nazwa}.json").exists():
+        print(nazwa, "już policzone", flush=True)
+        return json.loads((OUT / f"{nazwa}.json").read_text())
+    logf = open(OUT / f"{nazwa}.log", "a")
 
     def log(*a):
         print(nazwa, *a, flush=True)
@@ -296,24 +365,42 @@ def bieg(ramie, N, seed, rot=2, male=False, dev=None, **zmiany):
     if ramie == "AL":
         per = E3.zamiany()[0]
         alias = np.concatenate([np.tile(np.arange(Z.KL), (len(per), 1)), per + Z.KL], 1)
-    zap = dict(ramie=ramie, N=N, praw_w_puli=len(h), seed=seed, rot=rot, ustawienia=u, rundy=[])
+    ck = OUT / f"{nazwa}.ckpt"
+    if ck.exists():
+        S = torch.load(ck, weights_only=False)
+        m.load_state_dict(S["m"]); opt.load_state_dict(S["opt"]); rng.bit_generator.state = S["rng"]
+        zap, D, postep = S["zap"], S["D"], S["postep"]
+        log(f"wznowienie: {postep['r']=} {postep['krok']=} gra w toku: {postep['gra'] is not None}")
+    else:
+        zap = dict(ramie=ramie, N=N, praw_w_puli=len(h), seed=seed, rot=rot, ustawienia=u, urzadzenie=dev, rundy=[])
+        postep = dict(r=0, krok=0, gra=None)
+        if ramie in ("B", "C"):
+            D = dane_cudze(rot, N, seed, ramie, u["ruchow"])
+        else:  # runda 0: losowe eksperymenty (CA: eksperymenty gracza bayesowskiego, czyli start z C)
+            D = dane_cudze(rot, N, seed, "C" if ramie == "CA" else "B", u["ruchow"] // u["rund"])
+            D = pomieszaj(D, rng) if ramie == "D" else D
+        zap["rundy"].append(dict(runda=0, ruchow=sum(ruchow(x) for x, _ in D), epizodow=len(D), pole_wlasne=None))
+
+    def zapisz(**zm):
+        postep.update(zm)
+        torch.save(dict(m={k: v.cpu() for k, v in m.state_dict().items()}, opt=opt.state_dict(), rng=rng.bit_generator.state, zap=zap, D=D, postep=postep), str(ck) + ".tmp")
+        os.replace(str(ck) + ".tmp", ck)
     if ramie in ("B", "C"):
-        D = dane_cudze(rot, N, seed, ramie, u["ruchow"])
-        zap["rundy"].append(dict(ruchow=sum(ruchow(x) for x, _ in D), epizodow=len(D), s_dane=time.time() - t0))
-        ucz(m, opt, D, 0, u["kroki"], u["kroki"], u, rng, dev, log)
+        ucz(m, opt, D, postep["krok"], u["kroki"] - postep["krok"], u["kroki"], u, rng, dev, log, zapisz=lambda k: zapisz(krok=k))
     else:
         na_runde, kr = u["ruchow"] // u["rund"], u["kroki"] // u["rund"]
-        D = dane_cudze(rot, N, seed, "B", na_runde)  # runda 0: losowe eksperymenty
-        D = pomieszaj(D, rng) if ramie == "D" else D
-        zap["rundy"].append(dict(runda=0, ruchow=sum(ruchow(x) for x, _ in D), pole_wlasne=None))
-        for r in range(u["rund"]):
-            ucz(m, opt, D, r * kr, kr, u["kroki"], u, rng, dev, log, alias)
+        for r in range(postep["r"], u["rund"]):
+            if postep["gra"] is None:
+                od = max(postep["krok"], r * kr)
+                ucz(m, opt, D, od, (r + 1) * kr - od, u["kroki"], u, rng, dev, log, alias, zapisz=lambda k: zapisz(krok=k))
+                zapisz(krok=(r + 1) * kr)
             if r + 1 < u["rund"]:
                 t1 = time.time()
-                nowe, pole = gra_wlasna(m, rot, N, na_runde, seed, r + 1, dev)
-                D += pomieszaj(nowe, rng) if ramie == "D" else nowe
+                nowe, pole = gra_wlasna(m, rot, N, na_runde, seed, r + 1, dev, pomieszane=ramie == "D", stan=postep["gra"], zapisz=lambda st: zapisz(gra=st))
+                D += nowe
                 zap["rundy"].append(dict(runda=r + 1, ruchow=sum(ruchow(x) for x, _ in nowe), pole_wlasne=pole, s_gry=time.time() - t1))
-                log(f"runda {r + 1}: pole we własnych grach {pole:.3f}")
+                log(f"runda {r + 1}: pole we własnych grach {pole:.3f}" + (" (z lamp po przemieszaniu)" if ramie == "D" else ""))
+            zapisz(r=r + 1, gra=None)
     zap["ruchow_w_swiecie"] = int(sum(q["ruchow"] for q in zap["rundy"]))
     zap["kroki"] = u["kroki"]
     torch.save(dict(stan={k: v.cpu() for k, v in m.state_dict().items()}, ust=u), OUT / f"{nazwa}.pt")
@@ -321,8 +408,55 @@ def bieg(ramie, N, seed, rot=2, male=False, dev=None, **zmiany):
     zap["warstwy"], zap["gry"] = ocena(m, rot, h, u["n_test"], dev)
     zap["s_oceny"], zap["s_razem"] = time.time() - t1, time.time() - t0
     (OUT / f"{nazwa}.json").write_text(json.dumps(zap, default=lambda v: v.item() if hasattr(v, "item") else str(v)))
+    ck.unlink(missing_ok=True)
     log({k: (round(v["pole"], 3), round(v["ruchow_do_kryterium"], 1), round(v["pytan"], 1)) for k, v in zap["warstwy"].items()}, f"{zap['s_razem'] / 60:.1f} min")
     return zap
+
+
+# ---------- uczniowie odniesienia na TYCH SAMYCH grach co ramiona ----------
+class TrenBezLampN(E3.TrenU):
+    """Zna tylko prawa z puli tej komórki i ignoruje lampę (uczy się wyłącznie z przykładów) — główne odniesienie E14."""
+
+    def __init__(s, h, rng):
+        s.t, s.e = E3.Tren(h, rng), None
+        s.t.reset()
+
+    def wynik(s, *_):
+        pass
+
+
+def _odn(a):
+    rot, N, seed, nazwa, el = a
+    M.przestrzen()
+    rng = np.random.default_rng([rot, el[2], 5])
+    u = TrenBezLampN(pula_N(rot, N, seed)[0], rng) if nazwa == "TREN_BEZ_LAMP" else M.ZnawcaK(tryb="eig", tau=0.34, rng=rng)
+    st = {}
+
+    def f(akt, hist, es):
+        if st:
+            u.wynik(st["r"], st["c"], E3.zdarzenia(hist[0])[0][-1][3])
+        st["r"], st["c"] = u.akcja(es[0])
+        return [(st["r"], st["c"])]
+    g = E3.gra(rot, [el], f)[0]
+    g.pop("historia")
+    return g
+
+
+def odniesienia(rot, N, seed, n=30, P=8):
+    """TREN_BEZ_LAMP (pula tej komórki) na wszystkich grach komórki; BAYES_EIG raz na rotację (warstwy T1–G⁺ nie zależą od puli)."""
+    f = OUT / f"odn_r{rot}_N{N}_s{seed}.json"
+    if f.exists():
+        return json.loads(f.read_text())
+    lista = lista_testu(rot, pula_N(rot, N, seed)[0], n)
+    out = {}
+    with Pool(P) as pool:
+        out["TREN_BEZ_LAMP"] = pool.map(_odn, [(rot, N, seed, "TREN_BEZ_LAMP", el) for el in lista], chunksize=1)
+        fb = OUT / f"odn_r{rot}_BAYES_EIG.json"
+        if not fb.exists():
+            fb.write_text(json.dumps(pool.map(_odn, [(rot, N, seed, "BAYES_EIG", el) for el in lista if el[0] != "T0"], chunksize=1), default=lambda v: v.item()))
+    out["BAYES_EIG"] = json.loads(fb.read_text())
+    f.write_text(json.dumps(out, default=lambda v: v.item() if hasattr(v, "item") else v))
+    return out
 
 
 # ---------- ruchy informacyjne (dokładny posterior na całej gramatyce) ----------
@@ -377,9 +511,9 @@ def info(plik, P=6):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("etap", choices=["bieg", "info"])
+    ap.add_argument("etap", choices=["bieg", "info", "odn"])
     ap.add_argument("plik", nargs="?")
-    ap.add_argument("--ramie", choices=["A", "B", "C", "D", "AL"])
+    ap.add_argument("--ramie", choices=["A", "B", "C", "D", "AL", "CA"])
     ap.add_argument("--N", type=int, default=10)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--rot", type=int, default=2)
@@ -390,5 +524,7 @@ if __name__ == "__main__":
     a = ap.parse_args()
     if a.etap == "bieg":
         bieg(a.ramie, a.N, a.seed, a.rot, a.male, a.dev, ruchow=a.ruchow, kroki=a.kroki)
+    elif a.etap == "odn":
+        odniesienia(a.rot, a.N, a.seed)
     else:
         info(a.plik)
