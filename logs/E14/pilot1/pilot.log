@@ -1,0 +1,106 @@
+start pilota E14 Sat Dec 12 03:31:02 CET 2026
+r2_C_N10_s0_b60k   krok 250: strata 1.909, lampa 0.775
+r2_C_N10_s0_b60k   krok 500: strata 1.195, lampa 0.185
+r2_C_N10_s0_b60k   krok 750: strata 1.117, lampa 0.144
+r2_C_N10_s0_b60k   krok 1000: strata 1.089, lampa 0.127
+r2_C_N10_s0_b60k   krok 1250: strata 1.062, lampa 0.108
+r2_C_N10_s0_b60k   krok 1500: strata 1.038, lampa 0.091
+r2_C_N10_s0_b60k   krok 1750: strata 1.024, lampa 0.077
+r2_C_N10_s0_b60k   krok 2000: strata 1.017, lampa 0.071
+r2_C_N10_s0_b60k {'T0': (0.782, 7.5, 0.0), 'T1': (0.029, 30.1, 0.0), 'T2': (0.026, 30.2, 0.0), 'T3a': (0.0, 31.0, 0.0), 'T3b': (0.029, 30.1, 0.0), 'T4': (0.003, 30.9, 0.0), 'G+': (0.0, 31.0, 0.0)} 6.1 min
+r2_B_N10_s0_b60k   krok 250: strata 0.555, lampa 0.526
+r2_B_N10_s0_b60k   krok 500: strata 0.114, lampa 0.133
+r2_B_N10_s0_b60k   krok 750: strata 0.099, lampa 0.115
+r2_B_N10_s0_b60k   krok 1000: strata 0.085, lampa 0.099
+r2_B_N10_s0_b60k   krok 1250: strata 0.072, lampa 0.084
+r2_B_N10_s0_b60k   krok 1500: strata 0.060, lampa 0.070
+r2_B_N10_s0_b60k   krok 1750: strata 0.051, lampa 0.060
+r2_B_N10_s0_b60k   krok 2000: strata 0.047, lampa 0.055
+r2_B_N10_s0_b60k {'T0': (0.0, 31.0, 29.7), 'T1': (0.0, 31.0, 29.3), 'T2': (0.0, 31.0, 29.4), 'T3a': (0.0, 31.0, 29.6), 'T3b': (0.0, 31.0, 29.7), 'T4': (0.0, 31.0, 29.3), 'G+': (0.0, 31.0, 29.5)} 4.5 min
+r2_A_N10_s0_b60k   krok 250: strata 0.553, lampa 0.522
+r2_A_N10_s0_b60k   krok 400: strata 0.097, lampa 0.113
+r2_A_N10_s0_b60k runda 1: pole we własnych grach 0.000
+r2_A_N10_s0_b60k   krok 500: strata 0.911, lampa 0.277
+r2_A_N10_s0_b60k   krok 750: strata 0.769, lampa 0.187
+r2_A_N10_s0_b60k   krok 800: strata 0.770, lampa 0.178
+r2_A_N10_s0_b60k runda 2: pole we własnych grach 0.000
+r2_A_N10_s0_b60k   krok 1000: strata 0.885, lampa 0.219
+r2_A_N10_s0_b60k   krok 1200: strata 0.775, lampa 0.180
+r2_A_N10_s0_b60k runda 3: pole we własnych grach 0.000
+r2_A_N10_s0_b60k   krok 1250: strata 0.980, lampa 0.256
+r2_A_N10_s0_b60k   krok 1500: strata 0.849, lampa 0.219
+r2_A_N10_s0_b60k   krok 1600: strata 0.877, lampa 0.220
+r2_A_N10_s0_b60k runda 4: pole we własnych grach 0.000
+r2_A_N10_s0_b60k   krok 1750: strata 0.900, lampa 0.251
+r2_A_N10_s0_b60k   krok 2000: strata 0.855, lampa 0.238
+r2_A_N10_s0_b60k {'T0': (0.0, 31.0, 29.9), 'T1': (0.0, 31.0, 30.0), 'T2': (0.0, 31.0, 30.0), 'T3a': (0.0, 31.0, 29.7), 'T3b': (0.0, 31.0, 29.9), 'T4': (0.0, 31.0, 30.0), 'G+': (0.0, 31.0, 30.0)} 12.2 min
+r2_D_N10_s0_b60k   krok 250: strata 0.572, lampa 0.545
+r2_D_N10_s0_b60k   krok 400: strata 0.128, lampa 0.149
+r2_D_N10_s0_b60k runda 1: pole we własnych grach 0.000
+r2_D_N10_s0_b60k   krok 500: strata 1.652, lampa 0.374
+r2_D_N10_s0_b60k   krok 750: strata 1.195, lampa 0.165
+r2_D_N10_s0_b60k   krok 800: strata 1.167, lampa 0.147
+r2_D_N10_s0_b60k runda 2: pole we własnych grach 0.000
+r2_D_N10_s0_b60k   krok 1000: strata 1.254, lampa 0.155
+r2_D_N10_s0_b60k   krok 1200: strata 1.214, lampa 0.141
+r2_D_N10_s0_b60k runda 3: pole we własnych grach 0.000
+r2_D_N10_s0_b60k   krok 1250: strata 1.282, lampa 0.146
+r2_D_N10_s0_b60k   krok 1500: strata 1.277, lampa 0.143
+r2_D_N10_s0_b60k   krok 1600: strata 1.279, lampa 0.140
+r2_D_N10_s0_b60k runda 4: pole we własnych grach 0.000
+r2_D_N10_s0_b60k   krok 1750: strata 1.304, lampa 0.152
+r2_D_N10_s0_b60k   krok 2000: strata 1.291, lampa 0.147
+r2_D_N10_s0_b60k {'T0': (0.0, 31.0, 15.3), 'T1': (0.0, 31.0, 15.1), 'T2': (0.0, 31.0, 15.3), 'T3a': (0.0, 31.0, 15.9), 'T3b': (0.0, 31.0, 15.1), 'T4': (0.0, 31.0, 14.8), 'G+': (0.0, 31.0, 15.0)} 18.3 min
+r2_C_N0_s0_b60k   krok 250: strata 2.140, lampa 1.069
+r2_C_N0_s0_b60k   krok 500: strata 1.536, lampa 0.521
+r2_C_N0_s0_b60k   krok 750: strata 1.401, lampa 0.484
+r2_C_N0_s0_b60k   krok 1000: strata 1.301, lampa 0.478
+r2_C_N0_s0_b60k   krok 1250: strata 1.247, lampa 0.465
+r2_C_N0_s0_b60k   krok 1500: strata 1.189, lampa 0.441
+r2_C_N0_s0_b60k   krok 1750: strata 1.181, lampa 0.439
+r2_C_N0_s0_b60k   krok 2000: strata 1.164, lampa 0.432
+r2_C_N0_s0_b60k {'T0': (0.428, 18.2, 0.8), 'T1': (0.147, 26.6, 1.3), 'T2': (0.059, 29.2, 1.0), 'T3a': (0.339, 20.8, 0.9), 'T3b': (0.03, 30.1, 0.9), 'T4': (0.03, 30.1, 1.6), 'G+': (0.0, 31.0, 1.5)} 5.8 min
+r2_B_N0_s0_b60k   krok 250: strata 0.561, lampa 0.533
+r2_B_N0_s0_b60k   krok 500: strata 0.131, lampa 0.152
+r2_B_N0_s0_b60k   krok 750: strata 0.124, lampa 0.145
+r2_B_N0_s0_b60k   krok 1000: strata 0.112, lampa 0.131
+r2_B_N0_s0_b60k   krok 1250: strata 0.100, lampa 0.117
+r2_B_N0_s0_b60k   krok 1500: strata 0.089, lampa 0.104
+r2_B_N0_s0_b60k   krok 1750: strata 0.081, lampa 0.094
+r2_B_N0_s0_b60k   krok 2000: strata 0.076, lampa 0.089
+r2_B_N0_s0_b60k {'T0': (0.0, 31.0, 29.2), 'T1': (0.0, 31.0, 29.5), 'T2': (0.0, 31.0, 29.8), 'T3a': (0.0, 31.0, 29.9), 'T3b': (0.0, 31.0, 29.8), 'T4': (0.0, 31.0, 29.9), 'G+': (0.0, 31.0, 29.9)} 4.3 min
+r2_A_N0_s0_b60k   krok 250: strata 0.554, lampa 0.525
+r2_A_N0_s0_b60k   krok 400: strata 0.104, lampa 0.121
+r2_A_N0_s0_b60k runda 1: pole we własnych grach 0.000
+r2_A_N0_s0_b60k   krok 500: strata 1.135, lampa 0.392
+r2_A_N0_s0_b60k   krok 750: strata 0.757, lampa 0.178
+r2_A_N0_s0_b60k   krok 800: strata 0.717, lampa 0.166
+r2_A_N0_s0_b60k runda 2: pole we własnych grach 0.000
+r2_A_N0_s0_b60k   krok 1000: strata 0.836, lampa 0.189
+r2_A_N0_s0_b60k   krok 1200: strata 0.911, lampa 0.196
+r2_A_N0_s0_b60k runda 3: pole we własnych grach 0.000
+r2_A_N0_s0_b60k   krok 1250: strata 0.830, lampa 0.197
+r2_A_N0_s0_b60k   krok 1500: strata 0.858, lampa 0.194
+r2_A_N0_s0_b60k   krok 1600: strata 0.869, lampa 0.192
+r2_A_N0_s0_b60k runda 4: pole we własnych grach 0.000
+r2_A_N0_s0_b60k   krok 1750: strata 0.936, lampa 0.216
+r2_A_N0_s0_b60k   krok 2000: strata 0.876, lampa 0.201
+r2_A_N0_s0_b60k {'T0': (0.0, 31.0, 30.0), 'T1': (0.0, 31.0, 30.0), 'T2': (0.0, 31.0, 30.0), 'T3a': (0.0, 31.0, 29.8), 'T3b': (0.0, 31.0, 30.0), 'T4': (0.0, 31.0, 30.0), 'G+': (0.0, 31.0, 30.0)} 12.2 min
+r2_D_N0_s0_b60k   krok 250: strata 0.567, lampa 0.539
+r2_D_N0_s0_b60k   krok 400: strata 0.127, lampa 0.148
+r2_D_N0_s0_b60k runda 1: pole we własnych grach 0.000
+r2_D_N0_s0_b60k   krok 500: strata 1.497, lampa 0.323
+r2_D_N0_s0_b60k   krok 750: strata 1.197, lampa 0.164
+r2_D_N0_s0_b60k   krok 800: strata 1.184, lampa 0.151
+r2_D_N0_s0_b60k runda 2: pole we własnych grach 0.000
+r2_D_N0_s0_b60k   krok 1000: strata 1.333, lampa 0.200
+r2_D_N0_s0_b60k   krok 1200: strata 1.258, lampa 0.155
+r2_D_N0_s0_b60k runda 3: pole we własnych grach 0.000
+r2_D_N0_s0_b60k   krok 1250: strata 1.319, lampa 0.149
+r2_D_N0_s0_b60k   krok 1500: strata 1.303, lampa 0.157
+r2_D_N0_s0_b60k   krok 1600: strata 1.291, lampa 0.154
+r2_D_N0_s0_b60k runda 4: pole we własnych grach 0.000
+r2_D_N0_s0_b60k   krok 1750: strata 1.333, lampa 0.170
+r2_D_N0_s0_b60k   krok 2000: strata 1.331, lampa 0.169
+r2_D_N0_s0_b60k {'T0': (0.0, 31.0, 20.4), 'T1': (0.0, 31.0, 22.4), 'T2': (0.0, 31.0, 22.8), 'T3a': (0.0, 31.0, 21.7), 'T3b': (0.0, 31.0, 22.1), 'T4': (0.0, 31.0, 23.2), 'G+': (0.0, 31.0, 22.7)} 16.3 min
+koniec pilota 0 Sat Dec 12 04:51:27 CET 2026

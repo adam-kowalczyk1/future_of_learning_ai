@@ -86,6 +86,39 @@ def dane_cudze(rot, N, seed, ramie, budzet, P=8):
     return [q for x in r for q in x]
 
 
+class Gracz(Z.Gracz):
+    """Gracz etapu 3 z jedną zmianą (po pilocie z 2026-12-12: sieć uczona na losowych danych tylko pytała, bo losowa próba prawie zawsze daje NIE,
+    i nigdy nie dochodziła do żadnej próby): po MAX_PYT pytaniach z rzędu w tej rundzie robi próbę o największej własnej szansie na TAK. Ta sama reguła dla wszystkich ramion."""
+    MAX_PYT = 3
+
+    def ruchy(s, hist):
+        out = super().ruchy(hist)
+        for i, h in enumerate(hist):
+            if out[i][0] == "pytanie" and pytan_z_rzedu(h) >= s.MAX_PYT:
+                x, zd, _, pam = s._prefiks([h])
+                kp, pp = s._probki(x, zd, pam, Z.PRO)
+                out[i] = ("gotowe", kp[0, int(pp[0].argmax())].reshape(2, 3))
+        return out
+
+
+def pytan_z_rzedu(h):
+    n = 0
+    for t in reversed(h):
+        if t in (Z.PRO, Z.PRZ):
+            break
+        n += t == Z.PYT
+    return n
+
+
+def nagroda(x, pole):
+    """Wynik całego epizodu: pole, gdy kryterium; inaczej 0,3 × odsetek trafionych prób (bez kary za odpowiedzi na pytania)."""
+    if pole > 0:
+        return pole
+    x = np.asarray(x)
+    i = np.flatnonzero(x == Z.PRO)
+    return 0.3 * float(np.mean(x[i + 7] == Z.TAK)) if len(i) else 0.0
+
+
 def gra_puli(G, h, e_bank, rng, budzet=30):
     """Jak PRAC_E3.gra, ale przykłady z banku praw treningowych (losowanie przykładu planszy na świeżo trwa do 0,15 s, a słaba sieć zużywa ich setki)."""
     P = M.przestrzen()
@@ -114,12 +147,12 @@ def gra_puli(G, h, e_bank, rng, budzet=30):
 def gra_wlasna(m, rot, N, budzet, seed, runda, dev):
     """Sieć gra sama na prawach z puli; zwraca zapisy z wagami ruchów = wynik całego epizodu (ważenie AWR) i średnie pole."""
     h, eb = pula_N(rot, N, seed)
-    G, rng, out, n = Z.Gracz(m, kawalek=128, seed=seed * 100 + runda), np.random.default_rng([rot, seed, runda, 15]), [], 0
+    G, rng, out, n = Gracz(m, kawalek=32, seed=seed * 100 + runda), np.random.default_rng([rot, seed, runda, 15]), [], 0
     while n < budzet:
         j = rng.integers(len(h), size=256)
         for x, pole in gra_puli(G, h[j], eb[j], rng):
             x = x[:DL]
-            out.append((np.array(x, np.int8), maska_gry(x), pole))
+            out.append((np.array(x, np.int8), maska_gry(x), nagroda(x, pole)))
             n += ruchow(x)
             if n >= budzet:
                 break
@@ -180,7 +213,7 @@ def lista_testu(rot, h, n):
 
 
 def ocena(m, rot, h, n, dev):
-    G = Z.Gracz(m, kawalek=128, seed=7)
+    G = Gracz(m, kawalek=32, seed=7)
     w = E3.gra(rot, lista_testu(rot, h, n), lambda akt, hist, e: G.ruchy(hist))
     t = E3.podsumuj(w)
     for k, v in t.items():

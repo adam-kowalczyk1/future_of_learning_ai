@@ -1,0 +1,17 @@
+  krok 250: strata 0.554, lampa 0.525
+  krok 400: strata 0.104, lampa 0.121
+runda 1: pole we własnych grach 0.000
+  krok 500: strata 1.135, lampa 0.392
+  krok 750: strata 0.757, lampa 0.178
+  krok 800: strata 0.717, lampa 0.166
+runda 2: pole we własnych grach 0.000
+  krok 1000: strata 0.836, lampa 0.189
+  krok 1200: strata 0.911, lampa 0.196
+runda 3: pole we własnych grach 0.000
+  krok 1250: strata 0.830, lampa 0.197
+  krok 1500: strata 0.858, lampa 0.194
+  krok 1600: strata 0.869, lampa 0.192
+runda 4: pole we własnych grach 0.000
+  krok 1750: strata 0.936, lampa 0.216
+  krok 2000: strata 0.876, lampa 0.201
+{'T0': (0.0, 31.0, 30.0), 'T1': (0.0, 31.0, 30.0), 'T2': (0.0, 31.0, 30.0), 'T3a': (0.0, 31.0, 29.8), 'T3b': (0.0, 31.0, 30.0), 'T4': (0.0, 31.0, 30.0), 'G+': (0.0, 31.0, 30.0)} 12.2 min

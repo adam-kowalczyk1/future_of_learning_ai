@@ -40,3 +40,10 @@ def test_informacyjnosc_powtorzone_pytanie():
     r = E14.informacyjnosc(x)
     assert len(r) == 2 and 0 <= r[0][1] <= 1
     assert min(r[1][1], 1 - r[1][1]) < 1e-9  # to samo pytanie drugi raz niczego nie uczy
+
+
+def test_pytan_z_rzedu_i_nagroda():
+    x = [Z.START] + Z.znaki("przyklad", [0, 1, 2]) + Z.znaki("gotowe", [[0, 1, 2], [3, 4, 5]], True) + Z.znaki("przyklad", [0, 1, 2])
+    x += Z.znaki("pytanie", [3, 4, 5], True) + Z.znaki("pytanie", [6, 7, 8], False)
+    assert E14.pytan_z_rzedu(x) == 2
+    assert abs(E14.nagroda(x, 0.0) - 0.3) < 1e-9 and E14.nagroda(x, 0.9) == 0.9
