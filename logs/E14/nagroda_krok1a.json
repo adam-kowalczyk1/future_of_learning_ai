@@ -1,0 +1,26 @@
+{
+ "A": {
+  "przegranych": 186,
+  "wyzej_niz_najpozniejsze_zwyciestwo": 0.12365591397849462,
+  "wyzej_niz_najslabsze_zaobserwowane_zwyciestwo": 0.005376344086021506,
+  "zwyciestw": 24
+ },
+ "AL": {
+  "przegranych": 182,
+  "wyzej_niz_najpozniejsze_zwyciestwo": 0.17582417582417584,
+  "wyzej_niz_najslabsze_zaobserwowane_zwyciestwo": 0.0,
+  "zwyciestw": 28
+ },
+ "B": {
+  "przegranych": 192,
+  "wyzej_niz_najpozniejsze_zwyciestwo": 0.1875,
+  "wyzej_niz_najslabsze_zaobserwowane_zwyciestwo": 0.1875,
+  "zwyciestw": 18
+ },
+ "D": {
+  "przegranych": 206,
+  "wyzej_niz_najpozniejsze_zwyciestwo": 0.05339805825242718,
+  "wyzej_niz_najslabsze_zaobserwowane_zwyciestwo": 0.0,
+  "zwyciestw": 4
+ }
+}
