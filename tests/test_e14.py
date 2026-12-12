@@ -86,3 +86,19 @@ def test_pole_z_zapisu():
 
 def test_urzadzenie():
     assert E14.urzadzenie() in ("cuda", "mps", "cpu")
+
+
+def test_nagroda2_zwyciestwo_zawsze_wyzej():
+    """Nagroda 2: najpóźniejsze zwycięstwo (pole 1/30) warte więcej niż przegrana ze wszystkimi trafionymi próbami."""
+    x = [Z.START] + Z.znaki("przyklad", [0, 1, 2])
+    for _ in range(10):
+        x += Z.znaki("gotowe", [[0, 1, 2], [3, 4, 5]], True) + Z.znaki("przyklad", [0, 1, 2])
+    assert E14.nagroda2(x, 1 / 30) > E14.nagroda2(x, 0.0) and abs(E14.nagroda2(x, 0.0) - 0.4) < 1e-9
+    assert E14.nagroda(x, 1 / 30) < E14.nagroda(x, 0.0)  # stara nagroda: tu przegrana warta więcej niż zwycięstwo
+
+
+def test_zakaz_powtorzen_w_rundzie():
+    x = [Z.START] + Z.znaki("przyklad", [0, 1, 2]) + Z.znaki("pytanie", [3, 4, 5], True)
+    assert E14.zadane_w_rundzie(x) == {(3, 4, 5)}
+    x += Z.znaki("gotowe", [[0, 1, 2], [3, 4, 5]], False) + Z.znaki("przyklad", [6, 7, 8])
+    assert E14.zadane_w_rundzie(x) == set()  # nowa plansza: zakaz od nowa
