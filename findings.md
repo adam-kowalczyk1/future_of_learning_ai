@@ -4267,3 +4267,25 @@ Prerejestracja w PREREG (106c). 12 sesji (po jednym prawie G⁺), 2,67 USD, 0 b�
 **Wynik [VERIFIED]:** 0 z 12 praw odkrytych. 2628 propozycji, 309 oznaczonych jako spoza listy (we wszystkich 12 sesjach), prawdziwych 0. Ruchy bez żadnej zgodnej hipotezy: 216 z 360 (60%); pytań 221, z odpowiedzią TAK 23. **Gra jest teraz do wygrania [VERIFIED]:** uczeń, który zna listę 6 praw G⁺ i pyta, dochodzi do kryterium w 5–6 ruchach na każdym z tych 12 praw; testy pilnują, że kod gra każde trafnie podane prawo w 3 ruchach. Więc zero nie jest już skutkiem gry: claude-haiku-5-5 (low) nie wymyśla takich praw. Najbliżej: seed 0, propozycja „kształt w kolumnie idzie w cyklu kostka → walec → płytka” przy prawie o przesunięciu kształtów między wierszami.
 **Przewidywania:** ≥ 1 z 12 (0,3) — nie; ≥ 3 (0,1) — nie; > 10 USD (0,05) — nie. **Nieporównywalne wprost z 106 / 106b** (zmieniona gra na G⁺). **Czego to nie mówi:** jeden mały model w trybie oszczędnym; w opisie gry jest teraz zdanie o wierszu 2 pod przykładem, czyli lekka podpowiedź — i tak nie pomogła.
 
+### 1zy. Etap 3 Pracowni na poprawionych danych: mózgi M0–M4 (rotacja 2, jeden trening na wariant) (2026-12-12 02:37 UTC)
+
+Dane v2 (świeże przykłady, 240 tys. gier gracza bayesowskiego znającego pulę), T0 tylko z praw, które każdy mózg widział; 50 praw na warstwę, wagi zamrożone. M0_kr i M1–M23, POM: 4000 kroków; M0_dl: 12 000 kroków. Pole (0–1, wyżej lepiej), `logs/PRAC/e3/gra_r2_*.json`, log `logs/PRAC/e3_noc.log`.
+
+| uczeń | T0 | T1 | T2 | T3a | T3b | T4 | G⁺ |
+|---|---|---|---|---|---|---|---|
+| BAYES_EIG | 0.65 | 0.67 | 0.68 | 0.63 | 0.51 | 0.59 | 0.00 |
+| BAYES_PRIOR | 0.76 | 0.58 | 0.71 | 0.75 | 0.58 | 0.41 | 0.00 |
+| TREN | 0.77 | 0.42 | 0.27 | 0.48 | 0.26 | 0.10 | 0.00 |
+| TREN_BEZ_LAMP | 0.37 | 0.22 | 0.10 | 0.24 | 0.17 | 0.03 | 0.00 |
+| WYCZERPUJACY | 0.42 | 0.45 | 0.22 | 0.29 | 0.20 | 0.44 | 0.00 |
+| M0_kr | 0.44 | 0.19 | 0.12 | 0.30 | 0.07 | 0.02 | 0.00 |
+| M0_dl | 0.67 | 0.28 | 0.22 | 0.52 | 0.25 | 0.01 | 0.00 |
+| M1 | 0.51 | 0.23 | 0.17 | 0.45 | 0.20 | 0.01 | 0.00 |
+| M2 | 0.35 | 0.37 | 0.08 | 0.32 | 0.15 | 0.03 | 0.00 |
+| M3 | 0.57 | 0.23 | 0.14 | 0.39 | 0.15 | 0.02 | 0.00 |
+| M23 | 0.40 | 0.33 | 0.19 | 0.40 | 0.16 | 0.03 | 0.00 |
+| M4 | 0.80 | 0.74 | 0.68 | 0.75 | 0.59 | 0.23 | 0.00 |
+| POM | 0.34 | 0.30 | 0.09 | 0.21 | 0.07 | 0.02 | 0.00 |
+
+**[VERIFIED, jeden trening — bez wniosków o tendencji]** (a) Niedouczenie było prawdziwe: M0 przy 12 000 krokach ma na T0 0,67 (BAYES_EIG 0,65), przy 4000 — 0,44; na T4 nadal 0,01. (b) M4 (mózg proponuje, kod sprawdza) jedyny wychodzi poza T0: T1 0,74, T4 0,23; na T4 jest poniżej rachunku bez sieci BAYES_PRIOR (0,41), na T1 powyżej (0,58). (c) Kontrola POM: T0 0,34 przy TREN_BEZ_LAMP 0,37. Warianty M1–M23 trenowane tylko 4000 kroków, więc są najpewniej niedouczone jak M0_kr; tabela pilota z 2026-12-11 (dane zdradzające prawo) nieważna, przeniesiona do `logs/PRAC/e3/pilot_stary/`.
+
