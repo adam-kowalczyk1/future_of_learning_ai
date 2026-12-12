@@ -112,10 +112,13 @@ class Gracz(Z.Gracz):
         x = torch.full((len(seq), T), Z.PAD, dtype=torch.long)
         for i, q in enumerate(seq):
             x[i, T - len(q):] = torch.tensor(q)
-        x = x.to(s.dev)
-        zd, mi = Z.polozenia(x)
-        l = s.m(x, zd, mi, Z.maska_przyczynowa(x))[0][:, -1]
-        p = torch.softmax(l[:, [Z.TAK, Z.NIE]].float(), -1)[:, 0].view(B, K).cpu().numpy()
+        p = []
+        for a in range(0, len(x), 64):  # po 64 ciągi: cała paczka naraz nie mieści się w pamięci karty
+            xa = x[a:a + 64].to(s.dev)
+            zd, mi = Z.polozenia(xa)
+            l = s.m(xa, zd, mi, Z.maska_przyczynowa(xa))[0][:, -1]
+            p.append(torch.softmax(l[:, [Z.TAK, Z.NIE]].float(), -1)[:, 0].cpu())
+        p = torch.cat(p).view(B, K).numpy()
         rozne = np.array([[len(set(q.tolist())) == 6 for q in pr] for pr in proby])
         return np.where(rozne, p, 0.0)
 

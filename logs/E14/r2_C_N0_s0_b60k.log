@@ -1,0 +1,9 @@
+  krok 250: strata 2.268, lampa 1.079
+  krok 500: strata 1.718, lampa 0.517
+  krok 750: strata 1.607, lampa 0.482
+  krok 1000: strata 1.515, lampa 0.479
+  krok 1250: strata 1.458, lampa 0.465
+  krok 1500: strata 1.406, lampa 0.439
+  krok 1750: strata 1.396, lampa 0.438
+  krok 2000: strata 1.380, lampa 0.430
+{'T0': (0.327, 21.2, 0.9), 'T1': (0.113, 27.6, 0.9), 'T2': (0.062, 29.1, 0.7), 'T3a': (0.313, 21.6, 0.6), 'T3b': (0.061, 29.2, 1.0), 'T4': (0.0, 31.0, 1.3), 'G+': (0.0, 31.0, 1.4)} 6.9 min
