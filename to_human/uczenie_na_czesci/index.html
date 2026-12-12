@@ -169,7 +169,8 @@ ol.plain { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
 <header>
   <h1>Uczenie rozłożone na części</h1>
   <p class="lead">Sieć neuronowa, robot, ptak uczący się śpiewu i dziecko uczące się chodzić robią w gruncie rzeczy to samo: próbują, dowiadują się, co poszło źle, i trochę się poprawiają. Rodzaje uczenia różnią się głównie tym, <strong>skąd biorą się próby</strong> i <strong>co uczeń słyszy po każdej z nich</strong>.</p>
-  <p class="muted small">To uproszczony obraz do zrozumienia zasady. Liczby oznaczone „z przeglądu” pochodzą z naszego raportu o tanim treningu robotów; większość źródeł była tam czytana we fragmentach.</p>
+  <p class="muted small">To uproszczony obraz do zrozumienia zasady. Liczby oznaczone „z przeglądu” pochodzą z naszego raportu o tanim treningu robotów; większość źródeł była tam czytana we fragmentach. Liczby oznaczone „nasz pomiar” lub numerem eksperymentu (E1–E14, R4, R4b, Pracownia) pochodzą z naszych symulacji.</p>
+  <p class="muted small"><strong>Aktualizacja 12 grudnia 2026:</strong> trzy nowe rodzaje uczenia (sam wybiera, co ćwiczyć; pyta ruchem; uczy się uczyć) i tabela „Co zmierzyliśmy w projekcie”.</p>
 </header>
 
 <section aria-labelledby="h-petla">
@@ -238,7 +239,7 @@ ol.plain { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
 </section>
 
 <section aria-labelledby="h-rodzaje">
-  <h2 id="h-rodzaje">Osiem rodzajów uczenia w tych samych pięciu częściach</h2>
+  <h2 id="h-rodzaje">Jedenaście rodzajów uczenia w tych samych pięciu częściach</h2>
   <p class="muted">Wybierz rodzaj. Zmienia się wypełnienie pięciu części, a pętla zostaje ta sama.</p>
   <div class="chips" id="chips" role="group" aria-label="Rodzaj uczenia"></div>
   <div class="panel" id="type-panel" aria-live="polite">
@@ -350,12 +351,34 @@ ol.plain { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
   </div>
 </section>
 
+<section aria-labelledby="h-pomiary">
+  <h2 id="h-pomiary">Co zmierzyliśmy w projekcie (stan na 12 grudnia 2026)</h2>
+  <p>Te same pięć części, ale teraz z naszymi pomiarami w symulacji, a nie z literatury. Część to piloty na jednym ziarnie i tak je oznaczam. Szczegóły: raporty na gałęzi <code>pomiary-lokalne</code> i <code>reports/Jedna architektura uczącego się SO101.md</code>.</p>
+  <div class="panel table-wrap">
+    <table>
+      <thead><tr><th>Część pętli</th><th>Co sprawdzaliśmy</th><th>Wynik</th><th>Gdzie</th></tr></thead>
+      <tbody>
+        <tr><td>Okrążenie (czas)</td><td>Gdzie postawić pętlę i jak często myśleć</td><td>Pętla przy napędzie cierpi na opóźnienie ok. 5–6 razy mniej. Planista co 100 ms prawie nie szkodzi (+1,4%), co 1 s — trzy razy gorzej. Sieć uczona z losowym opóźnieniem klatki trzyma się w zakresie 20–80 ms.</td><td>E2, E5, E6b</td></tr>
+        <tr><td>1 · Doświadczenie</td><td>Kto wybiera próby</td><td>Wybór według postępu pomaga (400 zamiast 700 pchnięć). Sama niezgoda modeli szkodzi. Sieć ucząca się z własnych gier rośnie 0,05 → 0,19 (pilot).</td><td>E9, E14</td></tr>
+        <tr><td>1 · Doświadczenie</td><td>Ruch-pytanie</td><td>Pomaga: +0,12 w każdym ziarnie Pracowni; w R4b mniej złych napraw. Hipoteza do sprawdzenia: pomaga tylko, gdy zmienia decyzję.</td><td>Pracownia, R4b, E13</td></tr>
+        <tr><td>2 · Uczeń</td><td>Model ciała, jeden czy pięć modeli</td><td>Model ciała z losowych ruchów przegrywa z dobrą klasyką — po usterce poprawia się za wolno. Pięć modeli to lepszy model, ale nie szybszy powrót do formy; na kwadracie wybierają zwykle to samo pchnięcie co jeden.</td><td>E1, R4</td></tr>
+        <tr><td>3 · Sygnał</td><td>Czy sygnał jest prawdziwy i czy sędzia może się mylić</td><td>Kontrole z pomieszanymi danymi zawsze wypadają gorzej, więc uczenie korzysta z prawdziwego sygnału. Omylny sędzia nie szkodzi. Pętla z kamerą sama wyrównuje wiele nieznanych zmian.</td><td>E9, E10, R4b</td></tr>
+        <tr><td>4 · Poprawka</td><td>Douczanie i bramka</td><td>Zysk z pętli „ćwicz, sprawdź, doucz” prawie cały w pierwszej rundzie. Bramka „przyjmij tylko, jeśli nie gorzej” chroni przed zepsutymi danymi (bez niej spadek do 0,15). Prosta korekta o ostatni błąd prawie nic nie daje.</td><td>E10, R4</td></tr>
+        <tr><td>5 · Sprawdzian</td><td>Nowe reguły i przyczyny</td><td>Na nowych rodzinach praw sieci mają ok. 0, na prawach spoza listy wszyscy 0. Model językowy zaproponował 309 praw spoza listy — żadne prawdziwe. W diagnozie model językowy wypada tak samo jak klasyka (0,68 wobec 0,69), za to kosztuje.</td><td>Pracownia, R4b</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
 <section aria-labelledby="h-wniosek">
   <h2 id="h-wniosek">Co z tego wynika dla taniego ramienia</h2>
   <ol class="plain">
     <li><strong>Im bogatszy sygnał, tym mniej prób.</strong> Dlatego pomiar serwa i poprawka między powtórzeniami są najtańsze, a uczenie prób i błędów najdroższe. Raport proponuje, żeby każdy nowy pomysł najpierw porównać z tymi dwiema tanimi metodami.</li>
     <li><strong>Naśladowanie daje kształt ruchu, ale nie odporność.</strong> Uczeń zna tylko sytuacje z trasy mistrza, więc drobna odchyłka wyprowadza go w nieznane.</li>
     <li><strong>Serwo ma już wrodzoną strukturę.</strong> Jego własna pętla stabilizuje ruch od pierwszej sekundy. Pytanie badawcze brzmi, co i jak często do niego wysyłać.</li>
+    <li><strong>Dokładniejsza wiedza pomaga tylko wtedy, gdy zmienia decyzję.</strong> Pięć modeli przewidywało lepiej, ale zwykle wybierało to samo pchnięcie co jeden — i zysku nie było (R4). To samo podejrzewamy o ruchu-pytaniu (E13).</li>
+    <li><strong>Dobra pętla i pytania ruchem dają dziś więcej niż duże modele.</strong> Model językowy nie pobił klasycznej diagnozy ani ucznia bayesowskiego (R4b, Pracownia).</li>
+    <li><strong>Główne otwarte pytanie: czy mała sieć nauczy się uczyć.</strong> Czyli czy po wielu światach kolejny, także jakościowo inny, pójdzie jej szybciej. Na razie na nowych rodzinach reguł ma 0 (E14 w toku).</li>
   </ol>
 </section>
 
@@ -454,7 +477,40 @@ ol.plain { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
       arm: "Pętla pozycyjna wbudowana w serwo: działa od pierwszej sekundy, bez żadnej nauki.",
       weak: "Daje dobry start, ale według przeglądu nie przyspiesza późniejszej nauki, i zawodzi, gdy warunki odbiegają od założonych.",
       s: ["pokolenia albo projekty", "budowa ucznia", "przeżył albo nie", "dobór między wersjami", "prawdziwe warunki"],
-      row: ["Przeżycie albo działający projekt", "Pokolenia przodków, wcześniejsze wersje", "Bardzo dużo, ale zapłacone wcześniej"] }
+      row: ["Przeżycie albo działający projekt", "Pokolenia przodków, wcześniejsze wersje", "Bardzo dużo, ale zapłacone wcześniej"] },
+    { id: "ciekawosc", name: "Sam wybiera, co ćwiczyć", eng: "ciekawość, postęp w uczeniu (curiosity, learning progress)",
+      image: "Dziecko bawi się tym, przy czym ostatnio szybko robiło postępy, a nie tym, co już umie, albo tym, co jest za trudne.",
+      dosw: "Własne próby, ale cele i ćwiczenia wybiera sam uczeń.",
+      uczen: "Model świata (u nas zespół 5 małych sieci) i reguła, która wybiera ćwiczenia.",
+      sygnal: "Własny błąd przewidywania albo własny postęp. Nikt z zewnątrz nie ocenia.",
+      popr: "Model douczany na wybranych próbach; wybór przesuwa się tam, gdzie postęp jest największy.",
+      spr: "Cele wylosowane z góry, te same dla wszystkich uczniów.",
+      arm: "Nasz pomiar E9: wybór celów według postępu (LP) daje próg 60% na prostokątnym klocku po 400 zamiast 700 pchnięciach. Ciekawość z samej niezgody 5 modeli (D0) szkodzi i 1,7 razy częściej zrzuca klocek ze stołu.",
+      weak: "Ciekawość z samej niezgody modeli ciągnie w szum i w ryzykowne miejsca; modele często mylą się zgodnie (16–45% dużych błędów przy niskiej niezgodzie, E9).",
+      s: ["własne, wybrane próby", "model świata", "własny postęp", "ćwicz tam, gdzie rośnie", "stałe cele"],
+      row: ["Własny błąd albo postęp", "Własne, wybrane próby", "E9 (nasz pomiar): 400 zamiast 700 pchnięć do 60% (prostokąt, LP)"] },
+    { id: "pytanie", name: "Pyta ruchem", eng: "aktywne uczenie, interactive perception, dobór eksperymentów",
+      image: "Lekarz nie zgaduje, tylko zleca badanie, które rozstrzygnie między dwiema chorobami.",
+      dosw: "Specjalne ruchy-pytania: robione nie po to, żeby wykonać zadanie, ale żeby się czegoś dowiedzieć.",
+      uczen: "Lista możliwych przyczyn albo praw i to, jak bardzo każde jest prawdopodobne.",
+      sygnal: "Odpowiedź na wybrane pytanie (np. lampa: tak albo nie), dobrane tak, żeby rozróżnić hipotezy.",
+      popr: "Skreśl przyczyny niezgodne z odpowiedzią; następne pytanie wybierz tam, gdzie skreśli najwięcej.",
+      spr: "Ukryta przyczyna albo prawo, którego uczeń nie zna z góry.",
+      arm: "Nasze pomiary: w Pracowni pytania lampy dają +0,12 wyniku w każdym z 12 ziaren. W R4b ten sam model językowy bez ruchów-pytań częściej naprawiał nie to, co trzeba (62–92% epizodów wobec 35–44%).",
+      weak: "Pytanie kosztuje próbę i opłaca się chyba tylko wtedy, gdy odpowiedź zmienia decyzję (hipoteza E13, w kolejce). Przyczyny spoza listy nie rozpoznał nikt.",
+      s: ["ruchy-pytania", "lista hipotez", "odpowiedź na pytanie", "skreśl niezgodne", "ukryta przyczyna"],
+      row: ["Odpowiedź na wybrane pytanie", "Ruchy-pytania", "Pracownia (nasz pomiar): +0,12 wyniku w każdym ziarnie"] },
+    { id: "meta", name: "Uczy się uczyć", eng: "meta-uczenie (meta-learning, learning to learn)",
+      image: "Po dziesięciu grach planszowych jedenastą łapiesz w kilka minut, bo już wiesz, czego szukać.",
+      dosw: "Wiele różnych światów, każdy z inną ukrytą regułą.",
+      uczen: "Wagi sieci, która w trakcie jednej gry odkrywa regułę bez zmiany wag.",
+      sygnal: "Wynik w nowych światach; nagroda za całą grę, nie za pojedynczy ruch.",
+      popr: "Trening na wielu światach tak, żeby każdy kolejny szedł szybciej.",
+      spr: "Świat z rodziny reguł, której nie było w treningu.",
+      arm: "Nasze pomiary w Pracowni: sieć M0 po długim treningu ma na znanych prawach 0,67 (uczeń bayesowski 0,65), a na nowej rodzinie praw 0,01. E14 (pilot, 1 ziarno): sieć uczy się z własnych gier 0,05 → 0,19 na znanych prawach; na nowych 0.",
+      weak: "Dobrze opanowuje światy z treningu, ale na razie nie przenosi tego na jakościowo nowe. Potrzebuje bardzo wielu różnych światów.",
+      s: ["wiele światów", "wagi sieci", "wynik w nowych światach", "trenuj na wielu", "nowa rodzina reguł"],
+      row: ["Wynik w nowych światach", "Wiele różnych zadań", "Pracownia i E14 (nasze): na razie 0 na nowych rodzinach"] }
   ];
 
   var $ = function (id) { return document.getElementById(id); };
