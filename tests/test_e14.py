@@ -14,7 +14,7 @@ def test_wagi_i_maska():
     u = E14.maska_gry(x)
     assert not u[:5].any() and u[5:9].all() and not u[9] and u[10:17].all()  # START i przykład nie są ruchami sieci
     w = E14.wagi(x, u, a=0.5)
-    assert w[0] == 0 and w[1] == 1 and (w[2:5] == 0).all()  # PRZYKŁAD przewidywalny, jego klocki nie
+    assert w[0] == 0 and (w[1:5] == 0).all()  # pierwszy przykład w grze nieprzewidywalny
     assert w[9] == 3 and w[-1] == 3 and w[5] == 0.5  # lampa 3 zawsze, ruch z wagą epizodu
     assert E14.ruchow(x) == 2
 

@@ -1,0 +1,61 @@
+start pilota E14 Sat Dec 12 04:52:42 CET 2026
+r2_C_N10_s0_b60k   krok 250: strata 1.909, lampa 0.775
+r2_C_N10_s0_b60k   krok 500: strata 1.196, lampa 0.185
+r2_C_N10_s0_b60k   krok 750: strata 1.117, lampa 0.143
+r2_C_N10_s0_b60k   krok 1000: strata 1.089, lampa 0.128
+r2_C_N10_s0_b60k   krok 1250: strata 1.062, lampa 0.108
+r2_C_N10_s0_b60k   krok 1500: strata 1.038, lampa 0.090
+r2_C_N10_s0_b60k   krok 1750: strata 1.024, lampa 0.077
+r2_C_N10_s0_b60k   krok 2000: strata 1.017, lampa 0.070
+r2_C_N10_s0_b60k {'T0': (0.787, 7.4, 0.0), 'T1': (0.027, 30.2, 0.0), 'T2': (0.017, 30.5, 0.0), 'T3a': (0.027, 30.2, 0.0), 'T3b': (0.0, 31.0, 0.0), 'T4': (0.0, 31.0, 0.0), 'G+': (0.0, 31.0, 0.0)} 6.0 min
+r2_B_N10_s0_b60k   krok 250: strata 0.555, lampa 0.526
+r2_B_N10_s0_b60k   krok 500: strata 0.114, lampa 0.133
+r2_B_N10_s0_b60k   krok 750: strata 0.099, lampa 0.115
+r2_B_N10_s0_b60k   krok 1000: strata 0.085, lampa 0.099
+r2_B_N10_s0_b60k   krok 1250: strata 0.072, lampa 0.084
+r2_B_N10_s0_b60k   krok 1500: strata 0.060, lampa 0.070
+r2_B_N10_s0_b60k   krok 1750: strata 0.051, lampa 0.060
+r2_B_N10_s0_b60k   krok 2000: strata 0.047, lampa 0.055
+r2_B_N10_s0_b60k {'T0': (0.0, 31.0, 22.8), 'T1': (0.0, 31.0, 22.3), 'T2': (0.0, 31.0, 22.4), 'T3a': (0.0, 31.0, 22.4), 'T3b': (0.0, 31.0, 22.5), 'T4': (0.0, 31.0, 22.7), 'G+': (0.0, 31.0, 22.6)} 6.8 min
+r2_A_N10_s0_b60k   krok 250: strata 0.553, lampa 0.522
+r2_A_N10_s0_b60k   krok 400: strata 0.097, lampa 0.113
+r2_A_N10_s0_b60k runda 1: pole we własnych grach 0.001
+r2_A_N10_s0_b60k   krok 500: strata 1.304, lampa 0.376
+r2_A_N10_s0_b60k   krok 750: strata 0.794, lampa 0.162
+r2_A_N10_s0_b60k   krok 800: strata 0.789, lampa 0.153
+r2_A_N10_s0_b60k runda 2: pole we własnych grach 0.000
+r2_A_N10_s0_b60k   krok 1000: strata 0.989, lampa 0.188
+r2_A_N10_s0_b60k   krok 1200: strata 1.018, lampa 0.182
+r2_A_N10_s0_b60k runda 3: pole we własnych grach 0.002
+r2_A_N10_s0_b60k   krok 1250: strata 1.007, lampa 0.206
+r2_A_N10_s0_b60k   krok 1500: strata 1.001, lampa 0.195
+r2_A_N10_s0_b60k   krok 1600: strata 0.934, lampa 0.177
+r2_A_N10_s0_b60k runda 4: pole we własnych grach 0.001
+r2_A_N10_s0_b60k   krok 1750: strata 0.973, lampa 0.209
+r2_A_N10_s0_b60k   krok 2000: strata 0.982, lampa 0.206
+r2_A_N10_s0_b60k {'T0': (0.0, 31.0, 23.0), 'T1': (0.0, 31.0, 23.0), 'T2': (0.0, 31.0, 23.0), 'T3a': (0.0, 31.0, 22.9), 'T3b': (0.0, 31.0, 23.0), 'T4': (0.0, 31.0, 23.0), 'G+': (0.0, 31.0, 23.0)} 24.7 min
+r2_D_N10_s0_b60k   krok 250: strata 0.572, lampa 0.545
+r2_D_N10_s0_b60k   krok 400: strata 0.128, lampa 0.149
+Traceback (most recent call last):
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 336, in <module>
+    bieg(a.ramie, a.N, a.seed, a.rot, a.male, a.dev, ruchow=a.ruchow, kroki=a.kroki)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 257, in bieg
+    nowe, pole = gra_wlasna(m, rot, N, na_runde, seed, r + 1, dev)
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 155, in gra_wlasna
+    out.append((np.array(x, np.int8), maska_gry(x), nagroda(x, pole)))
+                                                    ~~~~~~~^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 119, in nagroda
+    return 0.3 * float(np.mean(x[i + 7] == Z.TAK)) if len(i) else 0.0
+                               ~^^^^^^^
+IndexError: index 325 is out of bounds for axis 0 with size 320
+BLAD D N10
+r2_C_N0_s0_b60k   krok 250: strata 2.140, lampa 1.069
+r2_C_N0_s0_b60k   krok 500: strata 1.537, lampa 0.521
+r2_C_N0_s0_b60k   krok 750: strata 1.403, lampa 0.485
+r2_C_N0_s0_b60k   krok 1000: strata 1.304, lampa 0.478
+r2_C_N0_s0_b60k   krok 1250: strata 1.248, lampa 0.466
+r2_C_N0_s0_b60k   krok 1500: strata 1.189, lampa 0.441
+r2_C_N0_s0_b60k   krok 1750: strata 1.181, lampa 0.438
+r2_C_N0_s0_b60k   krok 2000: strata 1.164, lampa 0.431

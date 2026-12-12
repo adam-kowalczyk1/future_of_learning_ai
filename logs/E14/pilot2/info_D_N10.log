@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 338, in <module>
+    info(a.plik)
+    ~~~~^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 307, in info
+    z = json.loads(Path(plik).read_text())
+                   ~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/admin/miniforge3/lib/python3.14/pathlib/__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'logs/E14/r2_D_N10_s0_b60k.json'

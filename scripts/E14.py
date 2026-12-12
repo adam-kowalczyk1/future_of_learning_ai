@@ -44,10 +44,15 @@ def ruchow(x):
 
 
 def wagi(x, uczony, a=1.0):
-    """Wagi znaków w stracie: lampa 3 (zawsze, także po ruchu losowym), znaki ruchów ucznia a, znak PRZYKŁAD 1, klocki przykładu i START 0."""
+    """Wagi znaków w stracie: lampa 3 (zawsze, także po ruchu losowym), znaki ruchów ucznia a, znak PRZYKŁAD i jego klocki 1 (przykłady pokazuje świat,
+    każdemu ramieniu tak samo; od pilota 3 — wcześniej klocki przykładu 0), START 0."""
     x, u = np.asarray(x), np.asarray(uczony, bool)
     lampa = (x == Z.TAK) | (x == Z.NIE)
-    return np.where(lampa, 3.0, np.where(x == Z.PRZ, 1.0, np.where(u, a, 0.0))).astype(np.float32)
+    prz = np.zeros(len(x), bool)
+    for i in np.flatnonzero(x == Z.PRZ):
+        prz[i:i + 4] = True
+    prz[:5] = False  # pierwszy przykład w grze: nie ma z czego go przewidzieć
+    return np.where(lampa, 3.0, np.where(prz, 1.0, np.where(u, a, 0.0))).astype(np.float32)
 
 
 def maska_gry(x):
@@ -87,17 +92,58 @@ def dane_cudze(rot, N, seed, ramie, budzet, P=8):
 
 
 class Gracz(Z.Gracz):
-    """Gracz etapu 3 z jedną zmianą (po pilocie z 2026-12-12: sieć uczona na losowych danych tylko pytała, bo losowa próba prawie zawsze daje NIE,
-    i nigdy nie dochodziła do żadnej próby): po MAX_PYT pytaniach z rzędu w tej rundzie robi próbę o największej własnej szansie na TAK. Ta sama reguła dla wszystkich ramion."""
+    """Gracz etapu 3 z dwiema zmianami, te same dla wszystkich ramion (po pilotach z 2026-12-12: sieć uczona na losowych danych tylko pytała, a jej próby
+    prawie nigdy nie trafiały, także na prawach z treningu):
+    1) po MAX_PYT pytaniach z rzędu w rundzie robi próbę o największej własnej szansie na TAK;
+    2) wyobraźnia: do K prób z głowy ruchów dokłada K prób złożonych z dwóch WYOBRAŻONYCH przykładów (sieć uczy się przewidywać klocki przykładów,
+       które pokazuje świat) i wybiera spośród wszystkich po własnej szansie na TAK."""
     MAX_PYT = 3
 
+    def __init__(s, m, wyobraznia=True, **kw):
+        super().__init__(m, **kw)
+        s.wyobraznia = wyobraznia
+
+    @torch.no_grad()
+    def _ocen(s, hist, proby):
+        """Własna szansa na TAK dla prób [B, K, 6] dopisanych do historii każdej gry."""
+        B, K = proby.shape[:2]
+        seq = [h + [Z.PRO] + [Z.KL + int(t) for t in p] for h, pr in zip(hist, proby) for p in pr]
+        T = -(-max(map(len, seq)) // 32) * 32
+        x = torch.full((len(seq), T), Z.PAD, dtype=torch.long)
+        for i, q in enumerate(seq):
+            x[i, T - len(q):] = torch.tensor(q)
+        x = x.to(s.dev)
+        zd, mi = Z.polozenia(x)
+        l = s.m(x, zd, mi, Z.maska_przyczynowa(x))[0][:, -1]
+        p = torch.softmax(l[:, [Z.TAK, Z.NIE]].float(), -1)[:, 0].view(B, K).cpu().numpy()
+        rozne = np.array([[len(set(q.tolist())) == 6 for q in pr] for pr in proby])
+        return np.where(rozne, p, 0.0)
+
     def ruchy(s, hist):
-        out = super().ruchy(hist)
-        for i, h in enumerate(hist):
-            if out[i][0] == "pytanie" and pytan_z_rzedu(h) >= s.MAX_PYT:
-                x, zd, _, pam = s._prefiks([h])
-                kp, pp = s._probki(x, zd, pam, Z.PRO)
-                out[i] = ("gotowe", kp[0, int(pp[0].argmax())].reshape(2, 3))
+        out = []
+        ent = lambda p: -(p * np.log2(p + 1e-9) + (1 - p) * np.log2(1 - p + 1e-9))
+        for a in range(0, len(hist), s.kaw):
+            cz = hist[a:a + s.kaw]
+            x, zd, _, pam = s._prefiks(cz + [[Z.START]] * (s.kaw - len(cz)))
+            kp, pp = s._probki(x, zd, pam, Z.PRO)
+            kq, pq = s._probki(x, zd, pam, Z.PYT)
+            kp, pp = kp[:len(cz)], pp[:len(cz)]
+            if s.wyobraznia:
+                ke = s._probki(x, zd, pam, Z.PRZ)[0][:len(cz)]
+                kw = np.concatenate([ke, np.roll(ke, 1, 1)], 2)
+                del pam
+                kp, pp = np.concatenate([kp, kw], 1), np.concatenate([pp, s._ocen(cz, kw)], 1)
+            for i in range(len(cz)):
+                j, q, e = int(pp[i].argmax()), int(ent(pq[i]).argmax()), int(ent(pp[i]).argmax())
+                dosc = pytan_z_rzedu(cz[i]) >= s.MAX_PYT
+                if pp[i, j] >= s.tau or dosc:
+                    out.append(("gotowe", kp[i, j].reshape(2, 3)))
+                elif ent(pp[i, e]) >= ent(pq[i, q]):
+                    out.append(("gotowe", kp[i, e].reshape(2, 3)))
+                else:
+                    out.append(("pytanie", kq[i, q]))
+            if s.dev.type == "mps":
+                torch.mps.empty_cache()
         return out
 
 
@@ -116,6 +162,7 @@ def nagroda(x, pole):
         return pole
     x = np.asarray(x)
     i = np.flatnonzero(x == Z.PRO)
+    i = i[i + 7 < len(x)]  # zapis obcięty do DL znaków
     return 0.3 * float(np.mean(x[i + 7] == Z.TAK)) if len(i) else 0.0
 
 
