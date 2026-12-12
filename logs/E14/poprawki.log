@@ -1,0 +1,59 @@
+start testu lampy Sat Dec 12 15:40:47 CET 2026
+r2_A_N0_s0_b240k prawdziwa {'T0': (0.23, 26.7), 'T1': (0.03, 30.1), 'T2': (0.13, 28.4), 'T3a': (0.33, 22.9), 'T3b': (0.07, 29.7), 'T4': (0.0, 31.0), 'G+': (0.0, 31.0)}
+r2_A_N0_s0_b240k przemieszana {'T0': (0.07, 29.6), 'T1': (0.03, 30.6), 'T2': (0.07, 30.1), 'T3a': (0.27, 27.0), 'T3b': (0.07, 30.0), 'T4': (0.0, 31.0), 'G+': (0.0, 31.0)}
+r2_A_N0_s0_b240k ukryta {'T0': (0.07, 29.7), 'T1': (0.03, 30.4), 'T2': (0.03, 30.4), 'T3a': (0.17, 27.8), 'T3b': (0.03, 30.4), 'T4': (0.0, 31.0), 'G+': (0.0, 31.0)}
+r2_AL_N0_s0_b240k prawdziwa {'T0': (0.2, 26.7), 'T1': (0.2, 26.1), 'T2': (0.2, 26.5), 'T3a': (0.23, 25.2), 'T3b': (0.1, 28.8), 'T4': (0.0, 31.0), 'G+': (0.0, 31.0)}
+r2_AL_N0_s0_b240k przemieszana {'T0': (0.07, 29.5), 'T1': (0.13, 28.5), 'T2': (0.2, 27.9), 'T3a': (0.23, 26.9), 'T3b': (0.17, 27.9), 'T4': (0.03, 30.4), 'G+': (0.0, 31.0)}
+r2_AL_N0_s0_b240k ukryta {'T0': (0.03, 30.4), 'T1': (0.13, 29.0), 'T2': (0.17, 28.5), 'T3a': (0.17, 28.0), 'T3b': (0.0, 31.0), 'T4': (0.03, 30.5), 'G+': (0.0, 31.0)}
+r2_B_N0_s0_b240k prawdziwa {'T0': (0.2, 27.7), 'T1': (0.03, 30.2), 'T2': (0.13, 28.5), 'T3a': (0.2, 26.4), 'T3b': (0.0, 31.0), 'T4': (0.03, 30.5), 'G+': (0.0, 31.0)}
+r2_B_N0_s0_b240k przemieszana {'T0': (0.13, 28.6), 'T1': (0.03, 30.2), 'T2': (0.1, 29.9), 'T3a': (0.23, 26.5), 'T3b': (0.0, 31.0), 'T4': (0.03, 30.6), 'G+': (0.0, 31.0)}
+r2_B_N0_s0_b240k ukryta {'T0': (0.2, 27.6), 'T1': (0.03, 30.6), 'T2': (0.07, 30.4), 'T3a': (0.3, 26.3), 'T3b': (0.0, 31.0), 'T4': (0.0, 31.0), 'G+': (0.0, 31.0)}
+r2_C_N0_s0_b240k prawdziwa {'T0': (0.83, 11.4), 'T1': (0.13, 27.3), 'T2': (0.17, 27.4), 'T3a': (0.53, 18.2), 'T3b': (0.2, 26.5), 'T4': (0.03, 30.2), 'G+': (0.0, 31.0)}
+r2_C_N0_s0_b240k przemieszana {'T0': (0.6, 16.2), 'T1': (0.23, 25.0), 'T2': (0.07, 29.3), 'T3a': (0.4, 21.2), 'T3b': (0.17, 28.4), 'T4': (0.07, 29.4), 'G+': (0.0, 31.0)}
+r2_C_N0_s0_b240k ukryta {'T0': (0.67, 14.2), 'T1': (0.17, 26.5), 'T2': (0.1, 28.4), 'T3a': (0.6, 16.0), 'T3b': (0.13, 28.2), 'T4': (0.03, 30.4), 'G+': (0.0, 31.0)}
+r2_D_N0_s0_b240k prawdziwa {'T0': (0.1, 30.1), 'T1': (0.0, 31.0), 'T2': (0.03, 30.1), 'T3a': (0.17, 27.0), 'T3b': (0.0, 31.0), 'T4': (0.0, 31.0), 'G+': (0.0, 31.0)}
+r2_D_N0_s0_b240k przemieszana {'T0': (0.1, 29.3), 'T1': (0.03, 30.7), 'T2': (0.07, 29.6), 'T3a': (0.13, 27.9), 'T3b': (0.0, 31.0), 'T4': (0.03, 30.5), 'G+': (0.0, 31.0)}
+r2_D_N0_s0_b240k ukryta {'T0': (0.03, 30.6), 'T1': (0.03, 30.6), 'T2': (0.0, 31.0), 'T3a': (0.2, 27.3), 'T3b': (0.0, 31.0), 'T4': (0.0, 31.0), 'G+': (0.0, 31.0)}
+start D po poprawce Sat Dec 12 19:15:36 CET 2026
+r2_D_N0_s0_b240k   krok 250: strata 1.344, lampa 0.558
+r2_D_N0_s0_b240k   krok 500: strata 0.935, lampa 0.177
+r2_D_N0_s0_b240k   krok 750: strata 0.920, lampa 0.177
+r2_D_N0_s0_b240k   krok 1000: strata 0.905, lampa 0.177
+r2_D_N0_s0_b240k   krok 1250: strata 0.901, lampa 0.176
+r2_D_N0_s0_b240k   krok 1500: strata 0.882, lampa 0.173
+r2_D_N0_s0_b240k   krok 1600: strata 0.880, lampa 0.174
+r2_D_N0_s0_b240k runda 1: pole we własnych grach 0.072 (z lamp po przemieszaniu)
+r2_D_N0_s0_b240k   krok 1750: strata 1.537, lampa 0.440
+r2_D_N0_s0_b240k   krok 2000: strata 1.368, lampa 0.368
+r2_D_N0_s0_b240k   krok 2250: strata 1.300, lampa 0.341
+r2_D_N0_s0_b240k   krok 2500: strata 1.262, lampa 0.349
+r2_D_N0_s0_b240k   krok 2750: strata 1.243, lampa 0.332
+r2_D_N0_s0_b240k   krok 3000: strata 1.219, lampa 0.336
+r2_D_N0_s0_b240k   krok 3200: strata 1.204, lampa 0.325
+r2_D_N0_s0_b240k runda 2: pole we własnych grach 0.055 (z lamp po przemieszaniu)
+r2_D_N0_s0_b240k   krok 3250: strata 1.327, lampa 0.371
+r2_D_N0_s0_b240k   krok 3500: strata 1.306, lampa 0.374
+r2_D_N0_s0_b240k   krok 3750: strata 1.282, lampa 0.372
+r2_D_N0_s0_b240k   krok 4000: strata 1.273, lampa 0.359
+r2_D_N0_s0_b240k   krok 4250: strata 1.245, lampa 0.367
+r2_D_N0_s0_b240k   krok 4500: strata 1.225, lampa 0.358
+r2_D_N0_s0_b240k   krok 4750: strata 1.214, lampa 0.359
+r2_D_N0_s0_b240k   krok 4800: strata 1.217, lampa 0.361
+r2_D_N0_s0_b240k runda 3: pole we własnych grach 0.068 (z lamp po przemieszaniu)
+r2_D_N0_s0_b240k   krok 5000: strata 1.267, lampa 0.386
+r2_D_N0_s0_b240k   krok 5250: strata 1.272, lampa 0.397
+r2_D_N0_s0_b240k   krok 5500: strata 1.255, lampa 0.381
+r2_D_N0_s0_b240k   krok 5750: strata 1.239, lampa 0.376
+r2_D_N0_s0_b240k   krok 6000: strata 1.228, lampa 0.388
+r2_D_N0_s0_b240k   krok 6250: strata 1.224, lampa 0.387
+r2_D_N0_s0_b240k   krok 6400: strata 1.220, lampa 0.389
+r2_D_N0_s0_b240k runda 4: pole we własnych grach 0.050 (z lamp po przemieszaniu)
+r2_D_N0_s0_b240k   krok 6500: strata 1.268, lampa 0.398
+r2_D_N0_s0_b240k   krok 6750: strata 1.265, lampa 0.390
+r2_D_N0_s0_b240k   krok 7000: strata 1.251, lampa 0.385
+r2_D_N0_s0_b240k   krok 7250: strata 1.247, lampa 0.386
+r2_D_N0_s0_b240k   krok 7500: strata 1.257, lampa 0.389
+r2_D_N0_s0_b240k   krok 7750: strata 1.255, lampa 0.391
+r2_D_N0_s0_b240k   krok 8000: strata 1.252, lampa 0.394
+r2_D_N0_s0_b240k {'T0': (0.0, 31.0, 16.3), 'T1': (0.008, 30.8, 16.2), 'T2': (0.0, 31.0, 17.3), 'T3a': (0.062, 29.1, 16.5), 'T3b': (0.0, 31.0, 18.4), 'T4': (0.0, 31.0, 18.1), 'G+': (0.0, 31.0, 16.9)} 124.3 min
+koniec poprawek 0 Sat Dec 12 21:20:45 CET 2026
