@@ -47,3 +47,14 @@ def test_pytan_z_rzedu_i_nagroda():
     x += Z.znaki("pytanie", [3, 4, 5], True) + Z.znaki("pytanie", [6, 7, 8], False)
     assert E14.pytan_z_rzedu(x) == 2
     assert abs(E14.nagroda(x, 0.0) - 0.3) < 1e-9 and E14.nagroda(x, 0.9) == 0.9
+
+
+def test_aliasy_zachowuja_lampe():
+    """Przemianowanie wartości zamienia tylko klocki (permutacją 24 typów); znaczniki i lampa zostają."""
+    per = E14.E3.zamiany()[0]
+    al = np.concatenate([np.tile(np.arange(Z.KL), (len(per), 1)), per + Z.KL], 1)
+    D = E14._porcja((2, 10, 0, "C", 0, 100))
+    x = D[0][0].astype(np.int64)
+    y = al[5][x]
+    assert ((x < Z.KL) == (y < Z.KL)).all() and (x[x < Z.KL] == y[y < Z.KL]).all()
+    assert len(set(per[5].tolist())) == 24

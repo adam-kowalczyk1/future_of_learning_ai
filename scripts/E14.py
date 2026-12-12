@@ -230,7 +230,7 @@ def strata(m, x, w):
     return (ce * w[:, 1:]).sum() / w[:, 1:].sum().clamp(min=1e-6), (ce * lam).sum() / lam.sum().clamp(min=1)
 
 
-def ucz(m, opt, D, od, ile, kroki, u, rng, dev, log):
+def ucz(m, opt, D, od, ile, kroki, u, rng, dev, log, alias=None):
     """ile kroków na danych D (lista (x, w)); paczki z gier o podobnej długości, długość w górę do wielokrotności 32 (stałe kształty dla karty)."""
     dl = np.array([len(x) for x, _ in D])
     T = np.minimum(-(-dl // 32) * 32, DL)
@@ -244,6 +244,8 @@ def ucz(m, opt, D, od, ile, kroki, u, rng, dev, log):
         x, w = np.zeros((len(i), t), np.int64), np.zeros((len(i), t), np.float32)
         for r, q in enumerate(i):
             x[r, :dl[q]], w[r, :dl[q]] = D[q][0][:t], D[q][1][:t]
+        if alias is not None:  # ramię AL: każdy zapis z losowo przemianowanymi wartościami (kolory, kształty, rozmiary) — jak M2 / MLC
+            x = np.take_along_axis(alias[rng.integers(len(alias), size=len(i))], x, 1)
         m.train()
         st, sl = strata(m, torch.tensor(x, device=dev), torch.tensor(w, device=dev))
         opt.zero_grad(); st.backward()
@@ -290,6 +292,10 @@ def bieg(ramie, N, seed, rot=2, male=False, dev=None, **zmiany):
     torch.manual_seed(seed)
     m = Z.Mozg(d=u["d"], warstw=u["warstw"], glow=u["glow"]).to(dev)
     opt = torch.optim.AdamW(m.parameters(), lr=u["lr"], weight_decay=0.01, betas=(0.9, 0.98))
+    alias = None
+    if ramie == "AL":
+        per = E3.zamiany()[0]
+        alias = np.concatenate([np.tile(np.arange(Z.KL), (len(per), 1)), per + Z.KL], 1)
     zap = dict(ramie=ramie, N=N, praw_w_puli=len(h), seed=seed, rot=rot, ustawienia=u, rundy=[])
     if ramie in ("B", "C"):
         D = dane_cudze(rot, N, seed, ramie, u["ruchow"])
@@ -301,7 +307,7 @@ def bieg(ramie, N, seed, rot=2, male=False, dev=None, **zmiany):
         D = pomieszaj(D, rng) if ramie == "D" else D
         zap["rundy"].append(dict(runda=0, ruchow=sum(ruchow(x) for x, _ in D), pole_wlasne=None))
         for r in range(u["rund"]):
-            ucz(m, opt, D, r * kr, kr, u["kroki"], u, rng, dev, log)
+            ucz(m, opt, D, r * kr, kr, u["kroki"], u, rng, dev, log, alias)
             if r + 1 < u["rund"]:
                 t1 = time.time()
                 nowe, pole = gra_wlasna(m, rot, N, na_runde, seed, r + 1, dev)
@@ -373,7 +379,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("etap", choices=["bieg", "info"])
     ap.add_argument("plik", nargs="?")
-    ap.add_argument("--ramie", choices=list("ABCD"))
+    ap.add_argument("--ramie", choices=["A", "B", "C", "D", "AL"])
     ap.add_argument("--N", type=int, default=10)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--rot", type=int, default=2)
