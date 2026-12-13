@@ -23,7 +23,9 @@ if __name__ == "__main__":
         m = m.to(dev).eval()
         tryb = json.loads(Path(f).with_suffix(".json").read_text()).get("tryb", "stary")
         for k in (1.0, 0.5, 0.0):
-            w, g = E14.ocena(m, 2, h, 30, dev, tryb, k)
             o = E14.OUT / f"koszt_{Path(f).stem}_k{str(k).replace('.', '')}.json"
+            if o.exists():
+                continue
+            w, g = E14.ocena(m, 2, h, 30, dev, tryb, k)
             o.write_text(json.dumps(dict(model=Path(f).stem, koszt=k, warstwy=w, gry=g), default=lambda v: v.item() if hasattr(v, "item") else str(v)))
             print(Path(f).stem, "koszt", k, {q: (round(v["z_kryterium"], 2), round(v["pytan"], 1)) for q, v in w.items()}, flush=True)

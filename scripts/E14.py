@@ -157,9 +157,10 @@ class Gracz(Z.Gracz):
     def ruchy(s, hist):
         out, s.kand = [], []
         ent = lambda p: -(p * np.log2(p + 1e-9) + (1 - p) * np.log2(1 - p + 1e-9))
-        for a in range(0, len(hist), s.kaw):
-            cz = hist[a:a + s.kaw]
-            x, zd, hl, pam = s._prefiks(cz + [[Z.START]] * (s.kaw - len(cz)))
+        kaw = max(4, min(s.kaw, int(s.kaw * 160 / max(160, max(map(len, hist))))))  # długie historie (tanie pytania): mniejsze paczki, żeby zmieścić się w pamięci karty
+        for a in range(0, len(hist), kaw):
+            cz = hist[a:a + kaw]
+            x, zd, hl, pam = s._prefiks(cz + [[Z.START]] * (kaw - len(cz)))
             if s.tryb != "stary":
                 with torch.no_grad():
                     p_pyt = torch.softmax(s.m.gl(hl[:len(cz)])[:, [Z.PYT, Z.PRO]].float(), -1)[:, 0].cpu().numpy()
