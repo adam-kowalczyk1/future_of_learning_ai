@@ -4309,3 +4309,7 @@ Raport `to_human/RAPORT_E14_ANALIZA.md`. **[VERIFIED, sprawdzenie działania]** 
 
 Raport `to_human/RAPORT_E14_KONTRFAKT.md`, dane `logs/E14/kontrfakt.json`. **[VERIFIED]** Δ (zmiana trafności próby w stronę prawa zgodnego z odpowiedzią) — przedział 95% obejmuje 0 u wszystkich ośmiu modeli na T0 i na nowych razem (np. A z nagrodą 2: T0 −0,03 [−0,08; 0,03]; P1a 0,03 [−0,02; 0,08]; C 0,05 [−0,03; 0,13]); jedyny przedział > 0: C na T1 0,075 [0,017; 0,142] (wiele porównań). Test ma małą moc (próby trafiają w 0–20%). Przewidywania 107q: wszystkie cztery nie. [HYPOTHESIS] A korzysta z wyników własnych prób, nie z odpowiedzi na pytania.
 
+### 1zz-f. E14 — test kontrfaktyczny wyniku próby (Iteracja 107r) (2026-12-13 09:35 UTC)
+
+`logs/E14/kontrfakt_proby.json`. **[VERIFIED]** Kontrola C korzysta z wyniku próby: Δ T0 0,10 [0,008; 0,183], nowe 0,069 [0,036; 0,106] — test ma moc. Żaden model bez demonstracji (A obie nagrody, P1a, P1b, AL, B) ani C→A: przedziały obejmują 0 (np. A z nagrodą 2: T0 0,00 [−0,06; 0,06]). Hipoteza z 107q („A korzysta z wyników prób”) odrzucona dla A. Spadek A w teście lampy pochodzi więc z czegoś innego niż pojedyncze odpowiedzi [HYPOTHESIS: historie z przemieszaną lampą są dla sieci nietypowe]. Przewidywania 107r: A — nie; C — tak.
+
