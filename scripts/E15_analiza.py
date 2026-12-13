@@ -103,7 +103,7 @@ def main(tag):
             else:
                 ka, kb = f"{a}|{reg}|{rodzaj}{j}", f"{b}|{reg}|{rodzaj}{j}"
                 x, y = o.get(ka, {}).get(pole, np.nan), o.get(kb, {}).get(pole, np.nan)
-            out.append(x - y)
+            out.append(np.nan if (x is None or y is None) else x - y)
         return out
     wyn = dict(tag=tag, jednostek=n_jed, kompletne=kompletne)
     # średnie po ramionach
@@ -145,7 +145,7 @@ def main(tag):
         rown = all(res[k]["przyrost"].get("przedzial95", [9, 9])[0] > -PROG_ROWN and res[k]["przyrost"].get("przedzial95", [9, 9])[1] < PROG_ROWN for k in ("K3-K0", "K1-K0"))
         wyn["werdykt"] = "POTWIERDZONE" if (ok("K3-K0") or ok("K1-K0")) else ("ODRZUCONE" if rown else "NIEROZSTRZYGNIĘTE")
     # krzywe średnie
-    wyn["krzywe_srednie"] = {a: {t: float(np.nanmean([jed[u]["skladowe"][k]["krzywa"][str(t)]["sukces"] for u, d in jed.items() for k in d["skladowe"] if k.startswith(f"{a}|cel|N")])) for t in T} for a in RDZEN}
+    wyn["krzywe_srednie"] = {a: {int(t): float(np.nanmean([jed[u]["skladowe"][k]["krzywa"][str(t)]["sukces"] for u, d in jed.items() for k in d["skladowe"] if k.startswith(f"{a}|cel|N")])) for t in T} for a in RDZEN}
     (OUT / f"{tag}_analiza.json").write_text(json.dumps(wyn, indent=1, ensure_ascii=False, default=float))
     print("jednostek:", n_jed, "| werdykt:", wyn["werdykt"])
     print("ramię   start  pole  przyrost  koniec  zapom | łańcuch L1 L2 (przyrost)")

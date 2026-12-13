@@ -1,0 +1,27 @@
+KW 100 None 0.82
+KW 100 tarcie2 0.52
+KW 100 masa3 0.76
+KW 100 srodek 0.82
+KW 100 naped 0.7
+KW 100 rozmiar 0.74
+KW 100 stol 0.58
+KW 100 klocek 0.28
+KW 101 None 0.78
+KW 101 tarcie2 0.68
+KW 101 masa3 0.82
+KW 101 srodek 0.76
+KW 101 naped 0.82
+KW 101 rozmiar 0.64
+KW 101 stol 0.66
+KW 101 klocek 0.2
+PR 100 None 0.82
+PR 100 tarcie2 0.7
+PR 100 masa3 0.8
+PR 100 srodek 0.7
+PR 100 naped 0.74
+PR 100 rozmiar 0.68
+PR 100 stol 0.58
+PR 100 klocek 0.4
+sukces zerowy K1: {'None': 0.807, 'tarcie2': 0.633, 'masa3': 0.793, 'srodek': 0.76, 'naped': 0.753, 'rozmiar': 0.687, 'stol': 0.607, 'klocek': 0.293}
+spadek: {'tarcie2': 0.173, 'masa3': 0.013, 'srodek': 0.047, 'naped': 0.053, 'rozmiar': 0.12, 'stol': 0.2, 'klocek': 0.513}
+rdzeń: ['klocek', 'stol', 'tarcie2', 'rozmiar', 'naped'] | spełniających ≥ 0,10: ['klocek', 'stol', 'tarcie2', 'rozmiar']

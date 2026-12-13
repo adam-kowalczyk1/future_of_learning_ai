@@ -1,0 +1,132 @@
+"""E15: raport wizualny HTML z RZECZYWISTYCH danych (logs/E15/<tag>/*.json), bez zewnętrznych bibliotek (SVG). Użycie: python scripts/E15_raport_html.py main to_human/RAPORT_PORANNY_E15_2026-12-14.html"""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+OUT = Path("logs/E15")
+T = [0, 50, 100, 200, 300]
+KOL = dict(K0="#7a7a7a", K1="#1f77b4", K3="#d62728", POM="#9467bd", Z0="#8c564b", D0="#e377c2", D="#17becf", Zplus="#2ca02c")
+
+
+def wczytaj(tag):
+    return {(d["body"], d["seed"]): d for d in (json.loads(p.read_text()) for p in sorted((OUT / tag).glob("*_s*.json")))}
+
+
+def kr(jed, arm, reg="cel", rodzaj="N", ciala=None):
+    """Średnia krzywa i błąd standardowy po jednostkach (średnia po zadaniach 0–2 w jednostce)."""
+    per = []
+    for (b, s), d in jed.items():
+        if ciala and b not in ciala:
+            continue
+        w = [[d["skladowe"][f"{arm}|{reg}|{rodzaj}{j}"]["krzywa"][str(t)]["sukces"] for t in T] for j in range(3) if f"{arm}|{reg}|{rodzaj}{j}" in d["skladowe"]]
+        if w:
+            per.append(np.mean(w, 0))
+    per = np.array(per)
+    return (per.mean(0), per.std(0, ddof=1) / np.sqrt(len(per)) if len(per) > 1 else np.zeros(len(T)), len(per)) if len(per) else (None, None, 0)
+
+
+def svg_krzywe(serie, tytul, w=470, h=300):
+    ml, mb, mt, mr = 46, 38, 30, 12
+    X = lambda t: ml + (w - ml - mr) * t / 300
+    Y = lambda v: mt + (h - mt - mb) * (1 - v)
+    s = [f'<svg width="{w}" height="{h}" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11"><text x="{w / 2}" y="16" text-anchor="middle" font-size="13" font-weight="bold">{tytul}</text>']
+    for v in np.arange(0, 1.01, 0.2):
+        s.append(f'<line x1="{ml}" x2="{w - mr}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="#ddd"/><text x="{ml - 5}" y="{Y(v) + 4:.1f}" text-anchor="end">{v:.1f}</text>')
+    for t in T:
+        s.append(f'<text x="{X(t):.1f}" y="{h - mb + 16}" text-anchor="middle">{t}</text>')
+    s.append(f'<text x="{w / 2}" y="{h - 4}" text-anchor="middle">pchnięcia na nowym zadaniu</text><text transform="rotate(-90 12 {h / 2})" x="12" y="{h / 2}" text-anchor="middle">sukces na 50 celach</text>')
+    for i, (nazwa, (m, se, n)) in enumerate(serie.items()):
+        if m is None:
+            continue
+        c = KOL.get(nazwa.split(" ")[0], "#000")
+        pts = " ".join(f"{X(t):.1f},{Y(v):.1f}" for t, v in zip(T, m))
+        s.append(f'<polyline fill="none" stroke="{c}" stroke-width="2" points="{pts}"/>')
+        for t, v, e in zip(T, m, se):
+            s.append(f'<line x1="{X(t):.1f}" x2="{X(t):.1f}" y1="{Y(min(1, v + 1.96 * e)):.1f}" y2="{Y(max(0, v - 1.96 * e)):.1f}" stroke="{c}" opacity="0.5"/><circle cx="{X(t):.1f}" cy="{Y(v):.1f}" r="3" fill="{c}"/>')
+        s.append(f'<rect x="{ml + 8 + 78 * i}" y="{mt + 2}" width="10" height="10" fill="{c}"/><text x="{ml + 21 + 78 * i}" y="{mt + 11}">{nazwa} (n={n})</text>')
+    return "".join(s) + "</svg>"
+
+
+def svg_slupki(dane, tytul, w=470, h=260, minv=None, maxv=None):
+    """dane: {nazwa: (wartość, błąd, kolor)}"""
+    ml, mb, mt = 50, 56, 30
+    v = [x[0] for x in dane.values() if x[0] is not None]
+    lo, hi = (min(0, min(v)) if minv is None else minv), (max(v) * 1.2 + 1e-9 if maxv is None else maxv)
+    Y = lambda x: mt + (h - mt - mb) * (1 - (x - lo) / (hi - lo))
+    bw = (w - ml - 10) / max(1, len(dane))
+    s = [f'<svg width="{w}" height="{h}" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11"><text x="{w / 2}" y="16" text-anchor="middle" font-size="13" font-weight="bold">{tytul}</text>']
+    for k in range(6):
+        g = lo + (hi - lo) * k / 5
+        s.append(f'<line x1="{ml}" x2="{w - 10}" y1="{Y(g):.1f}" y2="{Y(g):.1f}" stroke="#ddd"/><text x="{ml - 5}" y="{Y(g) + 4:.1f}" text-anchor="end">{g:.2f}</text>')
+    for i, (n, (val, e, c)) in enumerate(dane.items()):
+        if val is None:
+            continue
+        x = ml + bw * i + bw * 0.15
+        s.append(f'<rect x="{x:.1f}" y="{min(Y(val), Y(0)):.1f}" width="{bw * 0.7:.1f}" height="{abs(Y(val) - Y(0)):.1f}" fill="{c}"/>')
+        if e:
+            s.append(f'<line x1="{x + bw * 0.35:.1f}" x2="{x + bw * 0.35:.1f}" y1="{Y(val + 1.96 * e):.1f}" y2="{Y(val - 1.96 * e):.1f}" stroke="black"/>')
+        s.append(f'<text x="{x + bw * 0.35:.1f}" y="{h - mb + 14}" text-anchor="middle">{n}</text>')
+    return "".join(s) + "</svg>"
+
+
+def przyrosty(jed, arm, reg="cel", rodzaj="N", j=None, pole="przyrost"):
+    v = []
+    for d in jed.values():
+        ks = [f"{arm}|{reg}|{rodzaj}{q}" for q in ([j] if j is not None else range(3)) if f"{arm}|{reg}|{rodzaj}{q}" in d["skladowe"]]
+        w = []
+        for k in ks:
+            c = np.array([d["skladowe"][k]["krzywa"][str(t)]["sukces"] for t in T])
+            w.append(np.trapezoid(c - c[0], T) / 300 if pole == "przyrost" else c[0])
+        if w:
+            v.append(np.mean(w))
+    v = np.array(v)
+    return (float(v.mean()), float(v.std(ddof=1) / np.sqrt(len(v))) if len(v) > 1 else 0.0) if len(v) else (None, 0)
+
+
+def main(tag, wyjscie):
+    jed = wczytaj(tag)
+    kompl = {u: d for u, d in jed.items() if d.get("koniec")}
+    an = json.loads((OUT / f"{tag}_analiza.json").read_text()) if (OUT / f"{tag}_analiza.json").exists() else {}
+    arms = ("K0", "K1", "K3", "POM", "Z0")
+    h = ["<html><head><meta charset='utf-8'><title>E15 — raport poranny</title><style>body{font-family:sans-serif;max-width:1000px;margin:20px auto}.r{display:flex;flex-wrap:wrap;gap:12px}td,th{border:1px solid #ccc;padding:3px 8px}table{border-collapse:collapse}</style></head><body>"]
+    h.append(f"<h1>E15 — dzieciństwo w świecie pchania: wykresy z rzeczywistych danych</h1><p>Źródło: logs/E15/{tag}/ ({len(jed)} jednostek, w tym {len(kompl)} kompletnych). Słupki błędów: 95% (1,96 × błąd standardowy po jednostkach). Werdykt wg prerejestracji: <b>{an.get('werdykt', 'brak analizy')}</b>.</p>")
+    h.append("<h2>Krzywe uczenia po zmianie świata (średnia po jednostkach i trzech zadaniach)</h2><div class='r'>")
+    for ciala, nazwa in ((None, "oba klocki"), (("KW",), "klocek KW"), (("PR",), "klocek PR")):
+        serie = {a: kr(jed, a, ciala=ciala) for a in arms}
+        h.append(svg_krzywe(serie, f"zadania niezależne, {nazwa}"))
+    h.append("</div><h2>Wiedza początkowa (t = 0) i szybkość uczenia (pole przyrostu ponad własny start)</h2><div class='r'>")
+    h.append(svg_slupki({a: (*przyrosty(jed, a, pole="start"), KOL[a]) for a in arms}, "A. wiedza początkowa: sukces tuż po zmianie"))
+    h.append(svg_slupki({a: (*przyrosty(jed, a), KOL[a]) for a in arms}, "B/D. szybkość: pole przyrostu w 300 pchnięciach"))
+    h.append("</div><h2>Seria z przenoszeniem wag: przyrost na kolejnych zadaniach</h2><div class='r'>")
+    for a_ in arms:
+        pass
+    ser = {}
+    for a in arms:
+        for lab, rod, j in (("z1", "N", 0), ("z2", "L", 1), ("z3", "L", 2)):
+            ser[f"{a} {lab}"] = (*przyrosty(jed, a, rodzaj=rod, j=j), KOL[a])
+    h.append(svg_slupki(ser, "I. przyrost w zadaniu 1, 2 i 3 serii (po 3 słupki na ramię)", w=900))
+    h.append("</div><h2>Przeszczep strategii uczenia (T0–T4)</h2><div class='r'>")
+    tr = {f"T{i}": (*przyrosty(jed, f"T{i}", reg="los" if i == 0 else "lp"), c) for i, c in enumerate(("#bbb", "#aec7e8", "#ffbb78", "#98df8a", "#ff9896"))}
+    h.append(svg_slupki(tr, "pole przyrostu; T0 los, T1 świeża+K3 puste, T2 świeża+statystyki, T3 po dzieciństwie+puste, T4 po dzieciństwie+statystyki"))
+    h.append(svg_slupki({k: (*przyrosty(jed, k, reg="los" if k == "T0" else "lp", pole="start"), v[2]) for k, v in tr.items()}, "wiedza początkowa przeszczepu"))
+    h.append("</div><h2>Odniesienie: Z+ (od zera, pełny budżet na zadaniu)</h2>")
+    zp = {}
+    for t in (300, 1000, 2300):
+        v = [d["skladowe"][f"Zplus|cel|N{j}"]["krzywa"][str(t)]["sukces"] for d in jed.values() for j in range(3) if f"Zplus|cel|N{j}" in d["skladowe"] and str(t) in d["skladowe"][f"Zplus|cel|N{j}"]["krzywa"]]
+        if v:
+            zp[f"Z+ t={t}"] = (float(np.mean(v)), float(np.std(v, ddof=1) / np.sqrt(len(v))) if len(v) > 1 else 0, KOL["Zplus"])
+    h.append(svg_slupki(zp, "sukces Z+ po 300, 1000 i 2300 pchnięciach na zadaniu"))
+    if an:
+        h.append("<h2>Tabela z analizy</h2><table><tr><th>ramię</th><th>start</th><th>pole</th><th>przyrost</th><th>koniec</th><th>zapominanie</th></tr>")
+        for a, r in an["ramiona"].items():
+            h.append(f"<tr><td>{a}</td>" + "".join(f"<td>{r[k]:.3f}</td>" for k in ("start", "pole", "przyrost", "koniec", "zapominanie")) + "</tr>")
+        h.append("</table>")
+    h.append("</body></html>")
+    Path(wyjscie).write_text("".join(h))
+    print("zapisano", wyjscie)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])
