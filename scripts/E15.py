@@ -26,7 +26,7 @@ OUT = Path("logs/E15")
 KRYT = (5.0, 5.0)
 N1, N2, NZ = 2000, 300, 2300  # pchnięcia: faza 1, jedno zadanie fazy 2, Z+
 OCENY2 = (0, 50, 100, 200, 300)
-CO_UCZ, KROKI_AD, F_NOWE = 5, 20, 0.5  # uczenie co 5 pchnięć po 20 kroków; połowa wsadu z bieżącego świata (jak R4)
+CO_UCZ, KROKI_AD, F_NOWE = 5, 60, 0.5  # uczenie co 5 pchnięć po 60 kroków (12 kroków na pchnięcie, jak w E9 main: 300 kroków na 25 pchnięć); połowa wsadu z bieżącego świata (jak R4)
 LISTA_ZMIAN = ("tarcie2", "masa3", "srodek", "naped", "rozmiar", "stol", "klocek")
 ZMIANY = dict(tarcie2=[dict(przyczyna="tarcie", mnoznik=2.0)], masa3=[dict(przyczyna="masa", mnoznik=3.0)], srodek=[dict(przyczyna="srodek", mm=[8.0, 0.0])],
               naped=[dict(przyczyna="naped", droga=0.95)], rozmiar=[dict(przyczyna="rozmiar", mnoznik=1.3)], stol=[dict(przyczyna="stol", deg=10, os="x")], klocek=[])
@@ -150,7 +150,7 @@ def wczytaj_E9(uczen, body, seed):
     return M
 
 
-def faza1(arm, body, seed, n_push=N1, lr=1e-3, kroki=100):
+def faza1(arm, body, seed, n_push=N1, lr=1e-3, kroki=300):
     """Faza 1 (kopia E9.bieg dla uczniów L, LP, POMIESZANE z tym samym RNG i kolejnością operacji, więc K1 i K3 dają wagi E9) + K0 (LP z rejonami zawsze losowymi).
     Bez ocen w trakcie. Zwraca (model, historia rejonów LP, czas)."""
     torch.manual_seed(seed)
@@ -283,7 +283,7 @@ class Jednostka:
             else:
                 M, hist, czas = faza1("K1" if arm == "K1" else arm, s.body, s.seed)
                 zapisz_model(M, hist, f)
-                s.w["skladowe"][f"f1_{arm}"] = dict(czas_s=czas, pchniecia=N1, kroki_uczenia=N1 // 25 * 100, zrodlo="liczone")
+                s.w["skladowe"][f"f1_{arm}"] = dict(czas_s=czas, pchniecia=N1, kroki_uczenia=N1 // 25 * 300, zrodlo="liczone")
         return wczytaj_model(f, s.seed)
 
     def wiedza_start(s, arm):
