@@ -157,7 +157,8 @@ class Gracz(Z.Gracz):
     def ruchy(s, hist):
         out, s.kand = [], []
         ent = lambda p: -(p * np.log2(p + 1e-9) + (1 - p) * np.log2(1 - p + 1e-9))
-        kaw = max(4, min(s.kaw, int(s.kaw * 160 / max(160, max(map(len, hist))))))  # długie historie (tanie pytania): mniejsze paczki, żeby zmieścić się w pamięci karty
+        L = max(map(len, hist))  # długie historie (tanie pytania): mniejsze paczki o kilku stałych rozmiarach (karta Maca trzyma osobną pamięć na każdy kształt)
+        kaw = min(s.kaw, 32 if L <= 160 else 16 if L <= 320 else 8 if L <= 640 else 4)
         for a in range(0, len(hist), kaw):
             cz = hist[a:a + kaw]
             x, zd, hl, pam = s._prefiks(cz + [[Z.START]] * (kaw - len(cz)))
