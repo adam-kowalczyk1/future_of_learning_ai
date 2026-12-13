@@ -1,0 +1,144 @@
+{
+ "id": "E15",
+ "teza": [
+  "dzieciństwo inteligencji",
+  "uczenie się uczenia"
+ ],
+ "pytanie": "Czy swobodna eksploracja przed otrzymaniem zadania (dzieciństwo losowe K1 albo według postępu uczenia K3) przyspiesza późniejsze uczenie się jakościowo nowych zadań w świecie pchania klocka, w porównaniu z treningiem zadaniowym od początku (K0) przy równym łącznym budżecie — osobno wiedza początkowa (start na nowym zadaniu), szybkość uczenia (zysk ponad start w 300 pchnięciach), trwałość w serii 3 zadań i rozdzielenie wiedzy od strategii uczenia (przeszczep reguły K3 do świeżej sieci).",
+ "ciala": [
+  "klocek KW (kwadrat), SO-ARM100 w MuJoCo, src/sim/pchanie.py i pchanie_ukryte.py",
+  "klocek PR (prostokąt), to samo ramię"
+ ],
+ "zadanie_przed": "pchanie klocka do losowych celów (położenie i kąt) na zwykłej podkładce; faza 1: 2000 pchnięć",
+ "zadanie_po": "3 z 5 jakościowo różnych zmian świata w losowej kolejności na ziarno: tarcie ×2 (dynamika), kamera przesunięta o 10 mm (percepcja), napęd 95% drogi (ciało), drugi klocek KW↔PR (geometria), stół pochylony o 10° (grawitacja); po 300 pchnięć na zadanie",
+ "odleglosc_zadan": {
+  "definicja": "rodzaj zmiany z parametrów świata: dynamika / percepcja / ciało / geometria / grawitacja; zmiany nieznane uczniowi, bez dostępu do parametrów fizyki",
+  "przez_liczbe_prob": false
+ },
+ "zmiany": [
+  {
+   "nazwa": "tarcie ×2",
+   "przewidziana": false
+  },
+  {
+   "nazwa": "kamera +10 mm",
+   "przewidziana": false
+  },
+  {
+   "nazwa": "napęd 0,95",
+   "przewidziana": false
+  },
+  {
+   "nazwa": "inny klocek",
+   "przewidziana": false
+  },
+  {
+   "nazwa": "stół pochylony 10°",
+   "przewidziana": false
+  }
+ ],
+ "uczniowie": [
+  {
+   "nazwa": "K3: dzieciństwo według postępu uczenia (LP z E9), potem ćwiczenia na zadaniu",
+   "rola": "badany",
+   "koszt_z_gory": {
+    "proby": 2000,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "K1: dzieciństwo losowe (L z E9), potem ćwiczenia na zadaniu",
+   "rola": "badany",
+   "koszt_z_gory": {
+    "proby": 2000,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "K0: od początku próby dopchnięcia do celów zadania (ten sam model i nauka ze skutków)",
+   "rola": "bez_mechanizmu",
+   "koszt_z_gory": {
+    "proby": 2000,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "Z0: od zera, tylko 300 pchnięć na zadaniu; Z+: od zera, 2300 pchnięć na nowym świecie (ten sam łączny budżet)",
+   "rola": "klasyka",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "PRZESZCZEP: świeża sieć + reguła i statystyki rejonów K3 z fazy 1; obok świeża sieć z regułą losową",
+   "rola": "inny",
+   "koszt_z_gory": {
+    "proby": 2000,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "POMIESZANE: faza 1 jak K1 ze skutkami przypisanymi innym pchnięciom; zmiana zerowa (faza 2 na zwykłym świecie)",
+   "rola": "kontrola_negatywna",
+   "koszt_z_gory": {
+    "proby": 2000,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  }
+ ],
+ "miara": {
+  "kryterium": "sukces na 50 stałych celach (5 mm i 5°), ocena co 50 pchnięć; szybkość = pole pod krzywą zysku (sukces − sukces na starcie) w 300 pchnięciach; wiedza początkowa = sukces przy 0 pchnięć na zadaniu; pchnięcia do odrobienia połowy luki do sufitu Z+",
+  "sustain": 1,
+  "budzet_po_zmianie": 300
+ },
+ "ziarna": {
+  "pilot": 2,
+  "glowne": 12
+ },
+ "werdykt": {
+  "potwierdzone": "K3 albo K1 ma większą szybkość (pole zysku uśrednione po zadaniach) niż K0, test permutacyjny par po ziarnie z korektą Holma p < 0,05 na obu klockach łącznie, ORAZ przewaga utrzymuje się w zadaniu 3 serii z przenoszeniem wag",
+  "odrzucone": "tylko gdy przedział 95% różnicy szybkości K3 − K0 i K1 − K0 leży cały w ±0,02 pola",
+  "nierozstrzygniete": "każdy inny przypadek; wynik negatywny = ograniczenie tej metody, świata i budżetu"
+ },
+ "przewidywania": [
+  {
+   "tekst": "K3 ma wyższą wiedzę początkową niż K0 na zmianach percepcji i ciała",
+   "p": 0.4
+  },
+  {
+   "tekst": "K3 − K0 w szybkości > 0 przy p < 0,05",
+   "p": 0.25
+  },
+  {
+   "tekst": "przeszczep reguły K3 do świeżej sieci uczy się szybciej niż świeża sieć z regułą losową",
+   "p": 0.2
+  },
+  {
+   "tekst": "szybkość rośnie z numerem zadania w serii (uczenie się uczenia)",
+   "p": 0.2
+  },
+  {
+   "tekst": "Z+ najlepsze na zadaniu tarcia ×2",
+   "p": 0.3
+  },
+  {
+   "tekst": "POMIESZANE nie lepsze od Z0",
+   "p": 0.8
+  }
+ ],
+ "strojenie": "ustawienia sieci i nauki z E9 bez zmian (lr i liczba kroków na pchnięcie); reguła ćwiczeń w fazie 2 wspólna dla wszystkich: próby dopchnięcia do celów jak w R4 (512 kandydatów, przewidywany skutek); budżety P i Q do potwierdzenia w pilocie (1–2 ziarna); żadnego strojenia na zadaniach testowych",
+ "tylko_symulacja": true,
+ "model_jezykowy": null,
+ "zatrzymania": [
+  "po pilocie: szacunek czasu; > 6 h na Macu → propozycja rdzenia i pytanie",
+  "przed czymkolwiek płatnym (AWS zamrożone)",
+  "przed czymkolwiek poza symulacją"
+ ]
+}
