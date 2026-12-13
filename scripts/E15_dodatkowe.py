@@ -80,6 +80,42 @@ def main(tag="main"):
                 J.setdefault(k.split("|")[0] if not k.startswith("f1_") else k, []).append(r["s_wall"])
     wyn["koszt_s_na_skladowa"] = {k: float(np.mean(v)) for k, v in J.items()}
     wyn["jednostek"] = len(jed)
+    # POST HOC (po obejrzeniu danych pośrednich; nie zmienia werdyktu): efekt „miejsca do poprawy” — ramię z niższym startem ma większy przyrost samym faktem niższego startu.
+    # ANCOVA na poziomie (jednostka, zadanie): przyrost ~ 1 + start + K1 + K3 (odniesienie K0); bootstrap po jednostkach. Oraz różnice końca i pola bez kontroli startu.
+    wiersze = []
+    for ui, (u, d) in enumerate(jed.items()):
+        for a in ("K0", "K1", "K3"):
+            for j in range(3):
+                r = sk(d, f"{a}|cel|N{j}")
+                if r:
+                    c = kr(r)
+                    wiersze.append((ui, a, j, c[0], przyr(r), c[-1], float(np.trapezoid(c, A.T) / 300)))
+    if wiersze:
+        ids = sorted({w[0] for w in wiersze})
+        def ols(rows, y):
+            X = np.array([[1, w[3], w[1] == "K1", w[1] == "K3"] for w in rows], float)
+            Y = np.array([w[y] for w in rows], float)
+            return np.linalg.lstsq(X, Y, rcond=None)[0]
+        por = {}
+        for nazwa, y in (("przyrost_kontrola_startu", 4), ("koniec_kontrola_startu", 5), ("pole_kontrola_startu", 6)):
+            b0 = ols(wiersze, y)
+            bsb = []
+            for _ in range(2000):
+                pick = rng.choice(ids, len(ids))
+                rows = [w for q in pick for w in wiersze if w[0] == q]
+                bsb.append(ols(rows, y))
+            bsb = np.array(bsb)
+            por[nazwa] = {k: dict(wsp=float(b0[i]), przedzial95=[float(np.percentile(bsb[:, i], 2.5)), float(np.percentile(bsb[:, i], 97.5))]) for i, k in ((1, "start"), (2, "K1-K0"), (3, "K3-K0"))}
+        for nazwa, y in (("koniec_bez_kontroli", 5), ("pole_bez_kontroli", 6)):
+            for a in ("K1", "K3"):
+                v = []
+                for u in ids:
+                    x = [w[y] for w in wiersze if w[0] == u and w[1] == a]
+                    z = [w[y] for w in wiersze if w[0] == u and w[1] == "K0"]
+                    if x and z:
+                        v.append(np.mean(x) - np.mean(z))
+                por[f"{nazwa}_{a}-K0"] = bs(v, rng)
+        wyn["POSTHOC_start"] = por
     # E15-B i E15-C
     bc = A.wczytaj("bc") if (OUT / "bc").exists() else {}
     bc = {u: d for u, d in bc.items() if d.get("koniec")}
@@ -103,6 +139,8 @@ def main(tag="main"):
     (OUT / f"{tag}_dodatkowe.json").write_text(json.dumps(wyn, indent=1, ensure_ascii=False, default=float))
     fm = lambda x: "-" if x.get("srednia") is None else f"{x['srednia']:+.3f}" + (f" [{x['przedzial95'][0]:+.3f}; {x['przedzial95'][1]:+.3f}]" if "przedzial95" in x else "")
     print("jednostek:", len(jed))
+    if "POSTHOC_start" in wyn:
+        print("POSTHOC:", json.dumps({k: (v if "srednia" in v else {q: (round(w["wsp"], 3), [round(x, 3) for x in w["przedzial95"]]) for q, w in v.items()}) for k, v in wyn["POSTHOC_start"].items()}, ensure_ascii=False)[:1500])
     print("E15-D:", {k: {m: fm(v) for m, v in x.items()} for k, x in D.items()})
     print("E15-E:", {a: {m: (fm(v) if isinstance(v, dict) else round(v, 3)) for m, v in x.items()} for a, x in E.items()})
     print("E15-F:", {k: fm(v) for k, v in F.items()})
