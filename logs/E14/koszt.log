@@ -1,0 +1,131 @@
+start kierunku 3 Sun Dec 13 10:34:17 CET 2026
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 250: strata 1.333, lampa 0.545
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 500: strata 0.911, lampa 0.153
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 750: strata 0.898, lampa 0.145
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 1000: strata 0.891, lampa 0.141
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 1250: strata 0.874, lampa 0.133
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 1500: strata 0.850, lampa 0.118
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 1600: strata 0.844, lampa 0.110
+r2_A_N0_s0_b240k_n2_p1a_k05 runda 1: pole we własnych grach 0.174
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 1750: strata 1.387, lampa 0.395
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 2000: strata 1.214, lampa 0.302
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 2250: strata 1.173, lampa 0.268
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 2500: strata 1.139, lampa 0.247
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 2750: strata 1.116, lampa 0.226
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 3000: strata 1.102, lampa 0.208
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 3200: strata 1.074, lampa 0.202
+r2_A_N0_s0_b240k_n2_p1a_k05 runda 2: pole we własnych grach 0.255
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 3250: strata 1.220, lampa 0.281
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 3500: strata 1.162, lampa 0.264
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 3750: strata 1.153, lampa 0.262
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 4000: strata 1.105, lampa 0.233
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 4250: strata 1.121, lampa 0.239
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 4500: strata 1.077, lampa 0.212
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 4750: strata 1.082, lampa 0.208
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 4800: strata 1.074, lampa 0.201
+r2_A_N0_s0_b240k_n2_p1a_k05 runda 3: pole we własnych grach 0.275
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 5000: strata 1.140, lampa 0.258
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 5250: strata 1.111, lampa 0.243
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 5500: strata 1.102, lampa 0.228
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 5750: strata 1.086, lampa 0.222
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 6000: strata 1.083, lampa 0.215
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 6250: strata 1.052, lampa 0.191
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 6400: strata 1.062, lampa 0.189
+r2_A_N0_s0_b240k_n2_p1a_k05 runda 4: pole we własnych grach 0.279
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 6500: strata 1.082, lampa 0.226
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 6750: strata 1.104, lampa 0.245
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 7000: strata 1.105, lampa 0.233
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 7250: strata 1.084, lampa 0.224
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 7500: strata 1.086, lampa 0.219
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 7750: strata 1.102, lampa 0.237
+r2_A_N0_s0_b240k_n2_p1a_k05   krok 8000: strata 1.118, lampa 0.238
+r2_A_N0_s0_b240k_n2_p1a_k05 {'T0': (0.262, 23.1, 15.3), 'T1': (0.027, 30.2, 18.9), 'T2': (0.107, 27.8, 16.1), 'T3a': (0.288, 22.4, 13.8), 'T3b': (0.117, 27.5, 17.1), 'T4': (0.027, 30.2, 18.3), 'G+': (0.0, 31.0, 18.9)} 121.2 min
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 250: strata 1.333, lampa 0.545
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 500: strata 0.911, lampa 0.153
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 750: strata 0.898, lampa 0.145
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 1000: strata 0.891, lampa 0.141
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 1250: strata 0.874, lampa 0.133
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 1500: strata 0.850, lampa 0.118
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 1600: strata 0.844, lampa 0.110
+Traceback (most recent call last):
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 589, in <module>
+    bieg(a.ramie, a.N, a.seed, a.rot, a.male, a.dev, a.nagroda, a.tryb, a.start, a.koszt, ruchow=a.ruchow, kroki=a.kroki)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 458, in bieg
+    nowe, pole = gra_wlasna(m, rot, N, na_runde, seed, r + 1, dev, pomieszane=ramie == "D", stan=postep["gra"], zapisz=lambda st: zapisz(gra=st), nagr=nagr, tryb=tryb, koszt=1.0 if koszt is None else koszt)
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 307, in gra_wlasna
+    for x, pole in gra_puli(G, h[j], eb[j], rng, koszt=koszt):
+                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 281, in gra_puli
+    w = graj(G, pr, lambda i, n: E3.daj_przyklad(pr[i], e_bank[i], rng), budzet, koszt)
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 258, in graj
+    for i, (rodzaj, co) in zip(akt, G.ruchy([hist[i] for i in akt])):
+                                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 166, in ruchy
+    kp, pp = s._probki(x, zd, pam, Z.PRO)
+             ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/Users/admin/future_of_learning_ai/src/learning/mozg.py", line 163, in _probki
+    l, _, pam = s.m(zn, z, torch.full_like(z, j), ok[:, None, None, :], pam)
+                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/admin/future_of_learning_ai/src/learning/mozg.py", line 86, in forward
+    h, p = w(h, maska, None if pam is None else pam[j])
+           ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/admin/future_of_learning_ai/src/learning/mozg.py", line 39, in forward
+    k, v = torch.cat([pam[0], k], 2), torch.cat([pam[1], v], 2)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+RuntimeError: MPS backend out of memory (MPS allocated: 4.05 GiB, other allocations: 8.33 GiB, max allowed: 12.48 GiB). Tried to allocate 120.50 MiB on private pool. Use PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.0 to disable upper limit for memory allocations (may cause system failure).
+BLAD k0
+r2_A_N0_s0_b240k_n2_p1a koszt 1.0 {'T0': (0.3, 10.4), 'T1': (0.07, 13.3), 'T2': (0.2, 12.3), 'T3a': (0.4, 10.3), 'T3b': (0.17, 13.2), 'T4': (0.03, 12.9), 'G+': (0.0, 14.5)}
+r2_A_N0_s0_b240k_n2_p1a koszt 0.5 {'T0': (0.33, 13.3), 'T1': (0.07, 16.4), 'T2': (0.2, 15.3), 'T3a': (0.47, 12.6), 'T3b': (0.2, 16.5), 'T4': (0.03, 16.1), 'G+': (0.0, 18.5)}
+Traceback (most recent call last):
+  File "/Users/admin/future_of_learning_ai/scripts/E14_koszt_ocena.py", line 26, in <module>
+    w, g = E14.ocena(m, 2, h, 30, dev, tryb, k)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 388, in ocena
+    w = E3.gra(rot, lista_testu(rot, h, n), lambda akt, hist, e: G.ruchy(hist)) if koszt is None else gra_test(rot, lista_testu(rot, h, n), G, koszt)
+                                                                                                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 289, in gra_test
+    w = graj(G, pr, lambda i, n: M.E.przyklad(pr[i], rot * 1000 + lista[i][2], 0, n), budzet, koszt)
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 258, in graj
+    for i, (rodzaj, co) in zip(akt, G.ruchy([hist[i] for i in akt])):
+                                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 166, in ruchy
+    kp, pp = s._probki(x, zd, pam, Z.PRO)
+             ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/Users/admin/future_of_learning_ai/src/learning/mozg.py", line 163, in _probki
+    l, _, pam = s.m(zn, z, torch.full_like(z, j), ok[:, None, None, :], pam)
+                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/admin/future_of_learning_ai/src/learning/mozg.py", line 86, in forward
+    h, p = w(h, maska, None if pam is None else pam[j])
+           ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/admin/future_of_learning_ai/src/learning/mozg.py", line 40, in forward
+    a = F.scaled_dot_product_attention(q, k, v, attn_mask=maska, is_causal=maska is None).transpose(1, 2).reshape(B, T, d)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: MPS backend out of memory (MPS allocated: 4.04 GiB, other allocations: 6.05 GiB, max allowed: 9.98 GiB). Tried to allocate 256 bytes on shared pool. Use PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.0 to disable upper limit for memory allocations (may cause system failure).
+BLAD ocena
+koniec kierunku 3 0 Sun Dec 13 13:16:50 CET 2026

@@ -1,0 +1,82 @@
+start kierunku 3, część 2 (po naprawie pamięci) Sun Dec 13 13:17:28 CET 2026
+r2_A_N0_s0_b240k_n2_p1a_k00 wznowienie: postep['r']=0 postep['krok']=1600 gra w toku: False
+Traceback (most recent call last):
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 590, in <module>
+    bieg(a.ramie, a.N, a.seed, a.rot, a.male, a.dev, a.nagroda, a.tryb, a.start, a.koszt, ruchow=a.ruchow, kroki=a.kroki)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 459, in bieg
+    nowe, pole = gra_wlasna(m, rot, N, na_runde, seed, r + 1, dev, pomieszane=ramie == "D", stan=postep["gra"], zapisz=lambda st: zapisz(gra=st), nagr=nagr, tryb=tryb, koszt=1.0 if koszt is None else koszt)
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 308, in gra_wlasna
+    for x, pole in gra_puli(G, h[j], eb[j], rng, koszt=koszt):
+                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 282, in gra_puli
+    w = graj(G, pr, lambda i, n: E3.daj_przyklad(pr[i], e_bank[i], rng), budzet, koszt)
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 259, in graj
+    for i, (rodzaj, co) in zip(akt, G.ruchy([hist[i] for i in akt])):
+                                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 167, in ruchy
+    kp, pp = s._probki(x, zd, pam, Z.PRO)
+             ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/Users/admin/future_of_learning_ai/src/learning/mozg.py", line 163, in _probki
+    l, _, pam = s.m(zn, z, torch.full_like(z, j), ok[:, None, None, :], pam)
+                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/admin/future_of_learning_ai/src/learning/mozg.py", line 86, in forward
+    h, p = w(h, maska, None if pam is None else pam[j])
+           ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/admin/future_of_learning_ai/src/learning/mozg.py", line 40, in forward
+    a = F.scaled_dot_product_attention(q, k, v, attn_mask=maska, is_causal=maska is None).transpose(1, 2).reshape(B, T, d)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: MPS backend out of memory (MPS allocated: 3.05 GiB, other allocations: 9.98 GiB, max allowed: 12.48 GiB). Tried to allocate 256 bytes on shared pool. Use PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.0 to disable upper limit for memory allocations (may cause system failure).
+BLAD k0
+Traceback (most recent call last):
+  File "/Users/admin/future_of_learning_ai/scripts/E14_koszt_ocena.py", line 29, in <module>
+    w, g = E14.ocena(m, 2, h, 30, dev, tryb, k)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 389, in ocena
+    w = E3.gra(rot, lista_testu(rot, h, n), lambda akt, hist, e: G.ruchy(hist)) if koszt is None else gra_test(rot, lista_testu(rot, h, n), G, koszt)
+                                                                                                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 290, in gra_test
+    w = graj(G, pr, lambda i, n: M.E.przyklad(pr[i], rot * 1000 + lista[i][2], 0, n), budzet, koszt)
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 259, in graj
+    for i, (rodzaj, co) in zip(akt, G.ruchy([hist[i] for i in akt])):
+                                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 167, in ruchy
+    kp, pp = s._probki(x, zd, pam, Z.PRO)
+             ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/Users/admin/future_of_learning_ai/src/learning/mozg.py", line 163, in _probki
+    l, _, pam = s.m(zn, z, torch.full_like(z, j), ok[:, None, None, :], pam)
+                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/admin/future_of_learning_ai/src/learning/mozg.py", line 86, in forward
+    h, p = w(h, maska, None if pam is None else pam[j])
+           ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/admin/future_of_learning_ai/src/learning/mozg.py", line 39, in forward
+    k, v = torch.cat([pam[0], k], 2), torch.cat([pam[1], v], 2)
+                                      ~~~~~~~~~^^^^^^^^^^^^^^^^
+RuntimeError: MPS backend out of memory (MPS allocated: 3.04 GiB, other allocations: 7.31 GiB, max allowed: 9.98 GiB). Tried to allocate 39.02 MiB on private pool. Use PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.0 to disable upper limit for memory allocations (may cause system failure).
+BLAD ocena
+koniec kierunku 3 0 Sun Dec 13 13:33:12 CET 2026

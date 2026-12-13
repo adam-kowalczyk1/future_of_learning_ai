@@ -4313,3 +4313,7 @@ Raport `to_human/RAPORT_E14_KONTRFAKT.md`, dane `logs/E14/kontrfakt.json`. **[VE
 
 `logs/E14/kontrfakt_proby.json`. **[VERIFIED]** Kontrola C korzysta z wyniku próby: Δ T0 0,10 [0,008; 0,183], nowe 0,069 [0,036; 0,106] — test ma moc. Żaden model bez demonstracji (A obie nagrody, P1a, P1b, AL, B) ani C→A: przedziały obejmują 0 (np. A z nagrodą 2: T0 0,00 [−0,06; 0,06]). Hipoteza z 107q („A korzysta z wyników prób”) odrzucona dla A. Spadek A w teście lampy pochodzi więc z czegoś innego niż pojedyncze odpowiedzi [HYPOTHESIS: historie z przemieszaną lampą są dla sieci nietypowe]. Przewidywania 107r: A — nie; C — tak.
 
+### 1zz-g. E14, kierunek 3 — koszt pytania 1 / 0,5 / 0 (Iteracja 107s; P1a, 1 ziarno) — sukces NIE (2026-12-13 17:55 UTC)
+
+Raport `to_human/RAPORT_E14_KOSZT_PYTANIA.md`. **[VERIFIED]** Uczony / oceniany przy koszcie → pytań na grę, odsetek pytań informacyjnych, wygrane na nowych prawach: 1/1 → 12,4, 35%, 0,173; 0,5/0,5 → 16,9, 30%, 0,140; 0/0 → 21,4, 25%, 0,180; przy wspólnym koszcie 1: uczony 0,5 → 0,133, uczony 0 → 0,160. Δ z testów kontrfaktycznych (pytanie i wynik próby) — wszystkie przedziały obejmują 0. Kryterium sukcesu z góry (Δ dla pytań > 0 i brak straty na nowych prawach) — niespełnione. Przewidywania: więcej pytań przy koszcie 0 — tak; pozostałe trzy — nie. Niewyjaśnione: ten sam model wygrywa więcej na T0, gdy w ocenie pytania są darmowe (0,30 → 0,40) [NOT VERIFIED co to powoduje]. Ograniczenia: 1 ziarno; indeks zdarzeń w sieci ograniczony do 63, zapisy treningowe do 320 znaków.
+

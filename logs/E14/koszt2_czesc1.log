@@ -1,0 +1,77 @@
+start kierunku 3, część 2 (po naprawie pamięci) Sun Dec 13 13:35:07 CET 2026
+r2_A_N0_s0_b240k_n2_p1a_k00 wznowienie: postep['r']=0 postep['krok']=1600 gra w toku: False
+r2_A_N0_s0_b240k_n2_p1a_k00 runda 1: pole we własnych grach 0.196
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 1750: strata 1.358, lampa 0.387
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 2000: strata 1.246, lampa 0.321
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 2250: strata 1.157, lampa 0.256
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 2500: strata 1.190, lampa 0.269
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 2750: strata 1.121, lampa 0.239
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 3000: strata 1.078, lampa 0.209
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 3200: strata 1.077, lampa 0.205
+r2_A_N0_s0_b240k_n2_p1a_k00 runda 2: pole we własnych grach 0.264
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 3250: strata 1.210, lampa 0.308
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 3500: strata 1.156, lampa 0.268
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 3750: strata 1.140, lampa 0.251
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 4000: strata 1.115, lampa 0.235
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 4250: strata 1.111, lampa 0.235
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 4500: strata 1.115, lampa 0.231
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 4750: strata 1.077, lampa 0.199
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 4800: strata 1.073, lampa 0.196
+r2_A_N0_s0_b240k_n2_p1a_k00 runda 3: pole we własnych grach 0.313
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 5000: strata 1.120, lampa 0.249
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 5250: strata 1.141, lampa 0.270
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 5500: strata 1.071, lampa 0.219
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 5750: strata 1.095, lampa 0.225
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 6000: strata 1.075, lampa 0.210
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 6250: strata 1.068, lampa 0.206
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 6400: strata 1.055, lampa 0.193
+r2_A_N0_s0_b240k_n2_p1a_k00 runda 4: pole we własnych grach 0.347
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 6500: strata 1.141, lampa 0.261
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 6750: strata 1.114, lampa 0.248
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 7000: strata 1.097, lampa 0.246
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 7250: strata 1.103, lampa 0.245
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 7500: strata 1.093, lampa 0.228
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 7750: strata 1.107, lampa 0.249
+r2_A_N0_s0_b240k_n2_p1a_k00   krok 8000: strata 1.091, lampa 0.224
+r2_A_N0_s0_b240k_n2_p1a_k00 {'T0': (0.3, 22.0, 17.2), 'T1': (0.031, 30.1, 24.6), 'T2': (0.158, 26.3, 21.0), 'T3a': (0.327, 21.2, 16.7), 'T3b': (0.132, 27.0, 21.9), 'T4': (0.026, 30.2, 23.9), 'G+': (0.0, 31.0, 24.3)} 264.2 min
+r2_A_N0_s0_b240k_n2_p1a koszt 0.0 {'T0': (0.4, 17.7), 'T1': (0.07, 21.8), 'T2': (0.17, 21.0), 'T3a': (0.43, 15.7), 'T3b': (0.1, 21.9), 'T4': (0.03, 22.6), 'G+': (0.0, 24.9)}
+r2_A_N0_s0_b240k_n2_p1a_k05 koszt 1.0 {'T0': (0.4, 11.8), 'T1': (0.03, 14.8), 'T2': (0.13, 12.5), 'T3a': (0.33, 11.0), 'T3b': (0.13, 13.5), 'T4': (0.03, 14.1), 'G+': (0.0, 14.3)}
+r2_A_N0_s0_b240k_n2_p1a_k05 koszt 0.5 {'T0': (0.43, 14.2), 'T1': (0.03, 19.1), 'T2': (0.13, 16.1), 'T3a': (0.37, 14.6), 'T3b': (0.13, 17.3), 'T4': (0.03, 18.4), 'G+': (0.0, 18.4)}
+Traceback (most recent call last):
+  File "/Users/admin/future_of_learning_ai/scripts/E14_koszt_ocena.py", line 29, in <module>
+    w, g = E14.ocena(m, 2, h, 30, dev, tryb, k)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 390, in ocena
+    w = E3.gra(rot, lista_testu(rot, h, n), lambda akt, hist, e: G.ruchy(hist)) if koszt is None else gra_test(rot, lista_testu(rot, h, n), G, koszt)
+                                                                                                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 291, in gra_test
+    w = graj(G, pr, lambda i, n: M.E.przyklad(pr[i], rot * 1000 + lista[i][2], 0, n), budzet, koszt)
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 260, in graj
+    for i, (rodzaj, co) in zip(akt, G.ruchy([hist[i] for i in akt])):
+                                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 175, in ruchy
+    kp, pp = np.concatenate([kp, kw], 1), np.concatenate([pp, s._ocen(cz, kw)], 1)
+                                                              ~~~~~~~^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 151, in _ocen
+    l = s.m(xa, zd, mi, Z.maska_przyczynowa(xa))[0][:, -1]
+        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/admin/future_of_learning_ai/src/learning/mozg.py", line 86, in forward
+    h, p = w(h, maska, None if pam is None else pam[j])
+           ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/admin/future_of_learning_ai/src/learning/mozg.py", line 40, in forward
+    a = F.scaled_dot_product_attention(q, k, v, attn_mask=maska, is_causal=maska is None).transpose(1, 2).reshape(B, T, d)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: MPS backend out of memory (MPS allocated: 3.04 GiB, other allocations: 6.77 GiB, max allowed: 9.98 GiB). Tried to allocate 196.00 MiB on private pool. Use PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.0 to disable upper limit for memory allocations (may cause system failure).
+BLAD ocena
