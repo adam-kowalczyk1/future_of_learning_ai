@@ -1,0 +1,174 @@
+{
+ "wlasne": {
+  "warstwy": {
+   "T0": {
+    "wygranych": 0.2,
+    "ruchow": 26.7,
+    "pytan": 18.833333333333332
+   },
+   "T1": {
+    "wygranych": 0.2,
+    "ruchow": 26.133333333333333,
+    "pytan": 18.233333333333334
+   },
+   "T2": {
+    "wygranych": 0.2,
+    "ruchow": 26.5,
+    "pytan": 18.766666666666666
+   },
+   "T3a": {
+    "wygranych": 0.23333333333333334,
+    "ruchow": 25.2,
+    "pytan": 17.3
+   },
+   "T3b": {
+    "wygranych": 0.1,
+    "ruchow": 28.8,
+    "pytan": 20.633333333333333
+   },
+   "T4": {
+    "wygranych": 0.0,
+    "ruchow": 31.0,
+    "pytan": 22.933333333333334
+   },
+   "G+": {
+    "wygranych": 0.0,
+    "ruchow": 31.0,
+    "pytan": 23.0
+   }
+  },
+  "zmiana_wybranej_proby_od_odpowiedzi": 0.32736816988785494,
+  "zmiana_wybranej_proby_przed_po": 0.4879503698401336,
+  "zmiana_szansy_od_odpowiedzi": 0.022567468398602915,
+  "pytan_zmierzonych": 4191
+ },
+ "losowe": {
+  "warstwy": {
+   "T0": {
+    "wygranych": 0.1,
+    "ruchow": 29.266666666666666,
+    "pytan": 21.433333333333334
+   },
+   "T1": {
+    "wygranych": 0.1,
+    "ruchow": 28.566666666666666,
+    "pytan": 20.733333333333334
+   },
+   "T2": {
+    "wygranych": 0.13333333333333333,
+    "ruchow": 28.066666666666666,
+    "pytan": 20.566666666666666
+   },
+   "T3a": {
+    "wygranych": 0.26666666666666666,
+    "ruchow": 24.966666666666665,
+    "pytan": 17.5
+   },
+   "T3b": {
+    "wygranych": 0.06666666666666667,
+    "ruchow": 29.8,
+    "pytan": 21.4
+   },
+   "T4": {
+    "wygranych": 0.0,
+    "ruchow": 31.0,
+    "pytan": 22.9
+   },
+   "G+": {
+    "wygranych": 0.0,
+    "ruchow": 31.0,
+    "pytan": 22.966666666666665
+   }
+  },
+  "zmiana_wybranej_proby_od_odpowiedzi": 0.25649717514124293,
+  "zmiana_wybranej_proby_przed_po": 0.3848587570621469,
+  "zmiana_szansy_od_odpowiedzi": 0.021635838978260224,
+  "pytan_zmierzonych": 4425
+ },
+ "bayes": {
+  "warstwy": {
+   "T0": {
+    "wygranych": 0.2,
+    "ruchow": 27.6,
+    "pytan": 19.733333333333334
+   },
+   "T1": {
+    "wygranych": 0.13333333333333333,
+    "ruchow": 27.6,
+    "pytan": 19.733333333333334
+   },
+   "T2": {
+    "wygranych": 0.2,
+    "ruchow": 26.466666666666665,
+    "pytan": 19.033333333333335
+   },
+   "T3a": {
+    "wygranych": 0.26666666666666666,
+    "ruchow": 24.133333333333333,
+    "pytan": 16.933333333333334
+   },
+   "T3b": {
+    "wygranych": 0.16666666666666666,
+    "ruchow": 27.666666666666668,
+    "pytan": 19.266666666666666
+   },
+   "T4": {
+    "wygranych": 0.03333333333333333,
+    "ruchow": 30.6,
+    "pytan": 22.433333333333334
+   },
+   "G+": {
+    "wygranych": 0.0,
+    "ruchow": 31.0,
+    "pytan": 22.933333333333334
+   }
+  },
+  "zmiana_wybranej_proby_od_odpowiedzi": 0.23036649214659685,
+  "zmiana_wybranej_proby_przed_po": 0.3971918134221799,
+  "zmiana_szansy_od_odpowiedzi": 0.025019335781134255,
+  "pytan_zmierzonych": 4202
+ },
+ "brak": {
+  "warstwy": {
+   "T0": {
+    "wygranych": 0.3,
+    "ruchow": 23.766666666666666,
+    "pytan": 0.0
+   },
+   "T1": {
+    "wygranych": 0.13333333333333333,
+    "ruchow": 27.566666666666666,
+    "pytan": 0.0
+   },
+   "T2": {
+    "wygranych": 0.2,
+    "ruchow": 26.2,
+    "pytan": 0.0
+   },
+   "T3a": {
+    "wygranych": 0.23333333333333334,
+    "ruchow": 24.633333333333333,
+    "pytan": 0.0
+   },
+   "T3b": {
+    "wygranych": 0.13333333333333333,
+    "ruchow": 28.233333333333334,
+    "pytan": 0.0
+   },
+   "T4": {
+    "wygranych": 0.03333333333333333,
+    "ruchow": 30.366666666666667,
+    "pytan": 0.0
+   },
+   "G+": {
+    "wygranych": 0.0,
+    "ruchow": 31.0,
+    "pytan": 0.0
+   }
+  },
+  "zmiana_wybranej_proby_od_odpowiedzi": null,
+  "zmiana_wybranej_proby_przed_po": null,
+  "zmiana_szansy_od_odpowiedzi": null,
+  "pytan_zmierzonych": 0
+ }
+}

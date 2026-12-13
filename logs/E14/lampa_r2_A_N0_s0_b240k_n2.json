@@ -1,0 +1,92 @@
+{
+ "prawdziwa": {
+  "T0": {
+   "wygranych": 0.26666666666666666,
+   "ruchow": 26.266666666666666
+  },
+  "T1": {
+   "wygranych": 0.03333333333333333,
+   "ruchow": 30.1
+  },
+  "T2": {
+   "wygranych": 0.16666666666666666,
+   "ruchow": 28.333333333333332
+  },
+  "T3a": {
+   "wygranych": 0.3,
+   "ruchow": 24.6
+  },
+  "T3b": {
+   "wygranych": 0.1,
+   "ruchow": 29.3
+  },
+  "T4": {
+   "wygranych": 0.0,
+   "ruchow": 31.0
+  },
+  "G+": {
+   "wygranych": 0.0,
+   "ruchow": 31.0
+  }
+ },
+ "przemieszana": {
+  "T0": {
+   "wygranych": 0.1,
+   "ruchow": 28.833333333333332
+  },
+  "T1": {
+   "wygranych": 0.03333333333333333,
+   "ruchow": 30.366666666666667
+  },
+  "T2": {
+   "wygranych": 0.06666666666666667,
+   "ruchow": 29.533333333333335
+  },
+  "T3a": {
+   "wygranych": 0.16666666666666666,
+   "ruchow": 28.8
+  },
+  "T3b": {
+   "wygranych": 0.03333333333333333,
+   "ruchow": 30.166666666666668
+  },
+  "T4": {
+   "wygranych": 0.0,
+   "ruchow": 31.0
+  },
+  "G+": {
+   "wygranych": 0.0,
+   "ruchow": 31.0
+  }
+ },
+ "ukryta": {
+  "T0": {
+   "wygranych": 0.13333333333333333,
+   "ruchow": 29.4
+  },
+  "T1": {
+   "wygranych": 0.03333333333333333,
+   "ruchow": 30.2
+  },
+  "T2": {
+   "wygranych": 0.03333333333333333,
+   "ruchow": 30.366666666666667
+  },
+  "T3a": {
+   "wygranych": 0.2,
+   "ruchow": 27.633333333333333
+  },
+  "T3b": {
+   "wygranych": 0.0,
+   "ruchow": 31.0
+  },
+  "T4": {
+   "wygranych": 0.0,
+   "ruchow": 31.0
+  },
+  "G+": {
+   "wygranych": 0.0,
+   "ruchow": 31.0
+  }
+ }
+}

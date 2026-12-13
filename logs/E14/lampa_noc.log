@@ -1,0 +1,24 @@
+r2_A_N0_s0_b240k_n2 prawdziwa {'T0': (0.27, 26.3), 'T1': (0.03, 30.1), 'T2': (0.17, 28.3), 'T3a': (0.3, 24.6), 'T3b': (0.1, 29.3), 'T4': (0.0, 31.0), 'G+': (0.0, 31.0)}
+r2_A_N0_s0_b240k_n2 przemieszana {'T0': (0.1, 28.8), 'T1': (0.03, 30.4), 'T2': (0.07, 29.5), 'T3a': (0.17, 28.8), 'T3b': (0.03, 30.2), 'T4': (0.0, 31.0), 'G+': (0.0, 31.0)}
+r2_A_N0_s0_b240k_n2 ukryta {'T0': (0.13, 29.4), 'T1': (0.03, 30.2), 'T2': (0.03, 30.4), 'T3a': (0.2, 27.6), 'T3b': (0.0, 31.0), 'T4': (0.0, 31.0), 'G+': (0.0, 31.0)}
+r2_A_N0_s0_b240k_n2_p1a prawdziwa {'T0': (0.3, 25.4), 'T1': (0.07, 29.5), 'T2': (0.2, 27.8), 'T3a': (0.4, 23.5), 'T3b': (0.17, 29.2), 'T4': (0.03, 30.5), 'G+': (0.0, 31.0)}
+r2_A_N0_s0_b240k_n2_p1a przemieszana {'T0': (0.27, 26.1), 'T1': (0.07, 29.5), 'T2': (0.2, 27.4), 'T3a': (0.3, 24.7), 'T3b': (0.13, 29.6), 'T4': (0.03, 30.4), 'G+': (0.0, 31.0)}
+r2_A_N0_s0_b240k_n2_p1a ukryta {'T0': (0.3, 24.4), 'T1': (0.03, 30.2), 'T2': (0.13, 28.9), 'T3a': (0.37, 23.5), 'T3b': (0.03, 30.3), 'T4': (0.03, 30.5), 'G+': (0.0, 31.0)}
+r2_A_N0_s0_b240k_n2_p1b prawdziwa {'T0': (0.37, 24.0), 'T1': (0.03, 30.8), 'T2': (0.1, 28.9), 'T3a': (0.43, 23.4), 'T3b': (0.1, 29.3), 'T4': (0.03, 30.9), 'G+': (0.0, 31.0)}
+r2_A_N0_s0_b240k_n2_p1b przemieszana {'T0': (0.33, 24.8), 'T1': (0.03, 30.2), 'T2': (0.13, 28.7), 'T3a': (0.37, 22.9), 'T3b': (0.17, 28.4), 'T4': (0.03, 30.2), 'G+': (0.0, 31.0)}
+Traceback (most recent call last):
+  File "/Users/admin/future_of_learning_ai/scripts/E14_lampa.py", line 84, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/scripts/E14_lampa.py", line 78, in main
+    out[tryb] = podsumuj(gra(rot, lista, G, tryb, np.random.default_rng(11)))
+                         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/scripts/E14_lampa.py", line 31, in gra
+    R = G.ruchy([hist[i] for i in akt])
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 177, in ruchy
+    zak = zadane_w_rundzie(cz[i]) if s.tryb == "p1b" else set()
+          ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/admin/future_of_learning_ai/scripts/E14.py", line 198, in zadane_w_rundzie
+    n = Z.ILE[h[i]]
+        ~~~~~^^^^^^
+KeyError: 9

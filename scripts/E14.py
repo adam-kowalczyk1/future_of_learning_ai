@@ -192,17 +192,14 @@ class Gracz(Z.Gracz):
 
 
 def zadane_w_rundzie(h):
-    """Trójki zapytane od ostatniego przykładu (ten sam przykład = ta sama plansza; nowy przykład albo nowe prawo zaczyna rundę od nowa)."""
-    out, i = set(), 1
-    while i < len(h):
-        n = Z.ILE[h[i]]
-        if h[i] == Z.PRZ:
+    """Trójki zapytane od ostatniego przykładu (ten sam przykład = ta sama plansza; nowy przykład albo nowe prawo zaczyna rundę od nowa).
+    Czyta same znaczniki, więc działa też na zapisie bez znaków lampy (test lampy „ukryta”)."""
+    out = set()
+    for i, t in enumerate(h):
+        if t == Z.PRZ:
             out = set()
-            i += 1 + n
-            continue
-        if h[i] == Z.PYT:
-            out.add(tuple(int(t) - Z.KL for t in h[i + 1:i + 1 + n]))
-        i += 2 + n
+        elif t == Z.PYT:
+            out.add(tuple(int(q) - Z.KL for q in h[i + 1:i + 4]))
     return out
 
 

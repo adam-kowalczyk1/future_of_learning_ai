@@ -71,8 +71,10 @@ def main(pliki, rot=2, n=30):
         h, _ = E14.pula_N(rot, N, 0)
         lista = E14.lista_testu(rot, h, n)
         out = {}
+        js = Path(f).with_suffix(".json")
+        tr = json.loads(js.read_text()).get("tryb", "stary") if js.exists() else "stary"  # ten sam sposób gry co w ocenie modelu
         for tryb in ("prawdziwa", "przemieszana", "ukryta"):
-            G = E14.Gracz(m, kawalek=32, seed=7)
+            G = E14.Gracz(m, kawalek=32, seed=7, tryb=tr)
             out[tryb] = podsumuj(gra(rot, lista, G, tryb, np.random.default_rng(11)))
             print(Path(f).stem, tryb, {k: (round(v["wygranych"], 2), round(v["ruchow"], 1)) for k, v in out[tryb].items()}, flush=True)
         (E14.OUT / f"lampa_{Path(f).stem}.json").write_text(json.dumps(out, indent=1))

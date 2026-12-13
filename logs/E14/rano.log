@@ -1,0 +1,78 @@
+start porannej części Sun Dec 13 04:49:47 CET 2026
+/private/tmp/claude-501/s/105023931708/scratchpad/job_rano.sh:9: no matches found: logs/E14/r2_*_N0_s0_b240k_p1*.pt
+najlepszy wariant A: logs/E14/r2_A_N0_s0_b240k_n2_p1a.json Sun Dec 13 04:49:47 CET 2026
+r2_B_N0_s1_b240k   krok 250: strata 1.331, lampa 0.552
+r2_B_N0_s1_b240k   krok 500: strata 0.917, lampa 0.153
+r2_B_N0_s1_b240k   krok 750: strata 0.906, lampa 0.152
+r2_B_N0_s1_b240k   krok 1000: strata 0.911, lampa 0.149
+r2_B_N0_s1_b240k   krok 1250: strata 0.904, lampa 0.147
+r2_B_N0_s1_b240k   krok 1500: strata 0.890, lampa 0.150
+r2_B_N0_s1_b240k   krok 1750: strata 0.894, lampa 0.147
+r2_B_N0_s1_b240k   krok 2000: strata 0.880, lampa 0.151
+r2_B_N0_s1_b240k   krok 2250: strata 0.884, lampa 0.148
+r2_B_N0_s1_b240k   krok 2500: strata 0.877, lampa 0.150
+r2_B_N0_s1_b240k   krok 2750: strata 0.873, lampa 0.149
+r2_B_N0_s1_b240k   krok 3000: strata 0.876, lampa 0.143
+r2_B_N0_s1_b240k   krok 3250: strata 0.873, lampa 0.145
+r2_B_N0_s1_b240k   krok 3500: strata 0.874, lampa 0.141
+r2_B_N0_s1_b240k   krok 3750: strata 0.864, lampa 0.143
+r2_B_N0_s1_b240k   krok 4000: strata 0.861, lampa 0.140
+r2_B_N0_s1_b240k   krok 4250: strata 0.849, lampa 0.141
+r2_B_N0_s1_b240k   krok 4500: strata 0.846, lampa 0.136
+r2_B_N0_s1_b240k   krok 4750: strata 0.851, lampa 0.133
+r2_B_N0_s1_b240k   krok 5000: strata 0.853, lampa 0.133
+r2_B_N0_s1_b240k   krok 5250: strata 0.838, lampa 0.134
+r2_B_N0_s1_b240k   krok 5500: strata 0.840, lampa 0.127
+r2_B_N0_s1_b240k   krok 5750: strata 0.844, lampa 0.124
+r2_B_N0_s1_b240k   krok 6000: strata 0.832, lampa 0.123
+r2_B_N0_s1_b240k   krok 6250: strata 0.838, lampa 0.119
+r2_B_N0_s1_b240k   krok 6500: strata 0.824, lampa 0.117
+r2_B_N0_s1_b240k   krok 6750: strata 0.823, lampa 0.117
+r2_B_N0_s1_b240k   krok 7000: strata 0.819, lampa 0.117
+r2_B_N0_s1_b240k   krok 7250: strata 0.821, lampa 0.116
+r2_B_N0_s1_b240k   krok 7500: strata 0.821, lampa 0.116
+r2_B_N0_s1_b240k   krok 7750: strata 0.824, lampa 0.114
+r2_B_N0_s1_b240k   krok 8000: strata 0.823, lampa 0.115
+r2_B_N0_s1_b240k {'T0': (0.05, 29.5, 19.2), 'T1': (0.0, 31.0, 21.9), 'T2': (0.0, 31.0, 22.4), 'T3a': (0.098, 28.1, 19.2), 'T3b': (0.028, 30.2, 20.3), 'T4': (0.0, 31.0, 22.1), 'G+': (0.0, 31.0, 21.3)} 24.4 min
+r2_A_N0_s1_b240k_n2_p1a   krok 250: strata 1.329, lampa 0.552
+r2_A_N0_s1_b240k_n2_p1a   krok 500: strata 0.907, lampa 0.151
+r2_A_N0_s1_b240k_n2_p1a   krok 750: strata 0.890, lampa 0.149
+r2_A_N0_s1_b240k_n2_p1a   krok 1000: strata 0.868, lampa 0.148
+r2_A_N0_s1_b240k_n2_p1a   krok 1250: strata 0.861, lampa 0.141
+r2_A_N0_s1_b240k_n2_p1a   krok 1500: strata 0.845, lampa 0.130
+r2_A_N0_s1_b240k_n2_p1a   krok 1600: strata 0.840, lampa 0.125
+r2_A_N0_s1_b240k_n2_p1a runda 1: pole we własnych grach 0.161
+r2_A_N0_s1_b240k_n2_p1a   krok 1750: strata 1.453, lampa 0.481
+r2_A_N0_s1_b240k_n2_p1a   krok 2000: strata 1.244, lampa 0.311
+r2_A_N0_s1_b240k_n2_p1a   krok 2250: strata 1.181, lampa 0.263
+r2_A_N0_s1_b240k_n2_p1a   krok 2500: strata 1.182, lampa 0.271
+r2_A_N0_s1_b240k_n2_p1a   krok 2750: strata 1.160, lampa 0.257
+r2_A_N0_s1_b240k_n2_p1a   krok 3000: strata 1.157, lampa 0.252
+r2_A_N0_s1_b240k_n2_p1a   krok 3200: strata 1.133, lampa 0.235
+r2_A_N0_s1_b240k_n2_p1a runda 2: pole we własnych grach 0.202
+r2_A_N0_s1_b240k_n2_p1a   krok 3250: strata 1.211, lampa 0.307
+r2_A_N0_s1_b240k_n2_p1a   krok 3500: strata 1.163, lampa 0.281
+r2_A_N0_s1_b240k_n2_p1a   krok 3750: strata 1.169, lampa 0.289
+r2_A_N0_s1_b240k_n2_p1a   krok 4000: strata 1.148, lampa 0.276
+r2_A_N0_s1_b240k_n2_p1a   krok 4250: strata 1.136, lampa 0.268
+r2_A_N0_s1_b240k_n2_p1a   krok 4500: strata 1.119, lampa 0.245
+r2_A_N0_s1_b240k_n2_p1a   krok 4750: strata 1.093, lampa 0.223
+r2_A_N0_s1_b240k_n2_p1a   krok 4800: strata 1.091, lampa 0.218
+r2_A_N0_s1_b240k_n2_p1a runda 3: pole we własnych grach 0.263
+r2_A_N0_s1_b240k_n2_p1a   krok 5000: strata 1.145, lampa 0.269
+r2_A_N0_s1_b240k_n2_p1a   krok 5250: strata 1.146, lampa 0.274
+r2_A_N0_s1_b240k_n2_p1a   krok 5500: strata 1.133, lampa 0.266
+r2_A_N0_s1_b240k_n2_p1a   krok 5750: strata 1.112, lampa 0.249
+r2_A_N0_s1_b240k_n2_p1a   krok 6000: strata 1.116, lampa 0.246
+r2_A_N0_s1_b240k_n2_p1a   krok 6250: strata 1.094, lampa 0.232
+r2_A_N0_s1_b240k_n2_p1a   krok 6400: strata 1.084, lampa 0.219
+r2_A_N0_s1_b240k_n2_p1a runda 4: pole we własnych grach 0.276
+r2_A_N0_s1_b240k_n2_p1a   krok 6500: strata 1.126, lampa 0.277
+r2_A_N0_s1_b240k_n2_p1a   krok 6750: strata 1.120, lampa 0.259
+r2_A_N0_s1_b240k_n2_p1a   krok 7000: strata 1.122, lampa 0.263
+r2_A_N0_s1_b240k_n2_p1a   krok 7250: strata 1.132, lampa 0.264
+r2_A_N0_s1_b240k_n2_p1a   krok 7500: strata 1.119, lampa 0.251
+r2_A_N0_s1_b240k_n2_p1a   krok 7750: strata 1.114, lampa 0.253
+r2_A_N0_s1_b240k_n2_p1a   krok 8000: strata 1.123, lampa 0.250
+r2_A_N0_s1_b240k_n2_p1a {'T0': (0.324, 21.3, 8.8), 'T1': (0.027, 30.2, 14.1), 'T2': (0.063, 29.1, 12.3), 'T3a': (0.357, 20.3, 8.5), 'T3b': (0.098, 28.1, 12.4), 'T4': (0.023, 30.3, 12.6), 'G+': (0.0, 31.0, 13.1)} 100.8 min
+koniec rana 0 Sun Dec 13 06:55:01 CET 2026

@@ -1,0 +1,17 @@
+  krok 250: strata 1.227, lampa 0.311
+  krok 500: strata 1.238, lampa 0.331
+  krok 750: strata 1.207, lampa 0.294
+  krok 1000: strata 1.181, lampa 0.264
+  krok 1250: strata 1.145, lampa 0.220
+  krok 1500: strata 1.116, lampa 0.189
+  krok 1750: strata 1.050, lampa 0.145
+  krok 2000: strata 1.033, lampa 0.122
+  krok 2250: strata 1.021, lampa 0.099
+  krok 2500: strata 0.992, lampa 0.075
+  krok 2750: strata 0.951, lampa 0.050
+  krok 3000: strata 0.941, lampa 0.042
+  krok 3250: strata 0.911, lampa 0.026
+  krok 3500: strata 0.905, lampa 0.022
+  krok 3750: strata 0.883, lampa 0.018
+  krok 4000: strata 0.894, lampa 0.017
+{'T0': (0.514, 15.6, 0.1), 'T1': (0.219, 24.4, 0.4), 'T2': (0.16, 26.2, 1.4), 'T3a': (0.42, 18.4, 0.6), 'T3b': (0.059, 29.2, 0.5), 'T4': (0.022, 30.3, 2.2), 'G+': (0.0, 31.0, 2.7)} 9.4 min
