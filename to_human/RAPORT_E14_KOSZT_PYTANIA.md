@@ -7,20 +7,20 @@ Ten sam uczeń P1a (sam decyduje, czy pytać), ten sam budżet: 240 tys. interak
 | uczony przy koszcie | gra przy koszcie | pytań na grę | pytania informacyjne* | wygrane T0 | **wygrane na nowych prawach** |
 |---|---|---|---|---|---|
 | 1 | 1 | 12,4 | 35% | 0,30 | **0,17** |
-| 1 | 0 | 20,8 | 27% | 0,40 | 0,16 |
+| 1 | 0 | 20,8 | 27% | 0,40* | 0,16* |
 | 0,5 | 1 | 13,1 | 34% | 0,40 | 0,13 |
-| 0,5 | 0,5 | 16,9 | 30% | 0,43 | 0,14 |
+| 0,5 | 0,5 | 16,9 | 30% | 0,43* | 0,14* |
 | 0 | 1 | 12,5 | 34% | 0,37 | 0,16 |
-| 0 | 0 | 21,4 | 25% | 0,40 | 0,18 |
+| 0 | 0 | 21,4 | 25% | 0,40* | 0,18* |
 
-\* odsetek pytań, których wynik był niepewny dla ucznia bayesowskiego znającego całą gramatykę.
+\* przy kolumnie „pytania informacyjne”: odsetek pytań, których wynik był niepewny dla ucznia bayesowskiego znającego całą gramatykę. Przy wygranych: ocena przy koszcie < 1 daje sieci więcej prób (patrz poprawka niżej), więc tych liczb nie należy porównywać z wierszami przy koszcie 1.
 
 **Wykorzystanie odpowiedzi** (testy kontrfaktyczne, Δ na nowych prawach): koszt 1: 0,00; koszt 0,5: −0,01; koszt 0: 0,00. Wszystkie przedziały obejmują zero, także dla wyników prób.
 
 ## Co z tego wynika
 - **Mniejszy koszt to więcej pytań:** 12 przy koszcie 1, ok. 21 przy koszcie 0. Każde kolejne pytanie jest jednak średnio mniej informacyjne (35% → 25%), a odpowiedzi nadal nie zmieniają prób. Zgodnie z Twoim zastrzeżeniem samo zwiększenie liczby pytań nie jest sukcesem.
 - **Na nowych prawach** żaden model uczony przy tańszym pytaniu nie jest lepszy od uczonego przy koszcie 1 (0,13–0,16 wobec 0,17 przy koszcie 1).
-- **Czego nie umiem wyjaśnić:** na znanych prawach wszystkie modele wygrywają więcej, gdy w ocenie pytania są darmowe (0,30 → 0,40 u tego samego modelu). Prób jest tyle samo, odpowiedzi nie są wykorzystywane, więc to nie wiedza z pytań. Możliwe, że dłuższa historia zmienia zachowanie sieci w inny sposób. [NIE SPRAWDZONE]
+- **Poprawka (2026-12-13, po sprawdzeniu przez drugiego agenta; potwierdzam na surowych zapisach):** wcześniej napisałem, że przy darmowych pytaniach „prób jest tyle samo”. To był błąd. Przy koszcie 0 pytania nie zużywają budżetu 30 ruchów, więc **sieci zostaje więcej prób**. P1a uczona przy koszcie 1, na znanych prawach (T0, 30 gier): przy koszcie 1 średnio 14,3 próby i 9 wygranych, przy koszcie 0 średnio 22,6 próby i 12 wygranych. **3 dodatkowe zwycięstwa przyszły dopiero po przekroczeniu 30 interakcji.** Wzrost wygranych na T0 przy darmowych pytaniach wynika więc z większej liczby prób, a nie z wiedzy z pytań. Tak samo u pozostałych modeli: liczba prób rośnie z ok. 12–14 do 20–22, a 1–3 wygrane na T0 przychodzą po 30 interakcjach. Dlatego porównania między ramionami w raporcie opieram na ocenie przy wspólnym koszcie 1, gdzie liczba prób jest porównywalna. Ocena przy własnym koszcie zawiera dodatkowe próby.
 - **Uczenie z własnych gier działa przy każdym koszcie:** pole rośnie z rundą, przy koszcie 0 z 0,20 do 0,35.
 
 ## Przewidywania (z góry → wynik)
