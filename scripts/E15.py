@@ -62,6 +62,18 @@ def cele15(body, seed, n=50):
 _SW = {}
 
 
+def cele_obrot(body, seed, n=50):
+    """Cele „obrót w miejscu”: to samo położenie co start, kąt inny o 60–150° (znak losowy). Niezależne od ziaren E9 i R4."""
+    rng = np.random.default_rng(62_000 + seed)
+    out = []
+    for _ in range(n):
+        st = np.array([rng.uniform(STOL[0] + 0.03, STOL[1] - 0.03), rng.uniform(STOL[2] + 0.03, STOL[3] - 0.03), rng.uniform(-np.pi, np.pi)])
+        cel = st.copy()
+        cel[2] += rng.choice([-1, 1]) * np.radians(rng.uniform(60, 150))
+        out.append((st, cel))
+    return out
+
+
 def ocena(M, body, seed, zmiana, t):
     """Sukces na 50 stałych celach (5 mm, 5°). Świat testowy i jego szum startują identycznie dla każdego ramienia (zależą tylko od ziarna, zmiany i t)."""
     if (body, seed, zmiana) not in _SW:
@@ -276,9 +288,9 @@ class Jednostka:
         """Model po fazie 1 (z pliku, z E9 albo liczony)."""
         f = s.dir / f"f1_{arm}_{s.body}_s{s.seed}.pt"
         if not f.exists():
-            e9 = arm in ("K1", "POM") and s.seed < 12
+            e9 = (arm in ("K1", "POM") and s.seed < 12) or arm in ("D0", "D")
             if e9:
-                M = wczytaj_E9("L" if arm == "K1" else "POMIESZANE", s.body, s.seed)
+                M = wczytaj_E9(dict(K1="L", POM="POMIESZANE", D0="D0", D="D")[arm], s.body, s.seed)
                 zapisz_model(M, [[] for _ in range(E9.K_REG)], f)
             else:
                 M, hist, czas = faza1("K1" if arm == "K1" else arm, s.body, s.seed)
@@ -305,7 +317,7 @@ class Jednostka:
                     M, hist = nowy_model(s.seed + 777), [[] for _ in range(E9.K_REG)]
             elif lancuch and j > 0:
                 M, hist = wczytaj_model(s.dir / f"m_{pre.replace('|', '_')}_{s.body}_s{s.seed}.pt", s.seed)
-            elif arm in ("K0", "K1", "K3", "POM"):
+            elif arm in ("K0", "K1", "K3", "POM", "D0", "D"):
                 M, hist = s.model(arm)
             elif arm in ("T0", "T1", "T2"):  # świeża sieć; T2 z statystykami rejonów z dzieciństwa K3
                 M, hist = nowy_model(s.seed + 777), (s.model("K3")[1] if arm == "T2" else [[] for _ in range(E9.K_REG)])
@@ -318,6 +330,29 @@ class Jednostka:
             return r
         return s.zrob(nazwa, licz)
 
+    def aba(s, arm):
+        """E15-E: świat A → B → A. Model po zadaniach 0 i 1 łańcucha wraca do świata zadania 0; porównanie z pierwszym uczeniem tego świata (N0)."""
+        zm = harmonogram(s.seed, zmiany_rdzenia())[0]
+        f = s.dir / f"m_{arm}_cel_L1_{s.body}_s{s.seed}.pt"
+
+        def licz():
+            M, hist = wczytaj_model(f, s.seed)
+            r, M, hist = faza2(M, hist, s.body, s.seed, zm, "cel", 20)
+            r["zmiana"] = zm
+            return r
+        return s.zrob(f"{arm}|cel|ABA", licz)
+
+    def obrot(s, arm):
+        """E15-F: transfer do celu jakościowo innego niż przesuwanie — obrót w miejscu (cel ma to samo położenie, kąt inny o 60–150°); model po fazie 1 (Z0: nietrenowany)."""
+        def licz():
+            M = nowy_model(s.seed + 777) if arm == "Z0" else s.model(arm)[0]
+            we, k = swiat(s.body, s.seed, None, 8500 + s.seed)
+            we.rng = np.random.default_rng([s.seed, 95])
+            przew = lambda st, phi, sg, d: M(E9.cechy(st, phi, sg, d, k.sym))[0]
+            o = E9.ocen(przew, we, cele_obrot(s.body, s.seed), np.random.default_rng([s.seed, 96]), k.sym, KRYT)
+            return dict(sukces=o["sukces"], pchniec_na_cel=o["pchniec_na_cel"], blad_mm=o["blad_mm"], blad_deg=o["blad_deg"])
+        return s.zrob(f"obrot|{arm}", licz)
+
     def zplus(s, j):
         zm = harmonogram(s.seed, zmiany_rdzenia())[j]
 
@@ -328,7 +363,7 @@ class Jednostka:
         return s.zrob(f"Zplus|cel|N{j}", licz)
 
 
-def uruchom(body, seed, tag, rdzen=True, plus=True, przeszczep=True):
+def uruchom(body, seed, tag, rdzen=True, plus=True, przeszczep=True, eksploracyjne=True):
     J = Jednostka(body, seed, tag)
     for arm in ("K0", "K1", "K3", "POM"):
         J.zrob(f"start|{arm}", lambda arm=arm: J.wiedza_start(arm))
@@ -337,6 +372,15 @@ def uruchom(body, seed, tag, rdzen=True, plus=True, przeszczep=True):
             J.zad(arm, j)
         for j in (1, 2):
             J.zad(arm, j, lancuch=True)
+    for arm in ("K0", "K1", "K3", "POM", "Z0"):
+        J.aba(arm)
+    if eksploracyjne:
+        for arm in ("K0", "K1", "K3", "POM", "Z0"):
+            J.obrot(arm)
+        if seed < 12:  # E15-D: ciekawość — D0 (niepewność) i D (niepewność z zabezpieczeniami) z zapisanych wag E9
+            for arm in ("D0", "D"):
+                for j in range(3):
+                    J.zad(arm, j)
     if przeszczep:
         for arm, reg in (("T0", "los"), ("T1", "lp"), ("T2", "lp"), ("T3", "lp"), ("T4", "lp")):
             for j in range(3):

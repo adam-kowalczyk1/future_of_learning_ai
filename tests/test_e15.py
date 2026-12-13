@@ -66,3 +66,22 @@ def test_lancuch_zadanie1_startuje_od_N0(tmp_path, monkeypatch):
     J.zad("K1", 0)
     J.zad("K1", 1, lancuch=True)
     assert "K1|cel|L1" in J.w["skladowe"]
+
+
+def test_cele_obrot_ten_sam_xy_inny_kat():
+    c = E15.cele_obrot("KW", 100)
+    assert all(np.allclose(s[:2], g[:2]) for s, g in c)
+    d = [abs((g[2] - s[2] + np.pi) % (2 * np.pi) - np.pi) for s, g in c]
+    assert min(d) >= np.radians(59.9) and max(d) <= np.radians(150.1)
+
+
+def test_aba_i_obrot(tmp_path, monkeypatch):
+    monkeypatch.setattr(E15, "OUT", tmp_path)
+    monkeypatch.setattr(E15, "N2", 5)
+    J = E15.Jednostka("KW", 100, "t")
+    M, hist, _ = E15.faza1("K1", "KW", 100, n_push=30)
+    E15.zapisz_model(M, hist, J.dir / "f1_K1_KW_s100.pt")
+    E15.zapisz_model(M, hist, J.dir / "m_K1_cel_L1_KW_s100.pt")
+    monkeypatch.setattr(E15, "faza2", lambda M, h, b, s, zm, reg, idx, **k: (dict(krzywa={"0": {"sukces": 0.0}}, stary={}, kroki_uczenia=0, pchniecia=0, czas_s=0, idx=idx), M, h))
+    r = J.aba("K1")
+    assert r["idx"] == 20 and r["zmiana"] == E15.harmonogram(100, E15.zmiany_rdzenia())[0]
