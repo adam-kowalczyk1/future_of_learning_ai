@@ -294,7 +294,7 @@ class Jednostka:
         """Zadanie j (0–2) z harmonogramu. Niezależnie (od modelu po fazie 1) albo w łańcuchu (od modelu po zadaniu j−1 w łańcuchu)."""
         zm = harmonogram(s.seed, zmiany_rdzenia())[j]
         nazwa = f"{arm}|{regula}|{'L' if lancuch else 'N'}{j}"
-        pre = f"{arm}|{regula}|{'L' if lancuch else 'N'}{j - 1}"
+        pre = f"{arm}|{regula}|{'N' if (lancuch and j == 1) else ('L' if lancuch else 'N')}{j - 1}"  # łańcuch: zadanie 1 startuje od modelu po zadaniu 0 (to samo co niezależne N0)
         f = s.dir / f"m_{nazwa.replace('|', '_')}_{s.body}_s{s.seed}.pt"
 
         def licz():

@@ -52,3 +52,17 @@ def test_regula_los_nie_uzywa_modelu_do_wyboru():
     c = E15.Cwicz(M, k, w, np.random.default_rng(0), "los")
     wyn = [c.krok() for _ in range(5)]
     assert c.n == 5 and all(x is None or x[0].shape == (8,) for x in wyn) and not any(len(h) for h in c.hist)
+
+
+def test_lancuch_zadanie1_startuje_od_N0(tmp_path, monkeypatch):
+    """Łańcuch: zadanie 1 czyta wagi zadania 0 (to samo co niezależne N0), nie nieistniejące L0."""
+    monkeypatch.setattr(E15, "OUT", tmp_path)
+    monkeypatch.setattr(E15, "N2", 5)
+    monkeypatch.setattr(E15, "OCENY2", (0, 5))
+    J = E15.Jednostka("KW", 100, "t")
+    M, hist, _ = E15.faza1("K1", "KW", 100, n_push=30)
+    E15.zapisz_model(M, hist, J.dir / "f1_K1_KW_s100.pt")
+    monkeypatch.setattr(E15, "faza2", lambda M, h, *a, **k: (dict(krzywa={"0": {"sukces": 0.0}}, stary={}, kroki_uczenia=0, pchniecia=0, czas_s=0), M, h))
+    J.zad("K1", 0)
+    J.zad("K1", 1, lancuch=True)
+    assert "K1|cel|L1" in J.w["skladowe"]
