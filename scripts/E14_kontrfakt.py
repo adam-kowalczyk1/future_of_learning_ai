@@ -45,6 +45,68 @@ def pary(rot=2, n=30, na_prawo=2, seed=5):
     return out
 
 
+def pary_proby(rot=2, n=30, na_prawo=2, seed=6):
+    """Kierunek 1: [(warstwa, X, Y, e1, próba t, lampa_X(t), e2)] — próba t daje TAK według X i NIE według Y (przy przykładzie e1);
+    e2 = następny przykład zgodny z oboma prawami. Sieć widzi [e1, t, wynik, e2] z wynikiem prawdziwym dla X albo dla Y."""
+    P, rng = M.przestrzen(), np.random.default_rng(seed)
+    h, _ = E14.pula_N(rot, 0, 0)
+    lista = [x for x in E14.lista_testu(rot, h, n) if x[0] in WARSTWY]
+    wszystkie = np.arange(len(P.z))
+    out = []
+    for k, X, nr in lista:
+        for j in range(na_prawo):
+            e1 = M.E.przyklad(P.prawo(X), rot * 1000 + nr, 0, j)
+            t = E3.B.wypelnienie(P.tab(X), int(P.z[X]), e1, rng)
+            if t is None:
+                continue
+            zg = wszystkie[(P.z == 1) | P.linie(wszystkie, [ind(*e1)])[:, 0]]
+            zg = zg[~P.lampa(zg, np.vstack([e1, t]))]  # Y: zgodne z przykładem, ale próba t wg nich = NIE
+            for _ in range(30):
+                if not len(zg):
+                    break
+                Y = int(rng.choice(zg))
+                for a in range(20):
+                    e2 = M.E.przyklad(P.prawo(X), rot * 1000 + nr, 1, 10 * j + a)
+                    if P.z[Y] == 1 or P.linie(np.array([Y]), [ind(*e2)])[0, 0]:
+                        out.append((k, int(X), Y, e1, t, e2))
+                        break
+                else:
+                    continue
+                break
+    return out
+
+
+def main_proby(pliki, rot=2):
+    """Δ dla wyniku próby: o ile częściej następna próba pasuje do prawa zgodnego z pokazanym wynikiem (TAK = świat X, NIE = świat Y)."""
+    dev = E14.urzadzenie()
+    if dev == "mps":
+        torch.mps.set_per_process_memory_fraction(0.4)
+    P = M.przestrzen()
+    pr = pary_proby(rot)
+    print("par (wynik próby):", {k: sum(p[0] == k for p in pr) for k in WARSTWY}, flush=True)
+    ok = lambda h, e, t: bool(P.prawo(h).plansze(np.vstack([e, t])[None])[0])
+    wyn = {}
+    for f in pliki:
+        z = torch.load(f, weights_only=False)
+        u = z["ust"]
+        m = Z.Mozg(d=u["d"], warstw=u["warstw"], glow=u["glow"])
+        m.load_state_dict(z["stan"])
+        m = m.to(dev).eval()
+        js = Path(f).with_suffix(".json")
+        G = E14.Gracz(m, kawalek=32, seed=7, tryb=json.loads(js.read_text()).get("tryb", "stary") if js.exists() else "stary")
+        hist = lambda wynik: [[Z.START] + Z.znaki("przyklad", e1) + Z.znaki("gotowe", t, wynik) + Z.znaki("przyklad", e2) for _, _, _, e1, t, e2 in pr]
+        wx, wy = wybory(G, hist(True)), wybory(G, hist(False))
+        d = [(k, 0.5 * ((ok(X, e2, a) - ok(X, e2, b)) + (ok(Y, e2, b) - ok(Y, e2, a)))) for (k, X, Y, _, _, e2), a, b in zip(pr, wx, wy)]
+        r, rng = {}, np.random.default_rng(0)
+        for k in WARSTWY + ("nowe",):
+            v = np.array([x for kk, x in d if kk == k or (k == "nowe" and kk != "T0")])
+            bs = [v[rng.integers(len(v), size=len(v))].mean() for _ in range(4000)]
+            r[k] = dict(delta=float(v.mean()), przedzial95=[float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))], par=len(v))
+        wyn[Path(f).stem] = r
+        print(Path(f).stem, {k: (round(v["delta"], 3), [round(x, 3) for x in v["przedzial95"]]) for k, v in r.items()}, flush=True)
+        (E14.OUT / "kontrfakt_proby.json").write_text(json.dumps(wyn, indent=1))
+
+
 def wybory(G, hist):
     """Próba, którą sieć wybrałaby po tej historii (najwyższa własna szansa na TAK spośród kandydatek)."""
     G.ruchy(hist)
@@ -90,4 +152,4 @@ def main(pliki, rot=2):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    (main_proby if sys.argv[1] == "--proby" else main)([a for a in sys.argv[1:] if a != "--proby"])
