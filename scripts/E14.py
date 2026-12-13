@@ -244,32 +244,55 @@ def nagroda(x, pole):
     return 0.3 * float(np.mean(x[i + 7] == Z.TAK)) if len(i) else 0.0
 
 
-def gra_puli(G, h, e_bank, rng, budzet=30):
-    """Jak PRAC_E3.gra, ale przykłady z banku praw treningowych (losowanie przykładu planszy na świeżo trwa do 0,15 s, a słaba sieć zużywa ich setki)."""
-    P = M.przestrzen()
-    pr = [P.prawo(int(q)) for q in h]
-    e = [E3.daj_przyklad(p, b, rng) for p, b in zip(pr, e_bank)]
+def graj(G, pr, nowy_przyklad, budzet=30, koszt=1.0, limit=None):
+    """Wspólna pętla gry. Próba kosztuje 1 ruch budżetu, pytanie `koszt` (kierunek 3: 1, 0,5 albo 0); niezależnie od kosztu najwyżej `limit`
+    interakcji ze światem (domyślnie 2 × budżet). Kryterium = budżet zużyty do 3. trafienia z rzędu; pole = (budżet − zużyty + 1) / budżet.
+    Przy koszcie 1 identyczne z dotychczasową grą."""
+    limit = limit or 2 * budzet
+    e = [nowy_przyklad(i, 0) for i in range(len(pr))]
     hist = [[Z.START] + Z.znaki("przyklad", x) for x in e]
-    seria, kryt, akt = [0] * len(pr), [None] * len(pr), list(range(len(pr)))
-    for ruch in range(1, budzet + 1):
+    seria, proby, kryt, pyt, zuz, inter = ([0] * len(pr) for _ in range(6))
+    kryt = [None] * len(pr)
+    akt = list(range(len(pr)))
+    while akt:
         for i, (rodzaj, co) in zip(akt, G.ruchy([hist[i] for i in akt])):
             co = np.asarray(co)
             lampa = bool(pr[i].rzedy(co[None], e[i])[0]) if rodzaj == "pytanie" else bool(pr[i].plansze(np.vstack([e[i], co])[None])[0])
             hist[i] += Z.znaki(rodzaj, co, lampa)
-            if rodzaj == "gotowe":
-                seria[i] = seria[i] + 1 if lampa else 0
-                if seria[i] == 3:
-                    kryt[i] = ruch
-                else:
-                    e[i] = E3.daj_przyklad(pr[i], e_bank[i], rng)
-                    hist[i] += Z.znaki("przyklad", e[i])
-        akt = [i for i in akt if kryt[i] is None]
-        if not akt:
-            break
-    return [(x, 0.0 if c is None else (budzet - c + 1) / budzet) for x, c in zip(hist, kryt)]
+            inter[i] += 1
+            if rodzaj == "pytanie":
+                pyt[i] += 1; zuz[i] += koszt
+                continue
+            zuz[i] += 1
+            seria[i], proby[i] = (seria[i] + 1 if lampa else 0), proby[i] + 1
+            if seria[i] == 3:
+                kryt[i] = zuz[i]
+            else:
+                e[i] = nowy_przyklad(i, proby[i])
+                hist[i] += Z.znaki("przyklad", e[i])
+        akt = [i for i in akt if kryt[i] is None and zuz[i] + 1e-9 < budzet and inter[i] < limit]
+    return [dict(historia=x, kryterium=c, pole=0.0 if c is None else (budzet - c + 1) / budzet, pytan=q, interakcji=n) for x, c, q, n in zip(hist, kryt, pyt, inter)]
 
 
-def gra_wlasna(m, rot, N, budzet, seed, runda, dev, pomieszane=False, stan=None, zapisz=None, nagr="1", tryb="stary"):
+def gra_puli(G, h, e_bank, rng, budzet=30, koszt=1.0):
+    """Gra na prawach z puli; przykłady z banku praw treningowych (losowanie przykładu planszy na świeżo trwa do 0,15 s, a słaba sieć zużywa ich setki)."""
+    P = M.przestrzen()
+    pr = [P.prawo(int(q)) for q in h]
+    w = graj(G, pr, lambda i, n: E3.daj_przyklad(pr[i], e_bank[i], rng), budzet, koszt)
+    return [(g["historia"], g["pole"]) for g in w]
+
+
+def gra_test(rot, lista, G, koszt, budzet=30):
+    """Ocena z kosztem pytania: te same prawa i przykłady co PRAC_E3.gra (numer gry → przykłady)."""
+    P = M.przestrzen()
+    pr = [E3.B.G_PLUS_B[h] if k == "G+" else P.prawo(h) for k, h, _ in lista]
+    w = graj(G, pr, lambda i, n: M.E.przyklad(pr[i], rot * 1000 + lista[i][2], 0, n), budzet, koszt)
+    for g, (k, h, _) in zip(w, lista):
+        g.update(warstwa=k, h=h)
+    return w
+
+
+def gra_wlasna(m, rot, N, budzet, seed, runda, dev, pomieszane=False, stan=None, zapisz=None, nagr="1", tryb="stary", koszt=1.0):
     """Sieć gra sama na prawach z puli; zwraca zapisy z wagami ruchów = wynik całego epizodu (ważenie AWR) i średnie pole.
     pomieszane (kontrola D): lampy w zapisach mieszane PRZED policzeniem nagrody i wag — wynik prawdziwej gry nie przecieka do treningu.
     stan / zapisz: wznawianie — (zapisy, stan losowania, licznik ruchów) i funkcja wołana co ok. 15 min."""
@@ -281,7 +304,7 @@ def gra_wlasna(m, rot, N, budzet, seed, runda, dev, pomieszane=False, stan=None,
     t = time.time()
     while n < budzet:
         j = rng.integers(len(h), size=256)
-        for x, pole in gra_puli(G, h[j], eb[j], rng):
+        for x, pole in gra_puli(G, h[j], eb[j], rng, koszt=koszt):
             out.append((np.array(x[:DL], np.int8), pole))
             n += ruchow(x[:DL])
             if n >= budzet:
@@ -359,9 +382,10 @@ def lista_testu(rot, h, n):
     return [("T0", int(h[i % len(h)]), 5000 + i) for i in range(n)] + t
 
 
-def ocena(m, rot, h, n, dev, tryb="stary"):
+def ocena(m, rot, h, n, dev, tryb="stary", koszt=None):
+    """koszt None: dotychczasowa gra (PRAC_E3.gra); liczba: gra z kosztem pytania (kierunek 3)."""
     G = Gracz(m, kawalek=32, seed=7, tryb=tryb)
-    w = E3.gra(rot, lista_testu(rot, h, n), lambda akt, hist, e: G.ruchy(hist))
+    w = E3.gra(rot, lista_testu(rot, h, n), lambda akt, hist, e: G.ruchy(hist)) if koszt is None else gra_test(rot, lista_testu(rot, h, n), G, koszt)
     t = E3.podsumuj(w)
     for k, v in t.items():
         x = [g for g in w if g["warstwa"] == k]
@@ -369,7 +393,7 @@ def ocena(m, rot, h, n, dev, tryb="stary"):
     return t, w
 
 
-def bieg(ramie, N, seed, rot=2, male=False, dev=None, nagr="1", tryb="stary", start=None, **zmiany):
+def bieg(ramie, N, seed, rot=2, male=False, dev=None, nagr="1", tryb="stary", start=None, koszt=None, **zmiany):
     """Jedna komórka (ramię × pula × ziarno × rotacja). Stan zapisywany co ok. 15 min do .ckpt; ponowne uruchomienie wznawia."""
     u = dict(MALE if male else USTAW, **{k: v for k, v in zmiany.items() if v is not None})
     dev = dev or urzadzenie()
@@ -377,7 +401,7 @@ def bieg(ramie, N, seed, rot=2, male=False, dev=None, nagr="1", tryb="stary", st
         torch.mps.set_per_process_memory_fraction(0.5)
     OUT.mkdir(parents=True, exist_ok=True)
     nazwa = f"r{rot}_{ramie}_N{N}_s{seed}" + ("_male" if male else "") + ("" if u["ruchow"] == USTAW["ruchow"] or male else f"_b{u['ruchow'] // 1000}k") \
-        + ("_n2" if nagr == "2" else "") + ("" if tryb == "stary" else f"_{tryb}") + (f"_z{Path(start).stem.split('_')[1]}" if start else "")
+        + ("_n2" if nagr == "2" else "") + ("" if tryb == "stary" else f"_{tryb}") + (f"_z{Path(start).stem.split('_')[1]}" if start else "") + ("" if koszt is None else f"_k{str(koszt).replace('.', '')}")
     if (OUT / f"{nazwa}.json").exists():
         print(nazwa, "już policzone", flush=True)
         return json.loads((OUT / f"{nazwa}.json").read_text())
@@ -405,12 +429,12 @@ def bieg(ramie, N, seed, rot=2, male=False, dev=None, nagr="1", tryb="stary", st
         zap, D, postep = S["zap"], S["D"], S["postep"]
         log(f"wznowienie: {postep['r']=} {postep['krok']=} gra w toku: {postep['gra'] is not None}")
     else:
-        zap = dict(ramie=ramie, N=N, praw_w_puli=len(h), seed=seed, rot=rot, ustawienia=u, urzadzenie=dev, nagroda=nagr, tryb=tryb, start=start, rundy=[])
+        zap = dict(ramie=ramie, N=N, praw_w_puli=len(h), seed=seed, rot=rot, ustawienia=u, urzadzenie=dev, nagroda=nagr, tryb=tryb, start=start, koszt_pytania=koszt, rundy=[])
         postep = dict(r=0, krok=0, gra=None)
         if ramie in ("B", "C"):
             D = dane_cudze(rot, N, seed, ramie, u["ruchow"])
         elif start:  # C→A: od pierwszej rundy własne gry modelu startowego
-            D = gra_wlasna(m, rot, N, u["ruchow"] // u["rund"], seed, 0, dev, nagr=nagr, tryb=tryb)[0]
+            D = gra_wlasna(m, rot, N, u["ruchow"] // u["rund"], seed, 0, dev, nagr=nagr, tryb=tryb, koszt=1.0 if koszt is None else koszt)[0]
         else:  # runda 0: losowe eksperymenty (CA: eksperymenty gracza bayesowskiego, czyli start z C)
             D = dane_cudze(rot, N, seed, "C" if ramie == "CA" else "B", u["ruchow"] // u["rund"])
             D = pomieszaj(D, rng) if ramie == "D" else D
@@ -431,7 +455,7 @@ def bieg(ramie, N, seed, rot=2, male=False, dev=None, nagr="1", tryb="stary", st
                 zapisz(krok=(r + 1) * kr)
             if r + 1 < u["rund"]:
                 t1 = time.time()
-                nowe, pole = gra_wlasna(m, rot, N, na_runde, seed, r + 1, dev, pomieszane=ramie == "D", stan=postep["gra"], zapisz=lambda st: zapisz(gra=st), nagr=nagr, tryb=tryb)
+                nowe, pole = gra_wlasna(m, rot, N, na_runde, seed, r + 1, dev, pomieszane=ramie == "D", stan=postep["gra"], zapisz=lambda st: zapisz(gra=st), nagr=nagr, tryb=tryb, koszt=1.0 if koszt is None else koszt)
                 D += nowe
                 zap["rundy"].append(dict(runda=r + 1, ruchow=sum(ruchow(x) for x, _ in nowe), pole_wlasne=pole, s_gry=time.time() - t1))
                 log(f"runda {r + 1}: pole we własnych grach {pole:.3f}" + (" (z lamp po przemieszaniu)" if ramie == "D" else ""))
@@ -440,7 +464,7 @@ def bieg(ramie, N, seed, rot=2, male=False, dev=None, nagr="1", tryb="stary", st
     zap["kroki"] = u["kroki"]
     torch.save(dict(stan={k: v.cpu() for k, v in m.state_dict().items()}, ust=u), OUT / f"{nazwa}.pt")
     t1 = time.time()
-    zap["warstwy"], zap["gry"] = ocena(m, rot, h, u["n_test"], dev, tryb)
+    zap["warstwy"], zap["gry"] = ocena(m, rot, h, u["n_test"], dev, tryb, koszt)
     zap["s_oceny"], zap["s_razem"] = time.time() - t1, time.time() - t0
     (OUT / f"{nazwa}.json").write_text(json.dumps(zap, default=lambda v: v.item() if hasattr(v, "item") else str(v)))
     ck.unlink(missing_ok=True)
@@ -558,10 +582,11 @@ if __name__ == "__main__":
     ap.add_argument("--kroki", type=int)
     ap.add_argument("--nagroda", default="1", choices=["1", "2"])
     ap.add_argument("--tryb", default="stary", choices=["stary", "p1a", "p1b"])
+    ap.add_argument("--koszt", type=float, help="koszt pytania w ruchach budżetu (kierunek 3): 1, 0.5, 0; brak = dotychczasowa gra")
     ap.add_argument("--start", help="wagi startowe (.pt), np. modelu C — kontrola C→C / C→A")
     a = ap.parse_args()
     if a.etap == "bieg":
-        bieg(a.ramie, a.N, a.seed, a.rot, a.male, a.dev, a.nagroda, a.tryb, a.start, ruchow=a.ruchow, kroki=a.kroki)
+        bieg(a.ramie, a.N, a.seed, a.rot, a.male, a.dev, a.nagroda, a.tryb, a.start, a.koszt, ruchow=a.ruchow, kroki=a.kroki)
     elif a.etap == "odn":
         odniesienia(a.rot, a.N, a.seed)
     else:

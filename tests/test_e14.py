@@ -102,3 +102,17 @@ def test_zakaz_powtorzen_w_rundzie():
     assert E14.zadane_w_rundzie(x) == {(3, 4, 5)}
     x += Z.znaki("gotowe", [[0, 1, 2], [3, 4, 5]], False) + Z.znaki("przyklad", [6, 7, 8])
     assert E14.zadane_w_rundzie(x) == set()  # nowa plansza: zakaz od nowa
+
+
+def test_koszt_pytania():
+    """Kierunek 3: przy koszcie 0 pytania nie zużywają budżetu, ale liczą się do limitu interakcji; przy koszcie 1 gra jak dotąd."""
+    class Pyta:
+        def ruchy(s, hist):
+            return [("pytanie", np.array([0, 1, 2])) for _ in hist]
+    P = E14.M.przestrzen()
+    h, e = E14.pula_N(2, 3, 0)
+    pr = [P.prawo(int(q)) for q in h]
+    rng = np.random.default_rng(0)
+    for koszt, inter in ((1.0, 30), (0.5, 60), (0.0, 60)):
+        w = E14.graj(Pyta(), pr, lambda i, n: E14.E3.daj_przyklad(pr[i], e[i], rng), koszt=koszt)
+        assert all(g["interakcji"] == inter and g["kryterium"] is None for g in w)
