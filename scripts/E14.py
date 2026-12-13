@@ -145,8 +145,9 @@ class Gracz(Z.Gracz):
         for i, q in enumerate(seq):
             x[i, T - len(q):] = torch.tensor(q)
         p = []
-        for a in range(0, len(x), 64):  # po 64 ciągi: cała paczka naraz nie mieści się w pamięci karty
-            xa = x[a:a + 64].to(s.dev)
+        c = 64 if T <= 320 else 16  # po 64 (przy długich historiach po 16) ciągów: cała paczka naraz nie mieści się w pamięci karty
+        for a in range(0, len(x), c):
+            xa = x[a:a + c].to(s.dev)
             zd, mi = Z.polozenia(xa)
             l = s.m(xa, zd, mi, Z.maska_przyczynowa(xa))[0][:, -1]
             p.append(torch.softmax(l[:, [Z.TAK, Z.NIE]].float(), -1)[:, 0].cpu())

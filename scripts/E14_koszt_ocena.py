@@ -13,7 +13,7 @@ from src.learning import mozg as Z  # noqa: E402
 if __name__ == "__main__":
     dev = E14.urzadzenie()
     if dev == "mps":
-        torch.mps.set_per_process_memory_fraction(0.4)
+        torch.mps.set_per_process_memory_fraction(0.5)
     h, _ = E14.pula_N(2, 0, 0)
     for f in sys.argv[1:]:
         z = torch.load(f, weights_only=False)
