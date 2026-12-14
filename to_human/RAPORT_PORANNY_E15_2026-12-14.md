@@ -28,7 +28,7 @@
 - **E16:** projekt teoretyczny i krytyka (`to_human/E16_PROJEKT_TEORETYCZNY.md`), bez implementacji.
 
 ## 2. Ile eksperymentów zakończyłem
-Bieg główny: 24 jednostki × 63 składowe (4 pomiary startu, 5 ramion × 5 zadań, 5 powrotów A→B→A, 5 pomiarów obrotu, ramiona ciekawości D0 i D × 3 zadania, 5 wariantów przeszczepu × 3, Z+ × 3). E15-B i E15-C: patrz sekcja 8b.
+Bieg główny: 24 jednostki × 63 składowe (4 pomiary startu, 5 ramion × 5 zadań, 5 powrotów A→B→A, 5 pomiarów obrotu, ramiona ciekawości D0 i D × 3 zadania, 5 wariantów przeszczepu × 3, Z+ × 3). E15-B i E15-C: 24 jednostki każde, patrz sekcja 8b (21 składowych na jednostkę: 5 długości × 3 zadania + 2 warianty C × 3 zadania).
 
 ## 3. Ile trwały obliczenia
 - Ważny bieg główny: 29,9 godziny pracy procesów, 724 800 pchnięć, 8,7 mln kroków nauki. Nieważny pierwszy bieg PR kosztował dodatkowo ok. 13 godzin procesów.
@@ -90,7 +90,22 @@ Sukces na 50 stałych celach (5 mm, 5°), średnio po 24 jednostkach i 3 zadania
 - **Niepotwierdzone / obalone:** K3 − K0 > 0 (p_Holm 0,92); przeszczep reguły K3 do świeżej sieci przyspiesza (T1 − T0 −0,008; T2 − T1 +0,002); szybkość rośnie z numerem zadania (nachylenie K3 +0,039 [−0,006; +0,083] — niejednoznaczne); Z+ najlepsze na tarciu ×2 (Z+ 0,67 wobec K 0,66–0,70); „oszczędność” po powrocie do świata (E15-E: start ABA − pierwsze uczenie K0 −0,034, K1 −0,023, K3 −0,057 [−0,113; −0,005]; przyrost ABA − N0 +0,03, przedziały obejmują 0).
 - **Potwierdzone:** POM nie lepsze od Z0 (POM 0,130, Z0 0,419 po 300); K3 ma wyższy start niż K1 (+0,042 [+0,020; +0,062]) i wyższy wynik końcowy (+0,031 [+0,006; +0,059]).
 - **Eksploracyjne:** E15-D — K3 > D0 w starcie (+0,064 [+0,041; +0,089]) i końcu (0,608 wobec 0,588), D0 − K1 nie jest wyraźnie ujemne (−0,023 [−0,050; +0,006]); D (z zabezpieczeniami) dorównuje K3 w starcie (+0,009 [−0,008; +0,027]) — zgodne z E9 (niezgoda bez zabezpieczeń marnuje ruchy). E15-F — K0 0,811, K1 0,754, K3 0,755 ≫ Z0 0,043; K3 − K1 +0,001 [−0,032; +0,036]; K0 przewyższa K3 o 0,056 [+0,027; +0,087] — losowe cele przygotowują do nowego celu nieco lepiej niż cele wg postępu.
-<!--BC-->
+
+## 8b. Eksploracyjne E15-B i E15-C (24 jednostki każde; zarejestrowane przed pomiarem, bez korekty wielokrotnych porównań)
+**E15-B — długość dzieciństwa przy równym łącznym budżecie 2300 pchnięć na zadanie** (c = część budżetu na dzieciństwo K3; c = 0% to uczeń od zera z pełnym budżetem na zadaniu):
+
+| c | wiedza początkowa (t=0) | wynik końcowy przy równym budżecie | przyrost w 300 pchnięciach |
+|---|---|---|---|
+| 0% | 0,004 | 0,559 [0,519; 0,604] | 0,262 |
+| 10% | 0,411 | 0,564 [0,521; 0,608] | 0,066 |
+| 25% | 0,519 | 0,594 [0,559; 0,629] | 0,032 |
+| 50% | 0,550 | **0,610** [0,575; 0,643] | 0,024 |
+| 75% | 0,584 | 0,591 [0,552; 0,628] | 0,003 |
+
+Różnice wyniku końcowego względem c = 0% (sparowane po jednostce): 10% +0,005 [−0,022; +0,033]; 25% +0,035 [+0,001; +0,071]; **50% +0,051 [+0,015; +0,089]**; 75% +0,032 [−0,011; +0,076]. Słaby odwrócony „U” z maksimum przy ok. połowie budżetu, ale przedziały się nakładają. **Zależy od świata** (wynik końcowy przy c = 0 / 10 / 25 / 50 / 75%): stół 0,05 / 0,16 / 0,25 / 0,33 / 0,37 (im dłuższe dzieciństwo, tym lepiej), inny klocek 0,77 / 0,75 / 0,71 / 0,67 / 0,60 (im dłuższe, tym gorzej), rozmiar 0,76 / 0,74 / 0,77 / 0,77 / 0,72, tarcie ×2 0,66 / 0,61 / 0,65 / 0,67 / 0,67. Uśredniona „optymalna długość” to więc kompromis między światami, a nie własność dzieciństwa. Przewidywania: maksimum wewnątrz zakresu — częściowo tak (c = 50%); c = 75% gorsze od c = 0 — nie; wiedza początkowa rośnie z c — tak.
+
+**E15-C — różnorodność dzieciństwa** (start / przyrost po 300 pchnięciach): stabilny świat (K3) 0,584 / +0,003; różne światy 0,569 [0,550; 0,590] / +0,003; stopniowa trudność 0,581 [0,550; 0,612] / −0,001. **Brak różnicy** — ani wyższy start, ani szybsze uczenie. Według zmiany (start → po 300): inny klocek stabilny 0,37 → 0,55, różne 0,35 → 0,58, trudność 0,37 → 0,54; stół 0,64 → 0,44, 0,61 → 0,42, 0,66 → 0,43; tarcie ×2 0,67 → 0,70, 0,67 → 0,65, 0,66 → 0,65. Przewidywania: różne światy lepsze niż stabilny na innej fizyce — nie; stopniowa trudność lepsza na tarciu ×2 — nie.
+
 
 ## 9. Błędy metodologiczne, które nadal mogą występować
 1. **Miara szybkości wrażliwa na start** (przyrost ponad własny start): ramię z niższym startem ma większy przyrost. Dlatego dodałem analizę post hoc z kontrolą startu i wynik końcowy; prerejestrowany werdykt zachowałem. Efekt sufitu: w 86 z 216 niezależnych składowych K0/K1/K3 start jest już ≥ Z+ (głównie stół).
@@ -109,7 +124,7 @@ Sukces na 50 stałych celach (5 mm, 5°), średnio po 24 jednostkach i 3 zadania
 **Nie.** Trzy niezależne sprawdziany: (a) przeszczep statystyk eksploracji nie przyspiesza nauki (+0,002 [−0,014; +0,017]; +0,004 [−0,013; +0,021]); (b) nachylenie przyrostu w serii zadań nie jest wyraźnie dodatnie (K3 +0,039 [−0,006; +0,083], K0 +0,034, K1 +0,016); (c) doświadczenie z poprzednimi zmianami nie podnosi startu na następnej, tylko go obniża (K0/K3 w zadaniu 3: −0,136 [−0,231; −0,053] i −0,115 [−0,197; −0,041]). Przenosi się wiedza (wagi), strategia nie.
 
 ## 12. Co system wykształcił samodzielnie
-- Model w przód skutku pchnięcia (5 sieci) uczony wyłącznie ze skutków własnych pchnięć; przenosi się częściowo na nowe fizyki (start 0,54–0,58 wobec 0,80 na świecie wyjściowym) i na cel „obrót w miejscu”.
+- Model w przód skutku pchnięcia (5 sieci) uczony wyłącznie ze skutków własnych pchnięć; przenosi się częściowo na nowe fizyki (start 0,54–0,58 wobec 0,76–0,79 na świecie wyjściowym) i na cel „obrót w miejscu”.
 - W K3: statystyki, w których rejonach jego cele się udają — ale sposób ich użycia zaprojektowałem ja.
 - Nic, co byłoby samodzielnie wymyślonym mechanizmem poznawania.
 

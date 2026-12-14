@@ -190,3 +190,10 @@ Raport `reports/Pytania integracja i myślenie.md`: tezy T-1 (przewaga pary = ś
 - Kluczowe twierdzenia: ≥ 3 seedy; kryteria commitowane jako `research(protocol): ...` przed pomiarem.
 - Testy z założoną strukturą zawsze mają warunek na danych spoza założonej klasy.
 - Pętle w powłoce: argumenty jawnie, bez zmiennych z kilkoma słowami (zsh ich nie rozdziela).
+
+## Dopisane 2026-12-14 04:23 UTC (po E14 i E15)
+- **E16-0/1** (projekt: `to_human/E16_PROJEKT_TEORETYCZNY.md`): strojona reguła stała wobec uczonej głowy „wartości doświadczenia” w świecie pchania; punktem odniesienia K0 z E15.
+- **Miara szybkości niezależna od startu** (przyrost przy równym starcie albo pole pod krzywą) i zmiany świata, których uczeń od zera nie nauczy się; badanie interferencji między kolejnymi zmianami (E15: start na kolejnym zadaniu spada o 0,06–0,14).
+- **Mechanizm wykorzystania odpowiedzi** (pamięć epizodyczna / hipotezy) w Pracowni i w E15 — po E14 sieć nie korzysta z pojedynczych wyników.
+- Zamrożone do wyniku: E11b/c, wzrost sieci, EEG, modele językowe, E11P, AWS/GPU.
+

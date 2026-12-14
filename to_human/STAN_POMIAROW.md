@@ -211,3 +211,10 @@ ab7c555 Korekta po przeglądzie (E1, E2, E5)
 - **R4 w symulacji** (polecenie użytkownika po recenzji architektury): zmiana tarcia podkładki przy pchaniu; prosta korekta o ostatni błąd wobec jednego modelu wobec pięciu modeli; pełna lista kroków (plan, kod, testy, pilot, prerejestracja, bieg, raport). SmolVLA, EEG, E11b, E11c — nie teraz.
 - **Po werdykcie R4: R4b** (polecenie użytkownika 2026-12-09) — ukryta przyczyna zmiany losowana z czterech (tarcie, błąd kalibracji kamery, niedojazd napędu, niewinne opóźnienie); uczniowie bez diagnozy (A, C), diagnoza klasyczna (BAYES, IDENT) i dialog z hipotezami modelu językowego (H i jego kontrole), pytania także po sukcesie. Pilot z kosztem modelu → pytanie do użytkownika przed biegiem głównym.
 - **Dalej:** zadanie, w którym planista jest potrzebny (obiekt znika z kadru), E8 (uczenie z poprawkami nauczyciela). Dla sprzętu: pomiar opóźnienia toru kamery OV9281 (z Terminala użytkownika).
+
+## E15 — dzieciństwo w świecie pchania (Iteracja 108) — 2026-12-14 04:23 UTC
+- **Stan:** skończony (bieg główny 24 jednostki; pierwszy bieg PR nieważny — zły lr — powtórzony).
+- **Werdykt: NIEROZSTRZYGNIĘTE.** Szybkość K3 − K0 +0,001 [−0,018; +0,022] (p_Holm 0,92), K1 − K0 +0,021 [−0,006; +0,048] (p_Holm 0,26); po kontroli startu ≈ 0.
+- **Liczby** (`logs/E15/main_analiza.json`): start K0 0,582 / K1 0,542 / K3 0,584 / Z0 0,001; po 300 pchnięciach 0,598 / 0,577 / 0,608 / 0,419; Z+ 0,566; stół: K 0,44 wobec Z+ 0,03; przeszczep statystyk T2 − T1 +0,002, T4 − T3 +0,004.
+- **Zmiany po prerejestracji:** dopiski 1–8 (definicje, zmiany świata, lr dla PR). Raport: `to_human/RAPORT_PORANNY_E15_2026-12-14.md`.
+
