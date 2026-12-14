@@ -16,6 +16,7 @@ if __name__ == "__main__":
     ap.add_argument("--do", required=True, help="po tej chwili (czas lokalny) nie zaczynaj nowych jednostek")
     ap.add_argument("--ziarna", type=int, nargs="+", default=list(range(12)))
     ap.add_argument("--ciala", nargs="+", default=["KW", "PR"])
+    ap.add_argument("--bez_eksploracyjnych", action="store_true", help="pomija D, obrót (replikacja)")
     a = ap.parse_args()
     import torch
     torch.set_num_threads(1)
@@ -35,5 +36,5 @@ if __name__ == "__main__":
         except FileExistsError:
             continue
         print(f"jednostka {b} s{s} start {time.strftime('%H:%M:%S')}", flush=True)
-        E15.uruchom(b, s, a.tag)
+        E15.uruchom(b, s, a.tag, eksploracyjne=not a.bez_eksploracyjnych)
         print(f"jednostka {b} s{s} koniec {time.strftime('%H:%M:%S')}", flush=True)

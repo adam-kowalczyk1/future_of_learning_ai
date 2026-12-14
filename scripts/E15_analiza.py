@@ -40,10 +40,12 @@ def miary(r, zplus=None):
 
 
 def wczytaj(tag):
+    """tag może łączyć katalogi znakiem „+”, np. main+rep (wynik łączny)."""
     jed = {}
-    for p in sorted((OUT / tag).glob("*_s*.json")):
-        d = json.loads(p.read_text())
-        jed[(d["body"], d["seed"])] = d
+    for t in tag.split("+"):
+        for p in sorted((OUT / t).glob("*_s*.json")):
+            d = json.loads(p.read_text())
+            jed[(d["body"], d["seed"])] = d
     return jed
 
 
