@@ -149,6 +149,147 @@ def z171_lancuch(body, seed, A, B, lr, pilot):
     return rb
 
 
+# ---------------------------------------------------------------- E17-2: bramka akceptacji aktualizacji (PREREG Iteracja 113)
+SEEDY172 = list(range(32, 44))
+
+
+def stan_hash(M):
+    """Skrót wag, stanu optymalizatora i generatorów modelu (do testów akceptacji / odrzucenia)."""
+    import hashlib
+    h = hashlib.sha256()
+    for p_ in M.Z.parameters():
+        h.update(p_.detach().numpy().tobytes())
+    for p_ in M.Z.parameters():
+        st = M.opt.state.get(p_, {})
+        for k_ in sorted(st):
+            v = st[k_]
+            h.update((v.numpy() if hasattr(v, "numpy") else np.array(v)).tobytes())
+    h.update(M.g.get_state().numpy().tobytes())
+    h.update(json.dumps(M.rng.bit_generator.state, default=str).encode())
+    return h.hexdigest()
+
+
+def strata(mu, y):
+    return float(min((((np.asarray(mu) - np.asarray(y)) / E16.SK) ** 2).sum(), 50.0))
+
+
+def decyzja_R1(l_M, l_C):
+    """AKCEPTUJ iff średnia strata kandydata < średnia modelu ORAZ kandydat lepszy na ≥ 3 z 5 akcji; reszta (w tym niejednoznaczne i remisy) → ODRZUĆ."""
+    l_M, l_C = np.asarray(l_M), np.asarray(l_C)
+    if len(l_M) == 0:
+        return False, False
+    lepsze = int((l_C < l_M).sum())
+    sr = l_C.mean() < l_M.mean()
+    maj = lepsze * 2 > len(l_M)
+    return bool(sr and maj), bool(sr != maj or l_C.mean() == l_M.mean())
+
+
+def bramka(M, body, seed, zm, idx, n=300, oceny=T9, stare_t=(100, 300), sd=None, t_bl=T9, lr_scale=1.0, kroki=None, f=E16.F_NOWE, force=None, debug=None):
+    """Jedna zmiana świata z bramką: po każdym bloku 5 pchnięć kandydat (kopia M) trenowany; następny blok = blok kontrolny sterowany przez M; predykcje obu modeli zapisane przed skutkiem; decyzja R1.
+    force: None | 'akceptuj' | 'odrzuc' (tylko testy). Zwraca (wynik, M końcowy)."""
+    t0 = time.time()
+    kroki = E16.KROKI_AD if kroki is None else kroki
+    w, k = E15.swiat(body, seed, zm, 7000 + 10 * seed + idx)
+    rng = np.random.default_rng([seed, idx, 93])
+    M.od = len(M.X)
+    if lr_scale != 1.0:
+        for g_ in M.opt.param_groups:
+            g_["lr"] *= lr_scale
+    pol = E15.Cwicz(M, k, w, rng, "cel", None)
+    C, pend, blokdane, bloki = None, [], [], []
+    wpis_M = wpis_C = None
+    krzywa, stary, bl, Ubl, Nupd, Nprop, Dw = {}, {}, {}, {}, {}, {}, {}
+    th0 = [p_.detach().clone() for p_ in M.Z.parameters()]
+    n_prop = n_akc = 0
+    zdarz = debug.setdefault("zdarzenia", []) if debug is not None else None
+
+    def hak(F):
+        if zdarz is not None:
+            zdarz.append("przed")
+        if C is not None:
+            pend.append((F, np.array(pol.M(F[None])[0][0]), np.array(C(F[None])[0][0])))
+    pol.przed = hak
+    if zdarz is not None:
+        orig = w.pchnij
+        def wrap(*a, **kw):
+            zdarz.append("pchnij")
+            return orig(*a, **kw)
+        w.pchnij = wrap
+    for t in range(n + 1):
+        if t in oceny:
+            krzywa[str(t)] = E15.ocena(pol.M, body, seed, zm, t)
+            if t in stare_t:
+                stary[str(t)] = E15.ocena(pol.M, body, seed, None, 1000 + t)
+        if sd is not None and t in t_bl:
+            bl[str(t)] = {k_: E16.blad_sondy(pol.M, *v) for k_, v in sd.items()}
+            Ubl[str(t)] = float(pol.M(sd["nowy"][0])[1].mean())
+            Nupd[str(t)] = n_akc * kroki
+            Nprop[str(t)] = n_prop * kroki
+            Dw[str(t)] = float(torch.sqrt(sum(((p_.detach() - q_) ** 2).sum() for p_, q_ in zip(pol.M.Z.parameters(), th0))))
+        if t == n:
+            break
+        n0 = len(pend)
+        wyn = pol.krok()
+        if wyn is None:
+            del pend[n0:]  # pchnięcie niewykonane — bez skutku, bez wpisu
+        else:
+            blokdane.append(wyn)
+        if (t + 1) % E16.CO_UCZ == 0:
+            Mc = pol.M
+            n_buf = len(Mc.X)
+            if C is not None:
+                if debug is not None:
+                    assert len(Mc.X) == n_buf  # blok kontrolny nie wszedł do bufora przed decyzją
+                lM = [strata(a[1], y) for a, (_, y) in zip(pend, blokdane)]
+                lC = [strata(a[2], y) for a, (_, y) in zip(pend, blokdane)]
+                akc, niejedn = decyzja_R1(lM, lC)
+                if force == "akceptuj":
+                    akc = True
+                elif force == "odrzuc":
+                    akc = False
+                wpis = dict(blok=len(bloki) + 1, t=t + 1, e_M=float(np.mean(lM)) if lM else None, e_C=float(np.mean(lC)) if lC else None, lepsze=int(sum(c < m for c, m in zip(lC, lM))), n_kontr=len(lM),
+                            akceptacja=bool(akc), niejednoznaczne=bool(niejedn), pred_M=[a[1].tolist() for a in pend], pred_C=[a[2].tolist() for a in pend], skutek=[np.asarray(y).tolist() for _, y in blokdane],
+                            sondy_M=wpis_M, sondy_C=wpis_C)
+                if debug is not None:
+                    debug.setdefault("hashe", []).append(dict(przed=stan_hash(Mc), C=stan_hash(C), akc=bool(akc)))
+                if akc:
+                    n_akc += 1
+                    Mc = C
+                    pol.M = C
+                bloki.append(wpis)
+                if debug is not None:
+                    debug["hashe"][-1]["po"] = stan_hash(Mc)
+            for F, y in blokdane:
+                Mc.dodaj(F, y)
+            blokdane, pend = [], pend[:0]
+            C = None
+            if t + 1 < n and len(Mc.X) > Mc.od:
+                C = copy.deepcopy(Mc)
+                C.ucz_mix(kroki, f)
+                n_prop += 1
+                wpis_M = {k_: E16.blad_sondy(Mc, *v) for k_, v in sd.items()} if sd is not None else None
+                wpis_C = {k_: E16.blad_sondy(C, *v) for k_, v in sd.items()} if sd is not None else None
+    wyn = dict(krzywa=krzywa, stary=stary, bl=bl, U=Ubl, nupd=Nupd, nprop=Nprop, dw=Dw, bloki=bloki, kroki_uczenia=n_akc * kroki, kroki_zaproponowane=n_prop * kroki, aktualizacje_podjete=n_prop, aktualizacje_zaakceptowane=n_akc,
+               pchniecia=n, czas_s=time.time() - t0)
+    return wyn, pol.M
+
+
+def z172_bramka(body, seed, zm, lr, pilot, **kw):
+    M = E16.baza(body, seed)
+    sd = sondy(body, seed, zm, pilot)
+    r, _ = bramka(M, body, seed, zm, W171.index(zm), sd=sd, lr_scale=lr, **kw)
+    return r
+
+
+def z172_lancuch_bramka(body, seed, A, B, lr, pilot):
+    M = E16.baza(body, seed)
+    _, M = bramka(M, body, seed, A, 10, oceny=(), stare_t=(), sd=None, lr_scale=lr)
+    sd = sondy(body, seed, B, pilot)
+    rb, _ = bramka(M, body, seed, B, 11, oceny=(0, 300), stare_t=(), sd=sd, t_bl=(0, 300), lr_scale=1.0)
+    rb.update(A=A, B=B, pchniecia=2 * E16.N_AD)
+    return rb
+
+
 def x5(body, seed, par, pilot):
     """X5: łańcuch A→B (jak w E16 dla K0) z czynnikami: wagi po A {zachowane, reset do bazy} × bufor {z danymi A, bez A}. Mierzy start i koniec na B."""
     sw = swiaty()
@@ -177,9 +318,27 @@ def komp(a):
     t0 = time.time()
     zm = par.get("zm")
     j = swiaty().index(zm) if zm in swiaty() else 99
+    if exp == "e172":
+        if os.environ.get("E17_DEADLINE") and time.time() > float(os.environ["E17_DEADLINE"]):
+            return "pominiete (termin)"
     if exp.startswith("e171"):
         exp = "e171"
-    if exp == "e171":
+    if exp == "e172":
+        swiaty()
+        t = par["typ"]
+        if t == "zam":
+            r = z171_zamrozony(body, seed, zm, pilot)
+        elif t == "zam_stary":
+            r = z171_stary(body, seed)
+        elif t == "ucz":
+            r = z171_ucz(body, seed, zm, W171.index(zm), par["lr"], pilot)
+        elif t == "bram":
+            r = z172_bramka(body, seed, zm, par["lr"], pilot)
+        elif par["arm"].startswith("bram"):
+            r = z172_lancuch_bramka(body, seed, par["A"], par["B"], par["lr"], pilot)
+        else:
+            r = z171_lancuch(body, seed, par["A"], par["B"], par["lr"], pilot)
+    elif exp == "e171":
         swiaty()
         t = par["typ"]
         if t == "zam":
@@ -230,6 +389,31 @@ def zadania171(stage, pilot):
                     Z.append(("e171", b, s, f"osma__{z}", dict(typ="ucz", zm=z, lr=LR["osma"], arm="osma"), pilot))
                 for A, B in ch:
                     Z.append(("e171", b, s, f"lan__osma__A{A}__B{B}", dict(typ="lan", A=A, B=B, lr=LR["osma"], arm="osma"), pilot))
+    return Z
+
+
+def zadania172(stage, pilot):
+    """stage a: główne (jednostka po jednostce, kompletne jednostki); stage b: eksploracyjne G1 (bramka ×1)."""
+    Z = []
+    LR = dict(std=1.0, kand=0.25, bram4=0.25, bram1=1.0)
+    seeds = [PILOT_SEED] if pilot else SEEDY172
+    W = [W171[0], W171[5]] if pilot else W171
+    arms = ("std", "kand", "bram4") if stage == "a" else ("bram1",)
+    for s in seeds:
+        for b in BODIES:
+            ch = [(W171[0], NSW171[s % 4]), (W171[1], NSW171[(s + 1) % 4]), (NSW171[(s + 2) % 4], W171[0] if s % 2 == 0 else W171[1])]
+            if pilot:
+                ch = [(W171[0], W171[5])]
+            if stage == "a":
+                Z.append(("e172", b, s, "zam_stary", dict(typ="zam_stary"), pilot))
+                for z in W:
+                    Z.append(("e172", b, s, f"zam__{z}", dict(typ="zam", zm=z), pilot))
+            for z in W:
+                for arm in arms:
+                    Z.append(("e172", b, s, f"{arm}__{z}", dict(typ="bram" if arm.startswith("bram") else "ucz", zm=z, lr=LR[arm], arm=arm), pilot))
+            for arm in arms:
+                for A, B in ch:
+                    Z.append(("e172", b, s, f"lan__{arm}__A{A}__B{B}", dict(typ="lan", A=A, B=B, lr=LR[arm], arm=arm), pilot))
     return Z
 
 
@@ -295,7 +479,7 @@ def _bench1(_):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("etap", choices=["zbierz", "bench", "baza171"])
+    ap.add_argument("etap", choices=["zbierz", "bench", "baza171", "baza172"])
     ap.add_argument("--exp", default="x1")
     ap.add_argument("--pilot", action="store_true")
     ap.add_argument("-P", type=int, default=10)
@@ -303,13 +487,16 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     if a.etap == "bench":
         bench()
+    elif a.etap == "baza172":
+        with Pool(a.P) as p:
+            p.starmap(E16.baza_przygotuj, [(b, s) for s in SEEDY172 for b in BODIES])
     elif a.etap == "baza171":
         with Pool(a.P) as p:
             p.starmap(E16.baza_przygotuj, [(b, s) for s in SEEDY171 for b in BODIES])
     else:
         if a.pilot:
             os.environ["E17_OUT"] = str(OUT / "pilot")
-        Z = zadania171(a.exp[-1], a.pilot) if a.exp.startswith("e171") else zadania(a.exp, a.pilot)
+        Z = zadania172(a.exp[-1], a.pilot) if a.exp.startswith("e172") else (zadania171(a.exp[-1], a.pilot) if a.exp.startswith("e171") else zadania(a.exp, a.pilot))
         print(f"{a.exp}: {len(Z)} składowych, P = {a.P}", flush=True)
         t0 = time.time()
         with Pool(a.P) as p:

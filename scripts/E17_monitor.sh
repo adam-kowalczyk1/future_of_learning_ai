@@ -5,7 +5,7 @@ while true; do
   l=$(sysctl -n vm.loadavg | tr -d '{}')
   free=$(memory_pressure | grep "free percentage" | awk '{print $5}')
   rss=$(ps -axo rss,command | grep "[E]17.py\|[m]ultiprocessing" | awk '{s+=$1} END {printf "%.2f", s/1048576}')
-  n=$(for e in e171; do printf "%s=%s " $e $(ls logs/E17/$e 2>/dev/null | grep -c json); done)
+  n=$(for e in e172; do printf "%s=%s " $e $(ls logs/E17/$e 2>/dev/null | grep -c json); done)
   echo "$(date '+%Y-%m-%d %H:%M:%S') load=[$l] wolna_pamiec=$free rss_python_GB=$rss gotowe: $n"
   sleep 900
 done

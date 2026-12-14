@@ -94,6 +94,7 @@ class Cwicz:
         s.M, s.k, s.sym, s.w, s.rng, s.regula = M, k, k.sym, w, rng, regula
         s.hist = hist if hist is not None else [[] for _ in range(E9.K_REG)]
         s.cel, s.n_cel, s.cel_reg, s.n = None, 0, 0, 0
+        s.przed = None  # E17-2: opcjonalny hak wywoływany z cechami wykonywanej akcji PRZED ujawnieniem skutku pchnięcia
 
     def _nowy_cel(s):
         wagi = np.full(E9.K_REG, np.nan)
@@ -128,6 +129,8 @@ class Cwicz:
             z = np.array([phi[i] + rng.normal(0, 0.1), np.clip(sg[i] + rng.normal(0, 0.003), *E9.S), np.clip(d[i] + rng.normal(0, 0.005), *E9.D)])
             if w.mozna(st, *z):
                 phi, sg, d, i = z[:1], z[1:2], z[2:], 0
+        if s.przed is not None:
+            s.przed(E9.cechy(st, phi[i], sg[i], d[i], sym))
         r = w.pchnij(phi[i], sg[i], d[i], przed=st)
         wyn = None
         if r["wykonane"]:
