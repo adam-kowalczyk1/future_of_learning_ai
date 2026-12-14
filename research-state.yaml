@@ -1,7 +1,8 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: POMIARY (gałąź pomiary-lokalne, M1 Max)
-ostatni_zapis: "2026-12-14 11:30 UTC"
+ostatni_zapis: "2026-12-14 12:10 UTC"
 iteracje_zakonczone:
+  110: "ZAMYKAM (E16-1b diagnostyka, odszumiona etykieta wartości doświadczenia): etykieta powtarzalna (0,86), lecz nieprzewidywalna z cech pchnięcia (Spearman 0,108 [0,016; 0,196]; z wartością dla zadania 0,111 wobec prostego odniesienia log V 0,173); bez dalszego strojenia; findings 1zz-k; projekt E17 (kiedy aktualizować wiedzę) w to_human/E17_PROJEKT_TEORETYCZNY.md"
   109: "ODRZUCONE (E16-0 i E16-1, 12 ziaren × 2 klocki, 6 światów testowych, 300 pchnięć): E16-1 − E16-0 −0,009 [−0,021; +0,003], E16-1 − K0 −0,009 [−0,024; +0,008]; dostrojona stała reguła E16-0 = K0 (+0,000); sieć wartości nie nauczyła się niczego (R² ≤ 0); nauka po zmianie pogarsza przy stole 10° (−0,194); findings 1zz-j"
   108: "E15 dzieciństwo w świecie pchania: NIEROZSTRZYGNIĘTE (szybkość K3−K0 +0,001 [−0,018; +0,022]); celowe dzieciństwo daje wiedzę (start 0,58), nie szybsze uczenie; brak dowodu na uczenie się uczenia i przenoszenie statystyk eksploracji; błąd lr dla PR wykryty i naprawiony (powtórka); findings 1zz-h"
   107: "E14 uczenie się uczenia w Pracowni (sieć uczy się z własnych eksperymentów): A uczy się z własnych gier, ale nie korzysta z odpowiedzi (testy kontrfaktyczne 107q/r), tańsze pytania nie pomagają (107s); findings 1zz–1zz-g"

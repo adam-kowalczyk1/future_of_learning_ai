@@ -2300,3 +2300,6 @@ Zrobione w tym dopisku: (1) porównanie odniesień K1 i K3 z K0 z kontrolą star
 **Decyzja:** wszystkie cztery spełnione → KONTYNUUJ (opis pełnego E16-1b do osobnej prerejestracji i zgody; nowe, świeże światy testowe). Którekolwiek niespełnione → **ZAMYKAM wariant bez dalszego strojenia** (bez zmiany horyzontu, K, cech, predyktora ani światów po zobaczeniu wyniku). Brak istotności = nie „brak efektu”; zamknięcie dotyczy tej konstrukcji i tego budżetu.
 **Przewidywania:** K1 (A2 lub A3) spełnione — 0,6; K2 — 0,25; K3 — 0,15; KONTYNUUJ — 0,10. Powtórzenia aktualizacji redukują szum uczenia, ale nie zmieniają tego, że jedno doświadczenie niesie mały sygnał; spodziewam się, że wartość zależy głównie od regionu przestrzeni pchnięć, którego 18 cech nie opisuje.
 **Koszt:** wyłącznie Mac, 0 USD; szacunek ok. 1–2 h procesów × 10.
+
+### Dopisek 1 do Iteracji 110 (E16-1b) — wynik diagnostyki (2026-12-14, po pomiarze; kryteria bez zmian)
+Kryteria K1–K4 zastosowane tak, jak zapisano. Wybrana na treningu kombinacja A1 + ridge: K1 spełnione (0,857), K2 niespełnione (Spearman 0,108 [0,016; 0,196], próg 0,15), K3 niespełnione (0,111 [0,008; 0,219]; najlepsze odniesienie log V 0,173), K4 spełnione. Decyzja: ZAMYKAM, bez dalszego strojenia. Wyniki eksploracyjne (niewybrane kombinacje) w `logs/E16b/analiza.json` i raporcie. Przewidywania: K1 trafione, K2/K3/KONTYNUUJ nie.

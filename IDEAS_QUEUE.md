@@ -201,3 +201,7 @@ Raport `reports/Pytania integracja i myślenie.md`: tezy T-1 (przewaga pary = ś
 ## STAN 2026-12-14 11:30 UTC: E16-0/E16-1 skończone (Iteracja 109, ODRZUCONE; findings 1zz-j)
 - **Wniosek:** uczone oszacowanie wartości doświadczenia (etykieta = spadek błędu na sondach po bloku 5 pchnięć) nie bije losowych/zadaniowych celów ani dostrojonej stałej reguły; etykieta to szum (R² ≤ 0). Wybór wg niespodzianki szkodzi (−0,094).
 - **Kandydaci (nie uruchomieni, wymagają decyzji):** (a) odszumiona etykieta (dłuższy horyzont, powtórzenia tego samego doświadczenia przy różnych ziarnach uczenia); (b) E16-2 (wartość z niepewnością) — tylko jeśli (a) da R² > 0,05; (c) kiedy nauka po zmianie szkodzi (stół pochylony; kontrola zamrożona −0,194) — reguła „zamroź, jeśli próbka kontrolna się pogarsza”; (d) interferencja A→B (start niższy o 0,07–0,10).
+
+## STAN 2026-12-14 12:10 UTC: E16-1b zamknięte (Iteracja 110, findings 1zz-k)
+- Etykieta wartości doświadczenia po odszumieniu powtarzalna (0,86), ale nieprzewidywalna z cech jednego pchnięcia; ścieżka „uczona wartość pojedynczego pchnięcia” zamknięta bez dalszego strojenia.
+- **Następny kandydat (czeka na zgodę):** E17-0 — rozkład przyczyn, dla których aktualizacja szkodzi (stół 10° −19,4 pp; seria A→B −7…−10 pp): sześć eksperymentów X1–X6 z `to_human/E17_PROJEKT_TEORETYCZNY.md`. Dopiero potem ewentualna bramka COMMIT/HOLD/TEMP; klony i powtórki z `scripts/E16b_diag.py` jako narzędzie pomiaru wartości decyzji.

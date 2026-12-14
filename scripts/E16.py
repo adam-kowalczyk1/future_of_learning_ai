@@ -153,6 +153,14 @@ class Pol:
         elif s.regula == "e160":
             p = s.par["w"]
             i = int(np.argmax(p[0] * z(X[:, 11]) + p[1] * z(X[:, 12]) + p[2] * z(X[:, 14]) - p[3] * z(X[:, 13])))  # kolumny: 11 logU, 12 logV, 13 log1p koszt, 14 log1p nowość
+        elif s.regula == "maxU":  # reguły tylko do diagnostyki E16-1b (generowanie kandydatów)
+            i = int(np.argmax(U))
+        elif s.regula == "minU":
+            i = int(np.argmin(U))
+        elif s.regula == "maxV":
+            i = int(np.argmax(V))
+        elif s.regula == "maxnov":
+            i = int(np.argmax(X[:, 14]))
         else:
             i = int(np.argmax(s.vnet(X)))
         if s.regula in ("e160", "e161") and rng.random() < s.eps or (s.regula == "cel" and s.eps and rng.random() < s.eps):
