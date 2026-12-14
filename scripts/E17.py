@@ -184,7 +184,7 @@ def decyzja_R1(l_M, l_C):
     return bool(sr and maj), bool(sr != maj or l_C.mean() == l_M.mean())
 
 
-def bramka(M, body, seed, zm, idx, n=300, oceny=T9, stare_t=(100, 300), sd=None, t_bl=T9, lr_scale=1.0, kroki=None, f=E16.F_NOWE, force=None, debug=None):
+def bramka(M, body, seed, zm, idx, n=300, oceny=T9, stare_t=(100, 300), sd=None, t_bl=T9, lr_scale=1.0, kroki=None, f=E16.F_NOWE, force=None, debug=None, p_akc=None):
     """Jedna zmiana świata z bramką: po każdym bloku 5 pchnięć kandydat (kopia M) trenowany; następny blok = blok kontrolny sterowany przez M; predykcje obu modeli zapisane przed skutkiem; decyzja R1.
     force: None | 'akceptuj' | 'odrzuc' (tylko testy). Zwraca (wynik, M końcowy)."""
     t0 = time.time()
@@ -198,6 +198,7 @@ def bramka(M, body, seed, zm, idx, n=300, oceny=T9, stare_t=(100, 300), sd=None,
     pol = E15.Cwicz(M, k, w, rng, "cel", None)
     C, pend, blokdane, bloki = None, [], [], []
     wpis_M = wpis_C = None
+    rng_los = np.random.default_rng([seed, idx, 5])  # tylko dla ramienia kontrolnego „losowe przerzedzenie” (p_akc)
     krzywa, stary, bl, Ubl, Nupd, Nprop, Dw = {}, {}, {}, {}, {}, {}, {}
     th0 = [p_.detach().clone() for p_ in M.Z.parameters()]
     n_prop = n_akc = 0
@@ -243,12 +244,15 @@ def bramka(M, body, seed, zm, idx, n=300, oceny=T9, stare_t=(100, 300), sd=None,
                 lM = [strata(a[1], y) for a, (_, y) in zip(pend, blokdane)]
                 lC = [strata(a[2], y) for a, (_, y) in zip(pend, blokdane)]
                 akc, niejedn = decyzja_R1(lM, lC)
+                akc_R1 = bool(akc)
+                if p_akc is not None:
+                    akc = bool(rng_los.random() < p_akc)
                 if force == "akceptuj":
                     akc = True
                 elif force == "odrzuc":
                     akc = False
                 wpis = dict(blok=len(bloki) + 1, t=t + 1, e_M=float(np.mean(lM)) if lM else None, e_C=float(np.mean(lC)) if lC else None, lepsze=int(sum(c < m for c, m in zip(lC, lM))), n_kontr=len(lM),
-                            akceptacja=bool(akc), niejednoznaczne=bool(niejedn), pred_M=[a[1].tolist() for a in pend], pred_C=[a[2].tolist() for a in pend], skutek=[np.asarray(y).tolist() for _, y in blokdane],
+                            akceptacja=bool(akc), akceptacja_R1=akc_R1, niejednoznaczne=bool(niejedn), pred_M=[a[1].tolist() for a in pend], pred_C=[a[2].tolist() for a in pend], skutek=[np.asarray(y).tolist() for _, y in blokdane],
                             sondy_M=wpis_M, sondy_C=wpis_C)
                 if debug is not None:
                     debug.setdefault("hashe", []).append(dict(przed=stan_hash(Mc), C=stan_hash(C), akc=bool(akc)))
@@ -274,7 +278,7 @@ def bramka(M, body, seed, zm, idx, n=300, oceny=T9, stare_t=(100, 300), sd=None,
     return wyn, pol.M
 
 
-def z172_bramka(body, seed, zm, lr, pilot, **kw):
+def z172_bramka(body, seed, zm, lr, pilot, **kw):  # kw może zawierać p_akc
     M = E16.baza(body, seed)
     sd = sondy(body, seed, zm, pilot)
     r, _ = bramka(M, body, seed, zm, W171.index(zm), sd=sd, lr_scale=lr, **kw)
@@ -333,7 +337,7 @@ def komp(a):
         elif t == "ucz":
             r = z171_ucz(body, seed, zm, W171.index(zm), par["lr"], pilot)
         elif t == "bram":
-            r = z172_bramka(body, seed, zm, par["lr"], pilot)
+            r = z172_bramka(body, seed, zm, par["lr"], pilot, **({"p_akc": par["p"]} if "p" in par else {}))
         elif par["arm"].startswith("bram"):
             r = z172_lancuch_bramka(body, seed, par["A"], par["B"], par["lr"], pilot)
         else:
@@ -398,7 +402,8 @@ def zadania172(stage, pilot):
     LR = dict(std=1.0, kand=0.25, bram4=0.25, bram1=1.0)
     seeds = [PILOT_SEED] if pilot else SEEDY172
     W = [W171[0], W171[5]] if pilot else W171
-    arms = ("std", "kand", "bram4") if stage == "a" else ("bram1",)
+    arms = ("std", "kand", "bram4") if stage == "a" else (("bram4los",) if stage == "c" else ("bram1",))
+    PAKC = json.loads(Path("logs/E17/analiza_e172.json").read_text())["swiaty"] if stage == "c" else None
     for s in seeds:
         for b in BODIES:
             ch = [(W171[0], NSW171[s % 4]), (W171[1], NSW171[(s + 1) % 4]), (NSW171[(s + 2) % 4], W171[0] if s % 2 == 0 else W171[1])]
@@ -410,8 +415,11 @@ def zadania172(stage, pilot):
                     Z.append(("e172", b, s, f"zam__{z}", dict(typ="zam", zm=z), pilot))
             for z in W:
                 for arm in arms:
-                    Z.append(("e172", b, s, f"{arm}__{z}", dict(typ="bram" if arm.startswith("bram") else "ucz", zm=z, lr=LR[arm], arm=arm), pilot))
-            for arm in arms:
+                    par_ = dict(typ="bram" if arm.startswith("bram") else "ucz", zm=z, lr=LR.get(arm, 0.25), arm=arm)
+                    if arm == "bram4los":
+                        par_["p"] = round(float(PAKC[z]["bram4"]["aktualizacje"]["odsetek_akceptacji"][0]), 3)  # ten sam średni odsetek akceptacji co bramka w tym świecie (opisowo, eksploracyjnie)
+                    Z.append(("e172", b, s, f"{arm}__{z}", par_, pilot))
+            for arm in (arms if stage != "c" else ()):
                 for A, B in ch:
                     Z.append(("e172", b, s, f"lan__{arm}__A{A}__B{B}", dict(typ="lan", A=A, B=B, lr=LR[arm], arm=arm), pilot))
     return Z
