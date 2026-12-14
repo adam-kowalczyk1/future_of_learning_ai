@@ -29,7 +29,8 @@ BAZA = Path("logs/E16/baza")
 CO_UCZ, KROKI_AD, F_NOWE = E15.CO_UCZ, E15.KROKI_AD, E15.F_NOWE
 N_AD, OCENY = 300, (0, 50, 100, 200, 300)
 D_WEJ = 18
-RODZ_TR = dict(tarcie=(0.4, 1.6), masa=(0.5, 2.0), rozmiar=(0.8, 1.2), stol=(2.0, 7.0))
+# dopisek 2 do Iteracji 109: zakresy zmienione po skanie światów treningowych (skan_tr.json) — poprzednie (tarcie 0,4–1,6, masa 0,5–2, rozmiar 0,8–1,2, stół 2–7°) prawie nie wymagały nauki
+RODZ_TR = dict(tarcie=[(0.2, 0.4), (1.6, 1.8)], masa=[(4.0, 8.0)], rozmiar=[(0.6, 0.8)], stol=[(4.0, 8.0)])
 USTAW = dict(swiaty_tr=48, rundy=3, ep_vnet=60, konfig=24, swiaty_wal=8, sonda=30)  # duże; pilot nadpisuje
 PILOT = dict(swiaty_tr=16, rundy=2, ep_vnet=20, konfig=4, swiaty_wal=4, sonda=20)
 
@@ -44,7 +45,8 @@ def swiat_los(rola, seed, i):
     """Deterministyczny świat treningowy / walidacyjny: rodzina cyklicznie (i mod 4), wartość z RODZ_TR; rejestrowany w E15.ZMIANY."""
     rng = np.random.default_rng([ord(rola[0]), int(seed), int(i), 16])
     r = list(RODZ_TR)[i % 4]
-    v = float(rng.uniform(*RODZ_TR[r]))
+    zk = RODZ_TR[r][(i // 4) % len(RODZ_TR[r])]
+    v = float(rng.uniform(*zk))
     os_ = ("x", "y")[int(rng.integers(2))]
     if r == "stol":
         v *= float(rng.choice([-1, 1]))
@@ -196,6 +198,12 @@ class Wartosc:
 WARIANTY_ETYKIET = ("blok", "blok4", "lokalna", "lokalna4")
 
 
+def lad(f):
+    """Wczytuje plik epizodu do pamięci i zamyka go (NpzFile trzyma deskryptor — przy setkach plików kończą się otwarte pliki)."""
+    with np.load(f) as z:
+        return {k: z[k] for k in z.files}
+
+
 def etykiety(d, wariant):
     """Etykiety z surowych składników epizodu: E[b, sonda] = błąd sondy po b blokach nauki, nn = 5 najbliższych sond dla każdego pchnięcia. Wszystkie warianty dzielone przez błąd początkowy
     i standaryzowane w epizodzie. blok: globalny spadek błędu w bloku; blok4: średnia z 4 kolejnych bloków; lokalna: spadek błędu na sondach sąsiednich pchnięcia po jego bloku; lokalna4: po 4 blokach."""
@@ -337,7 +345,7 @@ def trening(body, ust, P_=10):
         a = [(body, s, i + 100 * runda, runda, str(vf) if vf else None, ("los", "cel")[(s + i) % 2] if runda == 0 else "e161", 0.0 if runda == 0 else max(0.1, 0.4 - 0.1 * runda), ust["sonda"], ust) for s, i in zad0]
         with Pool(P_) as p:
             pliki = p.map(_tr, a)
-        dane = [(fz.name, np.load(fz)) for r in range(runda + 1) for fz in sorted((OUT / "trening" / body).glob(f"r{r}_*.npz"))]
+        dane = [(fz.name, lad(fz)) for r in range(runda + 1) for fz in sorted((OUT / "trening" / body).glob(f"r{r}_*.npz"))]
         if runda == 0:  # wariant etykiety wybrany RAZ, po rundzie 0, po walidacyjnym R² regresji grzbietowej (walidacja krzyżowa po epizodach) na danych treningowych
             g0 = np.concatenate([[n] * len(d["X"]) for n, d in dane])
             X0 = np.concatenate([d["X"] for _, d in dane])
@@ -351,12 +359,12 @@ def trening(body, ust, P_=10):
         v, r2 = trenuj_wartosc(X, y, g, ust["ep_vnet"], seed=runda)
         vf = OUT / "trening" / body / f"vnet_r{runda}.pt"
         v.zapisz(vf)
-        meta = [json.loads(str(np.load(f_)["meta"])) for f_ in pliki]
+        meta = [json.loads(str(lad(f_)["meta"])) for f_ in pliki]
         popr = float(np.mean([(m["e0"] - m["e_koniec"]) / (m["e0"] + 1e-6) for m in meta]))
         log.append(dict(runda=runda, probek=int(len(y)), r2_walidacja=r2, srednia_poprawa_bledu_sondy=popr, regula=meta[0]["regula"]))
         print(body, log[-1], flush=True)
         (OUT / "trening" / body / "log.json").write_text(json.dumps(log, indent=1))
-    dane = [(fz.name, np.load(fz)) for r in range(ust["rundy"]) for fz in sorted((OUT / "trening" / body).glob(f"r{r}_*.npz"))]
+    dane = [(fz.name, lad(fz)) for r in range(ust["rundy"]) for fz in sorted((OUT / "trening" / body).glob(f"r{r}_*.npz"))]
     X = np.concatenate([d["X"] for _, d in dane])
     y = np.concatenate([etykiety(d, "niespodzianka") for _, d in dane])
     g = np.concatenate([[n] * len(d["X"]) for n, d in dane])

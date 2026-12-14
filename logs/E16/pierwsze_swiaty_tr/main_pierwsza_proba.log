@@ -1,0 +1,18 @@
+start E16 (trening, strojenie, walidacja) Mon Dec 14 08:49:05 CET 2026
+KW wariant etykiety: blok {'blok': 0.0003, 'blok4': -0.0031, 'lokalna': -0.0014, 'lokalna4': -0.0036}
+KW {'runda': 0, 'probek': 14390, 'r2_walidacja': -0.06942832469940186, 'srednia_poprawa_bledu_sondy': -0.003479488519896729, 'regula': 'los'}
+KW {'runda': 1, 'probek': 28785, 'r2_walidacja': -0.028102993965148926, 'srednia_poprawa_bledu_sondy': 0.004501551193021205, 'regula': 'e161'}
+Traceback (most recent call last):
+  File "/Users/admin/future_of_learning_ai/scripts/E16.py", line 503, in <module>
+    trening(a.body, ust, a.P)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/scripts/E16.py", line 340, in trening
+    dane = [(fz.name, np.load(fz)) for r in range(runda + 1) for fz in sorted((OUT / "trening" / body).glob(f"r{r}_*.npz"))]
+                      ~~~~~~~^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 451, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 24] Too many open files: 'logs/E16/trening/KW/r2_s207_i200.npz'
+BLAD trening KW
+/Users/admin/miniforge3/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-88ggmsus', '/mp-zbq8ixnk', '/mp-wyt4_106', '/mp-wxqpq3lb', '/mp-8zb1er0w', '/mp-tgzolk32'}
+  warnings.warn(

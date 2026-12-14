@@ -1,0 +1,8 @@
+start E16 (trening, strojenie, walidacja) Mon Dec 14 09:00:37 CET 2026
+KW wariant etykiety: blok {'blok': 0.0003, 'blok4': -0.0031, 'lokalna': -0.0014, 'lokalna4': -0.0036}
+KW {'runda': 0, 'probek': 14390, 'r2_walidacja': -0.06942832469940186, 'srednia_poprawa_bledu_sondy': -0.003479488519896729, 'regula': 'los'}
+KW {'runda': 1, 'probek': 28785, 'r2_walidacja': -0.028102993965148926, 'srednia_poprawa_bledu_sondy': 0.004501551193021205, 'regula': 'e161'}
+KW {'runda': 2, 'probek': 43156, 'r2_walidacja': -0.03304004669189453, 'srednia_poprawa_bledu_sondy': -0.0006755017602972034, 'regula': 'e161'}
+KW sieć niespodzianki (wtórna): R² walidacji 0.4839 | R² ridge 0.3251
+/Users/admin/miniforge3/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-7k959b1i', '/mp-o9bv6sid', '/mp-b5rvc2s4', '/mp-ruxrd06t', '/mp-3zr2bhxy', '/mp-v83tb8qh'}
+  warnings.warn(

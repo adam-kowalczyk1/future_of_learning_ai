@@ -1,0 +1,12 @@
+tarcie0.2 {'blad_sondy_start': 0.882, 'blad_sondy_po_300': 0.854, 'sukces_0': 0.805, 'sukces_300': 0.8}
+tarcie0.3 {'blad_sondy_start': 0.98, 'blad_sondy_po_300': 0.947, 'sukces_0': 0.805, 'sukces_300': 0.805}
+tarcie1.8 {'blad_sondy_start': 1.118, 'blad_sondy_po_300': 1.08, 'sukces_0': 0.74, 'sukces_300': 0.715}
+masa4 {'blad_sondy_start': 0.84, 'blad_sondy_po_300': 0.819, 'sukces_0': 0.795, 'sukces_300': 0.785}
+masa8 {'blad_sondy_start': 1.01, 'blad_sondy_po_300': 0.97, 'sukces_0': 0.815, 'sukces_300': 0.8}
+rozmiar0.6 {'blad_sondy_start': 1.369, 'blad_sondy_po_300': 1.283, 'sukces_0': 0.255, 'sukces_300': 0.5}
+rozmiar0.7 {'blad_sondy_start': 1.23, 'blad_sondy_po_300': 1.196, 'sukces_0': 0.53, 'sukces_300': 0.67}
+rozmiar1.5 {'blad_sondy_start': 0.45, 'blad_sondy_po_300': 0.326, 'sukces_0': 0.555, 'sukces_300': 0.685}
+stol5 {'blad_sondy_start': 0.743, 'blad_sondy_po_300': 0.896, 'sukces_0': 0.66, 'sukces_300': 0.51}
+stol8 {'blad_sondy_start': 0.862, 'blad_sondy_po_300': 1.197, 'sukces_0': 0.64, 'sukces_300': 0.465}
+stol12 {'blad_sondy_start': 1.325, 'blad_sondy_po_300': 1.759, 'sukces_0': 0.585, 'sukces_300': 0.28}
+bazowy {'blad_sondy_start': 0.587, 'blad_sondy_po_300': 0.564, 'sukces_0': 0.775, 'sukces_300': 0.82}
