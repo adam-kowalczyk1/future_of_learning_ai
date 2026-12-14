@@ -281,7 +281,8 @@ def adaptuj(M, body, seed, zm, regula, idx, n=N_AD, oceny=OCENY, stare=True, par
     if lr_scale != 1.0:
         for g in M.opt.param_groups:
             g["lr"] *= lr_scale
-    bl, Ubl = {}, {}
+    bl, Ubl, Nupd, Dw = {}, {}, {}, {}
+    th0 = [p_.detach().clone() for p_ in M.Z.parameters()] if sondy17 is not None else None
     if regula in ("K0", "K1", "K3"):
         pol = E15.Cwicz(M, k, w, rng, "cel", hist)
     elif regula == "K0los":
@@ -303,6 +304,8 @@ def adaptuj(M, body, seed, zm, regula, idx, n=N_AD, oceny=OCENY, stare=True, par
         if sondy17 is not None and t in t_bl:
             bl[str(t)] = {k_: blad_sondy(M, *v) for k_, v in sondy17.items()}
             Ubl[str(t)] = float(M(sondy17["nowy"][0])[1].mean())
+            Nupd[str(t)] = n_ucz  # liczba kroków optymalizatora do tej chwili (interakcje = t)
+            Dw[str(t)] = float(torch.sqrt(sum(((p_.detach() - q_) ** 2).sum() for p_, q_ in zip(M.Z.parameters(), th0))))
         if t == n:
             break
         wyn = pol.krok()
@@ -319,7 +322,7 @@ def adaptuj(M, body, seed, zm, regula, idx, n=N_AD, oceny=OCENY, stare=True, par
                 i0 = len(pol.rec)
     wyn = dict(krzywa=krzywa, stary=stary, kroki_uczenia=n_ucz, pchniecia=n + sonda_n, czas_s=time.time() - t0)
     if sondy17 is not None:
-        wyn.update(bl=bl, U=Ubl)
+        wyn.update(bl=bl, U=Ubl, nupd=Nupd, dw=Dw)
     if sonda_n:
         wyn.update(e0=e0, e_koniec=blad_sondy(M, Xs, Ys), E=np.array(Ebl), S=np.array(Slist), nn=np.array([p[1] for p in prob]) if prob else np.zeros((0, 5), int), blk=np.array([p[2] for p in prob], int))
         prob = [p[0] for p in prob]

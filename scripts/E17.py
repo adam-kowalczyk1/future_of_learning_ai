@@ -28,8 +28,20 @@ N_STR, N_CAL, N_TEST, N_CH, DL_STR = 60, 20, 8, 8, 60  # X4
 PILOT_SEED = 100
 
 
+W171 = ["e171_stol14", "e171_stol7", "e171_naped07", "e171_tarcie3", "e171_rozmiar07", "klocek"]
+NSW171 = ["e171_naped07", "e171_tarcie3", "e171_rozmiar07", "klocek"]
+T9 = (0, 1, 5, 10, 25, 50, 100, 200, 300)
+SEEDY171 = list(range(20, 32))
+
+
+def _reg171():
+    E15.ZMIANY.update({"e171_stol7": E16.spec("stol", 7.0, "x"), "e171_stol14": E16.spec("stol", 14.0, "x"), "e171_naped07": E16.spec("naped", 0.7),
+                       "e171_tarcie3": E16.spec("tarcie", 3.0), "e171_rozmiar07": E16.spec("rozmiar", 0.7)})
+
+
 def swiaty():
     E16.swiaty_testowe()  # rejestruje światy w E15.ZMIANY
+    _reg171()
     return [z for z, _ in E16.swiaty_testowe()]
 
 
@@ -108,6 +120,35 @@ def x4_strumienie(body, seed, zm, rola, pilot):
     return dict(strumienie=out, pchniecia=sum(len(s) for s in out))
 
 
+def z171_zamrozony(body, seed, zm, pilot):
+    M = E16.baza(body, seed)
+    sd = sondy(body, seed, zm, pilot)
+    kr = {str(t): E15.ocena(M, body, seed, zm, t) for t in T9}
+    bl0 = {k: E16.blad_sondy(M, *v) for k, v in sd.items()}
+    return dict(krzywa=kr, bl={str(t): bl0 for t in T9}, U={str(t): float(M(sd["nowy"][0])[1].mean()) for t in T9}, pchniecia=0, kroki_uczenia=0)
+
+
+def z171_stary(body, seed):
+    M = E16.baza(body, seed)
+    return dict(stary={str(t): E15.ocena(M, body, seed, None, 1000 + t) for t in (0, 100, 300)}, pchniecia=0, kroki_uczenia=0)
+
+
+def z171_ucz(body, seed, zm, j, lr, pilot):
+    M = E16.baza(body, seed)
+    sd = sondy(body, seed, zm, pilot)
+    r, _, _ = E16.adaptuj(M, body, seed, zm, "K0", j, oceny=T9, stare=True, stare_t=(100, 300), sondy17=sd, t_bl=T9, lr_scale=lr)
+    return r
+
+
+def z171_lancuch(body, seed, A, B, lr, pilot):
+    M = E16.baza(body, seed)
+    E16.adaptuj(M, body, seed, A, "K0", 10, oceny=(), stare=False, lr_scale=lr)
+    sd = sondy(body, seed, B, pilot)
+    rb, _, _ = E16.adaptuj(M, body, seed, B, "K0", 11, oceny=(0, 300), stare=False, sondy17=sd, t_bl=(0, 300), lr_scale=1.0)  # tempo ustawione już przy A (optymalizator zachowany)
+    rb.update(A=A, B=B, pchniecia=2 * E16.N_AD)
+    return rb
+
+
 def x5(body, seed, par, pilot):
     """X5: łańcuch A→B (jak w E16 dla K0) z czynnikami: wagi po A {zachowane, reset do bazy} × bufor {z danymi A, bez A}. Mierzy start i koniec na B."""
     sw = swiaty()
@@ -136,7 +177,20 @@ def komp(a):
     t0 = time.time()
     zm = par.get("zm")
     j = swiaty().index(zm) if zm in swiaty() else 99
-    if exp == "x5":
+    if exp.startswith("e171"):
+        exp = "e171"
+    if exp == "e171":
+        swiaty()
+        t = par["typ"]
+        if t == "zam":
+            r = z171_zamrozony(body, seed, zm, pilot)
+        elif t == "zam_stary":
+            r = z171_stary(body, seed)
+        elif t == "ucz":
+            r = z171_ucz(body, seed, zm, W171.index(zm), par["lr"], pilot)
+        else:
+            r = z171_lancuch(body, seed, par["A"], par["B"], par["lr"], pilot)
+    elif exp == "x5":
         r = x5(body, seed, par, pilot)
     elif exp == "x4":
         r = x4_strumienie(body, seed, zm, par["rola"], pilot)
@@ -149,6 +203,34 @@ def komp(a):
     (Path(str(f) + ".tmp")).write_text(json.dumps(r))
     os.replace(str(f) + ".tmp", f)
     return str(f)
+
+
+def zadania171(stage, pilot):
+    Z = []
+    LR = dict(std=1.0, kand=0.25, osma=0.125)
+    seeds = [PILOT_SEED] if pilot else SEEDY171
+    W = [W171[0], W171[5]] if pilot else W171
+    for s in seeds:
+        for b in BODIES:
+            ch = [(W171[0], NSW171[s % 4]), (W171[1], NSW171[(s + 1) % 4]), (NSW171[(s + 2) % 4], W171[0] if s % 2 == 0 else W171[1])]
+            if pilot:
+                ch = [(W171[0], W171[5])]
+            if stage == "a":
+                Z.append(("e171", b, s, "zam_stary", dict(typ="zam_stary"), pilot))
+                for z in W:
+                    Z.append(("e171", b, s, f"zam__{z}", dict(typ="zam", zm=z), pilot))
+                    for arm in ("std", "kand"):
+                        Z.append(("e171", b, s, f"{arm}__{z}", dict(typ="ucz", zm=z, lr=LR[arm], arm=arm), pilot))
+            elif stage == "b":
+                for arm in ("std", "kand"):
+                    for A, B in ch:
+                        Z.append(("e171", b, s, f"lan__{arm}__A{A}__B{B}", dict(typ="lan", A=A, B=B, lr=LR[arm], arm=arm), pilot))
+            elif stage == "c" and (s < 26 or pilot):
+                for z in W:
+                    Z.append(("e171", b, s, f"osma__{z}", dict(typ="ucz", zm=z, lr=LR["osma"], arm="osma"), pilot))
+                for A, B in ch:
+                    Z.append(("e171", b, s, f"lan__osma__A{A}__B{B}", dict(typ="lan", A=A, B=B, lr=LR["osma"], arm="osma"), pilot))
+    return Z
 
 
 def zadania(exp, pilot):
@@ -213,7 +295,7 @@ def _bench1(_):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("etap", choices=["zbierz", "bench"])
+    ap.add_argument("etap", choices=["zbierz", "bench", "baza171"])
     ap.add_argument("--exp", default="x1")
     ap.add_argument("--pilot", action="store_true")
     ap.add_argument("-P", type=int, default=10)
@@ -221,10 +303,13 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     if a.etap == "bench":
         bench()
+    elif a.etap == "baza171":
+        with Pool(a.P) as p:
+            p.starmap(E16.baza_przygotuj, [(b, s) for s in SEEDY171 for b in BODIES])
     else:
         if a.pilot:
             os.environ["E17_OUT"] = str(OUT / "pilot")
-        Z = zadania(a.exp, a.pilot)
+        Z = zadania171(a.exp[-1], a.pilot) if a.exp.startswith("e171") else zadania(a.exp, a.pilot)
         print(f"{a.exp}: {len(Z)} składowych, P = {a.P}", flush=True)
         t0 = time.time()
         with Pool(a.P) as p:
