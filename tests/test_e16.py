@@ -17,7 +17,7 @@ def test_swiaty_deterministyczne_i_rozlaczne():
     # wartości treningowe leżą w zakresie; testowe (tarcie 2, rozmiar 1,3, stół 10°) poza nim
     for i in range(0, 40, 4):
         v = E15.ZMIANY[E16.swiat_los("tr", 201 + i, i)][0]["mnoznik"]
-        assert E16.RODZ_TR["tarcie"][0] <= v <= E16.RODZ_TR["tarcie"][1] < 2.0
+        assert any(a <= v <= b for a, b in E16.RODZ_TR["tarcie"]) and v < 2.0
     assert E15.ZMIANY[E16.swiat_los("tr", 5, 3)][0]["deg"] <= 7.0 and abs(E15.ZMIANY[E16.swiat_los("tr", 5, 3)][0]["deg"]) < 10.0
     assert {z for z, _ in E16.swiaty_testowe()} == {"t_tarcie", "t_rozmiar", "t_stol", "klocek", "t_naped", "t_srodek"}
     assert E16.swiat_los("wal", 300, 0) != E16.swiat_los("tr", 300, 0)  # role dają różne światy
