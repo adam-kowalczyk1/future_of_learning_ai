@@ -1,0 +1,26 @@
+[
+ {
+  "runda": 0,
+  "probek": 14386,
+  "r2_walidacja": -0.07400155067443848,
+  "srednia_poprawa_bledu_sondy": 0.007106086396375555,
+  "regula": "los"
+ },
+ {
+  "runda": 1,
+  "probek": 28760,
+  "r2_walidacja": -0.05020272731781006,
+  "srednia_poprawa_bledu_sondy": 0.02260195765758009,
+  "regula": "e161"
+ },
+ {
+  "runda": 2,
+  "probek": 43154,
+  "r2_walidacja": -0.019814610481262207,
+  "srednia_poprawa_bledu_sondy": 0.006424001993623154,
+  "regula": "e161"
+ },
+ {
+  "niespodzianka_r2": 0.522236555814743
+ }
+]
