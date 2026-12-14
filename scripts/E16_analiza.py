@@ -10,6 +10,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import E15_analiza as A  # noqa: E402
+import E16  # noqa: E402
 
 OUT = Path("logs/E16")
 ARMS = ("K0", "K0los", "K1", "K3", "E160", "E161", "E161s")
@@ -84,8 +85,9 @@ def main(tag="main"):
             st = json.loads((OUT / "strojenie" / b / "wynik.json").read_text())
             tl = json.loads((OUT / "trening" / b / "log.json").read_text())
             eps = sorted((OUT / "trening" / b).glob("r*_s*.npz"))
-            czas = sum(json.loads(str(np.load(f)["meta"]))["czas"] for f in eps)
-            pch = sum(json.loads(str(np.load(f)["meta"]))["pchniecia"] for f in eps)
+            metas = [json.loads(str(E16.lad(f)["meta"])) for f in eps]
+            czas = sum(m["czas"] for m in metas)
+            pch = sum(m["pchniecia"] for m in metas)
             kosz[b] = dict(E160_strojenie_pchniec=st["pchniecia"], E160_strojenie_czas_s=st["czas_s"], E161_trening_epizodow=len(eps), E161_trening_pchniec=pch, E161_trening_czas_s=czas,
                            wybor_E160=st["najlepsza"], srednie_s300_konfiguracji=st["srednie_s300"], wariant_etykiety=json.loads((OUT / "trening" / b / "wariant_etykiety.json").read_text()),
                            rundy=[x for x in tl if "runda" in x], niespodzianka_r2=[x for x in tl if "niespodzianka_r2" in x], wybor_rundy=json.loads((OUT / "strojenie" / b / "wynik_vnet.json").read_text()))

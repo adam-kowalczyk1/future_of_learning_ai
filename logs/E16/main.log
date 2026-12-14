@@ -1,0 +1,17 @@
+start E16 (trening, strojenie, walidacja) Mon Dec 14 09:09:51 CET 2026
+KW wariant etykiety: blok {'blok': -0.0014, 'blok4': -0.0046, 'lokalna': -0.0017, 'lokalna4': -0.0033}
+KW {'runda': 0, 'probek': 14386, 'r2_walidacja': -0.07400155067443848, 'srednia_poprawa_bledu_sondy': 0.007106086396375555, 'regula': 'los'}
+KW {'runda': 1, 'probek': 28760, 'r2_walidacja': -0.05020272731781006, 'srednia_poprawa_bledu_sondy': 0.02260195765758009, 'regula': 'e161'}
+KW {'runda': 2, 'probek': 43154, 'r2_walidacja': -0.019814610481262207, 'srednia_poprawa_bledu_sondy': 0.006424001993623154, 'regula': 'e161'}
+KW sieć niespodzianki (wtórna): R² walidacji 0.5222 | R² ridge 0.3605
+KW strojenie: wybór 22 {'w': [0.6165997442469, -0.3603136576368984, 0.0754091024447805, 0.7041153842972534], 'eps': 0.2} s300 0.775 | czysty koszt 0.715 | czysta niezgoda 0.703
+KW walidacja sieci wartości: {'vnet_r0.pt': 0.688, 'vnet_r1.pt': 0.72, 'vnet_r2.pt': 0.647} wybór vnet_r1.pt
+PR wariant etykiety: blok4 {'blok': 0.0012, 'blok4': 0.0064, 'lokalna': 0.0001, 'lokalna4': 0.0026}
+PR {'runda': 0, 'probek': 14388, 'r2_walidacja': -0.08724594116210938, 'srednia_poprawa_bledu_sondy': 0.04231527091193182, 'regula': 'los'}
+PR {'runda': 1, 'probek': 28775, 'r2_walidacja': -0.04988884925842285, 'srednia_poprawa_bledu_sondy': 0.03660998894638166, 'regula': 'e161'}
+PR {'runda': 2, 'probek': 43157, 'r2_walidacja': -0.05662333965301514, 'srednia_poprawa_bledu_sondy': 0.03867236708932021, 'regula': 'e161'}
+PR sieć niespodzianki (wtórna): R² walidacji 0.3316 | R² ridge 0.2733
+PR strojenie: wybór 6 {'w': [-0.21017870544866035, -0.4440095747101971, 0.9113393905597171, -0.401309873000524], 'eps': 0.3} s300 0.735 | czysty koszt 0.615 | czysta niezgoda 0.633
+PR walidacja sieci wartości: {'vnet_r0.pt': 0.635, 'vnet_r1.pt': 0.675, 'vnet_r2.pt': 0.685} wybór vnet_r2.pt
+start jednostek testowych Mon Dec 14 09:39:03 CET 2026
+koniec E16 0 Mon Dec 14 12:21:40 CET 2026

@@ -197,3 +197,7 @@ Raport `reports/Pytania integracja i myślenie.md`: tezy T-1 (przewaga pary = ś
 - **Mechanizm wykorzystania odpowiedzi** (pamięć epizodyczna / hipotezy) w Pracowni i w E15 — po E14 sieć nie korzysta z pojedynczych wyników.
 - Zamrożone do wyniku: E11b/c, wzrost sieci, EEG, modele językowe, E11P, AWS/GPU.
 
+
+## STAN 2026-12-14 11:30 UTC: E16-0/E16-1 skończone (Iteracja 109, ODRZUCONE; findings 1zz-j)
+- **Wniosek:** uczone oszacowanie wartości doświadczenia (etykieta = spadek błędu na sondach po bloku 5 pchnięć) nie bije losowych/zadaniowych celów ani dostrojonej stałej reguły; etykieta to szum (R² ≤ 0). Wybór wg niespodzianki szkodzi (−0,094).
+- **Kandydaci (nie uruchomieni, wymagają decyzji):** (a) odszumiona etykieta (dłuższy horyzont, powtórzenia tego samego doświadczenia przy różnych ziarnach uczenia); (b) E16-2 (wartość z niepewnością) — tylko jeśli (a) da R² > 0,05; (c) kiedy nauka po zmianie szkodzi (stół pochylony; kontrola zamrożona −0,194) — reguła „zamroź, jeśli próbka kontrolna się pogarsza”; (d) interferencja A→B (start niższy o 0,07–0,10).

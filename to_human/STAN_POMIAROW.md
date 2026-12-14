@@ -2,6 +2,11 @@
 
 Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny test ze zmianą znaku po ziarnach (12 ziaren → minimum 1/4096), chyba że napisano inaczej. Szczegóły i pełne liczby: `findings.md` (sekcje 1z–1zg), raporty `to_human/RAPORT_E*.md`.
 
+## E16-0 / E16-1 — czy sieć sama wybiera doświadczenia (Iteracja 109, 2026-12-14 11:30 UTC)
+- **Stan:** skończony. **Werdykt: ODRZUCONE.** E16-1 − E16-0 −0,009 [−0,021; +0,003], E16-1 − K0 −0,009 [−0,024; +0,008] (margines ±0,03); E16-0 nie bije K0 (+0,000).
+- **Liczby** (`logs/E16/main_analiza.json`): sukces po 300 pchnięciach K0 0,599, E16-0 0,599, E16-1 0,590, E16-1s 0,505; nauka minus zamrożone wagi: klocek +0,218, stół 10° −0,194; seria A→B: start niższy o 0,07–0,10.
+- **Zmiany po prerejestracji:** dopisek 1 (wariant etykiety, ramię E16-1s) i dopisek 2 (zakresy światów treningowych) — oba przed treningiem głównym, z danych treningowych. Raport: `to_human/RAPORT_E16.md` / `.html`.
+
 ## E2 — szybka pętla przy napędzie czy w komputerze (Iteracja 91)
 - **Stan:** skończony.
 - **Werdykt: POTWIERDZONE.** Para przy napędzie traci na opóźnieniu 0,0071 kosztu na krok wobec 0,0338 jednego modelu i 0,0429 tej samej pary w komputerze (12/12 ziaren, p = 1/4096).
