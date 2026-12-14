@@ -1,0 +1,26 @@
+{
+ "1": {
+  "wall_total_s": 9.669388055801392,
+  "wall_komp_srednia_s": 8.818947076797485,
+  "rss_max_mb": 394.559488,
+  "efektywnosc": 1.0
+ },
+ "2": {
+  "wall_total_s": 9.740993738174438,
+  "wall_komp_srednia_s": 8.705624103546143,
+  "rss_max_mb": 395.542528,
+  "efektywnosc": 1.013017214148401
+ },
+ "5": {
+  "wall_total_s": 10.377578973770142,
+  "wall_komp_srednia_s": 9.288337755203248,
+  "rss_max_mb": 396.558336,
+  "efektywnosc": 0.9494645122973899
+ },
+ "10": {
+  "wall_total_s": 21.747020959854126,
+  "wall_komp_srednia_s": 20.03192114830017,
+  "rss_max_mb": 402.030592,
+  "efektywnosc": 0.440244698025173
+ }
+}

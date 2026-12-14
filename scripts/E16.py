@@ -271,12 +271,17 @@ def trenuj_wartosc(X, y, grupy, ep, seed=0):
 
 
 # ---------------------------------------------------------------- adaptacja w świecie po zmianie
-def adaptuj(M, body, seed, zm, regula, idx, n=N_AD, oceny=OCENY, stare=True, par=None, vnet=None, eps=0.0, sonda_n=0, hist=None):
+def adaptuj(M, body, seed, zm, regula, idx, n=N_AD, oceny=OCENY, stare=True, par=None, vnet=None, eps=0.0, sonda_n=0, hist=None, lr_scale=1.0, kroki=None, f=F_NOWE, stare_t=None, sondy17=None, t_bl=OCENY):
     """n pchnięć w świecie po zmianie. regula: K0 (cel), K0los, K3 (cel; model bazowy K3), albo Pol: los, cel, e160, e161. Zwraca (wynik, model, próbki etykiet)."""
     t0 = time.time()
     w, k = E15.swiat(body, seed, zm, 7000 + 10 * seed + idx)
     rng = np.random.default_rng([seed, idx, 93])
     M.od = len(M.X)
+    kroki = KROKI_AD if kroki is None else kroki  # E17-0: tempo (lr_scale), liczba kroków, udział nowych danych (f); domyślnie jak E16
+    if lr_scale != 1.0:
+        for g in M.opt.param_groups:
+            g["lr"] *= lr_scale
+    bl, Ubl = {}, {}
     if regula in ("K0", "K1", "K3"):
         pol = E15.Cwicz(M, k, w, rng, "cel", hist)
     elif regula == "K0los":
@@ -293,16 +298,19 @@ def adaptuj(M, body, seed, zm, regula, idx, n=N_AD, oceny=OCENY, stare=True, par
     for t in range(n + 1):
         if t in oceny:
             krzywa[str(t)] = E15.ocena(M, body, seed, zm, t)
-            if stare and t in (0, n):
+            if stare and t in (stare_t if stare_t is not None else (0, n)):
                 stary[str(t)] = E15.ocena(M, body, seed, None, 1000 + t)
+        if sondy17 is not None and t in t_bl:
+            bl[str(t)] = {k_: blad_sondy(M, *v) for k_, v in sondy17.items()}
+            Ubl[str(t)] = float(M(sondy17["nowy"][0])[1].mean())
         if t == n:
             break
         wyn = pol.krok()
         if wyn is not None:
             M.dodaj(*wyn)
-        if (t + 1) % CO_UCZ == 0 and len(M.X) > M.od:
-            M.ucz_mix(KROKI_AD, F_NOWE)
-            n_ucz += KROKI_AD
+        if (t + 1) % CO_UCZ == 0 and len(M.X) > M.od and kroki > 0:
+            M.ucz_mix(kroki, f)
+            n_ucz += kroki
             if sonda_n and isinstance(pol, Pol):
                 Ebl.append(bledy_sondy(M, Xs, Ys))
                 for x in pol.rec[i0:]:  # pchnięcia tego bloku; 5 najbliższych sond (w przestrzeni cech pchnięcia) — etykieta lokalna
@@ -310,6 +318,8 @@ def adaptuj(M, body, seed, zm, regula, idx, n=N_AD, oceny=OCENY, stare=True, par
                 Slist += pol.err[i0:]
                 i0 = len(pol.rec)
     wyn = dict(krzywa=krzywa, stary=stary, kroki_uczenia=n_ucz, pchniecia=n + sonda_n, czas_s=time.time() - t0)
+    if sondy17 is not None:
+        wyn.update(bl=bl, U=Ubl)
     if sonda_n:
         wyn.update(e0=e0, e_koniec=blad_sondy(M, Xs, Ys), E=np.array(Ebl), S=np.array(Slist), nn=np.array([p[1] for p in prob]) if prob else np.zeros((0, 5), int), blk=np.array([p[2] for p in prob], int))
         prob = [p[0] for p in prob]
