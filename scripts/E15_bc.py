@@ -28,9 +28,10 @@ def plan_rozne(seed):
     return [(RAZNE[i], 400) for i in r]
 
 
-def faza1_plan(body, seed, plan, lr=1e-3, kroki=300):
+def faza1_plan(body, seed, plan, lr=None, kroki=300):
     """Dzieciństwo K3 (LP z E9) z wymianą świata między odcinkami planu [(zmiana, n), …]; odcinek „zwykly” = E9.Pchanie jak w E9. Model, statystyki rejonów i generatory ciągłe."""
     torch.manual_seed(seed)
+    lr = E15.lr_body(body) if lr is None else lr
     k = E9.BODIES[body]
     sym = k.sym
     rng = np.random.default_rng(5000 + seed)
@@ -57,7 +58,7 @@ class BC(E15.Jednostka):
             n1 = int(round(proc / 100 * RAZEM))
             M, hist = faza1_plan(self.body, self.seed, [("zwykly", n1)])
             E15.zapisz_model(M, hist, f)
-        return E15.wczytaj_model(f, self.seed)
+        return E15.wczytaj_model(f, self.seed, self.lr)
 
     def model_C(self, wariant):
         f = self.dir / f"f1_C{wariant}_{self.body}_s{self.seed}.pt"
@@ -65,14 +66,14 @@ class BC(E15.Jednostka):
             plan = plan_rozne(self.seed) if wariant == "rozne" else list(TRUDNOSC)
             M, hist = faza1_plan(self.body, self.seed, plan)
             E15.zapisz_model(M, hist, f)
-        return E15.wczytaj_model(f, self.seed)
+        return E15.wczytaj_model(f, self.seed, self.lr)
 
     def zad_B(self, proc, j):
         zm = E15.harmonogram(self.seed, E15.zmiany_rdzenia())[j]
         n2 = RAZEM - int(round(proc / 100 * RAZEM))
 
         def licz():
-            M, hist = self.model_B(proc) if proc else (E15.nowy_model(self.seed + 888), [[] for _ in range(E9.K_REG)])
+            M, hist = self.model_B(proc) if proc else (E15.nowy_model(self.seed + 888, self.lr), [[] for _ in range(E9.K_REG)])
             oc = tuple(sorted({0, 50, 100, 200, 300, n2}))
             r, M, hist = E15.faza2(M, hist, self.body, self.seed, zm, "cel", 30 + j, n=n2, oceny=oc, stare=False)
             r["zmiana"], r["n_dziecinstwa"], r["n_zadania"] = zm, RAZEM - n2, n2

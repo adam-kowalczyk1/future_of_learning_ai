@@ -144,6 +144,11 @@ class Cwicz:
         return wyn
 
 
+def lr_body(body):
+    """Współczynnik uczenia dobrany w E9 dla klocka (logs/E9/wybor.json: KW 0,001, PR 0,003) — ten sam dla wszystkich ramion i faz danego klocka."""
+    return json.loads((E9.OUT / "wybor.json").read_text())[body]["lr"]
+
+
 def nowy_model(seed, lr=1e-3):
     M = R4.ModelE(seed, lr, 5)
     return M
@@ -162,10 +167,11 @@ def wczytaj_E9(uczen, body, seed):
     return M
 
 
-def faza1(arm, body, seed, n_push=N1, lr=1e-3, kroki=300):
+def faza1(arm, body, seed, n_push=N1, lr=None, kroki=300):
     """Faza 1 (kopia E9.bieg dla uczniów L, LP, POMIESZANE z tym samym RNG i kolejnością operacji, więc K1 i K3 dają wagi E9) + K0 (LP z rejonami zawsze losowymi).
     Bez ocen w trakcie. Zwraca (model, historia rejonów LP, czas)."""
     torch.manual_seed(seed)
+    lr = lr_body(body) if lr is None else lr
     k = E9.BODIES[body]
     sym, t0 = k.sym, time.time()
     w = E9.Pchanie(k, seed=1000 + seed, lata=True)
@@ -269,6 +275,7 @@ def faza2(M, hist, body, seed, zmiana, regula, idx, n=N2, oceny=OCENY2, stare=Tr
 class Jednostka:
     def __init__(s, body, seed, tag):
         s.body, s.seed, s.tag = body, seed, tag
+        s.lr = lr_body(body)
         s.dir = OUT / tag
         s.dir.mkdir(parents=True, exist_ok=True)
         s.plik = s.dir / f"{body}_s{seed}.json"
@@ -296,7 +303,7 @@ class Jednostka:
                 M, hist, czas = faza1("K1" if arm == "K1" else arm, s.body, s.seed)
                 zapisz_model(M, hist, f)
                 s.w["skladowe"][f"f1_{arm}"] = dict(czas_s=czas, pchniecia=N1, kroki_uczenia=N1 // 25 * 300, zrodlo="liczone")
-        return wczytaj_model(f, s.seed)
+        return wczytaj_model(f, s.seed, s.lr)
 
     def wiedza_start(s, arm):
         M, hist = s.model(arm)
@@ -312,15 +319,15 @@ class Jednostka:
         def licz():
             if arm == "Z0":
                 if lancuch and j > 0:
-                    M, hist = wczytaj_model(s.dir / f"m_{pre.replace('|', '_')}_{s.body}_s{s.seed}.pt", s.seed)
+                    M, hist = wczytaj_model(s.dir / f"m_{pre.replace('|', '_')}_{s.body}_s{s.seed}.pt", s.seed, s.lr)
                 else:
-                    M, hist = nowy_model(s.seed + 777), [[] for _ in range(E9.K_REG)]
+                    M, hist = nowy_model(s.seed + 777, s.lr), [[] for _ in range(E9.K_REG)]
             elif lancuch and j > 0:
-                M, hist = wczytaj_model(s.dir / f"m_{pre.replace('|', '_')}_{s.body}_s{s.seed}.pt", s.seed)
+                M, hist = wczytaj_model(s.dir / f"m_{pre.replace('|', '_')}_{s.body}_s{s.seed}.pt", s.seed, s.lr)
             elif arm in ("K0", "K1", "K3", "POM", "D0", "D"):
                 M, hist = s.model(arm)
             elif arm in ("T0", "T1", "T2"):  # świeża sieć; T2 z statystykami rejonów z dzieciństwa K3
-                M, hist = nowy_model(s.seed + 777), (s.model("K3")[1] if arm == "T2" else [[] for _ in range(E9.K_REG)])
+                M, hist = nowy_model(s.seed + 777, s.lr), (s.model("K3")[1] if arm == "T2" else [[] for _ in range(E9.K_REG)])
             else:  # T3, T4: sieć po dzieciństwie K3; T4 z jego statystykami
                 M, h3 = s.model("K3")
                 hist = h3 if arm == "T4" else [[] for _ in range(E9.K_REG)]
@@ -336,7 +343,7 @@ class Jednostka:
         f = s.dir / f"m_{arm}_cel_L1_{s.body}_s{s.seed}.pt"
 
         def licz():
-            M, hist = wczytaj_model(f, s.seed)
+            M, hist = wczytaj_model(f, s.seed, s.lr)
             r, M, hist = faza2(M, hist, s.body, s.seed, zm, "cel", 20)
             r["zmiana"] = zm
             return r
@@ -345,7 +352,7 @@ class Jednostka:
     def obrot(s, arm):
         """E15-F: transfer do celu jakościowo innego niż przesuwanie — obrót w miejscu (cel ma to samo położenie, kąt inny o 60–150°); model po fazie 1 (Z0: nietrenowany)."""
         def licz():
-            M = nowy_model(s.seed + 777) if arm == "Z0" else s.model(arm)[0]
+            M = nowy_model(s.seed + 777, s.lr) if arm == "Z0" else s.model(arm)[0]
             we, k = swiat(s.body, s.seed, None, 8500 + s.seed)
             we.rng = np.random.default_rng([s.seed, 95])
             przew = lambda st, phi, sg, d: M(E9.cechy(st, phi, sg, d, k.sym))[0]
@@ -357,7 +364,7 @@ class Jednostka:
         zm = harmonogram(s.seed, zmiany_rdzenia())[j]
 
         def licz():
-            r, M, _ = faza2(nowy_model(s.seed + 888), [[] for _ in range(E9.K_REG)], s.body, s.seed, zm, "cel", 10 + j, n=NZ, oceny=(0, 300, 1000, NZ), stare=False)
+            r, M, _ = faza2(nowy_model(s.seed + 888, s.lr), [[] for _ in range(E9.K_REG)], s.body, s.seed, zm, "cel", 10 + j, n=NZ, oceny=(0, 300, 1000, NZ), stare=False)
             r["zmiana"] = zm
             return r
         return s.zrob(f"Zplus|cel|N{j}", licz)

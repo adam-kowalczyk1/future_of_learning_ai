@@ -15,12 +15,13 @@ if __name__ == "__main__":
     ap.add_argument("--tag", default="main")
     ap.add_argument("--do", required=True, help="po tej chwili (czas lokalny) nie zaczynaj nowych jednostek")
     ap.add_argument("--ziarna", type=int, nargs="+", default=list(range(12)))
+    ap.add_argument("--ciala", nargs="+", default=["KW", "PR"])
     a = ap.parse_args()
     import torch
     torch.set_num_threads(1)
     d = E15.OUT / a.tag
     d.mkdir(parents=True, exist_ok=True)
-    kolej = [(b, s) for s in a.ziarna for b in ("KW", "PR")]
+    kolej = [(b, s) for s in a.ziarna for b in a.ciala]
     koniec = time.mktime(time.strptime(a.do, "%Y-%m-%d %H:%M"))
     for b, s in kolej:
         if time.time() > koniec:
