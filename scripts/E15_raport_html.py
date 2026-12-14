@@ -71,6 +71,37 @@ def svg_slupki(dane, tytul, w=470, h=260, minv=None, maxv=None):
     return "".join(s) + "</svg>"
 
 
+def svg_rozrzut(jed, w=520, h=330):
+    """Punkty: (start, przyrost) dla każdej pary (jednostka, zadanie) ramion K0, K1, K3; proste regresji liniowej (wspólna dla trzech ramion)."""
+    ml, mb, mt = 46, 38, 30
+    pts = {a: [] for a in ("K0", "K1", "K3")}
+    for d in jed.values():
+        for a in pts:
+            for j in range(3):
+                r = d["skladowe"].get(f"{a}|cel|N{j}")
+                if r:
+                    c = np.array([r["krzywa"][str(t)]["sukces"] for t in T])
+                    pts[a].append((c[0], np.trapezoid(c - c[0], T) / 300))
+    X = lambda v: ml + (w - ml - 10) * v
+    Y = lambda v: mt + (h - mt - mb) * (1 - (v + 0.3) / 0.8)
+    s = [f'<svg width="{w}" height="{h}" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11"><text x="{w / 2}" y="16" text-anchor="middle" font-size="13" font-weight="bold">start a przyrost (każdy punkt = jednostka × zadanie)</text>']
+    for v in np.arange(0, 1.01, 0.2):
+        s.append(f'<line x1="{X(v):.1f}" x2="{X(v):.1f}" y1="{mt}" y2="{h - mb}" stroke="#eee"/><text x="{X(v):.1f}" y="{h - mb + 14}" text-anchor="middle">{v:.1f}</text>')
+    for v in np.arange(-0.3, 0.51, 0.1):
+        s.append(f'<line x1="{ml}" x2="{w - 10}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="#eee"/><text x="{ml - 5}" y="{Y(v) + 4:.1f}" text-anchor="end">{v:.1f}</text>')
+    s.append(f'<text x="{w / 2}" y="{h - 4}" text-anchor="middle">sukces w t = 0 (start)</text><text transform="rotate(-90 12 {h / 2})" x="12" y="{h / 2}" text-anchor="middle">pole przyrostu</text>')
+    allp = np.array([q for v in pts.values() for q in v])
+    for a, v in pts.items():
+        for x, y in v:
+            s.append(f'<circle cx="{X(x):.1f}" cy="{Y(y):.1f}" r="2.5" fill="{KOL[a]}" opacity="0.55"/>')
+    if len(allp) > 3:
+        b = np.polyfit(allp[:, 0], allp[:, 1], 1)
+        s.append(f'<line x1="{X(0):.1f}" y1="{Y(b[1]):.1f}" x2="{X(1):.1f}" y2="{Y(b[0] + b[1]):.1f}" stroke="black" stroke-width="2"/><text x="{X(0.55):.1f}" y="{Y(b[0] * 0.55 + b[1]) - 8:.1f}">nachylenie {b[0]:+.2f}</text>')
+    for i, a in enumerate(pts):
+        s.append(f'<rect x="{ml + 8 + 50 * i}" y="{mt + 2}" width="10" height="10" fill="{KOL[a]}"/><text x="{ml + 21 + 50 * i}" y="{mt + 11}">{a}</text>')
+    return "".join(s) + "</svg>"
+
+
 def przyrosty(jed, arm, reg="cel", rodzaj="N", j=None, pole="przyrost"):
     v = []
     for d in jed.values():
@@ -99,6 +130,8 @@ def main(tag, wyjscie):
     h.append("</div><h2>Wiedza początkowa (t = 0) i szybkość uczenia (pole przyrostu ponad własny start)</h2><div class='r'>")
     h.append(svg_slupki({a: (*przyrosty(jed, a, pole="start"), KOL[a]) for a in arms}, "A. wiedza początkowa: sukces tuż po zmianie"))
     h.append(svg_slupki({a: (*przyrosty(jed, a), KOL[a]) for a in arms}, "B/D. szybkość: pole przyrostu w 300 pchnięciach"))
+    h.append("</div><h2>Dlaczego miara „przyrost ponad własny start” myli: im niższy start, tym większy przyrost</h2><div class='r'>")
+    h.append(svg_rozrzut(jed))
     h.append("</div><h2>Seria z przenoszeniem wag: przyrost na kolejnych zadaniach</h2><div class='r'>")
     for a_ in arms:
         pass
