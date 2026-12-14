@@ -2,6 +2,10 @@
 
 Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny test ze zmianą znaku po ziarnach (12 ziaren → minimum 1/4096), chyba że napisano inaczej. Szczegóły i pełne liczby: `findings.md` (sekcje 1z–1zg), raporty `to_human/RAPORT_E*.md`.
 
+## E17-1 — potwierdzenie „tempo adaptacji ×¼” (Iteracja 112, 2026-12-14 21:05 UTC)
+- **Stan:** skończony. **Werdykt: NIEROZSTRZYGNIĘTE.** Szkoda stołu zmniejszona ~4× (kandydat −0,049 / −0,045 wobec −0,223 / −0,145 standardu), ale nie usunięta (margines −0,05); korzyści zachowane; stary świat nadal cierpi przy stole 14° (−0,171); łańcuchy A = stół: deficyt startu −0,164 → −0,048.
+- **Raport:** `to_human/RAPORT_E17_1.md` / `.html`; odpowiedź o interakcjach: korzyść narasta przez 100–300 pchnięć (t½ ≈ 100), szkoda stołu już po 5–10.
+
 ## E17-0 — dlaczego dalsze uczenie szkodzi na stole, a pomaga przy innym klocku (Iteracja 111, 2026-12-14 18:15 UTC)
 - **Stan:** skończony (diagnostyka, bez werdyktu). Kandydat „tempo adaptacji ×¼” do niezależnego potwierdzenia (E17-1, czeka na decyzję).
 - **Liczby** (`logs/E17/analiza_*.json`): stół uczenie − zamrożone −0,194; z tempem ×¼: +0,012 [−0,035; +0,060], korzyści +0,172 wobec +0,158; 5 z 6 zmian wykrywalnych w ≤ 20 pchnięciach.

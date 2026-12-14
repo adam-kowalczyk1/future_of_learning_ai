@@ -209,3 +209,7 @@ Raport `reports/Pytania integracja i myślenie.md`: tezy T-1 (przewaga pary = ś
 ## STAN 2026-12-14 18:15 UTC: E17-0 skończone (Iteracja 111, findings 1zz-l)
 - **Następny (czeka na decyzję): E17-1 — niezależne potwierdzenie „tempo adaptacji ×¼”** na zarezerwowanych ziarnach bazowych 20–31 i nowych wielkościach zmian (stół 7° i 14°, napęd 0,7, tarcie ×3, rozmiar 0,7, inny klocek), z łańcuchem A→B i eksploracyjną komórką ×⅛; kryteria jak w raporcie (RAPORT_E17_0.md). Gdy potwierdzi — bramka COMMIT/HOLD/TEMP (E17_PROJEKT_TEORETYCZNY.md) odłożona; wskazówka na później: spójność kierunku reszty odróżnia stół od klocka/napędu (AUC 0,79, eksploracyjnie).
 - X6 (kara za niezgodę w planiście) nie uruchomiony: P nie zachodzi.
+
+## STAN 2026-12-14 21:05 UTC: E17-1 skończone (Iteracja 112, NIEROZSTRZYGNIĘTE, findings 1zz-m)
+- **Następny kandydat (czeka na decyzję, E18 nie rozpoczęty):** E17-2 — akceptacja aktualizacji po sprawdzeniu na wstrzymanych własnych pchnięciach (cofnij blok, jeśli błąd na świeżych, nieużytych własnych pchnięciach wzrósł); nowe ziarna 32–43, kryteria jak w E17-1. Uzasadnienie: tempo jest tępym regulatorem dawki, szkoda stołu pojawia się w pierwszych 5–10 interakcjach i jest widoczna jako wzrost błędu na nowych własnych obserwacjach.
+- Zarezerwowane do potwierdzeń: ziarna 32–43.
