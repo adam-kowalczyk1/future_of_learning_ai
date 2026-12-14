@@ -1,13 +1,13 @@
 # Raport poranny E15 — dzieciństwo w świecie pchania (noc 13→14 grudnia 2026)
 
 ## Podsumowanie dla Ciebie (15 zdań)
-1. Przez noc wykonałem pilot i pełny bieg główny E15 (24 jednostki: 12 ziaren × 2 klocki, 1512 składowych) oraz pięć eksploracyjnych eksperymentów (D, E, F, B, C), za 0 USD i bez AWS.
-2. **Werdykt wg prerejestracji: NIEROZSTRZYGNIĘTE** — ani losowe (K1), ani sterowane postępem uczenia (K3) dzieciństwo nie jest istotnie szybsze od uczenia zadaniowego od początku (K0): różnica szybkości K3 − K0 to +0,001 [−0,018; +0,022], K1 − K0 +0,021 [−0,006; +0,048].
+1. Przez noc wykonałem pilot i pełny bieg główny E15 (24 jednostki: 12 ziaren × 2 klocki, 1512 składowych) oraz pięć eksploracyjnych eksperymentów (D, E, F, B, C) i replikację na nowych ziarnach, za 0 USD i bez AWS.
+2. **Werdykt wg prerejestracji: NIEROZSTRZYGNIĘTE** — ani losowe (K1), ani sterowane postępem uczenia (K3) dzieciństwo nie jest istotnie szybsze od uczenia zadaniowego od początku (K0): różnica szybkości K3 − K0 to +0,001 [−0,018; +0,022], K1 − K0 +0,021 [−0,006; +0,048]; replikacja na 12 nowych jednostkach (ziarna 12–17) powtórzyła ten wzorzec.
 3. Nominalna przewaga K1 to artefakt miary: K1 ma niższy start (0,542 wobec 0,582), więc ma więcej miejsca na przyrost; po kontroli startu różnica to +0,002 [−0,019; +0,024].
 4. **Dzieciństwo daje wiedzę, nie szybkość uczenia:** tuż po zmianie świata K0 i K3 mają sukces 0,58, uczeń od zera 0,00, a po 300 pchnięciach 0,60–0,61 wobec 0,42 u ucznia od zera i 0,57 u ucznia od zera z całym budżetem (2300 pchnięć).
 5. Ta przewaga zależy od świata: przy stole pochylonym o 10° uczeń od zera ma 0,03, a po dzieciństwie 0,44–0,45; przy innym klocku jest odwrotnie (0,53–0,55 po dzieciństwie wobec 0,81 od zera).
 6. Reguła postępu uczenia (K3) nie wygrywa z prostszą regułą K0 (losowe cele): start +0,002, wynik końcowy +0,010 [−0,014; +0,038], więc przewaga LP z E9 pochodzi z celowości, a nie z wyboru rejonów według postępu.
-7. Nie ma dowodu na uczenie się uczenia: nachylenie przyrostu w serii to +0,039 [−0,006; +0,083] u K3, a doświadczenie z wcześniejszymi zmianami wręcz obniża start na kolejnej (K0/K3 w zadaniu 3: −0,136 i −0,115, oba istotne).
+7. Nie ma dowodu na uczenie się uczenia: nachylenie przyrostu w serii (+0,039 [−0,006; +0,083] u K3) znika po kontroli startu, a doświadczenie z wcześniejszymi zmianami wręcz obniża start na kolejnej (K0/K3 w zadaniu 3: −0,136 i −0,115, oba istotne).
 8. Zachowane statystyki eksploracji K3 nie przyspieszają nauki ani świeżej sieci (+0,002 [−0,014; +0,017]), ani sieci po dzieciństwie (+0,004 [−0,013; +0,021]): przenosi się wiedza w wagach, nie strategia.
 9. Wiedza przenosi się też na jakościowo inny cel (obrót w miejscu: 0,75–0,81 wobec 0,04 od zera), ale to transfer wiedzy, nie meta-uczenie.
 10. Kontrole zadziałały (pomieszane skutki i uczeń od zera mają start ≈ 0, zgodność wag z E9 jest dokładnie 0 dla obu klocków).
@@ -24,7 +24,7 @@
 - Uzupełniłem prerejestrację (PREREG, Iteracja 108, dopiski 1–8) przed pilotem, przed biegiem głównym, po nim i po powtórce PR.
 - **Pilot** (KW 100, KW 101, PR 100; ziarna rozłączne z biegiem głównym), ok. 39 minut na jednostkę; powtórzony po zmianie listy zmian (stary: `logs/E15/pilot_stara_lista/`).
 - **Bieg główny:** ziarna 0–11 × KW, PR, 9 procesów; KW 22:55–02:09; **PR powtórzony** 02:28–03:58 po wykryciu błędu lr (nieważne wyniki PR: `logs/E15/main_PR_zly_lr/`).
-- **Eksploracyjne** (rejestrowane przed pomiarem): D ciekawość, E powrót A→B→A, F obrót w miejscu, B długość dzieciństwa, C różnorodność dzieciństwa.
+- **Eksploracyjne** (rejestrowane przed pomiarem): D ciekawość, E powrót A→B→A, F obrót w miejscu, B długość dzieciństwa, C różnorodność dzieciństwa; **E15-R replikacja** na nowych ziarnach 12–17 (12 jednostek, 05:24–06:42).
 - **E16:** projekt teoretyczny i krytyka (`to_human/E16_PROJEKT_TEORETYCZNY.md`), bez implementacji.
 
 ## 2. Ile eksperymentów zakończyłem
@@ -32,7 +32,7 @@ Bieg główny: 24 jednostki × 63 składowe (4 pomiary startu, 5 ramion × 5 zad
 
 ## 3. Ile trwały obliczenia
 - Ważny bieg główny: 29,9 godziny pracy procesów, 724 800 pchnięć, 8,7 mln kroków nauki. Nieważny pierwszy bieg PR kosztował dodatkowo ok. 13 godzin procesów.
-- Zegarowo: KW 3,2 h na 9 procesach, powtórka PR 1,5 h na 12 procesach.
+- Zegarowo: KW 3,2 h na 9 procesach, powtórka PR 1,5 h na 12 procesach, E15-B/C ok. 2,6 h, replikacja 1,3 h na 12 procesach (ok. 15,6 h procesów).
 - Czas składowej: faza 1 ok. 55–75 s na ramię, zadanie fazy 2 ok. 60–70 s (K), 80–96 s (POM, Z0, T), Z+ 122 s na zadanie (2300 pchnięć). Pamięć ok. 480 MB na proces. Mac na zasilaczu, bez ostrzeżeń cieplnych.
 
 ## 4. Najważniejsze wyniki liczbowe
@@ -107,6 +107,12 @@ Różnice wyniku końcowego względem c = 0% (sparowane po jednostce): 10% +0,00
 **E15-C — różnorodność dzieciństwa** (start / przyrost po 300 pchnięciach): stabilny świat (K3) 0,584 / +0,003; różne światy 0,569 [0,550; 0,590] / +0,003; stopniowa trudność 0,581 [0,550; 0,612] / −0,001. **Brak różnicy** — ani wyższy start, ani szybsze uczenie. Według zmiany (start → po 300): inny klocek stabilny 0,37 → 0,55, różne 0,35 → 0,58, trudność 0,37 → 0,54; stół 0,64 → 0,44, 0,61 → 0,42, 0,66 → 0,43; tarcie ×2 0,67 → 0,70, 0,67 → 0,65, 0,66 → 0,65. Przewidywania: różne światy lepsze niż stabilny na innej fizyce — nie; stopniowa trudność lepsza na tarciu ×2 — nie.
 
 
+## 8c. Replikacja E15-R (ziarna 12–17 × KW, PR; 12 jednostek; zarejestrowana przed pomiarem; pomocnicza, werdykt E15 się nie zmienia)
+- **Wzorzec się powtórzył.** Replikacja osobno: K3 − K0 szybkość −0,013 [−0,030; +0,005], start +0,003; K1 − K0 szybkość +0,040 [+0,015; +0,064] (p_Holm 0,026) przy starcie −0,052; po kontroli startu K1 − K0 +0,018 [−0,007; +0,044]. Przewidywanie (0,8) „wzorzec się powtarza” — tak.
+- **Wynik łączny, eksploracyjny** (36 jednostek, ziarna 0–17; dołożenie danych po obejrzeniu wyniku nie jest potwierdzeniem): K3 − K0 szybkość **−0,003 [−0,018; +0,012]** (mieści się w ±0,02: nie wykryto efektu większego niż 0,02), start +0,002 [−0,011; +0,014], wynik końcowy +0,003 [−0,017; +0,024]; K1 − K0 szybkość +0,027 [+0,006; +0,048] (p_Holm 0,024), ale start −0,044 [−0,062; −0,027], a po kontroli startu +0,007 [−0,009; +0,025]; K3 − K1 −0,031 w szybkości, +0,046 w starcie.
+- **Nachylenie przyrostu w serii zadań** (łącznie): K0 +0,039 [−0,002; +0,080], K1 +0,024, **K3 +0,053 [+0,014; +0,090]**, ale z kontrolą startu K3 +0,002 [−0,030; +0,034], K0 +0,001, K1 −0,002 — rosnący przyrost wynika z malejącego startu (interferencja), nie z przyspieszenia uczenia.
+- **Jedna niespójność do sprawdzenia:** przeszczep statystyk na sieci po dzieciństwie (T4 − T3) w ziarnach 0–11 +0,004 [−0,013; +0,021], w ziarnach 12–17 +0,037 [+0,019; +0,056], łącznie +0,015 [+0,001; +0,029]; dla świeżej sieci (T2 − T1) −0,001 [−0,013; +0,011]. Możliwy mały efekt zachowanych statystyk tylko tam, gdzie sieć ma już wiedzę — wymaga osobnego, zarejestrowanego sprawdzenia.
+
 ## 9. Błędy metodologiczne, które nadal mogą występować
 1. **Miara szybkości wrażliwa na start** (przyrost ponad własny start): ramię z niższym startem ma większy przyrost. Dlatego dodałem analizę post hoc z kontrolą startu i wynik końcowy; prerejestrowany werdykt zachowałem. Efekt sufitu: w 86 z 216 niezależnych składowych K0/K1/K3 start jest już ≥ Z+ (głównie stół).
 2. **Szum oceny:** 50 celów na ocenę, błąd standardowy ok. 0,07 na pojedynczej ocenie; tłumi go średnia po 24 jednostkach i 3 zadaniach, ale start t=0 jest szumny i wchodzi do przyrostu.
@@ -115,13 +121,13 @@ Różnice wyniku końcowego względem c = 0% (sparowane po jednostce): 10% +0,00
 5. **Ta sama reguła ćwiczeń w fazie 2 dla wszystkich** (losowy cel, przewidywany koszt), więc badamy tylko to, co przynosi dzieciństwo, a nie strategię zdobywania wiedzy po zmianie.
 6. **Błąd wykryty po pierwszym biegu:** zły lr dla PR. Powtórka policzona od zera, ale wyniki KW i PR powstały w dwóch przebiegach z tym samym kodem poza poprawką lr; zgodność K1/K3 z E9 sprawdzona dla KW ziarno 0 i PR ziarno 3.
 7. Jedna architektura (5 małych sieci), jeden budżet (2000 + 300), jeden świat; wniosek negatywny dotyczy tej metody, nie samej idei dzieciństwa.
-8. Porównania eksploracyjne bez korekty wielokrotnych porównań; dane pośrednie oglądałem w trakcie biegu (bez zmian planu).
+8. Porównania eksploracyjne bez korekty wielokrotnych porównań; dane pośrednie oglądałem w trakcie biegu (bez zmian planu); wynik łączny z replikacją jest eksploracyjny (opcjonalne dokładanie danych).
 
 ## 10. Czy dzieciństwo przyspiesza późniejsze uczenie?
 **Nie w znaczeniu szybkości uczenia** (po kontroli startu różnice K − K0 ≈ 0 ± 0,02; werdykt NIEROZSTRZYGNIĘTE, bliżej „brak efektu” niż „efekt”). **Tak w znaczeniu wiedzy:** celowe dzieciństwo daje wysoki start i przy części światów (stół) znacznie wyższy wynik przy równym budżecie, ale w innych (inny klocek) szkodzi w porównaniu z uczeniem od zera.
 
 ## 11. Czy mamy dowody na uczenie się uczenia?
-**Nie.** Trzy niezależne sprawdziany: (a) przeszczep statystyk eksploracji nie przyspiesza nauki (+0,002 [−0,014; +0,017]; +0,004 [−0,013; +0,021]); (b) nachylenie przyrostu w serii zadań nie jest wyraźnie dodatnie (K3 +0,039 [−0,006; +0,083], K0 +0,034, K1 +0,016); (c) doświadczenie z poprzednimi zmianami nie podnosi startu na następnej, tylko go obniża (K0/K3 w zadaniu 3: −0,136 [−0,231; −0,053] i −0,115 [−0,197; −0,041]). Przenosi się wiedza (wagi), strategia nie.
+**Nie.** Trzy niezależne sprawdziany: (a) przeszczep statystyk eksploracji nie przyspiesza nauki (+0,002 [−0,014; +0,017]; +0,004 [−0,013; +0,021]); (b) nachylenie przyrostu w serii zadań nie jest wyraźnie dodatnie (K3 +0,039 [−0,006; +0,083], K0 +0,034, K1 +0,016), a w danych łącznych (36 jednostek) po kontroli startu wynosi ≈ 0 (K3 +0,002 [−0,030; +0,034]); (c) doświadczenie z poprzednimi zmianami nie podnosi startu na następnej, tylko go obniża (K0/K3 w zadaniu 3: −0,136 [−0,231; −0,053] i −0,115 [−0,197; −0,041]). Przenosi się wiedza (wagi), strategia nie.
 
 ## 12. Co system wykształcił samodzielnie
 - Model w przód skutku pchnięcia (5 sieci) uczony wyłącznie ze skutków własnych pchnięć; przenosi się częściowo na nowe fizyki (start 0,54–0,58 wobec 0,76–0,79 na świecie wyjściowym) i na cel „obrót w miejscu”.
