@@ -108,6 +108,25 @@ def x4_strumienie(body, seed, zm, rola, pilot):
     return dict(strumienie=out, pchniecia=sum(len(s) for s in out))
 
 
+def x5(body, seed, par, pilot):
+    """X5: łańcuch A→B (jak w E16 dla K0) z czynnikami: wagi po A {zachowane, reset do bazy} × bufor {z danymi A, bez A}. Mierzy start i koniec na B."""
+    sw = swiaty()
+    A, B = sw[seed % len(sw)], sw[(seed + 3) % len(sw)]
+    M0 = E16.baza(body, seed)
+    n0 = len(M0.X)
+    M = E16.baza(body, seed)
+    E16.adaptuj(M, body, seed, A, "K0", 10, oceny=(), stare=False)
+    if par["wagi"] == "reset":
+        M.Z.load_state_dict(M0.Z.state_dict())
+        M.opt = torch.optim.Adam(M.Z.parameters(), lr=E15.lr_body(body))
+    if par["bufor"] == "bezA":
+        M.X, M.Y, M.Wb = M.X[:n0], M.Y[:n0], M.Wb[:n0]
+    sd = sondy(body, seed, B, pilot)
+    rb, _, _ = E16.adaptuj(M, body, seed, B, "K0", 11, oceny=(0, 300), stare=True, stare_t=(0, 300), sondy17=sd, t_bl=(0, 300))
+    rb.update(A=A, B=B, pchniecia=2 * E16.N_AD)
+    return rb
+
+
 def komp(a):
     exp, body, seed, klucz, par, pilot = a
     torch.set_num_threads(1)
@@ -117,7 +136,9 @@ def komp(a):
     t0 = time.time()
     zm = par.get("zm")
     j = swiaty().index(zm) if zm in swiaty() else 99
-    if exp == "x4":
+    if exp == "x5":
+        r = x5(body, seed, par, pilot)
+    elif exp == "x4":
         r = x4_strumienie(body, seed, zm, par["rola"], pilot)
     elif exp == "x1":
         r = x1_zamrozony(body, seed, zm, j, pilot) if par["ramie"] == "zamrozony" else x1_uczenie(body, seed, zm, j, pilot)
@@ -132,7 +153,7 @@ def komp(a):
 
 def zadania(exp, pilot):
     sw = swiaty()
-    ss = [PILOT_SEED] if pilot else (SEEDY_X3 if exp in ("x2", "x3") else SEEDY)
+    ss = [PILOT_SEED] if pilot else (SEEDY_X3 if exp in ("x2", "x3", "x5") else SEEDY)
     sw_ = sw[:2] if pilot else sw
     if exp == "x2":
         sw_ = [z for z in ("t_stol", "klocek", "t_naped") if (not pilot or z in sw_ or True)]
@@ -150,6 +171,10 @@ def zadania(exp, pilot):
                 for z in sw_:
                     for l, k in cells:
                         Z.append((exp, b, s, f"lr{l}_st{k}__{z}", dict(zm=z, lr=l, kroki=k), pilot))
+            elif exp == "x5":
+                for w_ in ("zachowaj", "reset"):
+                    for b_ in ("zA", "bezA"):
+                        Z.append((exp, b, s, f"{w_}_{b_}", dict(wagi=w_, bufor=b_), pilot))
             elif exp == "x2":
                 for z in sw_:
                     for nm, fv in (("nowe", 1.0), ("pula", None)):

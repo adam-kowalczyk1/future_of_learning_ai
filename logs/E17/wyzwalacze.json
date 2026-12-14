@@ -1,0 +1,59 @@
+{
+ "zrodlo": "analiza_x1.json, świat t_stol, t = 300 wobec 0, ramię uczenie",
+ "flagi": {
+  "N": true,
+  "S": true,
+  "P": false,
+  "U_dol": false
+ },
+ "blad_wzgl": {
+  "nowy": [
+   0.11277586528801803,
+   [
+    0.0314170856125488,
+    0.23002628476063516
+   ]
+  ],
+  "zad": [
+   0.19390081750464727,
+   [
+    0.06105534808673484,
+    0.3648258700354523
+   ]
+  ],
+  "stary": [
+   1.9463210471999537,
+   [
+    0.6872863191681181,
+    3.8808261257774266
+   ]
+  ]
+ },
+ "U_wzgl": [
+  5.6351756119081715,
+  [
+   2.7886970034904834,
+   9.034920566131992
+  ]
+ ],
+ "delta_nowy_300": [
+  -0.19416666666666668,
+  [
+   -0.2758333333333333,
+   -0.11414583333333324
+  ]
+ ],
+ "X2": {
+  "wyzwalacz": "N lub S",
+  "uruchomic": true
+ },
+ "X5": {
+  "wyzwalacz": "S lub efekt X2 >= 0,05",
+  "uruchomic": true
+ },
+ "X6": {
+  "wyzwalacz": "P",
+  "uruchomic": false,
+  "uwaga": "nie uruchamiam bez zgody użytkownika"
+ }
+}
