@@ -179,6 +179,30 @@ def x4():
     return out
 
 
+def x5():
+    d5 = wczytaj("x5")
+    U = jednostki(d5)
+    if not U:
+        return {}
+    cells = ["zachowaj_zA", "zachowaj_bezA", "reset_zA", "reset_bezA"]
+    out = dict(jednostek=len(U), komorki={})
+    # odniesienie: start na B z modelu bazowego = E16 'K0|B' t = 0; kontrola odtworzenia: zachowaj_zA vs E16 lancuch|K0
+    ref = {}
+    for b, sd in U:
+        e16 = json.loads(Path(f"logs/E16/main/{b}_s{sd}.json").read_text())["skladowe"]
+        B = d5[(b, sd, "zachowaj_zA")]["B"]
+        ref[(b, sd)] = dict(start_baza=e16[f"K0|{B}"]["krzywa"]["0"]["sukces"], koniec_baza=e16[f"K0|{B}"]["krzywa"]["300"]["sukces"], lanc0=e16["lancuch|K0"]["krzywa_B"]["0"]["sukces"], lanc300=e16["lancuch|K0"]["krzywa_B"]["300"]["sukces"])
+    out["odtworzenie_E16_lancuch"] = bool(all(d5[(b, sd, "zachowaj_zA")]["krzywa"]["0"]["sukces"] == ref[(b, sd)]["lanc0"] and d5[(b, sd, "zachowaj_zA")]["krzywa"]["300"]["sukces"] == ref[(b, sd)]["lanc300"] for b, sd in U))
+    for c in cells:
+        o = {}
+        o["start_minus_baza"] = ci([d5[(b, sd, c)]["krzywa"]["0"]["sukces"] - ref[(b, sd)]["start_baza"] for b, sd in U])
+        o["koniec_minus_baza"] = ci([d5[(b, sd, c)]["krzywa"]["300"]["sukces"] - ref[(b, sd)]["koniec_baza"] for b, sd in U])
+        o["koniec_minus_zachowaj_zA"] = ci([d5[(b, sd, c)]["krzywa"]["300"]["sukces"] - d5[(b, sd, "zachowaj_zA")]["krzywa"]["300"]["sukces"] for b, sd in U])
+        o["blad_start_nowy_wzgl_bazy"] = ci([d5[(b, sd, c)]["bl"]["0"]["nowy"] / (d5[(b, sd, "reset_bezA")]["bl"]["0"]["nowy"] + 1e-9) - 1 for b, sd in U])
+        out["komorki"][c] = o
+    return out
+
+
 def zasoby():
     out = {}
     for e in ("x1", "x2", "x3", "x4"):
@@ -206,6 +230,8 @@ if __name__ == "__main__":
         o = x3(None)
     elif e == "x4":
         o = x4()
+    elif e == "x5":
+        o = x5()
     else:
         o = zasoby()
     (OUT / f"analiza_{e}.json").write_text(json.dumps(o, indent=1, default=float))
