@@ -1,0 +1,6 @@
+KW 100 {'None': 0.74, 'naped0.9': 0.66, 'naped0.85': 0.48, 'naped0.8': 0.26, 'naped0.7': 0.08, 'srodek10': 0.64, 'srodek15': 0.56, 'srodek20': 0.0, 'tarcie2.0': 0.62, 'rozmiar1.3': 0.6, 'stol10': 0.62, 'klocek': 0.26}
+KW 101 {'None': 0.8, 'naped0.9': 0.76, 'naped0.85': 0.56, 'naped0.8': 0.3, 'naped0.7': 0.1, 'srodek10': 0.64, 'srodek15': 0.52, 'srodek20': 0.0, 'tarcie2.0': 0.72, 'rozmiar1.3': 0.64, 'stol10': 0.56, 'klocek': 0.34}
+PR 100 {'None': 0.76, 'naped0.9': 0.58, 'naped0.85': 0.34, 'naped0.8': 0.2, 'naped0.7': 0.12, 'srodek10': 0.8, 'srodek15': 0.7, 'srodek20': 0.66, 'tarcie2.0': 0.8, 'rozmiar1.3': 0.68, 'stol10': 0.56, 'klocek': 0.38}
+PR 101 {'None': 0.76, 'naped0.9': 0.72, 'naped0.85': 0.5, 'naped0.8': 0.24, 'naped0.7': 0.08, 'srodek10': 0.76, 'srodek15': 0.7, 'srodek20': 0.7, 'tarcie2.0': 0.8, 'rozmiar1.3': 0.6, 'stol10': 0.58, 'klocek': 0.48}
+sukces zerowy: {'None': 0.765, 'naped0.9': 0.68, 'naped0.85': 0.47, 'naped0.8': 0.25, 'naped0.7': 0.095, 'srodek10': 0.71, 'srodek15': 0.62, 'srodek20': 0.34, 'tarcie2.0': 0.735, 'rozmiar1.3': 0.63, 'stol10': 0.58, 'klocek': 0.365}
+spadek: {'naped0.9': 0.085, 'naped0.85': 0.295, 'naped0.8': 0.515, 'naped0.7': 0.67, 'srodek10': 0.055, 'srodek15': 0.145, 'srodek20': 0.425, 'tarcie2.0': 0.03, 'rozmiar1.3': 0.135, 'stol10': 0.185, 'klocek': 0.4}

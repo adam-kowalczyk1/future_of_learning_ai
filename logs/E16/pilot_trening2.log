@@ -1,0 +1,4 @@
+KW wariant etykiety: blok {'blok': -0.0022, 'blok4': -0.0116, 'lokalna': -0.0036, 'lokalna4': -0.0089}
+KW {'runda': 0, 'probek': 4800, 'r2_walidacja': -0.013808012008666992, 'srednia_poprawa_bledu_sondy': 0.027936032210096513, 'regula': 'los'}
+KW {'runda': 1, 'probek': 9600, 'r2_walidacja': -0.0022995471954345703, 'srednia_poprawa_bledu_sondy': 0.004609565922542545, 'regula': 'e161'}
+KONIEC

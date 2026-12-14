@@ -1,0 +1,19 @@
+[
+ {
+  "runda": 0,
+  "probek": 4793,
+  "r2_walidacja": -0.016961097717285156,
+  "srednia_poprawa_bledu_sondy": 0.027936032210096513,
+  "regula": "los"
+ },
+ {
+  "runda": 1,
+  "probek": 9583,
+  "r2_walidacja": -0.008796095848083496,
+  "srednia_poprawa_bledu_sondy": -0.036973768781410093,
+  "regula": "e161"
+ },
+ {
+  "niespodzianka_r2": 0.41437458992004395
+ }
+]

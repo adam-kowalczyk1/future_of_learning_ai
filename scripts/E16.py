@@ -31,7 +31,7 @@ N_AD, OCENY = 300, (0, 50, 100, 200, 300)
 D_WEJ = 18
 RODZ_TR = dict(tarcie=(0.4, 1.6), masa=(0.5, 2.0), rozmiar=(0.8, 1.2), stol=(2.0, 7.0))
 USTAW = dict(swiaty_tr=48, rundy=3, ep_vnet=60, konfig=24, swiaty_wal=8, sonda=30)  # duże; pilot nadpisuje
-PILOT = dict(swiaty_tr=8, rundy=2, ep_vnet=20, konfig=4, swiaty_wal=4, sonda=20)
+PILOT = dict(swiaty_tr=16, rundy=2, ep_vnet=20, konfig=4, swiaty_wal=4, sonda=20)
 
 
 # ---------------------------------------------------------------- światy
@@ -59,6 +59,12 @@ def swiaty_testowe():
     nw = json.loads(f.read_text()) if f.exists() else dict(naped=0.8, srodek=15.0)
     E15.ZMIANY.update(t_tarcie=spec("tarcie", 2.0), t_rozmiar=spec("rozmiar", 1.3), t_stol=spec("stol", 10.0, "x"), t_naped=spec("naped", nw["naped"]), t_srodek=spec("srodek", nw["srodek"]))
     return [("t_tarcie", "poza_zakresem"), ("t_rozmiar", "poza_zakresem"), ("t_stol", "poza_zakresem"), ("klocek", "nowy"), ("t_naped", "nowy"), ("t_srodek", "nowy")]
+
+
+def baza_przygotuj(body, seed):
+    """Tylko zapis modelu bazowego na dysk (nie zwraca modelu — obiektów E9 nie da się przesłać między procesami)."""
+    torch.set_num_threads(1)
+    baza(body, seed)
 
 
 def baza(body, seed, arm="K0"):
@@ -92,6 +98,10 @@ def sonda(w, k, rng, n):
 
 def blad_sondy(M, X, Y):
     return float(np.minimum((((M(X)[0] - Y) / SK) ** 2).sum(1), 50.0).mean())
+
+
+def bledy_sondy(M, X, Y):
+    return np.minimum((((M(X)[0] - Y) / SK) ** 2).sum(1), 50.0)
 
 
 def wiersze(F, mu, U, V, koszt, nov, ctx):
@@ -183,6 +193,42 @@ class Wartosc:
         return Wartosc(z_["mx"], z_["sx"], net)
 
 
+WARIANTY_ETYKIET = ("blok", "blok4", "lokalna", "lokalna4")
+
+
+def etykiety(d, wariant):
+    """Etykiety z surowych składników epizodu: E[b, sonda] = błąd sondy po b blokach nauki, nn = 5 najbliższych sond dla każdego pchnięcia. Wszystkie warianty dzielone przez błąd początkowy
+    i standaryzowane w epizodzie. blok: globalny spadek błędu w bloku; blok4: średnia z 4 kolejnych bloków; lokalna: spadek błędu na sondach sąsiednich pchnięcia po jego bloku; lokalna4: po 4 blokach."""
+    E, nn, X = d["E"], d["nn"], d["X"]
+    if wariant == "niespodzianka":  # etykieta pomocnicza (wtórne ramię E16-1s): niespodzianka modelu na pchnięciu przed nauką z niego
+        y = np.log1p(d["S"])
+        return (y - y.mean()) / (y.std() + 1e-9)
+    nb, e0 = len(E) - 1, float(E[0].mean()) + 1e-6
+    b = d["blk"]
+    glob = (E[:-1].mean(1) - E[1:].mean(1)) / e0
+    if wariant == "blok":
+        y = glob[b]
+    elif wariant == "blok4":
+        y = np.array([glob[i:i + 4].mean() for i in range(nb)])[b]
+    else:
+        h = 1 if wariant == "lokalna" else 4
+        y = np.array([(E[bb][nn[k]].mean() - E[min(bb + h, nb)][nn[k]].mean()) / e0 for k, bb in enumerate(b)])
+    return (y - y.mean()) / (y.std() + 1e-9)
+
+
+def r2_ridge(X, y, g, lam=10.0):
+    """R² regresji grzbietowej, walidacja krzyżowa po epizodach (leave-one-episode-out)."""
+    num = den = 0.0
+    for u in np.unique(g):
+        te = g == u
+        mx, sx = X[~te].mean(0), X[~te].std(0) + 1e-6
+        A, B = (X[~te] - mx) / sx, (X[te] - mx) / sx
+        w = np.linalg.solve(A.T @ A + lam * np.eye(A.shape[1]), A.T @ (y[~te] - y[~te].mean()))
+        p = B @ w + y[~te].mean()
+        num += ((y[te] - p) ** 2).sum(); den += ((y[te] - y[~te].mean()) ** 2).sum()
+    return 1 - num / (den + 1e-9)
+
+
 def trenuj_wartosc(X, y, grupy, ep, seed=0):
     """Regresja etykiety (poprawa błędu sondy w bloku) na cechach wybranego pchnięcia; zbiór walidacyjny = 20% epizodów. Zwraca (Wartosc, R² na walidacji)."""
     rng = np.random.default_rng(seed)
@@ -226,6 +272,8 @@ def adaptuj(M, body, seed, zm, regula, idx, n=N_AD, oceny=OCENY, stare=True, par
         Xs, Ys = sonda(w, k, np.random.default_rng([seed, idx, 94]), sonda_n)
         e0 = blad_sondy(M, Xs, Ys)
     krzywa, stary, prob, n_ucz = {}, {}, [], 0
+    if sonda_n:
+        Ebl, i0, Slist = [bledy_sondy(M, Xs, Ys)], 0, []
     for t in range(n + 1):
         if t in oceny:
             krzywa[str(t)] = E15.ocena(M, body, seed, zm, t)
@@ -237,16 +285,18 @@ def adaptuj(M, body, seed, zm, regula, idx, n=N_AD, oceny=OCENY, stare=True, par
         if wyn is not None:
             M.dodaj(*wyn)
         if (t + 1) % CO_UCZ == 0 and len(M.X) > M.od:
-            if sonda_n:
-                e_pre = blad_sondy(M, Xs, Ys)
             M.ucz_mix(KROKI_AD, F_NOWE)
             n_ucz += KROKI_AD
             if sonda_n and isinstance(pol, Pol):
-                lab = (e_pre - blad_sondy(M, Xs, Ys)) / (e0 + 1e-6)
-                prob += [(x, lab) for x in pol.rec[-CO_UCZ:]]
+                Ebl.append(bledy_sondy(M, Xs, Ys))
+                for x in pol.rec[i0:]:  # pchnięcia tego bloku; 5 najbliższych sond (w przestrzeni cech pchnięcia) — etykieta lokalna
+                    prob.append((x, np.argsort(((Xs - x[:8]) ** 2).sum(1))[:5], len(Ebl) - 2))
+                Slist += pol.err[i0:]
+                i0 = len(pol.rec)
     wyn = dict(krzywa=krzywa, stary=stary, kroki_uczenia=n_ucz, pchniecia=n + sonda_n, czas_s=time.time() - t0)
     if sonda_n:
-        wyn.update(e0=e0, e_koniec=blad_sondy(M, Xs, Ys))
+        wyn.update(e0=e0, e_koniec=blad_sondy(M, Xs, Ys), E=np.array(Ebl), S=np.array(Slist), nn=np.array([p[1] for p in prob]) if prob else np.zeros((0, 5), int), blk=np.array([p[2] for p in prob], int))
+        prob = [p[0] for p in prob]
     return wyn, M, prob
 
 
@@ -267,8 +317,8 @@ def _tr(a):
     vnet = Wartosc.wczytaj(vf) if vf else None
     r, M, prob = adaptuj(baza(body, seed), body, seed, zm, regula, 20 + i, oceny=(), stare=False, vnet=vnet, eps=eps, sonda_n=sondan)
     f.parent.mkdir(parents=True, exist_ok=True)
-    X = np.array([p[0] for p in prob]) if prob else np.zeros((0, D_WEJ))
-    np.savez_compressed(str(f) + ".tmp.npz", X=X, y=np.array([p[1] for p in prob]), meta=json.dumps(dict(zm=zm, regula=regula, eps=eps, e0=r["e0"], e_koniec=r["e_koniec"], czas=r["czas_s"], pchniecia=r["pchniecia"])))
+    X = np.array(prob) if prob else np.zeros((0, D_WEJ))
+    np.savez_compressed(str(f) + ".tmp.npz", X=X, S=r["S"], E=r["E"], nn=r["nn"], blk=r["blk"], meta=json.dumps(dict(zm=zm, regula=regula, eps=eps, e0=r["e0"], e_koniec=r["e_koniec"], czas=r["czas_s"], pchniecia=r["pchniecia"])))
     os.replace(str(f) + ".tmp.npz", f)
     return str(f)
 
@@ -280,19 +330,24 @@ def trening(body, ust, P_=10):
     zad0 = [(s, i) for s in seeds for i in range(4)][:nz]
     bazy = [(body, s) for s in seeds]
     with Pool(min(P_, len(bazy))) as p:
-        p.starmap(baza, bazy)
+        p.starmap(baza_przygotuj, bazy)
     log = []
-    vf = None
+    vf, wariant = None, None
     for runda in range(ust["rundy"]):
         a = [(body, s, i + 100 * runda, runda, str(vf) if vf else None, ("los", "cel")[(s + i) % 2] if runda == 0 else "e161", 0.0 if runda == 0 else max(0.1, 0.4 - 0.1 * runda), ust["sonda"], ust) for s, i in zad0]
         with Pool(P_) as p:
             pliki = p.map(_tr, a)
-        X, y, g = [], [], []
-        for r in range(runda + 1):
-            for fz in sorted((OUT / "trening" / body).glob(f"r{r}_*.npz")):
-                d = np.load(fz)
-                X.append(d["X"]); y.append(d["y"]); g += [fz.name] * len(d["y"])
-        X, y, g = np.concatenate(X), np.concatenate(y), np.array(g)
+        dane = [(fz.name, np.load(fz)) for r in range(runda + 1) for fz in sorted((OUT / "trening" / body).glob(f"r{r}_*.npz"))]
+        if runda == 0:  # wariant etykiety wybrany RAZ, po rundzie 0, po walidacyjnym R² regresji grzbietowej (walidacja krzyżowa po epizodach) na danych treningowych
+            g0 = np.concatenate([[n] * len(d["X"]) for n, d in dane])
+            X0 = np.concatenate([d["X"] for _, d in dane])
+            r2w = {w_: float(r2_ridge(X0, np.concatenate([etykiety(d, w_) for _, d in dane]), g0)) for w_ in WARIANTY_ETYKIET}
+            wariant = max(r2w, key=r2w.get)
+            (OUT / "trening" / body / "wariant_etykiety.json").write_text(json.dumps(dict(r2_ridge=r2w, wybor=wariant), indent=1))
+            print(body, "wariant etykiety:", wariant, {k: round(v_, 4) for k, v_ in r2w.items()}, flush=True)
+        X = np.concatenate([d["X"] for _, d in dane])
+        y = np.concatenate([etykiety(d, wariant) for _, d in dane])
+        g = np.concatenate([[n] * len(d["X"]) for n, d in dane])
         v, r2 = trenuj_wartosc(X, y, g, ust["ep_vnet"], seed=runda)
         vf = OUT / "trening" / body / f"vnet_r{runda}.pt"
         v.zapisz(vf)
@@ -301,6 +356,15 @@ def trening(body, ust, P_=10):
         log.append(dict(runda=runda, probek=int(len(y)), r2_walidacja=r2, srednia_poprawa_bledu_sondy=popr, regula=meta[0]["regula"]))
         print(body, log[-1], flush=True)
         (OUT / "trening" / body / "log.json").write_text(json.dumps(log, indent=1))
+    dane = [(fz.name, np.load(fz)) for r in range(ust["rundy"]) for fz in sorted((OUT / "trening" / body).glob(f"r{r}_*.npz"))]
+    X = np.concatenate([d["X"] for _, d in dane])
+    y = np.concatenate([etykiety(d, "niespodzianka") for _, d in dane])
+    g = np.concatenate([[n] * len(d["X"]) for n, d in dane])
+    v, r2 = trenuj_wartosc(X, y, g, ust["ep_vnet"], seed=99)
+    v.zapisz(OUT / "trening" / body / "vnet_S.pt")
+    print(body, "sieć niespodzianki (wtórna): R² walidacji", round(r2, 4), "| R² ridge", round(float(r2_ridge(X, y, g)), 4), flush=True)
+    log.append(dict(niespodzianka_r2=r2))
+    (OUT / "trening" / body / "log.json").write_text(json.dumps(log, indent=1))
     return log
 
 
@@ -325,7 +389,7 @@ def strojenie(body, ust, P_=10):
     vs_ = [300 + j for j in range(max(1, ust["swiaty_wal"] // 4))]
     zad = [(body, vs, i, ci, c, ust) for ci, c in enumerate(konf) for vs in vs_ for i in range(4)]
     with Pool(min(P_, len(vs_))) as p:
-        p.starmap(baza, [(body, vs) for vs in vs_])
+        p.starmap(baza_przygotuj, [(body, vs) for vs in vs_])
     with Pool(P_) as p:
         wyn = p.map(_wal, zad)
     sr = {ci: float(np.mean([w["s300"] for w in wyn if w["ci"] == ci])) for ci in range(len(konf))}
@@ -352,7 +416,7 @@ def _walv(a):
 def walidacja_vnet(body, ust, P_=10):
     """E16-1: ten sam budżet wyboru co E16-0 — każda runda sieci wartości oceniana na tych samych światach walidacyjnych (ε = 0,1); do testu idzie runda o największym średnim sukcesie przy 300."""
     vs_ = [300 + j for j in range(max(1, ust["swiaty_wal"] // 4))]
-    vfs = sorted((OUT / "trening" / body).glob("vnet_r*.pt"))
+    vfs = sorted((OUT / "trening" / body).glob("vnet_r[0-9].pt"))
     with Pool(P_) as p:
         wyn = p.map(_walv, [(body, vs, i, vf, ust) for vf in vfs for vs in vs_ for i in range(4)])
     sr = {str(vf.name): float(np.mean([w["s300"] for w in wyn if w["vf"] == str(vf)])) for vf in vfs}
@@ -388,20 +452,20 @@ def konfiguracja(body, tag):
     st = json.loads(d.read_text())["najlepsza"]
     vd = OUT / "trening" / body
     vf = vd / json.loads((OUT / "strojenie" / body / "wynik_vnet.json").read_text())["wybor"]
-    return st, Wartosc.wczytaj(vf), vf.name
+    return st, Wartosc.wczytaj(vf), vf.name, Wartosc.wczytaj(vd / "vnet_S.pt")
 
 
 def jednostka(body, seed, tag, swiaty=None):
     J = Jednostka(body, seed, tag)
     sw = swiaty or swiaty_testowe()
-    par, vnet, vname = konfiguracja(body, tag)
+    par, vnet, vname, vnetS = konfiguracja(body, tag)
     J.w["konfig"] = dict(e160=par, vnet=vname)
     for j, (zm, rodzaj) in enumerate(sw):
-        for arm in ("K0", "K0los", "K1", "K3", "E160", "E161"):
+        for arm in ("K0", "K0los", "K1", "K3", "E160", "E161", "E161s"):
             def licz(arm=arm, zm=zm, j=j, rodzaj=rodzaj):
                 baz = baza(body, seed, "K0" if arm not in ("K1", "K3") else arm)
-                reg = dict(K0="K0", K0los="K0los", K1="K0", K3="K0", E160="e160", E161="e161")[arm]
-                r, M, _ = adaptuj(baz, body, seed, zm, reg, j, par=par, vnet=vnet, eps=par["eps"] if arm == "E160" else 0.1)
+                reg = dict(K0="K0", K0los="K0los", K1="K0", K3="K0", E160="e160", E161="e161", E161s="e161")[arm]
+                r, M, _ = adaptuj(baz, body, seed, zm, reg, j, par=par, vnet=vnetS if arm == "E161s" else vnet, eps=par["eps"] if arm == "E160" else 0.1)
                 r.update(zmiana=zm, rodzaj=rodzaj)
                 return r
             J.zrob(f"{arm}|{zm}", licz)

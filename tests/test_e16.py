@@ -42,6 +42,6 @@ def test_polityka_e160_e161_i_etykiety(tmp_path):
 def test_adaptuj_etykiety_i_zamrozony():
     M, h, _ = E15.faza1("K0", "KW", 100, n_push=60)
     r, M2, prob = E16.adaptuj(M, "KW", 100, "klocek", "e161", 5, n=10, oceny=(0, 10), stare=False, vnet=E16.Wartosc(np.zeros(E16.D_WEJ), np.ones(E16.D_WEJ), __import__("torch").nn.Sequential(__import__("torch").nn.Linear(E16.D_WEJ, 1))), eps=0.1, sonda_n=8)
-    assert len(prob) == 10 and r["pchniecia"] == 18 and np.isfinite([p[1] for p in prob]).all() and "e0" in r
+    assert len(prob) == 10 and r["pchniecia"] == 18 and np.isfinite(np.array(prob)).all() and "e0" in r and r["E"].shape == (3, 8) and len(r["S"]) == 10 and len(r["blk"]) == 10 and r["nn"].shape == (10, 5)
     zam = E16.zamrozony(M, "KW", 100, "klocek")
     assert set(zam) == {"sukces_300", "sukces_0", "stary_300", "stary_0"}

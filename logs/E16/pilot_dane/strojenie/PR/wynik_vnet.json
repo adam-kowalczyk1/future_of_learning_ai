@@ -1,0 +1,8 @@
+{
+ "srednie_s300": {
+  "vnet_r0.pt": 0.655,
+  "vnet_r1.pt": 0.7150000000000001
+ },
+ "wybor": "vnet_r1.pt",
+ "pchniecia": 2400
+}

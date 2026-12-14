@@ -1,0 +1,27 @@
+PR wariant etykiety: lokalna {'blok': -0.0055, 'blok4': -0.0059, 'lokalna': -0.0027, 'lokalna4': -0.0069}
+PR {'runda': 0, 'probek': 4800, 'r2_walidacja': -0.00563502311706543, 'srednia_poprawa_bledu_sondy': 0.018125655848445547, 'regula': 'los'}
+PR {'runda': 1, 'probek': 9581, 'r2_walidacja': -0.01903057098388672, 'srednia_poprawa_bledu_sondy': -0.06544961535628083, 'regula': 'e161'}
+PR sieć niespodzianki (wtórna): R² walidacji 0.3076 | R² ridge 0.2457
+PR strojenie: wybór 2 {'w': [0.13383367775873012, -0.13851170901962884, -0.8118523490769509, -0.30384089912800905], 'eps': 0.0} s300 0.715 | czysty koszt 0.7 | czysta niezgoda 0.64
+PR walidacja sieci wartości: {'vnet_r0.pt': 0.655, 'vnet_r1.pt': 0.715} wybór vnet_r1.pt
+[PR s100] K0|t_tarcie gotowe 80s
+[PR s100] K0los|t_tarcie gotowe 33s
+[PR s100] K1|t_tarcie gotowe 80s
+[PR s100] K3|t_tarcie gotowe 79s
+[PR s100] E160|t_tarcie gotowe 34s
+[PR s100] E161|t_tarcie gotowe 34s
+[PR s100] E161s|t_tarcie gotowe 36s
+[PR s100] K0|t_rozmiar gotowe 37s
+[PR s100] K0los|t_rozmiar gotowe 36s
+[PR s100] K1|t_rozmiar gotowe 39s
+[PR s100] K3|t_rozmiar gotowe 37s
+[PR s100] E160|t_rozmiar gotowe 36s
+[PR s100] E161|t_rozmiar gotowe 39s
+[PR s100] E161s|t_rozmiar gotowe 38s
+[PR s100] zamrozony|K0 gotowe 31s
+[PR s100] zamrozony|K1 gotowe 35s
+[PR s100] zamrozony|K3 gotowe 32s
+[PR s100] lancuch|K0 gotowe 70s
+[PR s100] lancuch|E160 gotowe 72s
+[PR s100] lancuch|E161 gotowe 71s
+KONIEC_PR

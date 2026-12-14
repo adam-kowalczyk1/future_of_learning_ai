@@ -1,0 +1,9 @@
+KW {'runda': 0, 'probek': 2400, 'r2_walidacja': -0.06651830673217773, 'srednia_poprawa_bledu_sondy': 0.02625607234772956, 'regula': 'los'}
+KW {'runda': 1, 'probek': 4800, 'r2_walidacja': -0.01980447769165039, 'srednia_poprawa_bledu_sondy': 0.016609200747702408, 'regula': 'e161'}
+KW strojenie: wybór 2 {'w': [0.13383367775873012, -0.13851170901962884, -0.8118523490769509, -0.30384089912800905], 'eps': 0.0} s300 0.795 | czysty koszt 0.79 | czysta niezgoda 0.76
+KW walidacja sieci wartości: {'vnet_r0.pt': 0.75, 'vnet_r1.pt': 0.815} wybór vnet_r1.pt
+PR {'runda': 0, 'probek': 2400, 'r2_walidacja': -0.09609019756317139, 'srednia_poprawa_bledu_sondy': 0.029070411426985927, 'regula': 'los'}
+PR {'runda': 1, 'probek': 4800, 'r2_walidacja': 0.00029009580612182617, 'srednia_poprawa_bledu_sondy': -0.029440850075231832, 'regula': 'e161'}
+PR strojenie: wybór 2 {'w': [0.13383367775873012, -0.13851170901962884, -0.8118523490769509, -0.30384089912800905], 'eps': 0.0} s300 0.715 | czysty koszt 0.7 | czysta niezgoda 0.64
+PR walidacja sieci wartości: {'vnet_r0.pt': 0.725, 'vnet_r1.pt': 0.71} wybór vnet_r0.pt
+PILOT_TRENING_KONIEC
