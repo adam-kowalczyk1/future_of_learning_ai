@@ -43,7 +43,7 @@ def main(wyj):
         h.append(linie({z: ([a[z]["delta_nowy"][t][0] for t in T5], [a[z]["delta_nowy"][t][1][0] for t in T5], [a[z]["delta_nowy"][t][1][1] for t in T5]) for z in SW if z in a and a[z].get("n")}, "uczenie − zamrożone, nowy świat", "Δ sukcesu", -0.45, 0.35, T5, w=1000, h=340))
         h.append("</div><h2>X1. Błąd przewidywania po 300 pchnięciach względem t = 0 (ujemny = lepiej)</h2><div class='r'>")
         for k, nm in (("nowy", "sonda własna, nowy świat"), ("zad", "sonda zadaniowa, nowy świat"), ("stary", "sonda starego świata")):
-            h.append(H.svg_slupki({z.replace("t_", ""): (a[z]["blad_wzgl"][k]["300"][0], (a[z]["blad_wzgl"][k]["300"][1][1] - a[z]["blad_wzgl"][k]["300"][1][0]) / 3.92, "#1f77b4") for z in SW if z in a and a[z].get("n")}, nm, w=330, h=250, minv=-0.8, maxv=1.2))
+            h.append(H.svg_slupki({z.replace("t_", ""): (a[z]["blad_wzgl"][k]["300"][0], (a[z]["blad_wzgl"][k]["300"][1][1] - a[z]["blad_wzgl"][k]["300"][1][0]) / 3.92, "#1f77b4") for z in SW if z in a and a[z].get("n")}, nm, w=330, h=250, minv=-0.8, maxv=(3.0 if k == "stary" else 1.2)))
         h.append("</div><table><tr><th>świat</th><th>Δ300 nowy</th><th>Δ300 stary</th><th>zmiana starego świata (uczenie)</th><th>flagi N/S/P/U↓</th></tr>")
         for z in SW:
             if z in a and a[z].get("n"):

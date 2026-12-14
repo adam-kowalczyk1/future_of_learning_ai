@@ -1,0 +1,19 @@
+start E17-0 b (x2, x5) Mon Dec 14 18:44:56 CET 2026
+== x2 Mon Dec 14 18:44:56 CET 2026
+x2: 72 składowych, P = 8
+18:45:43 10/72 gotowe, 45 s
+18:46:07 20/72 gotowe, 70 s
+18:46:31 30/72 gotowe, 94 s
+18:46:58 40/72 gotowe, 121 s
+18:47:32 50/72 gotowe, 155 s
+18:48:01 60/72 gotowe, 184 s
+18:48:27 70/72 gotowe, 210 s
+18:48:31 72/72 gotowe, 214 s
+== x5 Mon Dec 14 18:48:31 CET 2026
+x5: 48 składowych, P = 8
+18:50:02 10/48 gotowe, 90 s
+18:50:46 20/48 gotowe, 134 s
+18:51:36 30/48 gotowe, 184 s
+18:52:30 40/48 gotowe, 239 s
+18:53:11 48/48 gotowe, 279 s
+koniec E17-0 b (x2,x5) Mon Dec 14 18:53:11 CET 2026

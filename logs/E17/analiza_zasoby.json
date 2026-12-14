@@ -1,0 +1,73 @@
+{
+ "x1": {
+  "skladowych": 288,
+  "wall_suma_h": 6.985821281141705,
+  "wall_srednia_s": 87.32276601427131,
+  "wall_max_s": 145.92885398864746,
+  "rss_max_mb": 596.017152,
+  "pchniecia_ramion_lub_strumieni": 43200,
+  "kroki_uczenia": 518400
+ },
+ "x2": {
+  "skladowych": 72,
+  "wall_suma_h": 0.45891043543815613,
+  "wall_srednia_s": 22.945521771907806,
+  "wall_max_s": 29.655005931854248,
+  "rss_max_mb": 740.245504,
+  "pchniecia_ramion_lub_strumieni": 21600,
+  "kroki_uczenia": 259200
+ },
+ "x3": {
+  "skladowych": 576,
+  "wall_suma_h": 4.74777363161246,
+  "wall_srednia_s": 29.673585197577875,
+  "wall_max_s": 57.28243684768677,
+  "rss_max_mb": 616.103936,
+  "pchniecia_ramion_lub_strumieni": 172800,
+  "kroki_uczenia": 1101600
+ },
+ "x4": {
+  "skladowych": 192,
+  "wall_suma_h": 0.9295799802409278,
+  "wall_srednia_s": 17.429624629517395,
+  "wall_max_s": 38.72999811172485,
+  "rss_max_mb": 704.856064,
+  "pchniecia_ramion_lub_strumieni": 109440,
+  "kroki_uczenia": 0
+ },
+ "x5": {
+  "skladowych": 48,
+  "wall_suma_h": 0.5905155492491192,
+  "wall_srednia_s": 44.288666193683945,
+  "wall_max_s": 56.15216588973999,
+  "rss_max_mb": 669.007872,
+  "pchniecia_ramion_lub_strumieni": 28800,
+  "kroki_uczenia": 172800
+ },
+ "rownolegle": {
+  "1": {
+   "wall_total_s": 9.669388055801392,
+   "wall_komp_srednia_s": 8.818947076797485,
+   "rss_max_mb": 394.559488,
+   "efektywnosc": 1.0
+  },
+  "2": {
+   "wall_total_s": 9.740993738174438,
+   "wall_komp_srednia_s": 8.705624103546143,
+   "rss_max_mb": 395.542528,
+   "efektywnosc": 1.013017214148401
+  },
+  "5": {
+   "wall_total_s": 10.377578973770142,
+   "wall_komp_srednia_s": 9.288337755203248,
+   "rss_max_mb": 396.558336,
+   "efektywnosc": 0.9494645122973899
+  },
+  "10": {
+   "wall_total_s": 21.747020959854126,
+   "wall_komp_srednia_s": 20.03192114830017,
+   "rss_max_mb": 402.030592,
+   "efektywnosc": 0.440244698025173
+  }
+ }
+}

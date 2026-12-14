@@ -205,7 +205,7 @@ def x5():
 
 def zasoby():
     out = {}
-    for e in ("x1", "x2", "x3", "x4"):
+    for e in ("x1", "x2", "x3", "x4", "x5"):
         fs = glob.glob(str(OUT / e / "*.json"))
         if not fs:
             continue

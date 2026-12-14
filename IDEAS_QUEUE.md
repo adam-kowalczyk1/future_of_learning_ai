@@ -205,3 +205,7 @@ Raport `reports/Pytania integracja i myślenie.md`: tezy T-1 (przewaga pary = ś
 ## STAN 2026-12-14 12:10 UTC: E16-1b zamknięte (Iteracja 110, findings 1zz-k)
 - Etykieta wartości doświadczenia po odszumieniu powtarzalna (0,86), ale nieprzewidywalna z cech jednego pchnięcia; ścieżka „uczona wartość pojedynczego pchnięcia” zamknięta bez dalszego strojenia.
 - **Następny kandydat (czeka na zgodę):** E17-0 — rozkład przyczyn, dla których aktualizacja szkodzi (stół 10° −19,4 pp; seria A→B −7…−10 pp): sześć eksperymentów X1–X6 z `to_human/E17_PROJEKT_TEORETYCZNY.md`. Dopiero potem ewentualna bramka COMMIT/HOLD/TEMP; klony i powtórki z `scripts/E16b_diag.py` jako narzędzie pomiaru wartości decyzji.
+
+## STAN 2026-12-14 18:15 UTC: E17-0 skończone (Iteracja 111, findings 1zz-l)
+- **Następny (czeka na decyzję): E17-1 — niezależne potwierdzenie „tempo adaptacji ×¼”** na zarezerwowanych ziarnach bazowych 20–31 i nowych wielkościach zmian (stół 7° i 14°, napęd 0,7, tarcie ×3, rozmiar 0,7, inny klocek), z łańcuchem A→B i eksploracyjną komórką ×⅛; kryteria jak w raporcie (RAPORT_E17_0.md). Gdy potwierdzi — bramka COMMIT/HOLD/TEMP (E17_PROJEKT_TEORETYCZNY.md) odłożona; wskazówka na później: spójność kierunku reszty odróżnia stół od klocka/napędu (AUC 0,79, eksploracyjnie).
+- X6 (kara za niezgodę w planiście) nie uruchomiony: P nie zachodzi.

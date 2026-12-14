@@ -2,6 +2,11 @@
 
 Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny test ze zmianą znaku po ziarnach (12 ziaren → minimum 1/4096), chyba że napisano inaczej. Szczegóły i pełne liczby: `findings.md` (sekcje 1z–1zg), raporty `to_human/RAPORT_E*.md`.
 
+## E17-0 — dlaczego dalsze uczenie szkodzi na stole, a pomaga przy innym klocku (Iteracja 111, 2026-12-14 18:15 UTC)
+- **Stan:** skończony (diagnostyka, bez werdyktu). Kandydat „tempo adaptacji ×¼” do niezależnego potwierdzenia (E17-1, czeka na decyzję).
+- **Liczby** (`logs/E17/analiza_*.json`): stół uczenie − zamrożone −0,194; z tempem ×¼: +0,012 [−0,035; +0,060], korzyści +0,172 wobec +0,158; 5 z 6 zmian wykrywalnych w ≤ 20 pchnięciach.
+- **Raport:** `to_human/RAPORT_E17_0.md` / `.html`.
+
 ## E16-1b — diagnostyka odszumionej etykiety wartości doświadczenia (Iteracja 110, 2026-12-14 12:10 UTC)
 - **Stan:** skończony. **Decyzja: ZAMYKAM** (kryteria K2 i K3 niespełnione; bez dalszego strojenia).
 - **Liczby** (`logs/E16b/analiza.json`): powtarzalność etykiety 0,857; Spearman przewidywania z etykietą 0,108 [0,016; 0,196]; z wartością dla zadania 0,111 [0,008; 0,219] (KW 0,22, PR 0,00); odniesienie log V 0,173.
