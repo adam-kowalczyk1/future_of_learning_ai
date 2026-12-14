@@ -1,0 +1,152 @@
+{
+ "id": "E16",
+ "teza": [
+  "uczenie się uczenia",
+  "dzieciństwo inteligencji"
+ ],
+ "pytanie": "Czy sieć nauczyła się samodzielnie wybierać doświadczenia (pchnięcia), dzięki którym skuteczniej uczy się w nieznanym świecie: czy uczona ocena wartości doświadczenia (E16-1), trenowana na światach treningowych wyłącznie na skutkach własnych działań, daje po 300 pchnięciach w światach testowych wyższy sukces niż mocna strojona reguła stała (E16-0), reguła K0 (losowy cel) i pchnięcia losowe (K0los) — przy jawnie policzonym koszcie strojenia i treningu, osobno dla wartości poza zakresem treningu i dla jakościowo nowych rodzajów zmian.",
+ "ciala": [
+  "klocek KW (kwadrat), SO-ARM100 w MuJoCo, jak E15",
+  "klocek PR (prostokąt), jak E15"
+ ],
+ "zadanie_przed": "model bazowy po 2000 pchnięć dzieciństwa (K0 z E15; dla K1 i K3 ich własne modele bazowe z E15) na zwykłym świecie",
+ "zadanie_po": "adaptacja do świata po zmianie (300 pchnięć): testowe — tarcie ×2, rozmiar ×1,3, stół 10° (wartości spoza zakresu treningu) oraz inny klocek, napęd 0,85, środek masy 15 mm (nowe rodzaje, nigdy w treningu); treningowe i walidacyjne — tarcie 0,4–1,6, masa 0,5–2,0, rozmiar 0,8–1,2, stół 2–7° (inne losowania)",
+ "odleglosc_zadan": {
+  "definicja": "rodzaj i wartość zmiany z parametrów świata: poza zakresem treningu (ta sama rodzina, większa wartość) i nowy rodzaj (inna rodzina); wielkość nowych rodzajów dobrana skanem: najmniejsza o średnim spadku sukcesu zerowego K0 ≥ 0,10",
+  "przez_liczbe_prob": false
+ },
+ "zmiany": [
+  {
+   "nazwa": "tarcie ×2 (poza zakresem)",
+   "przewidziana": false
+  },
+  {
+   "nazwa": "rozmiar ×1,3 (poza zakresem)",
+   "przewidziana": false
+  },
+  {
+   "nazwa": "stół 10° (poza zakresem)",
+   "przewidziana": false
+  },
+  {
+   "nazwa": "inny klocek (nowy rodzaj)",
+   "przewidziana": false
+  },
+  {
+   "nazwa": "napęd 0,85 (nowy rodzaj)",
+   "przewidziana": false
+  },
+  {
+   "nazwa": "środek masy 15 mm (nowy rodzaj)",
+   "przewidziana": false
+  }
+ ],
+ "uczniowie": [
+  {
+   "nazwa": "E16-1: uczona ocena wartości doświadczenia (MLP 18→64→64→1 na cechach kandydata, ocena przewidywanej poprawy błędu sondy po nauce z pchnięcia; trening na światach treningowych w 3 rundach: runda 0 pchnięcia losowe i „cel”, potem własna polityka z ε 0,3 i 0,2; runda wybrana na walidacji)",
+   "rola": "badany",
+   "koszt_z_gory": {
+    "proby": 47520,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "E16-0: strojona stała reguła (liniowa kombinacja niezgody zespołu, szumu, nowości i kosztu do celu + ε; 24 konfiguracje na światach walidacyjnych)",
+   "rola": "klasyka",
+   "koszt_z_gory": {
+    "proby": 57600,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "K0: losowy cel, pchnięcie o najmniejszym przewidywanym koszcie (E15)",
+   "rola": "klasyka",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "K0los: pchnięcia losowe z tego samego modelu bazowego",
+   "rola": "bez_mechanizmu",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "K1 i K3: reguła K0 po innym dzieciństwie (losowym, wg postępu uczenia) — odniesienia z E15",
+   "rola": "inny",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  },
+  {
+   "nazwa": "zamrożone wagi po zmianie świata (modele bazowe K0, K1, K3) — kontrola, czy dalsza nauka pogarsza wynik",
+   "rola": "kontrola_negatywna",
+   "koszt_z_gory": {
+    "proby": 0,
+    "kroki_symulacji": 0,
+    "godziny_gpu": 0
+   }
+  }
+ ],
+ "miara": {
+  "kryterium": "sukces na 50 stałych celach (5 mm, 5°) po 300 pchnięciach (główna); wiedza początkowa t=0, pole przyrostu (dla ramion o wspólnym modelu bazowym start jest identyczny z konstrukcji), zapominanie i negatywny transfer (świat sprzed zmiany, seria A→B, wagi zamrożone), koszt (pchnięcia, kroki, czas)",
+  "sustain": 1,
+  "budzet_po_zmianie": 300
+ },
+ "ziarna": {
+  "pilot": 2,
+  "glowne": 12
+ },
+ "werdykt": {
+  "potwierdzone": "E16-1 − E16-0, E16-1 − K0 i E16-1 − K0los w sukcesie po 300 pchnięciach, uśrednionym po sześciu światach testowych, parami po jednostce (12 ziaren × 2 klocki): dodatnie, test znaków jednostronny, Holm dla trzech porównań p < 0,05",
+  "odrzucone": "przedziały 95% (bootstrap po jednostkach) różnic E16-1 − E16-0 i E16-1 − K0 mieszczą się w ±0,03 albo górna granica < 0",
+  "nierozstrzygniete": "każdy inny przypadek; osobno raportowany werdykt dla nowych rodzajów zmian; wynik negatywny nie jest dowodem braku efektu"
+ },
+ "przewidywania": [
+  {
+   "tekst": "E16-1 − E16-0 > 0 (p_Holm < 0,05)",
+   "p": 0.15
+  },
+  {
+   "tekst": "E16-0 − K0 ≥ +0,02 po strojeniu",
+   "p": 0.4
+  },
+  {
+   "tekst": "R² sieci wartości na zbiorze walidacyjnym epizodów > 0,05",
+   "p": 0.6
+  },
+  {
+   "tekst": "K0los gorsze od K0",
+   "p": 0.6
+  },
+  {
+   "tekst": "na stole zamrożone wagi ≥ uczące (nauka pogarsza)",
+   "p": 0.7
+  },
+  {
+   "tekst": "E16-1 ≥ K0 w nowych rodzajach zmian",
+   "p": 0.2
+  },
+  {
+   "tekst": "negatywny transfer w serii A→B dla K0 (start na B po A < start z bazy)",
+   "p": 0.6
+  }
+ ],
+ "strojenie": "E16-0: 24 konfiguracje na 8 światach walidacyjnych (po 300 pchnięć) na klocek; E16-1: 3 rundy po 48 światów treningowych, sieć ε-zachłanna ε = 0,1 w teście, runda wybrana na tych samych światach walidacyjnych; koszty strojenia i treningu raportowane obok wyniku; światy treningowe, walidacyjne i testowe rozłączne (ziarna 200–2xx, 300–3xx, 0–11)",
+ "tylko_symulacja": true,
+ "model_jezykowy": null,
+ "zatrzymania": [
+  "pilot techniczny przed biegiem głównym; po nim autonomicznie według prerejestracji",
+  "przed czymkolwiek płatnym i poza symulacją",
+  "E16-2 i E16-3 nie są częścią tego eksperymentu"
+ ]
+}
