@@ -118,6 +118,25 @@ def main(tag, wyjscie):
         if v:
             zp[f"Z+ t={t}"] = (float(np.mean(v)), float(np.std(v, ddof=1) / np.sqrt(len(v))) if len(v) > 1 else 0, KOL["Zplus"])
     h.append(svg_slupki(zp, "sukces Z+ po 300, 1000 i 2300 pchnięciach na zadaniu"))
+    dod = json.loads((OUT / f"{tag}_dodatkowe.json").read_text()) if (OUT / f"{tag}_dodatkowe.json").exists() else {}
+    if dod:
+        h.append("<h2>Wiedza początkowa i wynik końcowy według rodzaju zmiany (zadania niezależne)</h2><div class='r'>")
+        zm = list(dod["wg_zmiany"])
+        for pole, nazwa in (("start", "sukces tuż po zmianie (t=0)"), ("koniec", "sukces po 300 pchnięciach")):
+            dane = {f"{z[:6]} {a}": (dod["wg_zmiany"][z][a][pole], 0, KOL[a]) for z in zm for a in ("K0", "K1", "K3", "Z0")}
+            h.append(svg_slupki(dane, nazwa + " — po 4 słupki (K0, K1, K3, Z0) na zmianę: " + ", ".join(zm), w=900, h=280))
+        zp2 = {f"Z+ {z}": (v, 0, KOL["Zplus"]) for z, v in dod["Zplus_wg_zmiany_2300"].items()}
+        h.append(svg_slupki(zp2, "Z+ (od zera, 2300 pchnięć) według zmiany: stół 0,05 — od zera się nie da"))
+        F = dod["E15-F_obrot"]
+        h.append(svg_slupki({a: (F[a]["srednia"], (F[a]["przedzial95"][1] - F[a]["przedzial95"][0]) / 3.92, KOL[a]) for a in ("K0", "K1", "K3", "POM", "Z0")}, "E15-F: obrót w miejscu (cel jakościowo inny), sukces"))
+        if "E15-B_dlugosc" in dod:
+            B = dod["E15-B_dlugosc"]
+            h.append(svg_slupki({k: (v["koniec_rowny_budzet"]["srednia"], 0, "#1f77b4") for k, v in B.items()}, f"E15-B: wynik końcowy przy równym łącznym budżecie (n={list(B.values())[0]['n']} jednostek)"))
+            h.append(svg_slupki({k: (v["start"]["srednia"], 0, "#ff7f0e") for k, v in B.items()}, "E15-B: wiedza początkowa po dzieciństwie o długości c"))
+        if "E15-C_roznorodnosc" in dod:
+            C = dod["E15-C_roznorodnosc"]
+            h.append(svg_slupki({k: (v["start"]["srednia"], 0, "#9467bd") for k, v in C.items()}, "E15-C: wiedza początkowa po różnych dzieciństwach"))
+        h.append("</div>")
     if an:
         h.append("<h2>Tabela z analizy</h2><table><tr><th>ramię</th><th>start</th><th>pole</th><th>przyrost</th><th>koniec</th><th>zapominanie</th></tr>")
         for a, r in an["ramiona"].items():

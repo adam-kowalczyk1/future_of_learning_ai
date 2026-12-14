@@ -156,3 +156,21 @@ def kr0(r):
 
 if __name__ == "__main__":
     main(sys.argv[1] if len(sys.argv) > 1 else "main")
+
+
+def transfer_lancuch(tag="main"):
+    """Czy doświadczenie z poprzednimi zmianami podnosi wynik na KOLEJNEJ, nieznanej zmianie? Start i koniec zadania j w łańcuchu (po adaptacji do zadań 0..j−1) minus to samo zadanie niezależnie (od modelu po fazie 1).
+    Różnica startów = transfer wiedzy między zmianami; różnica przyrostów = szybkość. Eksploracyjne (post hoc)."""
+    jed = {u: d for u, d in A.wczytaj(tag).items() if d.get("koniec")}
+    rng, out = np.random.default_rng(2), {}
+    for a in ("K0", "K1", "K3", "POM", "Z0"):
+        for j in (1, 2):
+            v = [(d["skladowe"][f"{a}|cel|L{j}"], d["skladowe"][f"{a}|cel|N{j}"]) for d in jed.values() if f"{a}|cel|L{j}" in d["skladowe"]]
+            kr_ = lambda r: np.array([r["krzywa"][str(t)]["sukces"] for t in A.T])
+            out[f"{a} zadanie {j + 1}"] = dict(start_lancuch_minus_niezalezne=bs([kr_(x)[0] - kr_(y)[0] for x, y in v], rng), koniec_lancuch_minus_niezalezne=bs([kr_(x)[-1] - kr_(y)[-1] for x, y in v], rng),
+                                               przyrost_lancuch_minus_niezalezne=bs([np.trapezoid(kr_(x) - kr_(x)[0], A.T) / 300 - np.trapezoid(kr_(y) - kr_(y)[0], A.T) / 300 for x, y in v], rng))
+    (OUT / f"{tag}_transfer_lancuch.json").write_text(json.dumps(out, indent=1, default=float))
+    fm = lambda x: f"{x['srednia']:+.3f} [{x['przedzial95'][0]:+.3f};{x['przedzial95'][1]:+.3f}]"
+    for k, v in out.items():
+        print(k, {m: fm(w) for m, w in v.items()})
+    return out

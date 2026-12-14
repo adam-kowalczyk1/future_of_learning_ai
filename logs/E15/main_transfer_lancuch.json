@@ -1,0 +1,262 @@
+{
+ "K0 zadanie 2": {
+  "start_lancuch_minus_niezalezne": {
+   "n": 24,
+   "srednia": -0.02416666666666666,
+   "przedzial95": [
+    -0.06499999999999999,
+    0.017500000000000005
+   ]
+  },
+  "koniec_lancuch_minus_niezalezne": {
+   "n": 24,
+   "srednia": -0.018333333333333333,
+   "przedzial95": [
+    -0.045000000000000005,
+    0.010000000000000002
+   ]
+  },
+  "przyrost_lancuch_minus_niezalezne": {
+   "n": 24,
+   "srednia": 0.01576388888888889,
+   "przedzial95": [
+    -0.019168402777777784,
+    0.05291840277777778
+   ]
+  }
+ },
+ "K0 zadanie 3": {
+  "start_lancuch_minus_niezalezne": {
+   "n": 24,
+   "srednia": -0.05583333333333334,
+   "przedzial95": [
+    -0.09999999999999999,
+    -0.013333333333333334
+   ]
+  },
+  "koniec_lancuch_minus_niezalezne": {
+   "n": 24,
+   "srednia": -0.02583333333333333,
+   "przedzial95": [
+    -0.07166666666666664,
+    0.023333333333333317
+   ]
+  },
+  "przyrost_lancuch_minus_niezalezne": {
+   "n": 24,
+   "srednia": 0.017986111111111116,
+   "przedzial95": [
+    -0.016529513888888882,
+    0.051321180555555554
+   ]
+  }
+ },
+ "K1 zadanie 2": {
+  "start_lancuch_minus_niezalezne": {
+   "n": 24,
+   "srednia": -0.043333333333333335,
+   "przedzial95": [
+    -0.09333333333333334,
+    0.004166666666666663
+   ]
+  },
+  "koniec_lancuch_minus_niezalezne": {
+   "n": 24,
+   "srednia": -0.009166666666666675,
+   "przedzial95": [
+    -0.043333333333333356,
+    0.022500000000000003
+   ]
+  },
+  "przyrost_lancuch_minus_niezalezne": {
+   "n": 24,
+   "srednia": 0.019861111111111107,
+   "przedzial95": [
+    -0.020904513888888896,
+    0.06104861111111111
+   ]
+  }
+ },
+ "K1 zadanie 3": {
+  "start_lancuch_minus_niezalezne": {
+   "n": 24,
+   "srednia": -0.028333333333333332,
+   "przedzial95": [
+    -0.0775,
+    0.018333333333333344
+   ]
+  },
+  "koniec_lancuch_minus_niezalezne": {
+   "n": 24,
+   "srednia": -0.0008333333333333248,
+   "przedzial95": [
+    -0.03916666666666666,
+    0.038333333333333344
+   ]
+  },
+  "przyrost_lancuch_minus_niezalezne": {
+   "n": 24,
+   "srednia": 0.01736111111111111,
+   "przedzial95": [
+    -0.027918402777777775,
+    0.06535243055555558
+   ]
+  }
+ },
+ "K3 zadanie 2": {
+  "start_lancuch_minus_niezalezne": {
+   "n": 24,
+   "srednia": -0.04249999999999999,
+   "przedzial95": [
+    -0.09500000000000001,
+    0.012499999999999995
+   ]
+  },
+  "koniec_lancuch_minus_niezalezne": {
+   "n": 24,
+   "srednia": -0.010000000000000014,
+   "przedzial95": [
+    -0.04500000000000002,
+    0.024166666666666652
+   ]
+  },
+  "przyrost_lancuch_minus_niezalezne": {
+   "n": 24,
+   "srednia": 0.03041666666666666,
+   "przedzial95": [
+    -0.017718750000000016,
+    0.07521006944444446
+   ]
+  }
+ },
+ "K3 zadanie 3": {
+  "start_lancuch_minus_niezalezne": {
+   "n": 24,
+   "srednia": -0.05666666666666667,
+   "przedzial95": [
+    -0.1041875,
+    -0.00833333333333334
+   ]
+  },
+  "koniec_lancuch_minus_niezalezne": {
+   "n": 24,
+   "srednia": -0.009166666666666663,
+   "przedzial95": [
+    -0.04416666666666665,
+    0.02416666666666666
+   ]
+  },
+  "przyrost_lancuch_minus_niezalezne": {
+   "n": 24,
+   "srednia": 0.03534722222222222,
+   "przedzial95": [
+    -0.009390625000000003,
+    0.07792187500000003
+   ]
+  }
+ },
+ "POM zadanie 2": {
+  "start_lancuch_minus_niezalezne": {
+   "n": 24,
+   "srednia": 0.0725,
+   "przedzial95": [
+    0.04583333333333334,
+    0.10166666666666667
+   ]
+  },
+  "koniec_lancuch_minus_niezalezne": {
+   "n": 24,
+   "srednia": 0.028333333333333335,
+   "przedzial95": [
+    -0.005020833333333333,
+    0.06250000000000001
+   ]
+  },
+  "przyrost_lancuch_minus_niezalezne": {
+   "n": 24,
+   "srednia": -0.023888888888888894,
+   "przedzial95": [
+    -0.050140625,
+    0.002154513888888898
+   ]
+  }
+ },
+ "POM zadanie 3": {
+  "start_lancuch_minus_niezalezne": {
+   "n": 24,
+   "srednia": 0.1075,
+   "przedzial95": [
+    0.0775,
+    0.13749999999999998
+   ]
+  },
+  "koniec_lancuch_minus_niezalezne": {
+   "n": 24,
+   "srednia": 0.10833333333333334,
+   "przedzial95": [
+    0.07166666666666667,
+    0.14833333333333332
+   ]
+  },
+  "przyrost_lancuch_minus_niezalezne": {
+   "n": 24,
+   "srednia": -0.0006249999999999988,
+   "przedzial95": [
+    -0.02090277777777778,
+    0.018541666666666665
+   ]
+  }
+ },
+ "Z0 zadanie 2": {
+  "start_lancuch_minus_niezalezne": {
+   "n": 24,
+   "srednia": 0.2575,
+   "przedzial95": [
+    0.1975,
+    0.315
+   ]
+  },
+  "koniec_lancuch_minus_niezalezne": {
+   "n": 24,
+   "srednia": 0.0016666666666666728,
+   "przedzial95": [
+    -0.10585416666666668,
+    0.11583333333333333
+   ]
+  },
+  "przyrost_lancuch_minus_niezalezne": {
+   "n": 24,
+   "srednia": -0.12770833333333334,
+   "przedzial95": [
+    -0.18084201388888888,
+    -0.07041319444444444
+   ]
+  }
+ },
+ "Z0 zadanie 3": {
+  "start_lancuch_minus_niezalezne": {
+   "n": 24,
+   "srednia": 0.28750000000000003,
+   "przedzial95": [
+    0.22416666666666665,
+    0.34833333333333333
+   ]
+  },
+  "koniec_lancuch_minus_niezalezne": {
+   "n": 24,
+   "srednia": 0.009166666666666665,
+   "przedzial95": [
+    -0.11666666666666664,
+    0.135
+   ]
+  },
+  "przyrost_lancuch_minus_niezalezne": {
+   "n": 24,
+   "srednia": -0.178125,
+   "przedzial95": [
+    -0.23097743055555559,
+    -0.12152256944444444
+   ]
+  }
+ }
+}
