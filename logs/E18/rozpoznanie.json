@@ -1,0 +1,80 @@
+{
+ "0": {
+  "masa x0.4": {
+   "mm_mediana": 0.8177109333034212,
+   "mm_srednia": 1.2852681414073686,
+   "stopnie_mediana": 0.7565952091462217,
+   "odsetek_ponad_5mm_lub_5st": 0.05
+  },
+  "masa x3": {
+   "mm_mediana": 1.1357734073131514,
+   "mm_srednia": 2.0614226598420986,
+   "stopnie_mediana": 1.4565602466264849,
+   "odsetek_ponad_5mm_lub_5st": 0.25
+  },
+  "tarcie 0.25": {
+   "mm_mediana": 1.0937478377886665,
+   "mm_srednia": 1.7165905721537438,
+   "stopnie_mediana": 0.9856667715449872,
+   "odsetek_ponad_5mm_lub_5st": 0.1875
+  },
+  "tarcie 0.7": {
+   "mm_mediana": 2.1320556722341686,
+   "mm_srednia": 2.925131030044425,
+   "stopnie_mediana": 1.299602503842614,
+   "odsetek_ponad_5mm_lub_5st": 0.25
+  }
+ },
+ "8": {
+  "masa x0.4": {
+   "mm_mediana": 0.8537681462430191,
+   "mm_srednia": 1.2123221201846257,
+   "stopnie_mediana": 0.9813306466468649,
+   "odsetek_ponad_5mm_lub_5st": 0.0875
+  },
+  "masa x3": {
+   "mm_mediana": 1.438960285364721,
+   "mm_srednia": 2.290232447966269,
+   "stopnie_mediana": 1.5343547399112163,
+   "odsetek_ponad_5mm_lub_5st": 0.2375
+  },
+  "tarcie 0.25": {
+   "mm_mediana": 3.600289065235475,
+   "mm_srednia": 4.69837149663496,
+   "stopnie_mediana": 2.8586926382213806,
+   "odsetek_ponad_5mm_lub_5st": 0.5
+  },
+  "tarcie 0.7": {
+   "mm_mediana": 2.6243289714993154,
+   "mm_srednia": 3.2794994208972854,
+   "stopnie_mediana": 2.164121815544352,
+   "odsetek_ponad_5mm_lub_5st": 0.3875
+  }
+ },
+ "12": {
+  "masa x0.4": {
+   "mm_mediana": 0.9194140239064912,
+   "mm_srednia": 1.6462313249797553,
+   "stopnie_mediana": 1.08537511498909,
+   "odsetek_ponad_5mm_lub_5st": 0.1375
+  },
+  "masa x3": {
+   "mm_mediana": 1.3324613491196484,
+   "mm_srednia": 2.0763973336510766,
+   "stopnie_mediana": 1.424872213868165,
+   "odsetek_ponad_5mm_lub_5st": 0.1875
+  },
+  "tarcie 0.25": {
+   "mm_mediana": 7.050562951419634,
+   "mm_srednia": 8.997925080239822,
+   "stopnie_mediana": 5.361743607944218,
+   "odsetek_ponad_5mm_lub_5st": 0.725
+  },
+  "tarcie 0.7": {
+   "mm_mediana": 2.6740435059020786,
+   "mm_srednia": 3.96717705320329,
+   "stopnie_mediana": 2.1045802727568272,
+   "odsetek_ponad_5mm_lub_5st": 0.4375
+  }
+ }
+}
