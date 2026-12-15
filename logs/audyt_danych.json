@@ -1,0 +1,184 @@
+{
+ "E9 nauka": {
+  "zbiory": 216,
+  "zbiory_z_naruszeniem": 24,
+  "przejscia": 431543,
+  "maks_przesuniecie_m": 0.16850330801403837,
+  "odsetek_ponad_przekatna_stolu": 0.0,
+  "naruszenia": [
+   "ponad 10% powtórzonych skutków: zablokowany świat albo powielone dane"
+  ]
+ },
+ "E10 nauka": {
+  "zbiory": 56,
+  "zbiory_z_naruszeniem": 0,
+  "przejscia": 404495,
+  "maks_przesuniecie_m": 0.16850330801403837,
+  "odsetek_ponad_przekatna_stolu": 0.0,
+  "naruszenia": []
+ },
+ "modele bazowe E16/E17 (stary świat)": {
+  "zbiory": 94,
+  "zbiory_z_naruszeniem": 0,
+  "przejscia": 187903,
+  "maks_przesuniecie_m": 0.18596789481305248,
+  "odsetek_ponad_przekatna_stolu": 0.0,
+  "naruszenia": []
+ },
+ "E17 sondy stół 14°": {
+  "zbiory": 98,
+  "zbiory_z_naruszeniem": 81,
+  "przejscia": 3382,
+  "maks_przesuniecie_m": 43.010502420433625,
+  "odsetek_ponad_przekatna_stolu": 0.05351862803075103,
+  "naruszenia": [
+   "przesunięcie 43.01 m większe niż przekątna stołu (181 z 3382 przejść): klocek zjechał albo spadł",
+   "5.4% przejść dłuższych niż pchnięcie + 60 mm: klocek porusza się sam",
+   "181 wartości odstających (kwadrat błędu do 3247419): pojedyncze przykłady będą sterować nauką"
+  ]
+ },
+ "E17 sondy stół 7°": {
+  "zbiory": 96,
+  "zbiory_z_naruszeniem": 72,
+  "przejscia": 3360,
+  "maks_przesuniecie_m": 20.939651082507908,
+  "odsetek_ponad_przekatna_stolu": 0.04583333333333333,
+  "naruszenia": [
+   "przesunięcie 20.94 m większe niż przekątna stołu (154 z 3360 przejść): klocek zjechał albo spadł",
+   "4.6% przejść dłuższych niż pchnięcie + 60 mm: klocek porusza się sam",
+   "153 wartości odstających (kwadrat błędu do 887824): pojedyncze przykłady będą sterować nauką"
+  ]
+ },
+ "E17 sondy stół 10°": {
+  "zbiory": 48,
+  "zbiory_z_naruszeniem": 42,
+  "przejscia": 1680,
+  "maks_przesuniecie_m": 29.785709171443983,
+  "odsetek_ponad_przekatna_stolu": 0.05119047619047619,
+  "naruszenia": [
+   "przesunięcie 29.79 m większe niż przekątna stołu (86 z 1680 przejść): klocek zjechał albo spadł",
+   "5.1% przejść dłuższych niż pchnięcie + 60 mm: klocek porusza się sam",
+   "84 wartości odstających (kwadrat błędu do 1564161): pojedyncze przykłady będą sterować nauką"
+  ]
+ },
+ "E17 sondy tarcie ×3": {
+  "zbiory": 96,
+  "zbiory_z_naruszeniem": 4,
+  "przejscia": 3360,
+  "maks_przesuniecie_m": 0.1605588877082585,
+  "odsetek_ponad_przekatna_stolu": 0.0,
+  "naruszenia": []
+ },
+ "E17 sondy napęd 0,7": {
+  "zbiory": 96,
+  "zbiory_z_naruszeniem": 0,
+  "przejscia": 3360,
+  "maks_przesuniecie_m": 0.07795991214567917,
+  "odsetek_ponad_przekatna_stolu": 0.0,
+  "naruszenia": []
+ },
+ "E17 sondy rozmiar 0,7": {
+  "zbiory": 96,
+  "zbiory_z_naruszeniem": 0,
+  "przejscia": 3360,
+  "maks_przesuniecie_m": 0.12564718185054297,
+  "odsetek_ponad_przekatna_stolu": 0.0,
+  "naruszenia": []
+ },
+ "E17 sondy inny klocek": {
+  "zbiory": 144,
+  "zbiory_z_naruszeniem": 5,
+  "przejscia": 5040,
+  "maks_przesuniecie_m": 0.14777128140900622,
+  "odsetek_ponad_przekatna_stolu": 0.0,
+  "naruszenia": []
+ },
+ "E17-3 nauka stół, pierwotne": {
+  "zbiory": 2,
+  "zbiory_z_naruszeniem": 2,
+  "przejscia": 3997,
+  "maks_przesuniecie_m": 42.04365358035492,
+  "odsetek_ponad_przekatna_stolu": 0.03352514385789342,
+  "naruszenia": [
+   "przesunięcie 42.04 m większe niż przekątna stołu (134 z 3997 przejść): klocek zjechał albo spadł",
+   "3.4% przejść dłuższych niż pchnięcie + 60 mm: klocek porusza się sam",
+   "133 wartości odstających (kwadrat błędu do 4217904): pojedyncze przykłady będą sterować nauką"
+  ]
+ },
+ "E17-3 nauka stół, ograniczone": {
+  "zbiory": 26,
+  "zbiory_z_naruszeniem": 26,
+  "przejscia": 51986,
+  "maks_przesuniecie_m": 0.15000000000000005,
+  "odsetek_ponad_przekatna_stolu": 0.0,
+  "naruszenia": [
+   "3.9% przejść dłuższych niż pchnięcie + 60 mm: klocek porusza się sam"
+  ]
+ },
+ "E17-3 nauka stary świat": {
+  "zbiory": 26,
+  "zbiory_z_naruszeniem": 0,
+  "przejscia": 51968,
+  "maks_przesuniecie_m": 0.15,
+  "odsetek_ponad_przekatna_stolu": 0.0,
+  "naruszenia": []
+ },
+ "E17-4 dzieciństwo": {
+  "zbiory": 59,
+  "zbiory_z_naruszeniem": 0,
+  "przejscia": 236000,
+  "maks_przesuniecie_m": 0.11359935057377338,
+  "odsetek_ponad_przekatna_stolu": 0.0,
+  "naruszenia": []
+ },
+ "E17-4 ocena 0–14°": {
+  "zbiory": 97,
+  "zbiory_z_naruszeniem": 0,
+  "przejscia": 38800,
+  "maks_przesuniecie_m": 0.1084923615002218,
+  "odsetek_ponad_przekatna_stolu": 0.0,
+  "naruszenia": []
+ },
+ "E17-4 ocena 10–14°": {
+  "zbiory": 72,
+  "zbiory_z_naruszeniem": 0,
+  "przejscia": 28800,
+  "maks_przesuniecie_m": 0.10928706713007569,
+  "odsetek_ponad_przekatna_stolu": 0.0,
+  "naruszenia": []
+ },
+ "E17-4 ocena 16°": {
+  "zbiory": 25,
+  "zbiory_z_naruszeniem": 25,
+  "przejscia": 10000,
+  "maks_przesuniecie_m": 0.1699893018544942,
+  "odsetek_ponad_przekatna_stolu": 0.0,
+  "naruszenia": [
+   "2.6% przejść dłuższych niż pchnięcie + 60 mm: klocek porusza się sam"
+  ]
+ },
+ "E17-4 inne obiekty": {
+  "zbiory": 8,
+  "zbiory_z_naruszeniem": 0,
+  "przejscia": 3200,
+  "maks_przesuniecie_m": 0.11716934345086308,
+  "odsetek_ponad_przekatna_stolu": 0.0,
+  "naruszenia": []
+ },
+ "E18-0": {
+  "zbiory": 1,
+  "zbiory_z_naruszeniem": 0,
+  "przejscia": 2800,
+  "maks_przesuniecie_m": 0.11650755256414413,
+  "odsetek_ponad_przekatna_stolu": 0.0,
+  "naruszenia": []
+ },
+ "E19 dane odniesienia": {
+  "zbiory": 40,
+  "zbiory_z_naruszeniem": 0,
+  "przejscia": 40000,
+  "maks_przesuniecie_m": 0.11327335139616596,
+  "odsetek_ponad_przekatna_stolu": 0.0,
+  "naruszenia": []
+ }
+}
