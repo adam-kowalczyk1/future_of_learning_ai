@@ -2514,3 +2514,7 @@ A ruch i skutki · B = A + dźwięk · C = B z dźwiękiem pomieszanym między p
 **Pilot (ziarno 202):** działanie, czas, bramka. Zmiany tylko dopiskiem przed biegiem głównym.
 **Przewidywania:** bramka 0,85; T1 POTWIERDZONE słaby 0,1, silny 0,3; T2 POTWIERDZONE słaby 0,05, silny 0,2; T2 ODRZUCONE słaby 0,6, silny 0,35; E lepszy od A (przedział bez 0) 0,5; F szkodliwy w „wszystko naraz” 0,6; E_id wyraźnie lepszy od E 0,6.
 **Nie zmienię po wynikach:** progów, ramion, ziaren, zakresu k = 1–5, scenariuszy.
+
+### Dopisek 1 do Iteracji 118 (E18-0) — po pilocie na ziarnie 202, PRZED biegiem głównym (2026-12-15 20:30)
+Pilot działa, testy 9/9, bramka −20% (jedno ziarno), 30 min i 0,5 GB na ziarno. **Protokół, progi i ramiona bez zmian.** Widziałem wynik pilota (`logs/E18/analiza_e180_pilot.json`): dźwięk nie pomagał w żadnym scenariuszu (F wobec E +4,5% i +8,1%), więc obniżam przewidywania: T1 POTWIERDZONE słaby 0,03, silny 0,07; T2 POTWIERDZONE słaby 0,02, silny 0,05; T2 ODRZUCONE słaby 0,85, silny 0,8.
+**Dodatkowa analiza, EKSPLORACYJNA (z zapisanych danych, bez nowych pchnięć):** żeby odróżnić „dźwięk nie niesie informacji” od „ten uczeń nie umie jej użyć”, porównam odczyt tarcia z etykietami (regresja grzbietowa, kara wybrana walidacją krzyżową na przedmiotach z nauki) z zestawów: skutki; skutki + obciążenie; skutki + obciążenie + dźwięk.
