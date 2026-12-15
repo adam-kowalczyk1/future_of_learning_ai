@@ -128,10 +128,13 @@ if __name__ == "__main__":
     ap.add_argument("--zestaw", default="A,B,A1000")
     ap.add_argument("--body", default="PR,KW")
     ap.add_argument("--pilot", action="store_true")
+    ap.add_argument("--dostepne", action="store_true")
     ap.add_argument("-P", type=int, default=4)
     a = ap.parse_args()
     kat = str(T.OUT / "pilot") if a.pilot else str(T.OUT)
     Z = [(b, s, z, kat) for z in a.zestaw.split(",") for b in a.body.split(",") for s in ([T.PILOT] if a.pilot else T.SEEDY[b]) if not (z == "B" and b == "KW")]
+    if a.dostepne:  # tylko jednostki, których MIX i dane już są na dysku
+        Z = [z for z in Z if (Path(kat) / "wagi" / f"{z[2]}_{z[0]}_s{z[1]}_MIX.pt").exists() and (Path(kat) / f"{z[2]}_{z[0]}_s{z[1]}.json").exists() and not (Path(kat) / "odkryty" / f"{z[2]}_{z[0]}_s{z[1]}.json").exists()]
     t0 = time.time()
     with Pool(min(a.P, 5)) as p:
         for i, f in enumerate(p.imap_unordered(jednostka, Z), 1):

@@ -1,0 +1,14 @@
+A              par 6983 trening 111 s błąd [0.472 0.446 0.416 0.414 0.4   0.363 0.354]
+D              par 8438 trening 142 s błąd [0.48  0.459 0.418 0.422 0.418 0.389 0.371]
+E obciążenie   par 7487 trening 101 s błąd [0.477 0.429 0.405 0.395 0.396 0.368 0.349]
+ORACLE         par 5254 trening 16 s błąd [0.32 0.32 0.32 0.32 0.32 0.32 0.32]
+B slaby        par 8399 trening 99 s błąd [0.462 0.436 0.427 0.419 0.422 0.398 0.405]
+C slaby        par 8399 trening 100 s błąd [0.483 0.473 0.486 0.487 0.482 0.441 0.444]
+B silny        par 8399 trening 110 s błąd [0.474 0.431 0.422 0.424 0.426 0.388 0.381]
+C silny        par 8399 trening 97 s błąd [0.473 0.466 0.465 0.46  0.445 0.416 0.41 ]
+skutki             {'1': {'tarcie': -0.17, 'masa': 0.36, 'tarcie_razy_masa': 0.17}, '5': {'tarcie': 0.59, 'masa': 0.43, 'tarcie_razy_masa': 0.6}, '20': {'tarcie': 0.78, 'masa': 0.13, 'tarcie_razy_masa': 0.62}}
+obciążenie         {'1': {'tarcie': -0.19, 'masa': 0.43, 'tarcie_razy_masa': 0.19}, '5': {'tarcie': 0.47, 'masa': 0.39, 'tarcie_razy_masa': 0.56}, '20': {'tarcie': 0.8, 'masa': 0.44, 'tarcie_razy_masa': 0.83}}
+dźwięk slaby       {'1': {'tarcie': 0.14, 'masa': 0.19, 'tarcie_razy_masa': 0.21}, '5': {'tarcie': 0.29, 'masa': 0.28, 'tarcie_razy_masa': 0.18}, '20': {'tarcie': 0.44, 'masa': 0.24, 'tarcie_razy_masa': 0.57}}
+dźwięk silny       {'1': {'tarcie': 0.36, 'masa': 0.48, 'tarcie_razy_masa': 0.45}, '5': {'tarcie': 0.53, 'masa': 0.01, 'tarcie_razy_masa': 0.46}, '20': {'tarcie': 0.43, 'masa': 0.11, 'tarcie_razy_masa': 0.55}}
+dźwięk pomieszany  {'1': {'tarcie': -0.08, 'masa': -0.35, 'tarcie_razy_masa': -0.12}, '5': {'tarcie': 0.11, 'masa': -0.17, 'tarcie_razy_masa': 0.23}, '20': {'tarcie': -0.03, 'masa': -0.09, 'tarcie_razy_masa': -0.01}}
+ms na pchnięcie z dźwiękiem (2 scenariusze): 465.8

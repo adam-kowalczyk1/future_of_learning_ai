@@ -2476,3 +2476,6 @@ Pilot działa; testy `tests/test_e174.py` 6/6. Bez zmian w ramionach, krokach, p
 
 ### Dopisek 1 do Iteracji 117 (E18-0, pilot techniczny) — zmiana kształtu po pierwszym przebiegu (2026-12-15 18:45)
 Przy kwadracie ORACLE (prawdziwe tarcie i masa) nie był lepszy od A bez historii (1,04 wobec 1,00), więc nie ma przewagi do odzyskania: błąd zdominowany przez nieprzewidywalny obrót. Wynik zachowany w `logs/E18/e180/kwadrat/`. Powtarzam pilota z prostokątem 6 × 3 cm, reszta bez zmian. **Wymóg dla pełnego E18-0:** bramka „ORACLE wobec A przy k = 0” musi być spełniona przed porównaniem ramion z dźwiękiem.
+
+### Dopisek 2 do Iteracji 117 (E18-0, pilot techniczny) — trzeci i ostatni przebieg (2026-12-15 19:15)
+Prostokąt z tarciem 0,25–0,70: ORACLE znów nie lepszy od A (0,39 wobec 0,35), wynik w `logs/E18/e180/prostokat_szeroki/`. Obliczenie zapasu bez uczniów (`logs/E18/zapas.json`): tarcie 0,25–0,70 daje 0,14, śliskie / szorstkie (0,23 / 0,60) 0,61, masa na płasko 0,01 (szum powtórzeń 0,03). Przebieg 3: połowa obiektów śliska (0,23–0,27), połowa szorstka (0,50–0,70), 100 obiektów × 20 pchnięć (2000 interakcji), ziarno 201, reszta bez zmian. Pytanie techniczne: czy bramka ORACLE < A przy k = 0 jest spełniona. Nadal bez wniosków o dźwięku.

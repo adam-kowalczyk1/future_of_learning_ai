@@ -16,14 +16,15 @@ from src.sim import dzwiek as D  # noqa: E402
 
 E9, SK, E_ = T.E9, T.SK, T.E_
 OUT, KS = Path("logs/E18/e180"), (0, 1, 2, 3, 5, 10, 20)
-N_UCZ, N_TEST, HIST, DEG = 60, 20, 20, 12
+N_UCZ, N_TEST, HIST, DEG = 100, 20, 20, 12
 SCEN = ("slaby", "silny")
 KROKI = 12000
 
 
 def obiekt(rng):
     lu = lambda a, b: float(np.exp(rng.uniform(np.log(a), np.log(b))))
-    return dict(tarcie=lu(0.25, 0.70), masa=lu(0.04, 0.30), glosnosc=lu(0.5, 2.0), skala=lu(2e-5, 8e-5))
+    sliski = rng.random() < 0.5  # dopisek 2: obiekty śliskie albo szorstkie wobec progu zsuwania tg 12° = 0,21
+    return dict(tarcie=lu(0.23, 0.27) if sliski else lu(0.50, 0.70), masa=lu(0.04, 0.30), glosnosc=lu(0.5, 2.0), skala=lu(2e-5, 8e-5))
 
 
 def zbierz(seed):
@@ -190,7 +191,7 @@ def pilot(seed):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("co", choices=["pilot"])
-    ap.add_argument("--seed", type=int, default=200)
+    ap.add_argument("--seed", type=int, default=201)
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     pilot(a.seed)
