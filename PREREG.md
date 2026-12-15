@@ -2581,3 +2581,7 @@ Pilot działa (testy 4/4), 10 min na ziarno, decyzja planisty ok. 40 ms na jedny
 **Drugorzędne:** każdy świat i zadanie osobno; krzywa budżetu 200–4000 dla A i B; B wobec zero-shot (wartość 5 pchnięć); C − B (strata wnioskowania) i PRAWDA − C (strata modelu i pojedynczej zmiennej); E wobec B; błąd przewidywania w każdym świecie.
 **Pilot (ziarno 120):** działanie, czas, wykonalność (PRAWDA ≥ 0,3 w każdym świecie; inaczej świat odpada dopiskiem przed pełnym biegiem).
 **Przewidywania:** POTWIERDZONE 0,1; ODRZUCONE 0,55; D1000 gorsze od A1000 0,4; C1000 − A1000 > +0,05: 0,35; B4000 − B1000 > +0,1: 0,6.
+
+### Dopisek 1 do Iteracji 120 (E20) — pilot na ziarnie 120 (2026-12-15 23:30; pełny bieg NIE uruchomiony, czeka na decyzję użytkownika)
+Pilot działa (testy 2/2), 18 min na ziarno, czyli ok. 1,5 h na 24 ziarna przy 5 procesach. **Wykonalność spełniona:** PRAWDA 0,78–1,00 w każdym świecie. Kontrola danych: wszystkie światy przechodzą poza 16°, gdzie 3,5% przejść jest o ponad 60 mm dłuższych niż pchnięcie (klocek blisko samoczynnego zsuwania, maks. 0,14 m, bez zjazdów); świat zostaje, bo PRAWDA osiąga tam 0,89. Protokół bez zmian.
+Wynik pilota (jedno ziarno, bez wniosków; `logs/E20/analiza_e20_pilot.json`): A1000 0,60, B1000 0,56, C1000 0,57, D1000 0,56, F1000 0,49. Przewidywania po pilocie: POTWIERDZONE 0,03; ODRZUCONE 0,75.
