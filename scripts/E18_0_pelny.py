@@ -201,6 +201,11 @@ def jednostka(a):
         r["blad"][nm] = ocen(M, d, test_q(q), pod).tolist()
         if nm.split("|")[0] in ("B", "E", "F") or nm == "E+":
             r["odpornosc"][nm] = {w: ocen(M, d, test_q(q, *ar), pod, KS[1:6]).tolist() for w, ar in WARUNKI.items() if w != "nominalne"}
+        if q and nm.split("|")[0] in ("B", "E", "F"):  # utrata zmysłu w teście: sygnał zastąpiony średnią z nauki (dopisek 2)
+            r.setdefault("utrata", {})[nm] = {("serwo" if x == "serwo" else "dzwiek"): ocen(M, d, [v * 0 if y == x else v for y, v in zip(q, test_q(q))], pod).tolist() for x in q}
+        fw = Path(out) / "wagi" / f"s{seed}_{nm.replace('|', '_')}.pt"
+        fw.parent.mkdir(parents=True, exist_ok=True)
+        torch.save(M.state_dict(), fw)
         r["czasy"][nm] = time.time() - t1
         zapisz()
     for nm, q, kw in zad:

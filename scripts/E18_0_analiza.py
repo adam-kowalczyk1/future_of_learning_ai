@@ -77,6 +77,11 @@ def main(pilot=False):
             v["ocena"] = "odporny" if v["F_wobec_E"][2] <= 0.05 else "szkodliwy" if v["F_wobec_E"][1] > 0 else "nierozstrzygnięte"
             od[f"{s}|{w}"] = v
     o["odpornosc"] = od
+    if "utrata" in R[0]:
+        ut = lambda a, x: np.log(np.mean([r["utrata"][a][x] for r in R], -1))[:, OKNO].mean(1)
+        o["utrata_zmyslu"] = {f"{a} bez: {x}": dict(wobec_pelnego=wzgl(ut(a, x) - M[a]), wobec_A=wzgl(ut(a, x) - M["A"])) for a in R[0]["utrata"] for x in R[0]["utrata"][a]}
+        for k, v in o["utrata_zmyslu"].items():
+            print("utrata", k, "wobec pełnego %+.1f%% [%+.1f; %+.1f]" % tuple(100 * x for x in v["wobec_pelnego"]), "wobec A %+.1f%% [%+.1f; %+.1f]" % tuple(100 * x for x in v["wobec_A"]))
     B = krz("budzet1000")
     Mb = {a: v[:, OKNO].mean(1) for a, v in B.items()}
     o["budzet1000"] = dict(krzywe={a: [[float(np.exp(x)) for x in ci(v[:, i])] for i in range(len(KS))] for a, v in B.items()}, bramka=wzgl(B["ORACLE"][:, 0] - B["A"][:, 0]), E_wobec_A=wzgl(Mb["E"] - Mb["A"]), **{f"F_{s}_wobec_E": wzgl(Mb[f"F|{s}"] - Mb["E"]) for s in SCEN}, wobec_2000={a: wzgl(Mb[a] - M[a]) for a in B})

@@ -135,6 +135,32 @@ class Wzor:
     def __call__(s, st, phi, sk, d): return s.f(st, phi, sk, d)
 
 
+class Wielomian:
+    """Klasyka na tych samych 1000 pchnięciach: regresja grzbietowa wielomianów stopnia ≤ 3 z ośmiu cech pchnięcia; kara z walidacji krzyżowej. Bez sieci i bez kontekstu."""
+
+    def __init__(s, X, Y):
+        A, y, los = s.cechy(X), Y / T.SK, np.random.default_rng(0).permutation(len(X)) % 5
+        s.m, s.s = A.mean(0), A.std(0) + 1e-9
+        A = np.column_stack([np.ones(len(A)), (A - s.m) / s.s])
+        roz = lambda A, y, l: np.linalg.solve(A.T @ A + l * np.diag(np.r_[0, np.ones(A.shape[1] - 1)]), A.T @ y)
+        kary = 10.0 ** np.arange(-2, 4)
+        bl = [np.mean([((A[los == f] @ roz(A[los != f], y[los != f], l) - y[los == f]) ** 2).mean() for f in range(5)]) for l in kary]
+        s.w = roz(A, y, kary[int(np.argmin(bl))])
+
+    @staticmethod
+    def cechy(X):
+        X = np.atleast_2d(X)
+        k = [X] + [X[:, i : i + 1] * X[:, i:] for i in range(8)]
+        return np.concatenate(k + [X[:, i : i + 1] * X[:, j : j + 1] * X[:, j:] for i in range(8) for j in range(i, 8)], 1)
+
+    def reset(s): pass
+    def obserwuj(s, F, y): pass
+
+    def __call__(s, st, phi, sk, d):
+        A = (s.cechy(E9.cechy(st, phi, sk, d, SYM)) - s.m) / s.s
+        return (s.w[0] + A @ s.w[1:]) * T.SK
+
+
 class Bogaty:
     """Odniesienie: jedna sieć 2×256 na 40 000 pchnięć ze znanym pochyleniem (prawie prawdziwa dynamika)."""
 
@@ -254,7 +280,7 @@ def proba(arm, model, w, cel, rng, H, w2=None, tor=None):
 
 
 # ---------------------------------------------------------------- jednostka
-RAMIONA = {"ODK1000": 4, "MIX1000": 4, "ODK4000": 4, "NIEUCZONY": 4, "HEUR": 4, "ODK1000_H1": 1, "HEUR_H1": 1, "LOSOWY": 1, "BOGATY": 4, "PRAWDA": 4}
+RAMIONA = {"ODK1000": 4, "MIX1000": 4, "MIX200": 4, "WIELOMIAN1000": 4, "ODK4000": 4, "NIEUCZONY": 4, "HEUR": 4, "ODK1000_H1": 1, "HEUR_H1": 1, "LOSOWY": 1, "BOGATY": 4, "PRAWDA": 4}
 
 
 def modele(seed, out):
@@ -276,6 +302,15 @@ def modele(seed, out):
             torch.save(mix.stan(), fm); torch.save(odk.stan(), fo)
             cz[z] = time.time() - t0
         mod[z] = (mix, odk)
+        if z == "A1000":  # eksploracyjnie: 200 pierwszych pchnięć, tyle samo prezentacji na przykład
+            f2 = Path(out) / "wagi" / f"s{seed}_200_MIX.pt"
+            m2 = T.Kon(seed, T.E15.lr_body("PR"), "MIX")
+            if f2.exists():
+                m2.wczytaj(torch.load(f2))
+            else:
+                T.trenuj(m2, X[:200], Y[:200], C[:200], W[:, :200], T.KROKI["A1000"] // 5, seed)
+                torch.save(m2.stan(), f2)
+            mod["200"], mod["wiel"] = (m2, None), Wielomian(X, Y)
     return mod, cz
 
 
@@ -294,7 +329,7 @@ def jednostka(a):
     mod, cz = modele(seed, out)
     r["czasy"].update({f"trening_{k}": v for k, v in cz.items()})
     k_obr = json.loads((E9.OUT / "wybor.json").read_text())["PR"]["k_obr"]
-    zrob = {"ODK1000": lambda g: Siec(mod["A1000"][1], "odkryty"), "MIX1000": lambda g: Siec(mod["A1000"][0]), "ODK4000": lambda g: Siec(mod["A"][1], "odkryty"), "NIEUCZONY": lambda g: Siec(T.Kon(seed, 1e-3, "MIX")),
+    zrob = {"ODK1000": lambda g: Siec(mod["A1000"][1], "odkryty"), "MIX1000": lambda g: Siec(mod["A1000"][0]), "MIX200": lambda g: Siec(mod["200"][0]), "WIELOMIAN1000": lambda g: mod["wiel"], "ODK4000": lambda g: Siec(mod["A"][1], "odkryty"), "NIEUCZONY": lambda g: Siec(T.Kon(seed, 1e-3, "MIX")),
             "HEUR": lambda g: Wzor(k_obr), "ODK1000_H1": lambda g: Siec(mod["A1000"][1], "odkryty"), "HEUR_H1": lambda g: Wzor(k_obr), "LOSOWY": lambda g: None, "BOGATY": Bogaty, "PRAWDA": Bogaty}
     tory = {}
     for arm, H in RAMIONA.items():

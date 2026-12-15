@@ -2546,3 +2546,12 @@ Wykonuję, jeśli ODKRYTY dostanie werdykt POTWIERDZONE. PR, zestaw A, te same 2
 **Drugorzędne:** każde zadanie i świat osobno; sukces w ≤ 3 próbach i zysk z kolejnych prób; naruszenia; ODK1000 wobec MIX1000 (wartość kontekstu) i ODK4000; tabela 2 × 2 model × długość planowania; czas decyzji, parametry, pamięć.
 **Pilot (ziarno 110):** działanie, czas, wykonalność. Jeśli PRAWDA i BOGATY mają w którymś zadaniu < 0,3, zadanie jest za trudne i wolno zmienić jego tolerancje dopiskiem przed biegiem głównym. Innych zmian nie będzie.
 **Przewidywania:** P1 0,95; P2 0,5; P3 0,7; POTWIERDZONE 0,4; ODK1000 lepszy od MIX1000 0,5; zysk z trzech prób wobec jednej ≥ 0,1: 0,7; najtrudniejsze zadanie: przejście 0,6.
+
+### Dopisek 2 do Iteracji 118 (E18-0) — utrata zmysłu i koszt, EKSPLORACYJNE (2026-12-15 21:30; polecenie użytkownika; PRZED biegiem głównym)
+Na tych samych wytrenowanych modelach B, E, F: w teście jeden zmysł zastąpiony średnią z nauki (brak sygnału); błąd dla wszystkich k. Wagi zapisywane. Osobno zmierzę czas przetworzenia jednej obserwacji każdego zmysłu, pamięć i liczbę parametrów. Protokół główny bez zmian.
+
+### Dopisek 1 do Iteracji 119 (E19) — ramię MIX200, EKSPLORACYJNE (2026-12-15 21:30; PRZED pilotem)
+Bauza i in. 2018 (arXiv 1807.09904): do sterowania pchaniem wystarczyło ok. 10 przykładów, a ok. 200 dawało poziom modelu analitycznego. Dlatego dokładam ramię **MIX200**: model bez kontekstu z pierwszych 200 pchnięć strumienia (2400 kroków, tyle samo prezentacji na przykład). Jeśli dorównuje MIX1000, budżet 1000 interakcji nie jest w tych zadaniach osiągnięciem. Nie wchodzi do werdyktu.
+
+### Dopisek 2 do Iteracji 119 (E19) — ramię WIELOMIAN1000, EKSPLORACYJNE (2026-12-15 21:32; PRZED pilotem)
+Audyt wykazał lukę: w projekcie nie ma porównania sieci z prostym modelem dopasowanym do tych samych danych. **WIELOMIAN1000:** regresja grzbietowa wielomianów stopnia ≤ 3 z ośmiu cech pchnięcia, te same 1000 pchnięć, kara z walidacji krzyżowej, ten sam planista, bez kontekstu. Nie wchodzi do werdyktu, ale jeśli dorówna ODK1000, powiem wprost, że sieć neuronowa nie jest w tych zadaniach potrzebna.
