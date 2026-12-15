@@ -49,6 +49,51 @@ def odczyt_wykres(o, arm, widz, w=400, h=320):
     return "".join(s) + "</svg>"
 
 
+def ewolucja(o, w=1060, h=330):
+    """Odkryta zmienna pchnięcie po pchnięciu; świat zmienia się co 20 pchnięć bez zapowiedzi."""
+    n = len(o["srednia"])
+    X, Y = lambda t: 52 + (w - 72) * t / (n - 1), lambda v: 40 + (h - 90) * (1 - (v + 1) / 2)
+    s = [f'<svg viewBox="0 0 {w} {h}" width="{w}" role="img" aria-label="ewolucja odkrytej zmiennej"><text x="0" y="16" class="t">Odkryta zmienna w czasie (średnia 24 ziaren, pasmo 95%; cienkie linie: cztery pojedyncze przebiegi)</text>']
+    for i, d in enumerate(o["ciag"]):
+        s.append(f'<rect x="{X(20 * i):.1f}" y="40" width="{X(20 * (i + 1)) - X(20 * i):.1f}" height="{h - 90}" fill="{["#f8fafc", "#fef3c7", "#e0f2fe", "#f8fafc"][i]}"/><text x="{X(20 * i + 10):.0f}" y="34" text-anchor="middle">stół {d}°{" (niewidziany)" if d == 7 else ""}</text>')
+    for v in (-1, -0.5, 0, 0.5, 1):
+        s.append(f'<line x1="52" x2="{w - 20}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="siatka"/><text x="46" y="{Y(v) + 4:.1f}" text-anchor="end">{pl(v, 1)}</text>')
+    for t in range(0, n, 10):
+        s.append(f'<text x="{X(t):.0f}" y="{h - 32}" text-anchor="middle">{t}</text>')
+    s.append(f'<text x="{w / 2}" y="{h - 12}" text-anchor="middle">kolejne pchnięcia</text>')
+    for p in o["przyklady"]:
+        s.append('<polyline fill="none" stroke="#6ee7b7" stroke-width="1" points="' + " ".join(f"{X(t):.1f},{Y(v):.1f}" for t, v in enumerate(p)) + '"/>')
+    s.append('<polygon fill="#047857" opacity="0.2" points="' + " ".join(f"{X(t):.1f},{Y(v):.1f}" for t, v in enumerate(o["dol"])) + " " + " ".join(f"{X(t):.1f},{Y(o['gora'][t]):.1f}" for t in reversed(range(n))) + '"/>')
+    return "".join(s) + '<polyline fill="none" stroke="#047857" stroke-width="3" points="' + " ".join(f"{X(t):.1f},{Y(v):.1f}" for t, v in enumerate(o["srednia"])) + '"/></svg>'
+
+
+def dodatki():
+    """Sekcje z analiz eksploracyjnych, jeśli istnieją."""
+    L, h = lambda n: (json.loads(Path(n).read_text()) if Path(n).exists() else None), []
+    e, f, w, ob, r = L("logs/E17/ewolucja_e174.json"), L("logs/E17/analiza_e174_falsyfikacja.json"), L("logs/E17/analiza_e174_wyjasnienie.json"), L("logs/E17/analiza_e174_obiekt.json"), L("logs/E17/analiza_e171r.json")
+    pr = lambda v: f"{100 * v:+.0f}%"
+    if e:
+        h.append("<h2>Jak robot zmienia zdanie o świecie</h2>" + ewolucja(e))
+    if w:
+        q = w["swiaty"]
+        h.append("<h2>Nachylenie czy dryf? (eksploracyjnie)</h2><p>Odkryta zmienna po 20 pchnięciach. Gdyby opisywała kąt, punkty w jednym kolorze miałyby tę samą wartość.</p><div class='r'>")
+        h.append(las([(f"{d}°, tarcie {m.replace('.', ',')}", q[f"{d}|{m}"]["c20"], {"0": "#6b7280", "7": "#0284c7", "14": "#b45309"}[d]) for d in ("0", "7", "14") for m in ("0.27", "0.3", "0.4", "0.6")], "Wartość zmiennej: kąt × tarcie", -1, 1, -1, "lewo"))
+        h.append(las([(n, q[k]["c_wobec_MIX"], "#047857") for k, n in (("14|0.27", "14°, śliski"), ("14|0.3", "14°, znany"), ("14|0.6", "14°, szorstki"), ("masa x2 |14", "14°, masa ×2"), ("naped 0,7 |0", "krótszy napęd"), ("-14", "−14°"), ("bok 14", "14° w bok"))], "Zmiana błędu po użyciu zmiennej", -0.6, 0.6, 0, "prawo", True) + "</div>")
+    if f:
+        N = {"MIX": "bez kontekstu", "ORACLE": "zna świat", "pomieszany": "kontekst losowy", "podmieniony": "kontekst drugiego świata", "usuniety": "kontekst usunięty", "prosta": "prosta statystyka reszt", "dryf": "goły dryf bez modelu"}
+        h.append("<h2>Próby obalenia (eksploracyjnie)</h2><div class='r'>" + las([(N[k], v, KOL["ODKRYTY"] if k in ("prosta", "dryf") else "#b91c1c") for k, v in f["blad_wobec_wlasciwego"].items()], "Błąd wobec właściwego kontekstu odkrytego", -0.5, 3, 0, "lewo", True))
+        h.append(las([(N[k], v, "#1d4ed8") for k, v in f["koszt_minus_wlasciwy"].items()], "Koszt po jednym ruchu: różnica [mm + °]", -4, 14, -4, "lewo") + "</div>")
+    if ob:
+        O_ = {"prostokat_z_nauki": "prostokąt z dzieciństwa", "szorstki_ciezszy": "cięższy i szorstki", "mniejszy": "mniejszy", "sliski": "śliski", "kwadrat": "kwadrat"}
+        h.append("<h2>Inny przedmiot, bez douczania (eksploracyjnie)</h2><div class='r'>" + las([(O_[k], v["wobec_MIX"]["ODKRYTY"][4], KOL["ODKRYTY"]) for k, v in ob["obiekty"].items()], "ODKRYTY: zmiana błędu wobec modelu bez kontekstu", -0.6, 0.4, 0, "prawo", True) + "</div>")
+    if r:
+        h.append("<h2>Replikacja E17-1: skąd brała się „szkoda uczenia na stole”</h2><div class='r'>")
+        for k, t in (("delta", "Stoły: zmiana sukcesu po 300 pchnięciach"), ("stary", "Stary świat: zmiana sukcesu")):
+            h.append(las([(n, r[k][f"std|{x}"]["razem"], c) for x, n, c in (("pierwotne", "pierwotne dane", "#b91c1c"), ("obciete", "zjazdy obcięte", "#047857"), ("pominiete", "zjazdy pominięte", "#047857"))], t, -0.5, 0.2, -0.05, "lewo"))
+        h.append("</div>")
+    return h
+
+
 def main(wyj, pilot=False):
     a = json.loads(Path("logs/E17/analiza_e174" + ("_pilot" if pilot else "") + ".json").read_text())
     P, K, B = a["A_PR"], a.get("A_KW"), a.get("B_PR")
@@ -75,6 +120,7 @@ def main(wyj, pilot=False):
         h.append("</div><h3>Czy kontekst jest ciągły?</h3><p>Pochylenie odczytane liniowo z kontekstu po 20 pchnięciach. Odczyt dopasowany na kątach z nauki (pełne punkty), puste punkty to kąty niewidziane.</p><div class='r'>" + "".join(odczyt_wykres(v["srednia"], x, ("0", "4", "10", "14")) for x, v in B["odczyt"].items()) + "</div>")
     if "A1000_PR" in a:
         h.append("<h2>Budżet 1000 pchnięć dzieciństwa (eksploracyjnie)</h2><div class='r'>" + linie({x: a["A1000_PR"]["odzyskane"][x] for x in ar if x in a["A1000_PR"]["odzyskane"]}, "Odzyskana przewaga oracle, 1000 zamiast 4000", -0.4, 1.2, prog=(0.5,)) + "</div>")
+    h += dodatki()
     h.append("<h2>Błąd przewidywania, liczby (prostokąt, k = 5)</h2><div class='tw'><table><tr><th>ramię</th><th>0°</th><th>14°</th><th>zmiana wobec MIX, 0°</th><th>zmiana wobec MIX, 14°</th><th>odzyskane R(5)</th></tr>")
     for x in ("MIX", "ORACLE", *ar):
         wm = P["wobec_MIX"].get(x)
