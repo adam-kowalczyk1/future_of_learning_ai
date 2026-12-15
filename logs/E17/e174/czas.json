@@ -1,0 +1,37 @@
+{
+ "MIX": {
+  "kontekst_ms": 0.0,
+  "planista_ms": 1.528768886673788,
+  "parametry": 25630,
+  "wagi_kB": 100.1171875,
+  "historia_kB": 0
+ },
+ "ORACLE": {
+  "kontekst_ms": 0.0,
+  "planista_ms": 1.5458204166740566,
+  "parametry": 25950,
+  "wagi_kB": 101.3671875,
+  "historia_kB": 0
+ },
+ "EST": {
+  "kontekst_ms": 0.2141780566671514,
+  "planista_ms": 1.6162206933343743,
+  "parametry": 52230,
+  "wagi_kB": 204.0234375,
+  "historia_kB": 0.859375
+ },
+ "ENC": {
+  "kontekst_ms": 0.1316887499948886,
+  "planista_ms": 1.526101666665151,
+  "parametry": 35075,
+  "wagi_kB": 137.01171875,
+  "historia_kB": 0.859375
+ },
+ "BAYES": {
+  "kontekst_ms": 0.49045236333768116,
+  "planista_ms": 1.5196758333331672,
+  "parametry": 25950,
+  "wagi_kB": 101.3671875,
+  "historia_kB": 0.859375
+ }
+}
