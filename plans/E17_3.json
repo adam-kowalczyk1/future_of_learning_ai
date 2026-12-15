@@ -1,0 +1,18 @@
+{"id": "E17-3",
+ "teza": "Jeden model bez informacji o świecie może opisać naraz stary świat i stół 14°, jeśli dane są przemieszane; strata ramienia sekwencyjnego wynika wtedy z kolejności danych, nie z reprezentacji",
+ "pytanie": "Czy wspólny trening na przemieszanych danych mieści się w dopuszczalnej stracie względem modeli wyspecjalizowanych w obu światach, a sekwencyjny nie?",
+ "ciala": ["KW (kwadrat)", "PR (prostokąt)"],
+ "zadanie_przed": "pchanie klocka do celu (5 mm, 5°), stół poziomy",
+ "zadanie_po": "to samo zadanie, stół pochylony o 14° wokół osi x",
+ "odleglosc_zadan": {"definicja": "kąt pochylenia stołu: 0° i 14°", "przez_liczbe_prob": false},
+ "zmiany": [{"nazwa": "stół 14°", "przewidziana": false}],
+ "uczniowie": [
+  {"nazwa": "MIX", "rola": "badany", "koszt_z_gory": {"przejscia": 4000, "kroki": 48000}},
+  {"nazwa": "SEQ", "rola": "bez_mechanizmu", "koszt_z_gory": {"przejscia": 4000, "kroki": 48000}},
+  {"nazwa": "specjaliści S_stary, S_stol", "rola": "klasyka", "koszt_z_gory": {"przejscia": 2000, "kroki": 24000}},
+  {"nazwa": "KTRL9 (stałe dodatkowe wejście zamiast identyfikatora; tylko z ORACLE)", "rola": "kontrola_negatywna", "koszt_z_gory": {"przejscia": 4000, "kroki": 48000}},
+  {"nazwa": "ORACLE (prawdziwy identyfikator świata; warunkowo)", "rola": "inny", "koszt_z_gory": {"przejscia": 4000, "kroki": 48000}}],
+ "miara": {"kryterium": "strata sukcesu względem specjalisty: dolna granica 95% >= -0,05 ORAZ względny wzrost błędu predykcji: górna granica 95% <= +25%, w obu światach", "sustain": 1, "budzet_po_zmianie": 2000},
+ "ziarna": {"pilot": 1, "glowne": 24},
+ "werdykt": {"potwierdzone": "MIX OK w obu światach i SEQ TRACI w co najmniej jednym", "odrzucone": "MIX TRACI w co najmniej jednym świecie"},
+ "przewidywania": [{"tekst": "MIX OK w obu światach", "p": 0.4}, {"tekst": "SEQ TRACI w starym świecie", "p": 0.9}, {"tekst": "ORACLE OK w obu światach, jeśli uruchomiony", "p": 0.6}]}

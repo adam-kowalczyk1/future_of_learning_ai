@@ -2368,3 +2368,33 @@ Po zakończeniu 24 jednostek głównych (analiza `logs/E17/analiza_e172.json`) d
 
 ### Dopisek 2 do Iteracji 113 (E17-2) — wyniki i ocena przewidywań (2026-12-15 02:15 UTC; kryteria bez zmian)
 Wykonano według prerejestracji: 24 jednostki (ziarna 32–43) kompletne, 6 światów, ramiona zamrożone / standard / ×¼ / G (bramka ×¼), G1 eksploracyjnie, bram4los (kontrola, dopisek 1). Werdykt: **NIEROZSTRZYGNIĘTE** (C1 NIE: G −0,064 / −0,093 na stołach, poprawa względem standardu +0,097 [+0,031; +0,169]; C2 TAK; C3 NIE; C4 NIE: stary świat stół 14° −0,174, błąd +24%; C5 NIE: poprawa deficytu startu +0,080 [+0,031; +0,129], deficyt G −0,083). Wartość dodana V: **NIE** (G − ×¼ na stołach −0,025 [−0,065; +0,014]). Losowe przerzedzenie daje to samo co bramka (los − G w granicach −0,014…+0,021, przedziały obejmują 0). Ocena przewidywań: odsetek akceptacji ≈ 35–45% — tak (37–48%, napęd 79%); niższy na stole niż na klocku — tak (29% vs 54% do t = 50); C1 0,25 — nie; V1 0,25 — nie; C2 0,5 — tak; C3 0,2 — nie; C4 0,3 — nie; C5 0,25 — nie; POTWIERDZONE 0,07 — nie; „bramka głównie zmniejsza liczbę aktualizacji” 0,6 — tak; korelacja błędu sondy z sukcesem poniżej 0,3 — częściowo (−0,31 ogółem); G1 lepsze od standardu na stole 0,7 — tak (+0,075 / +0,063). Odchylenia: dopisek 1 (kontrola losowego przerzedzenia po wynikach głównych, eksploracyjnie).
+
+## Iteracja 114 — E17-3: czy ten sam model potrafi opisać naraz stary świat i stół 14°? (tylko symulacja, Mac, 0 USD; PRZED pomiarami i pilotem; 2026-12-15, zegar systemowy; gałąź pomiary-lokalne)
+
+**Skąd:** zatwierdzenie użytkownika (2026-12-15) po E17-2. Diagnostyka bez nowego mechanizmu: rozdzielić „kolejność danych psuje model” od „model bez informacji o świecie nie ma jak opisać obu”. Bramka nie jest dalej strojona, E18 nie startuje. Plan: `plans/E17_3.json`.
+**Jednostki:** klocek (KW, PR) × ziarno **44–55** = 24, nigdy nieużyte (wcześniej zarezerwowane na potwierdzenia; następna rezerwa 56–67). Światy: stary (stół poziomy) i stół 14° (`e171_stol14`).
+**Dane:** w każdym świecie osobno 2000 własnych pchnięć od losowych wag tą samą regułą co dzieciństwo K0 (`E15.faza1`). Do nauki wchodzą pchnięcia wykonane; ich liczbę z każdego świata raportuję. Dane zamrożone na dysku, **wszystkie ramiona uczą się z tych samych plików od tych samych losowych wag**, offline; ta sama sieć (5 × 2×64), strata, tempo klocka (KW 0,001, PR 0,003), wsad 64, te same wagi bootstrapu przykładów.
+**Ramiona główne (zestaw zrównoważony, ok. 2000 + 2000 przejść):**
+- **S_stary, S_stol** — specjaliści: 24 000 kroków (tyle co dzieciństwo) na własnym świecie.
+- **SEQ** — 24 000 kroków na starym, potem 24 000 na stole, bez powtarzania starych danych; optymalizator ciągły. Po pierwszej fazie SEQ jest identyczny z S_stary.
+- **MIX** — 48 000 kroków. **Dokładnie ten sam wielozbiór prezentacji przykładów co w SEQ, tylko losowo przetasowany** (osobno dla każdej z 5 sieci). SEQ i MIX różni więc wyłącznie kolejność.
+**Zestaw drugorzędny „300” (bliższy E17; nie wchodzi do decyzji):** stary świat w całości + pierwsze 300 przejść ze stołu; 24 000 + 3600 kroków (3600 = tyle co w adaptacji E17). Ramiona S_stol300, SEQ300, MIX300.
+**Dlaczego decyduje zestaw zrównoważony:** pytanie dotyczy tego, co model potrafi opisać, a przy 300 przejściach brak danych myliłby się z brakiem reprezentacji.
+**Ocena, każde ramię w obu światach:** (1) błąd predykcji na 400 odłożonych losowych pchnięciach na świat (osobne ziarna, nigdy w treningu, niezależne od modeli ramion): średni znormalizowany błąd kwadratowy obcięty do 50, jak w E17; opisowo mm i stopnie; (2) sukces tego samego planisty na **200** stałych celach (5 mm, 5°; w E17 było 50, zwiększam dla węższych przedziałów), te same cele i szum dla wszystkich ramion.
+**Dopuszczalna strata względem specjalisty danego świata (ta sama w obu światach, marginesy z E17-1/2):** sukces −0,05; błąd predykcji +25% (średnia geometryczna ilorazów po jednostkach). Przedziały 95% bootstrap po jednostkach, 10 000 losowań. Dla każdej pary ramię × świat:
+- **OK:** dolna granica różnicy sukcesu ≥ −0,05 ORAZ górna granica wzrostu błędu ≤ +25%.
+- **TRACI:** (różnica sukcesu ≤ −0,05 i cały przedział < 0) LUB (wzrost błędu ≥ +25% i cały przedział > 0).
+- **NIEROZSTRZYGNIĘTE:** reszta.
+**Kontrola warunkowa:** jeśli MIX nie jest OK w obu światach, uruchamiam na tych samych danych i w tej samej kolejności prezentacji:
+- **ORACLE** — dodatkowe, dziewiąte wejście z prawdziwym identyfikatorem świata (−1 stary, +1 stół) w treningu i w ocenie. To wiedza niedostępna robotowi.
+- **KTRL9** — ta sama większa sieć z wejściem stałym (+1): rozlicza sam przyrost parametrów (5126 → 5190 na sieć, +1,2%). Wagi wspólne z modelem 8-wejściowym startują identycznie.
+**Decyzja (dokładnie jedna):**
+- **A — pamięć:** MIX OK w obu światach i SEQ TRACI w co najmniej jednym → później sprawdzić, ile starych doświadczeń wystarczy.
+- **B — kontekst:** MIX nie jest OK w obu, ORACLE OK w obu, a w co najmniej jednym warunku (świat × miara), którego MIX nie spełnił, ORACLE jest lepszy od MIX i od KTRL9 (przedziały różnic bez 0) → później sprawdzić, czy kontekst da się wywnioskować z kilku własnych pchnięć.
+- **C — nierozstrzygnięte:** każdy inny układ; raport podaje, czego test nie rozstrzygnął.
+**Sprawdzian czułości (opisowo, obowiązkowo w raporcie):** specjaliści w obcym świecie. Jeśli S_stary jest OK na stole, to stół słabo wymaga osobnej wiedzy i dobry wynik MIX mało mówi o reprezentacji.
+**Kontrola dodatkowa (tylko błąd, bez decyzji):** specjaliści trenowani 48 000 kroków, bo MIX ma dwa razy więcej kroków niż specjalista przy tej samej liczbie prezentacji na przykład.
+**Znane ograniczenie zapisane z góry:** w E17 stary świat tracił mimo powtarzania starych danych w połowie każdego wsadu. Wynik A nie wyjaśni więc sam szkody z E17; zestaw „300” jest po to, żeby to opisać.
+**Pilot (ziarno 100, KW i PR):** tylko działanie, czas i pamięć; wielozbiór prezentacji SEQ = MIX; wspólny start wag; wznawianie; uruchomione także ORACLE i KTRL9. Pilot nie służy do zmiany kroków, tempa ani progów.
+**Przewidywania:** MIX OK w obu 0,4; SEQ TRACI w starym 0,9; SEQ OK na stole 0,85; S_stary OK na stole 0,25; ORACLE OK w obu (jeśli uruchomiony) 0,6; decyzja A 0,38, B 0,3, C 0,32.
+**Nadzór:** 5 procesów, launchd, zasilanie sieciowe, log co 15 minut, zapis po każdej ocenie. **Nie zmienię po wynikach:** progów, reguł, ziaren, kroków, zestawów.
