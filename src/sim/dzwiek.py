@@ -33,7 +33,7 @@ class Faktura:
 class Nagrywany(Ukryty):
     """Świat pchania z zapisem sił kontaktu, poślizgu, prędkości stawów i obciążenia napędów w każdym kroku fizyki."""
 
-    nagraj = True
+    nagraj, co = True, 2  # siły czytane co `co` kroków fizyki (4 ms), między nimi powtórzone; gdy klocek stoi bez dotyku, bez czytania kontaktów
 
     def obiekt(s, masa, tarcie):
         """Podmienia ukryte właściwości klocka; wygląd (wymiary) bez zmian."""
@@ -43,11 +43,21 @@ class Nagrywany(Ukryty):
         s.k = dataclasses.replace(s.k, fric=tarcie, mass=masa)
 
     def _krok_zapisu(s):
-        d, m, f = s.d, s.m, np.zeros(6)
-        R = d.xmat[m.geom_bodyid[s.gk]].reshape(3, 3)
+        d, m = s.d, s.m
+        if s._ostatni is not None:
+            stoi = False
+            if len(s._zapis) % s.co == 0 and s._ostatni[3] == 0 and np.abs(d.qvel[s.bv: s.bv + 6]).max() < 1e-4:
+                g = d.contact.geom
+                stoi = not ((g == s.gk).any(1) & ~(g == s._stol).any(1)).any()  # klocek nieruchomy i nietknięty przez końcówkę
+            if stoi or len(s._zapis) % s.co:
+                if len(s._zapis) % s.co == 0:
+                    s._tip_pop = s._tip(d)
+                s._zapis.append(np.concatenate([s._ostatni, [np.abs(d.qvel[:5]).sum()], d.actuator_force[:5], d.qvel[:5]]))
+                return
+        f, R = np.zeros(6), d.xmat[m.geom_bodyid[s.gk]].reshape(3, 3)
         v, om, c0 = d.qvel[s.bv: s.bv + 3], R @ d.qvel[s.bv + 3: s.bv + 6], d.qpos[s.bq: s.bq + 3]
         tip = s._tip(d)
-        vt = (tip - s._tip_pop) / m.opt.timestep
+        vt = (tip - s._tip_pop) / (m.opt.timestep * (s.co if s._ostatni is not None else 1))
         s._tip_pop = tip
         w = np.zeros(6)  # stół: nacisk, styczna, poślizg·nacisk; końcówka: to samo
         for i in range(d.ncon):
@@ -65,7 +75,8 @@ class Nagrywany(Ukryty):
             w[j: j + 3] += f[0], np.hypot(f[1], f[2]), f[0] * np.linalg.norm(u)
         for j in (2, 5):
             w[j] = w[j] / w[j - 2] if w[j - 2] > 1e-6 else 0.0
-        s._zapis.append(np.r_[w, np.abs(d.qvel[:5]).sum(), d.actuator_force[:5]])
+        s._ostatni = w
+        s._zapis.append(np.r_[w, np.abs(d.qvel[:5]).sum(), d.actuator_force[:5], d.qvel[:5]])
 
     def _jedz(s, q_from, q_to, T, zapis=None):
         if not (s.nagraj and getattr(s, "_zapis", None) is not None):
@@ -80,9 +91,9 @@ class Nagrywany(Ukryty):
         return q_to
 
     def pchnij(s, phi, sk, d, przed=None):
-        """Jak Ukryty.pchnij; dodatkowo `zapis` [krok, 12] i `granice` odcinków ruchu (znane robotowi z własnego polecenia)."""
+        """Jak Ukryty.pchnij; dodatkowo `zapis` [krok, 17] i `granice` odcinków ruchu (znane robotowi z własnego polecenia)."""
         s._stol = mujoco.mj_name2id(s.m, mujoco.mjtObj.mjOBJ_GEOM, "stol")
-        s._zapis, s._granice, s._tip_pop = [], [0], s._tip(s.d).copy()
+        s._zapis, s._granice, s._tip_pop, s._ostatni = [], [0], s._tip(s.d).copy(), None
         r = super().pchnij(phi, sk, d, przed=przed)
         if r["wykonane"]:
             r.update(zapis=np.array(s._zapis), granice=np.array(s._granice))
@@ -99,8 +110,8 @@ def filtr_stolu(seed=0, n=6):
     return H
 
 
-def graj(zapis, dt, faktura, scenariusz, rng, H, serwa=0.3, mikrofon=0.02):
-    """Przebiegi sił → fala dźwiękowa 16 kHz. Nie ma dostępu do masy, tarcia ani numeru obiektu."""
+def graj(zapis, dt, faktura, scenariusz, rng, H, serwa=0.3, mikrofon=0.02, wykladnik=0.75):
+    """Przebiegi sił → fala dźwiękowa 16 kHz. Nie ma dostępu do masy, tarcia ani numeru obiektu. `wykladnik`: zależność szumu tarcia od prędkości poślizgu."""
     Nst, Tst, Vst, Nko, Tko, Vko, vq = zapis[:, :7].T
     obc = (lambda N, T: np.maximum(N, 0) ** 0.1 * (N > 1e-3)) if scenariusz == "slaby" else (lambda N, T: np.sqrt(np.maximum(T, 0)))
     n_ram = int(len(zapis) * dt * FS / SKOK)
@@ -109,7 +120,7 @@ def graj(zapis, dt, faktura, scenariusz, rng, H, serwa=0.3, mikrofon=0.02):
     X = np.zeros((n_ram, len(f)), complex)
     los = lambda: (rng.standard_normal(X.shape) + 1j * rng.standard_normal(X.shape)) / np.sqrt(2)
     for N, T, V in ((Nst, Tst, Vst), (Nko, Tko, Vko)):
-        a = np.interp(t_ram, t, faktura.glosnosc * obc(N, T) * np.abs(V) ** 0.75)
+        a = np.interp(t_ram, t, faktura.glosnosc * obc(N, T) * np.abs(V) ** wykladnik)
         fc = np.maximum(np.interp(t_ram, t, np.abs(V)) / faktura.skala, 50.0)
         X += los() * a[:, None] / (1 + (f[None] / fc[:, None]) ** 2) * H
     X += los() * (serwa * np.interp(t_ram, t, vq) * 0.15)[:, None] / (1 + (f / 800) ** 2) + mikrofon * los()

@@ -38,7 +38,7 @@ def test_sily_zgodne_z_fizyka():
 
 
 def test_dzwiek_nie_zna_wlasciwosci_obiektu():
-    assert set(inspect.signature(D.graj).parameters) == {"zapis", "dt", "faktura", "scenariusz", "rng", "H", "serwa", "mikrofon"}
+    assert set(inspect.signature(D.graj).parameters) == {"zapis", "dt", "faktura", "scenariusz", "rng", "H", "serwa", "mikrofon", "wykladnik"}
     assert {f.name for f in __import__("dataclasses").fields(D.Faktura)} == {"glosnosc", "skala"}
     r, dt = pchniecie()
     a, b = (D.graj(r["zapis"], dt, D.Faktura(), "silny", np.random.default_rng(0), D.filtr_stolu()) for _ in range(2))
@@ -57,3 +57,19 @@ def test_glosnosc_rosnie_z_predkoscia_i_ma_ksztalt():
     c = D.cechy_dzwieku(D.graj(r["zapis"], dt, f, "slaby", np.random.default_rng(0), H), r["granice"], dt)
     assert c.shape == (D.PASMA * D.FAZY,) and np.isfinite(c).all()
     assert D.cechy_obciazenia(r["zapis"], r["granice"], dt, np.random.default_rng(0)).shape == (30,)
+
+
+def test_serwo_jak_w_rejestrze():
+    from src.sim import serwo as S
+    r, dt = pchniecie()
+    cichy = S.Serwo(rozrzut=0, szum=0)
+    L, d = S.odczyt(r["zapis"], dt, np.random.default_rng(0), cichy)
+    assert abs(len(L) - len(r["zapis"]) * dt * 60) < 2 and np.array_equal(L, np.round(L)) and np.abs(L).max() <= 1000
+    z = np.zeros((1000, 17)); z[:, 7] = 0.2  # stały moment 0,2 N·m: pchanie pod obciążenie wymaga większego wypełnienia niż cofanie
+    wyn = []
+    for v in (0.1, -0.1):
+        z[:, 12] = v
+        wyn.append(S.odczyt(z, dt, np.random.default_rng(0), cichy)[0][-1, 0] - 1000 * cichy.kt * v / cichy.U)
+    assert wyn[0] > wyn[1] > 0 and 0.2 < wyn[1] / wyn[0] < 0.6  # model servosense: 34 / 84 kroków na N
+    a, b = (S.odczyt(r["zapis"], dt, np.random.default_rng(i))[0].mean(0) for i in (1, 2))
+    assert 1 < np.abs(a - b).mean() < 40  # rozrzut między próbami rzędu kilku–kilkunastu kroków

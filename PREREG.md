@@ -2486,3 +2486,31 @@ Prostokąt z tarciem 0,25–0,70: ORACLE znów nie lepszy od A (0,39 wobec 0,35)
 **Odczyty:** (1) błąd wobec MIX dla wszystkich k, główny odczyt k = 5; (2) część przewagi ORACLE odzyskana, tylko gdy ORACLE jest lepszy od MIX (przedział bez 0); (3) trafność rozróżnienia 0° od 14° samą ukrytą liczbą po k pchnięciach (pole pod krzywą ROC). „Użyteczna po zmianie” = błąd mniejszy niż MIX, przedział 95% bez 0.
 **Kontrola zamrożenia:** skrót wag przed oceną i po niej musi być identyczny.
 **Przewidywania:** użyteczna dla prostokąta szorstkiego 0,5; mniejszego 0,65; śliskiego 0,8; kwadratu 0,25; rozróżnienie światów przy k = 5 > 0,8 dla wszystkich prostokątów 0,7.
+
+## Iteracja 118 — E18-0 (pełny, symulacja): czy dźwięk mówi robotowi więcej niż ruch i obciążenie napędów? (Mac, 0 USD; PRZED danymi i pilotem; 2026-12-15 20:20, zegar systemowy; gałąź pomiary-lokalne)
+
+**Skąd:** zgoda użytkownika (2026-12-15) po projekcie `to_human/E18_PROJEKT.md`; dodane na jego życzenie ramiona F i G, kontrola pojemności dla F, odczyt dla 1–5 doświadczeń i odporność na zmianę hałasu i syntezy. Plan: `plans/E18_0.json`. Start biegu głównego po zakończeniu E17-4. Architektura robota bez zmian.
+**Wcześniejsza wiedza:** na prawdziwym robocie dźwięk poprawił przewidywanie pchnięć na 10 nowych przedmiotach po 1000 interakcji z 0,180 do 0,159 (Tilt-Bot, arXiv 2007.01851), bez porównania z obciążeniem napędów.
+
+**Świat:** prostokąt 6 × 3 cm o stałym wyglądzie, stół 12°, bez łaty i bez obcinania. Ukryte: tarcie (połowa 0,23–0,27, połowa 0,50–0,70) i masa 0,04–0,30 kg, niezależne. Cecha uboczna: faktura (głośność ×0,5–2, skala 20–80 µm), niezależna od obu. **24 ziarna 300–323** (nigdy nieużyte). Na ziarno: nauka 100 przedmiotów × 20 losowych pchnięć (**2000 interakcji**); test 20 nowych przedmiotów × 40 (20 historii, 20 celów).
+**Dźwięk:** syntetyczny, tylko z sił i prędkości (`src/sim/dzwiek.py`), scenariusze „słaby” i „silny” liczone z tych samych pchnięć.
+**Obciążenie napędów (poprawka wobec pilota):** pilot dawał robotowi moment z symulatora, czego serwo nie mierzy. Teraz odczyt jak w rejestrze Present_Load serw STS3215 (`src/sim/serwo.py`): wypełnienie PWM w krokach 0,1%, 60 Hz, tarcie przekładni zależne od kierunku i obciążenia (parametry BAM), szum i rozrzut 0,02 N·m między próbami. Nie sprawdzone na naszym ramieniu. Odczyt idealny tylko jako ramię opisowe E_id.
+
+**Ramiona (jednakowa nauka od zera, przewidywanie skutku następnego pchnięcia; zespół 5 sieci, 12 000 kroków, te same losowania przykładów; każdy zmysł ma własny mały enkoder 8 liczb):**
+A ruch i skutki · B = A + dźwięk · C = B z dźwiękiem pomieszanym między przedmiotami · D = A z liczbą parametrów B · **E = A + obciążenie · F = E + dźwięk · G = F z dźwiękiem pomieszanym · E+ = E z liczbą parametrów F** · ORACLE (prawdziwe tarcie i masa) · E_id (opisowo).
+**Ocena, wagi zamrożone:** błąd przewidywania 20 przyszłych pchnięć każdego nowego przedmiotu (miara jak w E17) po k = 0, 1, 2, 3, 4, 5, 10, 20 interakcjach; dla 0 < k < 20 średnia z 8 losowych podzbiorów historii, te same dla wszystkich ramion.
+**Miara główna:** średni logarytm błędu dla **k = 1–5**, jednostka = ziarno.
+
+**Bramka:** ORACLE wobec A przy k = 0: górna granica ≤ −15%. Inaczej wszystko NIEROZSTRZYGNIĘTE.
+**Testy potwierdzające (osobno w każdym scenariuszu, przedziały 98,75% z poprawki na 4 testy, bootstrap po 24 ziarnach):**
+- **T1, dźwięk ponad ruch:** B < A, B < D, B < C.
+- **T2, dźwięk ponad obciążenie (najważniejszy):** F < E, F < E+, F < G.
+- **POTWIERDZONE:** wszystkie trzy różnice z przedziałem bez 0 i średni zysk wobec A (T1) lub E (T2) ≥ 5%. **ODRZUCONE:** cały przedział zysku wobec A lub E poniżej 5%. **NIEROZSTRZYGNIĘTE:** reszta.
+**Liczba interakcji do tej samej jakości (drugorzędne):** ile interakcji potrzebują B, E, F, żeby osiągnąć błąd A po 10 oraz błąd E po 5 (średnia krzywa z bootstrapu, wygładzona monotonicznie, interpolacja; brak osiągnięcia do 20 = wartość cenzurowana).
+**Obciążenie samo (drugorzędne):** E wobec A i D; E_id wobec E (ile traci prawdziwy rejestr).
+**Odporność (drugorzędne; nauka w warunkach nominalnych, zmiana tylko w teście):** hałas serw i mikrofonu ×3; ×1/3; inny mikrofon i stół (inny filtr, głośność ×0,5); inna synteza (wykładnik prędkości 1,0, skala faktury ×2); drugi scenariusz dźwięku; inne serwo (wzmocnienie 0,9, tarcie przekładni ×1,5); szum serwa ×3; wszystko naraz. Dla każdego: F wobec E w tych samych warunkach obciążenia. **Odporny** = górna granica ≤ +5%; **szkodliwy** = dolna granica > 0.
+**Budżet 1000 (drugorzędne):** A, E, F, ORACLE na pierwszych 50 przedmiotach (1000 interakcji), 6000 kroków.
+**Granice wniosków (z góry):** dźwięk jest syntetyczny, a zależność głośności od nacisku jest założeniem. Wynik mówi, przy jakim dźwięku warto montować mikrofon, nie czy prawdziwy dźwięk pomaga.
+**Pilot (ziarno 202):** działanie, czas, bramka. Zmiany tylko dopiskiem przed biegiem głównym.
+**Przewidywania:** bramka 0,85; T1 POTWIERDZONE słaby 0,1, silny 0,3; T2 POTWIERDZONE słaby 0,05, silny 0,2; T2 ODRZUCONE słaby 0,6, silny 0,35; E lepszy od A (przedział bez 0) 0,5; F szkodliwy w „wszystko naraz” 0,6; E_id wyraźnie lepszy od E 0,6.
+**Nie zmienię po wynikach:** progów, ramion, ziaren, zakresu k = 1–5, scenariuszy.
