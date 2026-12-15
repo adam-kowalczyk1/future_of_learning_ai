@@ -2527,7 +2527,7 @@ Wykonuję, jeśli ODKRYTY dostanie werdykt POTWIERDZONE. PR, zestaw A, te same 2
 **Odczyt:** reprezentacja jest „używana”, jeśli podmiana zwiększa błąd i koszt po jednym ruchu wobec właściwego (przedziały 95% bez 0). „Niezastąpiona prostą statystyką”, jeśli błąd prostej statystyki jest większy niż ODKRYTY (przedział bez 0).
 **Przewidywania:** podmiana szkodzi w błędzie 0,97; w koszcie jednego ruchu 0,8; w sukcesie zadania 0,3; prosta statystyka nie gorsza niż ODKRYTY 0,45; goły dryf gorszy 0,7; przy szumie ×3 R(5) > 0,5: 0,3.
 
-## Iteracja 119 — E19: nowe czynności bez dotrenowywania (tylko symulacja, Mac, 0 USD; PRZED pilotem i pomiarami; 2026-12-15 21:35, zegar systemowy; gałąź pomiary-lokalne)
+## Iteracja 119 — E19: nowe czynności bez dotrenowywania (tylko symulacja, Mac, 0 USD; PRZED pilotem i pomiarami; 2026-12-15 21:22, zegar systemowy; gałąź pomiary-lokalne)
 
 **Skąd:** polecenie użytkownika („noc badawcza”, 2026-12-15). Plan: `plans/E19.json`, kod: `scripts/E19.py`.
 **Co jest, a co nie jest nowe:** planowanie na wyuczonym modelu świata i zmiana samego opisu celu to **ZNANA** metoda (np. Visual Foresight, PETS). Mierzę, czy działa u nas przy 1000 własnych interakcji i czy wygrywa ze wzorem, który nie wymaga nauki. Zadania są nowe co do celu i ograniczeń, ale **wszystkie używają tej samej umiejętności: pchnięcia jednego klocka**. Wynik dodatni nie oznacza nowych rodzajów ruchu.
