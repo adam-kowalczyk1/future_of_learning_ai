@@ -2555,3 +2555,7 @@ Bauza i in. 2018 (arXiv 1807.09904): do sterowania pchaniem wystarczyło ok. 10 
 
 ### Dopisek 2 do Iteracji 119 (E19) — ramię WIELOMIAN1000, EKSPLORACYJNE (2026-12-15 21:32; PRZED pilotem)
 Audyt wykazał lukę: w projekcie nie ma porównania sieci z prostym modelem dopasowanym do tych samych danych. **WIELOMIAN1000:** regresja grzbietowa wielomianów stopnia ≤ 3 z ośmiu cech pchnięcia, te same 1000 pchnięć, kara z walidacji krzyżowej, ten sam planista, bez kontekstu. Nie wchodzi do werdyktu, ale jeśli dorówna ODK1000, powiem wprost, że sieć neuronowa nie jest w tych zadaniach potrzebna.
+
+### Dopisek 3 do Iteracji 119 (E19) — po pilocie na ziarnie 110, PRZED biegiem głównym (2026-12-15 21:55)
+Pilot działa (testy 4/4), 10 min na ziarno, decyzja planisty ok. 40 ms na jednym rdzeniu. Wykonalność spełniona we wszystkich zadaniach (PRAWDA 1,00 / 1,00 / 0,88; BOGATY ≥ 0,62), więc **tolerancje, zadania, ramiona i progi bez zmian**. Widziałem wyniki pilota (`logs/E19/analiza_e19_pilot.json`): ODK1000 0,58, HEUR 0,33, NIEUCZONY 0, WIELOMIAN1000 0,50, MIX1000 0,58. Przewidywania po pilocie: P1 0,99; P2 0,85; P3 (dolna granica > 0,5) 0,6; ODK1000 lepszy od MIX1000 0,3; ODK1000 lepszy od WIELOMIAN1000 0,5.
+**Kolejność:** bieg na piątym, wolnym procesie równolegle z końcówką E17-4 (nie zabiera mu procesów), przerwa na czas E18-0, reszta po E18-0.
