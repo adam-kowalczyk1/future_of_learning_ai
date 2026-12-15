@@ -34,6 +34,15 @@ def main(wyj):
     for nm, fn, lo, hi in (("nowy świat: Δ sukcesu po 300", lambda o, arm: o[arm]["delta"]["300"], -0.5, 0.35), ("stary świat: Δ sukcesu po 300", lambda o, arm: o[arm]["stary_300"], -0.5, 0.2), ("stary świat: wzrost błędu sondy po 300", lambda o, arm: o[arm]["blad_wzgl"]["stary"]["300"], -0.5, 4.5)):
         d = {f"{NAZ[w].split()[-1]} {n}": (fn(S[w], arm)[0], se(fn(S[w], arm)), KOL[arm]) for w in W for n, arm in (("std", "std"), ("×¼", "kand"), ("G", G))}
         h.append(H.svg_slupki(d, nm, w=620, h=270, minv=lo, maxv=hi))
+    h.append("</div><h2>Eksploracyjnie: bramka ×1 (G1) i kontrola „losowe przerzedzenie” (ta sama akceptacja, bez testu) — Δ po 300</h2><div class='r'>")
+    X = a["eksploracyjnie_G1_i_los"]
+    d2 = {}
+    for w in W:
+        n_ = NAZ[w].split()[-1] + (" 14" if w == "e171_stol14" else (" 7" if w == "e171_stol7" else ""))
+        d2[n_ + " G"] = (S[w][G]["delta"]["300"][0], se(S[w][G]["delta"]["300"]), "#2ca02c")
+        d2[n_ + " los"] = (X[w]["los_delta300"][0], se(X[w]["los_delta300"]), "#8c564b")
+        d2[n_ + " G1"] = (X[w]["bram1_delta300"][0], se(X[w]["bram1_delta300"]), "#9467bd")
+    h.append(H.svg_slupki(d2, "G (bramka ×¼), los (losowe przerzedzenie ×¼), G1 (bramka ×1)", w=900, h=290, minv=-0.3, maxv=0.3))
     h.append("</div><h2>Ile aktualizacji faktycznie przeszło? (bramka czy tylko przerzedzenie)</h2><div class='r'>")
     h.append(H.svg_slupki({NAZ[w].split()[-1] + (" 14" if w == "e171_stol14" else (" 7" if w == "e171_stol7" else "")): (S[w][G]["aktualizacje"]["odsetek_akceptacji"][0], se(S[w][G]["aktualizacje"]["odsetek_akceptacji"]), "#2ca02c") for w in W}, "odsetek zaakceptowanych aktualizacji (z 59 podjętych)", w=520, h=250, minv=0, maxv=1))
     h.append(H.svg_slupki({NAZ[w].split()[-1] + (" 14" if w == "e171_stol14" else (" 7" if w == "e171_stol7" else "")): (S[w][G]["aktualizacje"]["odsetek_niejednoznacznych"][0], se(S[w][G]["aktualizacje"]["odsetek_niejednoznacznych"]), "#9467bd") for w in W}, "odsetek decyzji niejednoznacznych (odrzuconych)", w=520, h=250, minv=0, maxv=1))

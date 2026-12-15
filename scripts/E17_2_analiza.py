@@ -174,6 +174,26 @@ def main(d=DIR, wyj="logs/E17/analiza_e172.json"):
     ex["korelacja_blad_sukces"] = dict(wszystkie_zad=spearman(kr[:, 1], kr[:, 3]), wszystkie_nowy=spearman(kr[:, 2], kr[:, 3]),
                                        do_50_zad=spearman(kr[kr[:, 0] <= 50, 1], kr[kr[:, 0] <= 50, 3]), po_swiatach_zad={w: spearman([r_[3] for r_ in kor_rows if r_[0] == w], [r_[5] for r_ in kor_rows if r_[0] == w]) for w in W})
     out["eksploracyjnie"] = ex
+    # ---- eksploracyjnie: G1 (bramka ×1) i kontrola „losowe przerzedzenie” (bram4los)
+    ex2 = {}
+    for w in W:
+        o = {}
+        U1 = [u for u in U if g(*u, f"bram1__{w}")]
+        if U1:
+            o["bram1_delta300"] = ci([surv(g(*u, f"bram1__{w}"), "300") - surv(g(*u, f"zam__{w}"), "300") for u in U1])
+            o["bram1_minus_std"] = ci([surv(g(*u, f"bram1__{w}"), "300") - surv(g(*u, f"std__{w}"), "300") for u in U1])
+            o["bram1_stary_300"] = ci([g(*u, f"bram1__{w}")["stary"]["300"]["sukces"] - g(*u, "zam_stary")["stary"]["300"]["sukces"] for u in U1])
+            o["bram1_akceptacja"] = ci([x["aktualizacje_zaakceptowane"] / max(1, x["aktualizacje_podjete"]) for x in (g(*u, f"bram1__{w}") for u in U1)])
+            o["n_bram1"] = len(U1)
+        U2 = [u for u in U if g(*u, f"bram4los__{w}")]
+        if U2:
+            o["los_delta300"] = ci([surv(g(*u, f"bram4los__{w}"), "300") - surv(g(*u, f"zam__{w}"), "300") for u in U2])
+            o["los_minus_G"] = ci([surv(g(*u, f"bram4los__{w}"), "300") - surv(g(*u, f"{G}__{w}"), "300") for u in U2])
+            o["los_stary_300"] = ci([g(*u, f"bram4los__{w}")["stary"]["300"]["sukces"] - g(*u, "zam_stary")["stary"]["300"]["sukces"] for u in U2])
+            o["los_akceptacja"] = ci([x["aktualizacje_zaakceptowane"] / max(1, x["aktualizacje_podjete"]) for x in (g(*u, f"bram4los__{w}") for u in U2)])
+            o["n_los"] = len(U2)
+        ex2[w] = o
+    out["eksploracyjnie_G1_i_los"] = ex2
     # zasoby
     fs = [json.loads(Path(f).read_text()) for f in glob.glob(str(Path(d) / "*.json"))]
     out["zasoby"] = dict(skladowych=len(fs), wall_suma_h=float(sum(f["wall_s"] for f in fs) / 3600), rss_max_mb=float(max(f["rss_mb"] for f in fs)), pchniecia=int(sum(f.get("pchniecia", 0) for f in fs)),

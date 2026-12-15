@@ -1,0 +1,15 @@
+2026-12-14 22:40:20 load=[ 2.59 4.28 4.31 ] wolna_pamiec=67% rss_python_GB=0.19 gotowe: e172=0 
+2026-12-14 22:55:20 load=[ 5.77 5.69 5.27 ] wolna_pamiec=66% rss_python_GB=3.94 gotowe: e172=92 
+2026-12-14 23:10:20 load=[ 6.11 5.95 5.63 ] wolna_pamiec=65% rss_python_GB=4.21 gotowe: e172=183 
+2026-12-14 23:25:20 load=[ 6.20 5.79 5.68 ] wolna_pamiec=62% rss_python_GB=4.25 gotowe: e172=276 
+2026-12-14 23:40:20 load=[ 5.22 5.43 5.54 ] wolna_pamiec=59% rss_python_GB=4.79 gotowe: e172=360 
+2026-12-14 23:55:20 load=[ 5.25 5.53 5.59 ] wolna_pamiec=56% rss_python_GB=5.08 gotowe: e172=452 
+2026-12-15 00:10:20 load=[ 5.70 5.82 5.80 ] wolna_pamiec=52% rss_python_GB=3.89 gotowe: e172=541 
+2026-12-15 00:25:20 load=[ 6.03 5.69 5.69 ] wolna_pamiec=46% rss_python_GB=2.89 gotowe: e172=630 
+2026-12-15 00:40:20 load=[ 5.49 5.82 5.83 ] wolna_pamiec=46% rss_python_GB=3.00 gotowe: e172=721 
+2026-12-15 00:55:21 load=[ 5.57 5.75 5.77 ] wolna_pamiec=44% rss_python_GB=2.61 gotowe: e172=806 
+2026-12-15 01:10:21 load=[ 5.54 5.79 5.77 ] wolna_pamiec=64% rss_python_GB=4.30 gotowe: e172=893 
+2026-12-15 01:25:21 load=[ 8.27 8.95 7.61 ] wolna_pamiec=50% rss_python_GB=1.97 gotowe: e172=978 
+2026-12-15 01:35:05 load=[ 5.79 7.79 7.81 ] wolna_pamiec=58% rss_python_GB=0.01 gotowe: e172=1032 
+2026-12-15 01:50:05 load=[ 5.72 6.60 7.84 ] wolna_pamiec=60% rss_python_GB=3.01 gotowe: e172=1098 
+2026-12-15 02:05:06 load=[ 5.62 5.80 6.45 ] wolna_pamiec=62% rss_python_GB=4.91 gotowe: e172=1167 

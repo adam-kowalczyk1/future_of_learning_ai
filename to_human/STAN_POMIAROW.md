@@ -2,6 +2,10 @@
 
 Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny test ze zmianą znaku po ziarnach (12 ziaren → minimum 1/4096), chyba że napisano inaczej. Szczegóły i pełne liczby: `findings.md` (sekcje 1z–1zg), raporty `to_human/RAPORT_E*.md`.
 
+## E17-2 — bramka akceptacji aktualizacji (Iteracja 113, 2026-12-15 02:15 UTC)
+- **Stan:** skończony (kompletny, werdykt końcowy). **Werdykt: NIEROZSTRZYGNIĘTE; wartość dodana bramki względem ×¼: NIE.** Stół G −0,064 / −0,093 wobec ×¼ −0,038 / −0,068; losowe przerzedzenie = bramka; stary świat nie chroniony (stół 14° −0,174).
+- **Raport:** `to_human/RAPORT_E17_2.md` / `.html`.
+
 ## E17-1 — potwierdzenie „tempo adaptacji ×¼” (Iteracja 112, 2026-12-14 21:05 UTC)
 - **Stan:** skończony. **Werdykt: NIEROZSTRZYGNIĘTE.** Szkoda stołu zmniejszona ~4× (kandydat −0,049 / −0,045 wobec −0,223 / −0,145 standardu), ale nie usunięta (margines −0,05); korzyści zachowane; stary świat nadal cierpi przy stole 14° (−0,171); łańcuchy A = stół: deficyt startu −0,164 → −0,048.
 - **Raport:** `to_human/RAPORT_E17_1.md` / `.html`; odpowiedź o interakcjach: korzyść narasta przez 100–300 pchnięć (t½ ≈ 100), szkoda stołu już po 5–10.
