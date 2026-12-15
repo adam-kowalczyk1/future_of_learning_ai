@@ -70,3 +70,13 @@ def test_bayes():
     assert abs(T.bayes(L[:, :0], (0, 14))[0]) < 1e-9 and T.bayes(L, (0, 14))[0] > 0.9
     L2 = np.concatenate([L[..., ::-1], L], 1)  # zmiana świata: po 6 pchnięciach filtr przechodzi na drugą stronę
     assert T.bayes(L2[:, :6], (0, 14))[0] < -0.9 and T.bayes(L2, (0, 14))[0] > 0.9
+
+
+def test_odkryty_wygladzanie_i_filtr():
+    import E17_4_odkryty as O
+    n = 80
+    c = np.where(np.arange(n) < 40, O.SI[1], O.SI[7])
+    L = -2.0 * (O.SI[None] - c[:, None] + np.random.default_rng(0).normal(0, 0.5, (n, 1))) ** 2
+    g = O.wygladz(L)
+    assert np.allclose(g.sum(1), 1) and (g @ O.SI)[:30].mean() < -0.4 and (g @ O.SI)[50:].mean() > 0.4
+    assert np.allclose(O.filtr(L[None, :0])[0], 1 / 9) and O.filtr(L[None])[0] @ O.SI > 0.4
