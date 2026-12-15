@@ -1,0 +1,54 @@
+{
+ "czas_pchniecia_s": 2.68,
+ "zmysly": {
+  "ruch": {
+   "ms": 0.03483350155875087,
+   "surowe_bajty": 48,
+   "cechy": 11
+  },
+  "obciazenie": {
+   "ms": 0.03518749508657493,
+   "surowe_bajty": 1610,
+   "cechy": 30
+  },
+  "dzwiek": {
+   "ms": 0.7513954988098703,
+   "surowe_bajty": 86528,
+   "cechy": 144
+  }
+ },
+ "ramiona": {
+  "A ruch": {
+   "kontekst_ms": 0.13839650273439474,
+   "przewidywanie_512_ms": 2.253916496556485,
+   "parametry": 34915,
+   "wagi_kB": 136.38671875,
+   "historia_20_kB": 0.859375,
+   "obserwacja_ms": 0.03483350155875087
+  },
+  "B ruch + dźwięk": {
+   "kontekst_ms": 0.15904149768175557,
+   "przewidywanie_512_ms": 2.2959795023780316,
+   "parametry": 41995,
+   "wagi_kB": 164.04296875,
+   "historia_20_kB": 12.109375,
+   "obserwacja_ms": 0.7862290003686212
+  },
+  "E ruch + obciążenie": {
+   "kontekst_ms": 0.17349949848721735,
+   "przewidywanie_512_ms": 2.365604497754248,
+   "parametry": 37435,
+   "wagi_kB": 146.23046875,
+   "historia_20_kB": 3.203125,
+   "obserwacja_ms": 0.0700209966453258
+  },
+  "F wszystkie": {
+   "kontekst_ms": 0.20820850113523193,
+   "przewidywanie_512_ms": 2.3393339979520533,
+   "parametry": 44515,
+   "wagi_kB": 173.88671875,
+   "historia_20_kB": 14.453125,
+   "obserwacja_ms": 0.8214164954551961
+  }
+ }
+}
