@@ -5,8 +5,8 @@ Ostatnia aktualizacja: 2026-12-03 09:35 (cel v4: priorytet nowości). Zakończon
 
 Warunki stałe: (a) bramka nowości PRZED prerejestracją — `ZNANE` / `CZĘŚCIOWO ZNANE` / `NIE ZNALAZŁEM`, szukać też pod nazwą zjawiska ogólnego; `ZNANE` tylko jako kontrola; (b) punkt odniesienia obejmuje najlepszą tanią metodę klasyczną (kompresory dla bpb; n-gram klasowy 59,6% dla gramatyki); (c) każda strona strojona z optimum wewnątrz siatki; (d) ENERGIA ≠ FLOPs; (e) czas zmierzony zegarem na spokojnej maszynie; (f) pierwszy test tani i zabójczy; (g) src/eval/ nietykalne po zapisaniu sumy.
 
-## STAN 2026-12-15 08:10: po E17-3 (zatrzymane)
-- Do decyzji użytkownika: (1) dokończyć ORACLE, 14 jednostek, ok. 10 min; (2) wersja pierwotna E17-3, ok. 1 h; (3) powtórka adaptacji E17 (standard, ×¼, zamrożone) na danych bez zjazdów, bo wniosek o szkodzie stołu jest niepewny. Jeśli ORACLE się utrzyma: czy kontekst da się wywnioskować z kilku własnych pchnięć. Ziarna 44–55 zużyte, rezerwa 56–67.
+## STAN 2026-12-15 08:10: po E17-3 (decyzja B)
+- Do decyzji użytkownika: (1) czy kontekst (stary świat / stół 14°) da się wywnioskować z kilku własnych pchnięć, na danych bez zjazdów, prostokąt główny, kwadrat kontrola; (2) powtórka adaptacji E17 (standard, ×¼, zamrożone) na danych bez zjazdów, bo wniosek o szkodzie stołu jest niepewny. Ziarna 44–55 zużyte, rezerwa 56–67.
 
 ## STAN 2026-12-09 08:35 UTC: kolejka po poleceniu użytkownika — E6b (w toku) → E9 → E10
 - **E6b (Iteracja 100) w toku:** prerejestracja 98f1f66, pilot zrobiony; część wspólna (DWIE_LOS, DWIE_ZN na C1) liczy od 08:19 UTC; reszta rdzenia (C2, ok. 5 h) i dodatki (DWIE_60, próby po zmianie) — po decyzji użytkownika o zakresie.

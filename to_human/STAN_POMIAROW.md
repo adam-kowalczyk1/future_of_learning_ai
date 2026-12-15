@@ -3,8 +3,8 @@
 Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny test ze zmianą znaku po ziarnach (12 ziaren → minimum 1/4096), chyba że napisano inaczej. Szczegóły i pełne liczby: `findings.md` (sekcje 1z–1zg), raporty `to_human/RAPORT_E*.md`.
 
 ## E17-3 — wspólny model, stary świat i stół 14° (Iteracja 114, 2026-12-15 08:10)
-- **Stan:** zatrzymany na polecenie użytkownika. Porównanie główne 24/24, ORACLE 10/24, wersja pierwotna nieuruchomiona. Wznowienie: `scripts/E17_3.py bieg --etap b -P 5` (ok. 10 min).
-- **Wynik:** wspólny model ma sukces specjalistów, ale za duży błąd predykcji (+36% i +29%); sekwencyjny zapomina stary świat (−0,123). Bez decyzji końcowej; „wystarczy pamięć” wykluczone.
+- **Stan:** skończony (24/24 z kontrolą ORACLE, 08:46); wersja pierwotna niepoliczona poza pilotem. **Decyzja B: dopiero identyfikator świata pomaga.**
+- **Wynik:** wspólny model ma sukces specjalistów, ale za duży błąd predykcji (+36% i +29%); sekwencyjny zapomina stary świat (−0,123). ORACLE usuwa stratę błędu (−2% i −1%), większa sieć bez informacji nie (+35% i +28%).
 - **Uwaga:** zjazdy klocka na metry w danych stołu E16–E17; wniosek „uczenie szkodzi na stole” niepewny.
 - **Raport:** `to_human/RAPORT_E17_3.md` / `.html`.
 

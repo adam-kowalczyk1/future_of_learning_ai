@@ -1,5 +1,5 @@
-<div class='w'><p><b>Końcowej decyzji nie ma:</b> bieg zatrzymano na polecenie użytkownika, gdy kontrola ORACLE miała 10 z 24 jednostek. Porównanie główne jest kompletne (24 jednostki).</p>
-<ul><li><b>Sukces:</b> model uczony na przemieszanych danych dorównuje specjalistom w obu światach. Sekwencyjny zapomina stary świat (−0,12).</li>
-<li><b>Błąd predykcji:</b> wspólny model ma o 36% (stary świat) i 29% (stół) większy błąd niż specjaliści, czyli więcej niż dopuszczalne 25%. Cała strata pochodzi z prostokąta.</li>
-<li><b>Wskazówka z 10 jednostek:</b> podanie prawdziwego identyfikatora świata usuwa tę stratę, a sama większa sieć nie.</li>
+<div class='w'><p><b>Decyzja B: dopiero identyfikator świata pomaga.</b> Wszystkie 24 jednostki są kompletne.</p>
+<ul><li><b>Błąd predykcji (rozstrzygnął o decyzji):</b> wspólny model ma o 36% (stary świat) i 29% (stół) większy błąd niż specjaliści, przy dopuszczalnych 25%. Z prawdziwym identyfikatorem świata strata znika (−2% i −1%). Sama większa sieć nie pomaga (+35% i +28%).</li>
+<li><b>Sukces:</b> wspólny model dorównuje specjalistom już bez identyfikatora, który dodaje tylko ok. 0,02. Sekwencyjny zapomina stary świat (−0,12).</li>
+<li><b>Tylko prostokąt:</b> cała strata wspólnego modelu pochodzi z prostokąta (analiza po fakcie).</li>
 <li><b>Błąd danych:</b> na pochylonym stole klocek zjeżdżał na dziesiątki metrów i te skutki trafiały do nauki także w E17-2. Tu ograniczono je do 0,15 m. Wniosek „uczenie szkodzi na stole” z E16–E17 jest niepewny do czasu powtórki.</li></ul></div>
