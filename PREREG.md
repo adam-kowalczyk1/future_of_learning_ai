@@ -2479,3 +2479,10 @@ Przy kwadracie ORACLE (prawdziwe tarcie i masa) nie był lepszy od A bez histori
 
 ### Dopisek 2 do Iteracji 117 (E18-0, pilot techniczny) — trzeci i ostatni przebieg (2026-12-15 19:15)
 Prostokąt z tarciem 0,25–0,70: ORACLE znów nie lepszy od A (0,39 wobec 0,35), wynik w `logs/E18/e180/prostokat_szeroki/`. Obliczenie zapasu bez uczniów (`logs/E18/zapas.json`): tarcie 0,25–0,70 daje 0,14, śliskie / szorstkie (0,23 / 0,60) 0,61, masa na płasko 0,01 (szum powtórzeń 0,03). Przebieg 3: połowa obiektów śliska (0,23–0,27), połowa szorstka (0,50–0,70), 100 obiektów × 20 pchnięć (2000 interakcji), ziarno 201, reszta bez zmian. Pytanie techniczne: czy bramka ORACLE < A przy k = 0 jest spełniona. Nadal bez wniosków o dźwięku.
+
+### Dopisek 3 do Iteracji 115 (E17-4) — test po zmianie obiektu, EKSPLORACYJNY (2026-12-15 19:50; na życzenie użytkownika; bieg główny trwa, jego wyników nie oglądałem)
+**Pytanie:** czy zmienna odkryta podczas zabawy prostokątem pozostaje użyteczna, gdy robot dostaje inny przedmiot? Wagi zamrożone, bez nauki na nowym obiekcie. Nie wchodzi do żadnego werdyktu.
+**Modele:** PR, zestaw A, 24 jednostki (MIX, ORACLE, BAYES, EST, ENC, ODKRYTY). **Obiekty:** prostokąt cięższy ×2 i bardziej szorstki (0,45); prostokąt mniejszy ×0,8; prostokąt śliski (tarcie 0,27); kwadrat (inny kształt, masa 0,05, tarcie 0,6). **Światy:** 0° i 14°. Na obiekt i świat: 400 odłożonych pchnięć i 20 sesji × 20, jak w głównym teście.
+**Odczyty:** (1) błąd wobec MIX dla wszystkich k, główny odczyt k = 5; (2) część przewagi ORACLE odzyskana, tylko gdy ORACLE jest lepszy od MIX (przedział bez 0); (3) trafność rozróżnienia 0° od 14° samą ukrytą liczbą po k pchnięciach (pole pod krzywą ROC). „Użyteczna po zmianie” = błąd mniejszy niż MIX, przedział 95% bez 0.
+**Kontrola zamrożenia:** skrót wag przed oceną i po niej musi być identyczny.
+**Przewidywania:** użyteczna dla prostokąta szorstkiego 0,5; mniejszego 0,65; śliskiego 0,8; kwadratu 0,25; rozróżnienie światów przy k = 5 > 0,8 dla wszystkich prostokątów 0,7.
