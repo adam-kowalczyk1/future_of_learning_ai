@@ -1,0 +1,98 @@
+{
+ "e171_stol14": {
+  "jednostki": 24,
+  "pchniecia": 7078,
+  "zjazdy": 326,
+  "odsetek": 0.04605820853348404,
+  "maks_m": 43.46939860813145,
+  "d50_bez_zjazdu": [
+   1,
+   0.12000000000000005
+  ],
+  "d50_ze_zjazdem": [
+   23,
+   -0.08086956521739128
+  ],
+  "rho_zjazdy_d300": 0.00372484607934536
+ },
+ "e171_stol7": {
+  "jednostki": 24,
+  "pchniecia": 7076,
+  "zjazdy": 258,
+  "odsetek": 0.03646127755794234,
+  "maks_m": 20.840582316388886,
+  "d50_bez_zjazdu": [
+   5,
+   0.039999999999999994
+  ],
+  "d50_ze_zjazdem": [
+   19,
+   -0.042105263157894736
+  ],
+  "rho_zjazdy_d300": -0.10841248445984303
+ },
+ "e171_naped07": {
+  "jednostki": 24,
+  "pchniecia": 7080,
+  "zjazdy": 0,
+  "odsetek": 0.0,
+  "maks_m": 0.08040306667860979,
+  "d50_bez_zjazdu": [
+   24,
+   0.014166666666666666
+  ],
+  "d50_ze_zjazdem": [
+   0,
+   null
+  ],
+  "rho_zjazdy_d300": null
+ },
+ "e171_tarcie3": {
+  "jednostki": 24,
+  "pchniecia": 7079,
+  "zjazdy": 0,
+  "odsetek": 0.0,
+  "maks_m": 0.16854737981184525,
+  "d50_bez_zjazdu": [
+   24,
+   1.734723475976807e-18
+  ],
+  "d50_ze_zjazdem": [
+   0,
+   null
+  ],
+  "rho_zjazdy_d300": null
+ },
+ "e171_rozmiar07": {
+  "jednostki": 24,
+  "pchniecia": 7076,
+  "zjazdy": 0,
+  "odsetek": 0.0,
+  "maks_m": 0.13470195655815953,
+  "d50_bez_zjazdu": [
+   24,
+   0.06833333333333334
+  ],
+  "d50_ze_zjazdem": [
+   0,
+   null
+  ],
+  "rho_zjazdy_d300": null
+ },
+ "klocek": {
+  "jednostki": 24,
+  "pchniecia": 7078,
+  "zjazdy": 0,
+  "odsetek": 0.0,
+  "maks_m": 0.15468663468706398,
+  "d50_bez_zjazdu": [
+   24,
+   0.075
+  ],
+  "d50_ze_zjazdem": [
+   0,
+   null
+  ],
+  "rho_zjazdy_d300": null
+ }
+}
