@@ -2412,3 +2412,46 @@ Bieg zatrzymany na polecenie użytkownika. Etap a wersji głównej kompletny (24
 
 ### Dopisek 3 do Iteracji 114 (E17-3) — wynik końcowy wersji głównej (2026-12-15 08:46, zegar systemowy; kryteria bez zmian)
 Za zgodą użytkownika dokończono 14 brakujących jednostek etapu b (kod treningu bez zmian). 24/24 kompletne. ORACLE wobec specjalistów: błąd −2% [−3; −1] i −1% [−3; +1], sukces +0,024 i +0,025 → OK w obu; KTRL9 +35% i +28% → TRACI; ORACLE lepszy od MIX i od KTRL9 w obu niespełnionych warunkach (błąd, oba światy). **Decyzja: B (kontekst).** Rozstrzygnął błąd predykcji; sukces MIX był w normie. Przewidywania: ORACLE OK w obu 0,75 — tak; decyzja B 0,5 — tak. Wersja pierwotna niepoliczona poza pilotem (zatrzymanie na polecenie użytkownika).
+
+## Iteracja 115 — E17-4: czy robot sam rozpozna kontekst fizyczny z historii własnych pchnięć? (tylko symulacja, Mac, 0 USD; PRZED pilotem i pomiarami; 2026-12-15 17:40, zegar systemowy; gałąź pomiary-lokalne)
+
+**Skąd:** zatwierdzenie użytkownika (2026-12-15) po E17-3 (decyzja B). Wnioskowanie kontekstu z historii jest w literaturze **ZNANE** (np. CaDM, PEARL, RMA); nie twierdzę, że to nowość. Mierzę, ile własnych pchnięć to wymaga w naszym świecie i czy działa bez etykiet świata. Plan: `plans/E17_4.json`.
+
+**Poprawione środowisko (główne).** Zjazdy klocka z E16–E17-3 powstają wyłącznie w łacie losowego tarcia. W E17-4 **łata jest wyłączona we wszystkich światach, a skutki nie są w ogóle obcinane** (sprawdzenie przed prerejestracją, 400 losowych pchnięć: przy 0–14° maksimum 0,10 m, przy 16° 0,17 m). Model nie może więc rozpoznać świata po artefakcie obcięcia.
+
+**Jednostki:** prostokąt (PR, główny) 24 ziarna **56–79**; kwadrat (KW, kontrola) 12 ziaren **56–67**. Nigdy nieużyte.
+
+**Dzieciństwo (zestaw A, główny):** 4000 własnych pchnięć: 100 bloków po 40, połowa na stole 0°, połowa na 14°, kolejność losowa (w każdej kolejnej parze bloków oba światy). **Robot nie jest informowany o świecie ani o chwili zmiany.** Pchnięcia losowe (reguła „los”), żeby rozkład ruchów nie zależał od świata ani od modelu. Wszystkie ramiona uczą się z tego samego strumienia, tych samych losowań przykładów, od tych samych wag początkowych części wspólnej: zespół 5 × 2×64, wsad 64, 48 000 kroków, tempo klocka jak dotąd.
+**Ramiona:**
+- **MIX** — bez kontekstu.
+- **ORACLE** — dodatkowe wejście: prawdziwe pochylenie (skala −1…+1). Etykieta w treningu i ocenie; górna granica.
+- **EST (prosty estymator, bez etykiet)** — reszty (skutek − przewidywanie zamrożonego MIX) w układzie stołu, średnia ważona z zanikaniem λ i ściąganiem κ (dwie liczby na sieć, uczone razem z modelem); 3 liczby kontekstu. Wybór układu stołu to wiedza geometryczna projektanta.
+- **ENC (mały uczony enkoder, bez etykiet)** — zbiór ostatnich najwyżej 20 par (pchnięcie, skutek, wiek) → sieć 12→32→32, ważona suma, 4 liczby kontekstu; uczony od zera razem z modelem wyłącznie przewidywaniem następnego skutku.
+- **POM (kontrola)** — architektura i trening jak ENC, ale historia w treningu i ocenie złożona z losowych par z obu światów.
+- **BAYES (odniesienie z etykietami w dzieciństwie)** — filtr po siatce pochyleń z wiarygodnością pod modelem ORACLE i ryzykiem zmiany 1/40; pokazuje granicę samego wnioskowania. Nie wchodzi do werdyktu.
+W treningu długość historii losowana jednostajnie 0–20; historia to pchnięcia bezpośrednio poprzedzające cel w strumieniu, więc może obejmować niezapowiedzianą zmianę.
+
+**Ocena, wagi zamrożone.** Na świat: 400 odłożonych losowych pchnięć (przyszłe, niewidziane ruchy) i 20 niezależnych sesji po 20 losowych pchnięć diagnostycznych (te same dla wszystkich ramion). Kontekst po k = **0, 1, 2, 3, 5, 10, 20** pchnięciach.
+1. **Błąd przewidywania** jak w E17 (średni znormalizowany kwadrat, obcięcie straty do 50), średnia po 20 sesjach.
+2. **Odzyskana część przewagi ORACLE:** R(k) = średnia(log błąd MIX − log błąd ramienia) / średnia(log błąd MIX − log błąd ORACLE), oba światy razem, bootstrap po jednostkach.
+3. **Skuteczność zadaniowa:** ten sam planista, 100 celów na świat (5 mm, 5°, do 10 pchnięć), kontekst z k pchnięć diagnostycznych zamrożony na czas zadania; opisowo też sukces w ≤ 3 pchnięciach i liczba pchnięć. Wariant **„w locie”** (EST, ENC): zero pchnięć diagnostycznych, kontekst liczony z pchnięć wykonywanych w trakcie danego celu.
+4. **Niezapowiedziana zmiana:** 20 pchnięć w świecie A, potem 20 w B (oba kierunki, 20 strumieni); błąd w B po 0, 1, 2, 3, 5, 10, 20 pchnięciach od zmiany, okno ostatnich 20.
+5. **Koszt:** interakcje treningu i diagnostyki osobno, kroki, czas treningu, czas aktualizacji kontekstu i decyzji planisty, liczba parametrów i pamięć historii.
+
+**Kryteria (prostokąt, zestaw A, k = 5; osobno EST i ENC, przedziały 97,5% z poprawki na dwa testy; 10 000 losowań po 24 jednostkach):**
+- Warunek wstępny: błąd ORACLE / MIX, górna granica < 0,90. Inaczej nie ma czego odzyskiwać i werdykt brzmi NIEROZSTRZYGNIĘTE.
+- **K1:** dolna granica R(5) > 0,5. **K2:** błąd ramienia mniejszy niż POM, przedział bez 0. **K3:** w żadnym świecie błąd większy niż MIX o ponad 5% (górna granica).
+- **POTWIERDZONE:** K1, K2, K3. **ODRZUCONE:** górna granica R(5) < 0,5. **NIEROZSTRZYGNIĘTE:** reszta.
+**Drugorzędne (bez werdyktu, zapisane z góry):** najmniejsze k z dolną granicą R(k) > 0,5; sukces ramię − MIX i ramię − ORACLE przy k = 5; kwadrat: zmiana błędu wobec MIX (oczekuję |zmiana| < 10%); czas powrotu do R > 0,5 po zmianie świata.
+**Generalizacja (zestaw B, tylko PR, drugorzędne):** te same ramiona, dzieciństwo 4000 pchnięć z pochyleniami {0, 4, 10, 14}° po 1000. Ocena błędu na niewidzianych **2°, 7°, 12°** (interpolacja) i **16°** (ekstrapolacja) oraz na widzianych. Czy kontekst jest ciągły: liniowy odczyt pochylenia z kontekstu ENC i EST (średnia po sesji, k = 20), dopasowany na widzianych pochyleniach z osobnych sesji i sprawdzony na niewidzianych (średni błąd w stopniach, korelacja).
+**Budżet 1000 (eksploracyjnie, PR i KW):** MIX, ORACLE, EST, ENC na pierwszych 1000 pchnięciach strumienia A, 12 000 kroków (tyle samo prezentacji na przykład); błąd dla wszystkich k i sukces przy k = 5.
+**Kontrole artefaktów (opisowo):** (a) historia bez skutków: skutki w historii zastąpione przewidywaniem MIX; jeśli ENC dalej rozpoznaje świat, to po ruchach, nie po skutkach; (b) audyt ograniczenia 0,15 m na danych E17-3: odległość do krawędzi stołu wzdłuż zjazdu wobec 0,15 m oraz trafność rozpoznania świata modelem ORACLE z E17-3 z przejściami obciętymi i bez nich.
+**Pilot (ziarno 100, PR i KW):** działanie, czas, pamięć, testy; dopuszczalne tylko poprawki błędów i zmniejszenie liczby celów oceny, dopiskiem przed biegiem głównym. Tempo, kroki, rozmiary i progi się nie zmieniają.
+**Przewidywania:** warunek wstępny spełniony 0,9; EST POTWIERDZONE 0,6; ENC POTWIERDZONE 0,6; BAYES R(5) > 0,8: 0,7; różnica sukcesu ENC − MIX przy k = 5 większa niż +0,05: 0,15; POM w granicach 5% od MIX 0,85; interpolacja 7° z R(5) > 0,5: 0,6; przy budżecie 1000 ENC gorszy niż przy 4000: 0,85.
+**Nadzór:** najwyżej 5 procesów, launchd, zasilanie sieciowe, zapis po każdym kroku, log co 15 minut. **Nie zmienię po wynikach:** progów, ramion, ziaren, k = 5.
+
+## Iteracja 116 — E17-1R: minimalna replikacja szkody uczenia na stole z danymi bez zjazdów (osobno od E17-4; PRZED pomiarem; 2026-12-15 17:40, zegar systemowy)
+**Pytanie:** ile „szkody uczenia na stole” z E17-1 zrobiły zjazdy klocka na metry? **Pary z E17-1:** te same 24 jednostki (ziarna 20–31 × KW, PR), modele bazowe, świat (z łatą), ziarna szumu, kod adaptacji 300 pchnięć i ocena (50 celów); zmienia się wyłącznie zapisany skutek zjazdów. Stoły 14° i 7°.
+**Warianty danych:** *obcięte* (przesunięcie najwyżej 0,15 m) i *pominięte* (przejście > 0,15 m nie wchodzi do nauki, pchnięcie liczy się do budżetu). **Ramiona:** standard (×1) i ×¼. Zamrożone i pierwotne wyniki z `logs/E17/e171/`.
+**Miary:** Δ = sukces po 300 pchnięciach − zamrożone; główne: Δ(poprawione) − Δ(pierwotne) w parach, stoły razem, standard. Przedziały 95% po 24 jednostkach.
+**Odczyt:** „zjazdy wyjaśniają większość szkody”, jeśli poprawa > 0 (przedział bez 0) i Δ poprawione (oba warianty) jest mniejsze co do wartości niż połowa pierwotnego; „szkoda pozostaje”, jeśli górna granica Δ poprawionego < 0. Oba mogą zajść naraz. Stary świat po 300 opisowo. **Przewidywania:** poprawa > 0: 0,85; większość szkody znika: 0,7; resztkowa szkoda (górna granica < 0): 0,35.
