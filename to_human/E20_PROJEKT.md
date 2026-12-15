@@ -1,0 +1,50 @@
+# E20: nowe czynności w nieznanych warunkach (projekt i pilot, 2026-12-16)
+
+**Stan: prerejestracja i pilot gotowe. Pełny bieg nie został uruchomiony i czeka na Twoją decyzję.** Kryteria: PREREG, Iteracja 120. Plan: `plans/E20.json`. Kod: `scripts/E20.py`. Tylko symulacja, Mac, 0 USD.
+
+## Pytanie
+Czy robot, który sam rozpoznaje warunki po kilku pchnięciach, **lepiej wykonuje czynności, których nigdy nie ćwiczył**, niż ten sam robot bez tej umiejętności, przy równej liczbie doświadczeń?
+
+E17-4 mierzyło przewidywanie, a E19 nowe czynności w znanym świecie. E20 łączy oba.
+
+## Przebieg
+1. **Dzieciństwo:** losowe pchnięcia jednym prostokątem na stole 0° i 14°, bez informacji, który stół jest który. Budżety 200, 500, 1000 i 4000.
+2. **Nowe warunki:** nachylenie 7°, nachylenie 16°, większe tarcie, masa ×3, krótszy klocek oraz kombinacja czterech zmian naraz. Znany stół 14° jest kontrolą poza główną miarą.
+3. **Nowe czynności:** obrót w miejscu, wąskie przejście, ominięcie przeszkody. Robot dostaje tylko cel i strefy zakazane.
+
+| ramię | co może zmienić w nowym świecie |
+|---|---|
+| A | nic, model bez kontekstu |
+| B | odkrytą zmienną (5 pchnięć próbnych, wagi zamrożone) |
+| B bez rozpoznania | nic, zmienna ustawiona na 0 |
+| C | dostaje najlepszą możliwą wartość zmiennej (górna granica) |
+| D | wagi sieci, na tych samych pchnięciach |
+| E | prostą średnią błędów zamiast odkrytej zmiennej |
+| F | zmienną z losowej chwili dzieciństwa (kontrola) |
+
+**Miara główna:** sukces pierwszej próby przy budżecie 1000, średnio po 6 nowych światach i 3 czynnościach, 24 ziarna. **Potwierdzenie** wymaga, żeby B było lepsze od A o co najmniej 0,05 i pewnie lepsze od D i F.
+
+## Pilot (jedno ziarno, niczego nie rozstrzyga)
+| | sukces w 6 nowych światach |
+|---|---|
+| prawdziwa dynamika (3 konfiguracje) | 0,91 |
+| A: 200 / 500 / 1000 / 4000 pchnięć | 0,48 / 0,49 / 0,60 / 0,63 |
+| B: 200 / 500 / 1000 / 4000 pchnięć | 0,44 / 0,47 / 0,56 / 0,65 |
+| B bez rozpoznania, 1000 | 0,52 |
+| C, najlepsza możliwa zmienna, 1000 | 0,57 |
+| D, adaptacja wag, 1000 | 0,56 |
+| E, prosta statystyka, 1000 | 0,52 |
+| F, losowa zmienna, 1000 | 0,49 |
+
+- **Wykonalność:** w każdym świecie zadania da się rozwiązać (0,78–1,00 przy prawdziwej dynamice).
+- **Najtrudniejszy świat to 16°:** A 0,22, B 0,11 wobec 0,89 przy prawdziwej dynamice.
+- **Koszt:** 18 minut na ziarno, ok. 1,5 godziny na całość przy 5 procesach, 0 USD.
+
+## Krytyka projektu
+- **Spodziewam się wyniku negatywnego.** Po pilocie daję 0,03 na POTWIERDZONE i 0,75 na ODRZUCONE. W E17-4 nawet znajomość prawdziwego kąta nie poprawiła sukcesu ustawiania klocka.
+- **Przy 1000 pchnięciach zmienna jest słabsza.** W E17-4 odzyskała wtedy 0,27 przewagi modelu znającego świat, a przy 4000 pchnięciach 0,72.
+- **Masa prawie nie zmienia pchnięć.** Ten świat sprawdza głównie, czy kontekst nie szkodzi.
+- **Jedna zmienna może nie wystarczyć.** Pokaże to różnica między C i prawdziwą dynamiką.
+
+## Czy warto uruchomić?
+**Tak, ale jako test, który może zamknąć kierunek.** Wynik ODRZUCONE powie, że samo rozpoznawanie świata nie wystarcza, i przesunie wysiłek na dokładność modelu i planisty. To tani sposób, by nie budować E21 na elemencie, który nie pomaga robotowi działać.
