@@ -1,0 +1,4 @@
+2026-12-15 07:16:19 load=[ 1.86 3.89 4.54 ] wolna_pamiec=64% rss_GB=0.00 glowna: a=0 b=0 pierwotna: a=0 b=0
+2026-12-15 07:31:19 load=[ 5.48 5.90 5.65 ] wolna_pamiec=60% rss_GB=4.45 glowna: a=5 b=0 pierwotna: a=0 b=0
+2026-12-15 07:46:19 load=[ 7.54 7.73 6.96 ] wolna_pamiec=57% rss_GB=4.96 glowna: a=15 b=0 pierwotna: a=0 b=0
+2026-12-15 08:01:19 load=[ 4.57 10.71 9.12 ] wolna_pamiec=55% rss_GB=0.19 glowna: a=24 b=0 pierwotna: a=0 b=0

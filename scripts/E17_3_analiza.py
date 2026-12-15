@@ -1,4 +1,4 @@
-"""E17-3: analiza wg PREREG Iteracja 114. python scripts/E17_3_analiza.py [--surowe] [--pilot]  → logs/E17/analiza_e173[_surowe].json; kod wyjścia 10 = potrzebna kontrola ORACLE (etap b)."""
+"""E17-3: analiza wg PREREG Iteracja 114. python scripts/E17_3_analiza.py [--surowe] [--czesc_b] [--pilot]  → logs/E17/analiza_e173[_surowe].json; kod wyjścia 10 = potrzebna kontrola ORACLE (etap b)."""
 import glob
 import json
 import sys
@@ -35,10 +35,12 @@ def decyzja(st, oracle_lepszy=None):
     return "C"
 
 
-def main(pilot=False, surowe=False):
+def main(pilot=False, surowe=False, czesc_b=False):
     kat = KAT / "surowe" if surowe else KAT
     R = [json.loads(Path(f).read_text()) for f in sorted(glob.glob(str((kat / "pilot" if pilot else kat) / "*.json")))]
     R = [r for r in R if r["czasy"].get("etap_a")]
+    if czesc_b:  # bieg zatrzymany w trakcie etapu b: tylko jednostki z ORACLE, opisowo, bez decyzji
+        R = [r for r in R if r["czasy"].get("etap_b")]
     jest_b = all(r["czasy"].get("etap_b") for r in R)
     s = lambda a, w: np.array([r["ramiona"][a][w]["sukces"] for r in R])
     gl, dr = ("blad", "blad_bez_zjazdow") if surowe else ("blad_bez_zjazdow", "blad")  # dopisek 1: w wersji głównej o decyzji rozstrzyga błąd bez zjazdów klocka
@@ -57,7 +59,9 @@ def main(pilot=False, surowe=False):
         o["stany"][a] = {w: stan(*(o["wobec_specjalisty"][a][w][m] for m in ("sukces", "blad"))) for w in SW}
     o["MIX_minus_SEQ"] = {w: wobec("MIX", "SEQ", w) for w in SW}
     o["MIX300_minus_SEQ300"] = {w: wobec("MIX300", "SEQ300", w) for w in SW}
-    o["po_klockach"] = {b: {a: {w: [float(np.mean([x for x, r in zip(s(a, w) - s(w, w), R) if r["body"] == b])), float(np.exp(np.mean([x for x, r in zip(lb(a, w) - lb(w, w), R) if r["body"] == b])) - 1)] for w in SW} for a in ramiona} for b in ("KW", "PR")}
+    kl = np.array([r["body"] for r in R])
+    o["po_klockach"] = {b: {a: {w: dict(sukces=boot((s(a, w) - s(w, w))[kl == b]), blad=wz((lb(a, w) - lb(w, w))[kl == b])) for w in SW} for a in ramiona} for b in ("KW", "PR")}  # post hoc, opisowo
+    o["stol_wobec_S_stary"] = {a: wobec(a, "stary", "stol") for a in ("SEQ300", "MIX300", "stol300", "stol", "MIX")}  # czy nauka na stole pomaga wobec modelu, który stołu nie widział
     o["specjalista_48000_blad_wobec_24000"] = {w: wz(lb(w + "48", w) - lb(w, w)) for w in SW}
     o["MIX_blad_wobec_specjalisty_48000"] = {w: wz(lb("MIX", w) - lb(w + "48", w)) for w in SW}
     lep = None
@@ -72,9 +76,12 @@ def main(pilot=False, surowe=False):
         lep = bool(o["oracle_lepszy_w"])
     o["potrzebny_etap_b"] = not all(o["stany"]["MIX"][w] == "OK" for w in SW)
     o["decyzja"] = "czeka na etap b" if o["potrzebny_etap_b"] and not jest_b else decyzja(o["stany"], lep)
+    if czesc_b:
+        o["decyzja"] = "brak — kontrola ORACLE częściowa"
+        o["jednostki"] = [f"{r['body']}_s{r['seed']}" for r in R]
     o["krzywe"] = {a: {t: {w: [float(np.exp(v)) for v in boot(np.log([r["krzywe"][a][t][w] for r in R]), 2000)] for w in SW} for t in R[0]["krzywe"][a]} for a in R[0]["krzywe"] if a in ramiona}
     o["zasoby"] = dict(godziny_procesow=sum(r["czasy"].get("etap_a", 0) + r["czasy"].get("etap_b", 0) for r in R) / 3600, min_na_jednostke_a=float(np.mean([r["czasy"]["etap_a"] for r in R])) / 60, rss_max_mb=max(r["rss_mb"] for r in R), pchniecia_treningowe=2 * 2000 * len(R))
-    Path("logs/E17/analiza_e173" + ("_surowe" if surowe else "") + ("_pilot" if pilot else "") + ".json").write_text(json.dumps(o, indent=1, ensure_ascii=False))
+    Path("logs/E17/analiza_e173" + ("_surowe" if surowe else "") + ("_czesc_b" if czesc_b else "") + ("_pilot" if pilot else "") + ".json").write_text(json.dumps(o, indent=1, ensure_ascii=False))
     f3 = lambda v: f"{v[0]:+.3f} [{v[1]:+.3f}; {v[2]:+.3f}]"
     print("n =", o["n"], "przejścia", o["przejscia"], "zjazdy test", o["zjazdy_test"], "trening śr.", {w: float(np.mean(v)) for w, v in o["zjazdy_trening"].items()})
     for a in ramiona:
@@ -101,4 +108,4 @@ def test():
 
 if __name__ == "__main__":
     test()
-    sys.exit(main("--pilot" in sys.argv, "--surowe" in sys.argv))
+    sys.exit(main("--pilot" in sys.argv, "--surowe" in sys.argv, "--czesc_b" in sys.argv))

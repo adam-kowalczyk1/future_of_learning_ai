@@ -1,0 +1,59 @@
+start E17-3 Tue Dec 15 07:16:19 CET 2026
+== wariant ogr etap a Tue Dec 15 07:16:19 CET 2026
+07:23:52 ogr etap a: 1/24 KW_s44.json, 453 s
+07:24:15 ogr etap a: 2/24 KW_s45.json, 476 s
+07:24:16 ogr etap a: 3/24 KW_s46.json, 477 s
+07:25:19 ogr etap a: 4/24 PR_s44.json, 540 s
+07:25:19 ogr etap a: 5/24 PR_s45.json, 540 s
+07:32:00 ogr etap a: 6/24 KW_s47.json, 941 s
+07:32:34 ogr etap a: 7/24 PR_s46.json, 975 s
+07:33:17 ogr etap a: 8/24 KW_s48.json, 1017 s
+07:33:20 ogr etap a: 9/24 PR_s47.json, 1021 s
+07:34:22 ogr etap a: 10/24 PR_s48.json, 1082 s
+07:40:36 ogr etap a: 11/24 KW_s49.json, 1457 s
+07:41:56 ogr etap a: 12/24 PR_s49.json, 1537 s
+07:41:58 ogr etap a: 13/24 KW_s50.json, 1538 s
+07:43:22 ogr etap a: 14/24 KW_s51.json, 1622 s
+07:43:26 ogr etap a: 15/24 PR_s50.json, 1626 s
+07:50:18 ogr etap a: 16/24 KW_s52.json, 2039 s
+07:50:43 ogr etap a: 17/24 PR_s51.json, 2064 s
+07:51:55 ogr etap a: 18/24 PR_s52.json, 2135 s
+07:52:04 ogr etap a: 19/24 KW_s53.json, 2145 s
+07:53:11 ogr etap a: 20/24 PR_s53.json, 2212 s
+07:58:16 ogr etap a: 21/24 KW_s54.json, 2517 s
+08:00:06 ogr etap a: 22/24 PR_s54.json, 2627 s
+08:00:10 ogr etap a: 23/24 KW_s55.json, 2631 s
+08:01:18 ogr etap a: 24/24 PR_s55.json, 2698 s
+n = 24 przejścia {'stary': [1996, 1998.7083333333333, 2000], 'stol': [1997, 1999.4583333333333, 2000], 'stol300': [300, 300.0, 300]} zjazdy test {'stary': 0.0, 'stol': 27.75} trening śr. {'stary': 0.08333333333333333, 'stol': 79.41666666666667}
+stary    stary  sukces 0.801 błąd 0.636 (6.2 mm, 8.7°) | Δsukces +0.000 [+0.000; +0.000] Δbłąd +0.000 [+0.000; +0.000] (blad: +0.000 [+0.000; +0.000]) OK
+stary    stol   sukces 0.575 błąd 1.426 (21.2 mm, 12.6°) | Δsukces -0.045 [-0.063; -0.027] Δbłąd +1.042 [+0.594; +1.628] (blad: +0.306 [+0.203; +0.421]) TRACI
+stol     stary  sukces 0.674 błąd 1.372 (11.2 mm, 12.1°) | Δsukces -0.127 [-0.164; -0.090] Δbłąd +1.155 [+0.678; +1.773] (blad: +1.155 [+0.678; +1.773]) TRACI
+stol     stol   sukces 0.620 błąd 0.699 (16.3 mm, 9.3°) | Δsukces +0.000 [+0.000; +0.000] Δbłąd +0.000 [+0.000; +0.000] (blad: +0.000 [+0.000; +0.000]) OK
+SEQ      stary  sukces 0.679 błąd 1.268 (10.6 mm, 11.6°) | Δsukces -0.123 [-0.166; -0.080] Δbłąd +0.993 [+0.588; +1.506] (blad: +0.993 [+0.588; +1.506]) TRACI
+SEQ      stol   sukces 0.640 błąd 0.718 (16.4 mm, 9.3°) | Δsukces +0.020 [+0.005; +0.035] Δbłąd +0.028 [+0.006; +0.054] (blad: +0.015 [+0.009; +0.021]) OK
+MIX      stary  sukces 0.802 błąd 0.865 (7.5 mm, 9.6°) | Δsukces +0.000 [-0.011; +0.011] Δbłąd +0.359 [+0.200; +0.543] (blad: +0.359 [+0.200; +0.543]) TRACI
+MIX      stol   sukces 0.624 błąd 0.898 (17.8 mm, 10.1°) | Δsukces +0.004 [-0.010; +0.018] Δbłąd +0.285 [+0.148; +0.440] (blad: +0.097 [+0.062; +0.134]) TRACI
+stol300  stary  sukces 0.468 błąd 1.372 (12.3 mm, 13.0°) | Δsukces -0.334 [-0.374; -0.293] Δbłąd +1.155 [+0.721; +1.709] (blad: +1.155 [+0.721; +1.709]) TRACI
+stol300  stol   sukces 0.438 błąd 1.041 (18.8 mm, 11.7°) | Δsukces -0.182 [-0.195; -0.170] Δbłąd +0.490 [+0.313; +0.699] (blad: +0.099 [+0.067; +0.134]) TRACI
+SEQ300   stary  sukces 0.590 błąd 1.094 (10.4 mm, 11.0°) | Δsukces -0.211 [-0.267; -0.157] Δbłąd +0.719 [+0.443; +1.052] (blad: +0.719 [+0.443; +1.052]) TRACI
+SEQ300   stol   sukces 0.548 błąd 0.943 (18.1 mm, 10.6°) | Δsukces -0.073 [-0.088; -0.058] Δbłąd +0.350 [+0.209; +0.511] (blad: +0.083 [+0.053; +0.115]) TRACI
+MIX300   stary  sukces 0.803 błąd 0.650 (6.3 mm, 8.8°) | Δsukces +0.001 [-0.017; +0.019] Δbłąd +0.021 [+0.003; +0.040] (blad: +0.021 [+0.003; +0.040]) OK
+MIX300   stol   sukces 0.600 błąd 1.300 (20.6 mm, 12.0°) | Δsukces -0.020 [-0.038; -0.003] Δbłąd +0.861 [+0.480; +1.346] (blad: +0.253 [+0.163; +0.352]) TRACI
+MIX_minus_SEQ {'stary': {'sukces': '+0.123 [+0.081; +0.166]', 'blad': '-0.318 [-0.387; -0.243]', 'blad_drugi': '-0.318 [-0.387; -0.243]'}, 'stol': {'sukces': '-0.016 [-0.033; +0.000]', 'blad': '+0.250 [+0.128; +0.384]', 'blad_drugi': '+0.081 [+0.048; +0.115]'}}
+MIX300_minus_SEQ300 {'stary': {'sukces': '+0.212 [+0.154; +0.272]', 'blad': '-0.406 [-0.496; -0.300]', 'blad_drugi': '-0.406 [-0.496; -0.300]'}, 'stol': {'sukces': '+0.052 [+0.035; +0.070]', 'blad': '+0.378 [+0.216; +0.562]', 'blad_drugi': '+0.158 [+0.103; +0.215]'}}
+48k: {'stary': [0.0008233729639273157, -0.00656560526437866, 0.007531060064637662], 'stol': [-0.0015419454991139059, -0.006855573224439082, 0.003699113030098955]} {'stary': [0.3575095800175787, 0.19804754538635017, 0.5429595335997244], 'stol': [0.28711114900624435, 0.15092738768222724, 0.4400152579373249]}
+DECYZJA: czeka na etap b | etap b: True | ORACLE lepszy w: None | {'godziny_procesow': 3.522369696299235, 'min_na_jednostke_a': 8.805924240748087, 'rss_max_mb': 1184.104448, 'pchniecia_treningowe': 96000}
+== wariant ogr: MIX nie jest OK w obu światach, etap b Tue Dec 15 08:01:18 CET 2026
+08:03:32 ogr etap b: 1/24 KW_s46.json, 133 s
+08:03:32 ogr etap b: 2/24 KW_s44.json, 133 s
+08:03:34 ogr etap b: 3/24 KW_s45.json, 135 s
+08:03:44 ogr etap b: 4/24 PR_s45.json, 145 s
+08:03:47 ogr etap b: 5/24 PR_s44.json, 148 s
+08:05:50 ogr etap b: 6/24 KW_s47.json, 271 s
+08:06:04 ogr etap b: 7/24 KW_s48.json, 285 s
+08:06:04 ogr etap b: 8/24 PR_s46.json, 285 s
+08:06:09 ogr etap b: 9/24 PR_s47.json, 290 s
+08:06:30 ogr etap b: 10/24 PR_s48.json, 311 s
+/Users/admin/miniforge3/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-ohibngqs', '/mp-gynr_5hv', '/mp-wdxs5mom', '/mp-48y4rx51', '/mp-to866z5j', '/mp-ms2yo8mo'}
+  warnings.warn(
+zatrzymano na polecenie użytkownika Tue Dec 15 08:07:34 CET 2026, procesy: 10718 10722 17938 17904 17905 17942 17943 17944 17945 17946 17947

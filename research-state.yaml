@@ -1,7 +1,8 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: POMIARY (gałąź pomiary-lokalne, M1 Max)
-ostatni_zapis: "2026-12-15 02:15 UTC"
+ostatni_zapis: "2026-12-15 08:10 (zegar systemowy)"
 iteracje_zakonczone:
+  114: "BEZ DECYZJI KOŃCOWEJ (E17-3, zatrzymane na polecenie użytkownika; główne 24/24, ORACLE 10/24): wspólny model sukces jak specjaliści, błąd +36% / +29% (margines 25%), sekwencyjny traci stary świat −0,123; częściowo identyfikator świata usuwa stratę; wykryte zjazdy klocka na metry w danych stołu E16–E17 (wniosek o szkodzie stołu niepewny); findings 1zz-o"
   113: "NIEROZSTRZYGNIĘTE (E17-2, bramka akceptacji aktualizacji na bloku kontrolnym 5 pchnięć, tempo ×¼, ziarna 32–43, 24 jednostki): stół G −0,064 / −0,093 (×¼ −0,038 / −0,068, standard −0,181 / −0,171), korzyść klocka zachowana, stary świat nie chroniony; wartość dodana względem ×¼: NIE; losowe przerzedzenie = bramka; szkoda skumulowana, niewidoczna blokowo; findings 1zz-n"
   112: "NIEROZSTRZYGNIĘTE (E17-1, potwierdzenie tempa adaptacji ×¼ na ziarnach 20–31, 24 jednostki): szkoda stołu zmniejszona ~4× (std −0,223/−0,145 → kand −0,049/−0,045, poprawa +0,137 [+0,079; +0,194]), korzyści zachowane, ale szkoda nie znika (margines −0,05) i stary świat cierpi (stół 14° −0,171); łańcuchy A=stół: deficyt startu −0,164 → −0,048; tempo = regulator dawki; findings 1zz-m"
   111: "E17-0 diagnostyka (bez werdyktu): szkoda uczenia na stole 10° (−0,194) to głównie za duży krok aktualizacji — tempo ×¼ daje stół +0,012 i zachowuje korzyści (kandydat do potwierdzenia na ziarnach 20–31); stary świat psuje się ×3, niezgoda zespołu ×6,6; 5 z 6 zmian wykrywalnych z własnych błędów w ≤ 20 pchnięciach; findings 1zz-l"

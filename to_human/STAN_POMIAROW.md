@@ -2,6 +2,12 @@
 
 Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny test ze zmianą znaku po ziarnach (12 ziaren → minimum 1/4096), chyba że napisano inaczej. Szczegóły i pełne liczby: `findings.md` (sekcje 1z–1zg), raporty `to_human/RAPORT_E*.md`.
 
+## E17-3 — wspólny model, stary świat i stół 14° (Iteracja 114, 2026-12-15 08:10)
+- **Stan:** zatrzymany na polecenie użytkownika. Porównanie główne 24/24, ORACLE 10/24, wersja pierwotna nieuruchomiona. Wznowienie: `scripts/E17_3.py bieg --etap b -P 5` (ok. 10 min).
+- **Wynik:** wspólny model ma sukces specjalistów, ale za duży błąd predykcji (+36% i +29%); sekwencyjny zapomina stary świat (−0,123). Bez decyzji końcowej; „wystarczy pamięć” wykluczone.
+- **Uwaga:** zjazdy klocka na metry w danych stołu E16–E17; wniosek „uczenie szkodzi na stole” niepewny.
+- **Raport:** `to_human/RAPORT_E17_3.md` / `.html`.
+
 ## E17-2 — bramka akceptacji aktualizacji (Iteracja 113, 2026-12-15 02:15 UTC)
 - **Stan:** skończony (kompletny, werdykt końcowy). **Werdykt: NIEROZSTRZYGNIĘTE; wartość dodana bramki względem ×¼: NIE.** Stół G −0,064 / −0,093 wobec ×¼ −0,038 / −0,068; losowe przerzedzenie = bramka; stary świat nie chroniony (stół 14° −0,174).
 - **Raport:** `to_human/RAPORT_E17_2.md` / `.html`.
