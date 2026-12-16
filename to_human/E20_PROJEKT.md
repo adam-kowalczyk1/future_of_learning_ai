@@ -41,10 +41,11 @@ E17-4 mierzyło przewidywanie, a E19 nowe czynności w znanym świecie. E20 łą
 - **Koszt:** 18 minut na ziarno, ok. 1,5 godziny na całość przy 5 procesach, 0 USD.
 
 ## Krytyka projektu
-- **Spodziewam się wyniku negatywnego.** Po pilocie daję 0,03 na POTWIERDZONE i 0,75 na ODRZUCONE. W E17-4 nawet znajomość prawdziwego kąta nie poprawiła sukcesu ustawiania klocka.
+- **Nadal spodziewam się raczej wyniku negatywnego, ale mniej pewnie niż po pilocie.** Po pilocie dawałem 0,03 na POTWIERDZONE i 0,75 na ODRZUCONE. W nocy E19-R pokazało, że w dwóch znanych światach odkryta zmienna poprawia nowe zadania o 0,05 (1000 pchnięć) i 0,07 (4000). Teraz daję 0,08 na POTWIERDZONE i 0,55 na ODRZUCONE. Próg +0,05 leży dokładnie tam, gdzie efekt w znanych światach, a w nowych będzie on pewnie mniejszy.
+- **Propozycja przed biegiem:** dopisać drugi test potwierdzający przy 4000 pchnięć, gdzie zmienna jest lepiej nauczona. Ramiona już są w planie, więc nic to nie kosztuje. Główne kryterium bez zmian.
 - **Przy 1000 pchnięciach zmienna jest słabsza.** W E17-4 odzyskała wtedy 0,27 przewagi modelu znającego świat, a przy 4000 pchnięciach 0,72.
 - **Masa prawie nie zmienia pchnięć.** Ten świat sprawdza głównie, czy kontekst nie szkodzi.
 - **Jedna zmienna może nie wystarczyć.** Pokaże to różnica między C i prawdziwą dynamiką.
 
 ## Czy warto uruchomić?
-**Tak, ale jako test, który może zamknąć kierunek.** Wynik ODRZUCONE powie, że samo rozpoznawanie świata nie wystarcza, i przesunie wysiłek na dokładność modelu i planisty. To tani sposób, by nie budować E21 na elemencie, który nie pomaga robotowi działać.
+**Tak.** To pierwszy test, w którym robot użyje odkrytej wiedzy w warunkach, których nie zna. Wynik POTWIERDZONE byłby najmocniejszym wynikiem projektu. Wynik ODRZUCONE powie, że rozpoznawanie działa tylko w znanych światach, i przesunie wysiłek na dokładność modelu. To tani sposób, by nie budować E21 na elemencie, który nie pomaga robotowi działać.

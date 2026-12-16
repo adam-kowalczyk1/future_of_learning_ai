@@ -5,6 +5,12 @@ Ostatnia aktualizacja: 2026-12-03 09:35 (cel v4: priorytet nowości). Zakończon
 
 Warunki stałe: (a) bramka nowości PRZED prerejestracją — `ZNANE` / `CZĘŚCIOWO ZNANE` / `NIE ZNALAZŁEM`, szukać też pod nazwą zjawiska ogólnego; `ZNANE` tylko jako kontrola; (b) punkt odniesienia obejmuje najlepszą tanią metodę klasyczną (kompresory dla bpb; n-gram klasowy 59,6% dla gramatyki); (c) każda strona strojona z optimum wewnątrz siatki; (d) ENERGIA ≠ FLOPs; (e) czas zmierzony zegarem na spokojnej maszynie; (f) pierwszy test tani i zabójczy; (g) src/eval/ nietykalne po zapisaniu sumy.
 
+## STAN 2026-12-16 04:00: po nocy badawczej (E17-4, E18-0, E19, E19-R)
+- **Do decyzji użytkownika: pełny E20** (nowe czynności w 6 nieznanych światach, ok. 1,5 h). Propozycja dopisku przed biegiem: drugi test potwierdzający B4000 − A4000, bo ramiona już są w planie. Ziarna 430–453 zarezerwowane.
+- **Potem, zależnie od E20:** E21-0 (robot sam wybiera liczbę zmiennych, rozdziela kąt od tarcia działaniem; tylko projekt) albo porównanie z AP-SysID.
+- **Zamknięte:** dźwięk syntetyczny (E18-0). Obciążenie napędów: zapisywać, bez oczekiwania dużego zysku.
+- **Zużyte ziarna:** 300–323 (E18-0), 400–423 (E19), 454–477 (E19-R).
+
 ## STAN 2026-12-15 08:10: po E17-3 (decyzja B)
 - Do decyzji użytkownika: (1) czy kontekst (stary świat / stół 14°) da się wywnioskować z kilku własnych pchnięć, na danych bez zjazdów, prostokąt główny, kwadrat kontrola; (2) powtórka adaptacji E17 (standard, ×¼, zamrożone) na danych bez zjazdów, bo wniosek o szkodzie stołu jest niepewny. Ziarna 44–55 zużyte, rezerwa 56–67.
 

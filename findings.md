@@ -4385,3 +4385,13 @@ Kryteria: PREREG.md (Iteracja 108, dopiski 1–8); plan `plans/E15.json`; analiz
 - **[VERIFIED]** Realistyczne obciążenie napędów: −2,1% [−3,0; −1,2]; idealne −4,3% [−5,4; −3,4]. Jakość samego ruchu z 10 interakcji po 7,6 [5,4; 9,6] (idealne 3,9). Przy 1000 zamiast 2000 interakcji błąd wszystkich uczniów +19…+21%; obciążenie nadal −2,3%, dźwięk nadal ok. +4%.
 - **[VERIFIED, eksploracyjne]** Odczyt tarcia z etykietami (regresja grzbietowa) też nie zyskuje na dźwięku ponad skutki i obciążenie przy k = 3, 5, 20. Utrata zmysłu w teście daje błąd większy niż u robota, który nigdy go nie miał (+7…+16% wobec A). Zmiana hałasu ×3 lub ×⅓: +22…+25% wobec robota bez dźwięku.
 - **[INFERRED]** Dźwięk niesie trochę informacji (lepszy od pomieszanego o 2–5%), ale powtarza to, co widać w ruchu, a 144 dodatkowe cechy przy 100 przedmiotach nauki kosztują więcej, niż dają. Nie dotyczy prawdziwego dźwięku ani dużej liczby przedmiotów.
+
+### 1zz-s. E19 i E19-R — nowe czynności bez dotrenowania i wartość odkrytego kontekstu (Iteracje 119 i 121) (2026-12-16 04:00, zegar systemowy)
+- **[VERIFIED, logs/E19/analiza_e19.json, 24 ziarna] POTWIERDZONE.** 1000 własnych losowych pchnięć, wagi zamrożone, trzy nowe zadania pchania: sukces pierwszej próby 0,59 [0,56; 0,62], do 3 prób 0,87. Wzór bez nauki 0,36, niewytrenowany 0,00, prawdziwa dynamika 0,92. Nowe są cele i zakazy, nie rodzaj ruchu.
+- **[VERIFIED, logs/E19/analiza_replika.json, 24 świeże ziarna, kryteria przed pomiarem] POTWIERDZONE.** Kontekst odkryty bez etykiet poprawia nowe czynności: wobec modelu bez kontekstu +0,067 [+0,019; +0,115] przy 4000 i +0,050 [+0,023; +0,082] przy 1000 (98,3%). Ignorowanie obserwacji traci 0,080 / 0,049, odwrócony kontekst 0,206 / 0,116. Zysk przy przeszkodzie i przejściu, żaden w obrocie. Pierwsze ziarna dały przy 4000 zawyżone +0,119.
+- **[VERIFIED]** Sukces rośnie z dokładnością modelu (200: 0,46; 1000: 0,59; 4000: 0,70; 40 000 ze znanym kątem: 0,85). Planowanie 4 ruchów zamiast 1: +0,30. Prosty wielomian na tych samych 1000: 0,51, sieć bez kontekstu 0,53.
+- **[INFERRED]** Lepsze przewidywanie poprawia działanie tam, gdzie błędu nie da się poprawić (strefy zakazane), a nie w ustawianiu klocka z informacją zwrotną po każdym ruchu (1zz-q).
+- **Granica:** dwa światy znane z dzieciństwa, jedna zmienna zarezerwowana przez projektanta, planista i opis celu podane z góry, strefy zakazane bez fizycznych brył.
+
+### 1zz-t. E20 — pilot nowych czynności w nieznanych warunkach (Iteracja 120) (2026-12-15 23:30, zegar systemowy)
+- **[VERIFIED, logs/E20/analiza_e20_pilot.json, 1 ziarno, bez wniosków]** Wykonalność spełniona (PRAWDA 0,78–1,00 w każdym świecie). Pełny bieg nie uruchomiony, czeka na decyzję użytkownika.

@@ -1,7 +1,14 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: POMIARY (gałąź pomiary-lokalne, M1 Max)
-ostatni_zapis: "2026-12-15 08:10 (zegar systemowy)"
+ostatni_zapis: "2026-12-16 04:00 (zegar systemowy)"
 iteracje_zakonczone:
+  121: "POTWIERDZONE (E19-R, świeże ziarna 454–477): kontekst odkryty bez etykiet poprawia nowe czynności, +0,067 przy 4000 i +0,050 przy 1000 pchnięciach; odwrócony szkodzi; tylko dwa znane światy; findings 1zz-s"
+  120: "PILOT (E20, 1 ziarno): wykonalność spełniona; pełny bieg czeka na decyzję użytkownika"
+  119: "POTWIERDZONE (E19, 24/24): trzy nowe zadania pchania bez dotrenowania, 0,59 pierwszych prób, 0,87 w trzech; wzór 0,36, prawdziwa dynamika 0,92; findings 1zz-s"
+  118: "ODRZUCONE ×4 (E18-0, 24/24): syntetyczny dźwięk zwiększa błąd o 4–6%; obciążenie napędów −2,1%; findings 1zz-r"
+  117: "pilot techniczny E18-0 (dźwięk z sił kontaktu), bez wniosków"
+  116: "E17-1R: szkoda uczenia na stole to artefakt zjazdów klocka; korekta E9–E17; findings 1zz-p"
+  115: "E17-4 (PR 24, KW 12): EST i ENC ODRZUCONE, ODKRYTY POTWIERDZONE (0,72 przewagi po 5 pchnięciach), sukces ustawiania bez zmian; findings 1zz-q"
   114: "DECYZJA B, kontekst (E17-3, 24/24): wspólny model sukces jak specjaliści, błąd +36% / +29% (margines 25%), sekwencyjny traci stary świat −0,123; prawdziwy identyfikator świata usuwa stratę (−2% / −1%), większa sieć bez informacji nie; wykryte zjazdy klocka na metry w danych stołu E16–E17 (wniosek o szkodzie stołu niepewny); findings 1zz-o"
   113: "NIEROZSTRZYGNIĘTE (E17-2, bramka akceptacji aktualizacji na bloku kontrolnym 5 pchnięć, tempo ×¼, ziarna 32–43, 24 jednostki): stół G −0,064 / −0,093 (×¼ −0,038 / −0,068, standard −0,181 / −0,171), korzyść klocka zachowana, stary świat nie chroniony; wartość dodana względem ×¼: NIE; losowe przerzedzenie = bramka; szkoda skumulowana, niewidoczna blokowo; findings 1zz-n"
   112: "NIEROZSTRZYGNIĘTE (E17-1, potwierdzenie tempa adaptacji ×¼ na ziarnach 20–31, 24 jednostki): szkoda stołu zmniejszona ~4× (std −0,223/−0,145 → kand −0,049/−0,045, poprawa +0,137 [+0,079; +0,194]), korzyści zachowane, ale szkoda nie znika (margines −0,05) i stary świat cierpi (stół 14° −0,171); łańcuchy A=stół: deficyt startu −0,164 → −0,048; tempo = regulator dawki; findings 1zz-m"

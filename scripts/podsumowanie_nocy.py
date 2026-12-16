@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import E17_4_raport_html as H  # noqa: E402
 from E17_3_raport_html import las  # noqa: E402
 from E18_0_raport_html import KOL as K18, NAZ as N18, SC  # noqa: E402
-from E19_raport_html import CSS, slupki  # noqa: E402
+from E19_raport_html import CSS, kontekst, slupki  # noqa: E402
 from E19_wizualizacje import KOL as K19, NAZ as N19, galeria  # noqa: E402
 
 L = lambda p: json.loads(Path(p).read_text()) if Path(p).exists() else None
@@ -23,7 +23,7 @@ def main(wyj):
     h.append("<p>Prawdziwe przebiegi: pierwsza konfiguracja pierwszego ziarna, bez wybierania udanych. Szary obrys: start. Zielony: cel. Czerwone: strefy zakazane. Pomarańczowe kreski: pchnięcia.</p>" + galeria(400, ("ODK1000", "HEUR", "PRAWDA")))
     if d19:
         w = lambda x: d19["prawda"]["pierwsza_proba"] if x == "PRAWDA" else d19["pierwsza_proba"][x]
-        h.append("<div class='r'>" + slupki([(N19[x], w(x), K19[x]) for x in ("PRAWDA", "BOGATY", "ODK4000", "ODK1000", "MIX1000", "WIELOMIAN1000", "MIX200", "HEUR", "NIEUCZONY", "LOSOWY")], f"E19: sukces pierwszej próby ({d19['n']} ziaren)", 620, 280) + "</div>")
+        h.append("<div class='r'>" + slupki([(N19[x], w(x), K19[x]) for x in ("PRAWDA", "BOGATY", "ODK4000", "ODK1000", "MIX1000", "WIELOMIAN1000", "MIX200", "HEUR", "NIEUCZONY", "LOSOWY")], f"E19: sukces pierwszej próby ({d19['n']} ziaren)", 620, 280) + "</div>" + kontekst())
     else:
         h.append(BRAK)
     h.append("<h2>E17-4: robot sam rozpoznaje świat</h2>" + H.legenda(("BAYES", "ODKRYTY", "ENC", "EST", "POM")) + "<div class='r'>")

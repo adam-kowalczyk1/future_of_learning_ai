@@ -3,6 +3,8 @@
 Wszystkie zaplanowane jednostki są policzone: prostokąt 24 ziarna, kwadrat 12 ziaren, osobno niewidziane pochylenia i budżet 1000. Kryteria zapisano przed pomiarem (PREREG, Iteracja 115). Wykresy: `to_human/RAPORT_E17_4.html`. Dane: `logs/E17/e174/`, analiza: `logs/E17/analiza_e174*.json`. Tylko symulacja, Mac, 0 USD. Przedziały 95%, jeśli nie napisano inaczej.
 
 ## Odpowiedź
+> **Uzupełnienie (16.12, 04:00):** w zadaniach, w których błędu nie da się poprawić (przeszkoda, wąskie przejście), ta sama zmienna poprawia także działanie: +0,05 przy 1000 i +0,07 przy 4000 pchnięć, potwierdzone na świeżych ziarnach. Szczegóły: `to_human/RAPORT_E19.md`.
+
 **Tak dla przewidywania, nie dla końcowego sukcesu.** Robot, któremu nikt nie powiedział, że istnieją dwa różne stoły, sam ułożył jedną liczbę opisującą warunki. Po 5 pchnięciach i bez zmiany wag odzyskuje dzięki niej **0,72 [0,69; 0,75]** przewagi modelu, który zna prawdziwy kąt stołu. **Końcowy sukces ustawiania klocka się nie poprawił** (−0,007 [−0,024; +0,009]), ale nie poprawiłaby go nawet znajomość prawdziwego kąta (+0,004 [−0,013; +0,022]). Ta liczba opisuje przy tym **spychanie klocka w dół, a nie kąt stołu**.
 
 ## Trzy sposoby rozpoznawania świata (wynik potwierdzający)

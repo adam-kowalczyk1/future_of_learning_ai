@@ -1,0 +1,22 @@
+<div class="w">
+<p><b>Najkrócej:</b> robot w symulacji po raz pierwszy użył wiedzy, którą sam odkrył, do zadań, których nigdy nie ćwiczył. Efekt jest pewny, ale mały i dotyczy tylko pchania klocka na dwóch znanych stołach.</p>
+<h3>1. Czy jesteśmy bliżej małego robota, który dzięki własnemu doświadczeniu wykonuje czynności, których nie trenował?</h3>
+<p><b>Tak, o jeden wyraźny, ale wąski krok.</b> Po 1000 losowych pchnięć, bez pokazów i bez dodatkowej nauki, robot wykonał trzy nowe zadania w 59% pierwszych prób i w 87% przypadków w ciągu trzech prób. Wzór bez nauki osiągnął 36%, a model niewytrenowany 0%. Nowe były cele i zakazy, a nie rodzaj ruchu.</p>
+<h3>2. Co jest największą przeszkodą?</h3>
+<p><b>Robot umie tylko jedno: pchać jeden klocek w znanych warunkach.</b> Planistę, opis celu i położenie klocka dostaje od nas. W samym pchaniu ogranicza go niedokładny model: 59% wobec 92% przy prawdziwej dynamice.</p>
+<h3>3. Jaki jeden eksperyment ma największą szansę przybliżyć nas do przełomu?</h3>
+<p><b>Pełny E20:</b> te same zadania w sześciu światach, których robot nie zna (inny kąt, tarcie, masa, klocek). Pilot działa, całość to ok. 1,5 godziny i 0 USD. Szansę na wynik POTWIERDZONE oceniam na ok. 8%, ale także wynik ujemny rozstrzygnie, czy odkryta wiedza działa poza znanymi światami. <b>Czeka na Twoją decyzję.</b></p>
+<h3>4. Czy system potrafi już użyć samodzielnie odkrytej wiedzy w zadaniu, którego nie ćwiczył?</h3>
+<p><b>Tak, w ograniczonym zakresie (POTWIERDZONE na świeżych ziarnach).</b> Rozpoznawanie świata podnosi sukces o 0,05 [0,02; 0,08] przy 1000 pchnięć i o 0,07 [0,02; 0,12] przy 4000. Gdy robot ignoruje obserwacje, zysk znika. Gdy myli świat, wynik wyraźnie spada. To my zarezerwowaliśmy miejsce na jedną zmienną. Robot sam nadał jej znaczenie.</p>
+<h3>5. Co jest najbardziej wartościowe naukowo i czy jest szansa na oryginalny wkład?</h3>
+<p><b>Odkryty kontekst razem z pomiarem, kiedy lepsze przewidywanie zmienia się w lepsze działanie.</b> Przy zwykłym ustawianiu klocka nie daje nic, bo robot poprawia błędy następnym ruchem. Przy ścianie i przeszkodzie pomaga. Składniki są znane, a praca AP-SysID jest bardzo blisko, więc dziś to jeszcze nie jest oryginalny wkład. Szansa istnieje, jeśli robot sam wykryje, że brakuje mu zmiennej, i rozdzieli przyczyny własnym działaniem (E21, na razie tylko teoria).</p>
+</div>
+<h2>Co się wydarzyło w nocy</h2>
+<div class="tw"><table><tr><th>badanie</th><th>wynik</th><th>werdykt</th></tr>
+<tr><td>E17-4: czy robot sam rozpozna świat</td><td>po 5 pchnięciach odzyskuje 0,72 przewagi modelu znającego kąt; sukces ustawiania klocka bez zmian</td><td><b>POTWIERDZONE</b> dla przewidywania</td></tr>
+<tr><td>E18-0: czy dźwięk pomaga</td><td>syntetyczny dźwięk zwiększa błąd o 4–6%, obciążenie napędów zmniejsza go o 2%</td><td><b>ODRZUCONE</b></td></tr>
+<tr><td>E19: nowe zadania bez nauki</td><td>59% pierwszych prób, 87% w trzech próbach</td><td><b>POTWIERDZONE</b></td></tr>
+<tr><td>E19-R: czy odkryta wiedza w tym pomaga</td><td>+0,05 przy 1000, +0,07 przy 4000 pchnięć</td><td><b>POTWIERDZONE</b></td></tr>
+<tr><td>E17-1R: korekta wcześniejszych badań</td><td>„uczenie na pochylonym stole szkodzi” było błędem symulatora</td><td>wniosek wycofany</td></tr>
+<tr><td>E20: nowe warunki</td><td>tylko pilot na jednym ziarnie</td><td>czeka na decyzję</td></tr></table></div>
+<p>Wszystko w symulacji, na Macu, 0 USD. Niczego nie sprawdzono na prawdziwym robocie.</p>

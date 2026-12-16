@@ -2,6 +2,28 @@
 
 Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny test ze zmianą znaku po ziarnach (12 ziaren → minimum 1/4096), chyba że napisano inaczej. Szczegóły i pełne liczby: `findings.md` (sekcje 1z–1zg), raporty `to_human/RAPORT_E*.md`.
 
+## E19-R — czy odkryty kontekst pomaga w nowych czynnościach (Iteracja 121, 2026-12-16 04:00)
+- **Stan:** skończony (24/24). **Werdykt: POTWIERDZONE:** +0,067 [+0,019; +0,115] przy 4000 pchnięć, +0,050 [+0,023; +0,082] przy 1000.
+- **Raport:** `to_human/RAPORT_E19.md` / `.html`.
+
+## E20 — nowe czynności w nieznanych warunkach (Iteracja 120)
+- **Stan:** prerejestracja i pilot gotowe, **pełny bieg czeka na decyzję użytkownika** (ok. 1,5 h). Opis: `to_human/E20_PROJEKT.md`.
+
+## E19 — nowe czynności bez dodatkowej nauki (Iteracja 119, 2026-12-16 03:21)
+- **Stan:** skończony (24/24). **Werdykt: POTWIERDZONE:** 0,59 pierwszych prób, 0,87 w trzech; wzór 0,36, prawdziwa dynamika 0,92.
+- **Raport:** `to_human/RAPORT_E19.md` / `.html`.
+
+## E18-0 — dźwięk i obciążenie napędów (Iteracja 118, 2026-12-16 03:11)
+- **Stan:** skończony (24/24). **Werdykt: 4 testy ODRZUCONE:** syntetyczny dźwięk zwiększa błąd o 4–6%; obciążenie −2,1%.
+- **Raport:** `to_human/RAPORT_E18_0.md` / `.html`.
+
+## E17-1R — korekta wniosków E9–E17 (Iteracja 116, 2026-12-15 22:25)
+- **Stan:** skończony. „Szkoda uczenia na stole” to błąd symulatora. **Opis:** `to_human/KOREKTA_E9_E17.md`.
+
+## E17-4 — kontekst odkryty bez etykiet (Iteracja 115, 2026-12-16 01:15)
+- **Stan:** skończony (24 + 12). **EST i ENC ODRZUCONE, ODKRYTY POTWIERDZONE** (0,72 przewagi po 5 pchnięciach); sukces ustawiania klocka bez zmian.
+- **Raport:** `to_human/RAPORT_E17_4.md` / `.html`.
+
 ## E17-3 — wspólny model, stary świat i stół 14° (Iteracja 114, 2026-12-15 08:10)
 - **Stan:** skończony (24/24 z kontrolą ORACLE, 08:46); wersja pierwotna niepoliczona poza pilotem. **Decyzja B: dopiero identyfikator świata pomaga.**
 - **Wynik:** wspólny model ma sukces specjalistów, ale za duży błąd predykcji (+36% i +29%); sekwencyjny zapomina stary świat (−0,123). ORACLE usuwa stratę błędu (−2% i −1%), większa sieć bez informacji nie (+35% i +28%).

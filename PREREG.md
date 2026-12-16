@@ -2619,3 +2619,13 @@ Po obcięciu albo pominięciu przejść > 0,15 m zmiana sukcesu po 300 pchnięci
 **Test główny, budżet 4000. POTWIERDZONE:** ODK − MIX, ODK − C0 i ODK − ODWR z dolną granicą > 0 oraz ODK − MIX ≥ +0,05. **ODRZUCONE:** górna granica ODK − MIX < +0,05. **NIEROZSTRZYGNIĘTE:** reszta. **Budżet 1000:** ta sama reguła, wynik drugorzędny (bo to budżet docelowy projektu).
 **Granica wniosku z góry:** robot rozpoznaje jeden z dwóch światów znanych z dzieciństwa, a nie nowy świat. Kontekst ma strukturę podaną przez projektanta (jedna liczba, rzadkie zmiany).
 **Przewidywania:** 4000 POTWIERDZONE 0,9; 1000 POTWIERDZONE 0,3, NIEROZSTRZYGNIĘTE 0,6; efekt przy 4000 mniejszy niż +0,119: 0,55.
+
+### Dopisek 6 do Iteracji 119 (E19) — wyniki główne i ocena przewidywań (2026-12-16 04:00; kryteria bez zmian)
+24 ziarna 400–423 (PRAWDA 12). **P1** ODK1000 − NIEUCZONY +0,586 [+0,552; +0,622]; **P2** ODK1000 − HEUR +0,223 [+0,180; +0,269]; **P3** iloraz do PRAWDA 0,625 [0,566; 0,700]. **Werdykt: POTWIERDZONE.** Sukces pierwszej próby 0,587 [0,560; 0,615], do 3 prób 0,870.
+**Drugorzędne:** PRAWDA 0,92; BOGATY 0,85; ODK4000 0,70; MIX1000 0,53; WIELOMIAN1000 0,51; MIX200 0,46; HEUR 0,36; NIEUCZONY i LOSOWY 0,00. Planowanie 4 ruchów zamiast 1: +0,30 [+0,27; +0,34]. Zysk z kolejnych prób +0,28, tyle samo u HEUR, więc to nie jest uczenie się.
+**Przewidywania:** P1, P2, P3 trafione; ODK1000 lepszy od MIX1000 (0,3) i od WIELOMIAN1000 (0,5) zaszło; najtrudniejsze przejście (0,6) trafione.
+**Odstępstwa:** czas decyzji podaję jako medianę po ziarnach zamiast średniej, bo na ziarnie 407 pomiar jednej decyzji objął postój komputera lub procesu (563 s). Sukcesu to nie dotyczy.
+
+### Dopisek 1 do Iteracji 121 (E19-R) — wyniki (2026-12-16 04:00; kryteria bez zmian)
+24 ziarna 454–477, bez odstępstw. Przedziały 98,3%. **4000:** ODK − MIX +0,067 [+0,019; +0,115], − C0 +0,080 [+0,039; +0,121], − ODWR +0,206 [+0,167; +0,244]: **POTWIERDZONE.** **1000 (drugorzędny):** +0,0503 [+0,023; +0,082], +0,049 [+0,014; +0,091], +0,116 [+0,070; +0,163]: **POTWIERDZONE**, średnia tuż nad progiem 0,05.
+**Przewidywania:** 4000 POTWIERDZONE (0,9) trafione; 1000 POTWIERDZONE (0,3) zaszło; efekt przy 4000 mniejszy niż +0,119 (0,55) trafione. Efekt przy 4000 z pierwszych ziaren był zawyżony; miarodajna jest replikacja.

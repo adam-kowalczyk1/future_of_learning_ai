@@ -1,0 +1,45 @@
+start E19 (1 proces) Tue Dec 15 21:53:36 CET 2026
+22:00:41 E19 1/24 s400.json, 423 s
+22:09:56 E19 2/24 s401.json, 979 s
+22:21:48 E19 3/24 s402.json, 1690 s
+22:29:52 E19 4/24 s403.json, 2175 s
+22:37:20 E19 5/24 s404.json, 2623 s
+22:48:52 E19 6/24 s405.json, 3315 s
+22:58:51 E19 7/24 s406.json, 3913 s
+23:30:47 E19 8/24 s407.json, 5830 s
+23:40:16 E19 9/24 s408.json, 6398 s
+23:50:22 E19 10/24 s409.json, 7004 s
+23:59:22 E19 11/24 s410.json, 7544 s
+00:07:21 E19 12/24 s411.json, 8024 s
+00:14:15 E19 13/24 s412.json, 8437 s
+00:22:14 E19 14/24 s413.json, 8916 s
+00:27:57 E19 15/24 s414.json, 9259 s
+/Users/admin/miniforge3/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-7w6zulmx', '/mp-_5i8osmj', '/mp-1028iuxg', '/mp-i80kunfz', '/mp-jb1j0xuv', '/mp-5fjyhsnp'}
+  warnings.warn(
+przerwa na czas E17-4/E18-0 Wed Dec 16 00:30:19 CET 2026
+wznowienie E19 (5 procesów) Wed Dec 16 03:11:31 CET 2026
+03:11:32 E19 1/24 s400.json, 1 s
+03:11:32 E19 2/24 s401.json, 1 s
+03:11:32 E19 3/24 s402.json, 1 s
+03:11:32 E19 4/24 s403.json, 1 s
+03:11:32 E19 5/24 s405.json, 1 s
+03:11:32 E19 6/24 s404.json, 1 s
+03:11:32 E19 7/24 s406.json, 1 s
+03:11:32 E19 8/24 s410.json, 1 s
+03:11:32 E19 9/24 s411.json, 1 s
+03:11:32 E19 10/24 s412.json, 1 s
+03:11:32 E19 11/24 s413.json, 1 s
+03:11:32 E19 12/24 s414.json, 1 s
+03:11:32 E19 13/24 s407.json, 1 s
+03:11:32 E19 14/24 s408.json, 1 s
+03:11:32 E19 15/24 s409.json, 1 s
+03:15:09 E19 16/24 s415.json, 218 s
+03:16:32 E19 17/24 s416.json, 300 s
+03:16:38 E19 18/24 s417.json, 306 s
+03:16:41 E19 19/24 s418.json, 309 s
+03:17:00 E19 20/24 s419.json, 328 s
+03:20:13 E19 21/24 s420.json, 522 s
+03:21:21 E19 22/24 s421.json, 589 s
+03:21:22 E19 23/24 s422.json, 591 s
+03:21:36 E19 24/24 s423.json, 605 s
+koniec E19 Wed Dec 16 03:21:37 CET 2026
