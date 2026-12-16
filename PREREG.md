@@ -2603,8 +2603,19 @@ Wykonano wszystko: 24 ziarna 300–323, 20 przedmiotów testowych na ziarno, bud
 ### Dopisek 1 do Iteracji 116 (E17-1R) — wyniki (zapis uzupełniony 2026-12-16 03:25; same liczby od 2026-12-15 22:25 w findings 1zz-p)
 Po obcięciu albo pominięciu przejść > 0,15 m zmiana sukcesu po 300 pchnięciach na stole: −0,184 [−0,250; −0,119] → +0,032 [+0,012; +0,050] / +0,007 [−0,011; +0,027]; stary świat −0,322 → −0,005 / −0,007. „Szkoda uczenia na stole” była artefaktem symulatora. Szczegóły: `to_human/KOREKTA_E9_E17.md`.
 
-### Dopisek 4 do Iteracji 119 (E19) — czy odkryty kontekst naprawdę pomaga w nowych czynnościach? EKSPLORACYJNE (2026-12-16 03:30; PO wynikach głównych E19, PRZED tym pomiarem)
+### Dopisek 4 do Iteracji 119 (E19) — czy odkryty kontekst naprawdę pomaga w nowych czynnościach? EKSPLORACYJNE (2026-12-16 03:22; PO wynikach głównych E19, PRZED tym pomiarem)
 **Powód:** w wynikach głównych ODK1000 − MIX1000 = +0,055 [+0,010; +0,097]. To porównanie drugorzędne, jedno z wielu, a w E17-4 kontekst nie poprawił sukcesu. Sprawdzam, czy zysk pochodzi z rozpoznania świata, czy z czegoś innego (np. innego przebiegu nauki). Werdykt główny bez zmian.
 **Pomiar:** te same 24 ziarna, wagi, konfiguracje i losowania, bez nauki. Nowe ramiona: **MIX4000** (brakujące porównanie dla 4000), **C0** (ten sam model, kontekst zawsze 0: robot ignoruje obserwacje), **ODWR** (kontekst z przeciwnym znakiem: wiedza o niewłaściwym świecie); C0 i ODWR dla budżetu 1000 i 4000. Kontrola: ramię ODK1000 policzone ponownie na ziarnie 400 musi dać identyczne wyniki jak w biegu głównym.
 **Odczyt, osobno dla 1000 i 4000 (przedziały 95%, sukces pierwszej próby):** „wiedza odkryta przez robota jest używana w nowych czynnościach”, jeśli ODK − MIX, ODK − C0 i ODK − ODWR mają przedziały powyżej 0. Jeśli ODK − C0 obejmuje 0, zysku nad MIX nie wolno przypisać rozpoznaniu świata.
 **Przewidywania:** ODK4000 − MIX4000 > 0: 0,6; ODK1000 − C0 > 0: 0,45; ODK4000 − C0 > 0: 0,65; ODK − ODWR > 0 w obu budżetach: 0,8.
+
+### Dopisek 5 do Iteracji 119 (E19) — wynik testu kontekstu z dopisku 4 (2026-12-16 03:29)
+24 ziarna, kontrola zgodności z biegiem głównym: identyczna. Sukces pierwszej próby: **4000:** ODK − MIX +0,119 [+0,089; +0,150], ODK − C0 +0,099 [+0,072; +0,127], ODK − ODWR +0,197 [+0,169; +0,224]. **1000:** +0,055 [+0,010; +0,097], +0,032 [+0,003; +0,063], +0,095 [+0,060; +0,129]. Wszystkie sześć przedziałów powyżej 0, więc według zapisanego odczytu kontekst jest używany w nowych czynnościach w obu budżetach. Wszystkie cztery przewidywania trafione. Wynik eksploracyjny: pytanie powstało po obejrzeniu wyników na tych samych ziarnach.
+
+## Iteracja 121 — E19-R: niezależna replikacja „odkryty kontekst poprawia wykonanie nowych czynności” (tylko symulacja, Mac, 0 USD; PRZED pomiarem; 2026-12-16 03:29, zegar systemowy; gałąź pomiary-lokalne)
+**Skąd:** dopisek 5 wyżej. W E17-4 kontekst nie poprawił sukcesu, więc dodatni wynik w E19 wymaga potwierdzenia na świeżych danych, zanim trafi do wniosków. To nie jest E20: żadnych nowych światów ani dodatkowych ramion; pełny E20 nadal czeka na decyzję użytkownika.
+**Pomiar:** **24 świeże ziarna 454–477** (dzieciństwo, nauka, konfiguracje od nowa; 430–453 zostają dla E20). Zadania, planista, światy (0° / 14°), sędzia i tolerancje jak w E19. Ramiona dla budżetu 4000 i 1000: ODK, MIX, C0 (kontekst zawsze 0), ODWR (kontekst z przeciwnym znakiem). Kod: `scripts/E19_kontekst.py replika`.
+**Miara:** sukces pierwszej próby, średnia z 3 zadań × 2 światów, jednostka = ziarno, przedziały 98,3%.
+**Test główny, budżet 4000. POTWIERDZONE:** ODK − MIX, ODK − C0 i ODK − ODWR z dolną granicą > 0 oraz ODK − MIX ≥ +0,05. **ODRZUCONE:** górna granica ODK − MIX < +0,05. **NIEROZSTRZYGNIĘTE:** reszta. **Budżet 1000:** ta sama reguła, wynik drugorzędny (bo to budżet docelowy projektu).
+**Granica wniosku z góry:** robot rozpoznaje jeden z dwóch światów znanych z dzieciństwa, a nie nowy świat. Kontekst ma strukturę podaną przez projektanta (jedna liczba, rzadkie zmiany).
+**Przewidywania:** 4000 POTWIERDZONE 0,9; 1000 POTWIERDZONE 0,3, NIEROZSTRZYGNIĘTE 0,6; efekt przy 4000 mniejszy niż +0,119: 0,55.

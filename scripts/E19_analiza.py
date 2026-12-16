@@ -29,7 +29,7 @@ def main(pilot=False):
     pierwsza, trzy = lambda p: p[0]["sukces"], lambda p: any(x["sukces"] for x in p)
     M = {a: np.array([miara(r, a, pierwsza) for r in R]) for a in arms}
     o = dict(n=len(R), pierwsza_proba={a: ci(v) for a, v in M.items()}, do_3_prob={a: ci([miara(r, a, trzy) for r in R]) for a in arms}, zysk_z_kolejnych={a: ci([miara(r, a, trzy) - miara(r, a, pierwsza) for r in R]) for a in arms},
-             naruszenia={a: ci([miara(r, a, lambda p: p[0]["naruszenie"]) for r in R]) for a in arms}, pchniec={a: ci([miara(r, a, lambda p: p[0]["pchniec"]) for r in R]) for a in arms}, plan_ms={a: float(np.mean([miara(r, a, lambda p: p[0]["plan_ms"]) for r in R])) for a in arms},
+             naruszenia={a: ci([miara(r, a, lambda p: p[0]["naruszenie"]) for r in R]) for a in arms}, pchniec={a: ci([miara(r, a, lambda p: p[0]["pchniec"]) for r in R]) for a in arms}, plan_ms={a: float(np.median([miara(r, a, lambda p: p[0]["plan_ms"]) for r in R])) for a in arms},
              po_zadaniach={a: {f"{z}|{s}": ci([miara(r, a, pierwsza, (z,), (s,)) for r in R]) for z in ZAD for s in SW} for a in arms}, po_zadaniu={a: {z: ci([miara(r, a, pierwsza, (z,)) for r in R]) for z in ZAD} for a in arms}, po_swiecie={a: {str(s): ci([miara(r, a, pierwsza, ZAD, (s,)) for r in R]) for s in SW} for a in arms})
     G = [r for r in R if "PRAWDA" in r["wyniki"]]
     pr = np.array([miara(r, "PRAWDA", pierwsza) for r in G])
@@ -41,7 +41,7 @@ def main(pilot=False):
     o["roznice_14st"] = {f"ODK1000 - {a}": ci([miara(r, "ODK1000", pierwsza, ZAD, (14,)) - miara(r, a, pierwsza, ZAD, (14,)) for r in R]) for a in arms if a != "ODK1000"}
     if "HEUR_H1" in M:
         o["model_x_planista"] = dict(planowanie_dla_modelu=ci(M["ODK1000"] - M["ODK1000_H1"]), planowanie_dla_wzoru=ci(M["HEUR"] - M["HEUR_H1"]), model_przy_H4=ci(M["ODK1000"] - M["HEUR"]), model_przy_H1=ci(M["ODK1000_H1"] - M["HEUR_H1"]))
-    o["zasoby"] = dict(godziny_procesow=sum(r["czasy"]["calosc"] for r in R) / 3600, min_na_ziarno=float(np.mean([r["czasy"]["calosc"] for r in R])) / 60, rss_max_mb=max(r["rss_mb"] for r in R), trening_s={k: float(np.mean([r["czasy"].get(k, np.nan) for r in R])) for k in ("trening_A1000", "trening_A")})
+    o["zasoby"] = dict(godziny_procesow=sum(r["czasy"]["calosc"] for r in R) / 3600, min_na_ziarno=float(np.mean([r["czasy"]["calosc"] for r in R])) / 60, rss_max_mb=max(r["rss_mb"] for r in R), trening_s={k: float(np.nanmedian([r["czasy"].get(k, np.nan) for r in R])) for k in ("trening_A1000", "trening_A")})
     Path("logs/E19/analiza_e19" + ("_pilot" if pilot else "") + ".json").write_text(json.dumps(o, indent=1, ensure_ascii=False))
     f = lambda v: f"{v[0]:.2f} [{v[1]:.2f}; {v[2]:.2f}]"
     print("n =", o["n"], "| PRAWDA n =", len(G), f(o["prawda"]["pierwsza_proba"]), {z: round(v[0], 2) for z, v in o["prawda"]["po_zadaniu"].items()})
