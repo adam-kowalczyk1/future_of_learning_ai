@@ -4395,3 +4395,12 @@ Kryteria: PREREG.md (Iteracja 108, dopiski 1–8); plan `plans/E15.json`; analiz
 
 ### 1zz-t. E20 — pilot nowych czynności w nieznanych warunkach (Iteracja 120) (2026-12-15 23:30, zegar systemowy)
 - **[VERIFIED, logs/E20/analiza_e20_pilot.json, 1 ziarno, bez wniosków]** Wykonalność spełniona (PRAWDA 0,78–1,00 w każdym świecie). Pełny bieg nie uruchomiony, czeka na decyzję użytkownika.
+
+### 1zz-u. E20 — nowe czynności w nieznanych światach (Iteracja 120, pełny bieg) (2026-12-16 09:05, zegar systemowy)
+- **[VERIFIED, logs/E20/analiza_e20.json, 24 ziarna, kryteria przed biegiem] POTWIERDZONE, na granicy progu.** Sukces pierwszej próby bez zmiany wag, 1000 pchnięć dzieciństwa, 6 nowych światów: odkryta zmienna (B) 0,603, bez zmiennej (A) 0,552, adaptacja wag (D) 0,544, losowa zmienna (F) 0,537, prosta statystyka (E) 0,623, najlepsza możliwa zmienna (C) 0,649, uczony od zera w danym świecie na 1000 pchnięciach 0,748, prawdziwa dynamika 0,863. B − A +0,051 [+0,021; +0,084] (98,3%), próg +0,05. Drugorzędnie przy 4000: +0,086 [+0,055; +0,116].
+- **[VERIFIED]** Zysk jest tylko w światach podobnych do znanego stołu 14°: masa ×3 +0,144, 16° +0,076, krótszy klocek +0,074. Światy 7°, tarcie 0,6 i kombinacja: −0,007, +0,035, −0,014 (przedziały obejmują 0). Przy 4000 także kombinacja +0,074 [+0,016; +0,130].
+- **[VERIFIED]** Jedna zmienna nie wystarcza w 5 z 6 nowych światów (odzysk 0,30–0,55, próg 0,7). Pięć pchnięć diagnostycznych wobec zera: +0,013 [−0,008; +0,035].
+- **[VERIFIED]** 4000 zamiast 1000 pchnięć: nowe światy +0,074 [+0,048; +0,098] (B), +0,039 [+0,020; +0,057] (A); znany świat B +0,153.
+- **[VERIFIED, eksploracyjne, logs/E20/odpornosc_e20.json]** Bez masy ×3: +0,033 [−0,001; +0,070] przy 1000, +0,055 [+0,024; +0,085] przy 4000. Filtr ODKRYTEGO nie zyskuje na kolejnych pchnięciach (błąd po 20 wobec 5: −0,4% [−2,5; +1,6]), a prosta statystyka zyskuje (B gorszy od E o 11% po 5 i 15% po 20 pchnięciach).
+- **[INFERRED]** Robot rozpoznaje głównie „to przypomina pochylony stół z dzieciństwa”. To użyteczne, ale nie jest odkrywaniem nowej fizyki. Wartość ma sam pomysł zmiennej, a nie nasz sposób jej odczytywania: prosta średnia reszt jest co najmniej tak dobra.
+

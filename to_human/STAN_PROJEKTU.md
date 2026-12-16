@@ -1,10 +1,12 @@
-# Stan projektu: krytyczny audyt E1–E19 (16.12.2026)
+# Stan projektu: krytyczny audyt E1–E20 (16.12.2026)
 
 Tylko symulacja, jeden klocek naraz, ramię SO-ARM100 w MuJoCo. Położenie klocka robot dostaje z szumem, nie z obrazu kamery. Nic z tego audytu nie było sprawdzone na prawdziwym robocie. Liczby pochodzą z `logs/` i `findings.md`, przedziały są 95%.
 
 ## Najkrócej
 - **Mamy pierwszy działający łańcuch:** losowa zabawa → mały model skutków → samodzielnie odkryta zmienna opisująca świat → planowanie → wykonanie zadania, którego robot nie ćwiczył. Każde ogniwo sprawdzono na 24 ziarnach, a wkład odkrytej zmiennej powtórzono na świeżych danych.
-- **Łańcuch jest wąski.** Jedna umiejętność (pchanie), jeden klocek, dwa znane światy, tylko symulacja. Planistę, opis celu i położenie klocka dostarczamy my.
+- **W nieznanych światach łańcuch działa słabiej (E20).** Zmienna podnosi sukces pierwszej próby z 0,55 do 0,60, na granicy zapisanego progu. Pomaga głównie tam, gdzie nowy świat przypomina znany. Prawdziwa dynamika dałaby 0,86.
+- **Nasz sposób odczytywania zmiennej nie jest lepszy od zwykłej średniej z błędów.** Wartość ma pomysł jednej liczby przy zamrożonych wagach, nie nasz algorytm odczytu.
+- **Łańcuch jest wąski.** Jedna umiejętność (pchanie), jeden klocek naraz, dwa światy w dzieciństwie, tylko symulacja. Planistę, opis celu i położenie klocka dostarczamy my.
 - **Największa przeszkoda:** robot umie tylko jedno, czyli pchać jeden klocek w znanych warunkach. W samym pchaniu ogranicza go niedokładny model: udaje się 59% pierwszych prób, a przy prawdziwej dynamice 92%.
 - **Wiele wcześniejszych wniosków upadło.** „Szkoda uczenia na pochylonym stole” była błędem symulatora, a celowe dzieciństwo, wyuczony wybór doświadczeń, bramka aktualizacji i syntetyczny dźwięk nie pomogły.
 
@@ -23,6 +25,9 @@ Wszystko poniżej dotyczy symulacji i pchania jednego klocka.
 | **Celowe dzieciństwo i wyuczony wybór doświadczeń nie pomagają** | +0,017 [−0,010; +0,045]; −0,019 [−0,034; −0,003] | umiarkowana, wynik negatywny |
 | **Robot wykonuje nowe zadania pchania bez dodatkowej nauki** | 1000 pchnięć: 0,59 pierwszych prób i 0,87 w trzech próbach; wzór bez nauki 0,36, model niewytrenowany 0,00, prawdziwa dynamika 0,92 | mocna, ale zadania używają tej samej umiejętności |
 | **Odkryta zmienna poprawia wykonanie nowych zadań** | niezależne powtórzenie: +0,050 [+0,023; +0,082] przy 1000 i +0,067 [+0,019; +0,115] przy 4000 (przedziały 98,3%); odwrócona zmienna szkodzi | mocna w dwóch znanych światach, efekt nieduży |
+| **Odkryta zmienna pomaga też w nieznanych światach** (E20) | 6 nowych światów, 24 ziarna: +0,051 [+0,021; +0,084] przy 1000 i +0,086 [+0,055; +0,116] przy 4000 (98,3%) | umiarkowana: średnia na granicy progu, a bez świata „masa ×3” zostaje +0,033 [−0,001; +0,070] |
+| **Jedna zmienna nie opisuje nowych światów** (E20) | odzyskuje 0,30–0,55 tego, co daje nauka od zera na miejscu, w pięciu z sześciu światów | mocna; nie wiadomo, czy brakuje zmiennej, czy różnorodności dzieciństwa |
+| **Więcej doświadczenia poprawia generalizację** (E20) | 4000 zamiast 1000 pchnięć: nowe światy +0,074 [+0,048; +0,098] | mocna, ale w znanym świecie zysk jest dwa razy większy |
 | **Obciążenie napędów skraca poznawanie przedmiotu tylko trochę** | błąd −2,1% [−3,0; −1,2]; jakość z 10 pchnięć po ok. 7,6 [5,4; 9,6] | umiarkowana, odczyt serw z modelu |
 | **Syntetyczny dźwięk szkodzi** | błąd +4…+6% w czterech testach, 24 ziarna | mocna dla tej symulacji, nic nie mówi o prawdziwym mikrofonie |
 
@@ -34,6 +39,8 @@ Pełna tabela: `KOREKTA_E9_E17.md`. Najważniejsze:
 - **Do replikacji:** wykrywanie stołu z własnych błędów (E17-0) i wszystko z E16, co wymaga światów ze stołem.
 
 **Kosztowało to cztery kolejne eksperymenty.** Każdy z nich badał szczegóły zjawiska, którego nie było. Zabrakło prostego sprawdzenia, czy klocek nie przesunął się dalej, niż to fizycznie możliwe.
+
+- **Do doprecyzowania:** „zmienna rozpoznaje świat po 2–3 pchnięciach” (E17-4). W E20 przy 1000 pchnięciach dzieciństwa kolejne obserwacje nie poprawiają przewidywania, a w światach pośrednich (7°, tarcie 0,6) zmienna zwiększa błąd o 19%.
 
 ## 3. Jakie błędy symulatora mogły wpłynąć na wyniki
 | błąd lub uproszczenie | skutek | stan |
@@ -51,7 +58,8 @@ Kontrola `src/sim/kontrola_danych.py` przejrzała 1,5 mln zapisanych przejść i
 - **Własne doświadczenie zapisane w małym modelu skutków.**
 - **Zespół kilku sieci** (za cenę liczby wag).
 - **Planowanie kilku pchnięć naprzód na tym modelu.** W E19 planowanie 4 pchnięć zamiast 1 podniosło sukces z 0,28 do 0,59. Planistę napisaliśmy my, robot się go nie nauczył.
-- **Odkryty kontekst:** poprawia przewidywanie (E17-4), a w zadaniach z ograniczeniami także działanie (+0,05…+0,07, E19-R). W zwykłym ustawianiu klocka nie pomaga.
+- **Odkryty kontekst:** poprawia przewidywanie (E17-4), a w zadaniach z ograniczeniami także działanie (+0,05…+0,07, E19-R). W zwykłym ustawianiu klocka nie pomaga. W nieznanych światach +0,05 przy 1000 i +0,09 przy 4000 pchnięciach (E20).
+- **Nauka w docelowym świecie.** 1000 pchnięć na miejscu daje 0,75, a 4000 pchnięć w innych światach 0,68 (E20).
 - **Mieszanie starych danych z nowymi** w każdej porcji nauki. Nauka jeden świat po drugim obniża sukces w starym świecie o 0,123, mieszana o 0,000.
 - **Szybka pętla przy napędzie i trening z losowym opóźnieniem** (wcześniejsze badania ramienia).
 
@@ -61,6 +69,9 @@ Kontrola `src/sim/kontrola_danych.py` przejrzała 1,5 mln zapisanych przejść i
 - bramka aktualizacji z E17-2: losowe odrzucanie działa tak samo,
 - hipotezy modelu językowego (11,25 USD, nie lepsze od klasycznej metody),
 - uczony enkoder historii (ENC): więcej wag, kilka razy dłuższa nauka i gorsze rozpoznawanie niż ODKRYTY,
+- osobne pchnięcia diagnostyczne przed zadaniem: 5 zamiast 0 daje +0,013 [−0,008; +0,035] (E20),
+- obecny filtr ODKRYTEGO: prosta średnia błędów jest co najmniej tak dobra w zadaniach i lepsza w przewidywaniu (E20),
+- adaptacja wag małą liczbą kroków: −0,01 [−0,03; +0,01] (E20),
 - dźwięk z E18: 144 dodatkowe liczby na pchnięcie, 86 kB surowych danych i większy błąd.
 
 ## 6–8. Rozmiar, szybkość i koszt doświadczenia
@@ -85,7 +96,7 @@ Czasy zmierzone na procesorze M1 Max. Jedno pchnięcie trwa sekundy, więc oblic
 |---|---|
 | nowy cel i nowe zakazy, ta sama umiejętność, znany świat | **działa:** 0,59 pierwszych prób, 0,87 w trzech próbach (E19) |
 | to samo w świecie rozpoznanym samodzielnie spośród znanych | **działa trochę lepiej dzięki odkrytej zmiennej:** +0,05…+0,07 (E19-R) |
-| to samo w nieznanych warunkach (inne tarcie, kąt, klocek) | tylko pilot na jednym ziarnie, bez wniosku; pełny test to E20 |
+| to samo w nieznanych warunkach (inne tarcie, kąt, klocek) | **częściowo:** 0,60 pierwszych prób przy 1000 i 0,68 przy 4000; prawdziwa dynamika 0,86 (E20) |
 | dwa przedmioty, popychanie jednego drugim | nie: model zna stan jednego klocka |
 | chwytanie, podnoszenie, używanie narzędzi | nie: robot ma jedną umiejętność |
 | prawdziwy robot z kamerą | nie sprawdzono |
@@ -103,7 +114,7 @@ Czasy zmierzone na procesorze M1 Max. Jedno pchnięcie trwa sekundy, więc oblic
 | rozpoznanie świata przy zamrożonych wagach, mała sieć | **bardzo blisko istniejącej pracy** ([AP-SysID](https://arxiv.org/abs/2612.07122), poniżej 60 tys. wag, 23 prawdziwe interakcje) |
 | rozłożenie na części: co poprawia przewidywanie, a co działanie, z górną granicą i kontrolami falsyfikującymi | **potencjalnie wartościowe** jako praca metodologiczna; E17-4 i E19-R razem pokazują, **kiedy** lepsze przewidywanie zmienia się w lepsze działanie: gdy błędu nie da się poprawić |
 | dowód, że jeden błąd symulatora udawał „katastrofalne zapominanie” i jak go wykryć | **potencjalnie wartościowe** jako przestroga, jeśli znajdziemy to w innych środowiskach |
-| robot sam dodaje zmienną, gdy wykryje jej brak, i rozdziela przyczyny działaniem, przy ~1000 interakcjach | **najciekawsza luka, nic jeszcze nie pokazane** (E21, tylko teoria) |
+| robot sam dodaje zmienną, gdy wykryje jej brak, i rozdziela przyczyny działaniem, przy ~1000 interakcjach | **nic jeszcze nie pokazane** (E21, projekt). Samo pytanie jest znane od [HiP-MDP 2013](https://arxiv.org/abs/1308.3513); nowa może być wersja bez zapowiedzi zmian i z kontrolą zbędnych zmiennych |
 
 Nie twierdzę, że któryś element jest nowy na pewno. Przegląd był ukierunkowany, nie wyczerpujący.
 

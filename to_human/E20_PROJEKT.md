@@ -1,6 +1,6 @@
 # E20: nowe czynności w nieznanych warunkach (projekt i pilot, 2026-12-16)
 
-**Stan: prerejestracja i pilot gotowe. Pełny bieg nie został uruchomiony i czeka na Twoją decyzję.** Kryteria: PREREG, Iteracja 120. Plan: `plans/E20.json`. Kod: `scripts/E20.py`. Tylko symulacja, Mac, 0 USD.
+**Stan: pełny bieg skończony 16.12.2026. Werdykt: POTWIERDZONE na granicy progu. Wyniki: `to_human/RAPORT_E20.md`. Poniżej pierwotny projekt, bez zmian.** Kryteria: PREREG, Iteracja 120. Plan: `plans/E20.json`. Kod: `scripts/E20.py`. Tylko symulacja, Mac, 0 USD.
 
 ## Pytanie
 Czy robot, który sam rozpoznaje warunki po kilku pchnięciach, **lepiej wykonuje czynności, których nigdy nie ćwiczył**, niż ten sam robot bez tej umiejętności, przy równej liczbie doświadczeń?

@@ -7,7 +7,8 @@ Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny tes
 - **Raport:** `to_human/RAPORT_E19.md` / `.html`.
 
 ## E20 — nowe czynności w nieznanych warunkach (Iteracja 120)
-- **Stan:** prerejestracja i pilot gotowe, **pełny bieg czeka na decyzję użytkownika** (ok. 1,5 h). Opis: `to_human/E20_PROJEKT.md`.
+- **Stan:** skończony (24/24, 2026-12-16 09:07). **Werdykt: POTWIERDZONE na granicy progu:** +0,051 [+0,021; +0,084] przy 1000; drugorzędnie +0,086 [+0,055; +0,116] przy 4000. Zysk głównie w światach podobnych do znanego; prosta statystyka nie gorsza.
+- **Raport:** `to_human/RAPORT_E20.md` / `.html`.
 
 ## E19 — nowe czynności bez dodatkowej nauki (Iteracja 119, 2026-12-16 03:21)
 - **Stan:** skończony (24/24). **Werdykt: POTWIERDZONE:** 0,59 pierwszych prób, 0,87 w trzech; wzór 0,36, prawdziwa dynamika 0,92.

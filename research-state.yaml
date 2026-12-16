@@ -3,7 +3,7 @@ faza: POMIARY (gałąź pomiary-lokalne, M1 Max)
 ostatni_zapis: "2026-12-16 04:00 (zegar systemowy)"
 iteracje_zakonczone:
   121: "POTWIERDZONE (E19-R, świeże ziarna 454–477): kontekst odkryty bez etykiet poprawia nowe czynności, +0,067 przy 4000 i +0,050 przy 1000 pchnięciach; odwrócony szkodzi; tylko dwa znane światy; findings 1zz-s"
-  120: "PILOT (E20, 1 ziarno): wykonalność spełniona; pełny bieg czeka na decyzję użytkownika"
+  120: "POTWIERDZONE na granicy progu (E20, 24 ziarna, 2026-12-16): B − A +0,051 [+0,021; +0,084] przy 1000, +0,086 [+0,055; +0,116] przy 4000 (drugorzędne); zysk głównie w światach podobnych do znanego 14°; prosta statystyka nie gorsza od ODKRYTY; jedna zmienna nie wystarcza w 5 z 6 światów; findings 1zz-u"
   119: "POTWIERDZONE (E19, 24/24): trzy nowe zadania pchania bez dotrenowania, 0,59 pierwszych prób, 0,87 w trzech; wzór 0,36, prawdziwa dynamika 0,92; findings 1zz-s"
   118: "ODRZUCONE ×4 (E18-0, 24/24): syntetyczny dźwięk zwiększa błąd o 4–6%; obciążenie napędów −2,1%; findings 1zz-r"
   117: "pilot techniczny E18-0 (dźwięk z sił kontaktu), bez wniosków"

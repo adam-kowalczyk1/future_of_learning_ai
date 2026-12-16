@@ -1,0 +1,9 @@
+2026-12-16 06:59:57 load={ 11.39 8.95 7.40 } wolna_pamiec=79% jednostki=0/24 pliki=0
+2026-12-16 07:15:04 load={ 9.71 10.56 9.50 } wolna_pamiec=79% jednostki=0/24 pliki=5
+2026-12-16 07:30:08 load={ 13.74 11.44 10.22 } wolna_pamiec=76% jednostki=5/24 pliki=5
+2026-12-16 07:45:14 load={ 6.90 9.51 10.23 } wolna_pamiec=78% jednostki=5/24 pliki=10
+2026-12-16 08:00:17 load={ 6.42 7.01 8.12 } wolna_pamiec=79% jednostki=10/24 pliki=10
+2026-12-16 08:15:19 load={ 5.85 6.45 7.03 } wolna_pamiec=79% jednostki=13/24 pliki=15
+2026-12-16 08:30:22 load={ 6.26 6.25 6.68 } wolna_pamiec=79% jednostki=15/24 pliki=20
+2026-12-16 08:45:24 load={ 5.62 5.81 6.19 } wolna_pamiec=79% jednostki=20/24 pliki=24
+2026-12-16 09:00:27 load={ 6.44 6.24 5.92 } wolna_pamiec=80% jednostki=24/24 pliki=24

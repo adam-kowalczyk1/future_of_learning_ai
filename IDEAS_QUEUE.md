@@ -5,6 +5,11 @@ Ostatnia aktualizacja: 2026-12-03 09:35 (cel v4: priorytet nowości). Zakończon
 
 Warunki stałe: (a) bramka nowości PRZED prerejestracją — `ZNANE` / `CZĘŚCIOWO ZNANE` / `NIE ZNALAZŁEM`, szukać też pod nazwą zjawiska ogólnego; `ZNANE` tylko jako kontrola; (b) punkt odniesienia obejmuje najlepszą tanią metodę klasyczną (kompresory dla bpb; n-gram klasowy 59,6% dla gramatyki); (c) każda strona strojona z optimum wewnątrz siatki; (d) ENERGIA ≠ FLOPs; (e) czas zmierzony zegarem na spokojnej maszynie; (f) pierwszy test tani i zabójczy; (g) src/eval/ nietykalne po zapisaniu sumy.
 
+## STAN 2026-12-16 09:07: po pełnym E20
+- **Do decyzji użytkownika: bramka E21-0** (czy przy czterech niezależnie zmieniających się właściwościach kilka zmiennych jest lepsze od jednej). Projekt: `to_human/E21_PROJEKT.md`, PREREG Iteracja 122.
+- **Z E20 do E21:** prosta statystyka jako obowiązkowy punkt odniesienia; odczyt zmiennej musi poprawiać się z liczbą pchnięć; dzieciństwo w wielu światach.
+- **Zużyte ziarna:** 430–453 (E20). Zarezerwowane: 480–503 (E21).
+
 ## STAN 2026-12-16 04:00: po nocy badawczej (E17-4, E18-0, E19, E19-R)
 - **Do decyzji użytkownika: pełny E20** (nowe czynności w 6 nieznanych światach, ok. 1,5 h). Propozycja dopisku przed biegiem: drugi test potwierdzający B4000 − A4000, bo ramiona już są w planie. Ziarna 430–453 zarezerwowane.
 - **Potem, zależnie od E20:** E21-0 (robot sam wybiera liczbę zmiennych, rozdziela kąt od tarcia działaniem; tylko projekt) albo porównanie z AP-SysID.
