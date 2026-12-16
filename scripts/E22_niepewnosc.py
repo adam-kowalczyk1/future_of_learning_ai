@@ -139,9 +139,9 @@ def probki(S, v, nm, idx):
     return S.z[nm][idx][None] * np.sqrt(v[nm])[:, None] * SK
 
 
-def narusza_droga(cel, s0, s1):
+def narusza_droga(cel, s0, s1, zapas=0.0):
     q = np.linspace(0, 1, 9)[1:].reshape(-1, *([1] * (s1.ndim - 1)), 1)
-    return cel.narusza(s0 + q * (s1 - s0), 0.0).any(0) | ~T.E15.w_prostokacie(s1[..., :2], T.E15.STOL, 0.0)
+    return cel.narusza(s0 + q * (s1 - s0), zapas).any(0) | ~T.E15.w_prostokacie(s1[..., :2], T.E15.STOL, 0.0)
 
 
 def decyzje(a):
@@ -273,7 +273,7 @@ def wybierz(tryb, model, S, w, w2, cel, st, rng, r2):
             zn = np.where(np.arange(N_POM) % 2, 1.0, -1.0)
             s1 = n1[:, None] + np.stack([r[:, None] * np.cos(k), r[:, None] * np.sin(k), d[:, None] * zn], -1)
     n, m = s1.shape[:2]
-    zle = narusza_droga(cel, np.asarray(st), s1)
+    zle = narusza_droga(cel, np.asarray(st), s1, 0.002)  # ten sam zapas 2 mm co u obecnego planisty
     # ciąg dalszy z przesuniętego stanu: własny ogon albo ogon jednej z 3 najlepszych sekwencji (robot i tak planuje od nowa)
     og = np.stack([np.arange(n)] + [np.full(n, k) for k in range(min(N_OG - 1, n))], 1)
     q = og.shape[1]
