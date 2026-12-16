@@ -32,14 +32,40 @@ def najwieksza(m, min_pkt=60):
     return L == i if st[i, cv2.CC_STAT_AREA] >= min_pkt else None
 
 
-def maska_klas(x, t, ramie=None, prog=0.16):
+def maska_klas(x, t, ramie=None, prog=0.16, szum=25, waga_j=0.0):
+    """prog, szum, waga_j (udział jasności): w V1 ustawione ręcznie, w V1s dobrane przez dostroj()."""
     (a, ja), (b, _) = barwa(x), barwa(t)
     d = a - b
-    m = np.linalg.norm(d - np.median(d, (0, 1)), axis=-1) > prog * (1 + 25 / ja)  # globalna zmiana barwy światła odjęta; ciemne piksele mają większy szum
+    d = d - np.median(d, (0, 1))
+    if waga_j:
+        j = np.log((ja + 1e-3) / b_j(t)); d = np.concatenate([d, waga_j * (j - np.median(j))[..., None]], -1)
+    m = np.linalg.norm(d, axis=-1) > prog * (1 + szum / ja)  # globalna zmiana barwy światła odjęta; ciemne piksele mają większy szum
     if ramie is not None:
         m &= ~cv2.dilate(ramie.astype(np.uint8), np.ones((3, 3))).astype(bool)
     m = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
     return najwieksza(cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)))
+
+
+def b_j(t):
+    return barwa(t)[1]
+
+
+def dostroj(Z, M, t, ramie, seed=0, ile=48):
+    """V1s: ta sama klasyczna maska, parametry z siatki ocenione na tych samych wyobrażonych zmianach wyglądu, na których uczy się sieć. Z: pełne zdjęcia, M: maski [120, 160] od V1."""
+    g, i = torch.Generator().manual_seed(seed), np.random.default_rng(seed).choice(len(Z), min(ile, len(Z)), replace=False)
+    P_, N_, (h, w) = [], [], Z[0].shape[:2]
+    for k in i:
+        x = torch.from_numpy(Z[k]).permute(2, 0, 1)[None].float() / 255; m = cv2.resize(M[k].astype(np.uint8), (w, h), interpolation=cv2.INTER_NEAREST).astype(bool)
+        P_.append((zaburz(x, torch.from_numpy(m)[None], g)[0].permute(1, 2, 0).numpy() * 255).astype(np.uint8)); N_.append(m)
+    naj = -1, None
+    for prog in (0.04, 0.06, 0.08, 0.11, 0.16, 0.22, 0.30):
+        for szum in (0, 25, 60):
+            for wj in (0.0, 0.3, 0.6, 1.0):
+                o = [maska_klas(x, t, ramie, prog, szum, wj) for x in P_]
+                q = float(np.mean([0 if a is None else (a & b).sum() / max((a | b).sum(), 1) for a, b in zip(o, N_)]))
+                if q > naj[0]:
+                    naj = q, dict(prog=prog, szum=szum, waga_j=wj)
+    return naj
 
 
 class Geometria:

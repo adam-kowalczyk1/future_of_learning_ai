@@ -33,6 +33,17 @@ class Klocek:
     mass: float = 0.05
     fric: float = 0.6
     sym: int = 4  # rząd symetrii obrotowej (kwadrat 4, prostokąt 2): kąt liczy się modulo 2π / sym
+    ksztalt: str = "box"  # box | owal | trojkat | szesciokat (graniastosłupy, E23)
+
+
+def bryla(k, nazwa="klocek"):
+    """→ (zasób, atrybuty geom) w MJCF. Graniastosłup o środku ciężkości podstawy w początku układu i dłuższej osi wzdłuż x."""
+    h = k.half
+    if k.ksztalt == "box":
+        return "", f'type="box" size="{h[0]} {h[1]} {h[2]}"'
+    w = {"owal": [(np.cos(t), np.sin(t)) for t in np.arange(24) * np.pi / 12], "trojkat": [(4 / 3, 0), (-2 / 3, 1), (-2 / 3, -1)], "szesciokat": [(1, 0), (0.5, 1), (-0.5, 1), (-1, 0), (-0.5, -1), (0.5, -1)]}[k.ksztalt]
+    v = " ".join(f"{x * h[0]:.5f} {y * h[1]:.5f} {z * h[2]:.5f}" for z in (-1, 1) for x, y in w)
+    return f'<mesh name="{nazwa}_siatka" vertex="{v}"/>', f'type="mesh" mesh="{nazwa}_siatka"'
 
 
 KWADRAT = Klocek()
@@ -66,11 +77,14 @@ class Pchanie:
         s.rng = np.random.default_rng(seed)
         h = klocek.half
         txt = XML.read_text().replace('meshdir="assets/"', f'meshdir="{XML.parent / "assets"}/"')
+        zasob, geom = bryla(klocek)
+        if zasob:
+            txt = txt.replace("<asset>", "<asset>" + zasob, 1)
         txt = txt.replace("</worldbody>", f"""
     <geom name="stol" type="plane" size="0 0 0.05" contype="1" conaffinity="0" friction="0.001 0.005 0.0001"/>
     <body name="klocek" pos="0 -0.2 {h[2]}">
       <freejoint name="klocek"/>
-      <geom name="klocek" type="box" size="{h[0]} {h[1]} {h[2]}" mass="{klocek.mass}" contype="0" conaffinity="5" friction="{klocek.fric} 0.005 0.0001"/>
+      <geom name="klocek" {geom} mass="{klocek.mass}" contype="0" conaffinity="5" friction="{klocek.fric} 0.005 0.0001"/>
     </body>
   </worldbody>""")
         s.m = m = mujoco.MjModel.from_xml_string(txt)

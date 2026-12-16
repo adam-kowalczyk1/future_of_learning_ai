@@ -29,8 +29,8 @@ WAR = {"dzieciństwo": {}, "ciemniej": dict(jasnosc=0.45), "jaśniej": dict(jasn
 class Wzrok:
     """Obraz → poza. tryb: V1 | V2 | V2N | V3 (maska z sieci, pomiar geometrią) | V3S (sama sieć nauczona przez V1, bez reguły barwy, zdjęcia pustego stołu i dopasowania bryły). Stan klocka z symulatora nie wchodzi do tej klasy."""
 
-    def __init__(s, tryb, kam, tlo=None, siec=None, half=PR.half):
-        s.tryb, s.kam, s.tlo, s.siec, s.ramie = tryb, kam, tlo, siec, kam.maska_ramienia()
+    def __init__(s, tryb, kam, tlo=None, siec=None, half=PR.half, par=None):
+        s.tryb, s.kam, s.tlo, s.siec, s.ramie, s.par = tryb, kam, tlo, siec, kam.maska_ramienia(), par or {}
         s.geo = W.Geometria(kam, half, s.ramie)
 
     def _wiarygodne(s, e, m):
@@ -40,7 +40,7 @@ class Wzrok:
     @torch.no_grad()
     def __call__(s, x):
         if s.tryb == "V1":
-            m = W.maska_klas(x, s.tlo, s.ramie)
+            m = W.maska_klas(x, s.tlo, s.ramie, **s.par)  # par: V1s
             return s._wiarygodne(s.geo(m), m)
         lm, sr, kt, _ = s.siec(W.wejscie([x]))
         m = cv2.resize(torch.sigmoid(lm)[0].numpy(), s.kam.rozm[::-1]) > 0.5
@@ -60,11 +60,28 @@ class Wizyjny(P.Sledzony):
         s.wzrok, s.czekaj, s.brak, s.klatek, s.widzi = wzrok, czekaj, 0, 0, np.array([0.0, -0.195, 0.0])
         return s
 
+    stala, zero, zgiecie, oczy_s = None, None, None, 0.0
+
+    def ik(s, target, q0, iters=200):
+        if s.zgiecie is not None:  # robot liczy kinematykę zdrowego ramienia
+            j = s.m.body_quat[s.jaw].copy(); s.m.body_quat[s.jaw] = s._prosty
+            q, ok = super().ik(target, q0, iters); s.m.body_quat[s.jaw] = j
+        else:
+            q, ok = super().ik(target, q0, iters)
+        return (q if s.zero is None else np.r_[q[:5] + s.zero, q[5:]]), ok
+
+    def zepsuj(s, zero=None, zgiecie=None):
+        """Uszkodzenie nieznane robotowi, to samo w fizyce i na zdjęciach."""
+        if zgiecie is not None:
+            s._prosty, n = s.m.body_quat[s.jaw].copy(), np.zeros(4); mujoco.mju_mulQuat(n, s._prosty, np.asarray(zgiecie, float)); s.m.body_quat[s.jaw] = n
+        s.zero, s.zgiecie = zero, zgiecie
+        return s
+
     def obs(s):
         if not hasattr(s, "wzrok"):
-            return super().obs()
-        s.obraz = s.wzrok.kam.zdjecie(s); s.klatek += 1
-        s.ost = s.wzrok(s.obraz)
+            return super().obs() if s.stala is None else s.stan() + s.stala  # V0s: ten sam błąd przez całą serię
+        s.obraz = s.wzrok.kam.zdjecie(s); s.klatek += 1; t0 = time.perf_counter()
+        s.ost = s.wzrok(s.obraz); s.oczy_s += time.perf_counter() - t0
         if s.ost is None:
             s.brak += 1  # klocka nie widać: robot zostaje przy ostatnim odczycie
         else:
@@ -97,9 +114,9 @@ class Wizyjny(P.Sledzony):
         return dict(wykonane=True, przed=przed, po=po, poza=not s.lezy(), w_lacie=False)
 
 
-def swiat(u, seed):
+def swiat(u, seed, ksztalt="box"):
     tx, ty, mu, lm, dl, dr = A.fizyka(u)
-    k = A.klocek(mu, lm, dl)
+    k = dataclasses.replace(A.klocek(mu, lm, dl), ksztalt=ksztalt)
     return A.ustaw(Wizyjny(k, seed=seed, lata=False), tx, ty, dr), k
 
 

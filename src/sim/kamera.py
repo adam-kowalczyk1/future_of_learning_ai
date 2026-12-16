@@ -32,11 +32,12 @@ class Warunki:
 
 def _xml(k: P.Klocek, w: Warunki):
     h = k.half
-    geom = {"box": f'type="box" size="{h[0]} {h[1]} {h[2]}"', "elipsa": f'type="ellipsoid" size="{h[0]} {h[1]} {h[2]}"', "walec": f'type="cylinder" size="{(h[0] + h[1]) / 2} {h[2]}"'}[w.ksztalt]
+    zasob, graniastoslup = P.bryla(k)
+    geom = {"box": graniastoslup, "elipsa": f'type="ellipsoid" size="{h[0]} {h[1]} {h[2]}"', "walec": f'type="cylinder" size="{(h[0] + h[1]) / 2} {h[2]}"'}[w.ksztalt]
     t = P.XML.read_text().replace('meshdir="assets/"', f'meshdir="{P.XML.parent / "assets"}/"')
     rgb = lambda c: " ".join(f"{v:.3f}" for v in c)
     ciemny = tuple(0.75 * v for v in w.stol_rgb)
-    t = t.replace("<asset>", f"""<asset>
+    t = t.replace("<asset>", f"""<asset>{zasob}
     <texture name="stol" type="2d" builtin="{'checker' if w.faktura else 'flat'}" rgb1="{rgb(w.stol_rgb)}" rgb2="{rgb(ciemny if w.faktura else w.stol_rgb)}" width="256" height="256"/>
     <material name="stol" texture="stol" texrepeat="14 14" reflectance="0" specular="0.1"/>
     <material name="klocek" rgba="{rgb(w.klocek_rgb)} 1" specular="{w.polysk}" shininess="{0.2 + 0.6 * w.polysk}"/>""", 1)
@@ -59,6 +60,7 @@ class Kamera:
     def __init__(s, klocek, ktora="gora", warunki=None, seed=0, rozm=ROZM, poza=None, droga=1.0):
         """poza: 6 kątów ramienia w chwili zdjęcia (None = tam, gdzie ramię naprawdę stoi; robot zna własne kąty). Ruch do tej pozycji odbywa się wysoko nad klockiem i nie jest symulowany, tylko liczony do czasu."""
         s.k, s.ktora, s.w, s.rozm, s.rng, s.poza = klocek, ktora, warunki or Warunki(), rozm, np.random.default_rng([seed, 2300]), poza
+        s.zero = np.zeros(5)  # E23: przesunięte zera serw [rad]; robot o tym nie wie
         s.droga = droga  # osłabiony napęd: ramię staje w HOME + droga·(zadane − HOME); robot o tym nie wie
         s.m = mujoco.MjModel.from_xml_string(_xml(klocek, s.w)); s.d = mujoco.MjData(s.m)
         s.m.vis.headlight.ambient[:], s.m.vis.headlight.diffuse[:], s.m.vis.headlight.specular[:] = 0.28 * s.w.jasnosc, 0.12 * s.w.jasnosc, 0
@@ -119,8 +121,16 @@ class Kamera:
         q = np.array([[x, y, z] for x in (-0.1, 0.1) for y in (-0.24, -0.15)])
         return cv2.findHomography(s.rzut(q), q[:, :2])[0]
 
+    def zepsuj(s, zero=None, zgiecie=None):
+        """Uszkodzenia, których robot nie ma w swoim modelu: zera serw [5, rad] albo chwytak zgięty o kwaternion."""
+        if zero is not None:
+            s.zero = np.asarray(zero, float)
+        if zgiecie is not None:
+            j = mujoco.mj_name2id(s.m, mujoco.mjtObj.mjOBJ_BODY, "Fixed_Jaw"); n = np.zeros(4)
+            mujoco.mju_mulQuat(n, s.m.body_quat[j], np.asarray(zgiecie, float)); s.m.body_quat[j] = n
+
     def _naprawde(s, q):
-        q = np.array(q, float); q[:5] = P.HOME[:5] + s.droga * (q[:5] - P.HOME[:5]); return q
+        q = np.array(q, float); q[:5] = P.HOME[:5] + s.droga * (q[:5] - P.HOME[:5]) + s.zero; return q
 
     def zdjecie(s, swiat, poza=None):
         """RGB uint8 [wys, szer, 3] tego, co kamera widzi teraz w świecie fizycznym. poza: inna zadana pozycja ramienia (samokalibracja)."""

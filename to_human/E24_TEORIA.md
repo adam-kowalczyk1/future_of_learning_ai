@@ -156,3 +156,57 @@ Przegląd objął ok. 55 prac, wiele tylko w streszczeniu. „Nie znaleziono” 
 - **Prerejestracja E23 musi wliczać ruchy kalibracyjne do 1000 interakcji.**
 - **Trzeba dodać dwie zmiany, których nasz program może nie rozpoznać:** zgiętą końcówkę i przesunięte zero serwa. Bez nich test rozróżniania jest zbyt łatwy.
 - Reszta czeka na decyzję o E24.
+
+---
+
+# Rozwinięcie (noc 16/17.12.2026): wspólna nauka, cień i obalanie hipotezy
+Nadal sama teoria. Minimalny eksperyment jest osobno: [E24_PROJEKT.md](E24_PROJEKT.md).
+
+## 10. Cień czy ciało? Tak, da się je rozróżnić bez etykiet
+Cień spełnia definicję ciała z rozdziału 2: rusza się po każdym poleceniu. Różni je **geometria**, a nie sterowalność.
+
+| próba | cień | ciało | nasza geometria (E23) |
+|---|---|---|---|
+| **zmiana perspektywy** | leży na stole, więc między dwoma widokami przesuwa się dokładnie tak jak stół | wystaje nad stół, więc przesuwa się inaczej | kamera o 5 cm w bok: końcówka 4,5 cm nad stołem odbiega o 3,3 piksela, cień o 0 |
+| **zmiana oświetlenia** | przesuwa się przy tej samej pozycji ramienia | stoi w miejscu | lampa o 30 cm: cień o 11 pikseli, końcówka o 0 |
+| **kontakt** | przechodzi przez klocek i nic się nie dzieje | popycha klocek | bez liczby |
+| **zasłanianie** | przyciemnia tło, wzór stołu widać dalej | zakrywa tło | bez liczby |
+
+Liczby policzyłem z geometrii naszej wirtualnej kamery i lampy, bez żadnego uczenia (`logs/E23/cien_geometria.json`). Zasada dla perspektywy jest znana w widzeniu komputerowym: punkty na płaszczyźnie łączy jedno przekształcenie, a punkty ponad nią od niego odstają.
+
+**Kto ma zmienić perspektywę lub światło? [W]** Robot nie rusza lampą ani kamerą nad stołem. Ma jednak kamerę na nadgarstku, którą rusza sam:
+- w obrazie z nadgarstka **chwytak stoi w miejscu** mimo ruchu ramienia, a cień i stół się przesuwają;
+- w obrazie znad stołu jest odwrotnie: chwytak się rusza, a stół stoi.
+
+Część ciała, do której przymocowana jest kamera, to więc jedyna rzecz, która rusza się po poleceniu w jednym widoku i stoi w drugim. **Własny ruch zastępuje zewnętrzną zmianę perspektywy.** To najciekawszy pomysł tego dokumentu i jeszcze nic go nie potwierdza.
+
+**Gdzie to zawiedzie:**
+- **Tuż nad stołem.** Na wysokości pchania (1,5 cm) końcówka odbiega tylko o 1 piksel przy kamerze przesuniętej o 5 cm. W punkcie dotyku końcówka i cień są w tym samym miejscu.
+- **Lampa tuż przy kamerze.** Cień chowa się za ramieniem i robot go nie zobaczy.
+- **Gładki stół bez wzoru.** Robot nie ma na czym zmierzyć, jak przesuwa się stół.
+- **Trzymany przedmiot** też stoi w obrazie z nadgarstka. Dopóki jest trzymany, zachowuje się jak ciało.
+
+**Cień może się też przydać:** odstęp między końcówką a cieniem mówi, jak wysoko jest ręka (31 pikseli na 4,5 cm, 10 na 1,5 cm). To **znane**: [Fitzpatrick i Torres-Jara 2004](https://people.csail.mit.edu/paulfitz/pub/fitzpatrick04power.pdf) wykrywali tak zbliżający się dotyk.
+
+**Literatura:** rozdzielanie obiektu i cienia na podstawie wspólnego ruchu jest **znane** ([Yacoob i Davis 2006](https://umiacs.umd.edu/node/13171)), podobnie rozdzielanie ich z wielu widoków. Robota, który sam odrzuca swój cień jako część ciała dzięki własnej zmianie perspektywy, **nie znaleźliśmy**. Szukałem krótko, pewność niska.
+
+## 11. Wspólna nauka geometrii, obrazu, czucia własnych stawów i skutków działań
+| część | co przewiduje | z czego się uczy | co wnosi do pozostałych |
+|---|---|---|---|
+| **geometria** | gdzie w przestrzeni jest każdy punkt ciała dla danych kątów | oba widoki naraz | mówi, co jest nad stołem, a co na nim |
+| **obraz** | jak wyglądają części ciała i przedmiot | to, co porusza się razem | wskazuje punkty do geometrii |
+| **czucie stawów** | gdzie ramię naprawdę stanęło | polecenie i odczyt | oddziela słaby napęd od przestawionej kamery |
+| **skutki działań** | ruch klocka po kontakcie | 1000 własnych pchnięć | potwierdza, co jest ciałem: ciało popycha |
+
+**Dlaczego wspólnie, a nie po kolei? [W]** Każda część rozstrzyga niejasność innej. Sam obraz myli cień z ciałem, a sama geometria nie wie, które punkty są moje. **Ryzyko:** błąd jednej części psuje pozostałe. W E21 więcej ukrytych zmiennych poprawiało przewidywanie i jednocześnie pogarszało działanie. Dlatego projekt porównuje naukę wspólną z nauką po kolei, zamiast zakładać, że wspólna jest lepsza.
+
+**Najprostsza wersja, która może wystarczyć:** śledzone punkty i równania geometrii, bez sieci poza opisem wyglądu. Jeśli wygra z siecią, należy wybrać ją.
+
+## 12. Co znaczy „robot odkrył reprezentację ciała”
+Sama dobra maska ramienia nie wystarcza, bo może powstać z koloru albo z pamięci zdjęć. Hipoteza jest prawdziwa tylko wtedy, gdy reprezentacja jednocześnie:
+1. **zależy od własnych poleceń,** a nie od samego ruchu;
+2. **jest przestrzenna:** działa dla pozycji i widoków, których robot nie widział;
+3. **jest używana:** po jej uszkodzeniu robot działa gorzej;
+4. **zmienia się z ciałem:** rośnie po doczepieniu narzędzia i maleje po jego zdjęciu.
+
+Każdy punkt ma w projekcie test, który może go obalić.

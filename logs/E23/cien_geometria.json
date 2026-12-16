@@ -1,0 +1,68 @@
+{
+ "opis": "[ciało, cień] odchyłka w pikselach od homografii stołu; geometria kamery z E23, bez uczenia",
+ "wynik": {
+  "kamera +2 cm, wys. 1.5 cm": [
+   0.43,
+   0.0
+  ],
+  "kamera +2 cm, wys. 4.5 cm": [
+   1.34,
+   0.0
+  ],
+  "kamera +2 cm, wys. 7.5 cm": [
+   2.36,
+   0.0
+  ],
+  "kamera +2 cm, wys. 12.0 cm": [
+   4.1,
+   0.0
+  ],
+  "kamera +5 cm, wys. 1.5 cm": [
+   1.06,
+   0.0
+  ],
+  "kamera +5 cm, wys. 4.5 cm": [
+   3.34,
+   0.0
+  ],
+  "kamera +5 cm, wys. 7.5 cm": [
+   5.85,
+   0.0
+  ],
+  "kamera +5 cm, wys. 12.0 cm": [
+   10.17,
+   0.0
+  ],
+  "kamera +10 cm, wys. 1.5 cm": [
+   2.07,
+   0.0
+  ],
+  "kamera +10 cm, wys. 4.5 cm": [
+   6.52,
+   0.0
+  ],
+  "kamera +10 cm, wys. 7.5 cm": [
+   11.43,
+   0.0
+  ],
+  "kamera +10 cm, wys. 12.0 cm": [
+   19.84,
+   0.0
+  ],
+  "lampa 30 cm, wys. 1.5 cm": [
+   0.0,
+   3.6
+  ],
+  "odstęp końcówka-cień, wys. 1.5 cm": 9.9,
+  "lampa 30 cm, wys. 4.5 cm": [
+   0.0,
+   11.2
+  ],
+  "odstęp końcówka-cień, wys. 4.5 cm": 31.1,
+  "lampa 30 cm, wys. 7.5 cm": [
+   0.0,
+   19.5
+  ],
+  "odstęp końcówka-cień, wys. 7.5 cm": 54.5
+ }
+}
