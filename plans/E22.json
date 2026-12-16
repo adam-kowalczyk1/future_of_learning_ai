@@ -1,0 +1,114 @@
+{
+ "id": "E22",
+ "teza": "Robot, który zna wielkość własnych pomyłek i wybiera największą szansę ukończenia zadania, wykonuje nowe zadania lepiej niż robot ze stałą, dostrojoną ostrożnością",
+ "pytanie": "Ile daje ocena własnej niepewności, a ile sama reguła decyzji, i kiedy opłaca się ruch sprawdzający?",
+ "ciala": [
+  "klocek 6 x 3 cm na stole nachylonym, zmienny napęd (S3)",
+  "klocki o zmiennej długości, dwa nachylenia, zmienny napęd (S4)"
+ ],
+ "zadanie_przed": "1000 losowych pchnięć, model CREATE",
+ "zadanie_po": "obrót, wąskie przejście, ominięcie przeszkody w niewidzianych światach",
+ "odleglosc_zadan": {
+  "definicja": "różnica właściwości świata od przeżytych światów w jednostkach ich zakresu oraz szerokość przejścia względem klocka",
+  "przez_liczbe_prob": false
+ },
+ "zmiany": [
+  {
+   "nazwa": "nowe wartości ukrytych właściwości",
+   "przewidziana": true
+  }
+ ],
+ "uczniowie": [
+  {
+   "nazwa": "C szansa ukończenia, błąd z pamięci",
+   "rola": "badany",
+   "koszt_z_gory": {
+    "interakcje": 1000
+   }
+  },
+  {
+   "nazwa": "D jak C z ruchem sprawdzającym",
+   "rola": "badany",
+   "koszt_z_gory": {
+    "interakcje": 1000
+   }
+  },
+  {
+   "nazwa": "C0 szansa ukończenia, błąd stały",
+   "rola": "bez_mechanizmu",
+   "koszt_z_gory": {
+    "interakcje": 1000
+   }
+  },
+  {
+   "nazwa": "B kara, błąd z pamięci",
+   "rola": "inny",
+   "koszt_z_gory": {
+    "interakcje": 1000
+   }
+  },
+  {
+   "nazwa": "S stała ostrożność dostrojona (i cała siatka mnożników, S*)",
+   "rola": "klasyka",
+   "koszt_z_gory": {
+    "interakcje": 1000
+   }
+  },
+  {
+   "nazwa": "A bez ostrożności",
+   "rola": "inny",
+   "koszt_z_gory": {
+    "interakcje": 1000
+   }
+  },
+  {
+   "nazwa": "C z niepewnością przypisaną losowym ruchom",
+   "rola": "kontrola_negatywna",
+   "koszt_z_gory": {
+    "interakcje": 1000
+   }
+  },
+  {
+   "nazwa": "pierwszy ruch w kopii symulatora",
+   "rola": "inny",
+   "koszt_z_gory": {
+    "interakcje": 1000
+   }
+  }
+ ],
+ "miara": {
+  "kryterium": "sukces pierwszej próby; T1 C - S >= 0,05 i dolna granica > 0; T2 C - C0 dolna granica > 0; T3 D - C dolna granica > 0",
+  "sustain": 1,
+  "budzet_po_zmianie": 20
+ },
+ "ziarna": {
+  "pilot": 2,
+  "glowne": 24
+ },
+ "werdykt": {
+  "potwierdzone": "T1 i T2, przedziały 98,3%",
+  "odrzucone": "górna granica C - S < +0,05"
+ },
+ "przewidywania": [
+  {
+   "tekst": "T1 spełniony",
+   "p": 0.3
+  },
+  {
+   "tekst": "T2 spełniony",
+   "p": 0.25
+  },
+  {
+   "tekst": "T3 spełniony",
+   "p": 0.07
+  },
+  {
+   "tekst": "C0 - S > 0 (cały przedział)",
+   "p": 0.4
+  },
+  {
+   "tekst": "C lepszy od S* (cały przedział)",
+   "p": 0.2
+  }
+ ]
+}
