@@ -11,7 +11,7 @@
   {"nazwa": "A1000 (bez kontekstu)", "rola": "bez_mechanizmu", "koszt_z_gory": {"interakcje": 1000}},
   {"nazwa": "D1000 (adaptacja wag)", "rola": "klasyka", "koszt_z_gory": {"interakcje": 1000}},
   {"nazwa": "F1000 (kontekst pomieszany)", "rola": "kontrola_negatywna", "koszt_z_gory": {"interakcje": 1000}},
-  {"nazwa": "C1000, E1000, B1000 zero-shot, A/B 200-4000, PRAWDA", "rola": "inny", "koszt_z_gory": {"interakcje": 1000}}],
+  {"nazwa": "C1000, E1000, B1000 zero-shot, A/B 200-4000, PRAWDA; drugorzędne z dopisku 2: B1000 k0-k2, SPEC1000, B4000 zero-shot, C/D/E/F4000", "rola": "inny", "koszt_z_gory": {"interakcje": 1000}}],
  "miara": {"kryterium": "sukces pierwszej próby, średnia z 6 nowych światów i 3 zadań", "sustain": 1, "budzet_po_zmianie": 20},
  "ziarna": {"pilot": 1, "glowne": 24},
  "werdykt": {"potwierdzone": "B1000 > A1000, D1000 i F1000 (przedziały 98,3% bez 0), zysk wobec A1000 >= +0,05", "odrzucone": "górna granica B1000 - A1000 < +0,05"},

@@ -1,6 +1,6 @@
 """E20 (PREREG Iteracja 120): nowe czynności w nieznanych warunkach fizycznych. Zamrożony model z dzieciństwa (0° i 14°, jeden prostokąt) + ODKRYTY kontekst + planista E19, w światach o innym nachyleniu, tarciu, masie, kształcie i ich kombinacjach.
-Na tym etapie wyłącznie PILOT; pełny bieg czeka na decyzję użytkownika.
-  python scripts/E20.py bieg --pilot [-P 5]"""
+Pełny bieg zatwierdzony przez użytkownika 2026-12-16 (dopisek 2: ramiona drugorzędne dla 4000, 0/1/2 pchnięć diagnostycznych i SPEC).
+  python scripts/E20.py bieg --pilot | --pelny [-P 5]"""
 import argparse
 import copy
 import dataclasses
@@ -107,6 +107,13 @@ class Zamrozony(P.Siec):
         pass
 
 
+def diag(arm):
+    """Liczba pchnięć diagnostycznych przed zadaniem: 5 dla ramion uczących się z obserwacji, 0 dla pozostałych."""
+    if " k" in arm:
+        return int(arm[-1])
+    return K_DIAG if arm[0] in "BDE" and "zero-shot" not in arm else 0
+
+
 # ---------------------------------------------------------------- jednostka
 def dziecinstwo(seed, out):
     X, Y, C, _ = T.strumien("PR", seed, "A")
@@ -128,6 +135,21 @@ def dziecinstwo(seed, out):
     return mod, cz
 
 
+def specjalista(seed, j, p, out):
+    """Odniesienie: ta sama sieć bez kontekstu uczona od zera na 1000 losowych pchnięć wyłącznie w tym jednym świecie (tyle doświadczeń co dzieciństwo, sesje po 40 jak w dzieciństwie)."""
+    M, f = T.Kon(seed, T.E15.lr_body("PR"), "MIX"), Path(out) / "wagi" / f"s{seed}_SPEC_{j}.pt"
+    if f.exists():
+        M.wczytaj(torch.load(f))
+        return M
+    w, kl, rng = swiat(p, 140_000 + 100 * seed + j), klocek(p), np.random.default_rng([seed, 247, j])
+    S = [T.sesja(w, kl, rng, T.BLOK) for _ in range(1000 // T.BLOK)]
+    X, Y = (np.concatenate([q[i] for q in S]) for i in (0, 1))
+    W = torch.tensor(np.random.default_rng([seed, 174, 9]).poisson(1.0, (4000, T.E_)).T.copy(), dtype=torch.long)
+    T.trenuj(M, X, Y, np.zeros(1000), W[:, :1000], T.KROKI["b1000"], seed)
+    torch.save(M.stan(), f)
+    return M
+
+
 def jednostka(a):
     seed, out, z_prawda = a
     torch.set_num_threads(1)
@@ -143,19 +165,27 @@ def jednostka(a):
     mod, cz = dziecinstwo(seed, out)
     r["czasy"].update({f"trening_{k}": v for k, v in cz.items()})
     r["korelacja_c"] = {str(b): m["korelacja"] for b, m in mod.items()}
-    m1 = mod[1000]
-    prosta = skala_c(lambda x, y: reszta_x(m1["mix"], x, y), m1["X"], m1["Y"], m1["c"])
-    naj = {}
+    m1, m4 = mod[1000], mod[4000]
+    prosta, prosta4 = (skala_c(lambda x, y, m=m: reszta_x(m["mix"], x, y), m["X"], m["Y"], m["c"]) for m in (m1, m4))
+    naj, naj4, spec = {}, {}, {}
     for j, (nm, p) in enumerate(SWIATY.items()):  # wiedza uprzywilejowana: najlepsze stałe c i błąd przewidywania w tym świecie (200 pchnięć, niedostępne dla robota)
         X, Y = T.E16.sonda(swiat(p, 110_000 + 100 * seed + j), klocek(p), np.random.default_rng([seed, 240, j]), 200)
         e = lambda M, c: float(np.minimum((((M.przod(T.T32(X).expand(T.E_, -1, -1), None if c is None else torch.full((T.E_, len(X), 1), float(c)))[0].mean(0).detach().numpy() - Y / T.SK) ** 2).sum(1)), 50).mean())
         ec = [e(m1["odk"], c) for c in O.SI]
         naj[nm] = float(O.SI[int(np.argmin(ec))])
         r["swiaty"][nm] = dict(kontrola=sprawdz(X, Y), maks_m=float(np.hypot(Y[:, 0], Y[:, 1]).max()), blad_MIX=e(m1["mix"], None), blad_najlepsze_c=min(ec), blad_c0=e(m1["odk"], 0.0), najlepsze_c=naj[nm])
-    los_c = np.random.default_rng([seed, 241])
+        spec[nm] = specjalista(seed, j, p, out)
+        e4 = [e(m4["odk"], c) for c in O.SI]
+        naj4[nm] = float(O.SI[int(np.argmin(e4))])
+        r["swiaty"][nm].update(blad_SPEC=e(spec[nm], None), blad_MIX_4000=e(m4["mix"], None), blad_najlepsze_c_4000=min(e4), blad_c0_4000=e(m4["odk"], 0.0), najlepsze_c_4000=naj4[nm])
+    los_c, los_c4 = np.random.default_rng([seed, 241]), np.random.default_rng([seed, 241, 4000])
     zrob = {**{f"A{b}": (lambda nm, b=b: Zamrozony(mod[b]["mix"])) for b in BUDZETY}, **{f"B{b}": (lambda nm, b=b: Kontekst(mod[b]["odk"], "odkryty")) for b in BUDZETY},
             "B1000 zero-shot": lambda nm: Kontekst(m1["odk"], "stale", 0.0), "C1000": lambda nm: Kontekst(m1["odk"], "stale", naj[nm]), "D1000": lambda nm: Adaptacja(m1["mix"], m1["X"], m1["Y"], T.E15.lr_body("PR")),
-            "E1000": lambda nm: Kontekst(m1["odk"], "prosta", prosta=prosta), "F1000": lambda nm: Kontekst(m1["odk"], "stale", lambda: float(los_c.choice(m1["c"]))), "PRAWDA": lambda nm: P.Bogaty(min(SWIATY[nm]["deg"], 14))}
+            "E1000": lambda nm: Kontekst(m1["odk"], "prosta", prosta=prosta), "F1000": lambda nm: Kontekst(m1["odk"], "stale", lambda: float(los_c.choice(m1["c"]))),
+            # drugorzędne, dopisek 2: 0 / 1 / 2 pchnięcia diagnostyczne, komplet kontroli dla 4000, sieć uczona od zera w tym świecie
+            **{f"B1000 k{k}": (lambda nm: Kontekst(m1["odk"], "odkryty")) for k in (0, 1, 2)},
+            "B4000 zero-shot": lambda nm: Kontekst(m4["odk"], "stale", 0.0), "C4000": lambda nm: Kontekst(m4["odk"], "stale", naj4[nm]), "D4000": lambda nm: Adaptacja(m4["mix"], m4["X"], m4["Y"], T.E15.lr_body("PR")),
+            "E4000": lambda nm: Kontekst(m4["odk"], "prosta", prosta=prosta4), "F4000": lambda nm: Kontekst(m4["odk"], "stale", lambda: float(los_c4.choice(m4["c"]))), "SPEC1000": lambda nm: Zamrozony(spec[nm]), "PRAWDA": lambda nm: P.Bogaty(min(SWIATY[nm]["deg"], 14))}
     for arm, fab in zrob.items():
         if arm in r["wyniki"] or (arm == "PRAWDA" and not z_prawda):
             continue
@@ -167,12 +197,14 @@ def jednostka(a):
                 for q in range(N_KONF if arm != "PRAWDA" else N_PRAWDA):
                     cel = zadanie(zad, np.random.default_rng([seed, 242, j, iz, q]), kl.half)
                     model.reset()
-                    if not (arm.startswith("A") or arm in ("B1000 zero-shot", "C1000", "F1000", "PRAWDA")):  # 5 losowych pchnięć diagnostycznych, te same dla wszystkich adaptujących się ramion
+                    k_diag, prob_diag = diag(arm), 0
+                    if k_diag:  # losowe pchnięcia diagnostyczne, te same dla wszystkich adaptujących się ramion (k1 i k2 to początek tej samej piątki)
                         w.rng = np.random.default_rng([seed, 243, j, iz, q])
-                        for x, y in zip(*T.sesja(w, kl, np.random.default_rng([seed, 244, j, iz, q]), K_DIAG)[:2]):
+                        dx, dy, prob_diag = T.sesja(w, kl, np.random.default_rng([seed, 244, j, iz, q]), k_diag)
+                        for x, y in zip(dx, dy):
                             model.obserwuj(x, y)
                     w.rng = np.random.default_rng([seed, 245, j, iz, q])
-                    R.append(dict(swiat=nm, zadanie=zad, konf=q, **P.proba("PRAWDA" if arm == "PRAWDA" else arm, model, w, cel, np.random.default_rng([seed, 246, j, iz, q]), 4, w2)))
+                    R.append(dict(swiat=nm, zadanie=zad, konf=q, diag=k_diag, prob_diag=int(prob_diag), **P.proba("PRAWDA" if arm == "PRAWDA" else arm, model, w, cel, np.random.default_rng([seed, 246, j, iz, q]), 4, w2)))
         r["wyniki"][arm] = R
         r["czasy"][arm] = time.time() - t1
         zapisz()

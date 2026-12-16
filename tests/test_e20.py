@@ -38,3 +38,8 @@ def test_obrys_zalezy_od_klocka():
     y = (c.zakazane[0][3] + c.zakazane[1][2]) / 2
     st = np.array([0, y, np.pi / 2])
     assert c.narusza(st) and not k.narusza(st) and np.array_equal(P.P.HALF, [0.03, 0.015])
+
+
+def test_liczba_pchniec_diagnostycznych():
+    d = {a: P.diag(a) for a in ("A1000", "B1000", "B4000", "B1000 k0", "B1000 k1", "B1000 k2", "B1000 zero-shot", "B4000 zero-shot", "C1000", "D4000", "E1000", "F4000", "SPEC1000", "PRAWDA")}
+    assert d == {"A1000": 0, "B1000": 5, "B4000": 5, "B1000 k0": 0, "B1000 k1": 1, "B1000 k2": 2, "B1000 zero-shot": 0, "B4000 zero-shot": 0, "C1000": 0, "D4000": 5, "E1000": 5, "F4000": 0, "SPEC1000": 0, "PRAWDA": 0}
