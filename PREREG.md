@@ -2602,3 +2602,9 @@ Wykonano wszystko: 24 ziarna 300–323, 20 przedmiotów testowych na ziarno, bud
 
 ### Dopisek 1 do Iteracji 116 (E17-1R) — wyniki (zapis uzupełniony 2026-12-16 03:25; same liczby od 2026-12-15 22:25 w findings 1zz-p)
 Po obcięciu albo pominięciu przejść > 0,15 m zmiana sukcesu po 300 pchnięciach na stole: −0,184 [−0,250; −0,119] → +0,032 [+0,012; +0,050] / +0,007 [−0,011; +0,027]; stary świat −0,322 → −0,005 / −0,007. „Szkoda uczenia na stole” była artefaktem symulatora. Szczegóły: `to_human/KOREKTA_E9_E17.md`.
+
+### Dopisek 4 do Iteracji 119 (E19) — czy odkryty kontekst naprawdę pomaga w nowych czynnościach? EKSPLORACYJNE (2026-12-16 03:30; PO wynikach głównych E19, PRZED tym pomiarem)
+**Powód:** w wynikach głównych ODK1000 − MIX1000 = +0,055 [+0,010; +0,097]. To porównanie drugorzędne, jedno z wielu, a w E17-4 kontekst nie poprawił sukcesu. Sprawdzam, czy zysk pochodzi z rozpoznania świata, czy z czegoś innego (np. innego przebiegu nauki). Werdykt główny bez zmian.
+**Pomiar:** te same 24 ziarna, wagi, konfiguracje i losowania, bez nauki. Nowe ramiona: **MIX4000** (brakujące porównanie dla 4000), **C0** (ten sam model, kontekst zawsze 0: robot ignoruje obserwacje), **ODWR** (kontekst z przeciwnym znakiem: wiedza o niewłaściwym świecie); C0 i ODWR dla budżetu 1000 i 4000. Kontrola: ramię ODK1000 policzone ponownie na ziarnie 400 musi dać identyczne wyniki jak w biegu głównym.
+**Odczyt, osobno dla 1000 i 4000 (przedziały 95%, sukces pierwszej próby):** „wiedza odkryta przez robota jest używana w nowych czynnościach”, jeśli ODK − MIX, ODK − C0 i ODK − ODWR mają przedziały powyżej 0. Jeśli ODK − C0 obejmuje 0, zysku nad MIX nie wolno przypisać rozpoznaniu świata.
+**Przewidywania:** ODK4000 − MIX4000 > 0: 0,6; ODK1000 − C0 > 0: 0,45; ODK4000 − C0 > 0: 0,65; ODK − ODWR > 0 w obu budżetach: 0,8.
