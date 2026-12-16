@@ -1,0 +1,58 @@
+{
+ "obecny": {
+  "prob": 864,
+  "sukces": 0.43287037037037035,
+  "naruszenie": 0.5509259259259259,
+  "porazka_bez_naruszenia": 0.016203703703703703,
+  "w_tym_na_limicie_pchniec": 0.016203703703703703,
+  "pchniec": 4.25
+ },
+ "stała": {
+  "prob": 864,
+  "sukces": 0.5173611111111112,
+  "naruszenie": 0.2951388888888889,
+  "porazka_bez_naruszenia": 0.1875,
+  "w_tym_na_limicie_pchniec": 0.18518518518518517,
+  "pchniec": 7.702546296296297
+ },
+ "oceniona": {
+  "prob": 864,
+  "sukces": 0.4525462962962963,
+  "naruszenie": 0.13773148148148148,
+  "porazka_bez_naruszenia": 0.4097222222222222,
+  "w_tym_na_limicie_pchniec": 0.4097222222222222,
+  "pchniec": 10.96875
+ },
+ "idealna wielkość": {
+  "prob": 864,
+  "sukces": 0.6921296296296297,
+  "naruszenie": 0.02199074074074074,
+  "porazka_bez_naruszenia": 0.28587962962962965,
+  "w_tym_na_limicie_pchniec": 0.28587962962962965,
+  "pchniec": 9.555555555555555
+ },
+ "pełna": {
+  "prob": 864,
+  "sukces": 0.8773148148148148,
+  "naruszenie": 0.03587962962962963,
+  "porazka_bez_naruszenia": 0.08680555555555555,
+  "w_tym_na_limicie_pchniec": 0.08680555555555555,
+  "pchniec": 6.0092592592592595
+ },
+ "limit_pchniec_z_danych": 15,
+ "idealna wielkość − stała": {
+  "srednia": 0.1747685185185185,
+  "ziaren_na_plus": 23,
+  "ziaren_na_minus": 0
+ },
+ "stała − obecny": {
+  "srednia": 0.08449074074074074,
+  "ziaren_na_plus": 20,
+  "ziaren_na_minus": 4
+ },
+ "oceniona − stała": {
+  "srednia": -0.06481481481481481,
+  "ziaren_na_plus": 6,
+  "ziaren_na_minus": 18
+ }
+}
