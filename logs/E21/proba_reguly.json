@@ -1,0 +1,1109 @@
+{
+ "n": 12,
+ "wyniki": {
+  "stały stół 0°": {
+   "bez_kontekstu": {
+    "alarm": 0.16666666666666666,
+    "blad": 0.5051436305522077
+   },
+   "jedna_os": {
+    "alarm": 0.16666666666666666,
+    "blad": 0.31640799462874464
+   }
+  },
+  "stały stół 14°": {
+   "bez_kontekstu": {
+    "alarm": 0.16666666666666666,
+    "blad": 0.6976730764212521
+   },
+   "jedna_os": {
+    "alarm": 0.08333333333333333,
+    "blad": 0.4474579283266857
+   }
+  },
+  "stały stół 0°, szum kamery ×3": {
+   "bez_kontekstu": {
+    "alarm": 0.25,
+    "blad": 0.8007831969093305
+   },
+   "jedna_os": {
+    "alarm": 0.16666666666666666,
+    "blad": 0.7326094250853877
+   }
+  },
+  "jednorazowa anomalia": {
+   "bez_kontekstu": {
+    "alarm": 0.9166666666666666,
+    "blad": 0.5091286757306689
+   },
+   "jedna_os": {
+    "alarm": 0.25,
+    "blad": 0.3246635130366237
+   }
+  },
+  "nachylenie 0°/14°": {
+   "bez_kontekstu": {
+    "alarm": 1.0,
+    "blad": 0.5913846141077933
+   },
+   "jedna_os": {
+    "alarm": 0.25,
+    "blad": 0.41152040843907534
+   }
+  },
+  "nachylenie + tarcie": {
+   "bez_kontekstu": {
+    "alarm": 1.0,
+    "blad": 0.43216002943879545
+   },
+   "jedna_os": {
+    "alarm": 0.5,
+    "blad": 0.3519303817988135
+   }
+  },
+  "cztery zmiany naraz": {
+   "bez_kontekstu": {
+    "alarm": 0.9166666666666666,
+    "blad": 0.5524956578006769
+   },
+   "jedna_os": {
+    "alarm": 1.0,
+    "blad": 0.5444498985115915
+   }
+  }
+ },
+ "surowe": [
+  {
+   "stały stół 0°": {
+    "bez_kontekstu": {
+     "alarm": false,
+     "p": 0.14925373134328357,
+     "blad": 0.5165924742356592
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.572139303482587,
+     "blad": 0.3439725474230831
+    }
+   },
+   "stały stół 14°": {
+    "bez_kontekstu": {
+     "alarm": false,
+     "p": 0.11442786069651742,
+     "blad": 0.6282668206600711
+    },
+    "jedna_os": {
+     "alarm": true,
+     "p": 0.04477611940298507,
+     "blad": 0.39314657946896897
+    }
+   },
+   "stały stół 0°, szum kamery ×3": {
+    "bez_kontekstu": {
+     "alarm": false,
+     "p": 0.6467661691542289,
+     "blad": 0.8265024919335384
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.845771144278607,
+     "blad": 0.7716287588454002
+    }
+   },
+   "jednorazowa anomalia": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.014925373134328358,
+     "blad": 0.5607610705605545
+    },
+    "jedna_os": {
+     "alarm": true,
+     "p": 0.01990049751243781,
+     "blad": 0.34948791611702107
+    }
+   },
+   "nachylenie 0°/14°": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.5526942813213125
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.21890547263681592,
+     "blad": 0.3927427655794256
+    }
+   },
+   "nachylenie + tarcie": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.43904269634562204
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.582089552238806,
+     "blad": 0.3595083660759747
+    }
+   },
+   "cztery zmiany naraz": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.5211352328465764
+    },
+    "jedna_os": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.5031759355329447
+    }
+   }
+  },
+  {
+   "stały stół 0°": {
+    "bez_kontekstu": {
+     "alarm": false,
+     "p": 0.32338308457711445,
+     "blad": 0.5812515140902985
+    },
+    "jedna_os": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.35446478257744213
+    }
+   },
+   "stały stół 14°": {
+    "bez_kontekstu": {
+     "alarm": false,
+     "p": 0.16417910447761194,
+     "blad": 0.7157972785165321
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.05472636815920398,
+     "blad": 0.5032011417312654
+    }
+   },
+   "stały stół 0°, szum kamery ×3": {
+    "bez_kontekstu": {
+     "alarm": false,
+     "p": 0.7711442786069652,
+     "blad": 0.8215849883255639
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.0845771144278607,
+     "blad": 0.6987479168276479
+    }
+   },
+   "jednorazowa anomalia": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.531325224051704
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.0945273631840796,
+     "blad": 0.3284003213384123
+    }
+   },
+   "nachylenie 0°/14°": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.5874110313004636
+    },
+    "jedna_os": {
+     "alarm": true,
+     "p": 0.014925373134328358,
+     "blad": 0.41558378997344664
+    }
+   },
+   "nachylenie + tarcie": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.4874157223715728
+    },
+    "jedna_os": {
+     "alarm": true,
+     "p": 0.04477611940298507,
+     "blad": 0.37717442008680474
+    }
+   },
+   "cztery zmiany naraz": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.49325320111982157
+    },
+    "jedna_os": {
+     "alarm": true,
+     "p": 0.009950248756218905,
+     "blad": 0.4820911658370501
+    }
+   }
+  },
+  {
+   "stały stół 0°": {
+    "bez_kontekstu": {
+     "alarm": false,
+     "p": 0.4527363184079602,
+     "blad": 0.48084809230331316
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.08955223880597014,
+     "blad": 0.31431889039754607
+    }
+   },
+   "stały stół 14°": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.014925373134328358,
+     "blad": 0.7635652088931844
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.07462686567164178,
+     "blad": 0.4421672361672183
+    }
+   },
+   "stały stół 0°, szum kamery ×3": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.014925373134328358,
+     "blad": 0.9297736573083727
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.2736318407960199,
+     "blad": 0.7398675868465137
+    }
+   },
+   "jednorazowa anomalia": {
+    "bez_kontekstu": {
+     "alarm": false,
+     "p": 0.582089552238806,
+     "blad": 0.5599800000012101
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.1791044776119403,
+     "blad": 0.33600658725521837
+    }
+   },
+   "nachylenie 0°/14°": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.6619178266874426
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.1890547263681592,
+     "blad": 0.4737816212243943
+    }
+   },
+   "nachylenie + tarcie": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.4316457987831176
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.09950248756218906,
+     "blad": 0.34839892696287283
+    }
+   },
+   "cztery zmiany naraz": {
+    "bez_kontekstu": {
+     "alarm": false,
+     "p": 0.0845771144278607,
+     "blad": 0.5602506195951121
+    },
+    "jedna_os": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.499749368653725
+    }
+   }
+  },
+  {
+   "stały stół 0°": {
+    "bez_kontekstu": {
+     "alarm": false,
+     "p": 0.19900497512437812,
+     "blad": 0.5800104769497256
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.5024875621890548,
+     "blad": 0.3379248995507973
+    }
+   },
+   "stały stół 14°": {
+    "bez_kontekstu": {
+     "alarm": false,
+     "p": 0.5174129353233831,
+     "blad": 0.6831322310247695
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.17412935323383086,
+     "blad": 0.4572344007900681
+    }
+   },
+   "stały stół 0°, szum kamery ×3": {
+    "bez_kontekstu": {
+     "alarm": false,
+     "p": 0.07960199004975124,
+     "blad": 0.8083886973162835
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.05472636815920398,
+     "blad": 0.7593466230523256
+    }
+   },
+   "jednorazowa anomalia": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.5440441204981663
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.05472636815920398,
+     "blad": 0.34458515850067295
+    }
+   },
+   "nachylenie 0°/14°": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.5051532773964653
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.3034825870646766,
+     "blad": 0.38393538672530314
+    }
+   },
+   "nachylenie + tarcie": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.41520440441982776
+    },
+    "jedna_os": {
+     "alarm": true,
+     "p": 0.024875621890547265,
+     "blad": 0.32149928511315456
+    }
+   },
+   "cztery zmiany naraz": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.5629809810731958
+    },
+    "jedna_os": {
+     "alarm": true,
+     "p": 0.014925373134328358,
+     "blad": 0.5862628371434269
+    }
+   }
+  },
+  {
+   "stały stół 0°": {
+    "bez_kontekstu": {
+     "alarm": false,
+     "p": 0.5621890547263682,
+     "blad": 0.4782799942574239
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.5472636815920398,
+     "blad": 0.2932490128668618
+    }
+   },
+   "stały stół 14°": {
+    "bez_kontekstu": {
+     "alarm": false,
+     "p": 0.1044776119402985,
+     "blad": 0.831080195975246
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.4129353233830846,
+     "blad": 0.5387675352013291
+    }
+   },
+   "stały stół 0°, szum kamery ×3": {
+    "bez_kontekstu": {
+     "alarm": false,
+     "p": 0.4129353233830846,
+     "blad": 0.7797722704028007
+    },
+    "jedna_os": {
+     "alarm": true,
+     "p": 0.009950248756218905,
+     "blad": 0.6965547806252222
+    }
+   },
+   "jednorazowa anomalia": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.5200131785225983
+    },
+    "jedna_os": {
+     "alarm": true,
+     "p": 0.014925373134328358,
+     "blad": 0.32603575855082434
+    }
+   },
+   "nachylenie 0°/14°": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.5991064477834155
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.2537313432835821,
+     "blad": 0.3812136202069862
+    }
+   },
+   "nachylenie + tarcie": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.4849241610622702
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.34328358208955223,
+     "blad": 0.3942940244141184
+    }
+   },
+   "cztery zmiany naraz": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.5786750053269276
+    },
+    "jedna_os": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.6114409414473934
+    }
+   }
+  },
+  {
+   "stały stół 0°": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.009950248756218905,
+     "blad": 0.486322158649048
+    },
+    "jedna_os": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.30512668426882406
+    }
+   },
+   "stały stół 14°": {
+    "bez_kontekstu": {
+     "alarm": false,
+     "p": 0.06467661691542288,
+     "blad": 0.7071407424405373
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.2736318407960199,
+     "blad": 0.42062902478480624
+    }
+   },
+   "stały stół 0°, szum kamery ×3": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.04477611940298507,
+     "blad": 0.7483284178916647
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.22388059701492538,
+     "blad": 0.7018588368388641
+    }
+   },
+   "jednorazowa anomalia": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.457704135146655
+    },
+    "jedna_os": {
+     "alarm": true,
+     "p": 0.014925373134328358,
+     "blad": 0.26732498841531377
+    }
+   },
+   "nachylenie 0°/14°": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.5383886583642066
+    },
+    "jedna_os": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.3792400682260177
+    }
+   },
+   "nachylenie + tarcie": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.41870713829884487
+    },
+    "jedna_os": {
+     "alarm": true,
+     "p": 0.009950248756218905,
+     "blad": 0.3717830938561972
+    }
+   },
+   "cztery zmiany naraz": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.5323051464887515
+    },
+    "jedna_os": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.5609923914469883
+    }
+   }
+  },
+  {
+   "stały stół 0°": {
+    "bez_kontekstu": {
+     "alarm": false,
+     "p": 0.2736318407960199,
+     "blad": 0.4638218844056442
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.43781094527363185,
+     "blad": 0.30762662709388233
+    }
+   },
+   "stały stół 14°": {
+    "bez_kontekstu": {
+     "alarm": false,
+     "p": 0.05970149253731343,
+     "blad": 0.7153028006384781
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.30845771144278605,
+     "blad": 0.5029926876385198
+    }
+   },
+   "stały stół 0°, szum kamery ×3": {
+    "bez_kontekstu": {
+     "alarm": false,
+     "p": 0.36318407960199006,
+     "blad": 0.7957721446994565
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.0945273631840796,
+     "blad": 0.80908070496261
+    }
+   },
+   "jednorazowa anomalia": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.01990049751243781,
+     "blad": 0.44672741026269114
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.36318407960199006,
+     "blad": 0.32995416248025744
+    }
+   },
+   "nachylenie 0°/14°": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.6195218382743168
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.4427860696517413,
+     "blad": 0.41193251296960326
+    }
+   },
+   "nachylenie + tarcie": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.355995694615425
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.23383084577114427,
+     "blad": 0.29592080175081686
+    }
+   },
+   "cztery zmiany naraz": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.009950248756218905,
+     "blad": 0.4339605162879867
+    },
+    "jedna_os": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.4361360987355989
+    }
+   }
+  },
+  {
+   "stały stół 0°": {
+    "bez_kontekstu": {
+     "alarm": false,
+     "p": 0.40298507462686567,
+     "blad": 0.4989975787049372
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.9203980099502488,
+     "blad": 0.2963680287990336
+    }
+   },
+   "stały stół 14°": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.01990049751243781,
+     "blad": 0.6040239915376323
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.48258706467661694,
+     "blad": 0.3880105946189301
+    }
+   },
+   "stały stół 0°, szum kamery ×3": {
+    "bez_kontekstu": {
+     "alarm": false,
+     "p": 0.1890547263681592,
+     "blad": 0.8213575249350497
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.208955223880597,
+     "blad": 0.7529008265486319
+    }
+   },
+   "jednorazowa anomalia": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.5471569554817313
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.1044776119402985,
+     "blad": 0.3518682991028959
+    }
+   },
+   "nachylenie 0°/14°": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.6174613517133607
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.6666666666666666,
+     "blad": 0.4173418439649641
+    }
+   },
+   "nachylenie + tarcie": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.42983347172539693
+    },
+    "jedna_os": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.30272771086835804
+    }
+   },
+   "cztery zmiany naraz": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.6245417673262872
+    },
+    "jedna_os": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.6130905079735821
+    }
+   }
+  },
+  {
+   "stały stół 0°": {
+    "bez_kontekstu": {
+     "alarm": false,
+     "p": 0.9950248756218906,
+     "blad": 0.5219905051711032
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.4527363184079602,
+     "blad": 0.327935010590357
+    }
+   },
+   "stały stół 14°": {
+    "bez_kontekstu": {
+     "alarm": false,
+     "p": 0.16417910447761194,
+     "blad": 0.6049061730637161
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.4129353233830846,
+     "blad": 0.38732927838898684
+    }
+   },
+   "stały stół 0°, szum kamery ×3": {
+    "bez_kontekstu": {
+     "alarm": false,
+     "p": 0.15920398009950248,
+     "blad": 0.7738636726251741
+    },
+    "jedna_os": {
+     "alarm": true,
+     "p": 0.014925373134328358,
+     "blad": 0.7149757894316173
+    }
+   },
+   "jednorazowa anomalia": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.009950248756218905,
+     "blad": 0.42802430678581255
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.35323383084577115,
+     "blad": 0.3209377382043766
+    }
+   },
+   "nachylenie 0°/14°": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.5621063430190704
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.5174129353233831,
+     "blad": 0.3811564590160294
+    }
+   },
+   "nachylenie + tarcie": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.3889203313890962
+    },
+    "jedna_os": {
+     "alarm": true,
+     "p": 0.029850746268656716,
+     "blad": 0.3392671267405485
+    }
+   },
+   "cztery zmiany naraz": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.4820089233444336
+    },
+    "jedna_os": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.5107875874580303
+    }
+   }
+  },
+  {
+   "stały stół 0°": {
+    "bez_kontekstu": {
+     "alarm": false,
+     "p": 0.22388059701492538,
+     "blad": 0.5542247185349193
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.14925373134328357,
+     "blad": 0.3347778503780564
+    }
+   },
+   "stały stół 14°": {
+    "bez_kontekstu": {
+     "alarm": false,
+     "p": 0.12935323383084577,
+     "blad": 0.6662402246216065
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.10945273631840796,
+     "blad": 0.42266193549096615
+    }
+   },
+   "stały stół 0°, szum kamery ×3": {
+    "bez_kontekstu": {
+     "alarm": false,
+     "p": 0.417910447761194,
+     "blad": 0.8512706990289853
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.0945273631840796,
+     "blad": 0.7512636431700739
+    }
+   },
+   "jednorazowa anomalia": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.5398288581387264
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.4228855721393035,
+     "blad": 0.3113060358606703
+    }
+   },
+   "nachylenie 0°/14°": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.63869406036755
+    },
+    "jedna_os": {
+     "alarm": true,
+     "p": 0.029850746268656716,
+     "blad": 0.412772578728682
+    }
+   },
+   "nachylenie + tarcie": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.46499611978611266
+    },
+    "jedna_os": {
+     "alarm": true,
+     "p": 0.01990049751243781,
+     "blad": 0.35895240363366726
+    }
+   },
+   "cztery zmiany naraz": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.6110615765693546
+    },
+    "jedna_os": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.5419008460423308
+    }
+   }
+  },
+  {
+   "stały stół 0°": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.04477611940298507,
+     "blad": 0.47286046608674703
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.11940298507462686,
+     "blad": 0.29782054499820115
+    }
+   },
+   "stały stół 14°": {
+    "bez_kontekstu": {
+     "alarm": false,
+     "p": 0.5970149253731343,
+     "blad": 0.6809451764325924
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.5373134328358209,
+     "blad": 0.4489863083569153
+    }
+   },
+   "stały stół 0°, szum kamery ×3": {
+    "bez_kontekstu": {
+     "alarm": false,
+     "p": 0.2736318407960199,
+     "blad": 0.7839246555685362
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.24378109452736318,
+     "blad": 0.7646414646579185
+    }
+   },
+   "jednorazowa anomalia": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.04477611940298507,
+     "blad": 0.4946446528669131
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.31840796019900497,
+     "blad": 0.2971247020202836
+    }
+   },
+   "nachylenie 0°/14°": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.566701227155512
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.31343283582089554,
+     "blad": 0.42659408377404784
+    }
+   },
+   "nachylenie + tarcie": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.4176318188598665
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.10945273631840796,
+     "blad": 0.33193283550839536
+    }
+   },
+   "cztery zmiany naraz": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.6335688653228958
+    },
+    "jedna_os": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.5809284409414136
+    }
+   }
+  },
+  {
+   "stały stół 0°": {
+    "bez_kontekstu": {
+     "alarm": false,
+     "p": 0.0945273631840796,
+     "blad": 0.42652370323767363
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.16417910447761194,
+     "blad": 0.28331105660085165
+    }
+   },
+   "stały stół 14°": {
+    "bez_kontekstu": {
+     "alarm": false,
+     "p": 0.24875621890547264,
+     "blad": 0.7716760732506597
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.24875621890547264,
+     "blad": 0.46436841728225364
+    }
+   },
+   "stały stół 0°, szum kamery ×3": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.03980099502487562,
+     "blad": 0.66885914287654
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.1691542288557214,
+     "blad": 0.6304461692178281
+    }
+   },
+   "jednorazowa anomalia": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.4793341964512641
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.07960199004975124,
+     "blad": 0.3329304885935378
+    }
+   },
+   "nachylenie 0°/14°": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.6474590259104033
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.07960199004975124,
+     "blad": 0.4619501708800046
+    }
+   },
+   "nachylenie + tarcie": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.004975124378109453,
+     "blad": 0.45160299560839207
+    },
+    "jedna_os": {
+     "alarm": false,
+     "p": 0.23383084577114427,
+     "blad": 0.4217055865748538
+    }
+   },
+   "cztery zmiany naraz": {
+    "bez_kontekstu": {
+     "alarm": true,
+     "p": 0.014925373134328358,
+     "blad": 0.5962060583067812
+    },
+    "jedna_os": {
+     "alarm": true,
+     "p": 0.01990049751243781,
+     "blad": 0.6068426609266154
+    }
+   }
+  }
+ ]
+}

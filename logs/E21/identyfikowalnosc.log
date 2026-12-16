@@ -1,0 +1,20 @@
+idealny model, ruch
+  k 5 {'nachylenie': 0.47, 'tarcie': 0.36, 'masa': 0.27, 'naped': 0.76} wymiary 2.67
+  k 20 {'nachylenie': 0.62, 'tarcie': 0.52, 'masa': 0.43, 'naped': 0.87} wymiary 3.20
+  k 100 {'nachylenie': 0.74, 'tarcie': 0.66, 'masa': 0.57, 'naped': 0.93} wymiary 3.50
+  |kor| nachylenie–tarcie 0.61 gdy reszta znana [0.77, 0.72, 0.6, 0.89]
+idealny model, ruch i obciążenie
+  k 5 {'nachylenie': 0.8, 'tarcie': 0.77, 'masa': 0.74, 'naped': 0.93} wymiary 3.83
+  k 20 {'nachylenie': 0.9, 'tarcie': 0.88, 'masa': 0.86, 'naped': 0.97} wymiary 3.95
+  k 100 {'nachylenie': 0.95, 'tarcie': 0.95, 'masa': 0.94, 'naped': 0.98} wymiary 3.99
+  |kor| nachylenie–tarcie 0.17 gdy reszta znana [0.9, 0.93, 0.92, 0.97]
+nauczony model, ruch
+  k 5 {'nachylenie': 0.23, 'tarcie': 0.17, 'masa': 0.11, 'naped': 0.56} wymiary 1.72
+  k 20 {'nachylenie': 0.42, 'tarcie': 0.33, 'masa': 0.25, 'naped': 0.75} wymiary 2.56
+  k 100 {'nachylenie': 0.61, 'tarcie': 0.52, 'masa': 0.44, 'naped': 0.87} wymiary 3.20
+  |kor| nachylenie–tarcie 0.44 gdy reszta znana [0.53, 0.46, 0.33, 0.77]
+nauczony model, ruch i obciążenie
+  k 5 {'nachylenie': 0.6, 'tarcie': 0.56, 'masa': 0.51, 'naped': 0.84} wymiary 3.38
+  k 20 {'nachylenie': 0.79, 'tarcie': 0.74, 'masa': 0.71, 'naped': 0.92} wymiary 3.80
+  k 100 {'nachylenie': 0.9, 'tarcie': 0.88, 'masa': 0.86, 'naped': 0.96} wymiary 3.96
+  |kor| nachylenie–tarcie 0.17 gdy reszta znana [0.8, 0.85, 0.83, 0.92]
