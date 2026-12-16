@@ -1,0 +1,126 @@
+{
+ "id": "E23",
+ "teza": "Robot, który zamiast współrzędnych dostaje obraz RGB, po 1000 własnych interakcji działa w nowych światach nie gorzej niż robot z gotowymi współrzędnymi",
+ "pytanie": "Czy wzrok nauczony z własnych zdjęć wystarcza do działania, przewyższa swojego klasycznego nauczyciela w nowych warunkach i nie tworzy fałszywych zmiennych?",
+ "ciala": [
+  "prostopadłościan 6 x 3 cm o zmiennej barwie i połysku",
+  "elipsa",
+  "ramię o zmiennej drodze napędu na stole nachylonym"
+ ],
+ "zadanie_przed": "losowe pchnięcia i spojrzenia na własną końcówkę, wygląd stały",
+ "zadanie_po": "trzy czynności E19 w nowych światach, wygląd z dzieciństwa i nowy",
+ "odleglosc_zadan": {
+  "definicja": "różnica warunków obrazu (jasność, lampa, barwa światła, barwa klocka i stołu, kształt) oraz właściwości świata od dzieciństwa, w jednostkach zakresu",
+  "przez_liczbe_prob": false
+ },
+ "zmiany": [
+  {
+   "nazwa": "nowy wygląd",
+   "przewidziana": true
+  },
+  {
+   "nazwa": "przestawiona kamera, napęd, przedmiot, fizyka i kombinacje",
+   "przewidziana": true
+  },
+  {
+   "nazwa": "zgięta końcówka, przesunięte zero serwa",
+   "przewidziana": false
+  }
+ ],
+ "uczniowie": [
+  {
+   "nazwa": "V3 sieć + geometria",
+   "rola": "badany",
+   "koszt_z_gory": {
+    "interakcje": 1000
+   }
+  },
+  {
+   "nazwa": "V3S sama sieć",
+   "rola": "badany",
+   "koszt_z_gory": {
+    "interakcje": 1000
+   }
+  },
+  {
+   "nazwa": "V2 sieć z samego ruchu",
+   "rola": "inny",
+   "koszt_z_gory": {
+    "interakcje": 1000
+   }
+  },
+  {
+   "nazwa": "V1 geometria, próg ręczny",
+   "rola": "bez_mechanizmu",
+   "koszt_z_gory": {
+    "interakcje": 1000
+   }
+  },
+  {
+   "nazwa": "V1s geometria dostrojona",
+   "rola": "klasyka",
+   "koszt_z_gory": {
+    "interakcje": 1000
+   }
+  },
+  {
+   "nazwa": "V0 współrzędne",
+   "rola": "inny",
+   "koszt_z_gory": {
+    "interakcje": 1000
+   }
+  },
+  {
+   "nazwa": "V0s współrzędne ze stałym błędem",
+   "rola": "inny",
+   "koszt_z_gory": {
+    "interakcje": 1000
+   }
+  },
+  {
+   "nazwa": "kamera nieruchoma w S1",
+   "rola": "kontrola_negatywna",
+   "koszt_z_gory": {
+    "interakcje": 1000
+   }
+  },
+  {
+   "nazwa": "V2N nauczyciel z symulatora",
+   "rola": "z_nauczycielem",
+   "koszt_z_gory": {
+    "interakcje": 1000
+   }
+  }
+ ],
+ "miara": {
+  "kryterium": "W1 sukces pierwszej próby V3 - V0 (margines 0,05); W2 udział dobrych odczytów V3 - V1s (0,10); W3 odsetek żyć z fałszywą osią (0,20); W4 trafne wskazanie zmiany (0,70)",
+  "sustain": 1,
+  "budzet_po_zmianie": 20
+ },
+ "ziarna": {
+  "pilot": 1,
+  "glowne": 24
+ },
+ "werdykt": {
+  "potwierdzone": "osobno dla W1-W4, progi w PREREG Iteracja 124, przedziały 98,75%",
+  "odrzucone": "osobno dla W1-W4: przedział w całości po złej stronie progu"
+ },
+ "przewidywania": [
+  {
+   "tekst": "W1 potwierdzone",
+   "p": 0.7
+  },
+  {
+   "tekst": "W2 potwierdzone",
+   "p": 0.35
+  },
+  {
+   "tekst": "W3 potwierdzone",
+   "p": 0.45
+  },
+  {
+   "tekst": "W4 potwierdzone",
+   "p": 0.3
+  }
+ ]
+}

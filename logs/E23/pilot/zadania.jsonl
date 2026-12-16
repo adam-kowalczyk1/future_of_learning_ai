@@ -1,0 +1,7 @@
+{"tryb": "V0", "kam": "gora", "war": "dzieciństwo", "sc": "S3", "seed": 140, "osi": 0, "prob": 18, "sukces": 0.3888888888888889, "naruszenie": 0.6111111111111112, "brak": 0, "klatek": 0, "czas_s": 14.243776082992554}
+{"tryb": "V1", "kam": "gora", "war": "dzieciństwo", "sc": "S3", "seed": 140, "osi": 1, "prob": 18, "sukces": 0.5, "naruszenie": 0.5, "brak": 0, "klatek": 344, "czas_s": 35.45738887786865}
+{"tryb": "V3", "kam": "gora", "war": "dzieciństwo", "sc": "S3", "seed": 140, "osi": 1, "prob": 18, "sukces": 0.3888888888888889, "naruszenie": 0.6111111111111112, "brak": 0, "klatek": 320, "czas_s": 51.53258991241455}
+{"tryb": "V3S", "kam": "gora", "war": "dzieciństwo", "sc": "S3", "seed": 140, "osi": 1, "prob": 18, "sukces": 0.4444444444444444, "naruszenie": 0.5555555555555556, "brak": 0, "klatek": 328, "czas_s": 25.419107913970947}
+{"tryb": "V1", "kam": "gora", "war": "ciepłe światło", "sc": "S3", "seed": 140, "osi": 1, "prob": 18, "sukces": 0.0, "naruszenie": 1.0, "brak": 216, "klatek": 216, "czas_s": 13.032348871231079}
+{"tryb": "V3", "kam": "gora", "war": "ciepłe światło", "sc": "S3", "seed": 140, "osi": 1, "prob": 18, "sukces": 0.5555555555555556, "naruszenie": 0.4444444444444444, "brak": 0, "klatek": 340, "czas_s": 47.89892792701721}
+{"tryb": "V3S", "kam": "gora", "war": "ciepłe światło", "sc": "S3", "seed": 140, "osi": 1, "prob": 18, "sukces": 0.3888888888888889, "naruszenie": 0.5555555555555556, "brak": 0, "klatek": 351, "czas_s": 22.423238039016724}

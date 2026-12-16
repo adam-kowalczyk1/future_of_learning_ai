@@ -1,0 +1,51 @@
+gora etykiet od geometrii 600 IoU 0.97
+gora zdjęć 600 z własną etykietą 600 zgodność maski z prawdą (IoU, tylko do oceny) 0.72
+   V3 0 6.293
+   V3 250 1.506
+   V3 500 0.389
+   V3 750 0.345
+   V3 1000 0.079
+   V3 1250 0.111
+   V3 nauka 153 s, parametrów 130469
+gora dzieciństwo          V1 0.6 mm (0.8) 0.5° (1) brak 0% | V2 4.3 mm (7.6) 17.9° (35) brak 0% | V2N 0.8 mm (1.2) 3.2° (7) brak 0% | V3 0.7 mm (1.2) 0.6° (2) brak 0%
+gora ciemniej             V1 0.7 mm (1.0) 0.4° (1) brak 0% | V2 4.1 mm (7.4) 17.0° (34) brak 0% | V2N 0.6 mm (1.0) 3.0° (6) brak 0% | V3 0.6 mm (1.1) 0.9° (2) brak 0%
+gora jaśniej              V1 0.4 mm (0.6) 0.3° (1) brak 0% | V2 4.2 mm (7.5) 17.5° (34) brak 0% | V2N 0.6 mm (0.9) 2.3° (6) brak 0% | V3 0.4 mm (0.8) 0.5° (1) brak 0%
+gora lampa z boku         V1 0.5 mm (0.6) 0.3° (1) brak 0% | V2 5.6 mm (8.9) 13.2° (32) brak 0% | V2N 1.5 mm (2.4) 1.7° (4) brak 0% | V3 0.9 mm (1.4) 0.5° (1) brak 0%
+gora ciepłe światło       V1 brak 100% | V2 4.2 mm (7.3) 20.4° (38) brak 0% | V2N 0.9 mm (2.0) 3.2° (7) brak 0% | V3 0.9 mm (1.5) 1.4° (4) brak 0%
+gora wzór na stole        V1 0.6 mm (0.9) 0.4° (1) brak 0% | V2 4.3 mm (7.6) 17.6° (34) brak 0% | V2N 0.7 mm (1.1) 3.1° (6) brak 0% | V3 0.7 mm (1.3) 0.7° (2) brak 0%
+gora kamera przestawiona  V1 7.6 mm (8.6) 0.5° (1) brak 0% | V2 11.7 mm (14.1) 17.5° (34) brak 0% | V2N 7.4 mm (8.4) 3.0° (7) brak 0% | V3 7.8 mm (8.7) 0.8° (2) brak 0%
+gora czerwony klocek      V1 0.6 mm (0.9) 0.4° (1) brak 0% | V2 6.2 mm (8.8) 16.1° (30) brak 0% | V2N 1.5 mm (2.0) 2.2° (8) brak 0% | V3 0.7 mm (1.6) 1.7° (4) brak 0%
+gora szary klocek         V1 brak 100% | V2 4.9 mm (10.2) 23.7° (41) brak 0% | V2N 3.4 mm (7.7) 8.4° (24) brak 0% | V3 5.4 mm (16.9) 8.6° (86) brak 20%
+gora elipsa               V1 0.5 mm (0.9) 2.2° (4) brak 37% | V2 3.4 mm (5.6) 28.1° (43) brak 0% | V2N 1.5 mm (2.3) 14.4° (21) brak 0% | V3 0.8 mm (1.5) 1.9° (5) brak 2%
+gora walec                V1 0.7 mm (0.9) 53.8° (80) brak 0% | V2 4.4 mm (7.6) 52.4° (81) brak 0% | V2N 1.7 mm (2.2) 53.0° (80) brak 0% | V3 0.8 mm (1.1) 50.3° (80) brak 0%
+nadgarstek etykiet od geometrii 395 IoU 0.98
+nadgarstek zdjęć 600 z własną etykietą 600 zgodność maski z prawdą (IoU, tylko do oceny) 0.85
+   V3 0 7.32
+   V3 250 1.63
+   V3 500 1.055
+   V3 750 0.398
+   V3 1000 0.434
+   V3 1250 0.161
+   V3 nauka 150 s, parametrów 130469
+nadgarstek dzieciństwo          V1 0.3 mm (0.5) 0.3° (1) brak 2% | V2 9.1 mm (16.8) 14.7° (33) brak 0% | V2N 1.6 mm (3.4) 5.8° (18) brak 0% | V3 0.6 mm (1.0) 0.7° (2) brak 2%
+nadgarstek ciemniej             V1 0.4 mm (0.6) 0.4° (1) brak 0% | V2 9.3 mm (16.7) 14.0° (33) brak 0% | V2N 1.4 mm (3.4) 5.9° (18) brak 0% | V3 0.6 mm (1.1) 0.6° (2) brak 2%
+nadgarstek jaśniej              V1 0.3 mm (0.5) 0.3° (1) brak 2% | V2 9.2 mm (16.7) 14.1° (30) brak 0% | V2N 1.5 mm (3.4) 6.1° (18) brak 0% | V3 0.5 mm (0.7) 0.5° (1) brak 2%
+nadgarstek lampa z boku         V1 0.3 mm (0.7) 0.3° (1) brak 2% | V2 7.8 mm (15.0) 15.3° (29) brak 0% | V2N 2.5 mm (5.0) 9.2° (19) brak 0% | V3 0.7 mm (1.4) 0.6° (2) brak 2%
+nadgarstek ciepłe światło       V1 1.7 mm (3.6) 1.5° (4) brak 60% | V2 8.8 mm (17.2) 13.5° (32) brak 0% | V2N 1.8 mm (3.4) 6.4° (19) brak 0% | V3 1.9 mm (2.7) 1.1° (3) brak 0%
+nadgarstek wzór na stole        V1 0.4 mm (0.6) 0.4° (1) brak 2% | V2 9.1 mm (16.7) 14.4° (33) brak 0% | V2N 1.6 mm (3.4) 6.2° (18) brak 0% | V3 0.6 mm (1.0) 0.7° (2) brak 2%
+nadgarstek kamera przestawiona  V1 6.1 mm (9.9) 0.3° (1) brak 2% | V2 11.6 mm (27.1) 12.7° (32) brak 0% | V2N 6.5 mm (9.7) 6.6° (19) brak 0% | V3 6.2 mm (9.6) 0.5° (1) brak 2%
+nadgarstek czerwony klocek      V1 0.4 mm (0.6) 0.4° (1) brak 2% | V2 10.1 mm (17.8) 13.5° (35) brak 0% | V2N 1.8 mm (3.7) 6.1° (19) brak 0% | V3 0.9 mm (1.6) 0.9° (3) brak 2%
+nadgarstek szary klocek         V1 brak 100% | V2 9.2 mm (18.9) 19.5° (35) brak 0% | V2N 6.2 mm (14.6) 15.6° (52) brak 0% | V3 3.4 mm (6.5) 2.5° (8) brak 17%
+nadgarstek elipsa               V1 2.9 mm (3.3) 1.9° (7) brak 42% | V2 6.6 mm (11.8) 21.5° (34) brak 0% | V2N 5.4 mm (7.2) 8.0° (19) brak 0% | V3 3.2 mm (3.9) 1.8° (7) brak 12%
+nadgarstek walec                V1 0.9 mm (1.5) 47.0° (83) brak 12% | V2 8.5 mm (17.0) 45.8° (79) brak 0% | V2N 1.6 mm (2.9) 51.2° (74) brak 0% | V3 0.9 mm (1.7) 52.6° (79) brak 13%
+gora {'renderowanie (nie dotyczy robota)': 5.53, 'V1': 20.82, 'V2': 15.28, 'V3': 29.8, 'pamięć sieci MB': 0.52}
+{'sc': 'S1', 'seed': 140, 'tryb': 'V0', 'kam': 'gora', 'zakl': 'stałe warunki', 'osi': 0, 'zdarzenia': [], 'blad': {'K0': 0.2838435479582241, 'CREATE': 0.2838435479582241}, 'oczy_mm': 1.7870366585918571, 'oczy_mm_p90': 3.1660906423802966, 'oczy_st': 0.6723924794640019, 'zycie_s': 18.41511082649231}
+{'sc': 'S1', 'seed': 140, 'tryb': 'V1', 'kam': 'gora', 'zakl': 'stałe warunki', 'osi': 0, 'zdarzenia': [], 'blad': {'K0': 0.30035634357130403, 'CREATE': 0.30035634357130403}, 'oczy_mm': 0.4709693975435537, 'oczy_mm_p90': 0.7766462863252436, 'oczy_st': 0.4141077376927185, 'zycie_s': 76.95642018318176}
+{'sc': 'S1', 'seed': 140, 'tryb': 'V1', 'kam': 'gora', 'zakl': 'przestawiana kamera', 'osi': 1, 'zdarzenia': [748], 'blad': {'K0': 0.28084757518877057, 'CREATE': 0.3249948871928779}, 'oczy_mm': 5.386531651229493, 'oczy_mm_p90': 9.485400328995944, 'oczy_st': 0.4791450277400209, 'zycie_s': 77.88270163536072}
+{'sc': 'S1', 'seed': 140, 'tryb': 'V1', 'kam': 'gora', 'zakl': 'zmienne światło', 'osi': 0, 'zdarzenia': [], 'blad': {'K0': 0.30165086577024824, 'CREATE': 0.30165086577024824}, 'oczy_mm': 0.5857012901357757, 'oczy_mm_p90': 1.040843893760977, 'oczy_st': 0.37171510827359644, 'zycie_s': 77.5858781337738}
+{'sc': 'S1', 'seed': 140, 'tryb': 'V3', 'kam': 'gora', 'zakl': 'zmienne światło', 'osi': 0, 'zdarzenia': [], 'blad': {'K0': 0.2725083030151371, 'CREATE': 0.2725083030151371}, 'oczy_mm': 0.8889990580831553, 'oczy_mm_p90': 1.5195623456072, 'oczy_st': 0.5831114304158591, 'zycie_s': 100.31520509719849}
+{'sc': 'S3', 'seed': 140, 'tryb': 'V0', 'kam': 'gora', 'zakl': 'stałe warunki', 'osi': 0, 'zdarzenia': [], 'blad': {'K0': 0.5173664531010863, 'CREATE': 0.5173664531010863}, 'oczy_mm': 1.7763223156526384, 'oczy_mm_p90': 3.187188502683879, 'oczy_st': 0.6519268152407609, 'zycie_s': 18.230214834213257}
+{'sc': 'S3', 'seed': 140, 'tryb': 'V1', 'kam': 'gora', 'zakl': 'stałe warunki', 'osi': 1, 'zdarzenia': [931], 'blad': {'K0': 0.5407793283241107, 'CREATE': 0.4608912080124829}, 'oczy_mm': 0.48800378331277605, 'oczy_mm_p90': 0.7832286425848168, 'oczy_st': 0.3672968708634001, 'zycie_s': 77.09464907646179}
+{'sc': 'S3', 'seed': 140, 'tryb': 'V3', 'kam': 'gora', 'zakl': 'stałe warunki', 'osi': 1, 'zdarzenia': [992], 'blad': {'K0': 0.5117830083162827, 'CREATE': 0.4690366305162866}, 'oczy_mm': 0.6476264852894928, 'oczy_mm_p90': 1.0789753881263804, 'oczy_st': 0.7009049951099333, 'zycie_s': 200.6661720275879}
+{'sc': 'S3', 'seed': 140, 'tryb': 'V1', 'kam': 'gora', 'zakl': 'przestawiana kamera', 'samokal': False, 'osi': 1, 'zdarzenia': [805], 'blad': {'K0': 0.5350813748460593, 'CREATE': 0.519844169635228}, 'oczy_mm': 5.250637986580199, 'oczy_mm_p90': 9.217341807015138, 'oczy_st': 0.45306714028934997, 'zycie_s': 756.7851059436798}
+E23A_KONIEC
