@@ -39,6 +39,18 @@ def analiza():
         d = np.array([[r["K_koncowe"] > 0, A.lb(r, "CREATE", 1000), A.lb(r, "K2", 1000)] for r in R[s].values()], float)
         o[f"{s}_z_osia"] = dict(n=int(d[:, 0].sum()), CREATE=ci(d[d[:, 0] == 1, 1]), K2=ci(d[d[:, 0] == 1, 2]))
         o[f"{s}_bez_osi"] = dict(n=int((1 - d[:, 0]).sum()), K2=ci(d[d[:, 0] == 0, 2]))
+    # znaczenie osi: do której właściwości oś jest najbardziej podobna (wpływ na skutki) i która właściwość, zmieniona sama, najbardziej ją przesuwa
+    WL = ["nachylenie x", "nachylenie y", "tarcie", "masa", "długość", "napęd"]
+    for s in ("S3", "S4"):
+        for nm in ("CREATE", "K2", "K4"):
+            q, prz = [], []
+            for r in R[s].values():
+                if nm in r["interwencje"]:
+                    c, cos = np.array(r["interwencje"][nm]["c"]), np.abs(np.array(r["interwencje"][nm]["cos"]))
+                    d = np.array([np.abs(c[2 + 2 * i] - c[1 + 2 * i]) for i in range(len(r["zm"]))])
+                    prz.append(d.max(1))
+                    q += [(WL[r["zm"][int(cos[k].argmax())]], WL[r["zm"][int(d[:, k].argmax())]], float(np.sort(cos[k])[-2])) for k in range(len(cos))]
+            o[f"znaczenie_{s}_{nm}"] = dict(zyc=len(prz), osi=len(q), podobna_do={w: sum(v[0] == w for v in q) for w in WL}, przesuwana_przez={w: sum(v[1] == w for v in q) for w in WL}, zgodne=float(np.mean([v[0] == v[1] for v in q])), czyste=float(np.mean([v[2] < 0.3 for v in q])), przesuniecie=dict(zip([WL[i] for i in next(iter(R[s].values()))["zm"]], np.median(prz, 0).round(2).tolist())))
     (KAT / "dodatki.json").write_text(json.dumps(o, indent=1, ensure_ascii=False))
     f = lambda v: "%+.1f [%+.1f; %+.1f]" % tuple(v) if isinstance(v, list) and len(v) == 3 and isinstance(v[0], float) else {k: f(q) for k, q in v.items()} if isinstance(v, dict) else v
     for k, v in o.items():

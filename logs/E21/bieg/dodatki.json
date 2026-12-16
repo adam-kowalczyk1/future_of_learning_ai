@@ -597,5 +597,167 @@
    -13.629797206890881,
    -8.005402271861762
   ]
+ },
+ "znaczenie_S3_CREATE": {
+  "zyc": 18,
+  "osi": 20,
+  "podobna_do": {
+   "nachylenie x": 2,
+   "nachylenie y": 0,
+   "tarcie": 0,
+   "masa": 0,
+   "długość": 0,
+   "napęd": 18
+  },
+  "przesuwana_przez": {
+   "nachylenie x": 3,
+   "nachylenie y": 0,
+   "tarcie": 0,
+   "masa": 0,
+   "długość": 0,
+   "napęd": 17
+  },
+  "zgodne": 0.95,
+  "czyste": 0.55,
+  "przesuniecie": {
+   "nachylenie x": 0.5,
+   "napęd": 2.02
+  }
+ },
+ "znaczenie_S3_K2": {
+  "zyc": 24,
+  "osi": 48,
+  "podobna_do": {
+   "nachylenie x": 17,
+   "nachylenie y": 0,
+   "tarcie": 0,
+   "masa": 0,
+   "długość": 0,
+   "napęd": 31
+  },
+  "przesuwana_przez": {
+   "nachylenie x": 20,
+   "nachylenie y": 0,
+   "tarcie": 0,
+   "masa": 0,
+   "długość": 0,
+   "napęd": 28
+  },
+  "zgodne": 0.8125,
+  "czyste": 0.3958333333333333,
+  "przesuniecie": {
+   "nachylenie x": 1.47,
+   "napęd": 2.18
+  }
+ },
+ "znaczenie_S3_K4": {
+  "zyc": 24,
+  "osi": 96,
+  "podobna_do": {
+   "nachylenie x": 40,
+   "nachylenie y": 0,
+   "tarcie": 0,
+   "masa": 0,
+   "długość": 0,
+   "napęd": 56
+  },
+  "przesuwana_przez": {
+   "nachylenie x": 46,
+   "nachylenie y": 0,
+   "tarcie": 0,
+   "masa": 0,
+   "długość": 0,
+   "napęd": 50
+  },
+  "zgodne": 0.6875,
+  "czyste": 0.65625,
+  "przesuniecie": {
+   "nachylenie x": 1.76,
+   "napęd": 2.33
+  }
+ },
+ "znaczenie_S4_CREATE": {
+  "zyc": 16,
+  "osi": 17,
+  "podobna_do": {
+   "nachylenie x": 1,
+   "nachylenie y": 4,
+   "tarcie": 0,
+   "masa": 0,
+   "długość": 1,
+   "napęd": 11
+  },
+  "przesuwana_przez": {
+   "nachylenie x": 0,
+   "nachylenie y": 7,
+   "tarcie": 0,
+   "masa": 0,
+   "długość": 0,
+   "napęd": 10
+  },
+  "zgodne": 0.5882352941176471,
+  "czyste": 0.058823529411764705,
+  "przesuniecie": {
+   "nachylenie x": 0.21,
+   "nachylenie y": 1.31,
+   "długość": 0.26,
+   "napęd": 1.71
+  }
+ },
+ "znaczenie_S4_K2": {
+  "zyc": 24,
+  "osi": 48,
+  "podobna_do": {
+   "nachylenie x": 4,
+   "nachylenie y": 20,
+   "tarcie": 0,
+   "masa": 0,
+   "długość": 0,
+   "napęd": 24
+  },
+  "przesuwana_przez": {
+   "nachylenie x": 7,
+   "nachylenie y": 20,
+   "tarcie": 0,
+   "masa": 0,
+   "długość": 0,
+   "napęd": 21
+  },
+  "zgodne": 0.8333333333333334,
+  "czyste": 0.041666666666666664,
+  "przesuniecie": {
+   "nachylenie x": 0.92,
+   "nachylenie y": 1.86,
+   "długość": 0.39,
+   "napęd": 1.81
+  }
+ },
+ "znaczenie_S4_K4": {
+  "zyc": 24,
+  "osi": 96,
+  "podobna_do": {
+   "nachylenie x": 23,
+   "nachylenie y": 27,
+   "tarcie": 0,
+   "masa": 0,
+   "długość": 10,
+   "napęd": 36
+  },
+  "przesuwana_przez": {
+   "nachylenie x": 28,
+   "nachylenie y": 32,
+   "tarcie": 0,
+   "masa": 0,
+   "długość": 6,
+   "napęd": 30
+  },
+  "zgodne": 0.65625,
+  "czyste": 0.17708333333333334,
+  "przesuniecie": {
+   "nachylenie x": 1.63,
+   "nachylenie y": 2.02,
+   "długość": 0.9,
+   "napęd": 2.0
+  }
  }
 }

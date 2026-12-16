@@ -2700,3 +2700,10 @@ Bieg: 24 ziarna × 9 scenariuszy = 216/216 żyć, bez błędów i ostrzeżeń ko
 - S5b: oś w 24/24 żyć, bez zysku w nowych światach (+0,5% [−0,4; +1,5]). Ograniczenie zapisane z góry.
 - Przewidywania: T1 (0,65), T2 (0,9), POTWIERDZONE (0,6), WYBÓR lepszy (0,5), S8 (0,6, choć pusto), S5b (0,95) zaszły; S7 (0,25) nie zaszło; T3 równoważny miał 0,3 (najwięcej dawałem „gorszemu”, 0,35).
 Analizy eksploracyjne osobno: `scripts/E21_dodatki.py` → `dodatki.json`, `koszt.json`.
+
+### Dopisek 3 do Iteracji 122 (E21) — wyniki zadań (2026-12-16 12:12, przed końcem żyć po 4000 pchnięć)
+48/48 zestawów, 12 096 prób (1728 na ramię), bez błędów. `logs/E21/bieg/zadania/analiza.json`; T4 przeliczony drugim kodem z surowych plików (ta sama średnia, przedział t [0,003; 0,073]).
+- **T4 niespełniony:** CREATE − K0 = +0,038 [98,3%: +0,008; +0,071], próg +0,05. Zysk jest większy od zera, ale mniejszy od wymaganego; progu też nie wykluczono. Prawdopodobieństwo, które dawałem spełnieniu: 0,3.
+- Sukces pierwszej próby: H 0,49; CREATE 0,46; K1 0,44; F regresja 0,44; K0 0,42; K2 0,39; K4 0,37.
+- Eksploracyjnie (bez kryterium z góry): CREATE − K1 +0,015 [−0,007; +0,037], CREATE − F regresja +0,016 [−0,013; +0,046], CREATE − K2 +0,072 [+0,045; +0,098], CREATE − K4 +0,087 [+0,057; +0,116]. **K2 i K4 przewidują lepiej niż K0, a działają gorzej.** Przyczyny nie zbadano. K2 i K4 potrzebują więcej pchnięć na rozpoznanie (po 1–2 pchnięciach ich błąd jest większy lub równy K0), ale po 5 są już lepsze, więc to nie wyjaśnia całości.
+- Zysk jest tylko w życiach, w których powstała oś (34 z 48: +0,053); w 14 bez osi dokładnie 0.

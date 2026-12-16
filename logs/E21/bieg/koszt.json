@@ -1,0 +1,185 @@
+{
+ "S1": {
+  "wspolne_jadro_s": 1.8491661669977475,
+  "uczniowie": {
+   "K0": {
+    "nauka_s": 0.036393333997693844,
+    "przewidywanie_500_ms": 4.9547020498721395,
+    "rozpoznanie_20_ms": 0.00014170000213198364,
+    "osie": 0,
+    "liczb_w_modelu": 11000,
+    "modeli_w_nauce": 1
+   },
+   "K1": {
+    "nauka_s": 3.2920200830121757,
+    "przewidywanie_500_ms": 10.078045849513728,
+    "rozpoznanie_20_ms": 1.4160208505927585,
+    "osie": 1,
+    "liczb_w_modelu": 12000,
+    "modeli_w_nauce": 1
+   },
+   "K2": {
+    "nauka_s": 4.563433294984861,
+    "przewidywanie_500_ms": 10.206297900003847,
+    "rozpoznanie_20_ms": 1.4683458502986468,
+    "osie": 2,
+    "liczb_w_modelu": 13000,
+    "modeli_w_nauce": 1
+   },
+   "K3": {
+    "nauka_s": 5.646421624027425,
+    "przewidywanie_500_ms": 9.886462499707704,
+    "rozpoznanie_20_ms": 1.6092562502308283,
+    "osie": 3,
+    "liczb_w_modelu": 14000,
+    "modeli_w_nauce": 1
+   },
+   "K4": {
+    "nauka_s": 6.733070707050501,
+    "przewidywanie_500_ms": 9.52947085024789,
+    "rozpoznanie_20_ms": 1.7317854501015972,
+    "osie": 4,
+    "liczb_w_modelu": 15000,
+    "modeli_w_nauce": 1
+   },
+   "K6": {
+    "nauka_s": 9.805696209004964,
+    "przewidywanie_500_ms": 9.628991699719336,
+    "rozpoznanie_20_ms": 1.8530208501033485,
+    "osie": 6,
+    "liczb_w_modelu": 17000,
+    "modeli_w_nauce": 1
+   },
+   "CREATE": {
+    "nauka_s": 14.128591249973397,
+    "przewidywanie_500_ms": 4.492672900232719,
+    "rozpoznanie_20_ms": 6.664995453320444e-05,
+    "osie": 0,
+    "liczb_w_modelu": 11000,
+    "modeli_w_nauce": 3
+   }
+  }
+ },
+ "S3": {
+  "wspolne_jadro_s": 1.8896105869935127,
+  "uczniowie": {
+   "K0": {
+    "nauka_s": 0.03545179199136328,
+    "przewidywanie_500_ms": 5.057904199929908,
+    "rozpoznanie_20_ms": 0.0001229003828484565,
+    "osie": 0,
+    "liczb_w_modelu": 11000,
+    "modeli_w_nauce": 1
+   },
+   "K1": {
+    "nauka_s": 3.3820448720071,
+    "przewidywanie_500_ms": 9.559456250281073,
+    "rozpoznanie_20_ms": 1.1224333000427578,
+    "osie": 1,
+    "liczb_w_modelu": 12000,
+    "modeli_w_nauce": 1
+   },
+   "K2": {
+    "nauka_s": 4.6026680010254495,
+    "przewidywanie_500_ms": 11.03498749944265,
+    "rozpoznanie_20_ms": 1.4545937498041894,
+    "osie": 2,
+    "liczb_w_modelu": 13000,
+    "modeli_w_nauce": 1
+   },
+   "K3": {
+    "nauka_s": 5.654529126055422,
+    "przewidywanie_500_ms": 10.733441699994728,
+    "rozpoznanie_20_ms": 1.5261749998899177,
+    "osie": 3,
+    "liczb_w_modelu": 14000,
+    "modeli_w_nauce": 1
+   },
+   "K4": {
+    "nauka_s": 7.105525833001593,
+    "przewidywanie_500_ms": 11.150758350413525,
+    "rozpoznanie_20_ms": 1.6666041505231988,
+    "osie": 4,
+    "liczb_w_modelu": 15000,
+    "modeli_w_nauce": 1
+   },
+   "K6": {
+    "nauka_s": 10.429536334995646,
+    "przewidywanie_500_ms": 10.232466700108489,
+    "rozpoznanie_20_ms": 1.4157687503029592,
+    "osie": 6,
+    "liczb_w_modelu": 17000,
+    "modeli_w_nauce": 1
+   },
+   "CREATE": {
+    "nauka_s": 18.62202258396428,
+    "przewidywanie_500_ms": 9.543447900068713,
+    "rozpoznanie_20_ms": 1.4573395499610342,
+    "osie": 1,
+    "liczb_w_modelu": 12000,
+    "modeli_w_nauce": 3
+   }
+  }
+ },
+ "S4": {
+  "wspolne_jadro_s": 1.9063117879995843,
+  "uczniowie": {
+   "K0": {
+    "nauka_s": 0.03655087295919657,
+    "przewidywanie_500_ms": 4.664354150008876,
+    "rozpoznanie_20_ms": 5.83502696827054e-05,
+    "osie": 0,
+    "liczb_w_modelu": 11000,
+    "modeli_w_nauce": 1
+   },
+   "K1": {
+    "nauka_s": 3.3931912900297903,
+    "przewidywanie_500_ms": 10.730879149923567,
+    "rozpoznanie_20_ms": 1.3247729497379623,
+    "osie": 1,
+    "liczb_w_modelu": 12000,
+    "modeli_w_nauce": 1
+   },
+   "K2": {
+    "nauka_s": 4.686445837010979,
+    "przewidywanie_500_ms": 10.830956249992596,
+    "rozpoznanie_20_ms": 1.6535541995835956,
+    "osie": 2,
+    "liczb_w_modelu": 13000,
+    "modeli_w_nauce": 1
+   },
+   "K3": {
+    "nauka_s": 5.720881042056135,
+    "przewidywanie_500_ms": 10.785677099920576,
+    "rozpoznanie_20_ms": 1.5179520996753126,
+    "osie": 3,
+    "liczb_w_modelu": 14000,
+    "modeli_w_nauce": 1
+   },
+   "K4": {
+    "nauka_s": 6.762451126036467,
+    "przewidywanie_500_ms": 9.791627099912148,
+    "rozpoznanie_20_ms": 1.5273625002009794,
+    "osie": 4,
+    "liczb_w_modelu": 15000,
+    "modeli_w_nauce": 1
+   },
+   "K6": {
+    "nauka_s": 10.059893708996242,
+    "przewidywanie_500_ms": 9.462100000382634,
+    "rozpoznanie_20_ms": 1.666406250296859,
+    "osie": 6,
+    "liczb_w_modelu": 17000,
+    "modeli_w_nauce": 1
+   },
+   "CREATE": {
+    "nauka_s": 10.18399766596849,
+    "przewidywanie_500_ms": 4.700610449799569,
+    "rozpoznanie_20_ms": 6.45501131657511e-05,
+    "osie": 0,
+    "liczb_w_modelu": 11000,
+    "modeli_w_nauce": 3
+   }
+  }
+ }
+}
