@@ -9,6 +9,7 @@ V uczy się wyłącznie z zadań wyobrażonych: świat = własny model + własne
   python scripts/E22_planisci.py pilot --ziarna 134-134"""
 import argparse
 import json
+import pickle
 import sys
 import time
 from pathlib import Path
@@ -113,9 +114,12 @@ class Planista:
         Cn = np.linalg.inv(np.linalg.inv(C)[None] + G.TEMP ** 2 * np.einsum("nok,nol->nkl", g, g))
         czesc = 1 - np.trace(Cn, axis1=1, axis2=2) / np.trace(C)
         s1 = s.skutki(rob, st, B, rng, s.S.naj); zle = N.narusza_droga(cel, np.asarray(st), s1, 0.002)
-        wart = ((1 - zle) * s.V(cel, s1, zostalo - 1)).mean(1) + czesc * pelna  # koszt = jeden ruch mniej i ryzyko, oba już w V i zle
-        i = int(np.argmax(wart))
-        return B[i] if wart[i] > Q.max() else None
+        sam = ((1 - zle) * s.V(cel, s1, zostalo - 1)).mean(1)  # wartość ruchu bez informacji
+        # cena: o ile ten ruch jest gorszy od najlepszego zwykłego (w tym ryzyko), ale nie mniej niż utrata jednego ruchu
+        cena = np.maximum(Q.max() - sam, float(s.V(cel, np.asarray(st), zostalo) - s.V(cel, np.asarray(st), zostalo - 1)))
+        zysk = czesc * pelna - cena
+        i = int(np.argmax(zysk))
+        return B[i] if zysk[i] > 0 else None
 
 
 class Wyobrazony:
@@ -189,7 +193,9 @@ def proba(pl, rob, w, cel, rng):
 
 
 def jednostka(sc, seed, f, swiatow=6):
-    m, S, zm = N.wczytaj(sc, seed); V, mn, t_n = przygotuj(m, S, seed); R = []
+    m, S, zm = N.wczytaj(sc, seed); g, R = f.with_suffix(".pkl"), []
+    V, mn, t_n = pickle.load(open(g, "rb")) if g.exists() else przygotuj(m, S, seed)
+    f.parent.mkdir(parents=True, exist_ok=True); pickle.dump((V, mn, t_n), open(g, "wb"))
     for j, u in D1.swiaty(sc, seed, zm):
         if j >= swiatow:
             break

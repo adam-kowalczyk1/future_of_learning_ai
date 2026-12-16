@@ -131,9 +131,9 @@ def zycie(a):
     par = None
     if foto:
         kam = V.kamera(PR, KAM); ok = np.array([e is not None for e in ET]); MG, pG = np.array([e[0] for e in ET if e]), np.array([e[1] for e in ET if e])
-        MW, pW, okW = V.etykiety_wlasne(Z, kam); MN, pN = V.etykiety_symulator(np.array(S), kam)
+        MN, pN = V.etykiety_symulator(np.array(S), kam)
         i = np.flatnonzero(ok); par = W.dostroj([Z[j] for j in i], MG, tlo, kam.maska_ramienia(), seed)
-        d.update(Z=np.stack([cv2.resize(z, W.MALY[::-1], interpolation=cv2.INTER_AREA) for z in Z]), S=np.array(S), okG=ok, MG=np.packbits(MG), pG=pG, okW=okW, MW=np.packbits(MW), pW=pW, MN=np.packbits(MN), pN=pN, tlo=tlo)
+        d.update(Z=np.stack([cv2.resize(z, W.MALY[::-1], interpolation=cv2.INTER_AREA) for z in Z]), S=np.array(S), okG=ok, MG=np.packbits(MG), pG=pG, MN=np.packbits(MN), pN=pN, tlo=tlo)
     T_ = ucz_create(X, Y)
     f.parent.mkdir(parents=True, exist_ok=True)
     pickle.dump(dict(mod=T_.mod, K=T_.K, zdarz=T_.zdarz, kal=kal, par=par, pchniec=len(X), zuzyte=d["zuzyte"], czas_s=time.time() - t0), open(str(g) + ".tmp", "wb")); os.replace(str(g) + ".tmp", g)
@@ -149,10 +149,29 @@ def wz_kam(wz, kam):
 
 
 # ---------------------------------------------------------------- sieci (GPU)
+def etykiety_ruchu(Z, kam, blok=20):
+    """V2: przedmiot = to, co różni się od mediany ok. 60 sąsiednich zdjęć (globalna mediana brała cień własnego ramienia za klocek, gdy napęd słabł). Z [n, 120, 160, 3], bez symulatora."""
+    M, p, ok = [], [], []
+    for i in range(0, len(Z), blok):
+        t = np.median(Z[max(0, i - blok) : i + 2 * blok], 0).astype(np.float32)
+        for x in Z[i : i + blok]:
+            d = np.abs(cv2.GaussianBlur(x, (0, 0), 0.6).astype(np.float32) - t).sum(-1)
+            m = W.najwieksza(cv2.morphologyEx((d > 60).astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8)), 40)
+            ok.append(m is not None and m.sum() < 0.15 * m.size)
+            if not ok[-1]:
+                continue
+            yx = np.argwhere(m).astype(np.float32) * 2 + 0.5; q = cv2.perspectiveTransform(yx[None, :, ::-1], kam.H_kal)[0]
+            C = np.cov((q - q.mean(0)).T); kt, (h, w) = 0.5 * np.arctan2(2 * C[0, 1], C[0, 0] - C[1, 1]), kam.rozm
+            M.append(m.astype(bool)); p.append([yx[:, 1].mean() / (w - 1) * 2 - 1, yx[:, 0].mean() / (h - 1) * 2 - 1, np.cos(2 * kt), np.sin(2 * kt)])
+    return np.array(M), np.array(p), np.array(ok)
+
+
 def dane_sieci(d, co):
     n = lambda M, ile: np.unpackbits(d[M])[: ile * W.MALY[0] * W.MALY[1]].reshape(ile, *W.MALY).astype(bool)
     if co == "N":
         return d["Z"], n("MN", len(d["Z"])), d["pN"]
+    if co == "W":
+        M, p, ok = etykiety_ruchu(d["Z"], V.kamera(PR, KAM)); return d["Z"][ok], M, p
     ok = d["ok" + co]
     return d["Z"][ok], n("M" + co, int(ok.sum())), d["p" + co]
 
@@ -240,14 +259,24 @@ def zmiany(seed, n=2):
     return dict(progi=dict(fizyka=prog.tolist(), samokalibracja=pk.tolist()), wyniki=out)
 
 
+def rozpoznaj(w, kl, rob, rng):
+    """5 losowych pchnięć rozpoznawczych. Nie więcej niż 5 wykonanych poleceń, także gdy robot nie widzi klocka (T.sesja próbowałaby bez końca)."""
+    w.reset(); pol, n0 = T.E15.Cwicz(None, kl, w, rng, "los"), w.proby
+    for _ in range(4 * K_DIAG):
+        r = pol.krok()
+        if r is not None:
+            rob.obserwuj(*r)
+        if w.proby - n0 >= K_DIAG:
+            break
+
+
 def proba(ram, kom, seed, j, iz, w, kl, rob, zapis=None):
     s_ = [seed, 257, j, iz]; zad = P.ZADANIA[iz]
     cel = N.Z.zadanie(zad, np.random.default_rng(s_), kl.half); rob.reset()
     w.rng = np.random.default_rng([*s_, 1])
     if hasattr(w, "wzrok"):
         w.brak = w.klatek = 0; w.oczy_s = 0.0; w.ost = None; w.widzi = np.array([0.0, -0.195, 0.0])
-    for x, y in zip(*T.sesja(w, kl, np.random.default_rng([*s_, 2]), K_DIAG)[:2]):
-        rob.obserwuj(x, y)
+    rozpoznaj(w, kl, rob, np.random.default_rng([*s_, 2]))
     if hasattr(w, "wzrok"):  # planista zna tylko obrys, który robot zobaczył
         cel.half = np.clip(w.ost["half"], 0.008, 0.045) if w.ost is not None else np.array(PR.half[:2])
     w.rng = np.random.default_rng([*s_, 3])

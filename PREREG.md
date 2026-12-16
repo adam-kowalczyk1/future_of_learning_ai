@@ -2815,3 +2815,8 @@ Analizy eksploracyjne osobno: `scripts/E21_dodatki.py` → `dodatki.json`, `kosz
 9. **W3, kontrola uboczna:** robot z samokalibracją ma mniej pchnięć, a więc i mniej okazji do utworzenia osi. Dlatego liczę też osie robota bez samokalibracji ucięte do tej samej liczby pchnięć.
 10. **Krzywa uczenia:** 10, 50, 100, 250, 500, 990 interakcji × 2 albo 10 klatek, kolejno po ziarnach, ile zdąży się policzyć (cel 12). **Kamera na nadgarstku:** odłożona, dane tylko z pilota.
 11. **Zatrzymanie o 07:20 niezależnie od wyników.** Werdykty z pełnych ziaren; przy liczbie ziaren od 12 do 23 dopisek „bieg niepełny”, poniżej 12 bez werdyktów. Wyników głównych nie oglądam przed końcem biegu albo 07:20; w trakcie sprawdzam tylko liczbę plików, błędy i czas.
+
+### Dopisek 2 do Iteracji 124 (E23) — poprawki po pilocie technicznym na ziarnie 143 (2026-12-16 19:42, zegar systemowy; danych głównych nikt nie oglądał, progi bez zmian)
+1. **Rozpoznawanie nowego świata:** najwyżej 5 wykonanych poleceń, także gdy robot nie widzi klocka. Pierwsza wersja próbowała bez końca, aż trafi na widoczny klocek. Poprawka dotyczy tylko testów, nie dzieciństwa.
+2. **V2 (sieć z samego ruchu):** tło z ok. 60 sąsiednich zdjęć zamiast z całego życia. W pilocie zgodność jego własnych etykiet z prawdą (IoU) wzrosła z 0,26 do 0,64. Przyczyna błędu: osłabiony napęd ustawia ramię inaczej w każdej serii, więc robot brał cień własnego ramienia za przedmiot. Poprawka działa na korzyść V2, czyli przeciw V3.
+3. **V1s:** na ziarnie 143 dostrojenie wybrało te same ustawienia co V1. Zostawiam siatkę bez zmian; jeśli tak wyjdzie na większości ziaren, piszę, że ręczny próg był już dobrze dobrany.
