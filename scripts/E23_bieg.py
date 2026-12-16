@@ -370,6 +370,6 @@ if __name__ == "__main__":
         L = [(s, z) for s in Z_ for z in sorted(ZYCIA, key=lambda z: z not in ("S3 z", "S3 bez"))] if a.co == "zycie" else list(Z_)
         if a.co == "zycie":
             L.sort(key=lambda q: q[1] not in ("S3 z", "S3 bez"))  # najpierw życia potrzebne sieciom
-        with Pool(min(a.P, 5)) as p:
+        with Pool(5 if a.co == "test" and a.P > 1 else min(a.P, 5)) as p:  # testy ruszają, gdy GPU skończyło sieci, więc wolno 5
             for i, f in enumerate(p.imap_unordered(globals()[a.co], L, chunksize=1), 1):
                 print(f"{time.strftime('%H:%M:%S')} E23 {a.co} {i}/{len(L)} {f}, {time.time() - t0:.0f} s", flush=True)
