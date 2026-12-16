@@ -4404,3 +4404,10 @@ Kryteria: PREREG.md (Iteracja 108, dopiski 1–8); plan `plans/E15.json`; analiz
 - **[VERIFIED, eksploracyjne, logs/E20/odpornosc_e20.json]** Bez masy ×3: +0,033 [−0,001; +0,070] przy 1000, +0,055 [+0,024; +0,085] przy 4000. Filtr ODKRYTEGO nie zyskuje na kolejnych pchnięciach (błąd po 20 wobec 5: −0,4% [−2,5; +1,6]), a prosta statystyka zyskuje (B gorszy od E o 11% po 5 i 15% po 20 pchnięciach).
 - **[INFERRED]** Robot rozpoznaje głównie „to przypomina pochylony stół z dzieciństwa”. To użyteczne, ale nie jest odkrywaniem nowej fizyki. Wartość ma sam pomysł zmiennej, a nie nasz sposób jej odczytywania: prosta średnia reszt jest co najmniej tak dobra.
 
+
+### 1zz-v. E21 CREATE — robot sam dodaje ukryte zmienne (Iteracja 122) (2026-12-16 23:29, zegar systemowy)
+- **[VERIFIED, logs/E21/bieg/analiza_1000.json, 24 ziarna, kryteria przed biegiem] POTWIERDZONE w wąskim znaczeniu.** T1 −7,0% [−9,1; −4,9] błędu wobec braku osi (S3, S4), T2 0/48 zbędnych osi. **T3 równoważny** wobec najlepszej stałej liczby osi (K2, po fakcie): −0,2% [−1,4; +1,0]. **T4 niespełniony:** zadania +0,038 [+0,008; +0,071], próg +0,05.
+- **[VERIFIED]** Korzyść pochodzi z powściągliwości w świecie stałym (K2 +13,4% błędu, CREATE 0). W S3 i S4 K2 ma błąd o 4,7% mniejszy niż CREATE. Nowego czynnika w połowie życia robot nie wykrywa (25% wobec 25% w kontroli). Szum skorelowany zawsze daje oś (24/24).
+- **[VERIFIED, drugorzędne, 12 ziaren]** 4000 pchnięć: T3 wobec K3 −4,3% [−6,2; −2,3], cała przewaga ze świata stałego; zadania CREATE − K2 −0,017 [−0,049; +0,012].
+- **[VERIFIED, eksploracyjne, logs/E21/bieg/diagnoza, rozwoj]** Informacja dla pierwszej osi gotowa po 150 pchnięciach (mediana), potwierdzenie trwa kolejne 310–370. Pierwsza oś nie przyspiesza następnej: +34 [−42; +112]. Po 4000 przestrzeń osi niesie prawie całą informację w S3 (0,78 wobec 0,79), ale czyste jest 54% osi; w S4 długość klocka nieodkryta. Planista z prawdziwą dynamiką na 16 propozycjach: 0,39–0,50 → 0,67–0,71 u każdego modelu.
+- **[INFERRED]** Ograniczeniem działania jest dokładność modelu na ruchach wybieranych przez planistę, nie liczba osi.

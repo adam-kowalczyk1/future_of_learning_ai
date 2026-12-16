@@ -37,7 +37,7 @@ def slupki_etap1():
 
 def zmiany(g, arms, sc, tytul):
     """Zmiana błędu wobec K0 w % z przedziałem 95%."""
-    W = [(NAZ[a], (g["sredni_blad"][a] if sc is None else g["po_scenariuszach"][a][sc]), KOL.get(a, "#9ca3af")) for a in arms]
+    W = [(NAZ[a], (g["sredni_blad"][a] if sc is None else g["po_scenariuszach"][a][sc]), KOL.get(a, "#9ca3af")) for a in arms if a in g["sredni_blad"]]
     s = las([(n, [v[0] / 100, v[1] / 100, v[2] / 100], k) for n, v, k in W], tytul, -0.4, 0.4, 0, "prawo", True, 540)
     return s.replace('x="165"', 'x="190"')
 
@@ -132,6 +132,28 @@ def zadania():
     return "".join(h)
 
 
+def rozwoj():
+    """Diagnostyka eksploracyjna (Dopiski 4 i 5): wzrost reprezentacji, znaczenie osi, czekanie, działanie."""
+    f, g = KAT / "rozwoj" / "analiza.json", KAT / "diagnoza" / "analiza.json"
+    if not (f.exists() and g.exists()):
+        return ""
+    r, d = json.loads(f.read_text()), json.loads(g.read_text())
+    h = ["<h2>Diagnostyka eksploracyjna: jak rosną zmienne i co z nich wynika</h2><p>Zapisana i policzona po poznaniu wyników głównych. Niczego nie potwierdza i nie zmienia werdyktów.</p>"]
+    k = r["krzywa"]
+    h.append("<h3>Liczba osi w czasie życia</h3>" + H20.legenda([(SC[s], c, "solid") for s, c in (("S1", "#6b7280"), ("S3", "#257de0"), ("S4", "#f47230"))]) + "<div class='r'>" + "".join(H20.linie([(s, c, [[v, v, v] for v in k[f"{s}_{b}"]["srednia"][::len(k[f"{s}_{b}"]["t"]) // 10]]) for s, c in (("S1", "#6b7280"), ("S3", "#257de0"), ("S4", "#f47230"))], k[f"S3_{b}"]["t"][::len(k[f"S3_{b}"]["t"]) // 10], f"Życie {b} pchnięć ({k[f'S3_{b}']['n']} ziaren)", 4, 0, w=440, h=260, xl="pchnięcia", pasy=False, fmt=0) for b in (1000, 4000)) + "</div><p>Krzywych nie wolno łączyć: długie życia uczą się co 200 pchnięć, krótkie co 50.</p>")
+    z = r["przestrzen"]
+    h.append("<h3>Czy da się odczytać prawdziwą właściwość z tego, co robot stworzył?</h3><p>Odczyt liniowy ze wszystkich osi naraz w 60 nowych światach (0 nic, 1 wszystko). Oś czysta: co najmniej 80% jej wpływu pochodzi z jednej właściwości.</p><div class='tw'><table><tr><th>świat i życie</th><th>właściwość</th><th>CREATE</th><th>wyrocznia</th><th>czyste osie CREATE</th></tr>" + "".join(f"<tr><td>{s}, {b}</td><td>{w}</td><td>{pl(v[0])}</td><td>{pl(z[f'{s}_{b}_H']['odczyt'][w][0])}</td><td>{100 * z[f'{s}_{b}_CREATE']['czystosc']['co_najmniej_0_8']:.0f}% z {z[f'{s}_{b}_CREATE']['czystosc']['osi']}</td></tr>" for s in ("S3", "S4") for b in (1000, 4000) for w, v in z[f"{s}_{b}_CREATE"]["odczyt"].items()) + "</table></div>")
+    c = r["czekanie"]
+    h.append("<h3>Na co robot czeka: na informację czy na pewność?</h3><p>Mediana liczby pchnięć. Informacja: od kiedy kandydat naprawdę pomaga w nowych światach. Potwierdzenie: ile potem trwa zebranie wymaganych dowodów.</p><div class='tw'><table><tr><th>oś</th><th>informacja</th><th>potwierdzenie</th><th>przyjęta / szukana</th></tr>" + "".join(f"<tr><td>{n}</td><td>{c[q]['informacja']:.0f}</td><td>{c[q]['potwierdzenie']:.0f}</td><td>{c[q]['przyjelo']} / {c[q]['szukalo']}</td></tr>" for n, q in (("S2, życie 1000, pierwsza", "S2_1000_os1"), ("S3, życie 1000, pierwsza", "S3_1000_os1"), ("S4, życie 1000, pierwsza", "S4_1000_os1"), ("S3, życie 4000, druga", "S3_4000_os2"), ("S4, życie 4000, druga", "S4_4000_os2"))) + "</table></div>")
+    b = r["blizniaki"]["obie kolejności"]["roznica"]
+    h.append("<h3>Czy pierwsza zmienna przyspiesza znalezienie następnej?</h3>" + las([("różnica (w lewo: szybciej)", [v / 400 for v in b], KOL["CREATE"])], "Pchnięcia do następnej osi: robot ze zmienną minus bez niej (1 = 400 pchnięć)", -0.5, 0.5, 0, "prawo") + f"<p>Różnica {b[0]:.0f} pchnięć [{b[1]:.0f}; {b[2]:.0f}]: nie widać przyspieszenia.</p>".replace("-", "−"))
+    q = d["prawdziwa_dynamika"]["(0, 1)"]
+    h.append("<h3>Skąd niepowodzenia w zadaniach?</h3><p>Ten sam planista, ale 16 najlepszych pomysłów sprawdzono w kopii symulatora (górna granica, robot tego nie ma).</p><div class='r'>" + H20.slupki([(NAZ[x], q["zwykly"][x], KOL[x]) for x in ("H", "CREATE", "K2", "K0", "K4")], "Plan z nauczonego modelu", L=200) + H20.slupki([(NAZ[x], q["prawda"][x], KOL[x]) for x in ("H", "CREATE", "K2", "K0", "K4")], "Plan sprawdzony w symulatorze", L=200) + "</div>")
+    y = r["zadania_4000"]["sukces"]
+    h.append("<h3>Działanie po 4000 pchnięć (12 ziaren)</h3>" + H20.slupki([(NAZ[x], y[x], KOL.get(x, "#9ca3af")) for x in ("H", "K2", "CREATE", "K3", "K4", "K0")], "Sukces pierwszej próby, S3 i S4", L=200))
+    return "".join(h)
+
+
 def main():
     a = json.loads((KAT / "analiza_1000.json").read_text())
     g, w = a["glowne"], Path("logs/E21/wstep.html")
@@ -157,6 +179,7 @@ def main():
     h.append("<h2>Czy oś odpowiada właściwości świata?</h2><p>Podobieństwo wpływu osi na skutki pchnięć do wpływu prawdziwej właściwości: 0 żadne, 1 identyczne. Jedna oś często miesza kilka właściwości.</p><h3>S3</h3>" + znaczenie("S3") + "<h3>S4</h3>" + znaczenie("S4"))
     h.append("<h2>Które właściwości w ogóle da się rozpoznać?</h2>" + slupki_etap1())
     h.append(zadania())
+    h.append(rozwoj())
     WYJ.write_text("".join(h) + "</body></html>")
     print("zapisano", WYJ, WYJ.stat().st_size)
 

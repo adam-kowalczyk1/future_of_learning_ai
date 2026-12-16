@@ -117,5 +117,14 @@ Uczciwe sformułowanie: *według naszej wiedzy pierwsze użycie bramki z zakład
 2. **Robot nie wykrywa prawdziwych osi przy 1000 doświadczeń**, bo dowody z przyszłości zbierają się zbyt wolno.
 3. **Zbędne osie powstają częściej niż w 5% światów bez ukrytych zmian.** Oznaczałoby to błąd w założeniach albo w kodzie.
 
+## 8. Co pokazał E21 (dopisane po wynikach)
+| punkt z rozdziału 7 | co się stało |
+|---|---|
+| 1. CREATE przegrywa ze stałą liczbą osi | **Przy 1000 pchnięć remis** (−0,2% [−1,4; +1,0]), przy 3–4 razy większym koszcie obliczeń. Ujęcie jest spójne, ale w tych warunkach nie było potrzebne. |
+| 2. Zbyt wolne zbieranie dowodów | **Tak, to główna słabość.** Informacja jest gotowa po ok. 150 pchnięciach, dowody dopiero po kolejnych 310–370. Nowego czynnika w połowie życia robot nie wykrywa. |
+| 3. Zbędne osie częściej niż w 5% światów | **Nie.** 0 z 48 żyć. |
+
+Potwierdziły się też dwa wnioski z rachunku: szum skorelowany zawsze tworzy oś (24 z 24 żyć), a samo przewidywanie nie rozdziela właściwości (po 4000 pchnięć przestrzeń zawiera nachylenie i napęd prawie w całości, ale tylko około połowa osi jest czysta). Pełny raport: `to_human/RAPORT_E21.md`.
+
 ## Źródła
 Strony prac z tabel 5 i 6 oraz większość cytowań z rozdziału 2 otwarto i sprawdzono 16.12.2026, zwykle na poziomie streszczenia. Nie udało się otworzyć strony SMEM (Ueda i in. 2000) ani oryginałów Ville'a (1939) i Dawida (1984), dlatego ich nie cytuję jako przeczytanych.
