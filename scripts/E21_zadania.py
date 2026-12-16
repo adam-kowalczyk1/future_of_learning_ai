@@ -18,7 +18,10 @@ import E21 as G  # noqa: E402
 from E21 import *  # noqa: E402,F401,F403  (klasy potrzebne do odczytu modeli)
 
 P, T, O, SK = G.P, G.T, G.O, G.SK
+N_ZYCIA = int(os.environ.get("E21_N", 1000))  # 4000: dodatek eksploracyjny (Dopisek 5), wyniki w zadania_4000
 N_SW, N_KONF, K_DIAG, RAM = 6, 2, 5, ("K0", "K1", "K2", "K4", "CREATE", "F regresja", "H")
+if N_ZYCIA != 1000:
+    RAM = ("K0", "K2", "K3", "K4", "CREATE", "H")
 
 
 class Robot:
@@ -67,10 +70,10 @@ class RobotF(Robot):
 
 def jednostka(a):
     sc, seed, kat, tory = a
-    f = Path(kat) / "zadania" / f"{sc[:2]}_s{seed}.json"
+    f = Path(kat) / ("zadania" if N_ZYCIA == 1000 else f"zadania_{N_ZYCIA}") / f"{sc[:2]}_s{seed}.json"
     if f.exists():
         return f.name
-    t0, d = time.time(), pickle.load(open(Path(kat) / "modele" / f"{sc[:2]}_1000_s{seed}.pkl", "rb"))
+    t0, d = time.time(), pickle.load(open(Path(kat) / "modele" / f"{sc[:2]}_{N_ZYCIA}_s{seed}.pkl", "rb"))
     M, zm, R, W = d["M"], sorted(set(G.SCEN[sc][0])), [], {}
     rng = np.random.default_rng([seed, 225, int(sc[1])])
     for j in range(N_SW):
