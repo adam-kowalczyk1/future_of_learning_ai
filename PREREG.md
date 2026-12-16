@@ -2686,3 +2686,17 @@ Po obcięciu albo pominięciu przejść > 0,15 m zmiana sukcesu po 300 pchnięci
 
 ### Dopisek 1 do Iteracji 122 (E21) — pilot, ziarna 134–135 (2026-12-16 10:39; PRZED pełnym biegiem; kryteria i parametry bez zmian)
 Kryteria techniczne spełnione: (1) 18 żyć i 4 zestawy zadań bez błędów; (2) brak ostrzeżeń kontroli danych, największe przesunięcie 0,108 m; (3) H wobec K0: błąd niższy o 25–29% w S3 i S4; (4) powtórzone życie S3/134 identyczne; (5) szacunek ok. 1,2 h na życia i 0,3 h na zadania. Kolejność: 24 ziarna × 9 scenariuszy → analiza → zadania tylko przy spełnionych T1 i T2 → budżet 4000 (12 ziaren, S1, S3, S4).
+
+### Dopisek 2 do Iteracji 122 (E21) — wyniki przewidywania (2026-12-16, zapisane PRZED poznaniem wyników zadań i życia po 4000 pchnięć)
+Bieg: 24 ziarna × 9 scenariuszy = 216/216 żyć, bez błędów i ostrzeżeń kontroli danych, największe przesunięcie 0,118 m. Pliki `logs/E21/bieg/`, analiza `analiza_1000.json`. Niezależne przeliczenie z surowych plików (`scripts/E21_sprawdzenie.py`, inny kod i przedziały t-Studenta) daje te same średnie; błąd CREATE policzony od zera z sześciu zapisanych modeli zgadza się do 10⁻¹⁵.
+- **T1 spełniony:** S3 i S4, błąd CREATE niższy od K0 o 7,0% [98,3%: 4,9; 9,1].
+- **T2 spełniony:** 0 zbędnych osi w 48 życiach.
+- **Werdykt CREATE: POTWIERDZONE.** Dotyczy wyłącznie tego, co mierzą T1 i T2: robot tworzy użyteczną zmienną i nie tworzy jej bez powodu.
+- **T3 równoważny:** CREATE wobec najlepszej stałej liczby osi (K2, wybrana po fakcie) −0,2% [−1,4; +1,0]. **Zgodnie z zapisem: tworzenie osi w trakcie życia nie daje przewagi nad stałą liczbą.**
+- WYBÓR (liczba osi wybrana raz, po życiu) lepszy od CREATE: CREATE ma błąd wyższy o 2,8% [2,1; 3,7].
+- S7: nowa oś po połowie życia w 25% żyć, w kontroli S2 też 25%; różnica 0,00 [−0,25; +0,25]. **Nowego czynnika robot nie wykrywa.**
+- S8: kryterium zachowania wiedzy formalnie spełnione (−3,7% [−5,9; −1,6]), ale **puste**: w żadnym z 24 żyć nie było jeszcze osi przed środkową tercją, więc nie było czego zapomnieć.
+- S6: przed zerwaniem związku −6,8% [−10,0; −3,8], po nim −13,7% [−16,3; −11,2] wobec K0.
+- S5b: oś w 24/24 żyć, bez zysku w nowych światach (+0,5% [−0,4; +1,5]). Ograniczenie zapisane z góry.
+- Przewidywania: T1 (0,65), T2 (0,9), POTWIERDZONE (0,6), WYBÓR lepszy (0,5), S8 (0,6, choć pusto), S5b (0,95) zaszły; S7 (0,25) nie zaszło; T3 równoważny miał 0,3 (najwięcej dawałem „gorszemu”, 0,35).
+Analizy eksploracyjne osobno: `scripts/E21_dodatki.py` → `dodatki.json`, `koszt.json`.
