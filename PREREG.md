@@ -2630,7 +2630,7 @@ Po obcięciu albo pominięciu przejść > 0,15 m zmiana sukcesu po 300 pchnięci
 24 ziarna 454–477, bez odstępstw. Przedziały 98,3%. **4000:** ODK − MIX +0,067 [+0,019; +0,115], − C0 +0,080 [+0,039; +0,121], − ODWR +0,206 [+0,167; +0,244]: **POTWIERDZONE.** **1000 (drugorzędny):** +0,0503 [+0,023; +0,082], +0,049 [+0,014; +0,091], +0,116 [+0,070; +0,163]: **POTWIERDZONE**, średnia tuż nad progiem 0,05.
 **Przewidywania:** 4000 POTWIERDZONE (0,9) trafione; 1000 POTWIERDZONE (0,3) zaszło; efekt przy 4000 mniejszy niż +0,119 (0,55) trafione. Efekt przy 4000 z pierwszych ziaren był zawyżony; miarodajna jest replikacja.
 
-### Dopisek 2 do Iteracji 120 (E20) — zgoda na pełny bieg i analizy drugorzędne (zapisane 2026-12-16 06:51, PRZED pełnym biegiem; kryterium główne bez zmian)
+### Dopisek 2 do Iteracji 120 (E20) — zgoda na pełny bieg i analizy drugorzędne (zapisane 2026-12-16 06:50, PRZED pełnym biegiem; kryterium główne bez zmian)
 **Zgoda użytkownika** (2026-12-16 rano): pełny E20 lokalnie, 0 USD, wszystkie budżety 200/500/1000/4000, z testem przy 4000 jako **drugorzędnym**. **O werdykcie E20 decyduje wyłącznie kryterium główne przy 1000** (bez zmian względem wpisu wyżej).
 **Test drugorzędny, 4000:** ta sama reguła co przy 1000 (B4000 − A4000, − D4000, − F4000; przedziały 98,3%; próg +0,05). Nie ma korekty za drugi budżet, więc dodatni wynik tylko przy 4000 jest wskazówką do replikacji, a nie potwierdzeniem E20.
 **Nowe ramiona (wszystkie drugorzędne, te same konfiguracje i losowania):**
