@@ -18,6 +18,9 @@ def wczytaj(n):
     R = {}
     for f in sorted(glob.glob(str(KAT / f"S*_{n}_s*.json"))):
         r = json.loads(Path(f).read_text())
+        dod = KAT / "ocena_4000" / f"{Path(f).name.split('_')[0]}_s{r['seed']}.json"
+        if n == 4000 and dod.exists():  # pomiar końcowy z scripts/E21_4000.py
+            r["ocena"]["4000"] = json.loads(dod.read_text())["ocena"]
         R.setdefault(Path(f).name.split("_")[0], {})[r["seed"]] = r
     return R
 
@@ -75,12 +78,12 @@ def main(n):
     R = wczytaj(n)
     o = dict(n_zycia=n, osie=osie(R), kontrola=sorted({x for q in R.values() for r in q.values() for x in r["kontrola"]}), maks_m=max(r["maks_m"] for q in R.values() for r in q.values()))
     if all(s in R for s in SZ):
-        o["budzety"] = {str(t): glowne(R, t) for t in ((200, 500, 1000) if n == 1000 else (1000, 2000, n))}
+        o["budzety"] = {str(t): glowne(R, t) for t in ((200, 500, 1000) if n == 1000 else (n,))}
         g = o["glowne"] = o["budzety"][str(n)]
         zle = [int(r["K_koncowe"] > 0) for s in ("S1", "S5a") if s in R for r in R[s].values()]
         o["T2"] = dict(zbedne=sum(zle), z=len(zle), udzial=float(np.mean(zle)), spelniony=float(np.mean(zle)) <= 0.1)
         o["werdykt_CREATE"] = "POTWIERDZONE" if g["T1"]["spelniony"] and o["T2"]["spelniony"] else "ODRZUCONE" if g["T1"]["zmiana_bledu"][1] > -5 or o["T2"]["udzial"] > 0.2 else "NIEROZSTRZYGNIĘTE"
-        o["po_k"] = {s: {a: [pr(ci([lb(r, a, n, (k,)) for r in R[s].values()])) for k in range(6)] for a in ("K1", "K2", "K4", "K6", "CREATE", "G", "H", "F średnia", "F regresja")} for s in SZ}
+        o["po_k"] = {s: {a: [pr(ci([lb(r, a, n, (k,)) for r in R[s].values()])) for k in range(6)] for a in ("K1", "K2", "K4", "K6", "CREATE", "G", "H", "F średnia", "F regresja") if all(a in r["ocena"][str(n)] for r in R[s].values())} for s in SZ if s in R}
     if "S6" in R:  # związek dwóch właściwości zerwany w połowie
         q = R["S6"].values()
         o["S6"] = {a: dict(przed=pr(ci([lb(r, a, n // 2) for r in q])), po=pr(ci([lb(r, a, n) for r in q]))) for a in ("K1", "K2", "K4", "CREATE", "H")}
