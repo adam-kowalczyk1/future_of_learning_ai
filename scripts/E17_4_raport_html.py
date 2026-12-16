@@ -81,11 +81,11 @@ def dodatki():
         h.append(las([(n, q[k]["c_wobec_MIX"], "#047857") for k, n in (("14|0.27", "14°, śliski"), ("14|0.3", "14°, znany"), ("14|0.6", "14°, szorstki"), ("masa x2 |14", "14°, masa ×2"), ("naped 0,7 |0", "krótszy napęd"), ("-14", "−14°"), ("bok 14", "14° w bok"))], "Zmiana błędu po użyciu zmiennej", -0.6, 0.6, 0, "prawo", True) + "</div>")
     if f:
         N = {"MIX": "bez kontekstu", "ORACLE": "zna świat", "pomieszany": "kontekst losowy", "podmieniony": "kontekst drugiego świata", "usuniety": "kontekst usunięty", "prosta": "prosta statystyka reszt", "dryf": "goły dryf bez modelu"}
-        h.append("<h2>Próby obalenia (eksploracyjnie)</h2><div class='r'>" + las([(N[k], v, KOL["ODKRYTY"] if k in ("prosta", "dryf") else "#b91c1c") for k, v in f["blad_wobec_wlasciwego"].items()], "Błąd wobec właściwego kontekstu odkrytego", -0.5, 3, 0, "lewo", True))
+        h.append("<h2>Próby obalenia (eksploracyjnie)</h2><div class='r'>" + las([(N[k], v, KOL["ODKRYTY"] if k in ("prosta", "dryf") else "#b91c1c") for k, v in f["blad_wobec_wlasciwego"].items()], "Błąd wobec właściwego kontekstu odkrytego", -0.5, 3, -0.5, "lewo", True))
         h.append(las([(N[k], v, "#1d4ed8") for k, v in f["koszt_minus_wlasciwy"].items()], "Koszt po jednym ruchu: różnica [mm + °]", -4, 14, -4, "lewo") + "</div>")
     if ob:
         O_ = {"prostokat_z_nauki": "prostokąt z dzieciństwa", "szorstki_ciezszy": "cięższy i szorstki", "mniejszy": "mniejszy", "sliski": "śliski", "kwadrat": "kwadrat"}
-        h.append("<h2>Inny przedmiot, bez douczania (eksploracyjnie)</h2><div class='r'>" + las([(O_[k], v["wobec_MIX"]["ODKRYTY"][4], KOL["ODKRYTY"]) for k, v in ob["obiekty"].items()], "ODKRYTY: zmiana błędu wobec modelu bez kontekstu", -0.6, 0.4, 0, "prawo", True) + "</div>")
+        h.append("<h2>Inny przedmiot, bez douczania (eksploracyjnie)</h2><div class='r'>" + las([(f"{O_[k]}, {d}°", v["po_swiatach_k5"][d]["ODKRYTY"], {"0": "#6b7280", "14": "#b45309"}[d]) for k, v in ob["obiekty"].items() for d in ("0", "14")], "ODKRYTY: zmiana błędu wobec modelu bez kontekstu", -0.6, 0.4, 0, "prawo", True) + "</div>")
     if r:
         h.append("<h2>Replikacja E17-1: skąd brała się „szkoda uczenia na stole”</h2><div class='r'>")
         for k, t in (("delta", "Stoły: zmiana sukcesu po 300 pchnięciach"), ("stary", "Stary świat: zmiana sukcesu")):

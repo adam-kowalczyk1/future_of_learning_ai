@@ -19,6 +19,8 @@ for ob in R[0]["obiekty"]:
     v["jest_co_odzyskac"] = v["ORACLE_wobec_MIX"][2] < 0
     v["odzyskane_k5"] = {a: iloraz((L["MIX"] - L[a])[:, 4], prz) for a in v["wobec_MIX"]} if v["jest_co_odzyskac"] else None
     v["uzyteczna"] = {a: v["wobec_MIX"][a][4][2] < 0 for a in v["wobec_MIX"]}
+    b = lambda a, d: np.log([np.ravel(r["obiekty"][ob]["blad"][a][d]) for r in R])
+    v["po_swiatach_k5"] = {d: dict(ODKRYTY=wzgl(b("ODKRYTY", d)[:, 4] - b("MIX", d)[:, 0]), ORACLE=wzgl(b("ORACLE", d)[:, 0] - b("MIX", d)[:, 0])) for d in ("0", "14")}
     o["obiekty"][ob] = v
     f = lambda x: f"{x[0]:+.2f} [{x[1]:+.2f}; {x[2]:+.2f}]"
     print(f"{ob:18s} ORACLE {f(v['ORACLE_wobec_MIX'])} | k=5 wobec MIX", {a: f(x[4]) for a, x in v["wobec_MIX"].items()}, "| odzyskane ODKRYTY", v["odzyskane_k5"] and f(v["odzyskane_k5"]["ODKRYTY"]), "| AUC", [round(x[0], 2) for x in v["auc"]])

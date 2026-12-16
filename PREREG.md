@@ -2566,6 +2566,14 @@ Pilot działa (testy 4/4), 10 min na ziarno, decyzja planisty ok. 40 ms na jedny
 **Odczyt:** część wariancji średniego c między 12 światami siatki wyjaśniona samym kątem i samym dryfem (R², po ziarnie); zmiana c z tarciem przy stałym 14°. H_dryf wspierana, jeśli R²(dryf) − R²(kąt) > 0 (przedział bez 0) i c przy 14° rośnie, gdy tarcie maleje. Czy kontekst rozróżnia przyczyny: czy c zmienia się przy zmianie masy i napędu na płaskim stole.
 **Przewidywania:** H_dryf wspierana 0,9; c niewrażliwe na masę 0,8; przy −14° c „nasyca się” po stronie 0° i błąd z c nie jest mniejszy niż MIX 0,7; najlepsze stałe c nie pomaga przy zmianie napędu 0,6.
 
+### Dopisek 6 do Iteracji 115 (E17-4) — wyniki i ocena przewidywań (2026-12-16 01:15; kryteria bez zmian)
+Wykonano wszystko: A (24 PR + 12 KW), B (24 PR), budżet 1000 (24 + 12), ODKRYTY dla wszystkich, testy eksploracyjne z dopisków 3–5. Bez odstępstw od protokołu.
+**Werdykty (PR, A, k = 5):** warunek wstępny spełniony (ORACLE −53% błędu). EST 0,37 [0,34; 0,41] **ODRZUCONE**. ENC 0,43 [0,40; 0,45] **ODRZUCONE**. ODKRYTY 0,72 [0,69; 0,75] **POTWIERDZONE** (ramię dodane po pilocie, przed obejrzeniem wyników głównych).
+**Przewidywania główne:** EST POTWIERDZONE (0,6) — nietrafione; ENC POTWIERDZONE (0,6) — nietrafione; BAYES R(5) > 0,8 (0,7) — nietrafione (0,77); ENC − MIX > +0,05 w sukcesie (0,15) — nie zaszło; POM w granicach 5% od MIX (0,85) — trafione; interpolacja 7° z R(5) > 0,5 (0,6) — nietrafione (7° kontekst szkodzi); przy 1000 ENC gorszy niż przy 4000 (0,85) — trafione.
+**Inny przedmiot:** użyteczna (średnio z 0° i 14°) dla szorstkiego, mniejszego i śliskiego prostokąta, nie dla kwadratu; osobno przy 14° szkodzi dla szorstkiego (+14%) i kwadratu (+15%). Rozróżnienie światów przy k = 5 > 0,8 dla wszystkich prostokątów — trafione (0,89–0,98).
+**Falsyfikacja:** reprezentacja „używana” (podmiana: błąd +240%, koszt jednego ruchu +9,0, sukces −0,092). „Niezastąpiona prostą statystyką” według zapisanego kryterium: tak, ale różnica to tylko +5% [+3; +9] błędu. Szum ×3: R(5) = 0,27, czyli poniżej 0,5.
+**Znaczenie zmiennej:** H_dryf wspierana (R² 0,89 wobec 0,68; różnica 0,22 [0,18; 0,25]); masa bez wpływu — trafione; −14° bez poprawy (0,7) — nietrafione (−30%); napęd 0,7: najlepsze stałe c −9% na płaskim i −2% na pochylonym stole.
+
 ## Iteracja 120 — E20: nowe czynności w nieznanych warunkach, jeden model + ODKRYTY kontekst (tylko symulacja, Mac, 0 USD; PRZED pilotem; 2026-12-15 23:10, zegar systemowy; **pełny bieg wymaga osobnej zgody użytkownika**)
 
 **Skąd:** polecenie użytkownika (2026-12-15). Plan: `plans/E20.json`, kod: `scripts/E20.py`. Łączy model świata i planistę E19 z mechanizmem ODKRYTY z E17-4. Zmysły z E18 tylko, jeśli E18-0 je potwierdzi.

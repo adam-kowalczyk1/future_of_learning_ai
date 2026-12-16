@@ -4,7 +4,7 @@ Stan na noc 15/16.12.2026. **Nic z tego nie jest zaimplementowane.** Liczby poch
 
 ## Co już wiemy i co ogranicza oba pomysły
 - **Jedna ukryta liczba działa bez etykiet** (ODKRYTY, 24 ziarna): odzyskuje 0,72 [0,69; 0,75] przewagi modelu znającego świat po 5 pchnięciach.
-- **Ta liczba opisuje dryf klocka, nie kąt stołu.** Przy 14° i dużym tarciu pokazuje „stół poziomy” (szczegóły w `RAPORT_E17_4.md`). Robot znalazł to, co było potrzebne do przewidywania w jego dzieciństwie, i nic więcej.
+- **Ta liczba opisuje dryf klocka, nie kąt stołu.** Przy 14° i dużym tarciu pokazuje łagodniejszy stół i wtedy szkodzi (szczegóły w `RAPORT_E17_4.md`). Robot znalazł to, co było potrzebne do przewidywania w jego dzieciństwie, i nic więcej.
 - **Wyuczona „wartość doświadczenia” nie zadziałała** (E16: −0,009 [−0,021; +0,003]). Każda propozycja aktywnego wyboru musi wyjaśnić, dlaczego tym razem będzie inaczej.
 
 ---
@@ -55,7 +55,7 @@ Stan na noc 15/16.12.2026. **Nic z tego nie jest zaimplementowane.** Liczby poch
 Uczciwie: robot wypełnił treścią zmienną, którą dla niego zarezerwowaliśmy. **Nie odkrył, że zmienna jest potrzebna.** To dopiero pytanie E21.
 
 ## Mechanizmy i ich słabe strony
-1. **Wykrycie brakującej zmiennej.** Sygnał: reszty przewidywalne z niedawnej historii, choć najlepsze c już wybrano. Pilot pokazuje taki przypadek: przy krótszym ruchu napędu najlepsze c prawie nic nie poprawia. *Słabość:* brak zmiennej i za mała sieć dają podobny objaw. Rozróżnia je test: czy pomaga historia, czy tylko więcej wag.
+1. **Wykrycie brakującej zmiennej.** Sygnał: reszty przewidywalne z niedawnej historii, choć najlepsze c już wybrano. Taki przypadek widać przy krótszym ruchu napędu: najlepsze c zmniejsza błąd tylko o 2–9% (12 ziaren). *Słabość:* brak zmiennej i za mała sieć dają podobny objaw. Rozróżnia je test: czy pomaga historia, czy tylko więcej wag.
 2. **Tworzenie zmiennej.** Dodać drugi wymiar c i zostawić go tylko, gdy zmniejsza błąd na **odłożonych blokach** dzieciństwa o więcej niż koszt (kryterium długości opisu albo wiarygodność brzegowa). *Znane:* nieskończone mieszaniny modeli świata ([Xu i in. 2020](https://lacuna.tiptreesystems.com/work/task-agnostic-online-reinforcement-learning-with-an-infinite/version/art_03fce3a23b844d87be09780b9162fbb5)), które same dodają światy. Dodają jednak **przypadki**, a nie **osie**, więc nie składają „stromo” ze „ślisko”.
 3. **Rozdzielanie pomieszanych właściwości.** Nachylenie i tarcie dają ten sam dryf. [Locatello i in. 2019](http://proceedings.mlr.press/v97/locatello19a.html) dowodzą, że bez dodatkowych założeń rozdzielenie czynników z samych obserwacji jest niemożliwe. **Robot ma jednak działanie.** Może pchnąć w górę i w dół stołu albo zmienić przedmiot przy tym samym stole. Rozdzielenie jest więc możliwe tylko przez eksperyment, co łączy E21 z Częścią I.
 4. **Łączenie powtarzających się zależności.** Dwie zmienne zawsze zmieniające się razem zastąpić jedną. *Słabość:* to samo zjawisko, które w naszym dzieciństwie skleiło kąt z dryfem. Łączenie jest bezpieczne tylko odwracalnie.
