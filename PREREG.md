@@ -2593,3 +2593,9 @@ Wykonano wszystko: A (24 PR + 12 KW), B (24 PR), budżet 1000 (24 + 12), ODKRYTY
 ### Dopisek 1 do Iteracji 120 (E20) — pilot na ziarnie 120 (2026-12-15 23:30; pełny bieg NIE uruchomiony, czeka na decyzję użytkownika)
 Pilot działa (testy 2/2), 18 min na ziarno, czyli ok. 1,5 h na 24 ziarna przy 5 procesach. **Wykonalność spełniona:** PRAWDA 0,78–1,00 w każdym świecie. Kontrola danych: wszystkie światy przechodzą poza 16°, gdzie 3,5% przejść jest o ponad 60 mm dłuższych niż pchnięcie (klocek blisko samoczynnego zsuwania, maks. 0,14 m, bez zjazdów); świat zostaje, bo PRAWDA osiąga tam 0,89. Protokół bez zmian.
 Wynik pilota (jedno ziarno, bez wniosków; `logs/E20/analiza_e20_pilot.json`): A1000 0,60, B1000 0,56, C1000 0,57, D1000 0,56, F1000 0,49. Przewidywania po pilocie: POTWIERDZONE 0,03; ODRZUCONE 0,75.
+
+### Dopisek 3 do Iteracji 118 (E18-0) — wyniki i ocena przewidywań (2026-12-16 03:20; kryteria bez zmian)
+Wykonano wszystko: 24 ziarna 300–323, 20 przedmiotów testowych na ziarno, budżet 1000, odporność, utrata zmysłu i odczyt z etykietami. Bez odstępstw od protokołu.
+**Bramka** spełniona: ORACLE wobec A przy k = 0 −21,8% [−24,8; −19,0]. **T1** (dźwięk ponad ruch): słaby +5,9% [+4,5; +7,4], silny +4,2% [+2,9; +5,7] błędu wobec A: **ODRZUCONE** oba. **T2** (dźwięk ponad obciążenie): słaby +5,1% [+4,0; +6,3], silny +5,3% [+4,1; +6,4] wobec E: **ODRZUCONE** oba. Dźwięk właściwy lepszy od pomieszanego o 2–5% we wszystkich testach.
+**Drugorzędne:** E wobec A −2,1% [−3,0; −1,2]; E_id wobec E −2,3% [−3,0; −1,6]; interakcje do jakości A po 10: E 7,6 [5,4; 9,6], E_id 3,9 [3,2; 6,1], B i F nie osiągają do 20 (punktowo). Dźwięk „szkodliwy” we wszystkich 16 warunkach odporności (+5…+25%).
+**Przewidywania:** bramka (0,85) trafione; T2 ODRZUCONE (0,85 / 0,8) trafione; T1 i T2 POTWIERDZONE (0,02–0,07) nie zaszły; E lepszy od A (0,5) zaszło; F szkodliwy w „wszystko naraz” (0,6) trafione; E_id wyraźnie lepszy od E (0,6) trafione.

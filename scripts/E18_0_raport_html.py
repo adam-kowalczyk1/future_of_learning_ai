@@ -23,12 +23,12 @@ def main(wyj, pilot=False):
          "svg{max-width:100%;height:auto;font:12px system-ui,sans-serif}svg text{fill:#374151}.t{font-weight:600;font-size:13px}.m{font-size:11px}.zle{fill:#fee2e2}.siatka{stroke:#e5e7eb}.zero{stroke:#374151}.prog{stroke:#6b7280;stroke-dasharray:4 4}"
          ".r{display:flex;flex-wrap:wrap;gap:20px}table{border-collapse:collapse;font-size:13px}td,th{border:1px solid #d1d5db;padding:4px 8px;text-align:left}.tw{overflow-x:auto}.w{border:1px solid #d1d5db;background:#f9fafb;padding:12px 16px}</style></head><body>"]
     h.append("<h1>E18-0: czy dźwięk mówi robotowi więcej niż ruch i obciążenie napędów?</h1>" + (wst.read_text() if wst.exists() and not pilot else ""))
-    h.append("<h2>Błąd przewidywania na nowych przedmiotach</h2><p>20 przyszłych pchnięć każdego nowego przedmiotu, wagi zamrożone. Mniej = lepiej. Pasmo: przedział 95% po ziarnach.</p><p>" + " &nbsp; ".join(f"<b style='color:{KOL[x]}'>{NAZ[x]}</b>" for x in ("A", "B", "E", "F", "ORACLE")) + "</p><div class='r'>")
+    h.append("<h2>Błąd przewidywania na nowych przedmiotach</h2><p>20 przyszłych pchnięć każdego nowego przedmiotu, wagi zamrożone. Mniej = lepiej. Pasmo: przedział 95% po ziarnach. Testy niżej porównują ramiona w parach, w tym samym ziarnie, więc różnica może być pewna, mimo że pasma się nakładają.</p><p>" + " &nbsp; ".join(f"<b style='color:{KOL[x]}'>{NAZ[x]}</b>" for x in ("A", "B", "E", "F", "ORACLE")) + "</p><div class='r'>")
     v = [x[0] for q in ("A", "ORACLE") for x in a["krzywe"][q]]
     lo, hi = round(min(v) - 0.03, 2), round(max(v) + 0.03, 2)
     for s, n in SC.items():
         h.append(H.linie({x: a["krzywe"][x if x in ("A", "E", "ORACLE") else f"{x}|{s}"] for x in ("A", "B", "E", "F", "ORACLE")}, f"Dźwięk „{n}”", lo, hi, xs=KS, xlab="interakcje z nowym przedmiotem"))
-    h.append("</div><h2>Testy główne: średnia dla 1–5 interakcji</h2><p>Zmiana błędu po dodaniu dźwięku, przedziały 98,75%. Na lewo od zera dźwięk pomaga. Czerwone pole: zysk mniejszy niż wymagane 5% albo strata.</p><div class='r'>")
+    h.append("</div><h2>Testy główne: średnia dla 1–5 interakcji</h2><p>Zmiana błędu po dodaniu dźwięku, przedziały 98,75%. Na lewo od zera dźwięk pomaga. Czerwone pole: zysk mniejszy niż wymagane 5% albo strata.<br>A ruch · B ruch + dźwięk · C jak B, dźwięk pomieszany · D jak A, większa sieć · E ruch + obciążenie · F wszystko · G jak F, dźwięk pomieszany · E+ jak E, większa sieć.</p><div class='r'>")
     for s, n in SC.items():
         t = a["testy"][s]
         w_ = [(f"B wobec {x}", t["T1"]["B_wobec"][x], KOL["B"]) for x in ("A", "D", "C")] + [(f"F wobec {x}", t["T2"]["F_wobec"][x], KOL["F"]) for x in ("E", "E+", "G")]
@@ -39,7 +39,7 @@ def main(wyj, pilot=False):
             q = a["testy"][s][t]
             h.append(f"<tr><td>{n}</td><td>{SC[s]}</td>" + "".join(f"<td>{pr(q[w][x])}</td>" for x in ko) + f"<td><b>{q['werdykt']}</b></td></tr>")
     h.append("</table></div><h2>Ile interakcji do tej samej jakości?</h2><p>Punkt: ze średniej krzywej, kreska: 95% z bootstrapu. 20 oznacza, że poziomu nie osiągnięto wcześniej.</p><div class='r'>")
-    for c, n in (("blad A po 10", "do jakości, którą sam ruch daje po 10"), ("blad E po 5", "do jakości, którą ruch + obciążenie daje po 5")):
+    for c, n in (("blad A po 10", "do jakości, którą sam ruch daje po 10"), ("blad E po 5", "do jakości, którą ruch z obciążeniem daje po 5")):
         q = a["interakcje_do"][c]
         nz = lambda x: NAZ[x.split("|")[0]].split(" ", 1)[0] + (" " + SC[x.split("|")[1]] if "|" in x else "") if x != "E_id" else "obc. idealne"
         h.append(las([(nz(x), v, KOL[x.split("|")[0]]) for x, v in q.items()], "Interakcje " + n, 0, 20, 20, "prawo").replace("+", ""))
