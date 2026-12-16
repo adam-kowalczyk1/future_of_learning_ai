@@ -1,0 +1,142 @@
+{
+ "brak zmiennej | 1000": {
+  "wykryto": 0.2,
+  "liczba": 0.2,
+  "powt": 20
+ },
+ "brak zmiennej | 4000": {
+  "wykryto": 0.1,
+  "liczba": 0.1,
+  "powt": 10
+ },
+ "szum ×3 | 1000": {
+  "wykryto": 0.25,
+  "liczba": 0.25,
+  "powt": 20
+ },
+ "szum ×3 | 4000": {
+  "wykryto": 0.1,
+  "liczba": 0.1,
+  "powt": 10
+ },
+ "odstające 3% | 1000": {
+  "wykryto": 0.15,
+  "liczba": 0.15,
+  "powt": 20
+ },
+ "odstające 3% | 4000": {
+  "wykryto": 0.1,
+  "liczba": 0.1,
+  "powt": 10
+ },
+ "jednorazowa anomalia | 1000": {
+  "wykryto": 0.35,
+  "liczba": 0.65,
+  "powt": 20
+ },
+ "jednorazowa anomalia | 4000": {
+  "wykryto": 0.4,
+  "liczba": 0.5,
+  "powt": 10
+ },
+ "za słaby model | 1000": {
+  "wykryto": 1.0,
+  "liczba": 2.2,
+  "powt": 20
+ },
+ "za słaby model | 4000": {
+  "wykryto": 1.0,
+  "liczba": 2.9,
+  "powt": 10
+ },
+ "1 oś, siła 0.1 | 1000": {
+  "wykryto": 1.0,
+  "liczba": 1.85,
+  "powt": 20
+ },
+ "1 oś, siła 0.1 | 4000": {
+  "wykryto": 1.0,
+  "liczba": 2.6,
+  "powt": 10
+ },
+ "1 oś, siła 0.3 | 1000": {
+  "wykryto": 1.0,
+  "liczba": 2.7,
+  "powt": 20
+ },
+ "1 oś, siła 0.3 | 4000": {
+  "wykryto": 1.0,
+  "liczba": 3.9,
+  "powt": 10
+ },
+ "1 oś, siła 1.0 | 1000": {
+  "wykryto": 1.0,
+  "liczba": 3.5,
+  "powt": 20
+ },
+ "1 oś, siła 1.0 | 4000": {
+  "wykryto": 1.0,
+  "liczba": 4.9,
+  "powt": 10
+ },
+ "2 osie, siła 0.1 | 1000": {
+  "wykryto": 1.0,
+  "liczba": 2.95,
+  "powt": 20
+ },
+ "2 osie, siła 0.1 | 4000": {
+  "wykryto": 1.0,
+  "liczba": 4.9,
+  "powt": 10
+ },
+ "2 osie, siła 0.3 | 1000": {
+  "wykryto": 1.0,
+  "liczba": 3.9,
+  "powt": 20
+ },
+ "2 osie, siła 0.3 | 4000": {
+  "wykryto": 1.0,
+  "liczba": 6.3,
+  "powt": 10
+ },
+ "2 osie, siła 1.0 | 1000": {
+  "wykryto": 1.0,
+  "liczba": 4.8,
+  "powt": 20
+ },
+ "2 osie, siła 1.0 | 4000": {
+  "wykryto": 1.0,
+  "liczba": 7.1,
+  "powt": 10
+ },
+ "4 osie, siła 0.1 | 1000": {
+  "wykryto": 1.0,
+  "liczba": 4.25,
+  "powt": 20
+ },
+ "4 osie, siła 0.1 | 4000": {
+  "wykryto": 1.0,
+  "liczba": 7.3,
+  "powt": 10
+ },
+ "4 osie, siła 0.3 | 1000": {
+  "wykryto": 1.0,
+  "liczba": 5.85,
+  "powt": 20
+ },
+ "4 osie, siła 0.3 | 4000": {
+  "wykryto": 1.0,
+  "liczba": 9.2,
+  "powt": 10
+ },
+ "4 osie, siła 1.0 | 1000": {
+  "wykryto": 1.0,
+  "liczba": 6.9,
+  "powt": 20
+ },
+ "4 osie, siła 1.0 | 4000": {
+  "wykryto": 1.0,
+  "liczba": 9.9,
+  "powt": 10
+ }
+}
