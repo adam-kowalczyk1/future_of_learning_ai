@@ -77,7 +77,7 @@ def osie(R):
 def main(n):
     R = wczytaj(n)
     o = dict(n_zycia=n, osie=osie(R), kontrola=sorted({x for q in R.values() for r in q.values() for x in r["kontrola"]}), maks_m=max(r["maks_m"] for q in R.values() for r in q.values()))
-    if all(s in R for s in SZ):
+    if all(s in R for s in SZ) or n == 4000:  # przy 4000 (drugorzędnie) średnia z dostępnych S1, S3, S4
         o["budzety"] = {str(t): glowne(R, t) for t in ((200, 500, 1000) if n == 1000 else (n,))}
         g = o["glowne"] = o["budzety"][str(n)]
         zle = [int(r["K_koncowe"] > 0) for s in ("S1", "S5a") if s in R for r in R[s].values()]
@@ -113,7 +113,7 @@ def main(n):
     for t, g in o.get("budzety", {}).items():
         print(f"--- po {t}: zmiana błędu wobec K0 [%], średnia S1–S4 | S1 S2 S3 S4")
         for a, v in sorted(g["sredni_blad"].items(), key=lambda q: q[1][0]):
-            print(f"  {a:12s} {f(v):28s}", " ".join("%+6.1f" % g["po_scenariuszach"][a][s][0] for s in SZ))
+            print(f"  {a:12s} {f(v):28s}", " ".join("%+6.1f" % g["po_scenariuszach"][a][s][0] for s in SZ if s in R))
         print("  T1", f(g["T1"]["zmiana_bledu"]), g["T1"]["spelniony"], "| T3 wobec", g["T3"]["wobec"], f(g["T3"]["zmiana_bledu"]), g["T3"]["odczyt"])
     for k in ("T2", "werdykt_CREATE", "S6", "S7", "S8", "stary_odkryty", "losowe_osie", "znaczenie_osi", "kontrola", "maks_m"):
         if k in o:
