@@ -2820,3 +2820,10 @@ Analizy eksploracyjne osobno: `scripts/E21_dodatki.py` → `dodatki.json`, `kosz
 1. **Rozpoznawanie nowego świata:** najwyżej 5 wykonanych poleceń, także gdy robot nie widzi klocka. Pierwsza wersja próbowała bez końca, aż trafi na widoczny klocek. Poprawka dotyczy tylko testów, nie dzieciństwa.
 2. **V2 (sieć z samego ruchu):** tło z ok. 60 sąsiednich zdjęć zamiast z całego życia. W pilocie zgodność jego własnych etykiet z prawdą (IoU) wzrosła z 0,26 do 0,64. Przyczyna błędu: osłabiony napęd ustawia ramię inaczej w każdej serii, więc robot brał cień własnego ramienia za przedmiot. Poprawka działa na korzyść V2, czyli przeciw V3.
 3. **V1s:** na ziarnie 143 dostrojenie wybrało te same ustawienia co V1. Zostawiam siatkę bez zmian; jeśli tak wyjdzie na większości ziaren, piszę, że ręczny próg był już dobrze dobrany.
+
+### Dopisek 3 do Iteracji 124 (E23) — demonstracja, film i EKSPLORACYJNA krzywa nauki całego robota (2026-12-16 20:39, zegar systemowy; wyników testów E23 jeszcze nie ma)
+**Skąd:** polecenie użytkownika (film dokumentujący naukę jednego robota). Nie zmienia werdyktów W1–W4.
+1. **Film:** ziarno 540 (pierwsze), życie „S3 z”, w zadaniach światy 0 i 1 (znany i nowy wygląd) oraz świat 0 z przestawioną kamerą, wszystkie trzy zadania, udane i nieudane. Wybór zapisany przed obejrzeniem jakiegokolwiek wyniku ziarna 540. Przebiegi powtarzane są z nagrywaniem stanów; skrypt sprawdza, że pchnięcia i wyniki są te same co w biegu.
+2. **Krzywa nauki całego robota:** sukces pierwszej próby po 0, 10, 50, 100, 250, 500 i 1000 interakcjach, 24 ziarna × 8 światów × 3 zadania, oczy V1, te same światy co w komórce D. Model uczy się tylko z pchnięć, które zmieściły się w pierwszych e interakcjach. Punkt 0 to ruchy losowe. Etap 1000 musi odtworzyć wynik biegu. Kod: `scripts/DEMO_statystyka.py`.
+3. **Co już widziałem:** tylko ziarno pilotażowe 143: 0,00; 0,00; 0,67; 0,50; 0,50; 0,58; 0,62. Sugeruje to, że większość zysku przychodzi po pierwszych kilkudziesięciu pchnięciach.
+**Przewidywania:** 1000 lepsze od 100 (cały przedział 95% > 0) 0,6; 1000 lepsze od 500 0,2; już po 50 interakcjach co najmniej połowa końcowego zysku wobec ruchów losowych 0,7.
