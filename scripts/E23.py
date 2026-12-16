@@ -23,11 +23,11 @@ from src.sim import pchanie as PP  # noqa: E402
 P, T, O, E9, SK, A = G.P, G.T, G.O, G.P.E9, G.SK, G.A
 OUT, PR = Path("logs/E23"), PP.PROSTOKAT
 WAR = {"dzieciństwo": {}, "ciemniej": dict(jasnosc=0.45), "jaśniej": dict(jasnosc=1.5), "lampa z boku": dict(kierunek=(-0.5, 0.05)), "ciepłe światło": dict(barwa=(1.15, 0.95, 0.65)), "wzór na stole": dict(faktura=True),
-       "kamera przestawiona": dict(przes_mm=(4.0, -3.0, 3.0), obrot_deg=(0.4, -0.3, 0.5)), "czerwony klocek": dict(klocek_rgb=(0.78, 0.18, 0.14)), "szary klocek": dict(klocek_rgb=(0.40, 0.39, 0.37)), "elipsa": dict(ksztalt="elipsa"), "walec": dict(ksztalt="walec")}
+       "kamera przestawiona": dict(przes_mm=(4.0, -3.0, 3.0), obrot_deg=(0.4, -0.3, 0.5)), "czerwony klocek": dict(klocek_rgb=(0.78, 0.18, 0.14)), "szary klocek": dict(klocek_rgb=(0.40, 0.39, 0.37)), "zielony klocek": dict(klocek_rgb=(0.20, 0.55, 0.25)), "błyszczący klocek": dict(polysk=1.0), "ciemny stół": dict(stol_rgb=(0.30, 0.27, 0.25)), "niebieskawy stół": dict(stol_rgb=(0.50, 0.58, 0.68)), "elipsa": dict(ksztalt="elipsa"), "walec": dict(ksztalt="walec")}
 
 
 class Wzrok:
-    """Obraz → poza. tryb: V1 | V2 | V2N | V3. Stan klocka z symulatora nie wchodzi do tej klasy."""
+    """Obraz → poza. tryb: V1 | V2 | V2N | V3 (maska z sieci, pomiar geometrią) | V3S (sama sieć nauczona przez V1, bez reguły barwy, zdjęcia pustego stołu i dopasowania bryły). Stan klocka z symulatora nie wchodzi do tej klasy."""
 
     def __init__(s, tryb, kam, tlo=None, siec=None, half=PR.half):
         s.tryb, s.kam, s.tlo, s.siec, s.ramie = tryb, kam, tlo, siec, kam.maska_ramienia()
@@ -103,8 +103,8 @@ def swiat(u, seed):
     return A.ustaw(Wizyjny(k, seed=seed, lata=False), tx, ty, dr), k
 
 
-def kamera(k, ktora, war=None, seed=0):
-    return K.Kamera(k, ktora, K.Warunki(**(war or {})), seed, poza=K.POZA[ktora])
+def kamera(k, ktora, war=None, seed=0, droga=1.0):
+    return K.Kamera(k, ktora, K.Warunki(**(war or {})), seed, poza=K.POZA[ktora], droga=droga)
 
 
 def puste(ktora, seed=0):
@@ -198,7 +198,7 @@ def uczenie(kam, seed, n):
 
 
 def wczytaj_siec(nm, kam, seed):
-    s = W.Siec(); s.load_state_dict(torch.load(OUT / "pilot" / f"{nm}_{kam}_s{seed}.pt")); return s.eval()
+    nm, s = "V3" if nm == "V3S" else nm, W.Siec(); s.load_state_dict(torch.load(OUT / "pilot" / f"{nm}_{kam}_s{seed}.pt")); return s.eval()
 
 
 def ocena(kam, seed, n):
@@ -218,6 +218,47 @@ def ocena(kam, seed, n):
         o[nw] = {k: dict(mm=float(np.nanmedian([q[0] for q in v])), mm_p90=float(np.nanquantile([q[0] for q in v], .9)), st=float(np.nanmedian([q[1] for q in v])), st_p90=float(np.nanquantile([q[1] for q in v], .9)), brak=float(np.mean([q[2] for q in v]))) if not all(q[2] for q in v) else dict(brak=1.0) for k, v in E.items()}
         print(f"{kam} {nw:20s}", " | ".join(f"{k} " + (f"{q['mm']:.1f} mm ({q['mm_p90']:.1f}) {q['st']:.1f}° ({q['st_p90']:.0f}) brak {100 * q['brak']:.0f}%" if "mm" in q else "brak 100%") for k, q in o[nw].items()), flush=True)
     (OUT / "pilot" / f"ocena_{kam}_s{seed}.json").write_text(json.dumps(o, indent=1, ensure_ascii=False))
+
+
+def krzywa(kam, seed, n):
+    """Ile własnych pchnięć i ile klatek trzeba, żeby nauczyć się widzieć. Klatki dodatkowe: kolejne zdjęcia tej samej nieruchomej sceny. Nauczyciel: V1. Tyle samo kroków nauki zawsze."""
+    d = np.load(OUT / "pilot" / f"zdjecia_{kam}_s{seed}.npz"); S, c, t = d["S"], kamera(PR, kam), puste(kam, seed); w = PP.Pchanie(PR, seed=seed, lata=False)
+    f = OUT / "pilot" / f"krzywa_{kam}_s{seed}.json"; o = json.loads(f.read_text()) if f.exists() else {}
+    for ip in (10, 50, 100, 250, 500, 1000):
+        for kl in (2, 10):
+            k = f"{ip}x{kl}"
+            if k in o or 2 * ip > len(S):
+                continue
+            Z = list(d["Z"][: 2 * ip])
+            for s_ in S[: 2 * ip] if kl > 2 else ():
+                w.reset(np.array(s_[:3])); Z += [c.zdjecie(w) for _ in range(kl // 2 - 1)]
+            M, p, ok = etykiety_geometrii(Z, c, t)
+            t0 = time.time(); siec = W.ucz(np.array(Z)[ok], M, p, seed, 1500); tn = time.time() - t0
+            o[k] = dict(interakcje=ip, klatki=len(Z), nauka_s=tn, wynik=ocen_wzrok(kam, seed, 40, {"V3": siec, "V3S": siec}, ("dzieciństwo", "ciepłe światło", "czerwony klocek", "szary klocek", "lampa z boku", "ciemny stół")))
+            f.write_text(json.dumps(o, ensure_ascii=False)); print(k, "nauka %.0f s" % tn, {a: {b: (round(q.get("mm", -1), 1), round(q.get("st", -1), 1), q["brak"]) for b, q in v.items()} for a, v in o[k]["wynik"].items()}, flush=True)
+
+
+def ocen_wzrok(kam, seed, n, sieci, warunki, tryby=None):
+    rng, o = np.random.default_rng([seed, 238]), {}; t = puste(kam, seed)
+    L = [np.array([rng.uniform(-0.115, 0.115), rng.uniform(-0.245, -0.145), rng.uniform(-np.pi, np.pi)]) for _ in range(n)]
+    th = torch.get_num_threads(); torch.set_num_threads(1)
+    for nw in warunki:
+        w = PP.Pchanie(PR, seed=seed, lata=False); c = kamera(PR, kam, WAR[nw], seed + 1); Wz = {k: Wzrok(k, c, t, v) for k, v in sieci.items()}; E = {k: [] for k in Wz}
+        for st in L:
+            w.reset(st); x = c.zdjecie(w)
+            for k, v in Wz.items():
+                e = v(x); E[k].append(blad(e, st) if e else None)
+        o[nw] = {k: dict(brak=float(np.mean([q is None for q in v])), **({} if all(q is None for q in v) else dict(mm=float(np.median([q[0] for q in v if q])), mm_p90=float(np.quantile([q[0] for q in v if q], .9)), st=float(np.median([q[1] for q in v if q])), dobrze=float(np.mean([q is not None and q[0] < 5 and (q[1] < 10 or nw == "walec") for q in v]))))) for k, v in E.items()}
+    torch.set_num_threads(th)
+    return o
+
+
+def ocena2(kam, seed, n):
+    """Uczeń a nauczyciel: V1, V3, V3S i V2N we wszystkich warunkach; „dobrze” = błąd < 5 mm i < 10°, brak odczytu liczy się jako błąd."""
+    o = ocen_wzrok(kam, seed, n, {"V1": None, "V3": wczytaj_siec("V3", kam, seed), "V3S": wczytaj_siec("V3", kam, seed), "V2N": wczytaj_siec("V2N", kam, seed)}, WAR)
+    (OUT / "pilot" / f"ocena2_{kam}_s{seed}.json").write_text(json.dumps(o, indent=1, ensure_ascii=False))
+    for k, v in o.items():
+        print(f"{k:20s}", " | ".join(f"{a} dobrze {100 * q.get('dobrze', 0):.0f}% ({q.get('mm', -1):.1f} mm, {q.get('st', -1):.1f}°, brak {100 * q['brak']:.0f}%)" for a, q in v.items()), flush=True)
 
 
 def czas(kam, seed, n=100):
@@ -243,9 +284,9 @@ ZAKL = {"stałe warunki": lambda r: {}, "zmienne światło": lambda r: dict(jasn
         "przestawiana kamera": lambda r: dict(przes_mm=tuple(r.uniform(-4, 4, 3)), obrot_deg=tuple(r.uniform(-0.5, 0.5, 3)))}
 
 
-def zycie_oczy(sc, seed, n, tryb, kam, zakl="stałe warunki", kat=None):
+def zycie_oczy(sc, seed, n, tryb, kam, zakl="stałe warunki", kat=None, samokal=False):
     """Jak G.zycie, ale robot dostaje obraz. Warunki obrazu zmieniają się między odcinkami tak jak świat, więc błąd oczu jest stały w odcinku. → X, Y [SK], U, S, błędy oczu [n, 3]"""
-    f = (kat or OUT / "pilot") / f"zycie_{sc.split()[0]}_{n}_{tryb}_{kam}_{list(ZAKL).index(zakl)}_s{seed}.npz"
+    f = (kat or OUT / "pilot") / f"zycie_{sc.split()[0]}_{n}_{tryb}_{kam}_{list(ZAKL).index(zakl)}{'_sk' if samokal else ''}_s{seed}.npz"
     if f.exists():
         d = np.load(f); return d["X"], d["Y"], d["U"], d["S"], d["E"]
     js, siec, tlo = list(G.SCEN).index(sc), None if tryb in ("V0", "V1") else wczytaj_siec(tryb, kam, 140), puste(kam, 140) if tryb != "V0" else None
@@ -254,7 +295,11 @@ def zycie_oczy(sc, seed, n, tryb, kam, zakl="stałe warunki", kat=None):
         L = min(int(rng.integers(25, 56)), n - t); u = np.zeros(6); zm = list(G.SCEN[sc][t >= n // 2]); u[zm] = rng.uniform(-1, 1, len(zm))
         w, k = swiat(u, 1_000_000 + 1000 * (20 * seed + js) + b)
         if tryb != "V0":
-            w.oczy(Wzrok(tryb, kamera(k, kam, ZAKL[zakl](np.random.default_rng([seed, 234, b])), b), tlo, siec))
+            w.oczy(Wzrok(tryb, kamera(k, kam, ZAKL[zakl](np.random.default_rng([seed, 234, b])), b, w._droga), tlo, siec))
+        if samokal:
+            import src.learning.samokalibracja as SK_  # patrzy na własną końcówkę przed każdą serią; 0 pchnięć
+            wz = globals().setdefault("_WZ", {}); wz.setdefault(kam, SK_.Wzorzec(kamera(PR, kam, droga=0.85), kam, swiat(np.zeros(6), 1)[0]))
+            wz[kam].popraw(w.wzrok.kam, w)
         o, st0 = [], w.obs
 
         def obs():
@@ -268,13 +313,13 @@ def zycie_oczy(sc, seed, n, tryb, kam, zakl="stałe warunki", kat=None):
     return X, Y, U, S, E
 
 
-def integracja(sc, seed, n, tryb, kam, zakl):
+def integracja(sc, seed, n, tryb, kam, zakl, samokal=False):
     """Pilot: życie z oczami → ten sam CREATE co w E21 → liczba osi i błąd przewidywania na tych samych światach testowych (ocena w prawdziwych współrzędnych z szumem V0)."""
     torch.set_num_threads(1); import E21_rozwoj as R
-    t0 = time.time(); X, Y, U, S, E = zycie_oczy(sc, seed, n, tryb, kam, zakl); tz = time.time() - t0
+    t0 = time.time(); X, Y, U, S, E = zycie_oczy(sc, seed, n, tryb, kam, zakl, samokal=samokal); tz = time.time() - t0
     T_ = G.Tworca(); R.zyj_create(X, Y, T_, n, G.KROK_T)
     test = G.testy(G.ZEST_SC[sc], seed); K0 = G.Osie(0); K0.ucz(G.Przeszlosc(X, Y))
-    o = dict(sc=sc.split()[0], seed=seed, tryb=tryb, kam=kam, zakl=zakl, osi=T_.K, zdarzenia=T_.zdarz, blad=R.blad_testu(test, {"K0": K0, "CREATE": T_.mod}), oczy_mm=float(np.median(np.hypot(E[:, 0], E[:, 1]))), oczy_mm_p90=float(np.quantile(np.hypot(E[:, 0], E[:, 1]), .9)), oczy_st=float(np.median(np.abs(E[:, 2]))), zycie_s=tz)
+    o = dict(sc=sc.split()[0], seed=seed, tryb=tryb, kam=kam, zakl=zakl, samokal=samokal, osi=T_.K, zdarzenia=T_.zdarz, blad=R.blad_testu(test, {"K0": K0, "CREATE": T_.mod}), oczy_mm=float(np.median(np.hypot(E[:, 0], E[:, 1]))), oczy_mm_p90=float(np.quantile(np.hypot(E[:, 0], E[:, 1]), .9)), oczy_st=float(np.median(np.abs(E[:, 2]))), zycie_s=tz)
     with open(OUT / "pilot" / "integracja.jsonl", "a") as f:
         f.write(json.dumps(o, ensure_ascii=False) + "\n")
     print(o, flush=True)
@@ -282,9 +327,9 @@ def integracja(sc, seed, n, tryb, kam, zakl):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("co", choices=["zdjecia", "uczenie", "ocena", "czas", "integracja"]); ap.add_argument("--kam", default="gora"); ap.add_argument("--seed", type=int, default=140); ap.add_argument("--n", type=int, default=300)
-    ap.add_argument("--sc", default="S1"); ap.add_argument("--tryb", default="V1"); ap.add_argument("--zakl", default="stałe warunki")
+    ap.add_argument("co", choices=["zdjecia", "uczenie", "ocena", "czas", "integracja", "krzywa", "ocena2"]); ap.add_argument("--kam", default="gora"); ap.add_argument("--seed", type=int, default=140); ap.add_argument("--n", type=int, default=300)
+    ap.add_argument("--sc", default="S1"); ap.add_argument("--tryb", default="V1"); ap.add_argument("--zakl", default="stałe warunki"); ap.add_argument("--samokal", action="store_true")
     a = ap.parse_args()
     if a.co == "integracja":
-        integracja(next(q for q in G.SCEN if q.split()[0] == a.sc), a.seed, a.n, a.tryb, a.kam, a.zakl); sys.exit()
+        integracja(next(q for q in G.SCEN if q.split()[0] == a.sc), a.seed, a.n, a.tryb, a.kam, a.zakl, a.samokal); sys.exit()
     globals()[a.co](a.kam, a.seed, a.n)

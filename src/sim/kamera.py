@@ -26,6 +26,7 @@ class Warunki:
     klocek_rgb: tuple = KLOCEK_RGB
     stol_rgb: tuple = STOL_RGB
     faktura: bool = False  # wzór na stole
+    polysk: float = 0.0  # 0 mat, 1 błyszczący
     ksztalt: str = "box"  # box | elipsa | walec
 
 
@@ -37,7 +38,8 @@ def _xml(k: P.Klocek, w: Warunki):
     ciemny = tuple(0.75 * v for v in w.stol_rgb)
     t = t.replace("<asset>", f"""<asset>
     <texture name="stol" type="2d" builtin="{'checker' if w.faktura else 'flat'}" rgb1="{rgb(w.stol_rgb)}" rgb2="{rgb(ciemny if w.faktura else w.stol_rgb)}" width="256" height="256"/>
-    <material name="stol" texture="stol" texrepeat="14 14" reflectance="0" specular="0.1"/>""", 1)
+    <material name="stol" texture="stol" texrepeat="14 14" reflectance="0" specular="0.1"/>
+    <material name="klocek" rgba="{rgb(w.klocek_rgb)} 1" specular="{w.polysk}" shininess="{0.2 + 0.6 * w.polysk}"/>""", 1)
     i = t.index('<body name="Fixed_Jaw"'); j = t.index(">", i) + 1
     t = t[:j] + '\n<camera name="nadgarstek" pos="0 0.005 0.062" xyaxes="1 0 0 0 0.342 -0.940" fovy="100"/>' + t[j:]
     L = w.jasnosc
@@ -45,7 +47,7 @@ def _xml(k: P.Klocek, w: Warunki):
     <light name="lampa" pos="{w.kierunek[0]} {-0.19 + w.kierunek[1]} 0.9" dir="{-w.kierunek[0]} {-w.kierunek[1]} -0.9" directional="false" cutoff="75" exponent="1" castshadow="true" diffuse="{0.75 * L * w.barwa[0]} {0.75 * L * w.barwa[1]} {0.75 * L * w.barwa[2]}" ambient="0 0 0" specular="0.1 0.1 0.1"/>
     <geom name="stol" type="plane" size="0.6 0.6 0.05" material="stol" contype="0" conaffinity="0"/>
     <camera name="gora" pos="0 -0.46 0.50" xyaxes="1 0 0 0 0.872 0.489" fovy="34"/>
-    <body name="klocek" pos="0 -0.2 {h[2]}"><freejoint name="klocek"/><geom name="klocek" {geom} rgba="{rgb(w.klocek_rgb)} 1" contype="0" conaffinity="0"/></body>
+    <body name="klocek" pos="0 -0.2 {h[2]}"><freejoint name="klocek"/><geom name="klocek" {geom} material="klocek" contype="0" conaffinity="0"/></body>
   </worldbody>""")
 
 
@@ -54,9 +56,10 @@ POZA = {"gora": np.array([1.57, *P.HOME[1:]]), "nadgarstek": np.array([0, -1.9, 
 
 
 class Kamera:
-    def __init__(s, klocek, ktora="gora", warunki=None, seed=0, rozm=ROZM, poza=None):
+    def __init__(s, klocek, ktora="gora", warunki=None, seed=0, rozm=ROZM, poza=None, droga=1.0):
         """poza: 6 kątów ramienia w chwili zdjęcia (None = tam, gdzie ramię naprawdę stoi; robot zna własne kąty). Ruch do tej pozycji odbywa się wysoko nad klockiem i nie jest symulowany, tylko liczony do czasu."""
         s.k, s.ktora, s.w, s.rozm, s.rng, s.poza = klocek, ktora, warunki or Warunki(), rozm, np.random.default_rng([seed, 2300]), poza
+        s.droga = droga  # osłabiony napęd: ramię staje w HOME + droga·(zadane − HOME); robot o tym nie wie
         s.m = mujoco.MjModel.from_xml_string(_xml(klocek, s.w)); s.d = mujoco.MjData(s.m)
         s.m.vis.headlight.ambient[:], s.m.vis.headlight.diffuse[:], s.m.vis.headlight.specular[:] = 0.28 * s.w.jasnosc, 0.12 * s.w.jasnosc, 0
         s.r = mujoco.Renderer(s.m, *rozm)
@@ -79,9 +82,9 @@ class Kamera:
         p = (xyz - c) @ R
         return np.stack([s.rozm[1] / 2 - 0.5 - f * p[..., 0] / p[..., 2], s.rozm[0] / 2 - 0.5 + f * p[..., 1] / p[..., 2]], -1)
 
-    def maska_ramienia(s):
+    def maska_ramienia(s, poza=None):
         """Gdzie na obrazie robot spodziewa się własnego ramienia: z własnych kątów i własnego modelu, bez wiedzy o klocku."""
-        s._stan(s.poza if s.poza is not None else np.r_[P.HOME[:5], s.m.jnt_range[5, 0]], [0, -5.0, s.k.half[2], 1, 0, 0, 0])
+        s._stan(poza if poza is not None else s.poza if s.poza is not None else np.r_[P.HOME[:5], s.m.jnt_range[5, 0]], [0, -5.0, s.k.half[2], 1, 0, 0, 0])
         s.r.enable_segmentation_rendering(); s.r.update_scene(s.d, camera=s.id); g = s.r.render()[..., 0].copy(); s.r.disable_segmentation_rendering()
         stol = mujoco.mj_name2id(s.m, mujoco.mjtObj.mjOBJ_GEOM, "stol")
         return (g >= 0) & (g != stol)
@@ -116,9 +119,13 @@ class Kamera:
         q = np.array([[x, y, z] for x in (-0.1, 0.1) for y in (-0.24, -0.15)])
         return cv2.findHomography(s.rzut(q), q[:, :2])[0]
 
-    def zdjecie(s, swiat):
-        """RGB uint8 [wys, szer, 3] tego, co kamera widzi teraz w świecie fizycznym."""
-        s._stan(swiat.d.qpos[:6] if s.poza is None else s.poza, swiat.d.qpos[swiat.bq : swiat.bq + 7])
+    def _naprawde(s, q):
+        q = np.array(q, float); q[:5] = P.HOME[:5] + s.droga * (q[:5] - P.HOME[:5]); return q
+
+    def zdjecie(s, swiat, poza=None):
+        """RGB uint8 [wys, szer, 3] tego, co kamera widzi teraz w świecie fizycznym. poza: inna zadana pozycja ramienia (samokalibracja)."""
+        z = s.poza if poza is None else poza
+        s._stan(swiat.d.qpos[:6] if z is None else s._naprawde(z), swiat.d.qpos[swiat.bq : swiat.bq + 7])
         s.r.update_scene(s.d, camera=s.id)
         x = s.r.render().astype(np.float32)
         if s.w.rozmycie:
