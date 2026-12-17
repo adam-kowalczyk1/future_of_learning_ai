@@ -2844,6 +2844,10 @@ Wszystko EKSPLORACYJNE albo drugorzędne. Raport: `to_human/RAPORT_E21.md`, `.ht
 3. **Co już widziałem:** tylko ziarno pilotażowe 143: 0,00; 0,00; 0,67; 0,50; 0,50; 0,58; 0,62. Sugeruje to, że większość zysku przychodzi po pierwszych kilkudziesięciu pchnięciach.
 **Przewidywania:** 1000 lepsze od 100 (cały przedział 95% > 0) 0,6; 1000 lepsze od 500 0,2; już po 50 interakcjach co najmniej połowa końcowego zysku wobec ruchów losowych 0,7.
 
+### Dopisek 4 do Iteracji 124 (E23) — przebieg organizacyjny, zapisany przed obejrzeniem wyników (2026-12-17 01:52, zegar systemowy)
+- **Odstępstwo od limitu procesów:** od 01:22:40 do 01:41:45 działało 5 procesów testu i 1 nauka sieci, czyli 6 zamiast 5. Kolejka zakładała, że sieci skończą się przed testami. Wyniki prób od tego nie zależą, ale czasy decyzji z pierwszych 5 ziaren mogą być zawyżone.
+- **Niezależne sprawdzenie** czterech pytań głównych: `scripts/E23_sprawdzenie.py` (inny kod, bez numpy), napisane i sprawdzone na pilocie przed obejrzeniem wyników głównych.
+
 ## Iteracja 125 — E22: planista, który zna swoje granice (tylko symulacja, Mac, 0 USD; zapisane 2026-12-16 23:30, zegar systemowy, przed wynikami części C diagnostyki; **pełny bieg NIE uruchomiony, wymaga osobnej zgody użytkownika**)
 
 **Skąd:** polecenie użytkownika i wynik Iteracji 123. Plan: `plans/E22.json`. Projekt: `to_human/E22_PROJEKT.md`. Kod: `scripts/E22_planisci.py`. Literatura: `to_human/E22_LITERATURA.md`.
