@@ -1,0 +1,1405 @@
+22:03:28 1/24 S_F_tasowana_2 najlepszy 0.540 22 s, 23 s
+22:03:28 2/24 S_F_tasowana_1 najlepszy 0.613 22 s, 23 s
+22:03:28 3/24 S_F_tasowana_3 najlepszy 0.490 22 s, 23 s
+22:03:30 4/24 S_F_tasowana_0 najlepszy 0.633 24 s, 25 s
+22:03:49 5/24 S_F_tasowana_4 najlepszy 0.486 21 s, 44 s
+22:03:49 6/24 S_F_tasowana_6 najlepszy 0.831 21 s, 44 s
+22:03:50 7/24 S_F_tasowana_5 najlepszy 0.460 22 s, 44 s
+22:03:53 8/24 S_F_tasowana_7 najlepszy 0.600 23 s, 48 s
+22:04:11 9/24 S_F_tasowana_8 najlepszy 0.614 22 s, 66 s
+22:04:11 10/24 S_F_tasowana_9 najlepszy 0.585 22 s, 66 s
+22:04:12 11/24 S_F_tasowana_10 najlepszy 0.558 22 s, 66 s
+22:04:17 12/24 S_F_tasowana_11 najlepszy 0.609 24 s, 72 s
+22:04:33 13/24 S_F_tasowana_13 najlepszy 0.515 22 s, 87 s
+22:04:33 14/24 S_F_tasowana_12 najlepszy 0.578 22 s, 87 s
+22:04:33 15/24 S_F_tasowana_14 najlepszy 0.601 21 s, 88 s
+22:04:40 16/24 S_F_tasowana_15 najlepszy 0.724 23 s, 95 s
+22:04:53 17/24 S_F_tasowana_16 najlepszy 0.701 21 s, 108 s
+22:04:54 18/24 S_F_tasowana_17 najlepszy 0.553 22 s, 109 s
+22:04:55 19/24 S_F_tasowana_18 najlepszy 0.336 22 s, 109 s
+22:05:02 20/24 S_F_tasowana_19 najlepszy 0.639 22 s, 117 s
+22:05:15 21/24 S_F_tasowana_20 najlepszy 0.564 21 s, 129 s
+22:05:15 22/24 S_F_tasowana_21 najlepszy 0.730 21 s, 130 s
+22:05:16 23/24 S_F_tasowana_22 najlepszy 0.640 22 s, 131 s
+22:05:23 24/24 S_F_tasowana_23 najlepszy 0.645 21 s, 138 s
+GOTOWE logs/FLOWER/przyczyny S F 0-23 _tasowana
+22:05:45 1/24 S_F_krotka_3 najlepszy 0.028 21 s, 22 s
+22:05:45 2/24 S_F_krotka_0 najlepszy 0.058 21 s, 22 s
+22:05:45 3/24 S_F_krotka_2 najlepszy 0.150 21 s, 22 s
+22:05:47 4/24 S_F_krotka_1 najlepszy 0.196 23 s, 24 s
+22:06:07 5/24 S_F_krotka_4 najlepszy 0.082 22 s, 44 s
+22:06:07 6/24 S_F_krotka_6 najlepszy 0.082 22 s, 44 s
+22:06:08 7/24 S_F_krotka_5 najlepszy 0.250 23 s, 45 s
+22:06:11 8/24 S_F_krotka_7 najlepszy 0.069 23 s, 47 s
+22:06:29 9/24 S_F_krotka_9 najlepszy 0.126 22 s, 65 s
+22:06:29 10/24 S_F_krotka_8 najlepszy 0.129 22 s, 66 s
+22:06:30 11/24 S_F_krotka_10 najlepszy 0.117 21 s, 66 s
+22:06:34 12/24 S_F_krotka_11 najlepszy 0.072 24 s, 71 s
+22:06:50 13/24 S_F_krotka_13 najlepszy 0.328 21 s, 87 s
+22:06:50 14/24 S_F_krotka_12 najlepszy 0.044 22 s, 87 s
+22:06:51 15/24 S_F_krotka_14 najlepszy 0.166 21 s, 88 s
+22:06:57 16/24 S_F_krotka_15 najlepszy 0.118 23 s, 94 s
+22:07:12 17/24 S_F_krotka_16 najlepszy 0.195 22 s, 109 s
+22:07:13 18/24 S_F_krotka_17 najlepszy 0.097 22 s, 110 s
+22:07:14 19/24 S_F_krotka_18 najlepszy 0.067 23 s, 111 s
+22:07:21 20/24 S_F_krotka_19 najlepszy 0.030 23 s, 118 s
+22:07:34 21/24 S_F_krotka_20 najlepszy 0.054 21 s, 130 s
+22:07:34 22/24 S_F_krotka_21 najlepszy 0.086 21 s, 130 s
+22:07:34 23/24 S_F_krotka_22 najlepszy 0.026 20 s, 131 s
+22:07:41 24/24 S_F_krotka_23 najlepszy 0.160 20 s, 138 s
+GOTOWE logs/FLOWER/przyczyny S F 0-23 _krotka
+22:08:03 1/24 S_F_tak_nie_2 najlepszy 0.406 21 s, 22 s
+22:08:03 2/24 S_F_tak_nie_3 najlepszy 0.670 21 s, 22 s
+22:08:04 3/24 S_F_tak_nie_1 najlepszy 0.453 22 s, 23 s
+22:08:05 4/24 S_F_tak_nie_0 najlepszy 0.373 23 s, 23 s
+22:08:24 5/24 S_F_tak_nie_5 najlepszy 0.739 21 s, 43 s
+22:08:24 6/24 S_F_tak_nie_4 najlepszy 0.579 21 s, 43 s
+22:08:27 7/24 S_F_tak_nie_6 najlepszy 0.422 23 s, 46 s
+22:08:28 8/24 S_F_tak_nie_7 najlepszy 0.471 23 s, 46 s
+22:08:45 9/24 S_F_tak_nie_8 najlepszy 0.472 21 s, 63 s
+22:08:45 10/24 S_F_tak_nie_9 najlepszy 0.654 21 s, 63 s
+22:08:49 11/24 S_F_tak_nie_10 najlepszy 0.450 22 s, 68 s
+22:08:50 12/24 S_F_tak_nie_11 najlepszy 0.516 23 s, 69 s
+22:09:06 13/24 S_F_tak_nie_12 najlepszy 0.599 21 s, 85 s
+22:09:06 14/24 S_F_tak_nie_13 najlepszy 0.575 21 s, 85 s
+22:09:12 15/24 S_F_tak_nie_14 najlepszy 0.296 23 s, 91 s
+22:09:13 16/24 S_F_tak_nie_15 najlepszy 0.727 23 s, 92 s
+22:09:27 17/24 S_F_tak_nie_17 najlepszy 0.558 21 s, 105 s
+22:09:27 18/24 S_F_tak_nie_16 najlepszy 0.513 21 s, 106 s
+22:09:35 19/24 S_F_tak_nie_18 najlepszy 0.589 23 s, 113 s
+22:09:35 20/24 S_F_tak_nie_19 najlepszy 0.533 22 s, 114 s
+22:09:49 21/24 S_F_tak_nie_20 najlepszy 0.624 22 s, 127 s
+22:09:49 22/24 S_F_tak_nie_21 najlepszy 0.758 22 s, 127 s
+22:09:58 23/24 S_F_tak_nie_22 najlepszy 0.416 23 s, 137 s
+22:09:58 24/24 S_F_tak_nie_23 najlepszy 0.587 23 s, 137 s
+GOTOWE logs/FLOWER/przyczyny S F 0-23 _tak_nie
+22:10:21 1/24 S_F_ukryj_2 najlepszy 0.323 22 s, 23 s
+22:10:21 2/24 S_F_ukryj_0 najlepszy 0.555 22 s, 23 s
+22:10:22 3/24 S_F_ukryj_1 najlepszy 0.335 22 s, 23 s
+22:10:23 4/24 S_F_ukryj_3 najlepszy 0.530 23 s, 24 s
+22:10:42 5/24 S_F_ukryj_5 najlepszy 0.430 21 s, 44 s
+22:10:42 6/24 S_F_ukryj_4 najlepszy 0.576 21 s, 44 s
+22:10:43 7/24 S_F_ukryj_6 najlepszy 0.621 21 s, 44 s
+22:10:46 8/24 S_F_ukryj_7 najlepszy 0.282 23 s, 48 s
+22:11:03 9/24 S_F_ukryj_8 najlepszy 0.700 21 s, 65 s
+22:11:03 10/24 S_F_ukryj_9 najlepszy 0.722 21 s, 65 s
+22:11:04 11/24 S_F_ukryj_10 najlepszy 0.535 21 s, 65 s
+22:11:08 12/24 S_F_ukryj_11 najlepszy 0.682 22 s, 70 s
+22:11:24 13/24 S_F_ukryj_12 najlepszy 0.327 21 s, 85 s
+22:11:24 14/24 S_F_ukryj_13 najlepszy 0.394 21 s, 86 s
+22:11:25 15/24 S_F_ukryj_14 najlepszy 0.342 21 s, 86 s
+22:11:31 16/24 S_F_ukryj_15 najlepszy 0.421 23 s, 93 s
+22:11:45 17/24 S_F_ukryj_16 najlepszy 0.660 21 s, 106 s
+22:11:45 18/24 S_F_ukryj_17 najlepszy 0.501 21 s, 107 s
+22:11:46 19/24 S_F_ukryj_18 najlepszy 0.553 21 s, 108 s
+22:11:55 20/24 S_F_ukryj_19 najlepszy 0.320 23 s, 116 s
+22:12:06 21/24 S_F_ukryj_20 najlepszy 0.499 22 s, 128 s
+22:12:07 22/24 S_F_ukryj_21 najlepszy 0.655 21 s, 128 s
+22:12:07 23/24 S_F_ukryj_22 najlepszy 0.512 21 s, 129 s
+22:12:15 24/24 S_F_ukryj_23 najlepszy 0.450 20 s, 137 s
+GOTOWE logs/FLOWER/przyczyny S F 0-23 _ukryj
+22:12:24 1/24 S_Z_tasowana_1 najlepszy 0.732 8 s, 8 s
+22:12:24 2/24 S_Z_tasowana_3 najlepszy 0.694 8 s, 8 s
+22:12:24 3/24 S_Z_tasowana_0 najlepszy 0.613 8 s, 8 s
+22:12:25 4/24 S_Z_tasowana_2 najlepszy 0.607 8 s, 9 s
+22:12:32 5/24 S_Z_tasowana_4 najlepszy 0.621 8 s, 16 s
+22:12:32 6/24 S_Z_tasowana_5 najlepszy 0.827 8 s, 16 s
+22:12:32 7/24 S_Z_tasowana_6 najlepszy 0.620 8 s, 16 s
+22:12:33 8/24 S_Z_tasowana_7 najlepszy 0.684 9 s, 18 s
+22:12:38 9/24 S_Z_tasowana_9 najlepszy 0.852 6 s, 22 s
+22:12:38 10/24 S_Z_tasowana_8 najlepszy 0.678 6 s, 22 s
+22:12:38 11/24 S_Z_tasowana_10 najlepszy 0.655 6 s, 22 s
+22:12:40 12/24 S_Z_tasowana_11 najlepszy 0.587 7 s, 24 s
+22:12:44 13/24 S_Z_tasowana_12 najlepszy 0.602 6 s, 28 s
+22:12:44 14/24 S_Z_tasowana_13 najlepszy 0.522 6 s, 28 s
+22:12:44 15/24 S_Z_tasowana_14 najlepszy 0.522 6 s, 28 s
+22:12:46 16/24 S_Z_tasowana_15 najlepszy 1.000 7 s, 31 s
+22:12:50 17/24 S_Z_tasowana_16 najlepszy 1.000 7 s, 35 s
+22:12:51 18/24 S_Z_tasowana_18 najlepszy 0.567 7 s, 35 s
+22:12:51 19/24 S_Z_tasowana_17 najlepszy 0.602 7 s, 35 s
+22:12:55 20/24 S_Z_tasowana_19 najlepszy 0.719 8 s, 39 s
+22:12:58 21/24 S_Z_tasowana_20 najlepszy 0.500 8 s, 43 s
+22:12:58 22/24 S_Z_tasowana_21 najlepszy 0.793 8 s, 43 s
+22:12:59 23/24 S_Z_tasowana_22 najlepszy 1.000 8 s, 43 s
+22:13:02 24/24 S_Z_tasowana_23 najlepszy 0.825 7 s, 47 s
+GOTOWE logs/FLOWER/przyczyny S Z 0-23 _tasowana
+22:13:11 1/24 S_Z_krotka_1 najlepszy 0.643 8 s, 9 s
+22:13:11 2/24 S_Z_krotka_0 najlepszy 0.852 8 s, 9 s
+22:13:11 3/24 S_Z_krotka_4 najlepszy 0.479 8 s, 9 s
+22:13:12 4/24 S_Z_krotka_2 najlepszy 0.456 8 s, 9 s
+22:13:12 5/24 S_Z_krotka_3 najlepszy 0.854 9 s, 10 s
+22:13:19 6/24 S_Z_krotka_5 najlepszy 0.464 8 s, 17 s
+22:13:19 7/24 S_Z_krotka_6 najlepszy 0.325 8 s, 17 s
+22:13:19 8/24 S_Z_krotka_7 najlepszy 0.490 8 s, 17 s
+22:13:19 9/24 S_Z_krotka_8 najlepszy 0.641 8 s, 17 s
+22:13:20 10/24 S_Z_krotka_9 najlepszy 0.565 8 s, 18 s
+22:13:27 11/24 S_Z_krotka_10 najlepszy 0.521 8 s, 25 s
+22:13:27 12/24 S_Z_krotka_11 najlepszy 0.516 8 s, 25 s
+22:13:27 13/24 S_Z_krotka_13 najlepszy 0.649 8 s, 25 s
+22:13:27 14/24 S_Z_krotka_12 najlepszy 0.298 8 s, 25 s
+22:13:28 15/24 S_Z_krotka_14 najlepszy 0.681 8 s, 26 s
+22:13:35 16/24 S_Z_krotka_15 najlepszy 0.645 8 s, 33 s
+22:13:35 17/24 S_Z_krotka_16 najlepszy 0.542 8 s, 33 s
+22:13:35 18/24 S_Z_krotka_17 najlepszy 0.501 8 s, 33 s
+22:13:36 19/24 S_Z_krotka_18 najlepszy 0.535 8 s, 34 s
+22:13:36 20/24 S_Z_krotka_19 najlepszy 0.738 8 s, 34 s
+22:13:42 21/24 S_Z_krotka_20 najlepszy 0.470 7 s, 40 s
+22:13:43 22/24 S_Z_krotka_21 najlepszy 0.629 7 s, 40 s
+22:13:43 23/24 S_Z_krotka_22 najlepszy 0.515 7 s, 41 s
+22:13:43 24/24 S_Z_krotka_23 najlepszy 0.923 7 s, 41 s
+GOTOWE logs/FLOWER/przyczyny S Z 0-23 _krotka
+22:13:53 1/24 S_Z_tak_nie_0 najlepszy 0.613 8 s, 9 s
+22:13:53 2/24 S_Z_tak_nie_3 najlepszy 0.593 8 s, 9 s
+22:13:53 3/24 S_Z_tak_nie_1 najlepszy 0.732 8 s, 9 s
+22:13:53 4/24 S_Z_tak_nie_2 najlepszy 0.601 9 s, 10 s
+22:13:53 5/24 S_Z_tak_nie_4 najlepszy 0.655 9 s, 10 s
+22:14:00 6/24 S_Z_tak_nie_6 najlepszy 0.693 8 s, 17 s
+22:14:00 7/24 S_Z_tak_nie_5 najlepszy 0.786 8 s, 17 s
+22:14:00 8/24 S_Z_tak_nie_7 najlepszy 0.708 8 s, 17 s
+22:14:01 9/24 S_Z_tak_nie_9 najlepszy 0.810 8 s, 18 s
+22:14:01 10/24 S_Z_tak_nie_8 najlepszy 0.761 8 s, 18 s
+22:14:08 11/24 S_Z_tak_nie_11 najlepszy 0.820 8 s, 25 s
+22:14:08 12/24 S_Z_tak_nie_10 najlepszy 0.579 8 s, 25 s
+22:14:08 13/24 S_Z_tak_nie_12 najlepszy 0.619 8 s, 25 s
+22:14:10 14/24 S_Z_tak_nie_14 najlepszy 0.407 8 s, 27 s
+22:14:10 15/24 S_Z_tak_nie_13 najlepszy 0.522 8 s, 27 s
+22:14:16 16/24 S_Z_tak_nie_15 najlepszy 1.000 8 s, 33 s
+22:14:16 17/24 S_Z_tak_nie_17 najlepszy 0.639 8 s, 33 s
+22:14:16 18/24 S_Z_tak_nie_16 najlepszy 1.000 8 s, 33 s
+22:14:18 19/24 S_Z_tak_nie_19 najlepszy 0.719 8 s, 35 s
+22:14:18 20/24 S_Z_tak_nie_18 najlepszy 0.542 8 s, 35 s
+22:14:22 21/24 S_Z_tak_nie_20 najlepszy 0.500 7 s, 39 s
+22:14:22 22/24 S_Z_tak_nie_22 najlepszy 1.000 7 s, 39 s
+22:14:22 23/24 S_Z_tak_nie_21 najlepszy 0.793 7 s, 39 s
+22:14:24 24/24 S_Z_tak_nie_23 najlepszy 0.744 6 s, 41 s
+GOTOWE logs/FLOWER/przyczyny S Z 0-23 _tak_nie
+22:14:31 1/24 S_Z_ukryj_0 najlepszy 0.550 6 s, 7 s
+22:14:32 2/24 S_Z_ukryj_3 najlepszy 0.431 7 s, 7 s
+22:14:32 3/24 S_Z_ukryj_2 najlepszy 0.268 7 s, 7 s
+22:14:32 4/24 S_Z_ukryj_4 najlepszy 0.395 7 s, 7 s
+22:14:32 5/24 S_Z_ukryj_1 najlepszy 0.579 7 s, 7 s
+22:14:38 6/24 S_Z_ukryj_5 najlepszy 0.697 6 s, 13 s
+22:14:38 7/24 S_Z_ukryj_7 najlepszy 0.495 6 s, 14 s
+22:14:38 8/24 S_Z_ukryj_6 najlepszy 0.381 6 s, 14 s
+22:14:38 9/24 S_Z_ukryj_8 najlepszy 0.606 7 s, 14 s
+22:14:38 10/24 S_Z_ukryj_9 najlepszy 0.623 7 s, 14 s
+22:14:45 11/24 S_Z_ukryj_10 najlepszy 0.432 7 s, 20 s
+22:14:45 12/24 S_Z_ukryj_12 najlepszy 0.163 7 s, 20 s
+22:14:45 13/24 S_Z_ukryj_11 najlepszy 0.861 7 s, 21 s
+22:14:45 14/24 S_Z_ukryj_13 najlepszy 0.381 7 s, 21 s
+22:14:46 15/24 S_Z_ukryj_14 najlepszy 0.217 7 s, 21 s
+22:14:51 16/24 S_Z_ukryj_15 najlepszy 1.000 7 s, 27 s
+22:14:51 17/24 S_Z_ukryj_18 najlepszy 0.348 6 s, 27 s
+22:14:52 18/24 S_Z_ukryj_16 najlepszy 1.000 7 s, 27 s
+22:14:52 19/24 S_Z_ukryj_17 najlepszy 0.256 7 s, 27 s
+22:14:52 20/24 S_Z_ukryj_19 najlepszy 0.256 7 s, 28 s
+22:14:57 21/24 S_Z_ukryj_20 najlepszy 0.500 6 s, 33 s
+22:14:57 22/24 S_Z_ukryj_21 najlepszy 0.576 6 s, 33 s
+22:14:58 23/24 S_Z_ukryj_23 najlepszy 0.478 6 s, 33 s
+22:14:58 24/24 S_Z_ukryj_22 najlepszy 1.000 6 s, 33 s
+GOTOWE logs/FLOWER/przyczyny S Z 0-23 _ukryj
+ETAP_PRZYCZYNY
+22:15:03 1/192 cel_zero_0 0.308, 5 s
+22:15:06 2/192 dyn_zero_0 0.471, 8 s
+22:15:07 3/192 cel_A_0 0.493, 9 s
+22:15:07 4/192 cel_B2_0 0.107, 9 s
+22:15:07 5/192 cel_F_0 0.248, 9 s
+22:15:07 6/192 cel_tasowana_0 0.437, 9 s
+22:15:10 7/192 cel_zero_1 0.244, 12 s
+22:15:14 8/192 dyn_F_0 0.449, 16 s
+22:15:14 9/192 cel_A_1 0.193, 16 s
+22:15:14 10/192 dyn_tasowana_0 0.623, 17 s
+22:15:15 11/192 cel_F_1 0.255, 17 s
+22:15:17 12/192 dyn_zero_1 0.390, 19 s
+22:15:17 13/192 cel_B2_1 0.193, 19 s
+22:15:20 14/192 cel_zero_2 0.653, 22 s
+22:15:22 15/192 dyn_F_1 0.115, 24 s
+22:15:23 16/192 cel_tasowana_1 0.410, 25 s
+22:15:23 17/192 dyn_tasowana_1 0.655, 25 s
+22:15:26 18/192 cel_F_2 0.340, 28 s
+22:15:26 19/192 dyn_zero_2 0.329, 29 s
+22:15:29 20/192 cel_A_2 0.060, 31 s
+22:15:31 21/192 cel_B2_2 0.077, 33 s
+22:15:32 22/192 cel_zero_3 0.611, 35 s
+22:15:33 23/192 cel_tasowana_2 0.654, 35 s
+22:15:35 24/192 dyn_F_2 0.252, 37 s
+22:15:36 25/192 dyn_tasowana_2 0.558, 38 s
+22:15:39 26/192 dyn_zero_3 0.261, 41 s
+22:15:40 27/192 cel_F_3 0.234, 42 s
+22:15:41 28/192 cel_A_3 0.257, 43 s
+22:15:42 29/192 cel_B2_3 0.319, 44 s
+22:15:44 30/192 cel_tasowana_3 0.412, 46 s
+22:15:45 31/192 cel_zero_4 0.172, 47 s
+22:15:49 32/192 dyn_F_3 0.471, 51 s
+22:15:49 33/192 dyn_tasowana_3 0.489, 51 s
+22:15:52 34/192 cel_F_4 0.284, 54 s
+22:15:52 35/192 dyn_zero_4 0.608, 54 s
+22:15:52 36/192 cel_A_4 0.096, 55 s
+22:15:54 37/192 cel_B2_4 0.246, 56 s
+22:15:55 38/192 cel_zero_5 0.674, 58 s
+22:15:58 39/192 cel_tasowana_4 0.320, 60 s
+22:16:02 40/192 dyn_tasowana_4 0.442, 64 s
+22:16:02 41/192 dyn_F_4 0.281, 64 s
+22:16:03 42/192 cel_F_5 0.177, 65 s
+22:16:04 43/192 cel_A_5 0.422, 67 s
+22:16:06 44/192 dyn_zero_5 0.371, 68 s
+22:16:07 45/192 cel_B2_5 0.259, 69 s
+22:16:09 46/192 cel_zero_6 0.389, 72 s
+22:16:11 47/192 cel_tasowana_5 0.365, 73 s
+22:16:12 48/192 dyn_F_5 0.923, 74 s
+22:16:13 49/192 dyn_tasowana_5 0.836, 76 s
+22:16:16 50/192 cel_F_6 0.195, 78 s
+22:16:16 51/192 dyn_zero_6 1.000, 79 s
+22:16:18 52/192 cel_A_6 0.213, 80 s
+22:16:19 53/192 cel_B2_6 0.287, 81 s
+22:16:20 54/192 cel_tasowana_6 0.367, 82 s
+22:16:21 55/192 cel_zero_7 0.470, 84 s
+22:16:24 56/192 dyn_F_6 0.846, 86 s
+22:16:24 57/192 dyn_tasowana_6 1.000, 86 s
+22:16:27 58/192 cel_F_7 0.203, 89 s
+22:16:27 59/192 dyn_zero_7 0.857, 89 s
+22:16:28 60/192 cel_A_7 0.370, 90 s
+22:16:30 61/192 cel_B2_7 0.149, 92 s
+22:16:31 62/192 cel_zero_8 0.428, 93 s
+22:16:32 63/192 cel_tasowana_7 0.361, 94 s
+22:16:36 64/192 dyn_tasowana_7 0.406, 98 s
+22:16:36 65/192 dyn_F_7 0.333, 98 s
+22:16:39 66/192 cel_F_8 0.250, 101 s
+22:16:40 67/192 dyn_zero_8 0.401, 102 s
+22:16:40 68/192 cel_A_8 0.317, 102 s
+22:16:41 69/192 cel_B2_8 0.248, 103 s
+22:16:44 70/192 cel_zero_9 0.501, 106 s
+22:16:45 71/192 cel_tasowana_8 0.394, 107 s
+22:16:49 72/192 dyn_tasowana_8 0.519, 111 s
+22:16:49 73/192 dyn_F_8 0.690, 111 s
+22:16:50 74/192 cel_F_9 0.057, 112 s
+22:16:52 75/192 cel_A_9 0.254, 114 s
+22:16:53 76/192 dyn_zero_9 0.484, 115 s
+22:16:53 77/192 cel_B2_9 0.468, 115 s
+22:16:56 78/192 cel_zero_10 0.443, 118 s
+22:16:57 79/192 cel_tasowana_9 0.217, 119 s
+22:16:58 80/192 dyn_F_9 0.493, 120 s
+22:17:00 81/192 dyn_tasowana_9 1.000, 123 s
+22:17:01 82/192 cel_F_10 0.091, 124 s
+22:17:04 83/192 dyn_zero_10 0.562, 126 s
+22:17:05 84/192 cel_A_10 0.720, 127 s
+22:17:05 85/192 cel_B2_10 0.171, 128 s
+22:17:07 86/192 cel_tasowana_10 0.448, 129 s
+22:17:08 87/192 cel_zero_11 0.673, 130 s
+22:17:10 88/192 dyn_F_10 0.228, 132 s
+22:17:12 89/192 dyn_tasowana_10 0.434, 134 s
+22:17:14 90/192 cel_F_11 0.144, 136 s
+22:17:15 91/192 cel_A_11 0.487, 137 s
+22:17:16 92/192 dyn_zero_11 0.518, 138 s
+22:17:18 93/192 cel_B2_11 0.206, 140 s
+22:17:19 94/192 cel_tasowana_11 0.324, 141 s
+22:17:19 95/192 cel_zero_12 0.183, 142 s
+22:17:23 96/192 dyn_F_11 0.263, 145 s
+22:17:24 97/192 dyn_tasowana_11 0.359, 147 s
+22:17:27 98/192 cel_F_12 0.089, 149 s
+22:17:27 99/192 cel_A_12 0.154, 150 s
+22:17:28 100/192 dyn_zero_12 0.669, 150 s
+22:17:28 101/192 cel_B2_12 0.219, 150 s
+22:17:31 102/192 cel_zero_13 0.660, 153 s
+22:17:32 103/192 cel_tasowana_12 0.238, 154 s
+22:17:36 104/192 dyn_tasowana_12 0.343, 158 s
+22:17:36 105/192 dyn_F_12 0.198, 158 s
+22:17:36 106/192 cel_F_13 0.146, 158 s
+22:17:39 107/192 cel_A_13 0.402, 161 s
+22:17:39 108/192 dyn_zero_13 0.793, 161 s
+22:17:40 109/192 cel_B2_13 0.302, 162 s
+22:17:43 110/192 cel_zero_14 0.501, 165 s
+22:17:44 111/192 dyn_F_13 0.242, 166 s
+22:17:44 112/192 cel_tasowana_13 0.393, 166 s
+22:17:47 113/192 dyn_tasowana_13 0.434, 169 s
+22:17:48 114/192 cel_F_14 0.094, 170 s
+22:17:50 115/192 dyn_zero_14 0.546, 172 s
+22:17:51 116/192 cel_A_14 0.561, 173 s
+22:17:51 117/192 cel_B2_14 0.136, 174 s
+22:17:52 118/192 cel_tasowana_14 0.453, 174 s
+22:17:54 119/192 cel_zero_15 0.574, 177 s
+22:17:56 120/192 dyn_F_14 0.251, 178 s
+22:17:58 121/192 dyn_tasowana_14 0.742, 181 s
+22:18:00 122/192 cel_F_15 0.280, 182 s
+22:18:01 123/192 cel_A_15 0.560, 183 s
+22:18:02 124/192 dyn_zero_15 0.518, 184 s
+22:18:04 125/192 cel_B2_15 0.295, 186 s
+22:18:05 126/192 cel_tasowana_15 0.424, 187 s
+22:18:05 127/192 cel_zero_16 0.526, 187 s
+22:18:09 128/192 dyn_F_15 0.402, 191 s
+22:18:10 129/192 dyn_tasowana_15 1.000, 192 s
+22:18:13 130/192 dyn_zero_16 0.861, 195 s
+22:18:13 131/192 cel_F_16 0.150, 195 s
+22:18:13 132/192 cel_A_16 0.256, 196 s
+22:18:14 133/192 cel_B2_16 0.183, 196 s
+22:18:17 134/192 cel_zero_17 0.461, 199 s
+22:18:18 135/192 cel_tasowana_16 0.390, 200 s
+22:18:22 136/192 dyn_F_16 0.301, 204 s
+22:18:22 137/192 cel_F_17 0.165, 205 s
+22:18:23 138/192 dyn_tasowana_16 0.347, 205 s
+22:18:25 139/192 cel_A_17 0.189, 208 s
+22:18:26 140/192 dyn_zero_17 0.260, 208 s
+22:18:26 141/192 cel_B2_17 0.180, 208 s
+22:18:30 142/192 cel_zero_18 0.163, 212 s
+22:18:31 143/192 cel_tasowana_17 0.395, 213 s
+22:18:32 144/192 dyn_F_17 0.341, 215 s
+22:18:35 145/192 dyn_tasowana_17 0.400, 217 s
+22:18:35 146/192 cel_F_18 0.107, 217 s
+22:18:39 147/192 dyn_zero_18 0.392, 221 s
+22:18:39 148/192 cel_A_18 0.242, 221 s
+22:18:40 149/192 cel_B2_18 0.166, 222 s
+22:18:42 150/192 cel_tasowana_18 0.234, 224 s
+22:18:42 151/192 cel_zero_19 0.386, 224 s
+22:18:44 152/192 dyn_F_18 0.142, 226 s
+22:18:48 153/192 dyn_tasowana_18 0.600, 230 s
+22:18:49 154/192 cel_F_19 0.097, 231 s
+22:18:51 155/192 dyn_zero_19 0.920, 233 s
+22:18:51 156/192 cel_B2_19 0.166, 233 s
+22:18:51 157/192 cel_A_19 0.086, 233 s
+22:18:53 158/192 cel_tasowana_19 0.195, 235 s
+22:18:54 159/192 cel_zero_20 0.567, 237 s
+22:18:57 160/192 dyn_F_19 0.155, 239 s
+22:19:00 161/192 dyn_tasowana_19 0.262, 242 s
+22:19:01 162/192 cel_F_20 0.059, 243 s
+22:19:02 163/192 cel_A_20 0.244, 244 s
+22:19:03 164/192 cel_B2_20 0.118, 245 s
+22:19:03 165/192 dyn_zero_20 0.329, 245 s
+22:19:06 166/192 cel_zero_21 0.923, 248 s
+22:19:06 167/192 cel_tasowana_20 0.321, 248 s
+22:19:10 168/192 dyn_F_20 0.120, 252 s
+22:19:10 169/192 dyn_tasowana_20 0.303, 252 s
+22:19:12 170/192 cel_F_21 0.163, 254 s
+22:19:14 171/192 dyn_zero_21 0.717, 256 s
+22:19:15 172/192 cel_B2_21 0.116, 257 s
+22:19:15 173/192 cel_A_21 0.519, 257 s
+22:19:18 174/192 cel_zero_22 0.406, 260 s
+22:19:19 175/192 cel_tasowana_21 0.466, 262 s
+22:19:21 176/192 dyn_F_21 1.000, 263 s
+22:19:22 177/192 dyn_tasowana_21 0.737, 265 s
+22:19:24 178/192 cel_F_22 0.823, 266 s
+22:19:26 179/192 dyn_zero_22 0.698, 268 s
+22:19:26 180/192 cel_A_22 0.420, 268 s
+22:19:29 181/192 cel_B2_22 0.401, 271 s
+22:19:30 182/192 cel_zero_23 0.588, 272 s
+22:19:30 183/192 cel_tasowana_22 0.883, 272 s
+22:19:32 184/192 dyn_F_22 0.746, 274 s
+22:19:34 185/192 dyn_tasowana_22 0.780, 276 s
+22:19:37 186/192 dyn_zero_23 0.421, 280 s
+22:19:38 187/192 cel_A_23 0.282, 280 s
+22:19:38 188/192 cel_B2_23 0.161, 280 s
+22:19:38 189/192 cel_F_23 0.172, 280 s
+22:19:41 190/192 cel_tasowana_23 0.331, 283 s
+22:19:45 191/192 dyn_F_23 0.432, 287 s
+22:19:45 192/192 dyn_tasowana_23 0.576, 287 s
+GOTOWE przeniesienie
+ETAP_PRZENIESIENIE
+22:19:54 1/1008 W_A2_0 najlepszy 0.284 8 s, 9 s
+22:19:55 2/1008 W_A_0 najlepszy 0.276 9 s, 10 s
+22:20:03 3/1008 W_E_0 najlepszy 0.210 8 s, 17 s
+22:20:04 4/1008 W_B_0 najlepszy 0.264 18 s, 19 s
+22:20:08 5/1008 W_C_0 najlepszy 0.293 22 s, 23 s
+22:20:12 6/1008 W_B2_0 najlepszy 0.298 26 s, 27 s
+22:20:18 7/1008 W_D_0 najlepszy 0.183 24 s, 33 s
+22:20:19 8/1008 W_G_0 najlepszy 0.137 7 s, 34 s
+22:20:20 9/1008 W_N_0 najlepszy 0.290 12 s, 35 s
+22:20:25 10/1008 W_Z_0 najlepszy 0.154 7 s, 40 s
+22:20:26 11/1008 W_F_0 najlepszy 0.094 24 s, 41 s
+22:20:28 12/1008 W_P_0 najlepszy 0.154 8 s, 43 s
+22:20:28 13/1008 W_F0_0 najlepszy 0.094 24 s, 43 s
+22:20:30 14/1008 W_H_0 najlepszy 0.202 10 s, 44 s
+22:20:33 15/1008 L_A_0 najlepszy 0.668 8 s, 48 s
+22:20:35 16/1008 L_A2_0 najlepszy 0.777 8 s, 49 s
+22:20:43 17/1008 L_E_0 najlepszy 0.675 8 s, 58 s
+22:20:47 18/1008 L_B_0 najlepszy 0.747 19 s, 62 s
+22:20:50 19/1008 L_C_0 najlepszy 0.679 20 s, 64 s
+22:20:54 20/1008 L_B2_0 najlepszy 0.443 25 s, 69 s
+22:20:58 21/1008 L_D_0 najlepszy 0.409 24 s, 72 s
+22:21:01 22/1008 L_N_0 najlepszy 0.553 11 s, 76 s
+22:21:01 23/1008 L_G_0 najlepszy 0.435 7 s, 76 s
+22:21:05 24/1008 L_Z_0 najlepszy 0.515 8 s, 80 s
+22:21:07 25/1008 L_F_0 najlepszy 0.465 24 s, 82 s
+22:21:09 26/1008 L_P_0 najlepszy 0.284 8 s, 84 s
+22:21:10 27/1008 L_H_0 najlepszy 0.710 9 s, 85 s
+22:21:13 28/1008 H_A_0 najlepszy 1.000 7 s, 88 s
+22:21:13 29/1008 L_F0_0 najlepszy 0.192 26 s, 88 s
+22:21:15 30/1008 H_A2_0 najlepszy 0.923 8 s, 90 s
+22:21:23 31/1008 H_E_0 najlepszy 1.000 8 s, 98 s
+22:21:26 32/1008 H_B_0 najlepszy 0.887 18 s, 101 s
+22:21:33 33/1008 H_C_0 najlepszy 0.878 20 s, 108 s
+22:21:35 34/1008 H_B2_0 najlepszy 0.887 25 s, 110 s
+22:21:39 35/1008 H_D_0 najlepszy 0.724 26 s, 114 s
+22:21:42 36/1008 H_G_0 najlepszy 1.000 7 s, 117 s
+22:21:44 37/1008 H_N_0 najlepszy 1.000 11 s, 118 s
+22:21:47 38/1008 H_F_0 najlepszy 0.732 24 s, 122 s
+22:21:48 39/1008 H_Z_0 najlepszy 0.801 8 s, 123 s
+22:21:50 40/1008 H_H_0 najlepszy 1.000 8 s, 125 s
+22:21:51 41/1008 H_F0_0 najlepszy 0.470 25 s, 126 s
+22:21:51 42/1008 H_P_0 najlepszy 0.923 8 s, 126 s
+22:21:55 43/1008 W_A_1 najlepszy 0.131 8 s, 130 s
+22:21:56 44/1008 W_A2_1 najlepszy 0.183 8 s, 131 s
+22:22:04 45/1008 W_E_1 najlepszy 0.130 8 s, 138 s
+22:22:07 46/1008 W_B_1 najlepszy 0.204 17 s, 142 s
+22:22:11 47/1008 W_C_1 najlepszy 0.127 19 s, 146 s
+22:22:16 48/1008 W_B2_1 najlepszy 0.204 25 s, 151 s
+22:22:21 49/1008 W_D_1 najlepszy 0.117 26 s, 156 s
+22:22:22 50/1008 W_N_1 najlepszy 0.187 11 s, 157 s
+22:22:23 51/1008 W_G_1 najlepszy 0.052 7 s, 158 s
+22:22:27 52/1008 W_F_1 najlepszy 0.037 23 s, 162 s
+22:22:28 53/1008 W_Z_1 najlepszy 0.050 8 s, 163 s
+22:22:30 54/1008 W_P_1 najlepszy 0.050 7 s, 165 s
+22:22:31 55/1008 W_F0_1 najlepszy 0.024 24 s, 166 s
+22:22:32 56/1008 W_H_1 najlepszy 0.044 10 s, 167 s
+22:22:35 57/1008 L_A_1 najlepszy 0.705 8 s, 170 s
+22:22:37 58/1008 L_A2_1 najlepszy 0.651 8 s, 171 s
+22:22:45 59/1008 L_E_1 najlepszy 0.482 8 s, 180 s
+22:22:47 60/1008 L_B_1 najlepszy 0.570 17 s, 182 s
+22:22:52 61/1008 L_C_1 najlepszy 0.572 20 s, 187 s
+22:22:56 62/1008 L_B2_1 najlepszy 0.543 25 s, 191 s
+22:23:01 63/1008 L_D_1 najlepszy 0.554 26 s, 196 s
+22:23:04 64/1008 L_G_1 najlepszy 0.555 8 s, 198 s
+22:23:04 65/1008 L_N_1 najlepszy 0.533 12 s, 199 s
+22:23:09 66/1008 L_F_1 najlepszy 0.281 24 s, 204 s
+22:23:09 67/1008 L_Z_1 najlepszy 0.635 8 s, 204 s
+22:23:12 68/1008 L_P_1 najlepszy 0.313 8 s, 207 s
+22:23:12 69/1008 L_F0_1 najlepszy 0.402 24 s, 207 s
+22:23:12 70/1008 L_H_1 najlepszy 0.768 8 s, 207 s
+22:23:17 71/1008 H_A_1 najlepszy 0.701 8 s, 212 s
+22:23:17 72/1008 H_A2_1 najlepszy 1.000 8 s, 212 s
+22:23:25 73/1008 H_E_1 najlepszy 1.000 8 s, 220 s
+22:23:29 74/1008 H_B_1 najlepszy 0.506 17 s, 224 s
+22:23:31 75/1008 H_C_1 najlepszy 1.000 19 s, 226 s
+22:23:37 76/1008 H_B2_1 najlepszy 0.800 25 s, 232 s
+22:23:42 77/1008 H_N_1 najlepszy 1.000 10 s, 237 s
+22:23:43 78/1008 H_D_1 najlepszy 1.000 26 s, 238 s
+22:23:44 79/1008 H_G_1 najlepszy 0.786 7 s, 239 s
+22:23:49 80/1008 H_F_1 najlepszy 0.446 24 s, 244 s
+22:23:49 81/1008 H_Z_1 najlepszy 0.851 7 s, 244 s
+22:23:51 82/1008 H_H_1 najlepszy 0.701 8 s, 245 s
+22:23:51 83/1008 H_P_1 najlepszy 1.000 7 s, 246 s
+22:23:53 84/1008 H_F0_1 najlepszy 0.271 24 s, 248 s
+22:23:56 85/1008 W_A2_2 najlepszy 0.111 7 s, 251 s
+22:23:57 86/1008 W_A_2 najlepszy 0.158 8 s, 251 s
+22:24:04 87/1008 W_E_2 najlepszy 0.079 8 s, 259 s
+22:24:09 88/1008 W_B_2 najlepszy 0.185 19 s, 264 s
+22:24:12 89/1008 W_C_2 najlepszy 0.156 19 s, 267 s
+22:24:16 90/1008 W_B2_2 najlepszy 0.124 25 s, 271 s
+22:24:21 91/1008 W_D_2 najlepszy 0.068 24 s, 275 s
+22:24:23 92/1008 W_N_2 najlepszy 0.136 11 s, 278 s
+22:24:23 93/1008 W_G_2 najlepszy 0.030 7 s, 278 s
+22:24:28 94/1008 W_Z_2 najlepszy 0.050 7 s, 283 s
+22:24:28 95/1008 W_F_2 najlepszy 0.011 24 s, 283 s
+22:24:30 96/1008 W_P_2 najlepszy 0.050 7 s, 285 s
+22:24:33 97/1008 W_H_2 najlepszy 0.131 10 s, 288 s
+22:24:34 98/1008 W_F0_2 najlepszy 0.009 25 s, 289 s
+22:24:35 99/1008 L_A_2 najlepszy 0.585 7 s, 290 s
+22:24:36 100/1008 L_A2_2 najlepszy 0.732 8 s, 291 s
+22:24:44 101/1008 L_E_2 najlepszy 0.494 8 s, 299 s
+22:24:47 102/1008 L_B_2 najlepszy 0.380 17 s, 302 s
+22:24:55 103/1008 L_C_2 najlepszy 0.562 21 s, 310 s
+22:24:58 104/1008 L_B2_2 najlepszy 0.346 25 s, 313 s
+22:24:59 105/1008 L_D_2 najlepszy 0.359 24 s, 314 s
+22:25:06 106/1008 L_G_2 najlepszy 0.251 7 s, 321 s
+22:25:07 107/1008 L_Z_2 najlepszy 0.354 7 s, 322 s
+22:25:08 108/1008 L_N_2 najlepszy 0.416 12 s, 322 s
+22:25:09 109/1008 L_F_2 najlepszy 0.067 25 s, 324 s
+22:25:11 110/1008 L_F0_2 najlepszy 0.070 24 s, 326 s
+22:25:14 111/1008 L_P_2 najlepszy 0.354 8 s, 329 s
+22:25:15 112/1008 L_H_2 najlepszy 0.667 10 s, 330 s
+22:25:15 113/1008 H_A_2 najlepszy 0.668 8 s, 330 s
+22:25:17 114/1008 H_A2_2 najlepszy 0.787 8 s, 332 s
+22:25:25 115/1008 H_E_2 najlepszy 0.667 8 s, 340 s
+22:25:29 116/1008 H_B_2 najlepszy 0.669 17 s, 344 s
+22:25:35 117/1008 H_C_2 najlepszy 0.732 19 s, 349 s
+22:25:39 118/1008 H_B2_2 najlepszy 0.419 25 s, 354 s
+22:25:41 119/1008 H_D_2 najlepszy 1.000 26 s, 356 s
+22:25:45 120/1008 H_N_2 najlepszy 1.000 10 s, 360 s
+22:25:46 121/1008 H_G_2 najlepszy 0.667 7 s, 361 s
+22:25:48 122/1008 H_F_2 najlepszy 1.000 23 s, 363 s
+22:25:49 123/1008 H_Z_2 najlepszy 1.000 8 s, 364 s
+22:25:52 124/1008 H_H_2 najlepszy 0.668 7 s, 367 s
+22:25:53 125/1008 H_F0_2 najlepszy 0.531 24 s, 367 s
+22:25:53 126/1008 H_P_2 najlepszy 0.821 7 s, 368 s
+22:25:56 127/1008 W_A_3 najlepszy 0.241 8 s, 371 s
+22:25:57 128/1008 W_A2_3 najlepszy 0.258 8 s, 372 s
+22:26:04 129/1008 W_E_3 najlepszy 0.161 8 s, 379 s
+22:26:09 130/1008 W_B_3 najlepszy 0.253 17 s, 384 s
+22:26:12 131/1008 W_C_3 najlepszy 0.231 19 s, 387 s
+22:26:17 132/1008 W_B2_3 najlepszy 0.266 25 s, 392 s
+22:26:21 133/1008 W_D_3 najlepszy 0.150 25 s, 396 s
+22:26:23 134/1008 W_N_3 najlepszy 0.295 11 s, 398 s
+22:26:24 135/1008 W_G_3 najlepszy 0.108 7 s, 399 s
+22:26:28 136/1008 W_F_3 najlepszy 0.067 23 s, 403 s
+22:26:28 137/1008 W_Z_3 najlepszy 0.093 8 s, 403 s
+22:26:32 138/1008 W_P_3 najlepszy 0.093 7 s, 406 s
+22:26:33 139/1008 W_F0_3 najlepszy 0.062 24 s, 408 s
+22:26:34 140/1008 W_H_3 najlepszy 0.082 10 s, 408 s
+22:26:36 141/1008 L_A_3 najlepszy 0.614 8 s, 411 s
+22:26:37 142/1008 L_A2_3 najlepszy 0.627 8 s, 412 s
+22:26:45 143/1008 L_E_3 najlepszy 0.723 8 s, 420 s
+22:26:49 144/1008 L_B_3 najlepszy 0.562 17 s, 424 s
+22:26:53 145/1008 L_C_3 najlepszy 0.629 19 s, 428 s
+22:26:58 146/1008 L_B2_3 najlepszy 0.612 25 s, 433 s
+22:27:01 147/1008 L_D_3 najlepszy 0.612 25 s, 436 s
+22:27:04 148/1008 L_N_3 najlepszy 0.474 11 s, 439 s
+22:27:05 149/1008 L_G_3 najlepszy 0.477 7 s, 440 s
+22:27:08 150/1008 L_F_3 najlepszy 0.469 23 s, 443 s
+22:27:09 151/1008 L_Z_3 najlepszy 0.297 8 s, 444 s
+22:27:12 152/1008 L_F0_3 najlepszy 0.281 23 s, 447 s
+22:27:12 153/1008 L_P_3 najlepszy 0.612 7 s, 447 s
+22:27:13 154/1008 L_H_3 najlepszy 0.614 9 s, 448 s
+22:27:15 155/1008 H_A_3 najlepszy 0.812 7 s, 450 s
+22:27:16 156/1008 H_A2_3 najlepszy 1.000 7 s, 451 s
+22:27:23 157/1008 H_E_3 najlepszy 1.000 7 s, 458 s
+22:27:28 158/1008 H_B_3 najlepszy 1.000 16 s, 463 s
+22:27:31 159/1008 H_C_3 najlepszy 0.877 18 s, 466 s
+22:27:35 160/1008 H_B2_3 najlepszy 0.689 23 s, 470 s
+22:27:39 161/1008 H_D_3 najlepszy 1.000 23 s, 473 s
+22:27:40 162/1008 H_N_3 najlepszy 0.647 9 s, 475 s
+22:27:41 163/1008 H_G_3 najlepszy 0.573 6 s, 476 s
+22:27:44 164/1008 H_F_3 najlepszy 1.000 21 s, 479 s
+22:27:46 165/1008 H_Z_3 najlepszy 0.409 7 s, 481 s
+22:27:47 166/1008 H_H_3 najlepszy 0.812 6 s, 481 s
+22:27:48 167/1008 H_P_3 najlepszy 1.000 7 s, 483 s
+22:27:49 168/1008 H_F0_3 najlepszy 0.754 22 s, 484 s
+22:27:51 169/1008 W_A_4 najlepszy 0.130 7 s, 486 s
+22:27:53 170/1008 W_A2_4 najlepszy 0.121 7 s, 488 s
+22:28:00 171/1008 W_E_4 najlepszy 0.109 7 s, 495 s
+22:28:02 172/1008 W_B_4 najlepszy 0.129 15 s, 497 s
+22:28:07 173/1008 W_C_4 najlepszy 0.130 18 s, 502 s
+22:28:10 174/1008 W_B2_4 najlepszy 0.129 23 s, 505 s
+22:28:15 175/1008 W_D_4 najlepszy 0.107 24 s, 510 s
+22:28:18 176/1008 W_G_4 najlepszy 0.038 7 s, 512 s
+22:28:18 177/1008 W_N_4 najlepszy 0.130 11 s, 513 s
+22:28:22 178/1008 W_F_4 najlepszy 0.040 23 s, 517 s
+22:28:23 179/1008 W_Z_4 najlepszy 0.078 8 s, 517 s
+22:28:25 180/1008 W_F0_4 najlepszy 0.039 23 s, 520 s
+22:28:25 181/1008 W_P_4 najlepszy 0.078 7 s, 520 s
+22:28:28 182/1008 W_H_4 najlepszy 0.038 10 s, 523 s
+22:28:31 183/1008 L_A_4 najlepszy 0.489 8 s, 526 s
+22:28:31 184/1008 L_A2_4 najlepszy 0.691 8 s, 526 s
+22:28:39 185/1008 L_E_4 najlepszy 0.236 8 s, 534 s
+22:28:43 186/1008 L_B_4 najlepszy 0.622 17 s, 537 s
+22:28:48 187/1008 L_C_4 najlepszy 0.564 20 s, 543 s
+22:28:51 188/1008 L_B2_4 najlepszy 0.485 26 s, 546 s
+22:28:57 189/1008 L_D_4 najlepszy 0.433 27 s, 552 s
+22:28:59 190/1008 L_G_4 najlepszy 0.447 8 s, 553 s
+22:29:00 191/1008 L_N_4 najlepszy 0.683 12 s, 555 s
+22:29:04 192/1008 L_F_4 najlepszy 0.085 25 s, 559 s
+22:29:05 193/1008 L_Z_4 najlepszy 0.389 8 s, 560 s
+22:29:07 194/1008 L_F0_4 najlepszy 0.221 24 s, 562 s
+22:29:07 195/1008 L_P_4 najlepszy 0.389 7 s, 562 s
+22:29:08 196/1008 L_H_4 najlepszy 0.682 9 s, 563 s
+22:29:12 197/1008 H_A_4 najlepszy 1.000 7 s, 566 s
+22:29:13 198/1008 H_A2_4 najlepszy 0.733 7 s, 568 s
+22:29:20 199/1008 H_E_4 najlepszy 0.695 7 s, 575 s
+22:29:23 200/1008 H_B_4 najlepszy 0.824 16 s, 577 s
+22:29:27 201/1008 H_C_4 najlepszy 0.857 19 s, 582 s
+22:29:31 202/1008 H_B2_4 najlepszy 0.633 24 s, 586 s
+22:29:36 203/1008 H_D_4 najlepszy 0.857 25 s, 591 s
+22:29:37 204/1008 H_N_4 najlepszy 0.869 10 s, 592 s
+22:29:38 205/1008 H_G_4 najlepszy 1.000 7 s, 593 s
+22:29:42 206/1008 H_F_4 najlepszy 0.528 22 s, 597 s
+22:29:44 207/1008 H_H_4 najlepszy 1.000 7 s, 599 s
+22:29:44 208/1008 H_Z_4 najlepszy 1.000 7 s, 599 s
+22:29:45 209/1008 H_P_4 najlepszy 1.000 7 s, 599 s
+22:29:46 210/1008 H_F0_4 najlepszy 0.337 23 s, 601 s
+22:29:50 211/1008 W_A_5 najlepszy 0.189 7 s, 604 s
+22:29:50 212/1008 W_A2_5 najlepszy 0.166 6 s, 605 s
+22:29:57 213/1008 W_E_5 najlepszy 0.130 7 s, 612 s
+22:30:01 214/1008 W_B_5 najlepszy 0.189 17 s, 616 s
+22:30:03 215/1008 W_C_5 najlepszy 0.187 18 s, 618 s
+22:30:07 216/1008 W_B2_5 najlepszy 0.168 22 s, 622 s
+22:30:13 217/1008 W_D_5 najlepszy 0.104 23 s, 628 s
+22:30:13 218/1008 W_G_5 najlepszy 0.058 6 s, 628 s
+22:30:13 219/1008 W_N_5 najlepszy 0.147 10 s, 628 s
+22:30:17 220/1008 W_F_5 najlepszy 0.040 20 s, 632 s
+22:30:20 221/1008 W_Z_5 najlepszy 0.075 7 s, 635 s
+22:30:20 222/1008 W_P_5 najlepszy 0.075 6 s, 635 s
+22:30:23 223/1008 W_H_5 najlepszy 0.037 9 s, 637 s
+22:30:24 224/1008 L_A_5 najlepszy 0.635 7 s, 639 s
+22:30:24 225/1008 W_F0_5 najlepszy 0.038 23 s, 639 s
+22:30:27 226/1008 L_A2_5 najlepszy 0.828 7 s, 642 s
+22:30:35 227/1008 L_E_5 najlepszy 0.698 7 s, 650 s
+22:30:36 228/1008 L_B_5 najlepszy 0.699 16 s, 650 s
+22:30:42 229/1008 L_C_5 najlepszy 0.828 18 s, 657 s
+22:30:46 230/1008 L_B2_5 najlepszy 0.341 23 s, 661 s
+22:30:48 231/1008 L_D_5 najlepszy 0.562 24 s, 663 s
+22:30:53 232/1008 L_N_5 najlepszy 0.781 11 s, 667 s
+22:30:53 233/1008 L_G_5 najlepszy 0.389 7 s, 667 s
+22:30:56 234/1008 L_Z_5 najlepszy 0.751 7 s, 671 s
+22:30:58 235/1008 L_F_5 najlepszy 0.042 23 s, 673 s
+22:30:58 236/1008 L_F0_5 najlepszy 0.295 23 s, 673 s
+22:31:00 237/1008 L_P_5 najlepszy 0.751 7 s, 674 s
+22:31:00 238/1008 L_H_5 najlepszy 0.635 8 s, 675 s
+22:31:03 239/1008 H_A_5 najlepszy 1.000 7 s, 678 s
+22:31:05 240/1008 H_A2_5 najlepszy 0.857 7 s, 680 s
+22:31:12 241/1008 H_E_5 najlepszy 1.000 7 s, 687 s
+22:31:14 242/1008 H_B_5 najlepszy 0.852 16 s, 689 s
+22:31:18 243/1008 H_C_5 najlepszy 0.852 18 s, 693 s
+22:31:22 244/1008 H_B2_5 najlepszy 0.619 22 s, 697 s
+22:31:26 245/1008 H_D_5 najlepszy 0.613 23 s, 701 s
+22:31:28 246/1008 H_N_5 najlepszy 1.000 10 s, 703 s
+22:31:29 247/1008 H_G_5 najlepszy 1.000 7 s, 704 s
+22:31:33 248/1008 H_Z_5 najlepszy 1.000 7 s, 708 s
+22:31:33 249/1008 H_F_5 najlepszy 0.527 21 s, 708 s
+22:31:35 250/1008 H_H_5 najlepszy 1.000 7 s, 710 s
+22:31:35 251/1008 H_P_5 najlepszy 0.855 7 s, 710 s
+22:31:35 252/1008 H_F0_5 najlepszy 1.000 22 s, 710 s
+22:31:40 253/1008 W_A_6 najlepszy 0.197 7 s, 715 s
+22:31:40 254/1008 W_A2_6 najlepszy 0.204 7 s, 715 s
+22:31:47 255/1008 W_E_6 najlepszy 0.114 7 s, 722 s
+22:31:51 256/1008 W_B_6 najlepszy 0.159 16 s, 726 s
+22:31:53 257/1008 W_C_6 najlepszy 0.200 18 s, 728 s
+22:31:57 258/1008 W_B2_6 najlepszy 0.142 22 s, 732 s
+22:32:03 259/1008 W_N_6 najlepszy 0.169 10 s, 738 s
+22:32:04 260/1008 W_G_6 najlepszy 0.086 6 s, 739 s
+22:32:04 261/1008 W_D_6 najlepszy 0.101 24 s, 739 s
+22:32:09 262/1008 W_F_6 najlepszy 0.024 21 s, 744 s
+22:32:09 263/1008 W_Z_6 najlepszy 0.059 6 s, 744 s
+22:32:11 264/1008 W_P_6 najlepszy 0.059 7 s, 745 s
+22:32:13 265/1008 W_F0_6 najlepszy 0.027 22 s, 747 s
+22:32:13 266/1008 W_H_6 najlepszy 0.101 9 s, 748 s
+22:32:16 267/1008 L_A_6 najlepszy 0.454 7 s, 751 s
+22:32:16 268/1008 L_A2_6 najlepszy 0.728 7 s, 751 s
+22:32:23 269/1008 L_E_6 najlepszy 0.561 7 s, 758 s
+22:32:28 270/1008 L_B_6 najlepszy 0.694 17 s, 763 s
+22:32:31 271/1008 L_C_6 najlepszy 0.640 18 s, 766 s
+22:32:35 272/1008 L_B2_6 najlepszy 0.402 22 s, 770 s
+22:32:40 273/1008 L_D_6 najlepszy 0.306 24 s, 775 s
+22:32:41 274/1008 L_N_6 najlepszy 0.766 10 s, 776 s
+22:32:42 275/1008 L_G_6 najlepszy 0.392 7 s, 777 s
+22:32:45 276/1008 L_F_6 najlepszy 0.111 21 s, 780 s
+22:32:47 277/1008 L_Z_6 najlepszy 0.365 7 s, 782 s
+22:32:48 278/1008 L_P_6 najlepszy 0.365 7 s, 783 s
+22:32:50 279/1008 L_H_6 najlepszy 0.640 8 s, 784 s
+22:32:51 280/1008 H_A_6 najlepszy 0.744 6 s, 786 s
+22:32:51 281/1008 L_F0_6 najlepszy 0.106 23 s, 786 s
+22:32:54 282/1008 H_A2_6 najlepszy 1.000 7 s, 789 s
+22:33:02 283/1008 H_E_6 najlepszy 1.000 7 s, 797 s
+22:33:05 284/1008 H_B_6 najlepszy 1.000 16 s, 799 s
+22:33:08 285/1008 H_C_6 najlepszy 1.000 17 s, 803 s
+22:33:11 286/1008 H_B2_6 najlepszy 0.721 22 s, 806 s
+22:33:15 287/1008 H_D_6 najlepszy 0.304 23 s, 810 s
+22:33:18 288/1008 H_N_6 najlepszy 1.000 9 s, 813 s
+22:33:18 289/1008 H_G_6 najlepszy 0.667 7 s, 813 s
+22:33:22 290/1008 H_Z_6 najlepszy 0.271 7 s, 817 s
+22:33:23 291/1008 H_F_6 najlepszy 0.300 21 s, 818 s
+22:33:24 292/1008 H_H_6 najlepszy 0.744 7 s, 819 s
+22:33:25 293/1008 H_P_6 najlepszy 1.000 7 s, 819 s
+22:33:26 294/1008 H_F0_6 najlepszy 0.323 22 s, 821 s
+22:33:29 295/1008 W_A_7 najlepszy 0.144 7 s, 824 s
+22:33:30 296/1008 W_A2_7 najlepszy 0.188 7 s, 825 s
+22:33:37 297/1008 W_E_7 najlepszy 0.103 7 s, 832 s
+22:33:40 298/1008 W_B_7 najlepszy 0.213 15 s, 834 s
+22:33:44 299/1008 W_C_7 najlepszy 0.133 18 s, 839 s
+22:33:47 300/1008 W_B2_7 najlepszy 0.188 22 s, 842 s
+22:33:55 301/1008 W_D_7 najlepszy 0.130 25 s, 849 s
+22:33:55 302/1008 W_G_7 najlepszy 0.092 8 s, 850 s
+22:33:57 303/1008 W_N_7 najlepszy 0.177 12 s, 851 s
+22:34:01 304/1008 W_F_7 najlepszy 0.049 24 s, 856 s
+22:34:03 305/1008 W_Z_7 najlepszy 0.081 9 s, 858 s
+22:34:04 306/1008 W_P_7 najlepszy 0.081 8 s, 859 s
+22:34:06 307/1008 W_F0_7 najlepszy 0.050 26 s, 860 s
+22:34:07 308/1008 W_H_7 najlepszy 0.052 12 s, 862 s
+22:34:10 309/1008 L_A_7 najlepszy 0.440 8 s, 864 s
+22:34:11 310/1008 L_A2_7 najlepszy 0.529 8 s, 866 s
+22:34:18 311/1008 L_E_7 najlepszy 0.613 7 s, 873 s
+22:34:21 312/1008 L_B_7 najlepszy 0.522 16 s, 875 s
+22:34:24 313/1008 L_C_7 najlepszy 0.515 18 s, 879 s
+22:34:28 314/1008 L_B2_7 najlepszy 0.471 23 s, 883 s
+22:34:33 315/1008 L_D_7 najlepszy 0.487 24 s, 888 s
+22:34:35 316/1008 L_G_7 najlepszy 0.319 7 s, 890 s
+22:34:35 317/1008 L_N_7 najlepszy 0.505 11 s, 890 s
+22:34:41 318/1008 L_F_7 najlepszy 0.083 22 s, 895 s
+22:34:41 319/1008 L_Z_7 najlepszy 0.470 7 s, 896 s
+22:34:42 320/1008 L_P_7 najlepszy 0.786 7 s, 897 s
+22:34:43 321/1008 L_F0_7 najlepszy 0.089 22 s, 897 s
+22:34:44 322/1008 L_H_7 najlepszy 0.667 9 s, 899 s
+22:34:48 323/1008 H_A_7 najlepszy 0.443 7 s, 903 s
+22:34:48 324/1008 H_A2_7 najlepszy 1.000 7 s, 903 s
+22:34:55 325/1008 H_E_7 najlepszy 1.000 7 s, 910 s
+22:34:57 326/1008 H_B_7 najlepszy 1.000 15 s, 912 s
+22:35:01 327/1008 H_C_7 najlepszy 0.750 17 s, 916 s
+22:35:05 328/1008 H_B2_7 najlepszy 0.594 22 s, 920 s
+22:35:11 329/1008 H_N_7 najlepszy 0.565 9 s, 926 s
+22:35:11 330/1008 H_G_7 najlepszy 0.613 7 s, 926 s
+22:35:11 331/1008 H_D_7 najlepszy 0.690 24 s, 926 s
+22:35:16 332/1008 H_F_7 najlepszy 0.239 21 s, 931 s
+22:35:18 333/1008 H_Z_7 najlepszy 0.610 7 s, 933 s
+22:35:18 334/1008 H_H_7 najlepszy 0.443 7 s, 933 s
+22:35:18 335/1008 H_P_7 najlepszy 1.000 7 s, 933 s
+22:35:18 336/1008 H_F0_7 najlepszy 0.482 21 s, 933 s
+22:35:23 337/1008 W_A_8 najlepszy 0.231 7 s, 938 s
+22:35:24 338/1008 W_A2_8 najlepszy 0.193 6 s, 939 s
+22:35:31 339/1008 W_E_8 najlepszy 0.075 7 s, 946 s
+22:35:33 340/1008 W_B_8 najlepszy 0.205 15 s, 948 s
+22:35:35 341/1008 W_C_8 najlepszy 0.225 17 s, 950 s
+22:35:42 342/1008 W_B2_8 najlepszy 0.178 23 s, 956 s
+22:35:45 343/1008 W_N_8 najlepszy 0.195 10 s, 960 s
+22:35:46 344/1008 W_D_8 najlepszy 0.064 23 s, 961 s
+22:35:48 345/1008 W_G_8 najlepszy 0.053 7 s, 963 s
+22:35:50 346/1008 W_F_8 najlepszy 0.016 20 s, 965 s
+22:35:52 347/1008 W_Z_8 najlepszy 0.043 6 s, 966 s
+22:35:54 348/1008 W_F0_8 najlepszy 0.012 21 s, 969 s
+22:35:55 349/1008 W_P_8 najlepszy 0.043 7 s, 970 s
+22:35:56 350/1008 W_H_8 najlepszy 0.022 10 s, 971 s
+22:35:57 351/1008 L_A_8 najlepszy 0.615 7 s, 972 s
+22:35:58 352/1008 L_A2_8 najlepszy 0.573 7 s, 973 s
+22:36:05 353/1008 L_E_8 najlepszy 0.654 7 s, 980 s
+22:36:09 354/1008 L_B_8 najlepszy 0.477 15 s, 984 s
+22:36:15 355/1008 L_C_8 najlepszy 0.720 18 s, 990 s
+22:36:19 356/1008 L_B2_8 najlepszy 0.395 24 s, 994 s
+22:36:19 357/1008 L_D_8 najlepszy 0.507 22 s, 994 s
+22:36:25 358/1008 L_Z_8 najlepszy 0.465 7 s, 1000 s
+22:36:26 359/1008 L_F_8 najlepszy 0.196 20 s, 1000 s
+22:36:26 360/1008 L_N_8 najlepszy 0.739 11 s, 1001 s
+22:36:26 361/1008 L_G_8 najlepszy 0.513 7 s, 1001 s
+22:36:31 362/1008 L_F0_8 najlepszy 0.047 21 s, 1005 s
+22:36:32 363/1008 L_P_8 najlepszy 0.465 7 s, 1007 s
+22:36:33 364/1008 H_A_8 najlepszy 0.786 7 s, 1008 s
+22:36:33 365/1008 H_A2_8 najlepszy 0.849 7 s, 1008 s
+22:36:35 366/1008 L_H_8 najlepszy 0.782 9 s, 1010 s
+22:36:41 367/1008 H_E_8 najlepszy 1.000 6 s, 1016 s
+22:36:46 368/1008 H_B_8 najlepszy 1.000 15 s, 1021 s
+22:36:52 369/1008 H_C_8 najlepszy 0.849 19 s, 1026 s
+22:36:54 370/1008 H_B2_8 najlepszy 0.722 22 s, 1029 s
+22:36:57 371/1008 H_D_8 najlepszy 1.000 24 s, 1031 s
+22:37:00 372/1008 H_F_8 najlepszy 0.568 19 s, 1035 s
+22:37:01 373/1008 H_G_8 najlepszy 0.719 7 s, 1036 s
+22:37:02 374/1008 H_N_8 najlepszy 0.782 10 s, 1036 s
+22:37:04 375/1008 H_Z_8 najlepszy 1.000 7 s, 1038 s
+22:37:07 376/1008 H_H_8 najlepszy 0.786 7 s, 1042 s
+22:37:07 377/1008 H_F0_8 najlepszy 0.719 22 s, 1042 s
+22:37:08 378/1008 H_P_8 najlepszy 1.000 7 s, 1043 s
+22:37:08 379/1008 W_A_9 najlepszy 0.126 7 s, 1043 s
+22:37:11 380/1008 W_A2_9 najlepszy 0.154 7 s, 1045 s
+22:37:17 381/1008 W_E_9 najlepszy 0.153 7 s, 1052 s
+22:37:22 382/1008 W_B_9 najlepszy 0.186 15 s, 1057 s
+22:37:25 383/1008 W_C_9 najlepszy 0.267 17 s, 1060 s
+22:37:29 384/1008 W_B2_9 najlepszy 0.209 21 s, 1064 s
+22:37:31 385/1008 W_D_9 najlepszy 0.085 23 s, 1066 s
+22:37:35 386/1008 W_N_9 najlepszy 0.261 10 s, 1070 s
+22:37:35 387/1008 W_G_9 najlepszy 0.061 6 s, 1070 s
+22:37:38 388/1008 W_Z_9 najlepszy 0.063 7 s, 1073 s
+22:37:38 389/1008 W_F_9 najlepszy 0.035 21 s, 1073 s
+22:37:41 390/1008 W_P_9 najlepszy 0.063 6 s, 1076 s
+22:37:44 391/1008 W_F0_9 najlepszy 0.028 21 s, 1079 s
+22:37:44 392/1008 W_H_9 najlepszy 0.049 9 s, 1079 s
+22:37:45 393/1008 L_A_9 najlepszy 0.567 7 s, 1080 s
+22:37:45 394/1008 L_A2_9 najlepszy 0.692 7 s, 1080 s
+22:37:53 395/1008 L_E_9 najlepszy 0.486 7 s, 1088 s
+22:37:57 396/1008 L_B_9 najlepszy 0.672 16 s, 1092 s
+22:38:01 397/1008 L_C_9 najlepszy 0.731 17 s, 1096 s
+22:38:06 398/1008 L_B2_9 najlepszy 0.436 22 s, 1101 s
+22:38:08 399/1008 L_D_9 najlepszy 0.544 23 s, 1103 s
+22:38:12 400/1008 L_N_9 najlepszy 0.763 10 s, 1107 s
+22:38:13 401/1008 L_G_9 najlepszy 0.518 7 s, 1107 s
+22:38:15 402/1008 L_F_9 najlepszy 0.056 22 s, 1110 s
+22:38:15 403/1008 L_Z_9 najlepszy 0.582 7 s, 1110 s
+22:38:19 404/1008 L_F0_9 najlepszy 0.613 22 s, 1114 s
+22:38:19 405/1008 L_P_9 najlepszy 0.803 6 s, 1114 s
+22:38:20 406/1008 L_H_9 najlepszy 0.567 8 s, 1115 s
+22:38:22 407/1008 H_A_9 najlepszy 1.000 7 s, 1117 s
+22:38:23 408/1008 H_A2_9 najlepszy 1.000 7 s, 1118 s
+22:38:30 409/1008 H_E_9 najlepszy 0.860 7 s, 1125 s
+22:38:34 410/1008 H_B_9 najlepszy 0.822 16 s, 1129 s
+22:38:37 411/1008 H_C_9 najlepszy 1.000 17 s, 1132 s
+22:38:41 412/1008 H_B2_9 najlepszy 1.000 22 s, 1136 s
+22:38:46 413/1008 H_D_9 najlepszy 0.838 23 s, 1140 s
+22:38:47 414/1008 H_N_9 najlepszy 1.000 10 s, 1142 s
+22:38:48 415/1008 H_G_9 najlepszy 1.000 7 s, 1143 s
+22:38:51 416/1008 H_F_9 najlepszy 0.257 22 s, 1146 s
+22:38:53 417/1008 H_Z_9 najlepszy 1.000 7 s, 1148 s
+22:38:53 418/1008 H_H_9 najlepszy 1.000 7 s, 1148 s
+22:38:54 419/1008 H_P_9 najlepszy 1.000 6 s, 1149 s
+22:38:56 420/1008 H_F0_9 najlepszy 1.000 22 s, 1151 s
+22:38:59 421/1008 W_A_10 najlepszy 0.166 7 s, 1153 s
+22:39:00 422/1008 W_A2_10 najlepszy 0.161 7 s, 1155 s
+22:39:06 423/1008 W_E_10 najlepszy 0.117 7 s, 1161 s
+22:39:09 424/1008 W_B_10 najlepszy 0.114 15 s, 1164 s
+22:39:13 425/1008 W_C_10 najlepszy 0.134 17 s, 1168 s
+22:39:16 426/1008 W_B2_10 najlepszy 0.170 21 s, 1171 s
+22:39:22 427/1008 W_D_10 najlepszy 0.115 23 s, 1177 s
+22:39:22 428/1008 W_G_10 najlepszy 0.072 6 s, 1177 s
+22:39:23 429/1008 W_N_10 najlepszy 0.162 10 s, 1178 s
+22:39:27 430/1008 W_F_10 najlepszy 0.025 21 s, 1182 s
+22:39:29 431/1008 W_Z_10 najlepszy 0.064 7 s, 1183 s
+22:39:30 432/1008 W_P_10 najlepszy 0.064 6 s, 1184 s
+22:39:30 433/1008 W_F0_10 najlepszy 0.030 21 s, 1185 s
+22:39:32 434/1008 W_H_10 najlepszy 0.052 9 s, 1187 s
+22:39:35 435/1008 L_A_10 najlepszy 0.552 7 s, 1190 s
+22:39:36 436/1008 L_A2_10 najlepszy 0.811 7 s, 1191 s
+22:39:43 437/1008 L_E_10 najlepszy 0.356 7 s, 1198 s
+22:39:45 438/1008 L_B_10 najlepszy 0.377 16 s, 1200 s
+22:39:49 439/1008 L_C_10 najlepszy 0.458 18 s, 1204 s
+22:39:53 440/1008 L_B2_10 najlepszy 0.468 23 s, 1208 s
+22:39:58 441/1008 L_D_10 najlepszy 0.453 24 s, 1213 s
+22:39:59 442/1008 L_G_10 najlepszy 0.549 7 s, 1214 s
+22:40:00 443/1008 L_N_10 najlepszy 0.672 10 s, 1215 s
+22:40:05 444/1008 L_F_10 najlepszy 0.407 22 s, 1220 s
+22:40:05 445/1008 L_Z_10 najlepszy 0.470 7 s, 1220 s
+22:40:06 446/1008 L_P_10 najlepszy 0.544 7 s, 1221 s
+22:40:07 447/1008 L_H_10 najlepszy 0.570 7 s, 1222 s
+22:40:07 448/1008 L_F0_10 najlepszy 0.463 22 s, 1222 s
+22:40:12 449/1008 H_A_10 najlepszy 1.000 7 s, 1227 s
+22:40:13 450/1008 H_A2_10 najlepszy 0.821 7 s, 1227 s
+22:40:20 451/1008 H_E_10 najlepszy 0.740 7 s, 1234 s
+22:40:21 452/1008 H_B_10 najlepszy 1.000 15 s, 1236 s
+22:40:25 453/1008 H_C_10 najlepszy 1.000 18 s, 1240 s
+22:40:29 454/1008 H_B2_10 najlepszy 0.672 22 s, 1244 s
+22:40:34 455/1008 H_N_10 najlepszy 0.852 9 s, 1249 s
+22:40:35 456/1008 H_D_10 najlepszy 1.000 23 s, 1250 s
+22:40:36 457/1008 H_G_10 najlepszy 1.000 7 s, 1250 s
+22:40:40 458/1008 H_F_10 najlepszy 1.000 20 s, 1254 s
+22:40:41 459/1008 H_Z_10 najlepszy 0.409 7 s, 1256 s
+22:40:42 460/1008 H_P_10 najlepszy 1.000 7 s, 1257 s
+22:40:42 461/1008 H_H_10 najlepszy 1.000 7 s, 1257 s
+22:40:43 462/1008 H_F0_10 najlepszy 0.472 21 s, 1258 s
+22:40:46 463/1008 W_A_11 najlepszy 0.156 7 s, 1261 s
+22:40:48 464/1008 W_A2_11 najlepszy 0.204 7 s, 1262 s
+22:40:54 465/1008 W_E_11 najlepszy 0.148 7 s, 1269 s
+22:40:58 466/1008 W_B_11 najlepszy 0.157 15 s, 1273 s
+22:41:00 467/1008 W_C_11 najlepszy 0.179 17 s, 1275 s
+22:41:06 468/1008 W_B2_11 najlepszy 0.197 23 s, 1281 s
+22:41:09 469/1008 W_D_11 najlepszy 0.090 23 s, 1284 s
+22:41:09 470/1008 W_N_11 najlepszy 0.171 10 s, 1284 s
+22:41:13 471/1008 W_G_11 najlepszy 0.087 7 s, 1288 s
+22:41:14 472/1008 W_F_11 najlepszy 0.029 20 s, 1289 s
+22:41:16 473/1008 W_Z_11 najlepszy 0.064 7 s, 1291 s
+22:41:19 474/1008 W_F0_11 najlepszy 0.046 21 s, 1294 s
+22:41:19 475/1008 W_H_11 najlepszy 0.030 9 s, 1294 s
+22:41:19 476/1008 W_P_11 najlepszy 0.064 7 s, 1294 s
+22:41:21 477/1008 L_A_11 najlepszy 0.688 7 s, 1296 s
+22:41:24 478/1008 L_A2_11 najlepszy 0.764 7 s, 1298 s
+22:41:31 479/1008 L_E_11 najlepszy 0.852 7 s, 1306 s
+22:41:35 480/1008 L_B_11 najlepszy 0.522 16 s, 1309 s
+22:41:39 481/1008 L_C_11 najlepszy 0.718 19 s, 1313 s
+22:41:41 482/1008 L_B2_11 najlepszy 0.462 22 s, 1316 s
+22:41:43 483/1008 L_D_11 najlepszy 0.577 22 s, 1318 s
+22:41:48 484/1008 L_G_11 najlepszy 0.531 7 s, 1323 s
+22:41:49 485/1008 L_N_11 najlepszy 0.598 11 s, 1324 s
+22:41:50 486/1008 L_Z_11 najlepszy 0.723 7 s, 1325 s
+22:41:53 487/1008 L_F_11 najlepszy 0.262 22 s, 1328 s
+22:41:56 488/1008 H_A_11 najlepszy 0.766 7 s, 1331 s
+22:41:57 489/1008 L_F0_11 najlepszy 0.117 22 s, 1331 s
+22:41:57 490/1008 L_P_11 najlepszy 0.362 7 s, 1332 s
+22:41:57 491/1008 L_H_11 najlepszy 0.688 9 s, 1332 s
+22:42:00 492/1008 H_A2_11 najlepszy 1.000 7 s, 1335 s
+22:42:07 493/1008 H_E_11 najlepszy 1.000 7 s, 1342 s
+22:42:12 494/1008 H_B_11 najlepszy 0.821 16 s, 1347 s
+22:42:15 495/1008 H_C_11 najlepszy 0.857 18 s, 1350 s
+22:42:19 496/1008 H_B2_11 najlepszy 0.687 22 s, 1354 s
+22:42:19 497/1008 H_D_11 najlepszy 0.818 22 s, 1354 s
+22:42:25 498/1008 H_N_11 najlepszy 1.000 10 s, 1360 s
+22:42:25 499/1008 H_G_11 najlepszy 0.841 6 s, 1360 s
+22:42:26 500/1008 H_Z_11 najlepszy 1.000 7 s, 1360 s
+22:42:28 501/1008 H_F_11 najlepszy 0.713 20 s, 1362 s
+22:42:32 502/1008 H_H_11 najlepszy 0.766 7 s, 1367 s
+22:42:32 503/1008 W_A_12 najlepszy 0.167 6 s, 1367 s
+22:42:32 504/1008 H_P_11 najlepszy 0.851 7 s, 1367 s
+22:42:34 505/1008 H_F0_11 najlepszy 0.278 22 s, 1369 s
+22:42:34 506/1008 W_A2_12 najlepszy 0.288 7 s, 1369 s
+22:42:41 507/1008 W_E_12 najlepszy 0.238 7 s, 1376 s
+22:42:48 508/1008 W_B_12 najlepszy 0.201 16 s, 1383 s
+22:42:49 509/1008 W_C_12 najlepszy 0.231 17 s, 1384 s
+22:42:54 510/1008 W_B2_12 najlepszy 0.219 22 s, 1389 s
+22:42:55 511/1008 W_D_12 najlepszy 0.089 21 s, 1390 s
+22:42:59 512/1008 W_N_12 najlepszy 0.225 10 s, 1394 s
+22:43:00 513/1008 W_G_12 najlepszy 0.028 6 s, 1395 s
+22:43:01 514/1008 W_Z_12 najlepszy 0.056 6 s, 1396 s
+22:43:02 515/1008 W_F_12 najlepszy 0.008 21 s, 1397 s
+22:43:07 516/1008 W_P_12 najlepszy 0.056 6 s, 1401 s
+22:43:08 517/1008 L_A_12 najlepszy 0.436 7 s, 1403 s
+22:43:09 518/1008 W_H_12 najlepszy 0.179 9 s, 1403 s
+22:43:10 519/1008 L_A2_12 najlepszy 0.666 7 s, 1405 s
+22:43:11 520/1008 W_F0_12 najlepszy 0.009 23 s, 1406 s
+22:43:19 521/1008 L_E_12 najlepszy 1.000 7 s, 1414 s
+22:43:22 522/1008 L_B_12 najlepszy 0.531 16 s, 1417 s
+22:43:26 523/1008 L_C_12 najlepszy 0.379 17 s, 1421 s
+22:43:30 524/1008 L_B2_12 najlepszy 0.369 22 s, 1425 s
+22:43:33 525/1008 L_D_12 najlepszy 0.550 23 s, 1428 s
+22:43:36 526/1008 L_N_12 najlepszy 0.487 10 s, 1431 s
+22:43:37 527/1008 L_G_12 najlepszy 0.449 7 s, 1432 s
+22:43:40 528/1008 L_Z_12 najlepszy 0.118 7 s, 1435 s
+22:43:41 529/1008 L_F_12 najlepszy 0.299 23 s, 1436 s
+22:43:44 530/1008 L_F0_12 najlepszy 0.036 21 s, 1438 s
+22:43:44 531/1008 L_P_12 najlepszy 0.118 7 s, 1438 s
+22:43:44 532/1008 L_H_12 najlepszy 0.659 8 s, 1439 s
+22:43:47 533/1008 H_A_12 najlepszy 0.570 7 s, 1442 s
+22:43:48 534/1008 H_A2_12 najlepszy 1.000 7 s, 1443 s
+22:43:55 535/1008 H_E_12 najlepszy 0.852 7 s, 1450 s
+22:43:59 536/1008 H_B_12 najlepszy 0.870 15 s, 1454 s
+22:44:01 537/1008 H_C_12 najlepszy 0.641 17 s, 1456 s
+22:44:05 538/1008 H_B2_12 najlepszy 0.361 22 s, 1460 s
+22:44:11 539/1008 H_D_12 najlepszy 0.920 23 s, 1466 s
+22:44:11 540/1008 H_N_12 najlepszy 0.860 10 s, 1466 s
+22:44:12 541/1008 H_G_12 najlepszy 0.570 7 s, 1467 s
+22:44:16 542/1008 H_F_12 najlepszy 0.859 20 s, 1471 s
+22:44:17 543/1008 H_H_12 najlepszy 0.570 6 s, 1472 s
+22:44:18 544/1008 H_Z_12 najlepszy 1.000 7 s, 1472 s
+22:44:19 545/1008 H_P_12 najlepszy 1.000 7 s, 1474 s
+22:44:21 546/1008 H_F0_12 najlepszy 0.391 22 s, 1475 s
+22:44:23 547/1008 W_A_13 najlepszy 0.125 7 s, 1478 s
+22:44:23 548/1008 W_A2_13 najlepszy 0.194 6 s, 1478 s
+22:44:30 549/1008 W_E_13 najlepszy 0.137 7 s, 1485 s
+22:44:34 550/1008 W_B_13 najlepszy 0.140 17 s, 1489 s
+22:44:37 551/1008 W_C_13 najlepszy 0.158 17 s, 1492 s
+22:44:40 552/1008 W_B2_13 najlepszy 0.158 22 s, 1495 s
+22:44:46 553/1008 W_D_13 najlepszy 0.136 23 s, 1501 s
+22:44:47 554/1008 W_G_13 najlepszy 0.084 6 s, 1501 s
+22:44:47 555/1008 W_N_13 najlepszy 0.148 10 s, 1502 s
+22:44:49 556/1008 W_F_13 najlepszy 0.042 19 s, 1504 s
+22:44:53 557/1008 W_Z_13 najlepszy 0.049 7 s, 1507 s
+22:44:53 558/1008 W_P_13 najlepszy 0.049 6 s, 1508 s
+22:44:56 559/1008 W_H_13 najlepszy 0.061 9 s, 1511 s
+22:44:56 560/1008 L_A_13 najlepszy 0.868 7 s, 1511 s
+22:44:57 561/1008 W_F0_13 najlepszy 0.041 23 s, 1512 s
+22:45:00 562/1008 L_A2_13 najlepszy 0.298 7 s, 1515 s
+22:45:07 563/1008 L_E_13 najlepszy 0.869 7 s, 1522 s
+22:45:09 564/1008 L_B_13 najlepszy 0.503 15 s, 1524 s
+22:45:13 565/1008 L_C_13 najlepszy 0.666 17 s, 1528 s
+22:45:18 566/1008 L_B2_13 najlepszy 0.400 22 s, 1533 s
+22:45:20 567/1008 L_D_13 najlepszy 0.502 23 s, 1535 s
+22:45:24 568/1008 L_N_13 najlepszy 0.616 10 s, 1538 s
+22:45:25 569/1008 L_G_13 najlepszy 0.868 7 s, 1540 s
+22:45:27 570/1008 L_Z_13 najlepszy 0.415 7 s, 1542 s
+22:45:29 571/1008 L_F_13 najlepszy 0.416 22 s, 1543 s
+22:45:30 572/1008 L_H_13 najlepszy 0.868 7 s, 1545 s
+22:45:30 573/1008 L_F0_13 najlepszy 0.043 22 s, 1545 s
+22:45:32 574/1008 L_P_13 najlepszy 0.596 7 s, 1547 s
+22:45:34 575/1008 H_A_13 najlepszy 0.868 7 s, 1549 s
+22:45:35 576/1008 H_A2_13 najlepszy 1.000 7 s, 1550 s
+22:45:42 577/1008 H_E_13 najlepszy 1.000 7 s, 1557 s
+22:45:45 578/1008 H_B_13 najlepszy 0.931 15 s, 1560 s
+22:45:49 579/1008 H_C_13 najlepszy 0.808 17 s, 1564 s
+22:45:52 580/1008 H_B2_13 najlepszy 0.656 22 s, 1567 s
+22:45:57 581/1008 H_D_13 najlepszy 1.000 23 s, 1572 s
+22:45:58 582/1008 H_G_13 najlepszy 0.868 6 s, 1573 s
+22:45:59 583/1008 H_N_13 najlepszy 0.825 9 s, 1573 s
+22:46:03 584/1008 H_F_13 najlepszy 0.324 20 s, 1578 s
+22:46:04 585/1008 H_Z_13 najlepszy 1.000 7 s, 1579 s
+22:46:05 586/1008 H_H_13 najlepszy 0.868 6 s, 1580 s
+22:46:05 587/1008 H_P_13 najlepszy 0.638 6 s, 1580 s
+22:46:07 588/1008 H_F0_13 najlepszy 1.000 21 s, 1582 s
+22:46:09 589/1008 W_A_14 najlepszy 0.132 7 s, 1584 s
+22:46:11 590/1008 W_A2_14 najlepszy 0.164 7 s, 1586 s
+22:46:18 591/1008 W_E_14 najlepszy 0.105 7 s, 1593 s
+22:46:20 592/1008 W_B_14 najlepszy 0.129 15 s, 1595 s
+22:46:24 593/1008 W_C_14 najlepszy 0.154 17 s, 1599 s
+22:46:27 594/1008 W_B2_14 najlepszy 0.148 22 s, 1602 s
+22:46:32 595/1008 W_D_14 najlepszy 0.092 23 s, 1607 s
+22:46:33 596/1008 W_G_14 najlepszy 0.087 6 s, 1608 s
+22:46:34 597/1008 W_N_14 najlepszy 0.134 10 s, 1609 s
+22:46:38 598/1008 W_F_14 najlepszy 0.051 20 s, 1613 s
+22:46:39 599/1008 W_Z_14 najlepszy 0.079 7 s, 1614 s
+22:46:40 600/1008 W_P_14 najlepszy 0.079 6 s, 1615 s
+22:46:41 601/1008 W_F0_14 najlepszy 0.051 21 s, 1616 s
+22:46:42 602/1008 W_H_14 najlepszy 0.064 9 s, 1617 s
+22:46:45 603/1008 L_A_14 najlepszy 0.680 7 s, 1620 s
+22:46:46 604/1008 L_A2_14 najlepszy 0.457 7 s, 1621 s
+22:46:53 605/1008 L_E_14 najlepszy 0.306 7 s, 1628 s
+22:46:55 606/1008 L_B_14 najlepszy 0.455 16 s, 1630 s
+22:47:00 607/1008 L_C_14 najlepszy 0.656 18 s, 1635 s
+22:47:02 608/1008 L_B2_14 najlepszy 0.442 22 s, 1637 s
+22:47:08 609/1008 L_D_14 najlepszy 0.360 23 s, 1643 s
+22:47:09 610/1008 L_G_14 najlepszy 0.463 6 s, 1644 s
+22:47:10 611/1008 L_N_14 najlepszy 0.441 10 s, 1645 s
+22:47:14 612/1008 L_F_14 najlepszy 0.108 21 s, 1649 s
+22:47:15 613/1008 L_Z_14 najlepszy 0.144 7 s, 1650 s
+22:47:17 614/1008 L_F0_14 najlepszy 0.145 21 s, 1652 s
+22:47:17 615/1008 L_P_14 najlepszy 0.144 7 s, 1652 s
+22:47:18 616/1008 L_H_14 najlepszy 0.680 9 s, 1653 s
+22:47:21 617/1008 H_A_14 najlepszy 0.675 7 s, 1656 s
+22:47:23 618/1008 H_A2_14 najlepszy 1.000 7 s, 1657 s
+22:47:30 619/1008 H_E_14 najlepszy 1.000 7 s, 1665 s
+22:47:32 620/1008 H_B_14 najlepszy 1.000 15 s, 1667 s
+22:47:35 621/1008 H_C_14 najlepszy 1.000 17 s, 1670 s
+22:47:39 622/1008 H_B2_14 najlepszy 0.736 22 s, 1674 s
+22:47:44 623/1008 H_D_14 najlepszy 1.000 22 s, 1679 s
+22:47:44 624/1008 H_N_14 najlepszy 1.000 9 s, 1679 s
+22:47:46 625/1008 H_G_14 najlepszy 0.846 7 s, 1681 s
+22:47:50 626/1008 H_F_14 najlepszy 0.461 21 s, 1685 s
+22:47:51 627/1008 H_H_14 najlepszy 0.675 6 s, 1685 s
+22:47:51 628/1008 H_Z_14 najlepszy 0.147 7 s, 1686 s
+22:47:52 629/1008 H_P_14 najlepszy 1.000 6 s, 1687 s
+22:47:54 630/1008 H_F0_14 najlepszy 0.180 22 s, 1688 s
+22:47:57 631/1008 W_A2_15 najlepszy 0.199 6 s, 1692 s
+22:47:57 632/1008 W_A_15 najlepszy 0.173 7 s, 1692 s
+22:48:04 633/1008 W_E_15 najlepszy 0.144 7 s, 1699 s
+22:48:07 634/1008 W_B_15 najlepszy 0.169 17 s, 1702 s
+22:48:11 635/1008 W_C_15 najlepszy 0.162 17 s, 1706 s
+22:48:14 636/1008 W_B2_15 najlepszy 0.199 22 s, 1709 s
+22:48:18 637/1008 W_D_15 najlepszy 0.119 21 s, 1713 s
+22:48:20 638/1008 W_G_15 najlepszy 0.052 6 s, 1715 s
+22:48:21 639/1008 W_N_15 najlepszy 0.164 10 s, 1716 s
+22:48:24 640/1008 W_Z_15 najlepszy 0.077 7 s, 1719 s
+22:48:25 641/1008 W_F_15 najlepszy 0.015 21 s, 1720 s
+22:48:27 642/1008 W_P_15 najlepszy 0.077 6 s, 1722 s
+22:48:29 643/1008 W_H_15 najlepszy 0.159 9 s, 1724 s
+22:48:31 644/1008 W_F0_15 najlepszy 0.015 23 s, 1725 s
+22:48:31 645/1008 L_A_15 najlepszy 0.669 6 s, 1726 s
+22:48:33 646/1008 L_A2_15 najlepszy 0.857 7 s, 1728 s
+22:48:40 647/1008 L_E_15 najlepszy 0.852 7 s, 1735 s
+22:48:43 648/1008 L_B_15 najlepszy 0.529 15 s, 1737 s
+22:48:49 649/1008 L_C_15 najlepszy 0.385 19 s, 1744 s
+22:48:52 650/1008 L_B2_15 najlepszy 0.448 22 s, 1746 s
+22:48:52 651/1008 L_D_15 najlepszy 0.586 22 s, 1747 s
+22:48:58 652/1008 L_G_15 najlepszy 0.561 7 s, 1753 s
+22:48:59 653/1008 L_Z_15 najlepszy 1.000 6 s, 1754 s
+22:49:00 654/1008 L_N_15 najlepszy 0.604 11 s, 1755 s
+22:49:02 655/1008 L_F_15 najlepszy 0.429 22 s, 1757 s
+22:49:04 656/1008 L_F0_15 najlepszy 0.103 21 s, 1759 s
+22:49:06 657/1008 L_P_15 najlepszy 0.386 7 s, 1760 s
+22:49:07 658/1008 L_H_15 najlepszy 0.724 8 s, 1762 s
+22:49:07 659/1008 H_A_15 najlepszy 0.715 7 s, 1762 s
+22:49:09 660/1008 H_A2_15 najlepszy 0.923 7 s, 1764 s
+22:49:16 661/1008 H_E_15 najlepszy 1.000 7 s, 1771 s
+22:49:19 662/1008 H_B_15 najlepszy 0.730 16 s, 1774 s
+22:49:24 663/1008 H_C_15 najlepszy 1.000 18 s, 1779 s
+22:49:28 664/1008 H_B2_15 najlepszy 0.577 22 s, 1782 s
+22:49:31 665/1008 H_D_15 najlepszy 0.646 24 s, 1786 s
+22:49:34 666/1008 H_N_15 najlepszy 1.000 10 s, 1789 s
+22:49:34 667/1008 H_G_15 najlepszy 0.923 7 s, 1789 s
+22:49:37 668/1008 H_F_15 najlepszy 0.239 21 s, 1792 s
+22:49:38 669/1008 H_Z_15 najlepszy 1.000 7 s, 1793 s
+22:49:40 670/1008 H_H_15 najlepszy 0.715 6 s, 1795 s
+22:49:41 671/1008 H_P_15 najlepszy 0.733 7 s, 1796 s
+22:49:41 672/1008 H_F0_15 najlepszy 0.431 22 s, 1796 s
+22:49:44 673/1008 W_A_16 najlepszy 0.187 7 s, 1799 s
+22:49:45 674/1008 W_A2_16 najlepszy 0.211 7 s, 1800 s
+22:49:52 675/1008 W_E_16 najlepszy 0.184 7 s, 1807 s
+22:49:56 676/1008 W_B_16 najlepszy 0.198 16 s, 1811 s
+22:49:58 677/1008 W_C_16 najlepszy 0.164 17 s, 1813 s
+22:50:03 678/1008 W_B2_16 najlepszy 0.204 22 s, 1817 s
+22:50:07 679/1008 W_D_16 najlepszy 0.107 23 s, 1822 s
+22:50:08 680/1008 W_N_16 najlepszy 0.218 10 s, 1823 s
+22:50:09 681/1008 W_G_16 najlepszy 0.099 6 s, 1824 s
+22:50:13 682/1008 W_F_16 najlepszy 0.009 21 s, 1828 s
+22:50:13 683/1008 W_Z_16 najlepszy 0.127 7 s, 1828 s
+22:50:15 684/1008 W_P_16 najlepszy 0.127 6 s, 1830 s
+22:50:17 685/1008 W_H_16 najlepszy 0.115 9 s, 1832 s
+22:50:17 686/1008 W_F0_16 najlepszy 0.053 21 s, 1832 s
+22:50:20 687/1008 L_A_16 najlepszy 0.538 7 s, 1835 s
+22:50:21 688/1008 L_A2_16 najlepszy 0.852 7 s, 1836 s
+22:50:28 689/1008 L_E_16 najlepszy 0.676 7 s, 1843 s
+22:50:31 690/1008 L_B_16 najlepszy 0.759 15 s, 1845 s
+22:50:35 691/1008 L_C_16 najlepszy 0.677 18 s, 1850 s
+22:50:40 692/1008 L_B2_16 najlepszy 0.609 22 s, 1854 s
+22:50:43 693/1008 L_D_16 najlepszy 0.466 23 s, 1858 s
+22:50:45 694/1008 L_N_16 najlepszy 0.678 10 s, 1860 s
+22:50:46 695/1008 L_G_16 najlepszy 0.267 7 s, 1861 s
+22:50:50 696/1008 L_F_16 najlepszy 0.401 22 s, 1865 s
+22:50:50 697/1008 L_Z_16 najlepszy 1.000 7 s, 1865 s
+22:50:53 698/1008 L_F0_16 najlepszy 0.394 22 s, 1867 s
+22:50:53 699/1008 L_P_16 najlepszy 0.501 7 s, 1868 s
+22:50:54 700/1008 L_H_16 najlepszy 0.538 8 s, 1868 s
+22:50:57 701/1008 H_A_16 najlepszy 0.722 7 s, 1872 s
+22:50:57 702/1008 H_A2_16 najlepszy 1.000 7 s, 1872 s
+22:51:04 703/1008 H_E_16 najlepszy 0.533 7 s, 1879 s
+22:51:08 704/1008 H_B_16 najlepszy 0.690 15 s, 1883 s
+22:51:11 705/1008 H_C_16 najlepszy 0.726 17 s, 1886 s
+22:51:15 706/1008 H_B2_16 najlepszy 0.719 22 s, 1890 s
+22:51:19 707/1008 H_D_16 najlepszy 0.464 23 s, 1894 s
+22:51:20 708/1008 H_N_16 najlepszy 1.000 9 s, 1895 s
+22:51:22 709/1008 H_G_16 najlepszy 0.722 7 s, 1897 s
+22:51:25 710/1008 H_F_16 najlepszy 0.642 21 s, 1900 s
+22:51:27 711/1008 H_Z_16 najlepszy 1.000 7 s, 1901 s
+22:51:27 712/1008 H_H_16 najlepszy 0.722 6 s, 1902 s
+22:51:29 713/1008 H_P_16 najlepszy 1.000 7 s, 1904 s
+22:51:29 714/1008 H_F0_16 najlepszy 0.690 21 s, 1904 s
+22:51:32 715/1008 W_A_17 najlepszy 0.249 7 s, 1907 s
+22:51:34 716/1008 W_A2_17 najlepszy 0.253 7 s, 1909 s
+22:51:40 717/1008 W_E_17 najlepszy 0.172 7 s, 1915 s
+22:51:42 718/1008 W_B_17 najlepszy 0.164 15 s, 1917 s
+22:51:46 719/1008 W_C_17 najlepszy 0.206 17 s, 1921 s
+22:51:50 720/1008 W_B2_17 najlepszy 0.185 22 s, 1925 s
+22:51:55 721/1008 W_D_17 najlepszy 0.136 23 s, 1930 s
+22:51:56 722/1008 W_N_17 najlepszy 0.206 10 s, 1931 s
+22:51:57 723/1008 W_G_17 najlepszy 0.111 6 s, 1932 s
+22:52:01 724/1008 W_F_17 najlepszy 0.042 21 s, 1936 s
+22:52:02 725/1008 W_Z_17 najlepszy 0.066 7 s, 1937 s
+22:52:03 726/1008 W_P_17 najlepszy 0.066 6 s, 1938 s
+22:52:03 727/1008 W_F0_17 najlepszy 0.037 21 s, 1938 s
+22:52:05 728/1008 W_H_17 najlepszy 0.113 9 s, 1940 s
+22:52:08 729/1008 L_A_17 najlepszy 0.540 7 s, 1943 s
+22:52:10 730/1008 L_A2_17 najlepszy 0.578 7 s, 1944 s
+22:52:17 731/1008 L_E_17 najlepszy 0.436 7 s, 1952 s
+22:52:19 732/1008 L_B_17 najlepszy 0.543 16 s, 1954 s
+22:52:23 733/1008 L_C_17 najlepszy 0.578 17 s, 1957 s
+22:52:26 734/1008 L_B2_17 najlepszy 0.402 22 s, 1961 s
+22:52:31 735/1008 L_D_17 najlepszy 0.421 23 s, 1966 s
+22:52:32 736/1008 L_G_17 najlepszy 0.232 7 s, 1967 s
+22:52:33 737/1008 L_N_17 najlepszy 0.551 10 s, 1968 s
+22:52:39 738/1008 L_Z_17 najlepszy 0.193 7 s, 1974 s
+22:52:39 739/1008 L_F_17 najlepszy 0.145 22 s, 1974 s
+22:52:39 740/1008 L_P_17 najlepszy 0.193 7 s, 1974 s
+22:52:40 741/1008 L_F0_17 najlepszy 0.346 21 s, 1975 s
+22:52:42 742/1008 L_H_17 najlepszy 0.540 9 s, 1977 s
+22:52:46 743/1008 H_A_17 najlepszy 1.000 7 s, 1981 s
+22:52:46 744/1008 H_A2_17 najlepszy 0.666 7 s, 1981 s
+22:52:53 745/1008 H_E_17 najlepszy 1.000 7 s, 1988 s
+22:52:54 746/1008 H_B_17 najlepszy 0.783 15 s, 1989 s
+22:52:59 747/1008 H_C_17 najlepszy 0.745 17 s, 1994 s
+22:53:02 748/1008 H_B2_17 najlepszy 0.672 22 s, 1997 s
+22:53:09 749/1008 H_N_17 najlepszy 1.000 9 s, 2004 s
+22:53:09 750/1008 H_G_17 najlepszy 1.000 7 s, 2004 s
+22:53:09 751/1008 H_D_17 najlepszy 0.778 23 s, 2004 s
+22:53:14 752/1008 H_F_17 najlepszy 0.277 21 s, 2009 s
+22:53:15 753/1008 H_Z_17 najlepszy 0.564 6 s, 2010 s
+22:53:15 754/1008 H_H_17 najlepszy 1.000 6 s, 2010 s
+22:53:16 755/1008 H_F0_17 najlepszy 0.350 21 s, 2010 s
+22:53:16 756/1008 H_P_17 najlepszy 0.675 7 s, 2011 s
+22:53:21 757/1008 W_A_18 najlepszy 0.236 7 s, 2016 s
+22:53:21 758/1008 W_A2_18 najlepszy 0.209 6 s, 2016 s
+22:53:28 759/1008 W_E_18 najlepszy 0.214 6 s, 2023 s
+22:53:30 760/1008 W_B_18 najlepszy 0.256 15 s, 2025 s
+22:53:34 761/1008 W_C_18 najlepszy 0.245 18 s, 2029 s
+22:53:37 762/1008 W_B2_18 najlepszy 0.166 21 s, 2032 s
+22:53:43 763/1008 W_G_18 najlepszy 0.042 6 s, 2038 s
+22:53:44 764/1008 W_D_18 najlepszy 0.046 23 s, 2038 s
+22:53:45 765/1008 W_N_18 najlepszy 0.248 11 s, 2040 s
+22:53:47 766/1008 W_F_18 najlepszy 0.009 20 s, 2042 s
+22:53:50 767/1008 W_Z_18 najlepszy 0.095 6 s, 2044 s
+22:53:51 768/1008 W_P_18 najlepszy 0.095 7 s, 2046 s
+22:53:52 769/1008 W_F0_18 najlepszy 0.007 21 s, 2047 s
+22:53:53 770/1008 W_H_18 najlepszy 0.137 10 s, 2048 s
+22:53:54 771/1008 L_A_18 najlepszy 0.619 7 s, 2049 s
+22:53:56 772/1008 L_A2_18 najlepszy 0.743 7 s, 2051 s
+22:54:03 773/1008 L_E_18 najlepszy 0.640 7 s, 2058 s
+22:54:08 774/1008 L_B_18 najlepszy 0.490 17 s, 2063 s
+22:54:12 775/1008 L_C_18 najlepszy 0.618 19 s, 2067 s
+22:54:13 776/1008 L_B2_18 najlepszy 0.504 22 s, 2068 s
+22:54:16 777/1008 L_D_18 najlepszy 0.346 22 s, 2071 s
+22:54:20 778/1008 L_G_18 najlepszy 0.359 7 s, 2075 s
+22:54:22 779/1008 L_N_18 najlepszy 0.568 10 s, 2077 s
+22:54:22 780/1008 L_Z_18 najlepszy 0.412 7 s, 2077 s
+22:54:23 781/1008 L_F_18 najlepszy 0.046 20 s, 2078 s
+22:54:29 782/1008 H_A_18 najlepszy 0.734 6 s, 2084 s
+22:54:29 783/1008 L_H_18 najlepszy 0.636 9 s, 2084 s
+22:54:29 784/1008 H_A2_18 najlepszy 0.821 6 s, 2084 s
+22:54:30 785/1008 L_P_18 najlepszy 0.476 7 s, 2085 s
+22:54:31 786/1008 L_F0_18 najlepszy 0.179 23 s, 2086 s
+22:54:38 787/1008 H_E_18 najlepszy 1.000 7 s, 2093 s
+22:54:44 788/1008 H_B_18 najlepszy 0.866 16 s, 2099 s
+22:54:47 789/1008 H_C_18 najlepszy 0.762 17 s, 2102 s
+22:54:51 790/1008 H_B2_18 najlepszy 0.617 22 s, 2106 s
+22:54:53 791/1008 H_D_18 najlepszy 0.849 23 s, 2107 s
+22:54:56 792/1008 H_N_18 najlepszy 0.830 10 s, 2111 s
+22:54:58 793/1008 H_G_18 najlepszy 0.724 7 s, 2113 s
+22:54:59 794/1008 H_F_18 najlepszy 0.368 21 s, 2114 s
+22:55:00 795/1008 H_Z_18 najlepszy 1.000 7 s, 2115 s
+22:55:03 796/1008 H_H_18 najlepszy 0.734 6 s, 2118 s
+22:55:05 797/1008 H_P_18 najlepszy 1.000 7 s, 2120 s
+22:55:06 798/1008 H_F0_18 najlepszy 0.111 21 s, 2121 s
+22:55:06 799/1008 W_A_19 najlepszy 0.137 7 s, 2121 s
+22:55:07 800/1008 W_A2_19 najlepszy 0.186 7 s, 2122 s
+22:55:14 801/1008 W_E_19 najlepszy 0.082 7 s, 2129 s
+22:55:18 802/1008 W_B_19 najlepszy 0.166 15 s, 2133 s
+22:55:23 803/1008 W_C_19 najlepszy 0.137 17 s, 2138 s
+22:55:27 804/1008 W_B2_19 najlepszy 0.153 22 s, 2141 s
+22:55:29 805/1008 W_D_19 najlepszy 0.088 23 s, 2144 s
+22:55:33 806/1008 W_N_19 najlepszy 0.145 10 s, 2148 s
+22:55:33 807/1008 W_G_19 najlepszy 0.085 6 s, 2148 s
+22:55:34 808/1008 W_F_19 najlepszy 0.054 21 s, 2149 s
+22:55:36 809/1008 W_Z_19 najlepszy 0.080 7 s, 2151 s
+22:55:39 810/1008 W_F0_19 najlepszy 0.053 21 s, 2154 s
+22:55:39 811/1008 W_P_19 najlepszy 0.080 6 s, 2154 s
+22:55:42 812/1008 L_A_19 najlepszy 0.618 7 s, 2157 s
+22:55:42 813/1008 W_H_19 najlepszy 0.074 9 s, 2157 s
+22:55:43 814/1008 L_A2_19 najlepszy 0.522 7 s, 2158 s
+22:55:50 815/1008 L_E_19 najlepszy 0.639 7 s, 2165 s
+22:55:55 816/1008 L_B_19 najlepszy 0.494 16 s, 2170 s
+22:56:01 817/1008 L_C_19 najlepszy 0.721 19 s, 2176 s
+22:56:02 818/1008 L_B2_19 najlepszy 0.325 23 s, 2177 s
+22:56:04 819/1008 L_D_19 najlepszy 0.350 22 s, 2179 s
+22:56:09 820/1008 L_G_19 najlepszy 0.545 7 s, 2184 s
+22:56:11 821/1008 L_Z_19 najlepszy 0.280 7 s, 2186 s
+22:56:12 822/1008 L_N_19 najlepszy 0.581 11 s, 2187 s
+22:56:12 823/1008 L_F_19 najlepszy 0.193 22 s, 2187 s
+22:56:16 824/1008 L_F0_19 najlepszy 0.163 22 s, 2191 s
+22:56:18 825/1008 L_P_19 najlepszy 0.280 7 s, 2193 s
+22:56:18 826/1008 L_H_19 najlepszy 0.771 9 s, 2193 s
+22:56:19 827/1008 H_A_19 najlepszy 1.000 7 s, 2194 s
+22:56:20 828/1008 H_A2_19 najlepszy 0.688 7 s, 2195 s
+22:56:27 829/1008 H_E_19 najlepszy 1.000 7 s, 2202 s
+22:56:32 830/1008 H_B_19 najlepszy 0.766 15 s, 2207 s
+22:56:36 831/1008 H_C_19 najlepszy 0.742 18 s, 2211 s
+22:56:40 832/1008 H_B2_19 najlepszy 0.638 22 s, 2215 s
+22:56:42 833/1008 H_D_19 najlepszy 1.000 23 s, 2217 s
+22:56:45 834/1008 H_N_19 najlepszy 0.742 9 s, 2220 s
+22:56:46 835/1008 H_G_19 najlepszy 1.000 6 s, 2221 s
+22:56:47 836/1008 H_F_19 najlepszy 1.000 20 s, 2222 s
+22:56:49 837/1008 H_Z_19 najlepszy 1.000 7 s, 2224 s
+22:56:52 838/1008 H_H_19 najlepszy 1.000 7 s, 2227 s
+22:56:53 839/1008 H_P_19 najlepszy 1.000 7 s, 2228 s
+22:56:53 840/1008 H_F0_19 najlepszy 0.281 22 s, 2228 s
+22:56:54 841/1008 W_A_20 najlepszy 0.160 7 s, 2229 s
+22:56:56 842/1008 W_A2_20 najlepszy 0.163 7 s, 2231 s
+22:57:03 843/1008 W_E_20 najlepszy 0.076 7 s, 2238 s
+22:57:07 844/1008 W_B_20 najlepszy 0.202 15 s, 2242 s
+22:57:10 845/1008 W_C_20 najlepszy 0.210 17 s, 2245 s
+22:57:15 846/1008 W_B2_20 najlepszy 0.210 22 s, 2250 s
+22:57:17 847/1008 W_D_20 najlepszy 0.135 23 s, 2252 s
+22:57:20 848/1008 W_N_20 najlepszy 0.206 10 s, 2255 s
+22:57:21 849/1008 W_G_20 najlepszy 0.074 6 s, 2256 s
+22:57:24 850/1008 W_Z_20 najlepszy 0.071 7 s, 2259 s
+22:57:24 851/1008 W_F_20 najlepszy 0.032 21 s, 2259 s
+22:57:27 852/1008 W_P_20 najlepszy 0.071 6 s, 2262 s
+22:57:28 853/1008 W_F0_20 najlepszy 0.025 21 s, 2263 s
+22:57:30 854/1008 W_H_20 najlepszy 0.049 10 s, 2265 s
+22:57:31 855/1008 L_A_20 najlepszy 0.469 7 s, 2266 s
+22:57:31 856/1008 L_A2_20 najlepszy 0.499 7 s, 2266 s
+22:57:38 857/1008 L_E_20 najlepszy 0.544 7 s, 2273 s
+22:57:43 858/1008 L_B_20 najlepszy 0.572 16 s, 2278 s
+22:57:47 859/1008 L_C_20 najlepszy 0.636 17 s, 2282 s
+22:57:50 860/1008 L_B2_20 najlepszy 0.412 22 s, 2285 s
+22:57:54 861/1008 L_D_20 najlepszy 0.476 24 s, 2289 s
+22:57:57 862/1008 L_G_20 najlepszy 0.731 6 s, 2291 s
+22:57:58 863/1008 L_N_20 najlepszy 0.581 10 s, 2292 s
+22:58:00 864/1008 L_F_20 najlepszy 0.063 22 s, 2295 s
+22:58:01 865/1008 L_Z_20 najlepszy 0.455 7 s, 2296 s
+22:58:04 866/1008 L_P_20 najlepszy 0.455 7 s, 2299 s
+22:58:05 867/1008 L_F0_20 najlepszy 0.050 22 s, 2300 s
+22:58:05 868/1008 L_H_20 najlepszy 0.731 9 s, 2300 s
+22:58:07 869/1008 H_A_20 najlepszy 1.000 7 s, 2302 s
+22:58:08 870/1008 H_A2_20 najlepszy 1.000 7 s, 2303 s
+22:58:15 871/1008 H_E_20 najlepszy 1.000 7 s, 2310 s
+22:58:19 872/1008 H_B_20 najlepszy 0.856 15 s, 2314 s
+22:58:23 873/1008 H_C_20 najlepszy 1.000 17 s, 2318 s
+22:58:27 874/1008 H_B2_20 najlepszy 0.544 22 s, 2321 s
+22:58:30 875/1008 H_D_20 najlepszy 1.000 23 s, 2325 s
+22:58:32 876/1008 H_N_20 najlepszy 0.407 9 s, 2327 s
+22:58:33 877/1008 H_G_20 najlepszy 1.000 6 s, 2328 s
+22:58:35 878/1008 H_F_20 najlepszy 0.684 20 s, 2330 s
+22:58:37 879/1008 H_Z_20 najlepszy 0.493 7 s, 2332 s
+22:58:38 880/1008 H_H_20 najlepszy 1.000 6 s, 2333 s
+22:58:39 881/1008 H_P_20 najlepszy 1.000 7 s, 2334 s
+22:58:40 882/1008 H_F0_20 najlepszy 0.511 21 s, 2335 s
+22:58:42 883/1008 W_A_21 najlepszy 0.172 7 s, 2337 s
+22:58:44 884/1008 W_A2_21 najlepszy 0.178 7 s, 2339 s
+22:58:50 885/1008 W_E_21 najlepszy 0.174 7 s, 2345 s
+22:58:53 886/1008 W_B_21 najlepszy 0.187 15 s, 2348 s
+22:58:57 887/1008 W_C_21 najlepszy 0.187 16 s, 2352 s
+22:59:01 888/1008 W_B2_21 najlepszy 0.187 21 s, 2356 s
+22:59:05 889/1008 W_D_21 najlepszy 0.152 23 s, 2360 s
+22:59:07 890/1008 W_N_21 najlepszy 0.225 10 s, 2362 s
+22:59:07 891/1008 W_G_21 najlepszy 0.102 6 s, 2362 s
+22:59:11 892/1008 W_F_21 najlepszy 0.106 21 s, 2366 s
+22:59:12 893/1008 W_Z_21 najlepszy 0.083 7 s, 2367 s
+22:59:13 894/1008 W_P_21 najlepszy 0.083 6 s, 2368 s
+22:59:15 895/1008 W_F0_21 najlepszy 0.064 21 s, 2369 s
+22:59:16 896/1008 W_H_21 najlepszy 0.139 9 s, 2371 s
+22:59:18 897/1008 L_A_21 najlepszy 0.698 7 s, 2373 s
+22:59:19 898/1008 L_A2_21 najlepszy 0.740 7 s, 2374 s
+22:59:26 899/1008 L_E_21 najlepszy 0.639 7 s, 2381 s
+22:59:29 900/1008 L_B_21 najlepszy 0.612 16 s, 2384 s
+22:59:33 901/1008 L_C_21 najlepszy 0.668 17 s, 2388 s
+22:59:36 902/1008 L_B2_21 najlepszy 0.585 22 s, 2391 s
+22:59:41 903/1008 L_D_21 najlepszy 0.543 23 s, 2396 s
+22:59:43 904/1008 L_G_21 najlepszy 0.604 7 s, 2398 s
+22:59:43 905/1008 L_N_21 najlepszy 0.635 10 s, 2398 s
+22:59:48 906/1008 L_F_21 najlepszy 0.225 22 s, 2403 s
+22:59:49 907/1008 L_Z_21 najlepszy 0.858 7 s, 2404 s
+22:59:50 908/1008 L_P_21 najlepszy 0.699 7 s, 2405 s
+22:59:50 909/1008 L_H_21 najlepszy 0.698 7 s, 2405 s
+22:59:51 910/1008 L_F0_21 najlepszy 0.410 21 s, 2405 s
+22:59:55 911/1008 H_A_21 najlepszy 1.000 7 s, 2410 s
+22:59:56 912/1008 H_A2_21 najlepszy 1.000 7 s, 2411 s
+23:00:03 913/1008 H_E_21 najlepszy 1.000 7 s, 2418 s
+23:00:05 914/1008 H_B_21 najlepszy 1.000 15 s, 2420 s
+23:00:08 915/1008 H_C_21 najlepszy 1.000 17 s, 2423 s
+23:00:12 916/1008 H_B2_21 najlepszy 0.710 22 s, 2427 s
+23:00:17 917/1008 H_N_21 najlepszy 1.000 9 s, 2432 s
+23:00:18 918/1008 H_D_21 najlepszy 0.725 23 s, 2433 s
+23:00:19 919/1008 H_G_21 najlepszy 1.000 7 s, 2433 s
+23:00:24 920/1008 H_F_21 najlepszy 0.618 21 s, 2439 s
+23:00:24 921/1008 H_Z_21 najlepszy 1.000 7 s, 2439 s
+23:00:25 922/1008 H_P_21 najlepszy 1.000 7 s, 2440 s
+23:00:25 923/1008 H_H_21 najlepszy 1.000 7 s, 2440 s
+23:00:26 924/1008 H_F0_21 najlepszy 0.626 21 s, 2441 s
+23:00:31 925/1008 W_A_22 najlepszy 0.216 7 s, 2445 s
+23:00:31 926/1008 W_A2_22 najlepszy 0.231 7 s, 2445 s
+23:00:37 927/1008 W_E_22 najlepszy 0.148 6 s, 2452 s
+23:00:40 928/1008 W_B_22 najlepszy 0.259 15 s, 2455 s
+23:00:43 929/1008 W_C_22 najlepszy 0.249 17 s, 2458 s
+23:00:49 930/1008 W_B2_22 najlepszy 0.194 23 s, 2464 s
+23:00:53 931/1008 W_N_22 najlepszy 0.204 10 s, 2468 s
+23:00:54 932/1008 W_D_22 najlepszy 0.176 23 s, 2469 s
+23:00:56 933/1008 W_G_22 najlepszy 0.097 7 s, 2470 s
+23:00:57 934/1008 W_F_22 najlepszy 0.060 20 s, 2471 s
+23:00:59 935/1008 W_Z_22 najlepszy 0.112 6 s, 2474 s
+23:01:01 936/1008 W_F0_22 najlepszy 0.054 21 s, 2476 s
+23:01:02 937/1008 W_P_22 najlepszy 0.112 7 s, 2477 s
+23:01:03 938/1008 L_A_22 najlepszy 0.618 7 s, 2478 s
+23:01:04 939/1008 W_H_22 najlepszy 0.128 11 s, 2479 s
+23:01:06 940/1008 L_A2_22 najlepszy 1.000 7 s, 2481 s
+23:01:13 941/1008 L_E_22 najlepszy 1.000 7 s, 2488 s
+23:01:17 942/1008 L_B_22 najlepszy 0.724 16 s, 2492 s
+23:01:21 943/1008 L_C_22 najlepszy 0.771 18 s, 2496 s
+23:01:26 944/1008 L_B2_22 najlepszy 0.495 24 s, 2501 s
+23:01:27 945/1008 L_D_22 najlepszy 0.561 23 s, 2502 s
+23:01:32 946/1008 L_N_22 najlepszy 0.482 10 s, 2506 s
+23:01:33 947/1008 L_F_22 najlepszy 0.351 20 s, 2508 s
+23:01:34 948/1008 L_G_22 najlepszy 0.892 7 s, 2509 s
+23:01:35 949/1008 L_Z_22 najlepszy 1.000 7 s, 2510 s
+23:01:38 950/1008 L_F0_22 najlepszy 0.318 21 s, 2513 s
+23:01:39 951/1008 L_H_22 najlepszy 0.618 8 s, 2514 s
+23:01:40 952/1008 L_P_22 najlepszy 0.472 7 s, 2514 s
+23:01:41 953/1008 H_A_22 najlepszy 0.848 7 s, 2516 s
+23:01:42 954/1008 H_A2_22 najlepszy 1.000 7 s, 2517 s
+23:01:49 955/1008 H_E_22 najlepszy 1.000 7 s, 2524 s
+23:01:54 956/1008 H_B_22 najlepszy 0.694 15 s, 2528 s
+23:01:57 957/1008 H_C_22 najlepszy 1.000 17 s, 2531 s
+23:02:01 958/1008 H_B2_22 najlepszy 0.617 22 s, 2536 s
+23:02:04 959/1008 H_D_22 najlepszy 1.000 23 s, 2538 s
+23:02:06 960/1008 H_N_22 najlepszy 0.466 9 s, 2541 s
+23:02:08 961/1008 H_G_22 najlepszy 0.848 7 s, 2543 s
+23:02:10 962/1008 H_F_22 najlepszy 0.472 21 s, 2545 s
+23:02:11 963/1008 H_Z_22 najlepszy 1.000 7 s, 2546 s
+23:02:12 964/1008 H_H_22 najlepszy 0.848 6 s, 2547 s
+23:02:14 965/1008 H_P_22 najlepszy 1.000 7 s, 2549 s
+23:02:15 966/1008 H_F0_22 najlepszy 0.784 21 s, 2549 s
+23:02:16 967/1008 W_A_23 najlepszy 0.198 7 s, 2551 s
+23:02:18 968/1008 W_A2_23 najlepszy 0.233 7 s, 2553 s
+23:02:24 969/1008 W_E_23 najlepszy 0.159 7 s, 2559 s
+23:02:27 970/1008 W_B_23 najlepszy 0.192 15 s, 2562 s
+23:02:32 971/1008 W_C_23 najlepszy 0.221 17 s, 2567 s
+23:02:36 972/1008 W_B2_23 najlepszy 0.248 21 s, 2571 s
+23:02:39 973/1008 W_D_23 najlepszy 0.125 22 s, 2574 s
+23:02:42 974/1008 W_N_23 najlepszy 0.197 10 s, 2577 s
+23:02:42 975/1008 W_G_23 najlepszy 0.076 6 s, 2577 s
+23:02:45 976/1008 W_F_23 najlepszy 0.045 21 s, 2580 s
+23:02:46 977/1008 W_Z_23 najlepszy 0.118 7 s, 2580 s
+23:02:48 978/1008 W_F0_23 najlepszy 0.036 21 s, 2583 s
+23:02:49 979/1008 W_P_23 najlepszy 0.118 6 s, 2584 s
+23:02:51 980/1008 W_H_23 najlepszy 0.087 9 s, 2586 s
+23:02:52 981/1008 L_A_23 najlepszy 0.594 7 s, 2587 s
+23:02:53 982/1008 L_A2_23 najlepszy 0.788 7 s, 2588 s
+23:03:00 983/1008 L_E_23 najlepszy 0.855 7 s, 2595 s
+23:03:03 984/1008 L_B_23 najlepszy 0.511 15 s, 2598 s
+23:03:09 985/1008 L_C_23 najlepszy 0.552 17 s, 2604 s
+23:03:11 986/1008 L_B2_23 najlepszy 0.241 22 s, 2606 s
+23:03:15 987/1008 L_D_23 najlepszy 1.000 23 s, 2610 s
+23:03:17 988/1008 L_G_23 najlepszy 0.499 7 s, 2612 s
+23:03:19 989/1008 L_N_23 najlepszy 0.534 10 s, 2614 s
+23:03:22 990/1008 L_F_23 najlepszy 0.143 22 s, 2617 s
+23:03:22 991/1008 L_Z_23 najlepszy 0.515 7 s, 2617 s
+23:03:25 992/1008 L_H_23 najlepszy 0.594 7 s, 2619 s
+23:03:25 993/1008 L_F0_23 najlepszy 0.121 21 s, 2620 s
+23:03:26 994/1008 L_P_23 najlepszy 0.515 7 s, 2621 s
+23:03:29 995/1008 H_A_23 najlepszy 1.000 7 s, 2624 s
+23:03:29 996/1008 H_A2_23 najlepszy 0.923 7 s, 2624 s
+23:03:36 997/1008 H_E_23 najlepszy 1.000 7 s, 2631 s
+23:03:40 998/1008 H_B_23 najlepszy 0.874 15 s, 2635 s
+23:03:43 999/1008 H_C_23 najlepszy 1.000 17 s, 2638 s
+23:03:47 1000/1008 H_B2_23 najlepszy 0.736 22 s, 2642 s
+23:03:51 1001/1008 H_D_23 najlepszy 1.000 23 s, 2646 s
+23:03:53 1002/1008 H_N_23 najlepszy 0.561 10 s, 2648 s
+23:03:53 1003/1008 H_G_23 najlepszy 1.000 6 s, 2648 s
+23:03:57 1004/1008 H_F_23 najlepszy 0.588 21 s, 2652 s
+23:03:58 1005/1008 H_Z_23 najlepszy 0.725 7 s, 2653 s
+23:03:59 1006/1008 H_H_23 najlepszy 1.000 6 s, 2654 s
+23:03:59 1007/1008 H_P_23 najlepszy 0.725 6 s, 2654 s
+23:04:01 1008/1008 H_F0_23 najlepszy 0.121 21 s, 2656 s
+GOTOWE logs/FLOWER/glowny WLH A,A2,B,B2,C,D,E,F,F0,N,G,Z,H,P 0-23 
+KONIEC_FLOWER

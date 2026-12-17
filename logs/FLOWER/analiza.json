@@ -1,0 +1,7838 @@
+{
+ "opis": {
+  "W": {
+   "A": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.179,
+     0.163,
+     0.196
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 1.0,
+    "udzial_prob_ze_sladem": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nowe_rysunki_blad": [
+     0.06,
+     0.058,
+     0.062
+    ],
+    "nowe_z_pamieci": [
+     0.168,
+     0.161,
+     0.175
+    ],
+    "blad_wiedzy_losowe": [
+     0.001,
+     0.001,
+     0.002
+    ],
+    "blad_wiedzy_rysowanie": [
+     0.001,
+     0.001,
+     0.001
+    ],
+    "czas_zycia_s": 0.3,
+    "krzywa": [
+     0.254,
+     0.224,
+     0.206,
+     0.191,
+     0.183,
+     0.179
+    ]
+   },
+   "A2": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.197,
+     0.181,
+     0.215
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 1.0,
+    "udzial_prob_ze_sladem": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nowe_rysunki_blad": [
+     0.064,
+     0.062,
+     0.067
+    ],
+    "nowe_z_pamieci": [
+     0.199,
+     0.189,
+     0.209
+    ],
+    "blad_wiedzy_losowe": [
+     0.002,
+     0.001,
+     0.002
+    ],
+    "blad_wiedzy_rysowanie": [
+     0.001,
+     0.001,
+     0.002
+    ],
+    "czas_zycia_s": 0.3,
+    "krzywa": [
+     0.254,
+     0.237,
+     0.227,
+     0.212,
+     0.203,
+     0.197
+    ]
+   },
+   "B": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.188,
+     0.173,
+     0.205
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 1.0,
+    "udzial_prob_ze_sladem": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nowe_rysunki_blad": [
+     0.063,
+     0.059,
+     0.066
+    ],
+    "nowe_z_pamieci": [
+     0.171,
+     0.164,
+     0.179
+    ],
+    "blad_wiedzy_losowe": [
+     0.001,
+     0.001,
+     0.001
+    ],
+    "blad_wiedzy_rysowanie": [
+     0.001,
+     0.001,
+     0.001
+    ],
+    "czas_zycia_s": 9.5,
+    "krzywa": [
+     0.254,
+     0.228,
+     0.211,
+     0.199,
+     0.192,
+     0.188
+    ]
+   },
+   "B2": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.189,
+     0.174,
+     0.206
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 1.0,
+    "udzial_prob_ze_sladem": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nowe_rysunki_blad": [
+     0.063,
+     0.06,
+     0.067
+    ],
+    "nowe_z_pamieci": [
+     0.182,
+     0.175,
+     0.19
+    ],
+    "blad_wiedzy_losowe": [
+     0.001,
+     0.001,
+     0.002
+    ],
+    "blad_wiedzy_rysowanie": [
+     0.001,
+     0.001,
+     0.001
+    ],
+    "czas_zycia_s": 16.2,
+    "krzywa": [
+     0.254,
+     0.236,
+     0.214,
+     0.198,
+     0.194,
+     0.189
+    ]
+   },
+   "C": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.191,
+     0.173,
+     0.21
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 1.0,
+    "udzial_prob_ze_sladem": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nowe_rysunki_blad": [
+     0.063,
+     0.06,
+     0.066
+    ],
+    "nowe_z_pamieci": [
+     0.184,
+     0.177,
+     0.191
+    ],
+    "blad_wiedzy_losowe": [
+     0.001,
+     0.001,
+     0.002
+    ],
+    "blad_wiedzy_rysowanie": [
+     0.001,
+     0.001,
+     0.001
+    ],
+    "czas_zycia_s": 11.3,
+    "krzywa": [
+     0.254,
+     0.231,
+     0.219,
+     0.207,
+     0.199,
+     0.191
+    ]
+   },
+   "D": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.113,
+     0.1,
+     0.126
+    ],
+    "sukces": [
+     0.333,
+     0.167,
+     0.542
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 1.0,
+    "udzial_prob_ze_sladem": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nowe_rysunki_blad": [
+     0.061,
+     0.057,
+     0.064
+    ],
+    "nowe_z_pamieci": [
+     0.179,
+     0.172,
+     0.185
+    ],
+    "blad_wiedzy_losowe": [
+     0.001,
+     0.001,
+     0.001
+    ],
+    "blad_wiedzy_rysowanie": [
+     0.001,
+     0.001,
+     0.001
+    ],
+    "czas_zycia_s": 16.5,
+    "krzywa": [
+     0.254,
+     0.224,
+     0.197,
+     0.147,
+     0.125,
+     0.113
+    ]
+   },
+   "E": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.14,
+     0.123,
+     0.158
+    ],
+    "sukces": [
+     0.167,
+     0.042,
+     0.333
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 1.0,
+    "udzial_prob_ze_sladem": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nowe_rysunki_blad": [
+     0.065,
+     0.062,
+     0.068
+    ],
+    "nowe_z_pamieci": [
+     0.203,
+     0.194,
+     0.213
+    ],
+    "blad_wiedzy_losowe": [
+     0.002,
+     0.002,
+     0.002
+    ],
+    "blad_wiedzy_rysowanie": [
+     0.002,
+     0.001,
+     0.002
+    ],
+    "czas_zycia_s": 0.3,
+    "krzywa": [
+     0.254,
+     0.239,
+     0.211,
+     0.186,
+     0.16,
+     0.14
+    ]
+   },
+   "F": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.039,
+     0.03,
+     0.05
+    ],
+    "sukces": [
+     0.958,
+     0.875,
+     1.0
+    ],
+    "do_sukcesu_mediana": 30.0,
+    "do_pierwszego_sladu_mediana": 1.0,
+    "udzial_prob_ze_sladem": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nowe_rysunki_blad": [
+     0.063,
+     0.061,
+     0.066
+    ],
+    "nowe_z_pamieci": [
+     0.187,
+     0.18,
+     0.194
+    ],
+    "blad_wiedzy_losowe": [
+     0.002,
+     0.001,
+     0.002
+    ],
+    "blad_wiedzy_rysowanie": [
+     0.001,
+     0.001,
+     0.002
+    ],
+    "czas_zycia_s": 14.5,
+    "krzywa": [
+     0.254,
+     0.061,
+     0.045,
+     0.041,
+     0.039,
+     0.039
+    ]
+   },
+   "F0": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.038,
+     0.03,
+     0.046
+    ],
+    "sukces": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "do_sukcesu_mediana": 30.0,
+    "do_pierwszego_sladu_mediana": 1.0,
+    "udzial_prob_ze_sladem": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nowe_rysunki_blad": [
+     0.059,
+     0.056,
+     0.063
+    ],
+    "nowe_z_pamieci": [
+     0.181,
+     0.174,
+     0.187
+    ],
+    "blad_wiedzy_losowe": [
+     0.001,
+     0.001,
+     0.002
+    ],
+    "blad_wiedzy_rysowanie": [
+     0.001,
+     0.001,
+     0.001
+    ],
+    "czas_zycia_s": 15.8,
+    "krzywa": [
+     0.254,
+     0.064,
+     0.046,
+     0.04,
+     0.039,
+     0.038
+    ]
+   },
+   "N": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.193,
+     0.175,
+     0.212
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 1.0,
+    "udzial_prob_ze_sladem": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nowe_rysunki_blad": [
+     0.062,
+     0.058,
+     0.065
+    ],
+    "nowe_z_pamieci": [
+     0.185,
+     0.177,
+     0.193
+    ],
+    "blad_wiedzy_losowe": [
+     0.001,
+     0.001,
+     0.002
+    ],
+    "blad_wiedzy_rysowanie": [
+     0.001,
+     0.001,
+     0.001
+    ],
+    "czas_zycia_s": 4.0,
+    "krzywa": [
+     0.254,
+     0.234,
+     0.216,
+     0.206,
+     0.2,
+     0.193
+    ]
+   },
+   "G": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.075,
+     0.065,
+     0.086
+    ],
+    "sukces": [
+     0.833,
+     0.667,
+     0.958
+    ],
+    "do_sukcesu_mediana": 269.5,
+    "do_pierwszego_sladu_mediana": 1.0,
+    "udzial_prob_ze_sladem": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nowe_rysunki_blad": [
+     0.065,
+     0.062,
+     0.069
+    ],
+    "nowe_z_pamieci": [
+     0.215,
+     0.205,
+     0.225
+    ],
+    "blad_wiedzy_losowe": [
+     0.002,
+     0.002,
+     0.003
+    ],
+    "blad_wiedzy_rysowanie": [
+     0.002,
+     0.002,
+     0.003
+    ],
+    "czas_zycia_s": 0.3,
+    "krzywa": [
+     0.254,
+     0.186,
+     0.147,
+     0.113,
+     0.09,
+     0.075
+    ]
+   },
+   "Z": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.079,
+     0.069,
+     0.09
+    ],
+    "sukces": [
+     0.833,
+     0.667,
+     0.958
+    ],
+    "do_sukcesu_mediana": 207.5,
+    "do_pierwszego_sladu_mediana": 1.0,
+    "udzial_prob_ze_sladem": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nowe_rysunki_blad": [
+     0.066,
+     0.063,
+     0.069
+    ],
+    "nowe_z_pamieci": [
+     0.2,
+     0.19,
+     0.21
+    ],
+    "blad_wiedzy_losowe": [
+     0.002,
+     0.002,
+     0.002
+    ],
+    "blad_wiedzy_rysowanie": [
+     0.002,
+     0.002,
+     0.002
+    ],
+    "czas_zycia_s": 0.3,
+    "krzywa": [
+     0.254,
+     0.204,
+     0.155,
+     0.109,
+     0.092,
+     0.079
+    ]
+   },
+   "H": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.089,
+     0.071,
+     0.11
+    ],
+    "sukces": [
+     0.583,
+     0.375,
+     0.792
+    ],
+    "do_sukcesu_mediana": 280.0,
+    "do_pierwszego_sladu_mediana": 1.0,
+    "udzial_prob_ze_sladem": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nowe_rysunki_blad": [
+     0.067,
+     0.064,
+     0.071
+    ],
+    "nowe_z_pamieci": [
+     0.222,
+     0.21,
+     0.232
+    ],
+    "blad_wiedzy_losowe": [
+     0.003,
+     0.002,
+     0.003
+    ],
+    "blad_wiedzy_rysowanie": [
+     0.002,
+     0.002,
+     0.003
+    ],
+    "czas_zycia_s": 3.4,
+    "krzywa": [
+     0.254,
+     0.189,
+     0.149,
+     0.121,
+     0.103,
+     0.089
+    ]
+   },
+   "P": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.079,
+     0.069,
+     0.09
+    ],
+    "sukces": [
+     0.833,
+     0.667,
+     0.958
+    ],
+    "do_sukcesu_mediana": 207.5,
+    "do_pierwszego_sladu_mediana": 1.0,
+    "udzial_prob_ze_sladem": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nowe_rysunki_blad": [
+     0.066,
+     0.063,
+     0.069
+    ],
+    "nowe_z_pamieci": [
+     0.2,
+     0.19,
+     0.21
+    ],
+    "blad_wiedzy_losowe": [
+     0.002,
+     0.002,
+     0.002
+    ],
+    "blad_wiedzy_rysowanie": [
+     0.002,
+     0.002,
+     0.002
+    ],
+    "czas_zycia_s": 0.3,
+    "krzywa": [
+     0.254,
+     0.204,
+     0.155,
+     0.109,
+     0.092,
+     0.079
+    ]
+   }
+  },
+  "S": {
+   "A": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.596,
+     0.561,
+     0.63
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 41.0,
+    "udzial_prob_ze_sladem": [
+     0.033,
+     0.026,
+     0.039
+    ],
+    "nowe_rysunki_blad": [
+     0.657,
+     0.595,
+     0.718
+    ],
+    "nowe_z_pamieci": [
+     0.578,
+     0.544,
+     0.61
+    ],
+    "blad_wiedzy_losowe": [
+     0.019,
+     0.016,
+     0.024
+    ],
+    "blad_wiedzy_rysowanie": [
+     1.196,
+     0.955,
+     1.461
+    ],
+    "czas_zycia_s": 0.5,
+    "krzywa": [
+     0.949,
+     0.822,
+     0.747,
+     0.678,
+     0.623,
+     0.596
+    ]
+   },
+   "A2": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.7,
+     0.643,
+     0.753
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 64.5,
+    "udzial_prob_ze_sladem": [
+     0.027,
+     0.019,
+     0.035
+    ],
+    "nowe_rysunki_blad": [
+     0.814,
+     0.754,
+     0.872
+    ],
+    "nowe_z_pamieci": [
+     0.658,
+     0.605,
+     0.713
+    ],
+    "blad_wiedzy_losowe": [
+     0.028,
+     0.022,
+     0.034
+    ],
+    "blad_wiedzy_rysowanie": [
+     2.509,
+     1.901,
+     3.193
+    ],
+    "czas_zycia_s": 0.5,
+    "krzywa": [
+     0.949,
+     0.916,
+     0.85,
+     0.774,
+     0.706,
+     0.7
+    ]
+   },
+   "B": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.595,
+     0.55,
+     0.64
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 40.0,
+    "udzial_prob_ze_sladem": [
+     0.041,
+     0.029,
+     0.059
+    ],
+    "nowe_rysunki_blad": [
+     0.663,
+     0.613,
+     0.711
+    ],
+    "nowe_z_pamieci": [
+     0.586,
+     0.55,
+     0.621
+    ],
+    "blad_wiedzy_losowe": [
+     0.019,
+     0.016,
+     0.022
+    ],
+    "blad_wiedzy_rysowanie": [
+     1.288,
+     0.977,
+     1.637
+    ],
+    "czas_zycia_s": 10.1,
+    "krzywa": [
+     0.949,
+     0.856,
+     0.783,
+     0.706,
+     0.628,
+     0.595
+    ]
+   },
+   "B2": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.413,
+     0.379,
+     0.452
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 31.0,
+    "udzial_prob_ze_sladem": [
+     0.219,
+     0.181,
+     0.263
+    ],
+    "nowe_rysunki_blad": [
+     0.496,
+     0.438,
+     0.554
+    ],
+    "nowe_z_pamieci": [
+     0.426,
+     0.401,
+     0.456
+    ],
+    "blad_wiedzy_losowe": [
+     0.013,
+     0.01,
+     0.017
+    ],
+    "blad_wiedzy_rysowanie": [
+     0.31,
+     0.185,
+     0.471
+    ],
+    "czas_zycia_s": 17.1,
+    "krzywa": [
+     0.949,
+     0.768,
+     0.613,
+     0.52,
+     0.456,
+     0.413
+    ]
+   },
+   "C": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.655,
+     0.612,
+     0.699
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 53.5,
+    "udzial_prob_ze_sladem": [
+     0.03,
+     0.023,
+     0.036
+    ],
+    "nowe_rysunki_blad": [
+     0.709,
+     0.672,
+     0.747
+    ],
+    "nowe_z_pamieci": [
+     0.659,
+     0.618,
+     0.7
+    ],
+    "blad_wiedzy_losowe": [
+     0.025,
+     0.02,
+     0.03
+    ],
+    "blad_wiedzy_rysowanie": [
+     1.953,
+     1.541,
+     2.457
+    ],
+    "czas_zycia_s": 12.0,
+    "krzywa": [
+     0.949,
+     0.885,
+     0.809,
+     0.701,
+     0.664,
+     0.655
+    ]
+   },
+   "D": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.53,
+     0.471,
+     0.597
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 45.0,
+    "udzial_prob_ze_sladem": [
+     0.212,
+     0.175,
+     0.245
+    ],
+    "nowe_rysunki_blad": [
+     0.621,
+     0.544,
+     0.699
+    ],
+    "nowe_z_pamieci": [
+     0.546,
+     0.493,
+     0.605
+    ],
+    "blad_wiedzy_losowe": [
+     0.022,
+     0.018,
+     0.026
+    ],
+    "blad_wiedzy_rysowanie": [
+     1.556,
+     0.966,
+     2.225
+    ],
+    "czas_zycia_s": 16.6,
+    "krzywa": [
+     0.949,
+     0.871,
+     0.772,
+     0.67,
+     0.565,
+     0.53
+    ]
+   },
+   "E": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.659,
+     0.594,
+     0.724
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 61.5,
+    "udzial_prob_ze_sladem": [
+     0.129,
+     0.108,
+     0.15
+    ],
+    "nowe_rysunki_blad": [
+     0.694,
+     0.624,
+     0.765
+    ],
+    "nowe_z_pamieci": [
+     0.682,
+     0.626,
+     0.738
+    ],
+    "blad_wiedzy_losowe": [
+     0.03,
+     0.025,
+     0.037
+    ],
+    "blad_wiedzy_rysowanie": [
+     3.013,
+     2.224,
+     3.846
+    ],
+    "czas_zycia_s": 0.5,
+    "krzywa": [
+     0.949,
+     0.908,
+     0.831,
+     0.772,
+     0.713,
+     0.659
+    ]
+   },
+   "F": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.145,
+     0.099,
+     0.213
+    ],
+    "sukces": [
+     0.542,
+     0.333,
+     0.75
+    ],
+    "do_sukcesu_mediana": 389.5,
+    "do_pierwszego_sladu_mediana": 28.5,
+    "udzial_prob_ze_sladem": [
+     0.463,
+     0.416,
+     0.504
+    ],
+    "nowe_rysunki_blad": [
+     0.484,
+     0.414,
+     0.556
+    ],
+    "nowe_z_pamieci": [
+     0.413,
+     0.372,
+     0.464
+    ],
+    "blad_wiedzy_losowe": [
+     0.022,
+     0.018,
+     0.027
+    ],
+    "blad_wiedzy_rysowanie": [
+     0.874,
+     0.402,
+     1.591
+    ],
+    "czas_zycia_s": 15.2,
+    "krzywa": [
+     0.949,
+     0.695,
+     0.475,
+     0.26,
+     0.171,
+     0.145
+    ]
+   },
+   "F0": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.178,
+     0.124,
+     0.242
+    ],
+    "sukces": [
+     0.375,
+     0.167,
+     0.583
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 25.5,
+    "udzial_prob_ze_sladem": [
+     0.421,
+     0.385,
+     0.459
+    ],
+    "nowe_rysunki_blad": [
+     0.545,
+     0.471,
+     0.62
+    ],
+    "nowe_z_pamieci": [
+     0.427,
+     0.394,
+     0.464
+    ],
+    "blad_wiedzy_losowe": [
+     0.022,
+     0.019,
+     0.026
+    ],
+    "blad_wiedzy_rysowanie": [
+     0.958,
+     0.65,
+     1.328
+    ],
+    "czas_zycia_s": 16.6,
+    "krzywa": [
+     0.949,
+     0.719,
+     0.501,
+     0.288,
+     0.211,
+     0.178
+    ]
+   },
+   "N": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.547,
+     0.489,
+     0.603
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 42.5,
+    "udzial_prob_ze_sladem": [
+     0.311,
+     0.277,
+     0.344
+    ],
+    "nowe_rysunki_blad": [
+     0.581,
+     0.529,
+     0.633
+    ],
+    "nowe_z_pamieci": [
+     0.548,
+     0.5,
+     0.598
+    ],
+    "blad_wiedzy_losowe": [
+     0.021,
+     0.017,
+     0.025
+    ],
+    "blad_wiedzy_rysowanie": [
+     1.244,
+     0.733,
+     1.824
+    ],
+    "czas_zycia_s": 3.9,
+    "krzywa": [
+     0.949,
+     0.851,
+     0.741,
+     0.63,
+     0.582,
+     0.547
+    ]
+   },
+   "G": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.527,
+     0.464,
+     0.596
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 41.0,
+    "udzial_prob_ze_sladem": [
+     0.209,
+     0.159,
+     0.256
+    ],
+    "nowe_rysunki_blad": [
+     0.609,
+     0.519,
+     0.696
+    ],
+    "nowe_z_pamieci": [
+     0.541,
+     0.487,
+     0.598
+    ],
+    "blad_wiedzy_losowe": [
+     0.022,
+     0.017,
+     0.026
+    ],
+    "blad_wiedzy_rysowanie": [
+     1.059,
+     0.585,
+     1.621
+    ],
+    "czas_zycia_s": 0.5,
+    "krzywa": [
+     0.949,
+     0.807,
+     0.708,
+     0.593,
+     0.565,
+     0.527
+    ]
+   },
+   "Z": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.521,
+     0.428,
+     0.62
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 55.5,
+    "udzial_prob_ze_sladem": [
+     0.368,
+     0.288,
+     0.442
+    ],
+    "nowe_rysunki_blad": [
+     0.596,
+     0.517,
+     0.678
+    ],
+    "nowe_z_pamieci": [
+     0.567,
+     0.488,
+     0.652
+    ],
+    "blad_wiedzy_losowe": [
+     0.028,
+     0.022,
+     0.034
+    ],
+    "blad_wiedzy_rysowanie": [
+     2.073,
+     1.299,
+     2.917
+    ],
+    "czas_zycia_s": 0.5,
+    "krzywa": [
+     0.949,
+     0.882,
+     0.777,
+     0.688,
+     0.595,
+     0.521
+    ]
+   },
+   "H": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.656,
+     0.625,
+     0.685
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 41.0,
+    "udzial_prob_ze_sladem": [
+     0.023,
+     0.014,
+     0.037
+    ],
+    "nowe_rysunki_blad": [
+     0.738,
+     0.689,
+     0.788
+    ],
+    "nowe_z_pamieci": [
+     0.649,
+     0.621,
+     0.676
+    ],
+    "blad_wiedzy_losowe": [
+     0.026,
+     0.019,
+     0.034
+    ],
+    "blad_wiedzy_rysowanie": [
+     1.959,
+     1.647,
+     2.297
+    ],
+    "czas_zycia_s": 2.2,
+    "krzywa": [
+     0.949,
+     0.822,
+     0.747,
+     0.692,
+     0.672,
+     0.656
+    ]
+   },
+   "P": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.499,
+     0.427,
+     0.572
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 40.0,
+    "udzial_prob_ze_sladem": [
+     0.423,
+     0.367,
+     0.473
+    ],
+    "nowe_rysunki_blad": [
+     0.63,
+     0.562,
+     0.696
+    ],
+    "nowe_z_pamieci": [
+     0.548,
+     0.491,
+     0.606
+    ],
+    "blad_wiedzy_losowe": [
+     0.029,
+     0.023,
+     0.036
+    ],
+    "blad_wiedzy_rysowanie": [
+     2.121,
+     1.47,
+     2.802
+    ],
+    "czas_zycia_s": 0.5,
+    "krzywa": [
+     0.949,
+     0.864,
+     0.778,
+     0.659,
+     0.564,
+     0.499
+    ]
+   }
+  },
+  "L": {
+   "A": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.598,
+     0.561,
+     0.639
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 42.5,
+    "udzial_prob_ze_sladem": [
+     0.033,
+     0.027,
+     0.038
+    ],
+    "nowe_rysunki_blad": [
+     0.644,
+     0.591,
+     0.699
+    ],
+    "nowe_z_pamieci": [
+     0.582,
+     0.545,
+     0.621
+    ],
+    "blad_wiedzy_losowe": [
+     0.041,
+     0.037,
+     0.044
+    ],
+    "blad_wiedzy_rysowanie": [
+     1.677,
+     1.336,
+     2.035
+    ],
+    "czas_zycia_s": 0.7,
+    "krzywa": [
+     0.94,
+     0.822,
+     0.747,
+     0.68,
+     0.623,
+     0.598
+    ]
+   },
+   "A2": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.683,
+     0.622,
+     0.742
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 64.5,
+    "udzial_prob_ze_sladem": [
+     0.027,
+     0.019,
+     0.036
+    ],
+    "nowe_rysunki_blad": [
+     0.788,
+     0.732,
+     0.84
+    ],
+    "nowe_z_pamieci": [
+     0.647,
+     0.591,
+     0.704
+    ],
+    "blad_wiedzy_losowe": [
+     0.048,
+     0.044,
+     0.052
+    ],
+    "blad_wiedzy_rysowanie": [
+     2.731,
+     2.1,
+     3.458
+    ],
+    "czas_zycia_s": 0.7,
+    "krzywa": [
+     0.94,
+     0.908,
+     0.845,
+     0.773,
+     0.699,
+     0.683
+    ]
+   },
+   "B": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.565,
+     0.524,
+     0.609
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 35.5,
+    "udzial_prob_ze_sladem": [
+     0.046,
+     0.033,
+     0.068
+    ],
+    "nowe_rysunki_blad": [
+     0.675,
+     0.618,
+     0.728
+    ],
+    "nowe_z_pamieci": [
+     0.559,
+     0.524,
+     0.593
+    ],
+    "blad_wiedzy_losowe": [
+     0.039,
+     0.036,
+     0.043
+    ],
+    "blad_wiedzy_rysowanie": [
+     1.443,
+     1.13,
+     1.8
+    ],
+    "czas_zycia_s": 9.8,
+    "krzywa": [
+     0.94,
+     0.828,
+     0.717,
+     0.645,
+     0.577,
+     0.565
+    ]
+   },
+   "B2": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.443,
+     0.408,
+     0.478
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 32.0,
+    "udzial_prob_ze_sladem": [
+     0.148,
+     0.121,
+     0.177
+    ],
+    "nowe_rysunki_blad": [
+     0.538,
+     0.495,
+     0.585
+    ],
+    "nowe_z_pamieci": [
+     0.445,
+     0.417,
+     0.474
+    ],
+    "blad_wiedzy_losowe": [
+     0.033,
+     0.031,
+     0.035
+    ],
+    "blad_wiedzy_rysowanie": [
+     0.471,
+     0.359,
+     0.591
+    ],
+    "czas_zycia_s": 16.6,
+    "krzywa": [
+     0.94,
+     0.81,
+     0.686,
+     0.529,
+     0.477,
+     0.443
+    ]
+   },
+   "C": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.622,
+     0.577,
+     0.665
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 50.5,
+    "udzial_prob_ze_sladem": [
+     0.03,
+     0.023,
+     0.037
+    ],
+    "nowe_rysunki_blad": [
+     0.761,
+     0.708,
+     0.815
+    ],
+    "nowe_z_pamieci": [
+     0.604,
+     0.566,
+     0.641
+    ],
+    "blad_wiedzy_losowe": [
+     0.045,
+     0.041,
+     0.049
+    ],
+    "blad_wiedzy_rysowanie": [
+     2.295,
+     1.836,
+     2.761
+    ],
+    "czas_zycia_s": 11.9,
+    "krzywa": [
+     0.94,
+     0.881,
+     0.809,
+     0.707,
+     0.629,
+     0.622
+    ]
+   },
+   "D": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.499,
+     0.45,
+     0.558
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 44.5,
+    "udzial_prob_ze_sladem": [
+     0.215,
+     0.182,
+     0.246
+    ],
+    "nowe_rysunki_blad": [
+     0.583,
+     0.505,
+     0.662
+    ],
+    "nowe_z_pamieci": [
+     0.511,
+     0.464,
+     0.57
+    ],
+    "blad_wiedzy_losowe": [
+     0.042,
+     0.038,
+     0.046
+    ],
+    "blad_wiedzy_rysowanie": [
+     1.039,
+     0.586,
+     1.705
+    ],
+    "czas_zycia_s": 16.8,
+    "krzywa": [
+     0.94,
+     0.859,
+     0.765,
+     0.652,
+     0.576,
+     0.499
+    ]
+   },
+   "E": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.637,
+     0.557,
+     0.715
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 84.0,
+    "udzial_prob_ze_sladem": [
+     0.127,
+     0.095,
+     0.159
+    ],
+    "nowe_rysunki_blad": [
+     0.698,
+     0.615,
+     0.778
+    ],
+    "nowe_z_pamieci": [
+     0.659,
+     0.588,
+     0.729
+    ],
+    "blad_wiedzy_losowe": [
+     0.048,
+     0.045,
+     0.051
+    ],
+    "blad_wiedzy_rysowanie": [
+     2.59,
+     1.664,
+     3.595
+    ],
+    "czas_zycia_s": 0.7,
+    "krzywa": [
+     0.94,
+     0.891,
+     0.854,
+     0.753,
+     0.704,
+     0.637
+    ]
+   },
+   "F": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.223,
+     0.164,
+     0.282
+    ],
+    "sukces": [
+     0.292,
+     0.125,
+     0.458
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 27.0,
+    "udzial_prob_ze_sladem": [
+     0.373,
+     0.334,
+     0.409
+    ],
+    "nowe_rysunki_blad": [
+     0.474,
+     0.413,
+     0.543
+    ],
+    "nowe_z_pamieci": [
+     0.439,
+     0.405,
+     0.474
+    ],
+    "blad_wiedzy_losowe": [
+     0.042,
+     0.039,
+     0.046
+    ],
+    "blad_wiedzy_rysowanie": [
+     0.58,
+     0.341,
+     0.869
+    ],
+    "czas_zycia_s": 15.6,
+    "krzywa": [
+     0.94,
+     0.693,
+     0.555,
+     0.313,
+     0.255,
+     0.223
+    ]
+   },
+   "F0": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.217,
+     0.157,
+     0.279
+    ],
+    "sukces": [
+     0.25,
+     0.083,
+     0.417
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 23.0,
+    "udzial_prob_ze_sladem": [
+     0.367,
+     0.336,
+     0.396
+    ],
+    "nowe_rysunki_blad": [
+     0.525,
+     0.442,
+     0.611
+    ],
+    "nowe_z_pamieci": [
+     0.432,
+     0.391,
+     0.477
+    ],
+    "blad_wiedzy_losowe": [
+     0.042,
+     0.038,
+     0.045
+    ],
+    "blad_wiedzy_rysowanie": [
+     0.775,
+     0.561,
+     1.025
+    ],
+    "czas_zycia_s": 16.1,
+    "krzywa": [
+     0.94,
+     0.718,
+     0.52,
+     0.294,
+     0.242,
+     0.217
+    ]
+   },
+   "N": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.593,
+     0.554,
+     0.635
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 55.0,
+    "udzial_prob_ze_sladem": [
+     0.176,
+     0.151,
+     0.199
+    ],
+    "nowe_rysunki_blad": [
+     0.659,
+     0.605,
+     0.714
+    ],
+    "nowe_z_pamieci": [
+     0.584,
+     0.543,
+     0.625
+    ],
+    "blad_wiedzy_losowe": [
+     0.041,
+     0.038,
+     0.043
+    ],
+    "blad_wiedzy_rysowanie": [
+     1.019,
+     0.687,
+     1.413
+    ],
+    "czas_zycia_s": 4.4,
+    "krzywa": [
+     0.94,
+     0.893,
+     0.789,
+     0.637,
+     0.618,
+     0.593
+    ]
+   },
+   "G": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.494,
+     0.431,
+     0.562
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 42.5,
+    "udzial_prob_ze_sladem": [
+     0.217,
+     0.164,
+     0.269
+    ],
+    "nowe_rysunki_blad": [
+     0.567,
+     0.478,
+     0.661
+    ],
+    "nowe_z_pamieci": [
+     0.525,
+     0.47,
+     0.584
+    ],
+    "blad_wiedzy_losowe": [
+     0.04,
+     0.038,
+     0.043
+    ],
+    "blad_wiedzy_rysowanie": [
+     1.103,
+     0.673,
+     1.619
+    ],
+    "czas_zycia_s": 0.7,
+    "krzywa": [
+     0.94,
+     0.797,
+     0.689,
+     0.561,
+     0.528,
+     0.494
+    ]
+   },
+   "Z": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.517,
+     0.419,
+     0.623
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 54.5,
+    "udzial_prob_ze_sladem": [
+     0.375,
+     0.289,
+     0.453
+    ],
+    "nowe_rysunki_blad": [
+     0.653,
+     0.577,
+     0.735
+    ],
+    "nowe_z_pamieci": [
+     0.553,
+     0.469,
+     0.644
+    ],
+    "blad_wiedzy_losowe": [
+     0.048,
+     0.044,
+     0.053
+    ],
+    "blad_wiedzy_rysowanie": [
+     2.231,
+     1.252,
+     3.33
+    ],
+    "czas_zycia_s": 0.7,
+    "krzywa": [
+     0.94,
+     0.884,
+     0.763,
+     0.666,
+     0.585,
+     0.517
+    ]
+   },
+   "H": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.669,
+     0.637,
+     0.701
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 42.5,
+    "udzial_prob_ze_sladem": [
+     0.024,
+     0.014,
+     0.04
+    ],
+    "nowe_rysunki_blad": [
+     0.69,
+     0.639,
+     0.745
+    ],
+    "nowe_z_pamieci": [
+     0.652,
+     0.621,
+     0.684
+    ],
+    "blad_wiedzy_losowe": [
+     0.047,
+     0.042,
+     0.052
+    ],
+    "blad_wiedzy_rysowanie": [
+     2.603,
+     2.256,
+     2.952
+    ],
+    "czas_zycia_s": 2.2,
+    "krzywa": [
+     0.94,
+     0.822,
+     0.747,
+     0.694,
+     0.674,
+     0.669
+    ]
+   },
+   "P": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.453,
+     0.379,
+     0.528
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 43.0,
+    "udzial_prob_ze_sladem": [
+     0.426,
+     0.377,
+     0.474
+    ],
+    "nowe_rysunki_blad": [
+     0.604,
+     0.521,
+     0.692
+    ],
+    "nowe_z_pamieci": [
+     0.515,
+     0.452,
+     0.579
+    ],
+    "blad_wiedzy_losowe": [
+     0.046,
+     0.041,
+     0.051
+    ],
+    "blad_wiedzy_rysowanie": [
+     1.155,
+     0.648,
+     1.749
+    ],
+    "czas_zycia_s": 0.7,
+    "krzywa": [
+     0.94,
+     0.842,
+     0.781,
+     0.607,
+     0.513,
+     0.453
+    ]
+   }
+  },
+  "H": {
+   "A": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.835,
+     0.769,
+     0.899
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 316.0,
+    "udzial_prob_ze_sladem": [
+     0.003,
+     0.002,
+     0.004
+    ],
+    "nowe_rysunki_blad": [
+     0.947,
+     0.915,
+     0.973
+    ],
+    "nowe_z_pamieci": [
+     0.849,
+     0.791,
+     0.906
+    ],
+    "blad_wiedzy_losowe": [
+     0.004,
+     0.003,
+     0.005
+    ],
+    "blad_wiedzy_rysowanie": [
+     4.879,
+     4.09,
+     5.694
+    ],
+    "czas_zycia_s": 0.5,
+    "krzywa": [
+     1.0,
+     0.962,
+     0.962,
+     0.937,
+     0.874,
+     0.835
+    ]
+   },
+   "A2": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.916,
+     0.871,
+     0.957
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": ">400",
+    "udzial_prob_ze_sladem": [
+     0.003,
+     0.001,
+     0.005
+    ],
+    "nowe_rysunki_blad": [
+     0.973,
+     0.945,
+     0.995
+    ],
+    "nowe_z_pamieci": [
+     0.907,
+     0.853,
+     0.955
+    ],
+    "blad_wiedzy_losowe": [
+     0.005,
+     0.003,
+     0.006
+    ],
+    "blad_wiedzy_rysowanie": [
+     5.833,
+     5.15,
+     6.492
+    ],
+    "czas_zycia_s": 0.5,
+    "krzywa": [
+     1.0,
+     0.986,
+     0.977,
+     0.949,
+     0.926,
+     0.916
+    ]
+   },
+   "B": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.852,
+     0.798,
+     0.901
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 262.5,
+    "udzial_prob_ze_sladem": [
+     0.003,
+     0.002,
+     0.003
+    ],
+    "nowe_rysunki_blad": [
+     0.953,
+     0.925,
+     0.978
+    ],
+    "nowe_z_pamieci": [
+     0.851,
+     0.803,
+     0.899
+    ],
+    "blad_wiedzy_losowe": [
+     0.004,
+     0.003,
+     0.006
+    ],
+    "blad_wiedzy_rysowanie": [
+     5.404,
+     4.682,
+     6.189
+    ],
+    "czas_zycia_s": 9.4,
+    "krzywa": [
+     1.0,
+     1.0,
+     0.983,
+     0.923,
+     0.887,
+     0.852
+    ]
+   },
+   "B2": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.668,
+     0.617,
+     0.719
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 199.0,
+    "udzial_prob_ze_sladem": [
+     0.012,
+     0.009,
+     0.015
+    ],
+    "nowe_rysunki_blad": [
+     0.802,
+     0.758,
+     0.845
+    ],
+    "nowe_z_pamieci": [
+     0.684,
+     0.641,
+     0.728
+    ],
+    "blad_wiedzy_losowe": [
+     0.003,
+     0.003,
+     0.004
+    ],
+    "blad_wiedzy_rysowanie": [
+     3.09,
+     2.609,
+     3.608
+    ],
+    "czas_zycia_s": 16.2,
+    "krzywa": [
+     1.0,
+     0.994,
+     0.956,
+     0.9,
+     0.703,
+     0.668
+    ]
+   },
+   "C": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.878,
+     0.832,
+     0.924
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 324.5,
+    "udzial_prob_ze_sladem": [
+     0.003,
+     0.001,
+     0.004
+    ],
+    "nowe_rysunki_blad": [
+     0.953,
+     0.921,
+     0.979
+    ],
+    "nowe_z_pamieci": [
+     0.855,
+     0.796,
+     0.912
+    ],
+    "blad_wiedzy_losowe": [
+     0.005,
+     0.003,
+     0.006
+    ],
+    "blad_wiedzy_rysowanie": [
+     5.375,
+     4.681,
+     6.05
+    ],
+    "czas_zycia_s": 11.5,
+    "krzywa": [
+     1.0,
+     0.986,
+     0.955,
+     0.922,
+     0.906,
+     0.878
+    ]
+   },
+   "D": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.843,
+     0.763,
+     0.913
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 375.0,
+    "udzial_prob_ze_sladem": [
+     0.02,
+     0.007,
+     0.035
+    ],
+    "nowe_rysunki_blad": [
+     0.913,
+     0.852,
+     0.96
+    ],
+    "nowe_z_pamieci": [
+     0.853,
+     0.782,
+     0.915
+    ],
+    "blad_wiedzy_losowe": [
+     0.005,
+     0.003,
+     0.006
+    ],
+    "blad_wiedzy_rysowanie": [
+     5.267,
+     4.526,
+     6.003
+    ],
+    "czas_zycia_s": 16.8,
+    "krzywa": [
+     1.0,
+     0.997,
+     0.983,
+     0.964,
+     0.883,
+     0.843
+    ]
+   },
+   "E": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.931,
+     0.875,
+     0.977
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": ">400",
+    "udzial_prob_ze_sladem": [
+     0.013,
+     0.001,
+     0.027
+    ],
+    "nowe_rysunki_blad": [
+     0.963,
+     0.927,
+     0.992
+    ],
+    "nowe_z_pamieci": [
+     0.943,
+     0.897,
+     0.982
+    ],
+    "blad_wiedzy_losowe": [
+     0.005,
+     0.004,
+     0.007
+    ],
+    "blad_wiedzy_rysowanie": [
+     6.074,
+     5.384,
+     6.739
+    ],
+    "czas_zycia_s": 0.5,
+    "krzywa": [
+     1.0,
+     0.989,
+     0.976,
+     0.975,
+     0.963,
+     0.931
+    ]
+   },
+   "F": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.577,
+     0.481,
+     0.681
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 155.5,
+    "udzial_prob_ze_sladem": [
+     0.133,
+     0.093,
+     0.175
+    ],
+    "nowe_rysunki_blad": [
+     0.749,
+     0.667,
+     0.828
+    ],
+    "nowe_z_pamieci": [
+     0.603,
+     0.52,
+     0.693
+    ],
+    "blad_wiedzy_losowe": [
+     0.005,
+     0.004,
+     0.007
+    ],
+    "blad_wiedzy_rysowanie": [
+     3.307,
+     2.425,
+     4.246
+    ],
+    "czas_zycia_s": 14.4,
+    "krzywa": [
+     1.0,
+     0.95,
+     0.907,
+     0.784,
+     0.647,
+     0.577
+    ]
+   },
+   "F0": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.505,
+     0.401,
+     0.614
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 72.5,
+    "udzial_prob_ze_sladem": [
+     0.149,
+     0.101,
+     0.201
+    ],
+    "nowe_rysunki_blad": [
+     0.781,
+     0.709,
+     0.852
+    ],
+    "nowe_z_pamieci": [
+     0.59,
+     0.512,
+     0.674
+    ],
+    "blad_wiedzy_losowe": [
+     0.005,
+     0.004,
+     0.006
+    ],
+    "blad_wiedzy_rysowanie": [
+     2.963,
+     2.324,
+     3.638
+    ],
+    "czas_zycia_s": 15.6,
+    "krzywa": [
+     1.0,
+     0.899,
+     0.834,
+     0.715,
+     0.597,
+     0.505
+    ]
+   },
+   "N": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.85,
+     0.774,
+     0.921
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": ">400",
+    "udzial_prob_ze_sladem": [
+     0.051,
+     0.024,
+     0.083
+    ],
+    "nowe_rysunki_blad": [
+     0.917,
+     0.859,
+     0.967
+    ],
+    "nowe_z_pamieci": [
+     0.853,
+     0.779,
+     0.921
+    ],
+    "blad_wiedzy_losowe": [
+     0.005,
+     0.003,
+     0.006
+    ],
+    "blad_wiedzy_rysowanie": [
+     5.356,
+     4.447,
+     6.23
+    ],
+    "czas_zycia_s": 3.4,
+    "krzywa": [
+     1.0,
+     0.985,
+     0.965,
+     0.916,
+     0.887,
+     0.85
+    ]
+   },
+   "G": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.849,
+     0.785,
+     0.908
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 316.0,
+    "udzial_prob_ze_sladem": [
+     0.006,
+     0.002,
+     0.011
+    ],
+    "nowe_rysunki_blad": [
+     0.928,
+     0.885,
+     0.964
+    ],
+    "nowe_z_pamieci": [
+     0.864,
+     0.811,
+     0.915
+    ],
+    "blad_wiedzy_losowe": [
+     0.004,
+     0.003,
+     0.005
+    ],
+    "blad_wiedzy_rysowanie": [
+     5.139,
+     4.397,
+     5.9
+    ],
+    "czas_zycia_s": 0.5,
+    "krzywa": [
+     1.0,
+     0.972,
+     0.972,
+     0.945,
+     0.86,
+     0.849
+    ]
+   },
+   "Z": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.803,
+     0.692,
+     0.904
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": ">400",
+    "udzial_prob_ze_sladem": [
+     0.084,
+     0.036,
+     0.135
+    ],
+    "nowe_rysunki_blad": [
+     0.904,
+     0.846,
+     0.957
+    ],
+    "nowe_z_pamieci": [
+     0.835,
+     0.741,
+     0.919
+    ],
+    "blad_wiedzy_losowe": [
+     0.005,
+     0.003,
+     0.006
+    ],
+    "blad_wiedzy_rysowanie": [
+     5.52,
+     4.463,
+     6.526
+    ],
+    "czas_zycia_s": 0.5,
+    "krzywa": [
+     1.0,
+     0.984,
+     0.942,
+     0.871,
+     0.842,
+     0.803
+    ]
+   },
+   "H": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.835,
+     0.769,
+     0.898
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": 316.0,
+    "udzial_prob_ze_sladem": [
+     0.003,
+     0.002,
+     0.004
+    ],
+    "nowe_rysunki_blad": [
+     0.949,
+     0.92,
+     0.974
+    ],
+    "nowe_z_pamieci": [
+     0.849,
+     0.791,
+     0.906
+    ],
+    "blad_wiedzy_losowe": [
+     0.004,
+     0.003,
+     0.005
+    ],
+    "blad_wiedzy_rysowanie": [
+     4.878,
+     4.118,
+     5.704
+    ],
+    "czas_zycia_s": 0.5,
+    "krzywa": [
+     1.0,
+     0.962,
+     0.962,
+     0.937,
+     0.874,
+     0.835
+    ]
+   },
+   "P": {
+    "n": 24,
+    "najlepszy_blad": [
+     0.926,
+     0.875,
+     0.971
+    ],
+    "sukces": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "do_sukcesu_mediana": ">400",
+    "do_pierwszego_sladu_mediana": ">400",
+    "udzial_prob_ze_sladem": [
+     0.061,
+     0.021,
+     0.112
+    ],
+    "nowe_rysunki_blad": [
+     0.941,
+     0.896,
+     0.979
+    ],
+    "nowe_z_pamieci": [
+     0.925,
+     0.876,
+     0.968
+    ],
+    "blad_wiedzy_losowe": [
+     0.005,
+     0.004,
+     0.007
+    ],
+    "blad_wiedzy_rysowanie": [
+     6.353,
+     5.766,
+     6.942
+    ],
+    "czas_zycia_s": 0.5,
+    "krzywa": [
+     1.0,
+     0.994,
+     0.989,
+     0.976,
+     0.935,
+     0.926
+    ]
+   }
+  }
+ },
+ "pary": {
+  "W": {
+   "A2 − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      0.018,
+      0.005,
+      0.033
+     ],
+     "p": 0.018199090045497725
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.004,
+      0.002,
+      0.006
+     ],
+     "p": 0.00279986000699965
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.096,
+      -0.048,
+      0.234
+     ],
+     "p": 0.20668966551672416
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.106,
+      -0.036,
+      0.252
+     ],
+     "p": 0.15669216539173042
+    }
+   },
+   "B − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      0.009,
+      -0.005,
+      0.024
+     ],
+     "p": 0.22618869056547172
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.002,
+      -0.0,
+      0.005
+     ],
+     "p": 0.14124293785310735
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      -0.056,
+      -0.173,
+      0.064
+     ],
+     "p": 0.37893105344732764
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.025,
+      -0.151,
+      0.102
+     ],
+     "p": 0.7063146842657867
+    }
+   },
+   "B2 − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      0.01,
+      -0.006,
+      0.026
+     ],
+     "p": 0.2532873356332183
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.003,
+      0.0,
+      0.006
+     ],
+     "p": 0.052247387630618466
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      -0.009,
+      -0.106,
+      0.095
+     ],
+     "p": 0.855857207139643
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.008,
+      -0.098,
+      0.092
+     ],
+     "p": 0.8803059847007649
+    }
+   },
+   "C − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      0.012,
+      -0.001,
+      0.028
+     ],
+     "p": 0.1159942002899855
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.003,
+      0.001,
+      0.006
+     ],
+     "p": 0.02544872756362182
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.034,
+      -0.068,
+      0.139
+     ],
+     "p": 0.5377731113444327
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.017,
+      -0.097,
+      0.129
+     ],
+     "p": 0.7790110494475276
+    }
+   },
+   "D − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.066,
+      -0.084,
+      -0.049
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.333,
+      0.167,
+      0.542
+     ],
+     "p": 0.008549572521373932
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      -0.002,
+      0.003
+     ],
+     "p": 0.7458127093645318
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      -0.031,
+      -0.147,
+      0.095
+     ],
+     "p": 0.6431178441077946
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.015,
+      -0.14,
+      0.116
+     ],
+     "p": 0.824158792060397
+    }
+   },
+   "E − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.039,
+      -0.057,
+      -0.021
+     ],
+     "p": 0.0007499625018749063
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.167,
+      0.042,
+      0.333
+     ],
+     "p": 0.12219389030548472
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.005,
+      0.002,
+      0.008
+     ],
+     "p": 0.001799910004499775
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.197,
+      0.099,
+      0.297
+     ],
+     "p": 0.0007499625018749063
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.185,
+      0.08,
+      0.294
+     ],
+     "p": 0.0029498525073746312
+    }
+   },
+   "F − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.14,
+      -0.158,
+      -0.122
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.958,
+      0.875,
+      1.0
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.003,
+      0.001,
+      0.006
+     ],
+     "p": 0.020348982550872457
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.079,
+      -0.053,
+      0.217
+     ],
+     "p": 0.272086395680216
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.108,
+      -0.041,
+      0.269
+     ],
+     "p": 0.19154042297885104
+    }
+   },
+   "F0 − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.141,
+      -0.159,
+      -0.125
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.001,
+      -0.004,
+      0.002
+     ],
+     "p": 0.6035198240087996
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.018,
+      -0.072,
+      0.106
+     ],
+     "p": 0.7033148342582871
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.019,
+      -0.066,
+      0.106
+     ],
+     "p": 0.6858657067146643
+    }
+   },
+   "N − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      0.014,
+      -0.001,
+      0.031
+     ],
+     "p": 0.09249537523123844
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.002,
+      -0.001,
+      0.004
+     ],
+     "p": 0.2947352632368382
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      -0.01,
+      -0.1,
+      0.082
+     ],
+     "p": 0.8363581820908954
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.002,
+      -0.091,
+      0.097
+     ],
+     "p": 0.9707014649267537
+    }
+   },
+   "G − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.104,
+      -0.12,
+      -0.088
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.833,
+      0.667,
+      0.958
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.005,
+      0.002,
+      0.009
+     ],
+     "p": 0.00919954002299885
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.492,
+      0.335,
+      0.648
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.464,
+      0.291,
+      0.652
+     ],
+     "p": 9.99950002499875e-05
+    }
+   },
+   "Z − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.1,
+      -0.116,
+      -0.086
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.833,
+      0.667,
+      0.958
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.006,
+      0.003,
+      0.009
+     ],
+     "p": 0.0012999350032498376
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.342,
+      0.214,
+      0.466
+     ],
+     "p": 0.00024998750062496874
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.292,
+      0.164,
+      0.418
+     ],
+     "p": 0.00039998000099995
+    }
+   },
+   "H − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.09,
+      -0.109,
+      -0.071
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.583,
+      0.375,
+      0.792
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.007,
+      0.004,
+      0.01
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.59,
+      0.448,
+      0.733
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.529,
+      0.351,
+      0.71
+     ],
+     "p": 4.999750012499375e-05
+    }
+   },
+   "P − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.1,
+      -0.116,
+      -0.086
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.833,
+      0.667,
+      0.958
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.006,
+      0.003,
+      0.009
+     ],
+     "p": 0.001399930003499825
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.342,
+      0.215,
+      0.466
+     ],
+     "p": 9.99950002499875e-05
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.292,
+      0.163,
+      0.416
+     ],
+     "p": 0.000599970001499925
+    }
+   },
+   "F − Z": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.039,
+      -0.051,
+      -0.029
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.125,
+      -0.042,
+      0.292
+     ],
+     "p": 0.3720313984300785
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.002,
+      -0.005,
+      0.0
+     ],
+     "p": 0.07629618519074047
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      -0.264,
+      -0.404,
+      -0.103
+     ],
+     "p": 0.0020998950052497373
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.184,
+      -0.321,
+      -0.043
+     ],
+     "p": 0.016849157542122895
+    }
+   },
+   "F − G": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.036,
+      -0.045,
+      -0.028
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.125,
+      0.0,
+      0.25
+     ],
+     "p": 0.2488375581220939
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.002,
+      -0.005,
+      0.001
+     ],
+     "p": 0.22203889805509724
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      -0.413,
+      -0.556,
+      -0.251
+     ],
+     "p": 0.00014999250037498125
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.356,
+      -0.517,
+      -0.189
+     ],
+     "p": 0.00044997750112494374
+    }
+   },
+   "F − D": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.074,
+      -0.083,
+      -0.065
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.625,
+      0.417,
+      0.792
+     ],
+     "p": 0.00014999250037498125
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.003,
+      -0.0,
+      0.006
+     ],
+     "p": 0.07479626018699065
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.11,
+      -0.01,
+      0.253
+     ],
+     "p": 0.11794410279486026
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.123,
+      -0.021,
+      0.283
+     ],
+     "p": 0.14309284535773212
+    }
+   },
+   "F − F0": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      0.001,
+      -0.004,
+      0.007
+     ],
+     "p": 0.5981700914954252
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      -0.042,
+      -0.125,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.004,
+      0.002,
+      0.006
+     ],
+     "p": 0.0016499175041247937
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.061,
+      -0.073,
+      0.201
+     ],
+     "p": 0.4048297585120744
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.089,
+      -0.057,
+      0.243
+     ],
+     "p": 0.2735363231838408
+    }
+   },
+   "F − E": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.101,
+      -0.121,
+      -0.083
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.792,
+      0.625,
+      0.958
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.002,
+      -0.003,
+      0.0
+     ],
+     "p": 0.07754612269386531
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      -0.118,
+      -0.237,
+      0.022
+     ],
+     "p": 0.09959502024898755
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.077,
+      -0.205,
+      0.06
+     ],
+     "p": 0.27418629068546574
+    }
+   },
+   "F − B2": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.15,
+      -0.165,
+      -0.135
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.958,
+      0.875,
+      1.0
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      -0.002,
+      0.003
+     ],
+     "p": 0.8005099745012749
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.088,
+      -0.047,
+      0.234
+     ],
+     "p": 0.24283785810709466
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.116,
+      -0.042,
+      0.279
+     ],
+     "p": 0.18109094545272736
+    }
+   },
+   "F − H": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.05,
+      -0.072,
+      -0.03
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.375,
+      0.167,
+      0.583
+     ],
+     "p": 0.0039998000099995
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.004,
+      -0.006,
+      -0.001
+     ],
+     "p": 0.006599670016499175
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      -0.511,
+      -0.658,
+      -0.353
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.421,
+      -0.575,
+      -0.261
+     ],
+     "p": 4.999750012499375e-05
+    }
+   },
+   "F − P": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.039,
+      -0.051,
+      -0.029
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.125,
+      -0.042,
+      0.292
+     ],
+     "p": 0.3800309984500775
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.002,
+      -0.005,
+      0.0
+     ],
+     "p": 0.07414629268536573
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      -0.264,
+      -0.404,
+      -0.105
+     ],
+     "p": 0.00199990000499975
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.184,
+      -0.322,
+      -0.043
+     ],
+     "p": 0.01639918004099795
+    }
+   },
+   "F − N": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.154,
+      -0.172,
+      -0.136
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.958,
+      0.875,
+      1.0
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.002,
+      -0.0,
+      0.004
+     ],
+     "p": 0.1176441177941103
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.089,
+      -0.053,
+      0.238
+     ],
+     "p": 0.25698715064246785
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.106,
+      -0.041,
+      0.257
+     ],
+     "p": 0.18679066046697665
+    }
+   },
+   "Z − G": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      0.003,
+      -0.007,
+      0.013
+     ],
+     "p": 0.543322833858307
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      -0.208,
+      0.208
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.001,
+      -0.002,
+      0.003
+     ],
+     "p": 0.6642167891605419
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      -0.149,
+      -0.252,
+      -0.055
+     ],
+     "p": 0.006149692515374231
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.171,
+      -0.294,
+      -0.06
+     ],
+     "p": 0.00679966001699915
+    }
+   }
+  },
+  "S": {
+   "A2 − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      0.104,
+      0.036,
+      0.162
+     ],
+     "p": 0.003949802509874506
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.157,
+      0.084,
+      0.228
+     ],
+     "p": 0.00039998000099995
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.341,
+      0.249,
+      0.436
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.705,
+      0.454,
+      0.948
+     ],
+     "p": 4.999750012499375e-05
+    }
+   },
+   "B − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.001,
+      -0.062,
+      0.057
+     ],
+     "p": 0.967551622418879
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.006,
+      -0.064,
+      0.076
+     ],
+     "p": 0.8702564871756412
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.004,
+      -0.091,
+      0.095
+     ],
+     "p": 0.9383030848457578
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.002,
+      -0.343,
+      0.33
+     ],
+     "p": 0.9898505074746262
+    }
+   },
+   "B2 − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.183,
+      -0.234,
+      -0.13
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.161,
+      -0.234,
+      -0.086
+     ],
+     "p": 0.0005499725013749313
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      -0.406,
+      -0.557,
+      -0.243
+     ],
+     "p": 0.00014999250037498125
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -1.586,
+      -1.9,
+      -1.237
+     ],
+     "p": 4.999750012499375e-05
+    }
+   },
+   "C − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      0.059,
+      0.014,
+      0.103
+     ],
+     "p": 0.017949102544872756
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.052,
+      -0.009,
+      0.113
+     ],
+     "p": 0.1056947152642368
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.23,
+      0.123,
+      0.338
+     ],
+     "p": 0.0002999850007499625
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.504,
+      0.231,
+      0.807
+     ],
+     "p": 0.0016999150042497876
+    }
+   },
+   "D − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.066,
+      -0.126,
+      -0.001
+     ],
+     "p": 0.0543972801359932
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.036,
+      -0.116,
+      0.046
+     ],
+     "p": 0.40532973351332435
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.115,
+      -0.038,
+      0.276
+     ],
+     "p": 0.17029148542572872
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.121,
+      -0.626,
+      0.371
+     ],
+     "p": 0.6416679166041698
+    }
+   },
+   "E − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      0.063,
+      -0.007,
+      0.135
+     ],
+     "p": 0.09899505024748763
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.038,
+      -0.053,
+      0.132
+     ],
+     "p": 0.45712714364281787
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.448,
+      0.303,
+      0.589
+     ],
+     "p": 9.99950002499875e-05
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.792,
+      0.344,
+      1.223
+     ],
+     "p": 0.00199990000499975
+    }
+   },
+   "F − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.451,
+      -0.511,
+      -0.379
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.542,
+      0.333,
+      0.75
+     ],
+     "p": 0.0004999750012499375
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.173,
+      -0.269,
+      -0.071
+     ],
+     "p": 0.0031498425078746064
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.151,
+      0.039,
+      0.264
+     ],
+     "p": 0.01624918754062297
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.974,
+      -1.398,
+      -0.54
+     ],
+     "p": 0.0005499725013749313
+    }
+   },
+   "F0 − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.418,
+      -0.473,
+      -0.358
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.375,
+      0.208,
+      0.583
+     ],
+     "p": 0.004649767511624419
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.112,
+      -0.2,
+      -0.024
+     ],
+     "p": 0.024198790060496977
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.184,
+      0.035,
+      0.332
+     ],
+     "p": 0.028948552572371382
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.412,
+      -0.699,
+      -0.124
+     ],
+     "p": 0.013299335033248337
+    }
+   },
+   "N − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.049,
+      -0.117,
+      0.019
+     ],
+     "p": 0.18264086795660217
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.076,
+      -0.166,
+      0.014
+     ],
+     "p": 0.12429378531073447
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.093,
+      -0.024,
+      0.208
+     ],
+     "p": 0.13544322783860807
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.467,
+      -1.036,
+      0.089
+     ],
+     "p": 0.12199390030498475
+    }
+   },
+   "G − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.069,
+      -0.13,
+      -0.002
+     ],
+     "p": 0.05264736763161842
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.048,
+      -0.152,
+      0.055
+     ],
+     "p": 0.39238038098095096
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.102,
+      -0.05,
+      0.239
+     ],
+     "p": 0.18844057797110145
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.675,
+      -1.2,
+      -0.13
+     ],
+     "p": 0.023148842557872105
+    }
+   },
+   "Z − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.075,
+      -0.165,
+      0.022
+     ],
+     "p": 0.13404329783510824
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.061,
+      -0.147,
+      0.03
+     ],
+     "p": 0.20828958552072396
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.351,
+      0.226,
+      0.476
+     ],
+     "p": 0.00014999250037498125
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.028,
+      -0.574,
+      0.502
+     ],
+     "p": 0.9211039448027598
+    }
+   },
+   "H − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      0.06,
+      0.028,
+      0.095
+     ],
+     "p": 0.0006499675016249188
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.082,
+      0.022,
+      0.145
+     ],
+     "p": 0.015099245037748113
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.194,
+      0.102,
+      0.291
+     ],
+     "p": 0.0006499675016249188
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.56,
+      0.337,
+      0.777
+     ],
+     "p": 9.99950002499875e-05
+    }
+   },
+   "P − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.097,
+      -0.171,
+      -0.022
+     ],
+     "p": 0.020198990050497474
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.027,
+      -0.108,
+      0.057
+     ],
+     "p": 0.5334733263336833
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.39,
+      0.266,
+      0.519
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.176,
+      -0.353,
+      0.669
+     ],
+     "p": 0.5118744062796861
+    }
+   },
+   "F − Z": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.376,
+      -0.475,
+      -0.285
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.542,
+      0.333,
+      0.75
+     ],
+     "p": 9.99950002499875e-05
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.112,
+      -0.201,
+      -0.023
+     ],
+     "p": 0.024198790060496977
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      -0.2,
+      -0.343,
+      -0.057
+     ],
+     "p": 0.011899405029748513
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.947,
+      -1.634,
+      -0.28
+     ],
+     "p": 0.0143992800359982
+    }
+   },
+   "F − G": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.382,
+      -0.454,
+      -0.317
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.542,
+      0.333,
+      0.75
+     ],
+     "p": 0.0002999850007499625
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.125,
+      -0.242,
+      -0.007
+     ],
+     "p": 0.05254737263136843
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.049,
+      -0.102,
+      0.198
+     ],
+     "p": 0.5386730663466827
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.3,
+      -0.886,
+      0.304
+     ],
+     "p": 0.34423278836058196
+    }
+   },
+   "F − D": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.385,
+      -0.476,
+      -0.284
+     ],
+     "p": 9.99950002499875e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.542,
+      0.333,
+      0.75
+     ],
+     "p": 0.0002999850007499625
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.137,
+      -0.236,
+      -0.04
+     ],
+     "p": 0.013799310034498274
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.036,
+      -0.106,
+      0.181
+     ],
+     "p": 0.6466676666166692
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.854,
+      -1.55,
+      -0.118
+     ],
+     "p": 0.03289835508224589
+    }
+   },
+   "F − F0": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.033,
+      -0.108,
+      0.052
+     ],
+     "p": 0.45637718114094294
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.167,
+      -0.042,
+      0.375
+     ],
+     "p": 0.28928553572321386
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.062,
+      -0.132,
+      0.005
+     ],
+     "p": 0.09804509774511275
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      -0.032,
+      -0.18,
+      0.104
+     ],
+     "p": 0.663366831658417
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.562,
+      -1.021,
+      -0.062
+     ],
+     "p": 0.03639818009099545
+    }
+   },
+   "F − E": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.514,
+      -0.604,
+      -0.413
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.542,
+      0.333,
+      0.75
+     ],
+     "p": 0.000199990000499975
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.211,
+      -0.303,
+      -0.117
+     ],
+     "p": 0.0002999850007499625
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      -0.297,
+      -0.455,
+      -0.138
+     ],
+     "p": 0.0018999050047497626
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -1.766,
+      -2.364,
+      -1.163
+     ],
+     "p": 4.999750012499375e-05
+    }
+   },
+   "F − B2": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.268,
+      -0.333,
+      -0.19
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.542,
+      0.333,
+      0.75
+     ],
+     "p": 0.00039998000099995
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.013,
+      -0.109,
+      0.085
+     ],
+     "p": 0.8066596670166492
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.557,
+      0.396,
+      0.703
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.611,
+      0.052,
+      1.137
+     ],
+     "p": 0.04389780510974451
+    }
+   },
+   "F − H": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.511,
+      -0.569,
+      -0.433
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.542,
+      0.333,
+      0.75
+     ],
+     "p": 0.00014999250037498125
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.255,
+      -0.35,
+      -0.16
+     ],
+     "p": 0.0002999850007499625
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      -0.043,
+      -0.194,
+      0.109
+     ],
+     "p": 0.5887205639718014
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -1.535,
+      -2.023,
+      -1.024
+     ],
+     "p": 9.99950002499875e-05
+    }
+   },
+   "F − P": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.354,
+      -0.447,
+      -0.26
+     ],
+     "p": 9.99950002499875e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.542,
+      0.333,
+      0.75
+     ],
+     "p": 0.00014999250037498125
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.146,
+      -0.245,
+      -0.045
+     ],
+     "p": 0.01184940752962352
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      -0.239,
+      -0.389,
+      -0.077
+     ],
+     "p": 0.007149642517874106
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -1.15,
+      -1.825,
+      -0.476
+     ],
+     "p": 0.003949802509874506
+    }
+   },
+   "F − N": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.402,
+      -0.49,
+      -0.298
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.542,
+      0.333,
+      0.75
+     ],
+     "p": 0.00024998750062496874
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.098,
+      -0.187,
+      -0.005
+     ],
+     "p": 0.05214739263036848
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.059,
+      -0.097,
+      0.211
+     ],
+     "p": 0.49217539123043846
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.507,
+      -1.351,
+      0.34
+     ],
+     "p": 0.2633868306584671
+    }
+   },
+   "Z − G": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.007,
+      -0.112,
+      0.106
+     ],
+     "p": 0.9066546672666367
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.013,
+      -0.114,
+      0.084
+     ],
+     "p": 0.8045097745112745
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.249,
+      0.122,
+      0.378
+     ],
+     "p": 0.000999950002499875
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.647,
+      -0.14,
+      1.382
+     ],
+     "p": 0.11884405779711014
+    }
+   }
+  },
+  "L": {
+   "A2 − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      0.085,
+      0.003,
+      0.156
+     ],
+     "p": 0.04314784260786961
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.144,
+      0.073,
+      0.205
+     ],
+     "p": 0.000999950002499875
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.178,
+      0.101,
+      0.25
+     ],
+     "p": 0.000599970001499925
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.431,
+      0.086,
+      0.768
+     ],
+     "p": 0.0255987200639968
+    }
+   },
+   "B − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.033,
+      -0.093,
+      0.028
+     ],
+     "p": 0.3023848807559622
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.031,
+      -0.037,
+      0.097
+     ],
+     "p": 0.3826308684565772
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      -0.029,
+      -0.093,
+      0.035
+     ],
+     "p": 0.39943002849857506
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.219,
+      -0.518,
+      0.07
+     ],
+     "p": 0.16609169541522925
+    }
+   },
+   "B2 − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.155,
+      -0.205,
+      -0.106
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.106,
+      -0.184,
+      -0.024
+     ],
+     "p": 0.01904904754762262
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      -0.183,
+      -0.242,
+      -0.128
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -1.321,
+      -1.628,
+      -1.012
+     ],
+     "p": 4.999750012499375e-05
+    }
+   },
+   "C − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      0.024,
+      -0.027,
+      0.07
+     ],
+     "p": 0.3560821958902055
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.118,
+      0.054,
+      0.183
+     ],
+     "p": 0.0017499125043747813
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.101,
+      0.03,
+      0.17
+     ],
+     "p": 0.012599370031498426
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.294,
+      0.036,
+      0.547
+     ],
+     "p": 0.0383980800959952
+    }
+   },
+   "D − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.1,
+      -0.16,
+      -0.033
+     ],
+     "p": 0.005799710014499275
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.061,
+      -0.153,
+      0.028
+     ],
+     "p": 0.21018949052547373
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.037,
+      -0.032,
+      0.102
+     ],
+     "p": 0.31243437828108594
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.867,
+      -1.267,
+      -0.479
+     ],
+     "p": 0.00034998250087495624
+    }
+   },
+   "E − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      0.039,
+      -0.04,
+      0.118
+     ],
+     "p": 0.36543172841357935
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.055,
+      -0.026,
+      0.132
+     ],
+     "p": 0.20543972801359933
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.175,
+      0.074,
+      0.276
+     ],
+     "p": 0.00279986000699965
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.009,
+      -0.523,
+      0.508
+     ],
+     "p": 0.9731013449327534
+    }
+   },
+   "F − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.376,
+      -0.432,
+      -0.318
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.292,
+      0.125,
+      0.5
+     ],
+     "p": 0.01574921253937303
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.17,
+      -0.233,
+      -0.103
+     ],
+     "p": 0.000199990000499975
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.045,
+      -0.049,
+      0.132
+     ],
+     "p": 0.35648217589120546
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -1.499,
+      -1.933,
+      -1.043
+     ],
+     "p": 4.999750012499375e-05
+    }
+   },
+   "F0 − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.381,
+      -0.453,
+      -0.31
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.25,
+      0.083,
+      0.417
+     ],
+     "p": 0.028848557572121392
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.118,
+      -0.22,
+      -0.008
+     ],
+     "p": 0.03914804259787011
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.036,
+      -0.05,
+      0.116
+     ],
+     "p": 0.4255787210639468
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.919,
+      -1.302,
+      -0.541
+     ],
+     "p": 0.0002999850007499625
+    }
+   },
+   "N − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.005,
+      -0.064,
+      0.055
+     ],
+     "p": 0.8763061846907655
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.015,
+      -0.055,
+      0.09
+     ],
+     "p": 0.6931653417329133
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.016,
+      -0.066,
+      0.087
+     ],
+     "p": 0.7080145992700365
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.729,
+      -1.121,
+      -0.336
+     ],
+     "p": 0.0019499025048747563
+    }
+   },
+   "G − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.105,
+      -0.161,
+      -0.042
+     ],
+     "p": 0.0030998450077496125
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.077,
+      -0.172,
+      0.016
+     ],
+     "p": 0.1263436828158592
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.009,
+      -0.079,
+      0.09
+     ],
+     "p": 0.8416079196040198
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.866,
+      -1.32,
+      -0.413
+     ],
+     "p": 0.002049897505124744
+    }
+   },
+   "Z − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.081,
+      -0.177,
+      0.021
+     ],
+     "p": 0.12809359532023398
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.009,
+      -0.079,
+      0.094
+     ],
+     "p": 0.8387580620968952
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.173,
+      0.064,
+      0.283
+     ],
+     "p": 0.00599970001499925
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.519,
+      -1.113,
+      0.091
+     ],
+     "p": 0.1135943202839858
+    }
+   },
+   "H − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      0.07,
+      0.036,
+      0.107
+     ],
+     "p": 0.00044997750112494374
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.047,
+      -0.001,
+      0.097
+     ],
+     "p": 0.08174591270436478
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.129,
+      0.069,
+      0.199
+     ],
+     "p": 0.0004999750012499375
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.509,
+      0.359,
+      0.664
+     ],
+     "p": 4.999750012499375e-05
+    }
+   },
+   "P − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.146,
+      -0.227,
+      -0.062
+     ],
+     "p": 0.0025498725063746812
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.039,
+      -0.132,
+      0.062
+     ],
+     "p": 0.4366781660916954
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.11,
+      -0.001,
+      0.221
+     ],
+     "p": 0.06929653517324134
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -1.034,
+      -1.561,
+      -0.509
+     ],
+     "p": 0.0015999200039998
+    }
+   },
+   "F − Z": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.294,
+      -0.393,
+      -0.193
+     ],
+     "p": 9.99950002499875e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.292,
+      0.125,
+      0.5
+     ],
+     "p": 0.013299335033248337
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.179,
+      -0.251,
+      -0.104
+     ],
+     "p": 9.99950002499875e-05
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      -0.129,
+      -0.234,
+      -0.028
+     ],
+     "p": 0.02269886505674716
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.981,
+      -1.589,
+      -0.373
+     ],
+     "p": 0.005699715014249288
+    }
+   },
+   "F − G": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.271,
+      -0.342,
+      -0.2
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.292,
+      0.125,
+      0.5
+     ],
+     "p": 0.015299235038248088
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.093,
+      -0.174,
+      -0.01
+     ],
+     "p": 0.041247937603119844
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.036,
+      -0.025,
+      0.097
+     ],
+     "p": 0.2658867056647168
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.633,
+      -1.086,
+      -0.182
+     ],
+     "p": 0.012449377531123443
+    }
+   },
+   "F − D": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.276,
+      -0.351,
+      -0.207
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.292,
+      0.125,
+      0.5
+     ],
+     "p": 0.01744912754362282
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.109,
+      -0.201,
+      -0.022
+     ],
+     "p": 0.025498725063746813
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.007,
+      -0.091,
+      0.095
+     ],
+     "p": 0.8853057347132643
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.632,
+      -1.237,
+      -0.084
+     ],
+     "p": 0.043647817609119545
+    }
+   },
+   "F − F0": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      0.006,
+      -0.074,
+      0.087
+     ],
+     "p": 0.8976551172441378
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.042,
+      -0.167,
+      0.25
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.051,
+      -0.155,
+      0.054
+     ],
+     "p": 0.352132393380331
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.009,
+      -0.074,
+      0.084
+     ],
+     "p": 0.8282585870706465
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.581,
+      -1.067,
+      -0.1
+     ],
+     "p": 0.028998550072496375
+    }
+   },
+   "F − E": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.414,
+      -0.487,
+      -0.336
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.292,
+      0.125,
+      0.5
+     ],
+     "p": 0.013699315034248288
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.224,
+      -0.316,
+      -0.133
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      -0.13,
+      -0.231,
+      -0.032
+     ],
+     "p": 0.019149042547872606
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -1.49,
+      -2.109,
+      -0.882
+     ],
+     "p": 0.00014999250037498125
+    }
+   },
+   "F − B2": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.221,
+      -0.276,
+      -0.167
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.292,
+      0.125,
+      0.5
+     ],
+     "p": 0.015249237538123094
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.064,
+      -0.144,
+      0.016
+     ],
+     "p": 0.13319334033298336
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.227,
+      0.152,
+      0.306
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.179,
+      -0.676,
+      0.327
+     ],
+     "p": 0.48762561871906407
+    }
+   },
+   "F − H": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.446,
+      -0.508,
+      -0.381
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.292,
+      0.125,
+      0.458
+     ],
+     "p": 0.015349232538373081
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.216,
+      -0.288,
+      -0.143
+     ],
+     "p": 9.99950002499875e-05
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      -0.084,
+      -0.186,
+      0.016
+     ],
+     "p": 0.12594370281485925
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -2.009,
+      -2.441,
+      -1.554
+     ],
+     "p": 4.999750012499375e-05
+    }
+   },
+   "F − P": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.23,
+      -0.333,
+      -0.133
+     ],
+     "p": 0.000199990000499975
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.292,
+      0.125,
+      0.5
+     ],
+     "p": 0.014249287535623219
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.13,
+      -0.225,
+      -0.042
+     ],
+     "p": 0.011549422528873556
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      -0.066,
+      -0.157,
+      0.016
+     ],
+     "p": 0.16774161291935402
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.465,
+      -1.001,
+      0.041
+     ],
+     "p": 0.10489475526223689
+    }
+   },
+   "F − N": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.371,
+      -0.448,
+      -0.295
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.292,
+      0.125,
+      0.458
+     ],
+     "p": 0.015949202539873007
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.185,
+      -0.267,
+      -0.095
+     ],
+     "p": 0.0008499575021248938
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.029,
+      -0.035,
+      0.1
+     ],
+     "p": 0.4301784910754462
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.77,
+      -1.354,
+      -0.174
+     ],
+     "p": 0.020998950052497377
+    }
+   },
+   "Z − G": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      0.023,
+      -0.079,
+      0.132
+     ],
+     "p": 0.6758162091895406
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.086,
+      -0.018,
+      0.187
+     ],
+     "p": 0.11804409779511024
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.164,
+      0.082,
+      0.248
+     ],
+     "p": 0.0007499625018749063
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.348,
+      -0.253,
+      0.977
+     ],
+     "p": 0.2864856757162142
+    }
+   }
+  },
+  "H": {
+   "A2 − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      0.081,
+      -0.009,
+      0.172
+     ],
+     "p": 0.09639518024098795
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.026,
+      -0.014,
+      0.067
+     ],
+     "p": 0.24138793060346983
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.148,
+      0.014,
+      0.284
+     ],
+     "p": 0.0464476776161192
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.215,
+      -0.057,
+      0.463
+     ],
+     "p": 0.1262436878156092
+    }
+   },
+   "B − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      0.016,
+      -0.061,
+      0.101
+     ],
+     "p": 0.6996650167491626
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.007,
+      -0.028,
+      0.04
+     ],
+     "p": 0.7250137493125344
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.05,
+      -0.058,
+      0.156
+     ],
+     "p": 0.3645317734113294
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.129,
+      -0.06,
+      0.333
+     ],
+     "p": 0.21408929553522324
+    }
+   },
+   "B2 − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.168,
+      -0.232,
+      -0.103
+     ],
+     "p": 0.00014999250037498125
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.145,
+      -0.194,
+      -0.095
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      -0.06,
+      -0.19,
+      0.072
+     ],
+     "p": 0.3858307084645768
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.449,
+      -0.653,
+      -0.241
+     ],
+     "p": 0.0006999650017499125
+    }
+   },
+   "C − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      0.043,
+      -0.021,
+      0.108
+     ],
+     "p": 0.22373881305934704
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.007,
+      -0.038,
+      0.047
+     ],
+     "p": 0.7775111244437778
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.107,
+      0.022,
+      0.195
+     ],
+     "p": 0.026048697565121744
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.128,
+      -0.057,
+      0.321
+     ],
+     "p": 0.20618969051547423
+    }
+   },
+   "D − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      0.007,
+      -0.087,
+      0.099
+     ],
+     "p": 0.8820558972051398
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.034,
+      -0.106,
+      0.028
+     ],
+     "p": 0.3719814009299535
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.112,
+      -0.011,
+      0.232
+     ],
+     "p": 0.0840957952102395
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.079,
+      -0.157,
+      0.298
+     ],
+     "p": 0.511824408779561
+    }
+   },
+   "E − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      0.096,
+      0.014,
+      0.176
+     ],
+     "p": 0.0303984800759962
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.016,
+      -0.021,
+      0.054
+     ],
+     "p": 0.43557822108894556
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.289,
+      0.17,
+      0.398
+     ],
+     "p": 9.99950002499875e-05
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.259,
+      0.059,
+      0.463
+     ],
+     "p": 0.01894905254737263
+    }
+   },
+   "F − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.259,
+      -0.366,
+      -0.146
+     ],
+     "p": 0.000599970001499925
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.198,
+      -0.291,
+      -0.106
+     ],
+     "p": 0.0004999750012499375
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.253,
+      0.134,
+      0.368
+     ],
+     "p": 0.0004999750012499375
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.698,
+      -1.069,
+      -0.332
+     ],
+     "p": 0.002199890005499725
+    }
+   },
+   "F0 − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.331,
+      -0.444,
+      -0.218
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.166,
+      -0.242,
+      -0.094
+     ],
+     "p": 9.99950002499875e-05
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.242,
+      0.099,
+      0.385
+     ],
+     "p": 0.0038998050097495125
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.612,
+      -0.939,
+      -0.294
+     ],
+     "p": 0.0009499525023748813
+    }
+   },
+   "N − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      0.015,
+      -0.089,
+      0.112
+     ],
+     "p": 0.7797110144492775
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.03,
+      -0.101,
+      0.035
+     ],
+     "p": 0.4213789310534473
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.115,
+      -0.082,
+      0.315
+     ],
+     "p": 0.27873606319684013
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.011,
+      -0.365,
+      0.31
+     ],
+     "p": 0.9657517124143793
+    }
+   },
+   "G − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      0.013,
+      -0.021,
+      0.048
+     ],
+     "p": 0.47477626118694066
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.019,
+      -0.065,
+      0.022
+     ],
+     "p": 0.41227938603069847
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.002,
+      -0.041,
+      0.051
+     ],
+     "p": 0.9382030898455077
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.067,
+      -0.048,
+      0.19
+     ],
+     "p": 0.2912854357282136
+    }
+   },
+   "Z − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.032,
+      -0.159,
+      0.089
+     ],
+     "p": 0.6180690965451727
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.042,
+      -0.114,
+      0.027
+     ],
+     "p": 0.2658867056647168
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.153,
+      -0.033,
+      0.337
+     ],
+     "p": 0.12659367031648416
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.051,
+      -0.521,
+      0.369
+     ],
+     "p": 0.831508424578771
+    }
+   },
+   "H − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      0.002,
+      0.0,
+      0.007
+     ],
+     "p": 1.0
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.002,
+      0.0,
+      0.007
+     ],
+     "p": 1.0
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.0,
+      -0.0,
+      0.0
+     ],
+     "p": 1.0
+    }
+   },
+   "P − A": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      0.09,
+      0.005,
+      0.177
+     ],
+     "p": 0.055997200139993
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.006,
+      -0.052,
+      0.037
+     ],
+     "p": 0.8181590920453977
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.234,
+      0.09,
+      0.378
+     ],
+     "p": 0.005549722513874306
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      0.322,
+      0.144,
+      0.513
+     ],
+     "p": 0.0015499225038748063
+    }
+   },
+   "F − Z": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.227,
+      -0.368,
+      -0.073
+     ],
+     "p": 0.008649567521623918
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.156,
+      -0.243,
+      -0.069
+     ],
+     "p": 0.0022498875056247186
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.1,
+      -0.069,
+      0.27
+     ],
+     "p": 0.27453627318634066
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.647,
+      -1.178,
+      -0.127
+     ],
+     "p": 0.026348682565871705
+    }
+   },
+   "F − G": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.272,
+      -0.387,
+      -0.146
+     ],
+     "p": 0.0007999600019999
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.179,
+      -0.265,
+      -0.095
+     ],
+     "p": 0.0005499725013749313
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.25,
+      0.125,
+      0.372
+     ],
+     "p": 0.0004999750012499375
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.765,
+      -1.202,
+      -0.348
+     ],
+     "p": 0.0024998750062496873
+    }
+   },
+   "F − D": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.266,
+      -0.362,
+      -0.166
+     ],
+     "p": 0.00014999250037498125
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.164,
+      -0.246,
+      -0.085
+     ],
+     "p": 0.000599970001499925
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.14,
+      0.012,
+      0.265
+     ],
+     "p": 0.04424778761061947
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.776,
+      -1.206,
+      -0.366
+     ],
+     "p": 0.0022498875056247186
+    }
+   },
+   "F − F0": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      0.072,
+      -0.079,
+      0.222
+     ],
+     "p": 0.3631818409079546
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.032,
+      -0.158,
+      0.088
+     ],
+     "p": 0.6187190640467977
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.01,
+      -0.131,
+      0.158
+     ],
+     "p": 0.8905554722263886
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.086,
+      -0.606,
+      0.441
+     ],
+     "p": 0.7552122393880306
+    }
+   },
+   "F − E": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.354,
+      -0.478,
+      -0.221
+     ],
+     "p": 9.99950002499875e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.214,
+      -0.312,
+      -0.109
+     ],
+     "p": 0.0009499525023748813
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      -0.037,
+      -0.205,
+      0.131
+     ],
+     "p": 0.6828658567071646
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.957,
+      -1.419,
+      -0.517
+     ],
+     "p": 0.0004999750012499375
+    }
+   },
+   "F − B2": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.091,
+      -0.212,
+      0.037
+     ],
+     "p": 0.17629118544072797
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.053,
+      -0.14,
+      0.035
+     ],
+     "p": 0.24773761311934403
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.312,
+      0.131,
+      0.484
+     ],
+     "p": 0.0026498675066246686
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.249,
+      -0.753,
+      0.213
+     ],
+     "p": 0.3341832908354582
+    }
+   },
+   "F − H": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.259,
+      -0.367,
+      -0.147
+     ],
+     "p": 0.00034998250087495624
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.201,
+      -0.294,
+      -0.109
+     ],
+     "p": 0.0007999600019999
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.25,
+      0.136,
+      0.368
+     ],
+     "p": 0.0005499725013749313
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.698,
+      -1.084,
+      -0.327
+     ],
+     "p": 0.0012499375031248437
+    }
+   },
+   "F − P": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.349,
+      -0.448,
+      -0.249
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.193,
+      -0.281,
+      -0.103
+     ],
+     "p": 0.0005499725013749313
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.019,
+      -0.139,
+      0.187
+     ],
+     "p": 0.8262586870656468
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -1.019,
+      -1.432,
+      -0.633
+     ],
+     "p": 4.999750012499375e-05
+    }
+   },
+   "F − N": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.273,
+      -0.401,
+      -0.14
+     ],
+     "p": 0.0012999350032498376
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.168,
+      -0.258,
+      -0.085
+     ],
+     "p": 0.0011499425028748563
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.138,
+      -0.085,
+      0.366
+     ],
+     "p": 0.24533773311334434
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.708,
+      -1.205,
+      -0.177
+     ],
+     "p": 0.014799260036998151
+    }
+   },
+   "Z − G": {
+    "blad": {
+     "n": 24,
+     "roznica": [
+      -0.045,
+      -0.168,
+      0.072
+     ],
+     "p": 0.47287635618219087
+    },
+    "sukces": {
+     "n": 24,
+     "roznica": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "nowe": {
+     "n": 24,
+     "roznica": [
+      -0.023,
+      -0.082,
+      0.036
+     ],
+     "p": 0.46167691615419226
+    },
+    "ln_wiedza_losowe": {
+     "n": 24,
+     "roznica": [
+      0.151,
+      -0.025,
+      0.327
+     ],
+     "p": 0.11379431028448578
+    },
+    "ln_wiedza_rysowanie": {
+     "n": 24,
+     "roznica": [
+      -0.118,
+      -0.559,
+      0.253
+     ],
+     "p": 0.5869706514674267
+    }
+   }
+  }
+ },
+ "przyczyny": {
+  "F_tasowana": {
+   "n": 24,
+   "najlepszy_blad": [
+    0.593,
+    0.555,
+    0.632
+   ],
+   "sukces": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "do_sukcesu_mediana": ">400",
+   "do_pierwszego_sladu_mediana": 35.5,
+   "udzial_prob_ze_sladem": [
+    0.056,
+    0.039,
+    0.076
+   ],
+   "nowe_rysunki_blad": [
+    0.629,
+    0.556,
+    0.704
+   ],
+   "nowe_z_pamieci": [
+    0.593,
+    0.561,
+    0.626
+   ],
+   "blad_wiedzy_losowe": [
+    0.021,
+    0.018,
+    0.025
+   ],
+   "blad_wiedzy_rysowanie": [
+    1.49,
+    1.223,
+    1.77
+   ],
+   "czas_zycia_s": 15.1,
+   "krzywa": [
+    0.949,
+    0.773,
+    0.697,
+    0.644,
+    0.615,
+    0.593
+   ],
+   "roznica_do_pelnej": {
+    "n": 24,
+    "roznica": [
+     0.449,
+     0.374,
+     0.51
+    ],
+    "p": 4.999750012499375e-05
+   },
+   "roznica_do_losu": {
+    "n": 24,
+    "roznica": [
+     -0.002,
+     -0.055,
+     0.053
+    ],
+    "p": 0.9378531073446328
+   }
+  },
+  "F_krotka": {
+   "n": 24,
+   "najlepszy_blad": [
+    0.114,
+    0.086,
+    0.145
+   ],
+   "sukces": [
+    0.542,
+    0.333,
+    0.75
+   ],
+   "do_sukcesu_mediana": 338.0,
+   "do_pierwszego_sladu_mediana": 27.5,
+   "udzial_prob_ze_sladem": [
+    0.401,
+    0.364,
+    0.437
+   ],
+   "nowe_rysunki_blad": [
+    0.433,
+    0.397,
+    0.471
+   ],
+   "nowe_z_pamieci": [
+    0.393,
+    0.368,
+    0.42
+   ],
+   "blad_wiedzy_losowe": [
+    0.019,
+    0.016,
+    0.022
+   ],
+   "blad_wiedzy_rysowanie": [
+    0.536,
+    0.415,
+    0.669
+   ],
+   "czas_zycia_s": 15.3,
+   "krzywa": [
+    0.949,
+    0.727,
+    0.481,
+    0.244,
+    0.14,
+    0.114
+   ],
+   "roznica_do_pelnej": {
+    "n": 24,
+    "roznica": [
+     -0.031,
+     -0.113,
+     0.032
+    ],
+    "p": 0.5133243337833109
+   },
+   "roznica_do_losu": {
+    "n": 24,
+    "roznica": [
+     -0.482,
+     -0.517,
+     -0.447
+    ],
+    "p": 4.999750012499375e-05
+   }
+  },
+  "F_tak_nie": {
+   "n": 24,
+   "najlepszy_blad": [
+    0.541,
+    0.494,
+    0.588
+   ],
+   "sukces": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "do_sukcesu_mediana": ">400",
+   "do_pierwszego_sladu_mediana": 56.5,
+   "udzial_prob_ze_sladem": [
+    0.215,
+    0.181,
+    0.25
+   ],
+   "nowe_rysunki_blad": [
+    0.601,
+    0.532,
+    0.671
+   ],
+   "nowe_z_pamieci": [
+    0.546,
+    0.505,
+    0.588
+   ],
+   "blad_wiedzy_losowe": [
+    0.021,
+    0.017,
+    0.024
+   ],
+   "blad_wiedzy_rysowanie": [
+    0.923,
+    0.623,
+    1.275
+   ],
+   "czas_zycia_s": 15.0,
+   "krzywa": [
+    0.949,
+    0.885,
+    0.774,
+    0.668,
+    0.601,
+    0.541
+   ],
+   "roznica_do_pelnej": {
+    "n": 24,
+    "roznica": [
+     0.396,
+     0.304,
+     0.475
+    ],
+    "p": 4.999750012499375e-05
+   },
+   "roznica_do_losu": {
+    "n": 24,
+    "roznica": [
+     -0.055,
+     -0.114,
+     0.001
+    ],
+    "p": 0.08094595270236488
+   }
+  },
+  "F_ukryj": {
+   "n": 24,
+   "najlepszy_blad": [
+    0.497,
+    0.444,
+    0.549
+   ],
+   "sukces": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "do_sukcesu_mediana": ">400",
+   "do_pierwszego_sladu_mediana": 26.5,
+   "udzial_prob_ze_sladem": [
+    0.304,
+    0.278,
+    0.331
+   ],
+   "nowe_rysunki_blad": [
+    0.565,
+    0.494,
+    0.635
+   ],
+   "nowe_z_pamieci": [
+    0.494,
+    0.453,
+    0.534
+   ],
+   "blad_wiedzy_losowe": [
+    0.018,
+    0.015,
+    0.021
+   ],
+   "blad_wiedzy_rysowanie": [
+    0.81,
+    0.475,
+    1.238
+   ],
+   "czas_zycia_s": 15.0,
+   "krzywa": [
+    0.949,
+    0.772,
+    0.699,
+    0.616,
+    0.535,
+    0.497
+   ],
+   "roznica_do_pelnej": {
+    "n": 24,
+    "roznica": [
+     0.352,
+     0.27,
+     0.427
+    ],
+    "p": 4.999750012499375e-05
+   },
+   "roznica_do_losu": {
+    "n": 24,
+    "roznica": [
+     -0.099,
+     -0.16,
+     -0.036
+    ],
+    "p": 0.005749712514374282
+   }
+  },
+  "Z_tasowana": {
+   "n": 24,
+   "najlepszy_blad": [
+    0.701,
+    0.645,
+    0.761
+   ],
+   "sukces": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "do_sukcesu_mediana": ">400",
+   "do_pierwszego_sladu_mediana": 55.5,
+   "udzial_prob_ze_sladem": [
+    0.038,
+    0.013,
+    0.079
+   ],
+   "nowe_rysunki_blad": [
+    0.775,
+    0.714,
+    0.834
+   ],
+   "nowe_z_pamieci": [
+    0.683,
+    0.624,
+    0.747
+   ],
+   "blad_wiedzy_losowe": [
+    0.033,
+    0.026,
+    0.041
+   ],
+   "blad_wiedzy_rysowanie": [
+    2.779,
+    2.177,
+    3.442
+   ],
+   "czas_zycia_s": 0.6,
+   "krzywa": [
+    0.949,
+    0.888,
+    0.813,
+    0.777,
+    0.729,
+    0.701
+   ],
+   "roznica_do_pelnej": {
+    "n": 24,
+    "roznica": [
+     0.18,
+     0.114,
+     0.243
+    ],
+    "p": 0.00014999250037498125
+   },
+   "roznica_do_losu": {
+    "n": 24,
+    "roznica": [
+     0.105,
+     0.04,
+     0.17
+    ],
+    "p": 0.004849757512124394
+   }
+  },
+  "Z_krotka": {
+   "n": 24,
+   "najlepszy_blad": [
+    0.581,
+    0.523,
+    0.643
+   ],
+   "sukces": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "do_sukcesu_mediana": ">400",
+   "do_pierwszego_sladu_mediana": 54.0,
+   "udzial_prob_ze_sladem": [
+    0.299,
+    0.236,
+    0.362
+   ],
+   "nowe_rysunki_blad": [
+    0.637,
+    0.564,
+    0.713
+   ],
+   "nowe_z_pamieci": [
+    0.568,
+    0.512,
+    0.623
+   ],
+   "blad_wiedzy_losowe": [
+    0.028,
+    0.023,
+    0.033
+   ],
+   "blad_wiedzy_rysowanie": [
+    1.86,
+    1.168,
+    2.628
+   ],
+   "czas_zycia_s": 0.7,
+   "krzywa": [
+    0.949,
+    0.872,
+    0.808,
+    0.705,
+    0.641,
+    0.581
+   ],
+   "roznica_do_pelnej": {
+    "n": 24,
+    "roznica": [
+     0.06,
+     -0.052,
+     0.168
+    ],
+    "p": 0.3015349232538373
+   },
+   "roznica_do_losu": {
+    "n": 24,
+    "roznica": [
+     -0.015,
+     -0.062,
+     0.038
+    ],
+    "p": 0.568221588920554
+   }
+  },
+  "Z_tak_nie": {
+   "n": 24,
+   "najlepszy_blad": [
+    0.702,
+    0.641,
+    0.764
+   ],
+   "sukces": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "do_sukcesu_mediana": ">400",
+   "do_pierwszego_sladu_mediana": 55.5,
+   "udzial_prob_ze_sladem": [
+    0.03,
+    0.021,
+    0.039
+   ],
+   "nowe_rysunki_blad": [
+    0.766,
+    0.702,
+    0.829
+   ],
+   "nowe_z_pamieci": [
+    0.681,
+    0.619,
+    0.747
+   ],
+   "blad_wiedzy_losowe": [
+    0.03,
+    0.024,
+    0.036
+   ],
+   "blad_wiedzy_rysowanie": [
+    2.712,
+    2.062,
+    3.439
+   ],
+   "czas_zycia_s": 0.7,
+   "krzywa": [
+    0.949,
+    0.891,
+    0.819,
+    0.77,
+    0.726,
+    0.702
+   ],
+   "roznica_do_pelnej": {
+    "n": 24,
+    "roznica": [
+     0.181,
+     0.126,
+     0.238
+    ],
+    "p": 4.999750012499375e-05
+   },
+   "roznica_do_losu": {
+    "n": 24,
+    "roznica": [
+     0.106,
+     0.038,
+     0.174
+    ],
+    "p": 0.0063996800159992
+   }
+  },
+  "Z_ukryj": {
+   "n": 24,
+   "najlepszy_blad": [
+    0.521,
+    0.426,
+    0.62
+   ],
+   "sukces": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "do_sukcesu_mediana": ">400",
+   "do_pierwszego_sladu_mediana": 55.5,
+   "udzial_prob_ze_sladem": [
+    0.368,
+    0.288,
+    0.441
+   ],
+   "nowe_rysunki_blad": [
+    0.596,
+    0.517,
+    0.677
+   ],
+   "nowe_z_pamieci": [
+    0.567,
+    0.488,
+    0.652
+   ],
+   "blad_wiedzy_losowe": [
+    0.028,
+    0.022,
+    0.034
+   ],
+   "blad_wiedzy_rysowanie": [
+    2.073,
+    1.294,
+    2.936
+   ],
+   "czas_zycia_s": 0.6,
+   "krzywa": [
+    0.949,
+    0.882,
+    0.777,
+    0.688,
+    0.595,
+    0.521
+   ],
+   "roznica_do_pelnej": {
+    "n": 24,
+    "roznica": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "p": 1.0
+   },
+   "roznica_do_losu": {
+    "n": 24,
+    "roznica": [
+     -0.075,
+     -0.165,
+     0.021
+    ],
+    "p": 0.13549322533873306
+   }
+  }
+ },
+ "przeniesienie": {
+  "cel_zero": {
+   "najlepszy_blad": [
+    0.479,
+    0.408,
+    0.551
+   ],
+   "sukces": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "po_20": [
+    0.918,
+    0.869,
+    0.962
+   ],
+   "do_zera": {
+    "n": 24,
+    "roznica": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "p": 1.0
+   }
+  },
+  "cel_F": {
+   "najlepszy_blad": [
+    0.201,
+    0.151,
+    0.268
+   ],
+   "sukces": [
+    0.25,
+    0.083,
+    0.417
+   ],
+   "po_20": [
+    0.255,
+    0.204,
+    0.32
+   ],
+   "do_zera": {
+    "n": 24,
+    "roznica": [
+     -0.278,
+     -0.372,
+     -0.18
+    ],
+    "p": 4.999750012499375e-05
+   }
+  },
+  "cel_A": {
+   "najlepszy_blad": [
+    0.325,
+    0.26,
+    0.395
+   ],
+   "sukces": [
+    0.125,
+    0.0,
+    0.25
+   ],
+   "po_20": [
+    0.524,
+    0.45,
+    0.599
+   ],
+   "do_zera": {
+    "n": 24,
+    "roznica": [
+     -0.154,
+     -0.232,
+     -0.076
+    ],
+    "p": 0.001399930003499825
+   }
+  },
+  "cel_B2": {
+   "najlepszy_blad": [
+    0.216,
+    0.18,
+    0.253
+   ],
+   "sukces": [
+    0.042,
+    0.0,
+    0.125
+   ],
+   "po_20": [
+    0.378,
+    0.337,
+    0.419
+   ],
+   "do_zera": {
+    "n": 24,
+    "roznica": [
+     -0.264,
+     -0.349,
+     -0.182
+    ],
+    "p": 4.999750012499375e-05
+   }
+  },
+  "cel_tasowana": {
+   "najlepszy_blad": [
+    0.393,
+    0.341,
+    0.453
+   ],
+   "sukces": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "po_20": [
+    0.486,
+    0.412,
+    0.569
+   ],
+   "do_zera": {
+    "n": 24,
+    "roznica": [
+     -0.086,
+     -0.164,
+     -0.004
+    ],
+    "p": 0.04759762011899405
+   }
+  },
+  "dyn_zero": {
+   "najlepszy_blad": [
+    0.557,
+    0.476,
+    0.643
+   ],
+   "sukces": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "po_20": [
+    0.931,
+    0.877,
+    0.975
+   ],
+   "do_zera": {
+    "n": 24,
+    "roznica": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "p": 1.0
+   }
+  },
+  "dyn_F": {
+   "najlepszy_blad": [
+    0.403,
+    0.309,
+    0.509
+   ],
+   "sukces": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "po_20": [
+    0.596,
+    0.479,
+    0.712
+   ],
+   "do_zera": {
+    "n": 24,
+    "roznica": [
+     -0.154,
+     -0.274,
+     -0.026
+    ],
+    "p": 0.023298835058247088
+   }
+  },
+  "dyn_tasowana": {
+   "najlepszy_blad": [
+    0.577,
+    0.49,
+    0.67
+   ],
+   "sukces": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "po_20": [
+    0.753,
+    0.67,
+    0.834
+   ],
+   "do_zera": {
+    "n": 24,
+    "roznica": [
+     0.019,
+     -0.107,
+     0.141
+    ],
+    "p": 0.7609119544022799
+   }
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "przewidywane_najwyzej": [
+  2.2,
+  6.8,
+  10.1,
+  24.4
+ ],
+ "udzial_kandydatow_powyzej_10mm": 0.00075,
+ "los": {
+  "srednio_najwyzej_mm": 0.44,
+  "ponad_5mm": 0,
+  "ponad_15mm": 0,
+  "na_koncu_ponad_15": 0,
+  "przewidziane": 1.7
+ },
+ "zmieniony wysoki": {
+  "srednio_najwyzej_mm": 0.63,
+  "ponad_5mm": 0,
+  "ponad_15mm": 0,
+  "na_koncu_ponad_15": 0,
+  "przewidziane": 2.0
+ },
+ "najśmielszy model": {
+  "srednio_najwyzej_mm": 1.93,
+  "ponad_5mm": 2,
+  "ponad_15mm": 1,
+  "na_koncu_ponad_15": 0,
+  "przewidziane": 7.4
+ },
+ "średnia modeli": {
+  "srednio_najwyzej_mm": 0.48,
+  "ponad_5mm": 0,
+  "ponad_15mm": 0,
+  "na_koncu_ponad_15": 0,
+  "przewidziane": 6.3
+ },
+ "niezgoda": {
+  "srednio_najwyzej_mm": 0.98,
+  "ponad_5mm": 3,
+  "ponad_15mm": 0,
+  "na_koncu_ponad_15": 0,
+  "przewidziane": 3.0
+ }
+}
