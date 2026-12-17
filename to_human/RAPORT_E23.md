@@ -5,7 +5,7 @@ Tylko symulacja, Mac, 0 USD. 24 niezależne życia po najwyżej 1000 interakcji,
 ## Najkrócej
 - **W znanym wyglądzie robot działa z samego obrazu tak samo dobrze jak z gotowymi współrzędnymi.** Wykonuje za pierwszym razem 51% nowych zadań.
 - **W nowym wyglądzie sukces spada z 54% do 29%.** Nowe światło sieć znosi dobrze. Zawodzi przy nowych barwach.
-- **Sieć nie przerosła prostej geometrii.** Wszystkie nowe warunki razem: 51% dobrych odczytów wobec 64%.
+- **Sieć nie przerosła prostej geometrii.** Wszystkie nowe warunki razem: 51% dobrych odczytów wobec 63%.
 - **Samokalibracja pomaga, gdy ktoś przestawi kamerę:** sukces 52% zamiast 43%.
 
 ## Cztery pytania główne (przedziały 98,75%)
@@ -43,13 +43,13 @@ W1 policzono na większej próbie (1728 na wersję), stąd inne liczby dla V0 i 
 | nowe światło | 86% | **100%** | 98% | 31% |
 | nowe barwy i materiały | **80%** | 57% | 55% | 10% |
 | nowe kształty | 62% | **73%** | 66% | 14% |
-| wszystko naraz | **64%** | 51% | 43% | 9% |
+| wszystko naraz | **63%** | 51% | 43% | 9% |
 | przestawiona kamera, bez samokalibracji | 53% | 53% | 49% | 14% |
 
 ## Odpowiedzi na osiem pytań
 1. **Czy V1 można wyłączyć po dzieciństwie?** Regułę barwy tak: V3 działa potem tak samo dobrze w znanym wyglądzie. V3 nadal korzysta jednak z naszej kalibracji, bryły i wysokości klocka.
 2. **Czy uczeń może przewyższyć nauczyciela?** Przy nowym świetle (+14 p.p.) i kształtach (+12 p.p.) tak. Przy nowych barwach jest wyraźnie gorszy (−23 p.p.), więc łącznie przegrywa. W pilocie na jednym ziarnie wyglądało to lepiej, niż jest.
-3. **Ile interakcji trzeba, żeby nauczyć się widzieć?** Pomiar główny jest w toku i będzie niepełny. Wstępnie z pilota: w znanym wyglądzie wystarcza kilkanaście.
+3. **Ile interakcji trzeba, żeby nauczyć się widzieć?** Pomiar główny jest w toku i będzie niepełny. Wstępnie z pilota: w znanym wyglądzie wystarcza kilkanaście. Cały robot uczy się głównie przez pierwsze 250 interakcji: sukces 24% po 50, 36% po 100, 46% po 250, 51% po 1000 (pomiar eksploracyjny).
 4. **Czy robot odróżni przestawioną kamerę od zmienionej fizyki?** Samą kamerę rozpoznaje w 98% przypadków. Fizykę zauważa tylko w 48%, więc połowę zmian przeocza.
 5. **Kombinacje zmian:** kamera z ramieniem 88%, kamera z przedmiotem 81%. Gdy wśród zmian jest fizyka: 40–50%.
 6. **Fałszywe zmienne:** bez samokalibracji powstały w 4 z 24 żyć, z nią w żadnym. Część różnicy wynika z tego, że robot z samokalibracją ma mniej pchnięć. Przy tej samej ich liczbie są to 2 z 24 życia.

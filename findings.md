@@ -4426,3 +4426,4 @@ Kryteria: PREREG.md (Iteracja 108, dopiski 1–8); plan `plans/E15.json`; analiz
 - **[VERIFIED]** Nowy wygląd obniża sukces całego robota z 0,540 do 0,292 (V3), podobnie u każdej wersji oczu. Samokalibracja po przestawieniu kamery: +0,087 (V3), +0,174 (V1). Nauka widzenia z samego ruchu: 0,217 dobrych odczytów już w znanym wyglądzie.
 - **[VERIFIED]** Robot nie rozpoznaje uszkodzeń spoza swojego modelu: zgięty chwytak i zero serwa przypisuje kamerze w 96–100%.
 - **[HYPOTHESIS, eksploracyjne, dodatki.json]** Główna przyczyna spadku w nowym wyglądzie to gubienie klocka: 40% prób, sukces w nich 2%; w pozostałych 49%. Wybór prób po wyniku oczu nie jest losowy.
+- **[VERIFIED, eksploracyjne, logs/DEMO/statystyka.json, 24 ziarna]** Sukces całego robota rośnie głównie przez pierwsze 250 interakcji: 0,24 po 50, 0,36 po 100, 0,46 po 250, 0,47 po 500, 0,51 po 1000 (1000 − 500: +0,040 [−0,005; +0,083]). Między 250 a 1000 przyrost jest mały: +0,047 [+0,003; +0,090].

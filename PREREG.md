@@ -2859,6 +2859,11 @@ Wszystko EKSPLORACYJNE albo drugorzędne. Raport: `to_human/RAPORT_E21.md`, `.ht
 **Brakuje:** krzywa uczenia w toku (kolejno po ziarnach do 07:20), kamera na nadgarstku odłożona. **Luka projektu:** w N nie ma V0, więc nie da się rozdzielić spadku na oczy i na nową bryłę.
 **Zmiana kolejki:** krzywa ruszy po `DEMO_statystyka`, a nie po filmie, bo testy skończyły się wcześniej. Limit 5 procesów zachowany.
 
+### Dopisek 6 do Iteracji 124 (E23) — eksploracyjna krzywa nauki całego robota i nagranie (2026-12-17 03:01, zegar systemowy)
+**Krzywa (`logs/DEMO/statystyka.json`, 24 ziarna, 576 prób na etap, oczy V1, znany wygląd):** 0 i 10 interakcji: 0,000; 50: 0,240; 100: 0,358; 250: 0,458; 500: 0,465; 1000: 0,505. 1000 − 100 +0,148 [+0,078; +0,217]; 1000 − 250 +0,047 [+0,003; +0,090]; 1000 − 500 +0,040 [−0,005; +0,083]. Etap 1000 odtworzył wynik biegu w każdym ziarnie.
+**Przewidywania:** 1000 lepsze od 100 tak (0,6); 1000 lepsze od 500 nie (0,2); co najmniej połowa zysku po 50 interakcjach nie, 47% (0,7).
+**Nagranie (ziarno 540, wybór przed wynikami):** 18 z 18 prób zgodnych z biegiem głównym; podgląd w raporcie: 42 z 42.
+
 ## Iteracja 125 — E22: planista, który zna swoje granice (tylko symulacja, Mac, 0 USD; zapisane 2026-12-16 23:30, zegar systemowy, przed wynikami części C diagnostyki; **pełny bieg NIE uruchomiony, wymaga osobnej zgody użytkownika**)
 
 **Skąd:** polecenie użytkownika i wynik Iteracji 123. Plan: `plans/E22.json`. Projekt: `to_human/E22_PROJEKT.md`. Kod: `scripts/E22_planisci.py`. Literatura: `to_human/E22_LITERATURA.md`.

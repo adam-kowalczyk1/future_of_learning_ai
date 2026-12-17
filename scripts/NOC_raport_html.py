@@ -8,6 +8,7 @@ KAT = Path(sys.argv[1] if len(sys.argv) > 1 else "logs/E23/bieg"); WYJ = Path(sy
 J = lambda f: json.loads(Path(f).read_text()) if Path(f).exists() else None
 A, ZAP = J(KAT / "analiza.json"), J(KAT / "zapis.json") or []
 E21, E21Z, E21D, E21R = J("logs/E21/bieg/analiza_1000.json"), J("logs/E21/bieg/zadania/analiza.json"), J("logs/E21/bieg/diagnoza/analiza.json"), J("logs/E21/bieg/rozwoj/analiza.json")
+ET = J("logs/DEMO/statystyka.json")
 E22, E22W, E22S, E22K = J("logs/E22/diagnoza/analiza.json"), J("logs/E22/wybor/analiza.json"), J("logs/E22/diagnoza/sprawdzenie.json"), J("logs/E22/wybor/koszt.json")
 TX = J("logs/NOC/teksty.json") or {}
 t = lambda k: TX.get(k, f"<p class='szary'>[brak tekstu: {k}]</p>")
@@ -89,6 +90,13 @@ def e23():
     return dict(wyniki="<div class='r'>" + "".join(h) + "</div>", werdykty=v[0], odczyt=od, ksztalt=ks, kontrast=kn, krzywa=kz, osie=os3, zmiany=zm, koszt=ko)
 
 
+def etapy():
+    if not ET:
+        return ""
+    xs = [x for x in ET["etapy"] if x]; g = lambda i: [ET["sukces"][str(x)][i] for x in xs]
+    return "<div class='r'>" + linie("Cały robot: sukces pierwszej próby po kolejnych interakcjach", [("sukces", "k1", g(0), g(1), g(2))], xs, f"{ET['ziaren']} ziaren, {ET['prob_na_etap']} prób na etap, znany wygląd, oczy V1. Pole: przedział 95%. Pomiar eksploracyjny.", log=True, xop="własne interakcje (skala logarytmiczna)") + f"<div>{t('etapy')}</div></div>"
+
+
 def e22():
     d = E22["drabina"]; n = {"obecny": "nic (obecny robot)", "stała": "stały błąd", "oceniona": "sam ocenia błąd", "idealna wielkość": "prawdziwa wielkość", "pełna": "prawdziwy skutek"}
     h = slupki("E22: sukces, gdy robot zna o pierwszym ruchu…", [(n[k], d["sukces"][k], k == "oceniona") for k in n], opis="24 ziarna, światy już wcześniej oglądane. Dwa ostatnie wiersze używają symulatora i są tylko górną granicą.")
@@ -118,10 +126,10 @@ def e21():
 CSS = """:root{color-scheme:light;--t:#fff;--a:#191919;--b:#5c5c5c;--l:#e4e4e4;--p:#f5f6f8;--s1:#257de0;--s0:#b4bac4;--k2:#f47230;--k3:#00b894}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--t:#191919;--a:#efefef;--b:#a8a8a8;--l:#3a3a3a;--p:#242424;--s1:#338ced;--s0:#666d78;--k2:#e76624;--k3:#00a888}}
 *{box-sizing:border-box}body{font:16px/1.6 -apple-system,system-ui,sans-serif;color:var(--a);background:var(--t);max-width:1180px;margin:0 auto;padding:28px 18px 80px}h1{font-size:30px;line-height:1.2;margin:0 0 6px;text-wrap:balance}h2{font-size:23px;margin:52px 0 10px;line-height:1.3;text-wrap:balance}h3{font-size:17px;margin:26px 0 6px}p,li{max-width:74ch}p{margin:10px 0}li{margin:4px 0}
-.szary{color:var(--b);font-size:14px;margin:6px 0}.r{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,470px),1fr));gap:26px 34px;align-items:start;margin:16px 0}figure{margin:0;min-width:0}figcaption{font-weight:600;font-size:15px;margin-bottom:4px}svg{width:100%;height:auto;display:block;font:13px -apple-system,system-ui,sans-serif}svg text{fill:var(--a)}svg .os{fill:var(--b);font-size:12px}.siatka{stroke:var(--l)}.s1{fill:var(--s1)}.s0{fill:var(--s0)}.prz{stroke:var(--a);stroke-width:1.5}.odn{stroke:var(--b);stroke-width:1.5;stroke-dasharray:6 4}.war{font-weight:600}
+.szary{color:var(--b);font-size:14px;margin:6px 0}.r{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,470px),1fr));gap:26px 34px;align-items:start;margin:16px 0}figure{margin:0}.r>*,.ob>*{min-width:0}figcaption{font-weight:600;font-size:15px;margin-bottom:4px}svg{width:100%;height:auto;display:block;font:13px -apple-system,system-ui,sans-serif}svg text{fill:var(--a)}svg .os{fill:var(--b);font-size:12px}.siatka{stroke:var(--l)}.s1{fill:var(--s1)}.s0{fill:var(--s0)}.prz{stroke:var(--a);stroke-width:1.5}.odn{stroke:var(--b);stroke-width:1.5;stroke-dasharray:6 4}.war{font-weight:600}
 .k1{--c:var(--s1)}.k2{--c:var(--k2)}.k3{--c:var(--k3)}.lin{fill:none;stroke:var(--c);stroke-width:2;stroke-linejoin:round}.pole{fill:var(--c);opacity:.12}.kr{fill:var(--c);stroke:var(--t);stroke-width:2}.zn:focus{outline:none}.zn:focus-visible{outline:2px solid var(--s1)}
 table{border-collapse:collapse;font-size:14.5px;width:100%}caption{text-align:left;color:var(--b);padding:0 0 6px}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--l);vertical-align:top}td{font-variant-numeric:tabular-nums}.tw{overflow-x:auto;margin:14px 0}.cieplo td{background:color-mix(in srgb,var(--s1) calc(var(--v)*55%),var(--t));text-align:center}.cieplo th{white-space:nowrap}
-.odp{background:var(--p);padding:18px 22px;border-radius:8px;margin:18px 0}.odp h3:first-child{margin-top:0}nav{margin:14px 0 0}nav a{margin-right:16px;color:var(--s1);white-space:nowrap}a{color:var(--s1)}
+.odp{background:var(--p);padding:18px 22px;border-radius:8px;margin:18px 0}.odp h3:first-child{margin-top:0}nav{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px}nav a{color:var(--s1);white-space:nowrap}a{color:var(--s1)}
 #dym{position:fixed;pointer-events:none;background:var(--a);color:var(--t);padding:6px 10px;border-radius:6px;font-size:13px;max-width:280px;display:none;z-index:9}
 .ster{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}select,button{font:inherit;padding:7px 12px;border:1px solid var(--b);border-radius:6px;background:var(--t);color:var(--a);max-width:100%}button:disabled{opacity:.4}:focus-visible{outline:3px solid var(--s1);outline-offset:2px}.ob{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}.ob h4{font-size:14px;margin:0 0 4px}.ob svg{border-radius:6px;background:#111827}.leg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin:12px 0}.leg span{display:inline-flex;align-items:center;gap:6px}.leg i{width:22px;border-top:3px solid}"""
 JS = """const P=__P__,q=i=>document.getElementById(i),L=(v,n=1)=>(v<0?'−':'')+Math.abs(v).toFixed(n).replace('.',','),d_=q('dym');
@@ -145,8 +153,9 @@ if __name__ == "__main__":
 <div class="ob">{pan(1, "1. Surowe zdjęcie")}{pan(2, "2. Co robot uznał za klocek")}{pan(3, "3. Mapa sieci")}{pan(4, "4. Plan i spodziewany błąd")}{pan(5, "5. Co się naprawdę stało")}<div class="tw"><table id="tb"></table></div></div>
 <p class="leg"><span><i style="border-color:#f472b6"></i>gdzie robot widzi klocek</span><span><i style="border-color:#facc15"></i>kontur</span><span><i style="border-color:#60a5fa;border-top-style:dashed"></i>gdzie się go spodziewa</span><span><i style="border-color:#22d3ee"></i>spodziewany błąd</span><span><i style="border-color:#9ca3af"></i>prawdziwy tor (biały, tylko dla nas)</span><span><i style="border-color:#fb923c"></i>pchnięcie</span><span><i style="border-color:#22c55e"></i>cel</span><span><i style="border-color:#dc2626"></i>zakaz</span></p>""" if ZAP else "<p>Brak zapisu prób.</p>"
     H = f"""<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Czy robot widzi, przewiduje i działa po 1000 interakcji? Raport E21–E24</title><style>{CSS}</style></head><body><div id="dym" role="tooltip"></div>
-<h1>Czy robot widzi, przewiduje i działa po 1000 własnych interakcji?</h1>{t("wstep")}<nav><a href="#proby">Prawdziwe próby</a><a href="#e23">E23: wzrok</a><a href="#e22">E22: własne błędy</a><a href="#e21">E21: własne zmienne</a><a href="#e24">E24: projekt</a><a href="#zle">Wyniki negatywne</a></nav>
+<h1>Czy robot widzi, przewiduje i działa po 1000 własnych interakcji?</h1>{t("wstep")}<nav><a href="#etapy">Ile doświadczenia</a><a href="#proby">Prawdziwe próby</a><a href="#e23">E23: wzrok</a><a href="#e22">E22: własne błędy</a><a href="#e21">E21: własne zmienne</a><a href="#e24">E24: projekt</a><a href="#zle">Wyniki negatywne</a></nav>
 <section class="odp">{t("odpowiedz")}</section><h2>Co robot wyuczył, a co zaprogramowaliśmy</h2>{t("wyuczone")}<h2>Co najbardziej ogranicza generalizację</h2>{t("ograniczenia")}
+<h2 id="etapy">Ile doświadczenia potrzeba</h2>{etapy()}
 <h2 id="proby">Prawdziwe próby z symulacji</h2>{t("proby")}{pod}
 <h2 id="e23">E23: robot patrzy kamerą</h2>{t("e23")}{B["werdykty"]}{B["wyniki"]}<h3>Jak dobrze różne oczy widzą w nowych warunkach</h3>{t("odczyt")}{B["odczyt"]}<div class="r"><div>{B["kontrast"]}</div><div><h3 style="margin-top:0">Nieznane kształty</h3>{B["ksztalt"]}</div></div>
 <h3>Ile trzeba, żeby nauczyć się widzieć</h3>{t("krzywa")}{B["krzywa"]}<h3>Samokalibracja i fałszywe zmienne</h3>{t("osie")}<div class="r"><div>{B["osie"]}</div><div>{t("samokalibracja")}</div></div><h3>Czy robot wie, co się zmieniło?</h3>{t("zmiany")}{B["zmiany"]}<h3>Czas i pamięć</h3>{B["koszt"]}

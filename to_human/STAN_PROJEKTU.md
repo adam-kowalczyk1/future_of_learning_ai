@@ -7,7 +7,7 @@ Rozdziały poniżej opisują stan po E20. Ta część ma pierwszeństwo tam, gdz
 |---|---|---|
 | Czy robot sam dodaje brakującą zmienną? | nic nie pokazane | **tak, wąsko** (E21): błąd −7,0% [−9,1; −4,9], 0 z 48 zbędnych zmiennych. Stała liczba zmiennych daje to samo, a zysk w zadaniach nie osiągnął progu |
 | Czy robot widzi sam? | dostawał położenie | **tak w znanym wyglądzie** (E23): z kamerą 0,512, z zaszumionymi współrzędnymi 0,495. **W nowym wyglądzie słabo:** 0,540 → 0,292 |
-| Czy uczone oczy są lepsze od prostej geometrii? | nie sprawdzono | **nie:** 51% wobec 64% dobrych odczytów w nowym wyglądzie |
+| Czy uczone oczy są lepsze od prostej geometrii? | nie sprawdzono | **nie:** 51% wobec 63% dobrych odczytów w nowym wyglądzie |
 | Czy robot zna własne błędy? | nie sprawdzono | **wielkość tak** (zgodność 0,62), **kierunek nie** (E22-0). Czy ta wiedza pomaga bardziej niż stała ostrożność, rozstrzygnie dopiero pełny E22 |
 | Czy robot odróżnia przestawioną kamerę od zmiany świata? | nie sprawdzono | **samą kamerę tak** (98%), zmianę fizyki w połowie przypadków, nieznane uszkodzenia błędnie bierze za kamerę |
 
