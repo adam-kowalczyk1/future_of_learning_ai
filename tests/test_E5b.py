@@ -57,10 +57,11 @@ def test_cut_gradient_only_in_razem_odciete():
 
 
 def test_osobno_starts_with_readable_target_command_and_executor_learns_law():
+    torch.manual_seed(0)
     L = E.Pair("OSOBNO", B)
     q, dq, tgt = E.batch_tasks(B, 4, torch.Generator().manual_seed(1))
     qt, dqt = tgt(0)
     link, _ = L.plan(q, dq, qt, dqt)
     assert torch.allclose(link[:, :2], qt) and torch.allclose(link[:, 2:4], dqt) and link[:, 4:].abs().max() == 0
-    err = E.pretrain_executor(L, B, torch.Generator().manual_seed(2), steps=600)
+    err = E.pretrain_executor(L, B, torch.Generator().manual_seed(2), steps=1000)  # 600 dawało 0,046–0,050 zależnie od losowych wag, tuż przy progu
     assert err < 0.05  # naśladowanie prawa impedancji (błąd względny do UMAX²)
