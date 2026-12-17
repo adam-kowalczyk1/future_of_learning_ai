@@ -2938,3 +2938,6 @@ klocek przesuń 0,97 / 0,99 / 0,99 / 0,05 / 1,00; do siebie 0,96 / 0,96 / 0,82 /
 
 ## Iteracja 128 — E0: czy wynik własnej próby zmienia następną decyzję? (tylko symulacja, Mac, 0 USD; zapisane 2026-12-17 15:34, zegar systemowy, przed właściwym testem)
 Pełny protokół: `experiments/E0/E0_PREREGISTRATION.md`, audyt `E0_METHODOLOGICAL_AUDIT.md`, zamrożone skróty `FROZEN.sha256`. Ziarna 0–7 (osobne strumienie tego eksperymentu), 256 par, 512 przypadków na wariant. Kryteria i GO / NO-GO / INCONCLUSIVE w protokole. Dokumenty wejściowe 00–06 i plik pilotażu ODE nie były dostępne.
+
+### Dopisek 1 do Iteracji 128 (E0) — wynik (2026-12-17 15:49, zegar systemowy; kryteria bez zmian)
+**GO** (6 z 6 kryteriów, 8 z 8 ziaren): M1 100% par, przewaga nad tasowaną +50,8 p.p. [45,5; 56,1], poprawna zmiana po podmianie 512/512, placebo 0/512, naruszeń 0. Prosty próg i wzór także 100%. Eksploracyjnie: w nieznanym świecie b = 2 M1 12%, wzór 100%. Przewidywania: wszystkie cztery trafione. `experiments/E0/E0_FINAL_REPORT.md`.

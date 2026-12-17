@@ -4441,3 +4441,8 @@ Kryteria: PREREG.md (Iteracja 108, dopiski 1–8); plan `plans/E15.json`; analiz
 - **[VERIFIED, jedno ziarno]** Uniesienia nie widział ani razu i go nie przewiduje: 67,0 mm wobec 35,4 u reguły i 64,3 u „nic się nie rusza”.
 - **[VERIFIED, jedno ziarno]** Ciekawość z niezgody trzech modeli: przedmiot poruszony w 82% zamiast 29% ruchów, ale bez lepszych przewidywań i bez odkrycia chwytu.
 - **[HYPOTHESIS]** Składanie sił z osobnych dotyków może pozwolić przenieść wiedzę z pojedynczych dotyków na chwyt. Niesprawdzone na uniesieniach.
+
+### 1zz-A. E0 — wynik własnej próby zmienia następną decyzję (Iteracja 128) (2026-12-17 15:49, zegar systemowy)
+- **[VERIFIED, 8 ziaren, 256 par, kryteria przed testem, experiments/E0/raw/results.json] GO:** mały model uczony na 64 własnych interakcjach używa podanego zapisu sondy: 100% par wobec 23% przy pamięci tasowanej; podmiana zapisu zmienia 512/512 decyzji, placebo 0/512.
+- **[VERIFIED]** Prosty próg daje identyczne decyzje. To sprawdzenie procedury, nie nowa zdolność. Zapis przechowuje i podaje program.
+- **[VERIFIED, eksploracyjne]** Nieznane tłumienie 2: M1 12%, wzór 100%. Ta sama sieć po 256 epizodach: dwa światy 18%, wiele światów 100% (interpolacja).

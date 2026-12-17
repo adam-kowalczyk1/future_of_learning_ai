@@ -1,0 +1,283 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /Users/admin/future_of_learning_ai/.venv, got /Users/admin/future_of_learning_ai/experiments/E0/../../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /Users/admin/future_of_learning_ai/.venv, got /Users/admin/future_of_learning_ai/experiments/E0/../../.venv
+{
+ "decode_damping": {
+  "from_ids_start_nuisance": 0.5,
+  "from_full_state_after_reset": 0.5,
+  "state_identical_within_pairs": true,
+  "WITHOUT_RESET_position_velocity_clock": 1.0,
+  "from_probe_record": 1.0
+ },
+ "clock_values_at_decision": [
+  0.0
+ ],
+ "order_changes_decisions": 0,
+ "M1_accuracy_other_generators": {
+  "Philox": 1.0,
+  "MT19937": 1.0
+ },
+ "train_test": {
+  "exact_copies": 0,
+  "median_distance_to_nearest_training_record_mm": 0.08112336372590434,
+  "max_mm": 1.2195783727229212
+ },
+ "M1_trained_on_shuffled_memory_pairs": [
+  0.05078125,
+  0.0,
+  0.28125
+ ],
+ "M1_weights_unchanged_when_reward_is_flipped": true,
+ "agreement_with_threshold_rule": {
+  "M1": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "M1-Q": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "advantage_over_2000_shufflings": [
+  0.50021875,
+  0.4296875,
+  0.5859375
+ ],
+ "transfer": {
+  "new world b=2 (right answer 0.50)": {
+   "C2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "C3": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "M1": [
+    0.12109375,
+    0.0,
+    0.96875
+   ],
+   "M1-Q": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "M1 wide experience, 256 episodes": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "new goals: 20 mm in b=4, 80 mm in b=1 (right answer 0.50)": {
+   "C2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "C3": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "M1": [
+    0.96484375,
+    0.8125,
+    1.0
+   ],
+   "M1-Q": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "M1 wide experience, 256 episodes": [
+    0.998046875,
+    0.984375,
+    1.0
+   ]
+  },
+  "new probe command 0.25": {
+   "C2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "C3": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "M1": [
+    0.85546875,
+    0.5,
+    1.0
+   ],
+   "M1-Q": [
+    0.552734375,
+    0.5,
+    0.921875
+   ],
+   "M1 wide experience, 256 episodes": [
+    0.998046875,
+    0.984375,
+    1.0
+   ]
+  },
+  "new probe command 1.00": {
+   "C2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "C3": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "M1": [
+    0.400390625,
+    0.0625,
+    1.0
+   ],
+   "M1-Q": [
+    0.77734375,
+    0.5,
+    1.0
+   ],
+   "M1 wide experience, 256 episodes": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "noise_sweep_case_accuracy": {
+  "0": {
+   "C2": 1.0,
+   "C3": 1.0,
+   "M1": 1.0,
+   "M1-Q": 1.0,
+   "M1 wide experience, 256 episodes": 1.0
+  },
+  "1": {
+   "C2": 1.0,
+   "C3": 1.0,
+   "M1": 0.998046875,
+   "M1-Q": 1.0,
+   "M1 wide experience, 256 episodes": 1.0
+  },
+  "5": {
+   "C2": 0.9453125,
+   "C3": 1.0,
+   "M1": 0.904296875,
+   "M1-Q": 1.0,
+   "M1 wide experience, 256 episodes": 0.923828125
+  },
+  "10": {
+   "C2": 0.85546875,
+   "C3": 0.998046875,
+   "M1": 0.849609375,
+   "M1-Q": 1.0,
+   "M1 wide experience, 256 episodes": 0.78515625
+  },
+  "20": {
+   "C2": 0.669921875,
+   "C3": 0.919921875,
+   "M1": 0.8046875,
+   "M1-Q": 0.9140625,
+   "M1 wide experience, 256 episodes": 0.61328125
+  },
+  "40": {
+   "C2": 0.486328125,
+   "C3": 0.740234375,
+   "M1": 0.701171875,
+   "M1-Q": 0.7421875,
+   "M1 wide experience, 256 episodes": 0.46875
+  }
+ },
+ "recount": {
+  "C0": {
+   "cases": 0.296875,
+   "pairs": 0.08203125,
+   "n_pairs": 256
+  },
+  "C1": {
+   "cases": 0.5,
+   "pairs": 0.0,
+   "n_pairs": 256
+  },
+  "C2": {
+   "cases": 1.0,
+   "pairs": 1.0,
+   "n_pairs": 256
+  },
+  "C2-S": {
+   "cases": 0.4921875,
+   "pairs": 0.2265625,
+   "n_pairs": 256
+  },
+  "C2-CF": {
+   "cases": 0.0,
+   "pairs": 0.0,
+   "n_pairs": 256
+  },
+  "C2-P": {
+   "cases": 1.0,
+   "pairs": 1.0,
+   "n_pairs": 256
+  },
+  "C3": {
+   "cases": 1.0,
+   "pairs": 1.0,
+   "n_pairs": 256
+  },
+  "M0": {
+   "cases": 0.212890625,
+   "pairs": 0.0,
+   "n_pairs": 256
+  },
+  "M1": {
+   "cases": 1.0,
+   "pairs": 1.0,
+   "n_pairs": 256
+  },
+  "M1-S": {
+   "cases": 0.4921875,
+   "pairs": 0.2265625,
+   "n_pairs": 256
+  },
+  "M1-CF": {
+   "cases": 0.0,
+   "pairs": 0.0,
+   "n_pairs": 256
+  },
+  "M1-P": {
+   "cases": 1.0,
+   "pairs": 1.0,
+   "n_pairs": 256
+  },
+  "M1-Q": {
+   "cases": 1.0,
+   "pairs": 1.0,
+   "n_pairs": 256
+  },
+  "M1-Q-S": {
+   "cases": 0.4921875,
+   "pairs": 0.2265625,
+   "n_pairs": 256
+  },
+  "M1-Q-CF": {
+   "cases": 0.0,
+   "pairs": 0.0,
+   "n_pairs": 256
+  },
+  "M1-Q-P": {
+   "cases": 1.0,
+   "pairs": 1.0,
+   "n_pairs": 256
+  }
+ }
+}

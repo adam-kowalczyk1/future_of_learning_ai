@@ -1,0 +1,16 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /Users/admin/future_of_learning_ai/.venv, got /Users/admin/future_of_learning_ai/experiments/E0/../../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /Users/admin/future_of_learning_ai/.venv, got /Users/admin/future_of_learning_ai/experiments/E0/../../.venv
+seed 0: 1088 physical stages, 40 s
+seed 1: 1088 physical stages, 68 s
+seed 2: 1088 physical stages, 100 s
+seed 3: 1088 physical stages, 130 s
+seed 4: 1088 physical stages, 166 s
+seed 5: 1088 physical stages, 186 s
+seed 6: 1088 physical stages, 205 s
+seed 7: 1088 physical stages, 232 s
+4 {'M0': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'M1': [0.0, 0.625, 0.0, 1.0, 0.96875, 0.53125, 0.0, 1.0], 'M1-Q': [0.0, 0.96875, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}
+8 {'M0': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'M1': [1.0, 0.6875, 0.375, 0.0, 0.59375, 1.0, 0.53125, 0.71875], 'M1-Q': [0.4375, 0.34375, 1.0, 0.0, 1.0, 0.0, 0.0, 0.28125]}
+16 {'M0': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'M1': [1.0, 0.9375, 1.0, 1.0, 1.0, 1.0, 1.0, 0.9375], 'M1-Q': [1.0, 1.0, 1.0, 0.78125, 1.0, 1.0, 1.0, 1.0]}
+32 {'M0': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'M1': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'M1-Q': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]}
+64 {'M0': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'M1': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'M1-Q': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]}
+128 {'M0': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'M1': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'M1-Q': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]}
