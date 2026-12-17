@@ -241,3 +241,6 @@ Raport `reports/Pytania integracja i myślenie.md`: tezy T-1 (przewaga pary = ś
 ## STAN 2026-12-15 02:15 UTC: E17-2 skończone (Iteracja 113, NIEROZSTRZYGNIĘTE; V: NIE, findings 1zz-n)
 - **Następny kandydat (czeka na decyzję, E18 nie rozpoczęty):** E17-3 — diagnostyka reprezentacji: czy ten sam model opisze jednocześnie stary świat i stół po uczeniu na danych połączonych (oracle, bez kolejności)? Tak → interferencja sekwencyjna (pamięć, powtórki); nie → brak zmiennej kontekstowej (reprezentacja fizyczna; wskazówka: spójność reszt AUC 0,79).
 - Zarezerwowane do potwierdzeń: ziarna 44–55.
+
+## STAN 2026-12-17 22:17: E26.1B skończone (Iteracja 129, ODRZUCONE, findings 1zz-B)
+- Nie dokładać warstw do modelu. Kandydat: ten sam model M0 uczony na życiu, w którym robot sam przeżył uniesienia (zależy od transferu FLOWER, Iteracja 130).

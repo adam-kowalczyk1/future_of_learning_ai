@@ -1,0 +1,26 @@
+{
+ "udane podniesienia, przedmiot jedzie w górę > 3 mm/krok po 4 s": {
+  "krokow": 3036,
+  "1 mm": 0.19927536231884058,
+  "2 mm": 0.2381422924901186,
+  "3 mm": 0.24802371541501977,
+  "5 mm": 0.2855731225296443,
+  "szczęka dalsza, odległość mm": [
+   0.14,
+   0.5,
+   2.27
+  ]
+ },
+ "oba życia, przedmiot w górę > 3 mm/krok": {
+  "krokow": 364,
+  "1 mm": 0.08791208791208792,
+  "2 mm": 0.12087912087912088,
+  "3 mm": 0.1346153846153846,
+  "5 mm": 0.1620879120879121,
+  "szczęka dalsza, odległość mm": [
+   0.28,
+   2.17,
+   51.96
+  ]
+ }
+}

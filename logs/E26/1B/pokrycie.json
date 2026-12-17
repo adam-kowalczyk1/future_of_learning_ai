@@ -74,5 +74,44 @@
    "krokow": 4,
    "ruchow": 4
   }
+ },
+ "egzamin: udane podniesienia": {
+  "dotyk jednej lub dwóch szczęk": {
+   "krokow": 18153,
+   "ruchow": 294
+  },
+  "dotyk obu szczęk naraz": {
+   "krokow": 8388,
+   "ruchow": 215
+  },
+  "obie szczęki z przeciwnych stron (bok–bok)": {
+   "krokow": 3056,
+   "ruchow": 174
+  },
+  "ściskanie: obie wchodzą > 1 mm z przeciwnych stron": {
+   "krokow": 1066,
+   "ruchow": 92
+  },
+  "dotyk boku i chwytak w górę > 1 mm/krok": {
+   "krokow": 4462,
+   "ruchow": 294
+  },
+  "ściskanie i chwytak w górę > 1 mm/krok": {
+   "krokow": 93,
+   "ruchow": 37
+  },
+  "dotyk i przedmiot w górę > 1 mm/krok": {
+   "krokow": 4183,
+   "ruchow": 294
+  },
+  "cały przedmiot > 3 mm nad stołem": {
+   "krokow": 6063,
+   "ruchow": 294
+  },
+  "ściskanie, chwytak i przedmiot w górę, cały nad stołem": {
+   "krokow": 467,
+   "ruchow": 60
+  },
+  "_ruchow": 294
  }
 }

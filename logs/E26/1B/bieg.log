@@ -1,0 +1,147 @@
+18:14:39 1/21 oba_M0_0.pt 1595 s, 1601 s
+18:31:46 2/21 oba_M1_0.pt 2621 s, 2628 s
+18:49:40 3/21 oba_M0_duży_0.pt 3695 s, 3701 s
+18:53:38 4/21 oba_M0_1.pt 1311 s, 3940 s
+19:04:45 5/21 oba_M2_miesza_0.pt 4601 s, 4607 s
+19:06:13 6/21 oba_M0_duży_1.pt 3093 s, 4695 s
+19:14:13 7/21 oba_M1_1.pt 1473 s, 5175 s
+19:18:36 8/21 oba_M2_0.pt 5431 s, 5437 s
+19:25:25 9/21 oba_M0_2.pt 671 s, 5847 s
+19:36:43 10/21 oba_M0_duży_2.pt 1829 s, 6525 s
+19:43:18 11/21 oba_M1_2.pt 1482 s, 6920 s
+19:53:58 12/21 oba_M2_miesza_1.pt 2952 s, 7559 s
+20:09:01 13/21 bez_M0_0.pt 1496 s, 8462 s
+20:11:29 14/21 oba_M2_1.pt 4670 s, 8611 s
+20:56:36 15/21 oba_M2_miesza_2.pt 4791 s, 11318 s
+21:12:14 16/21 oba_M2_2.pt 6407 s, 12255 s
+21:23:11 17/21 bez_M0_2.pt 1505 s, 12913 s
+21:28:04 18/21 bez_M0_1.pt 4676 s, 13205 s
+21:33:51 19/21 bez_M2_0.pt 5928 s, 13553 s
+21:38:27 20/21 bez_M2_1.pt 5168 s, 13829 s
+21:55:51 21/21 bez_M2_2.pt 2546 s, 14873 s
+podniesienie
+samo ściśnięcie
+ściśnięcie i przesunięcie
+pchnięcie
+pchnięcie wysoko
+na oślep
+podniesienie udane n 294
+   B0                               0,5 s 9.0 [8.2; 9.9]         koniec 32.7 [29.4; 36.1]
+   B0 bez chwytu                    0,5 s 10.1 [8.9; 11.5]       koniec 69.3 [67.1; 71.4]
+   nic                              0,5 s 10.7 [9.6; 12.0]       koniec 68.7 [66.6; 70.9]
+   M0 etap 1                        0,5 s 8.8 [7.0; 11.3]        koniec 72.5 [70.1; 74.9]
+   M0                               0,5 s 9.1 [7.6; 11.0]        koniec 72.8 [70.4; 75.2]
+   M1                               0,5 s 11.6 [9.8; 13.8]       koniec 83.7 [80.8; 86.5]
+   M2                               0,5 s 10.1 [8.1; 12.6]       koniec 76.6 [74.0; 79.1]
+   M2 miesza                        0,5 s 8.5 [6.7; 10.9]        koniec 74.2 [71.5; 76.9]
+   M0 duży                          0,5 s 7.8 [6.5; 9.5]         koniec 71.3 [69.0; 73.5]
+   M0 (nauka bez dwustronnych)      0,5 s 9.1 [7.6; 11.0]        koniec 73.0 [70.6; 75.3]
+   M2 (nauka bez dwustronnych)      0,5 s 9.5 [7.6; 12.0]        koniec 76.8 [74.3; 79.4]
+podniesienie nieudane n 606
+   B0                               0,5 s 23.8 [22.3; 25.3]      koniec 51.3 [47.1; 55.7]
+   B0 bez chwytu                    0,5 s 23.7 [22.2; 25.2]      koniec 34.6 [31.7; 37.9]
+   nic                              0,5 s 20.0 [18.0; 22.0]      koniec 35.3 [31.6; 39.4]
+   M0 etap 1                        0,5 s 22.2 [20.8; 23.6]      koniec 36.8 [33.6; 40.2]
+   M0                               0,5 s 23.0 [21.6; 24.4]      koniec 37.8 [34.9; 41.0]
+   M1                               0,5 s 22.2 [20.5; 24.0]      koniec 43.1 [40.0; 46.6]
+   M2                               0,5 s 21.3 [19.6; 23.2]      koniec 37.9 [34.7; 41.3]
+   M2 miesza                        0,5 s 22.1 [20.5; 23.7]      koniec 37.2 [34.0; 40.9]
+   M0 duży                          0,5 s 21.2 [19.7; 22.7]      koniec 36.7 [33.4; 40.4]
+   M0 (nauka bez dwustronnych)      0,5 s 23.6 [22.1; 25.2]      koniec 37.5 [34.7; 40.5]
+   M2 (nauka bez dwustronnych)      0,5 s 21.9 [20.0; 23.9]      koniec 38.9 [35.7; 42.4]
+samo ściśnięcie n 300
+   B0                               0,5 s 17.9 [15.6; 20.3]      koniec 23.0 [19.4; 26.5]
+   B0 bez chwytu                    0,5 s 18.0 [15.7; 20.4]      koniec 23.6 [20.2; 27.2]
+   nic                              0,5 s 16.4 [14.6; 18.6]      koniec 23.7 [20.5; 27.0]
+   M0 etap 1                        0,5 s 16.3 [14.3; 18.3]      koniec 31.2 [28.7; 33.8]
+   M0                               0,5 s 17.2 [15.3; 19.1]      koniec 33.8 [30.6; 37.0]
+   M1                               0,5 s 18.3 [16.2; 20.5]      koniec 43.3 [39.9; 46.8]
+   M2                               0,5 s 17.7 [15.7; 19.8]      koniec 37.0 [33.8; 40.3]
+   M2 miesza                        0,5 s 16.4 [14.5; 18.3]      koniec 32.3 [29.1; 35.5]
+   M0 duży                          0,5 s 15.4 [13.5; 17.3]      koniec 30.2 [27.6; 32.9]
+   M0 (nauka bez dwustronnych)      0,5 s 17.5 [15.5; 19.5]      koniec 33.2 [30.4; 35.8]
+   M2 (nauka bez dwustronnych)      0,5 s 17.7 [15.8; 19.8]      koniec 38.3 [34.6; 42.0]
+ściśnięcie i przesunięcie n 300
+   B0                               0,5 s 18.0 [16.5; 19.7]      koniec 32.3 [28.9; 36.6]
+   B0 bez chwytu                    0,5 s 18.3 [16.7; 19.9]      koniec 37.4 [34.4; 41.2]
+   nic                              0,5 s 17.4 [15.1; 19.6]      koniec 49.8 [46.5; 53.6]
+   M0 etap 1                        0,5 s 17.6 [15.9; 19.2]      koniec 39.6 [36.4; 43.1]
+   M0                               0,5 s 18.0 [16.4; 19.7]      koniec 40.8 [37.6; 44.4]
+   M1                               0,5 s 19.1 [17.0; 21.3]      koniec 49.6 [45.6; 53.8]
+   M2                               0,5 s 16.9 [15.0; 18.8]      koniec 41.5 [37.6; 45.6]
+   M2 miesza                        0,5 s 17.5 [15.5; 19.6]      koniec 40.8 [37.6; 44.2]
+   M0 duży                          0,5 s 16.8 [15.0; 18.6]      koniec 39.9 [36.7; 43.5]
+   M0 (nauka bez dwustronnych)      0,5 s 18.4 [16.7; 20.1]      koniec 41.6 [38.6; 44.7]
+   M2 (nauka bez dwustronnych)      0,5 s 17.3 [15.3; 19.4]      koniec 44.9 [40.4; 49.7]
+znane: przesunięty n 434
+   B0                               0,5 s 13.1 [11.8; 14.6]      koniec 31.7 [28.2; 35.4]
+   B0 bez chwytu                    0,5 s 13.0 [11.8; 14.6]      koniec 23.0 [21.2; 25.1]
+   nic                              0,5 s 20.4 [19.3; 21.7]      koniec 44.4 [41.8; 46.8]
+   M0 etap 1                        0,5 s 10.9 [9.4; 13.0]       koniec 24.7 [21.7; 28.2]
+   M0                               0,5 s 11.1 [9.8; 12.8]       koniec 27.0 [24.0; 30.6]
+   M1                               0,5 s 18.4 [16.4; 20.7]      koniec 38.8 [35.3; 42.7]
+   M2                               0,5 s 13.1 [11.6; 15.0]      koniec 27.6 [24.0; 31.8]
+   M2 miesza                        0,5 s 10.7 [9.6; 12.1]       koniec 24.1 [21.2; 27.5]
+   M0 duży                          0,5 s 9.6 [8.4; 11.1]        koniec 23.8 [21.0; 27.0]
+   M0 (nauka bez dwustronnych)      0,5 s 11.0 [9.7; 12.5]       koniec 25.7 [22.8; 29.1]
+   M2 (nauka bez dwustronnych)      0,5 s 13.1 [11.6; 14.7]      koniec 27.5 [24.6; 30.7]
+znane: przewrócony n 464
+   B0                               0,5 s 28.3 [24.0; 32.7]      koniec 91.7 [85.1; 98.2]
+   B0 bez chwytu                    0,5 s 28.4 [24.1; 32.8]      koniec 75.5 [69.1; 82.6]
+   nic                              0,5 s 31.9 [27.0; 37.2]      koniec 85.6 [79.6; 92.2]
+   M0 etap 1                        0,5 s 23.9 [20.2; 28.0]      koniec 57.4 [50.4; 65.4]
+   M0                               0,5 s 20.3 [17.3; 23.5]      koniec 54.0 [46.6; 62.4]
+   M1                               0,5 s 32.4 [28.4; 36.3]      koniec 66.8 [59.5; 74.8]
+   M2                               0,5 s 26.3 [22.6; 30.1]      koniec 66.1 [58.7; 74.1]
+   M2 miesza                        0,5 s 22.0 [18.9; 25.3]      koniec 56.7 [49.7; 64.8]
+   M0 duży                          0,5 s 18.3 [15.5; 21.3]      koniec 52.1 [44.5; 60.4]
+   M0 (nauka bez dwustronnych)      0,5 s 20.6 [17.6; 23.9]      koniec 55.0 [47.9; 63.2]
+   M2 (nauka bez dwustronnych)      0,5 s 25.3 [22.0; 28.9]      koniec 63.6 [56.0; 71.9]
+znane: nietknięty n 198
+   B0                               0,5 s 0.9 [0.5; 1.4]         koniec 1.0 [0.6; 1.5]
+   B0 bez chwytu                    0,5 s 0.9 [0.5; 1.4]         koniec 1.0 [0.6; 1.5]
+   nic                              0,5 s 0.2 [0.1; 0.3]         koniec 0.2 [0.1; 0.2]
+   M0 etap 1                        0,5 s 7.1 [4.5; 11.1]        koniec 7.6 [4.7; 12.0]
+   M0                               0,5 s 7.8 [6.0; 10.0]        koniec 8.1 [6.2; 10.5]
+   M1                               0,5 s 24.6 [19.7; 30.4]      koniec 25.5 [20.4; 31.7]
+   M2                               0,5 s 13.6 [11.1; 16.9]      koniec 13.9 [11.3; 17.3]
+   M2 miesza                        0,5 s 7.0 [5.9; 8.5]         koniec 7.3 [6.1; 9.0]
+   M0 duży                          0,5 s 4.7 [3.9; 5.9]         koniec 4.9 [4.0; 6.2]
+   M0 (nauka bez dwustronnych)      0,5 s 7.8 [5.8; 10.3]        koniec 8.3 [6.2; 11.0]
+   M2 (nauka bez dwustronnych)      0,5 s 11.7 [9.2; 14.9]       koniec 12.0 [9.4; 15.2]
+{"B0": {"wykryte": 0.7322033898305085, "falszywe": 0.3322314049586777}, "B0 bez chwytu": {"wykryte": 0.0, "falszywe": 0.0}, "nic": {"wykryte": 0.0, "falszywe": 0.0}, "M0 etap 1": {"wykryte": 0.0, "falszywe": 0.0}, "M0": {"wykryte": 0.0, "falszywe": 0.0}, "M1": {"wykryte": 0.0, "falszywe": 0.0}, "M2": {"wykryte": 0.0, "falszywe": 0.0005509641873278236}, "M2 miesza": {"wykryte": 0.0, "falszywe": 0.0}, "M0 duży": {"wykryte": 0.0, "falszywe": 0.0}, "M0 (nauka bez dwustronnych)": {"wykryte": 0.0, "falszywe": 0.0}, "M2 (nauka bez dwustronnych)": {"wykryte": 0.0, "falszywe": 0.0}}
+{
+ "M1": {
+  "kryteria": {
+   "1. błąd przy podnoszeniu ≥ 20% mniejszy niż M0, cały przedział < 0": false,
+   "2. lepszy od reguły B0, cały przedział < 0": false,
+   "3. znane interakcje: górna granica pogorszenia ≤ 10%": false,
+   "4. lepszy od obu kontroli (M0 duży, M2 miesza), cały przedział < 0": false,
+   "5. lepszy też od „nic się nie rusza”": false
+  },
+  "sukces": false
+ },
+ "M2": {
+  "kryteria": {
+   "1. błąd przy podnoszeniu ≥ 20% mniejszy niż M0, cały przedział < 0": false,
+   "2. lepszy od reguły B0, cały przedział < 0": false,
+   "3. znane interakcje: górna granica pogorszenia ≤ 10%": false,
+   "4. lepszy od obu kontroli (M0 duży, M2 miesza), cały przedział < 0": false,
+   "5. lepszy też od „nic się nie rusza”": false
+  },
+  "sukces": false
+ },
+ "lacznie": "ODRZUCONE"
+}
+M1 {'M0': ('10.9 [8.8; 12.8]', '15%'), 'B0': ('51.0 [46.6; 55.2]', '156%'), 'B0 bez chwytu': ('14.4 [12.1; 16.6]', '21%'), 'nic': ('14.9 [12.7; 17.1]', '22%'), 'M0 duży': ('12.4 [10.1; 14.6]', '17%'), 'M2 miesza': ('9.5 [7.1; 11.6]', '13%')}
+M2 {'M0': ('3.8 [2.6; 5.0]', '5%'), 'B0': ('43.9 [40.1; 47.6]', '134%'), 'B0 bez chwytu': ('7.3 [5.7; 9.0]', '11%'), 'nic': ('7.9 [6.3; 9.5]', '11%'), 'M0 duży': ('5.3 [4.0; 6.7]', '7%'), 'M2 miesza': ('2.4 [0.9; 4.0]', '3%')}
+dotyk jednej lub dwóch szczęk                                {'oslep': (2553, 271), 'ciekawosc': (8873, 787), 'egzamin: udane podniesienia': (18153, 294)}
+dotyk obu szczęk naraz                                       {'oslep': (208, 36), 'ciekawosc': (896, 174), 'egzamin: udane podniesienia': (8388, 215)}
+obie szczęki z przeciwnych stron (bok–bok)                   {'oslep': (10, 5), 'ciekawosc': (154, 47), 'egzamin: udane podniesienia': (3056, 174)}
+ściskanie: obie wchodzą > 1 mm z przeciwnych stron           {'oslep': (2, 2), 'ciekawosc': (65, 24), 'egzamin: udane podniesienia': (1066, 92)}
+dotyk boku i chwytak w górę > 1 mm/krok                      {'oslep': (550, 173), 'ciekawosc': (1631, 485), 'egzamin: udane podniesienia': (4462, 294)}
+ściskanie i chwytak w górę > 1 mm/krok                       {'oslep': (0, 0), 'ciekawosc': (9, 6), 'egzamin: udane podniesienia': (93, 37)}
+dotyk i przedmiot w górę > 1 mm/krok                         {'oslep': (126, 77), 'ciekawosc': (836, 346), 'egzamin: udane podniesienia': (4183, 294)}
+cały przedmiot > 3 mm nad stołem                             {'oslep': (3, 3), 'ciekawosc': (158, 37), 'egzamin: udane podniesienia': (6063, 294)}
+ściskanie, chwytak i przedmiot w górę, cały nad stołem       {'oslep': (0, 0), 'ciekawosc': (4, 4), 'egzamin: udane podniesienia': (467, 60)}
+KONIEC Thu Dec 17 22:12:33 CET 2026

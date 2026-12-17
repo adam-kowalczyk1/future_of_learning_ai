@@ -1,0 +1,411 @@
+{
+ "A": {
+  "nauka (oba życia)": {
+   "dotyk_boku_bez_sciskania": {
+    "krokow": 2151,
+    "ruchow": 656,
+    "przedmiot_na_mm_chwytaka": 0.05088742822408676,
+    "udzial_krokow_gdzie_jedzie_razem": 0.08879590887959089
+   },
+   "sciskanie": {
+    "krokow": 9,
+    "ruchow": 6,
+    "przedmiot_na_mm_chwytaka": 0.5811178088188171,
+    "udzial_krokow_gdzie_jedzie_razem": 0.2222222222222222
+   },
+   "sciskanie_1_3mm": {
+    "krokow": 6,
+    "ruchow": 5,
+    "przedmiot_na_mm_chwytaka": 0.6826531887054443,
+    "udzial_krokow_gdzie_jedzie_razem": 0.3333333333333333
+   },
+   "sciskanie_ponad_3mm": {
+    "krokow": 3,
+    "ruchow": 2,
+    "przedmiot_na_mm_chwytaka": 0.2447645515203476,
+    "udzial_krokow_gdzie_jedzie_razem": 0.0
+   }
+  },
+  "udane podniesienia z egzaminu": {
+   "dotyk_boku_bez_sciskania": {
+    "krokow": 3849,
+    "ruchow": 275,
+    "przedmiot_na_mm_chwytaka": 0.88332599401474,
+    "udzial_krokow_gdzie_jedzie_razem": 0.9288126786178228
+   },
+   "sciskanie": {
+    "krokow": 93,
+    "ruchow": 37,
+    "przedmiot_na_mm_chwytaka": 0.7333189845085144,
+    "udzial_krokow_gdzie_jedzie_razem": 0.6774193548387096
+   },
+   "sciskanie_1_3mm": {
+    "krokow": 56,
+    "ruchow": 31,
+    "przedmiot_na_mm_chwytaka": 0.7614077925682068,
+    "udzial_krokow_gdzie_jedzie_razem": 0.7678571428571429
+   },
+   "sciskanie_ponad_3mm": {
+    "krokow": 37,
+    "ruchow": 13,
+    "przedmiot_na_mm_chwytaka": 0.6959943175315857,
+    "udzial_krokow_gdzie_jedzie_razem": 0.5405405405405406
+   }
+  },
+  "wszystkie kroki ściskania w górę w nauce": [
+   {
+    "ruch": 1186,
+    "krok": 52,
+    "wcisk_mm": 3.4,
+    "chwytak_mm": 1.7,
+    "przedmiot_mm": -0.9,
+    "spod_mm": -1.1
+   },
+   {
+    "ruch": 1186,
+    "krok": 83,
+    "wcisk_mm": 3.5,
+    "chwytak_mm": 2.1,
+    "przedmiot_mm": 0.7,
+    "spod_mm": -1.5
+   },
+   {
+    "ruch": 1226,
+    "krok": 42,
+    "wcisk_mm": 2.5,
+    "chwytak_mm": 1.7,
+    "przedmiot_mm": 1.3,
+    "spod_mm": -0.0
+   },
+   {
+    "ruch": 1301,
+    "krok": 43,
+    "wcisk_mm": 4.4,
+    "chwytak_mm": 5.9,
+    "przedmiot_mm": 2.6,
+    "spod_mm": -0.2
+   },
+   {
+    "ruch": 1301,
+    "krok": 44,
+    "wcisk_mm": 1.2,
+    "chwytak_mm": 4.8,
+    "przedmiot_mm": 1.5,
+    "spod_mm": 2.0
+   },
+   {
+    "ruch": 1331,
+    "krok": 67,
+    "wcisk_mm": 1.7,
+    "chwytak_mm": 2.7,
+    "przedmiot_mm": 0.3,
+    "spod_mm": -1.7
+   },
+   {
+    "ruch": 1629,
+    "krok": 58,
+    "wcisk_mm": 1.1,
+    "chwytak_mm": 17.1,
+    "przedmiot_mm": 16.3,
+    "spod_mm": 16.3
+   },
+   {
+    "ruch": 1918,
+    "krok": 37,
+    "wcisk_mm": 2.6,
+    "chwytak_mm": 1.6,
+    "przedmiot_mm": 0.5,
+    "spod_mm": -0.1
+   },
+   {
+    "ruch": 1918,
+    "krok": 38,
+    "wcisk_mm": 1.1,
+    "chwytak_mm": 4.3,
+    "przedmiot_mm": 2.0,
+    "spod_mm": 0.2
+   }
+  ],
+  "głębokość ściskania w podniesieniach (mm, kwantyle 10/50/90)": [
+   1.3,
+   2.4,
+   5.3
+  ]
+ },
+ "B": {
+  "nauka: dotyk boku bez ściskania, chwytak w górę": {
+   "krokow": 2151,
+   "prawda_pion_mm": 0.21518604457378387,
+   "chwytak_pion_mm": 4.228668212890625,
+   "B0": {
+    "pion_mm": -0.35422366857528687,
+    "blad_mm": 7.016663551330566
+   },
+   "B0 bez chwytu": {
+    "pion_mm": -0.9673681259155273,
+    "blad_mm": 7.494046211242676
+   },
+   "nic": {
+    "pion_mm": 0.0,
+    "blad_mm": 6.3934645652771
+   },
+   "M0": {
+    "pion_mm": -0.2965705394744873,
+    "blad_mm": 2.8447375297546387
+   },
+   "M1": {
+    "pion_mm": -0.2560133934020996,
+    "blad_mm": 3.28059458732605
+   },
+   "M2": {
+    "pion_mm": -0.7243055105209351,
+    "blad_mm": 3.579702138900757
+   },
+   "M2 miesza": {
+    "pion_mm": -0.1935843825340271,
+    "blad_mm": 2.9608609676361084
+   },
+   "M0 duży": {
+    "pion_mm": -0.08514274656772614,
+    "blad_mm": 2.5988717079162598
+   }
+  },
+  "nauka: ściskanie, chwytak w górę": {
+   "krokow": 9,
+   "prawda_pion_mm": 2.7025809288024902,
+   "chwytak_pion_mm": 4.650659561157227,
+   "B0": {
+    "pion_mm": 1.1830004453659058,
+    "blad_mm": 9.815610885620117
+   },
+   "B0 bez chwytu": {
+    "pion_mm": -1.5445046424865723,
+    "blad_mm": 9.883112907409668
+   },
+   "nic": {
+    "pion_mm": 0.0,
+    "blad_mm": 8.303829193115234
+   },
+   "M0": {
+    "pion_mm": 0.22827540338039398,
+    "blad_mm": 3.7779905796051025
+   },
+   "M1": {
+    "pion_mm": 0.16226863861083984,
+    "blad_mm": 4.772939205169678
+   },
+   "M2": {
+    "pion_mm": -0.7899985909461975,
+    "blad_mm": 5.442192077636719
+   },
+   "M2 miesza": {
+    "pion_mm": 0.019526299089193344,
+    "blad_mm": 4.840878009796143
+   },
+   "M0 duży": {
+    "pion_mm": 0.9375719428062439,
+    "blad_mm": 3.0780675411224365
+   }
+  },
+  "egzamin: ściskanie, chwytak w górę": {
+   "krokow": 93,
+   "prawda_pion_mm": 2.286360263824463,
+   "chwytak_pion_mm": 3.1178250312805176,
+   "B0": {
+    "pion_mm": -1.676417350769043,
+    "blad_mm": 6.08322286605835
+   },
+   "B0 bez chwytu": {
+    "pion_mm": -10.240038871765137,
+    "blad_mm": 13.339617729187012
+   },
+   "nic": {
+    "pion_mm": 0.0,
+    "blad_mm": 2.6998894214630127
+   },
+   "M0": {
+    "pion_mm": -0.22986295819282532,
+    "blad_mm": 2.7905116081237793
+   },
+   "M1": {
+    "pion_mm": -0.4324192404747009,
+    "blad_mm": 3.0597994327545166
+   },
+   "M2": {
+    "pion_mm": -1.338240623474121,
+    "blad_mm": 4.154391288757324
+   },
+   "M2 miesza": {
+    "pion_mm": -0.0951046273112297,
+    "blad_mm": 2.7306718826293945
+   },
+   "M0 duży": {
+    "pion_mm": 0.71844083070755,
+    "blad_mm": 1.8905199766159058
+   }
+  }
+ },
+ "C": {
+  "chwile_s": [
+   2.4,
+   3.2,
+   4.0,
+   4.4,
+   4.8,
+   5.3
+  ],
+  "opis": "2,4 s: chwytak na dole; 3,2 s: zaciśnięty; 4,0 s: zaczyna jechać w górę; 4,8 s: koniec ruchu; 5,3 s: koniec",
+  "prawda_spod_mm": [
+   -0.2535412907600403,
+   -0.41650012135505676,
+   -0.47036582231521606,
+   18.028644561767578,
+   60.96120834350586,
+   63.699668884277344
+  ],
+  "B0": {
+   "blad_mm": [
+    8.9,
+    9.5,
+    10.2,
+    16.5,
+    30.7,
+    32.7
+   ],
+   "spod_mm": [
+    0.0,
+    0.0,
+    0.0,
+    16.9,
+    51.6,
+    53.8
+   ]
+  },
+  "B0 bez chwytu": {
+   "blad_mm": [
+    8.9,
+    10.0,
+    11.7,
+    25.6,
+    66.3,
+    69.3
+   ],
+   "spod_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "nic": {
+   "blad_mm": [
+    9.6,
+    9.8,
+    9.9,
+    24.1,
+    65.7,
+    68.7
+   ],
+   "spod_mm": [
+    -0.1,
+    -0.1,
+    -0.1,
+    -0.1,
+    -0.1,
+    -0.1
+   ]
+  },
+  "M0": {
+   "blad_mm": [
+    9.3,
+    11.2,
+    16.7,
+    30.9,
+    69.6,
+    72.8
+   ],
+   "spod_mm": [
+    -1.3,
+    -1.8,
+    -2.3,
+    -1.8,
+    -1.2,
+    -0.9
+   ]
+  },
+  "M1": {
+   "blad_mm": [
+    12.6,
+    18.5,
+    28.7,
+    42.5,
+    79.6,
+    83.7
+   ],
+   "spod_mm": [
+    -4.0,
+    -5.4,
+    -6.7,
+    -6.2,
+    -5.5,
+    -4.9
+   ]
+  },
+  "M2": {
+   "blad_mm": [
+    10.7,
+    14.9,
+    22.2,
+    35.6,
+    73.3,
+    76.6
+   ],
+   "spod_mm": [
+    -2.8,
+    -2.4,
+    -2.6,
+    -2.1,
+    -2.1,
+    -2.0
+   ]
+  },
+  "M2 miesza": {
+   "blad_mm": [
+    8.5,
+    11.4,
+    18.0,
+    32.2,
+    70.8,
+    74.2
+   ],
+   "spod_mm": [
+    -0.8,
+    -0.4,
+    -1.2,
+    -0.9,
+    -0.6,
+    -0.6
+   ]
+  },
+  "M0 duży": {
+   "blad_mm": [
+    7.9,
+    10.0,
+    14.8,
+    28.4,
+    67.8,
+    71.3
+   ],
+   "spod_mm": [
+    -0.7,
+    -0.7,
+    -1.2,
+    -1.0,
+    -1.0,
+    -1.1
+   ]
+  }
+ }
+}

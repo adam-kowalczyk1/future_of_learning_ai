@@ -4446,3 +4446,9 @@ Kryteria: PREREG.md (Iteracja 108, dopiski 1–8); plan `plans/E15.json`; analiz
 - **[VERIFIED, 8 ziaren, 256 par, kryteria przed testem, experiments/E0/raw/results.json] GO:** mały model uczony na 64 własnych interakcjach używa podanego zapisu sondy: 100% par wobec 23% przy pamięci tasowanej; podmiana zapisu zmienia 512/512 decyzji, placebo 0/512.
 - **[VERIFIED]** Prosty próg daje identyczne decyzje. To sprawdzenie procedury, nie nowa zdolność. Zapis przechowuje i podaje program.
 - **[VERIFIED, eksploracyjne]** Nieznane tłumienie 2: M1 12%, wzór 100%. Ta sama sieć po 256 epizodach: dwa światy 18%, wiele światów 100% (interpolacja).
+
+### 1zz-B. E26.1B — modele składające dotyki nie przewidują podnoszenia (Iteracja 129) (2026-12-17 22:17, zegar systemowy) — ODRZUCONE
+
+- `[VERIFIED, jeden robot]` Na 294 udanych podniesieniach nowych przedmiotów M1 gorszy od M0 o 15% (+10,9 mm [8,8; 12,8]), M2 o 5% (+3,8 [2,6; 5,0]). Wszystkie uczone modele: 0 zauważonych uniesień i nie lepiej niż „nic się nie rusza”. Reguła wygrywa tylko dzięki wpisanemu chwytowi (32,7 mm; bez niego 69,3).
+- `[VERIFIED]` Doświadczenia: 0 utrzymanych uniesień w 2000 ruchach, ściskanie z jazdą w górę 9 kroków w 6 ruchach. Przy dotyku boku przedmiot jechał w górę z chwytakiem w 5% (życia) i w 88% (podniesienia): doświadczenie uczy odwrotnej zależności.
+- `[INFERRED]` Główna przyczyna to brak doświadczenia. Budowa modelu nie jest oczyszczona: nie sprawdzono nauki na życiu z uniesieniami. `[eksploracyjne]` Dotyk z dwóch stron widać na wejściu tylko w ok. 20% kroków podnoszenia.
