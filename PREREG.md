@@ -2955,3 +2955,7 @@ Pełny protokół: `experiments/E0/E0_PREREGISTRATION.md`, audyt `E0_METHODOLOGI
 **Przyczyna porażki, jeśli wystąpi (analizy zapisane teraz):** (a) pokrycie: w obu życiach obie szczęki dotknęły przedmiotu z przeciwnych stron w 52 z 2000 ruchów, ściskanie z ruchem w górę trwało 9 kroków po 0,05 s w 6 ruchach; (b) gdzie psuje się składanie: samo ściśnięcie → ściśnięcie i przesunięcie → podniesienie; (c) próba składania wewnątrz doświadczeń: M0 i M2 uczone bez tych 52 ruchów i oceniane na ściskaniu; (d) czy modele zgłaszają uniesienie tam, gdzie go nie ma.
 **Co widziałem:** strojenie tylko na co siódmym ruchu z żyć, bez żadnego podniesienia. Tam M1 i M2 są gorsze od M0 o około 10–15% (przesunięty po 0,5 s 30 wobec 26 mm, przewrócony 39–40 wobec 35). Wybrałem wersję M2 ze średnią po dotykach. Rozkład wyników egzaminu znam (ile podniesień się udało), przewidywań modeli na nim nie.
 **Przewidywania:** sukces M1 0,03, M2 0,07. Błąd M2 przy podnoszeniu o ≥ 20% mniejszy niż M0 0,2. Kryterium 3 niespełnione 0,8. Wszystkie uczone modele gorsze od B0 z chwytem 0,9. Przyczyna wskazana jako brak doświadczenia 0,7.
+
+## Iteracja 130: FLOWER, nieudany zamiar (noc 17/18 grudnia 2026)
+
+Pełny protokół i kryteria K1–K7 oraz R1–R3: `experiments/FLOWER/FLOWER_PREREGISTRATION.md`, kod i analiza zamrożone w `experiments/FLOWER/FROZEN.sha256`. Zlecenie użytkownika z 2026-12-17 („NIGHT RESEARCH”). Zapisane przed głównym biegiem; wcześniej tylko pilotaż na ziarnach 0 i 900–903.
