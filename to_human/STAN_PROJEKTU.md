@@ -1,4 +1,7 @@
-# Stan projektu: krytyczny audyt E1–E23 (17.12.2026)
+# Stan projektu: krytyczny audyt E1–E25 (17.12.2026)
+
+## Najważniejsze zastrzeżenie (E25)
+**Wszystkie dotychczasowe wyniki dotyczą jednej umiejętności: pchania po stole.** Robot przenosi ją na walec, piłkę i nowe cele, ale nie potrafi celowo przewrócić, podnieść ani ułożyć przedmiotu. Przy prostym przesuwaniu prawie to samo osiąga wzór bez nauki. Szczegóły: `RAPORT_E25.md`, propozycja zmiany: `E25_PROJEKT.md`.
 
 ## Co zmieniły E21–E23
 Rozdziały poniżej opisują stan po E20. Ta część ma pierwszeństwo tam, gdzie się różnią.

@@ -101,6 +101,7 @@ def swiat(co, naped, seed):
             w.m.geom_contype[g], w.m.geom_conaffinity[g] = 0, 5
         elif n == "klocek2":
             w.m.geom_contype[g], w.m.geom_conaffinity[g] = 1, 5
+            w.m.body_contype[w.m.geom_bodyid[g]] = 1  # MuJoCo filtruje pary najpierw na poziomie ciał; bez tego klocki przenikały się (błąd wykryty po pierwszym biegu)
         elif n in ("scianka1", "scianka2", "tyl", "dach"):
             w.m.geom_contype[g], w.m.geom_conaffinity[g] = 1, 4  # szafka zatrzymuje szufladę i szczęki
     if co in ("pilka", "walec lezacy"):

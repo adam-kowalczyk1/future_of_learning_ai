@@ -2,6 +2,10 @@
 
 Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny test ze zmianą znaku po ziarnach (12 ziaren → minimum 1/4096), chyba że napisano inaczej. Szczegóły i pełne liczby: `findings.md` (sekcje 1z–1zg), raporty `to_human/RAPORT_E*.md`.
 
+## E25 — umiejętność czy tylko pchanie (Iteracja 126, 2026-12-17 11:28)
+- **Stan:** audyt i pilot skończone, bez werdyktu. Pełne biegi wstrzymane na polecenie użytkownika.
+- **Raport:** `to_human/RAPORT_E25.md` i `.html`, projekt `to_human/E25_PROJEKT.md`.
+
 ## E23 — robot widzi kamerą (Iteracja 124, 2026-12-17 02:48)
 - **Stan:** testy skończone (24/24), krzywa uczenia niepełna (8 z 12 ziaren, zatrzymana o 07:20, można wznowić). **Werdykty:** W1 POTWIERDZONE, W2 ODRZUCONE, W3 i W4 NIEROZSTRZYGNIĘTE.
 - **Raport:** `to_human/RAPORT_E23.md`, zbiorczy `to_human/RAPORT_ZBIORCZY_E21_E24.html`.
