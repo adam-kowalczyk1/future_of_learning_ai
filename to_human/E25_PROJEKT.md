@@ -1,6 +1,6 @@
 # Projekt: od „pchnięcia” do ogólnego ruchu ramienia i chwytaka
 
-Stan: propozycja. Nic z tego nie zostało jeszcze nauczone. Wyniki audytu i pilota są w [RAPORT_E25.md](RAPORT_E25.md).
+Stan: etap 1 zrobiony na jednym robocie, wyniki w [RAPORT_E26_1.md](RAPORT_E26_1.md). Dalsze etapy to propozycja. Wyniki audytu i pilota są w [RAPORT_E25.md](RAPORT_E25.md).
 
 ## Co wymieniamy
 

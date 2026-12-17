@@ -1,0 +1,49 @@
+13:09:59 oslep 100/1000 {'nietknięty': 79, 'przesunięty': 14, 'przewrócony': 7}
+13:10:05 oslep 200/1000 {'przewrócony': 7, 'przesunięty': 6, 'nietknięty': 87}
+13:10:10 oslep 300/1000 {'przewrócony': 12, 'przesunięty': 18, 'nietknięty': 70}
+13:10:15 oslep 400/1000 {'przewrócony': 14, 'nietknięty': 64, 'przesunięty': 22}
+13:10:21 oslep 500/1000 {'nietknięty': 61, 'przesunięty': 23, 'przewrócony': 16}
+13:10:26 oslep 600/1000 {'przesunięty': 15, 'nietknięty': 74, 'przewrócony': 11}
+13:10:31 oslep 700/1000 {'nietknięty': 69, 'przewrócony': 17, 'przesunięty': 14}
+13:10:36 oslep 800/1000 {'przewrócony': 10, 'przesunięty': 28, 'nietknięty': 62}
+13:10:42 oslep 900/1000 {'przesunięty': 17, 'nietknięty': 74, 'przewrócony': 9}
+13:10:47 oslep 1000/1000 {'przesunięty': 21, 'nietknięty': 72, 'przewrócony': 7}
+13:10:54 ciekawosc 100/1000 {'przesunięty': 12, 'nietknięty': 83, 'przewrócony': 5}
+13:10:59 ciekawosc 200/1000 {'nietknięty': 71, 'przesunięty': 21, 'przewrócony': 8}
+13:15:41 ciekawosc nauka po 200, 292 s
+13:21:19 ciekawosc 300/1000 {'przewrócony': 51, 'przesunięty': 48, 'nietknięty': 1}
+13:27:03 ciekawosc 400/1000 {'przewrócony': 55, 'przesunięty': 42, 'nietknięty': 3}
+13:31:21 ciekawosc nauka po 400, 1233 s
+13:35:11 ciekawosc 500/1000 {'przewrócony': 64, 'przesunięty': 28, 'nietknięty': 8}
+13:38:57 ciekawosc 600/1000 {'przesunięty': 38, 'przewrócony': 61, 'nietknięty': 1}
+13:42:58 ciekawosc nauka po 600, 1930 s
+13:46:40 ciekawosc 700/1000 {'przewrócony': 69, 'przesunięty': 27, 'nietknięty': 4}
+13:50:21 ciekawosc 800/1000 {'przewrócony': 63, 'przesunięty': 35, 'nietknięty': 2}
+13:54:26 ciekawosc nauka po 800, 2618 s
+13:58:10 ciekawosc 900/1000 {'przesunięty': 43, 'przewrócony': 51, 'nietknięty': 6}
+14:01:55 ciekawosc 1000/1000 {'przewrócony': 44, 'przesunięty': 54, 'nietknięty': 2}
+14:30:39 model oslep 0 False
+14:30:41 model oslep 1 False
+14:30:41 model oslep 2 False
+14:30:54 model ciekawosc 0 False
+14:30:54 model ciekawosc 0 True
+14:45:00 model ciekawosc 1 False
+14:45:00 model ciekawosc 2 False
+egzamin zapisany
+{"oslep": {"zdarzenia": {"nietknięty": 712, "przesunięty": 178, "przewrócony": 110}, "wedlug_200": [{"nietknięty": 166, "przesunięty": 20, "przewrócony": 14}, {"przewrócony": 26, "przesunięty": 40, "nietknięty": 134}, {"nietknięty": 135, "przesunięty": 38, "przewrócony": 27}, {"nietknięty": 131, "przewrócony": 27, "przesunięty": 42}, {"przesunięty": 38, "nietknięty": 146, "przewrócony": 16}], "czas_s": 53.13215208053589, "regula": {"prog": 0.002, "rho": 0.04, "zysk": 0.7, "tarcie": 0.1, "chwyt": true}}, "ciekawosc": {"zdarzenia": {"przesunięty": 348, "nietknięty": 181, "przewrócony": 471}, "wedlug_200": [{"przesunięty": 33, "nietknięty": 154, "przewrócony": 13}, {"przewrócony": 106, "przesunięty": 90, "nietknięty": 4}, {"przewrócony": 125, "przesunięty": 66, "nietknięty": 9}, {"przewrócony": 132, "przesunięty": 62, "nietknięty": 6}, {"przesunięty": 97, "przewrócony": 95, "nietknięty": 8}], "czas_s": 3067.324102163315, "regula": {"prog": 0.004, "rho": 0.04, "zysk": 0.7, "tarcie": 2.0, "chwyt": true}}}
+losowe: przesunięty n 215 {'nic': (25.8, 34.8), 'granica': (3.7, 12.3), 'pomieszany': (32.7, 50.6), 'regula oslep': (20.9, 31.0), 'model oslep': (16.4, 26.7), 'regula ciekawosc': (20.6, 30.9), 'model ciekawosc': (17.8, 31.2), 'regula z chwytem': (20.6, 30.9)}
+    {'po_05s': ('regula ciekawosc', '-2.8 [-5.0; -0.7]', '-13%', 'ciek−oślep +1.3 [-0.0; +2.8]'), 'koniec': ('regula ciekawosc', '+0.3 [-3.5; +4.1]', '1%', 'ciek−oślep +4.6 [+2.1; +7.2]')}
+losowe: przewrócony n 283 {'nic': (50.4, 110.3), 'granica': (7.3, 34.5), 'pomieszany': (49.1, 100.7), 'regula oslep': (44.8, 106.3), 'model oslep': (31.8, 84.8), 'regula ciekawosc': (43.7, 104.5), 'model ciekawosc': (31.6, 86.5), 'regula z chwytem': (43.7, 104.5)}
+    {'po_05s': ('regula ciekawosc', '-12.1 [-14.7; -9.5]', '-28%', 'ciek−oślep -0.2 [-1.5; +1.2]'), 'koniec': ('regula ciekawosc', '-18.0 [-22.6; -13.6]', '-17%', 'ciek−oślep +1.7 [-1.6; +4.9]')}
+losowe: nietknięty n 302 {'nic': (0.2, 0.2), 'granica': (1.4, 1.4), 'pomieszany': (20.7, 21.1), 'regula oslep': (0.9, 0.9), 'model oslep': (3.6, 3.6), 'regula ciekawosc': (1.0, 1.0), 'model ciekawosc': (9.5, 9.9), 'regula z chwytem': (1.0, 1.0)}
+    {'po_05s': ('nic', '+9.3 [+7.9; +10.8]', '5405%', 'ciek−oślep +5.9 [+4.6; +7.3]'), 'koniec': ('nic', '+9.7 [+8.3; +11.3]', '6009%', 'ciek−oślep +6.3 [+4.9; +7.7]')}
+chwyty: przesunięty n 131 {'nic': (12.1, 18.8), 'granica': (3.4, 7.8), 'pomieszany': (11.8, 18.3), 'regula oslep': (18.8, 32.5), 'model oslep': (14.4, 21.5), 'regula ciekawosc': (18.0, 30.8), 'model ciekawosc': (14.3, 19.8), 'regula z chwytem': (18.0, 30.8)}
+    {'po_05s': ('nic', '+2.2 [-0.2; +4.7]', '18%', 'ciek−oślep -0.1 [-0.8; +0.7]'), 'koniec': ('nic', '+1.0 [-1.1; +3.2]', '5%', 'ciek−oślep -1.6 [-3.3; +0.0]')}
+chwyty: przewrócony n 107 {'nic': (24.2, 44.5), 'granica': (8.0, 14.3), 'pomieszany': (25.0, 43.9), 'regula oslep': (31.2, 46.0), 'model oslep': (28.9, 36.5), 'regula ciekawosc': (29.0, 48.1), 'model ciekawosc': (28.9, 39.8), 'regula z chwytem': (29.0, 48.1)}
+    {'po_05s': ('nic', '+4.7 [+2.3; +7.1]', '19%', 'ciek−oślep +0.0 [-0.7; +0.7]'), 'koniec': ('nic', '-4.7 [-6.5; -2.9]', '-11%', 'ciek−oślep +3.3 [+1.6; +5.0]')}
+chwyty: uniesiony n 107 {'nic': (13.8, 64.3), 'granica': (3.8, 13.2), 'pomieszany': (13.5, 65.4), 'regula oslep': (10.6, 38.9), 'model oslep': (11.3, 66.2), 'regula ciekawosc': (11.5, 35.4), 'model ciekawosc': (12.6, 67.0), 'regula z chwytem': (11.5, 35.4)}
+    {'po_05s': ('regula ciekawosc', '+1.1 [-1.0; +3.5]', '9%', 'ciek−oślep +1.3 [+0.8; +1.7]'), 'koniec': ('regula ciekawosc', '+31.6 [+26.5; +36.8]', '89%', 'ciek−oślep +0.8 [+0.1; +1.5]')}
+chwyty: nietknięty n 55 {'nic': (3.5, 1.7), 'granica': (1.3, 1.9), 'pomieszany': (5.3, 5.8), 'regula oslep': (19.9, 39.2), 'model oslep': (17.4, 27.8), 'regula ciekawosc': (18.7, 35.5), 'model ciekawosc': (16.7, 21.5), 'regula z chwytem': (18.7, 35.5)}
+    {'po_05s': ('nic', '+13.2 [+11.8; +14.6]', '377%', 'ciek−oślep -0.8 [-2.2; +0.5]'), 'koniec': ('nic', '+19.9 [+18.0; +21.8]', '1203%', 'ciek−oślep -6.3 [-8.5; -4.2]')}
+DALEJ: True
+KONIEC Thu Dec 17 15:09:26 CET 2026

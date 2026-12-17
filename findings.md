@@ -4435,3 +4435,9 @@ Kryteria: PREREG.md (Iteracja 108, dopiski 1–8); plan `plans/E15.json`; analiz
 - **[VERIFIED z kodu]** Działanie to 3 liczby przy 6 stawach; szczęki zawsze zamknięte, wysokość stała. Obserwacja: x, y, kąt, obrys jednego przedmiotu. Model: 8 wejść, 3 wyjścia na płaszczyźnie. Przewrócenie, podniesienie i układanie są poza celem i obserwacją.
 - **[VERIFIED, górna granica z prawdziwą fizyką]** Ogólny tor chwytaka (6 punktów × 6 liczb), jeden planista i jeden koszt: 7 z 9 czynności w 4 z 4 układów, podniesienie 0 z 4, wieża 0 z 4. Na 10 000 ruchów na oślep klocek uniesiony 2 razy.
 - **[HYPOTHESIS]** Wspólny model na punktach 3D i ogólnym ruchu pozwoli przewidywać wstrzymany rodzaj czynności. Niesprawdzone; projekt `to_human/E25_PROJEKT.md`.
+
+### 1zz-z. E26, etap 1 — jeden model ogólnych ruchów, jeden robot roboczy (Iteracja 127) (2026-12-17 15:10, zegar systemowy)
+- **[VERIFIED, jedno ziarno 144, tylko sprawdzenie działania, logs/E26/etap1/analiza.json]** Model uczony na 1000 własnych ogólnych ruchów przewiduje 0,5 s po dotyku lepiej od reguły bez nauki: przesunięty 17,8 wobec 20,6 mm, przewrócony 31,6 wobec 43,7. Na końcu ruchu przy przesunięciu bez różnicy.
+- **[VERIFIED, jedno ziarno]** Uniesienia nie widział ani razu i go nie przewiduje: 67,0 mm wobec 35,4 u reguły i 64,3 u „nic się nie rusza”.
+- **[VERIFIED, jedno ziarno]** Ciekawość z niezgody trzech modeli: przedmiot poruszony w 82% zamiast 29% ruchów, ale bez lepszych przewidywań i bez odkrycia chwytu.
+- **[HYPOTHESIS]** Składanie sił z osobnych dotyków może pozwolić przenieść wiedzę z pojedynczych dotyków na chwyt. Niesprawdzone na uniesieniach.

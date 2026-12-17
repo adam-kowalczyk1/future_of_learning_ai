@@ -2,6 +2,10 @@
 
 Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny test ze zmianą znaku po ziarnach (12 ziaren → minimum 1/4096), chyba że napisano inaczej. Szczegóły i pełne liczby: `findings.md` (sekcje 1z–1zg), raporty `to_human/RAPORT_E*.md`.
 
+## E26, etap 1 — jeden model ogólnych ruchów (Iteracja 127, 2026-12-17 15:10)
+- **Stan:** skończony na jednym robocie, bez werdyktu. Warunek dalszego kroku spełniony; uniesień model nie przewiduje.
+- **Raport:** `to_human/RAPORT_E26_1.md`.
+
 ## E25 — umiejętność czy tylko pchanie (Iteracja 126, 2026-12-17 11:28)
 - **Stan:** audyt i pilot skończone, bez werdyktu. Pełne biegi wstrzymane na polecenie użytkownika.
 - **Raport:** `to_human/RAPORT_E25.md` i `.html`, projekt `to_human/E25_PROJEKT.md`.

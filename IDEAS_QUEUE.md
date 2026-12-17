@@ -7,7 +7,7 @@ Warunki stałe: (a) bramka nowości PRZED prerejestracją — `ZNANE` / `CZĘŚC
 
 ## STAN 2026-12-17 11:28: po E25 (audyt)
 - **WSTRZYMANE przez użytkownika: pełne biegi E22 i E24.** Pierwszeństwo: ogólna przestrzeń ruchu i jeden model świata (`to_human/E25_PROJEKT.md`).
-- **Do decyzji użytkownika:** etap 1 projektu: jeden robot roboczy, ogólne ruchy, punkty 3D z symulatora, kontrola „dotknięty punkt jedzie z chwytakiem”.
+- **Etap 1 zrobiony (E26, jeden robot):** warunek spełniony, ale model nie przewiduje uniesień. **Do decyzji użytkownika:** przed etapem 2 tania próba na zapisanych przeżyciach: czy model składający siły z osobnych dotyków przewiduje chwyt, którego nie widział.
 
 ## STAN 2026-12-17 02:48: po E21, E22-0 i E23
 - **Pełny E22 (wstrzymany)** (planista liczący szansę ukończenia wobec dostrojonej stałej ostrożności). PREREG Iteracja 125, ziarna 510–533. Próba techniczna kompletna, szacunek 2–4 h.
