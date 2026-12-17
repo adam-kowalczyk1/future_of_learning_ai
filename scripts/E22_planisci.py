@@ -5,6 +5,9 @@
   C   największa szansa ukończenia: Σ po możliwych skutkach  [brak naruszenia] · V(stan, pozostałe ruchy − 1)
   C0  jak C, ale z błędem stałym: oddziela lepszą DECYZJĘ od lepszej OCENY NIEPEWNOŚCI
   D   jak C i może wykonać ruch sprawdzający, gdy spodziewany zysk z poznania świata przewyższa koszt: V(r) − V(r − 1) i ryzyko
+  CL  kontrola: jak C, ale niepewności są przetasowane między ruchami (ten sam rozkład, zero wiedzy, który ruch jest ryzykowny)
+  S0…S1.5  stała ostrożność z każdym mnożnikiem siatki; S* = najlepszy z nich, wybrany po fakcie w analizie
+  PR  górna granica: prawdziwy skutek pierwszego ruchu z kopii symulatora (robot tego nie ma)
 V uczy się wyłącznie z zadań wyobrażonych: świat = własny model + własne dawne pomyłki; 0 nowych interakcji.
   python scripts/E22_planisci.py pilot --ziarna 134-134"""
 import argparse
@@ -18,11 +21,12 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import E22_niepewnosc as N  # noqa: E402
+import E22_wybor as WYB  # noqa: E402
 from E21 import *  # noqa: E402,F401,F403
 
 G, P, T, E9, SK, Z, Z1, D1, H, SYM = N.G, N.P, N.T, N.E9, N.SK, N.Z, N.Z1, N.D1, N.H, N.P.SYM
 MAX_P, ILE, N_POM, MNOZ = P.MAX_P, 16, 16, (0.0, 0.5, 0.75, 1.0, 1.5)
-PLANISCI = ("A", "S", "B", "C0", "C", "D")
+PLANISCI = ("A", *(f"S{x:g}" for x in MNOZ), "B", "C0", "C", "CL", "D", "PR")  # S = S{dostrojony mnożnik}, bez osobnych prób
 
 
 def cechy_v(cel, st, r):
@@ -75,6 +79,8 @@ class Planista:
         """Możliwe stany po każdym z ruchów [n, N_POM, 3]."""
         s0 = np.tile(st, (len(A0), 1)); y = np.asarray(rob(s0, *A0.T)); i = rng.choice(len(s.S.X), N_POM, replace=False)
         v = s.S.ocen(E9.cechy(s0, *A0.T, SYM), rob) if miara != "stała" else {"stała": np.tile(s.S.sr, (len(A0), 1))}
+        if s.kto == "CL":
+            v = {miara: v[miara][rng.permutation(len(A0))]}
         E = N.probki(s.S, v, miara, i) * s.mn
         return E9.nastepny(np.repeat(s0, N_POM, 0), np.repeat(A0[:, 0], N_POM), (y[:, None] + E).reshape(-1, 3)).reshape(len(A0), N_POM, 3)
 
@@ -82,8 +88,9 @@ class Planista:
         A, J = P.planuj(rob, w, cel, st, rng, H); k = np.argsort(J)[:ILE]; A, J = A[k], J[k]
         if s.kto == "A":
             return A[0, 0]
-        s1 = s.skutki(rob, st, A[:, 0], rng, "stała" if s.kto in ("S", "C0") else s.S.naj); zle = N.narusza_droga(cel, np.asarray(st), s1, 0.002)
-        if s.kto in ("S", "B"):
+        stala = s.kto == "C0" or s.kto.startswith("S")
+        s1 = s.prawda(st, A)[:, None] if s.kto == "PR" else s.skutki(rob, st, A[:, 0], rng, "stała" if stala else s.S.naj); zle = N.narusza_droga(cel, np.asarray(st), s1, 0.002)
+        if s.kto == "B" or s.kto.startswith("S"):
             og = A[np.repeat(np.arange(len(A)), N_POM), 1:]
             Jd = N.przebieg(rob, w, cel, s1.reshape(-1, 3), og).reshape(len(A), N_POM)
             return A[int(np.argmin((np.minimum(Jd, P.KARA) + P.KARA * zle).mean(1))), 0]
@@ -200,14 +207,13 @@ def jednostka(sc, seed, f, swiatow=6):
         if j >= swiatow:
             break
         for kto in PLANISCI:
-            w, kl = G.swiat(u, 970_000_000 + 1000 * seed + 10 * int(sc[1]) + j); rob = N.Robot(m)
+            z_ = 970_000_000 + 1000 * seed + 10 * int(sc[1]) + j; w, kl = G.swiat(u, z_); w2 = G.swiat(u, z_)[0]; rob = N.Robot(m)
             for iz, zad in enumerate(P.ZADANIA):
                 s_ = [seed, 226, int(sc[1]), j, iz, 0]; cel = Z.zadanie(zad, np.random.default_rng(s_), kl.half); rob.reset(); w.rng = np.random.default_rng([*s_, 1])
                 for x, y in zip(*T.sesja(w, kl, np.random.default_rng([*s_, 2]), Z1.K_DIAG)[:2]):
                     rob.obserwuj(x, y)
-                w.rng = np.random.default_rng([*s_, 3]); pl = Planista(kto, S, V, mn["S" if kto in ("S", "C0") else "B"] if kto != "A" else 1.0)
-                if kto in ("C", "C0", "D"):
-                    pl.mn = 1.0  # tu błąd ma być prawdziwy, a nie zawyżony na wszelki wypadek
+                w.rng = np.random.default_rng([*s_, 3]); pl = Planista(kto, S, V, mn["B"] if kto == "B" else float(kto[1:]) if kto[0] == "S" else 1.0)  # w C, CL, C0, D błąd ma być prawdziwy, a nie zawyżony
+                pl.prawda = lambda st, A: WYB.skutki(w, w2, st, A)
                 R.append(dict(planista=kto, swiat=j, zadanie=zad, **proba(pl, rob, w, cel, np.random.default_rng([*s_, 4])), sprawdzajacych=pl.diag))
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(json.dumps(dict(seed=seed, sc=sc, K=m.K, mnozniki=mn, nauka_s=t_n, V=dict(strata=V.strata, strata_stala=V.strata_stala, lam=V.lam), wyniki=R), ensure_ascii=False))

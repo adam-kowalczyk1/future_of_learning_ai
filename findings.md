@@ -4411,3 +4411,10 @@ Kryteria: PREREG.md (Iteracja 108, dopiski 1–8); plan `plans/E15.json`; analiz
 - **[VERIFIED, drugorzędne, 12 ziaren]** 4000 pchnięć: T3 wobec K3 −4,3% [−6,2; −2,3], cała przewaga ze świata stałego; zadania CREATE − K2 −0,017 [−0,049; +0,012].
 - **[VERIFIED, eksploracyjne, logs/E21/bieg/diagnoza, rozwoj]** Informacja dla pierwszej osi gotowa po 150 pchnięciach (mediana), potwierdzenie trwa kolejne 310–370. Pierwsza oś nie przyspiesza następnej: +34 [−42; +112]. Po 4000 przestrzeń osi niesie prawie całą informację w S3 (0,78 wobec 0,79), ale czyste jest 54% osi; w S4 długość klocka nieodkryta. Planista z prawdziwą dynamiką na 16 propozycjach: 0,39–0,50 → 0,67–0,71 u każdego modelu.
 - **[INFERRED]** Ograniczeniem działania jest dokładność modelu na ruchach wybieranych przez planistę, nie liczba osi.
+
+### 1zz-w. E22-0 — czy robot wie, kiedy się pomyli, i ile ta wiedza jest warta (Iteracja 123) (2026-12-17 01:24, zegar systemowy)
+- **[VERIFIED, logs/E22/diagnoza/analiza.json, 24 ziarna, rozpoznanie na światach z E21]** Robot umie ocenić wielkość własnego błędu: korelacja 0,62 [0,61; 0,64] na wybranych ruchach, z pamięci 1000 pchnięć. Prawie nie poprawia to przewidywania naruszeń (ROC +0,027) ani porażki całej próby (0,57–0,58).
+- **[VERIFIED]** Jakość oceny i jakość decyzji to dwie różne rzeczy: przy 48 zróżnicowanych propozycjach ta dobra ocena dała 0,453 wobec 0,517 przy stałej ostrożności (−0,065 [−0,101; −0,028]), bo próby kończyły się brakiem ruchów (41% wobec 18%).
+- **[VERIFIED, logs/E22/wybor/analiza.json]** Przy 16 najlepszych propozycjach: obecny 0,448, prosta statystyka 0,495, **oceniona wielkość 0,597**, ranking z własnych pomyłek 0,543, oceniony kierunek 0,450. Z prawdziwą wielkością 0,722, z prawdziwą stroną 0,696, z prawdziwym skutkiem pierwszego ruchu 0,830. Brakuje tu stałej ostrożności na tych samych 16 propozycjach, więc nie wiadomo, ile daje samowiedza, a ile sama ostrożność.
+- **[VERIFIED]** Robot nie umie przewidzieć, w którą stronę się pomyli: zysk na własnych przeżyciach 0,000.
+- **[INFERRED]** Najwięcej do odzyskania leży w dokładności skutku pierwszego ruchu, nie w szukaniu dłuższych planów.
