@@ -85,3 +85,28 @@ Pamięć, ciekawość czy model mogą tu przyspieszyć najwyżej dwa razy.
 4. **[H]** Zasłonięcie kredki (niewidoczny etap) zabierze tę przewagę, choć świat i ruchy są te same.
 5. **[H]** Przetasowanie wyników między próbami sprowadzi metody z pamięcią do poziomu losu.
 6. **[H]** Robot: pamięć najwyższego położenia przedmiotu da podniesienia w 1000 ruchach, w których los i ciekawość nie dały żadnego.
+
+## 7. Co pokazały pomiary (dopisane 18 grudnia ok. 0:20, po FLOWER i FLOWER-2)
+
+| Przewidywanie z części 6 | Wynik |
+|---|---|
+| 1. Wiedza i kompetencja się rozejdą | **tak.** Ciekawość (B2) przewiduje najlepiej (0,31 wobec 0,87 u F), a nie osiąga celu w żadnym świecie |
+| 2. Gdy błąd widać od razu, wygra prosta metoda | **nie całkiem.** CMA-ES i poprawianie najlepszej próby dochodzą do celu w 83% światów, ale w medianie po 208–270 próbach; planowanie modelem po 30 |
+| 3. Gdy trzeba chwycić kredkę, wygrają rzadkie skutki | **nie.** Wygrało planowanie modelem; same rzadkie skutki (N) nie lepsze od losu |
+| 4. Zasłonięcie kredki zabierze przewagę | **tak**, −0,35 punktu |
+| 5. Przetasowanie wyników sprowadzi do losu | **tak** |
+
+**Poprawka do części 3.** Spodziewałem się, że trzeba czegoś na kształt V(a), z niepewnością i rekordem do pobicia. Wystarczyło coś prostszego: **wybierz próbę, której wyobrażony skutek jest najbliżej zamiaru**, pod warunkiem że wyobrażenie pochodzi z modelu uczonego na własnych porażkach. Dodanie niepewności (oczekiwana poprawa) nie dało pewnego zysku. Losowanie jednego modelu z pięciu (Thompson) dało go nieco więcej.
+
+**Dlaczego to działa, skoro twierdzenie 1 mówi o igle w stogu?** Bo w trybie S porażki **nie** wyglądają tak samo: przesunięta kredka i krótka kreska są widoczne. Model uczy się z nich, jak ruch zmienia położenie kredki i kiedy powstaje ślad. Potem może sobie wyobrazić ruch, którego jeszcze nie wykonał. To jest przejście od iloczynu do sumy z twierdzenia 2, tylko wykonane przez model, a nie przez spis prób.
+
+**Gdzie i dlaczego przestało działać.** W trybie H pierwszy ślad zdarza się w 0,3% prób, a w 400 próbach zamiaru nie osiągnął nikt. Wyobraźnia jest tak dobra jak doświadczenia: nie da się wyobrazić skutku, którego ani razu nie było blisko (część 5, punkt 5). Ten sam problem ma robot E26: jego modele po 2000 ruchach wyobrażają sobie przedmiot najwyżej 24 mm nad stołem.
+
+**Uproszczony opis, który zgadza się z danymi:**
+
+1. Zamiar g jest dany. Uczeń widzi skutek y każdej próby, także nieudanej.
+2. Model skutków f̂ uczy się na parach (próba, skutek), najlepiej na **ostatnich, bliskich** próbach (hipoteza L, w trakcie sprawdzania).
+3. Następna próba: a = argmin d(φ(f̂(a)), g) po kandydatach wokół dotychczasowych prób.
+4. Postęp jest możliwy, dopóki (i) jakaś porażka zmienia widoczny skutek w stronę zamiaru i (ii) model potrafi to uogólnić na sąsiednie próby.
+
+To nie jest nowa teoria. To zwykłe sterowanie predykcyjne z modelem uczonym na bieżąco (w sterowaniu: model lokalny i uczenie iteracyjne; w uczeniu maszynowym: optymalizacja z modelem zastępczym). **Nowe jest tylko to, że w naszym projekcie właśnie tego brakowało:** robot E26 miał model świata, ale nie używał go do wybierania prób pod zamiar.
