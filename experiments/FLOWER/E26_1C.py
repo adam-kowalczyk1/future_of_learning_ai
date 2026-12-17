@@ -71,7 +71,7 @@ if __name__ == "__main__":
     if a.co == "dane":
         dane()
     elif a.co == "nauka":
-        with Pool(5) as p:
+        with Pool(3) as p:  # ok. 4 GB pamięci na proces
             for w in p.imap_unordered(ucz, [(r, j) for j in range(3) for r in REG]):
                 print(time.strftime("%H:%M:%S"), w, flush=True)
     else:
