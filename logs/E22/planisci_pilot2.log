@@ -1,0 +1,52 @@
+S3 dwie 134 nauka z pamięci 650 s {'S': 0.5, 'S_krzywa': {'0.0': 0.35555555555555557, '0.5': 0.5555555555555556, '0.75': 0.5555555555555556, '1.0': 0.4888888888888889, '1.5': 0.4222222222222222}, 'B': 0.5, 'B_krzywa': {'0.0': 0.35555555555555557, '0.5': 0.6222222222222222, '0.75': 0.6, '1.0': 0.5111111111111111, '1.5': 0.5333333333333333}} strata V 0.487 wobec stałej 0.687
+   A {'sukces': 0.44, 'naruszenie': 0.5, 'pchniec': 4.5, 'plan_ms': 133.24, 'sprawdzajacych': 0.0}
+   S0 {'sukces': 0.33, 'naruszenie': 0.61, 'pchniec': 4.06, 'plan_ms': 159.26, 'sprawdzajacych': 0.0}
+   S0.5 {'sukces': 0.44, 'naruszenie': 0.5, 'pchniec': 4.11, 'plan_ms': 155.92, 'sprawdzajacych': 0.0}
+   S0.75 {'sukces': 0.5, 'naruszenie': 0.44, 'pchniec': 4.61, 'plan_ms': 157.53, 'sprawdzajacych': 0.0}
+   S1 {'sukces': 0.56, 'naruszenie': 0.39, 'pchniec': 5.83, 'plan_ms': 159.1, 'sprawdzajacych': 0.0}
+   S1.5 {'sukces': 0.61, 'naruszenie': 0.33, 'pchniec': 6.33, 'plan_ms': 159.37, 'sprawdzajacych': 0.0}
+   B {'sukces': 0.44, 'naruszenie': 0.5, 'pchniec': 4.72, 'plan_ms': 151.91, 'sprawdzajacych': 0.0}
+   C0 {'sukces': 0.61, 'naruszenie': 0.33, 'pchniec': 4.56, 'plan_ms': 123.8, 'sprawdzajacych': 0.0}
+   C {'sukces': 0.61, 'naruszenie': 0.28, 'pchniec': 6.22, 'plan_ms': 126.29, 'sprawdzajacych': 0.0}
+   CL {'sukces': 0.39, 'naruszenie': 0.61, 'pchniec': 2.94, 'plan_ms': 119.49, 'sprawdzajacych': 0.0}
+   D {'sukces': 0.5, 'naruszenie': 0.44, 'pchniec': 4.22, 'plan_ms': 148.47, 'sprawdzajacych': 0.0}
+   PR {'sukces': 0.83, 'naruszenie': 0.06, 'pchniec': 6.0, 'plan_ms': 782.31, 'sprawdzajacych': 0.0}
+S4 cztery 134 nauka z pamięci 479 s {'S': 0.75, 'S_krzywa': {'0.0': 0.3333333333333333, '0.5': 0.4222222222222222, '0.75': 0.5111111111111111, '1.0': 0.4666666666666667, '1.5': 0.5111111111111111}, 'B': 0.5, 'B_krzywa': {'0.0': 0.3333333333333333, '0.5': 0.5777777777777777, '0.75': 0.5777777777777777, '1.0': 0.5333333333333333, '1.5': 0.4888888888888889}} strata V 0.573 wobec stałej 0.668
+   A {'sukces': 0.33, 'naruszenie': 0.39, 'pchniec': 8.39, 'plan_ms': 109.2, 'sprawdzajacych': 0.0}
+   S0 {'sukces': 0.44, 'naruszenie': 0.33, 'pchniec': 6.72, 'plan_ms': 114.03, 'sprawdzajacych': 0.0}
+   S0.5 {'sukces': 0.61, 'naruszenie': 0.22, 'pchniec': 7.39, 'plan_ms': 111.22, 'sprawdzajacych': 0.0}
+   S0.75 {'sukces': 0.5, 'naruszenie': 0.33, 'pchniec': 6.94, 'plan_ms': 111.3, 'sprawdzajacych': 0.0}
+   S1 {'sukces': 0.56, 'naruszenie': 0.0, 'pchniec': 10.56, 'plan_ms': 107.44, 'sprawdzajacych': 0.0}
+   S1.5 {'sukces': 0.67, 'naruszenie': 0.11, 'pchniec': 9.67, 'plan_ms': 109.93, 'sprawdzajacych': 0.0}
+   B {'sukces': 0.5, 'naruszenie': 0.22, 'pchniec': 8.33, 'plan_ms': 108.44, 'sprawdzajacych': 0.0}
+   C0 {'sukces': 0.56, 'naruszenie': 0.11, 'pchniec': 8.56, 'plan_ms': 81.7, 'sprawdzajacych': 0.0}
+   C {'sukces': 0.61, 'naruszenie': 0.17, 'pchniec': 8.44, 'plan_ms': 84.06, 'sprawdzajacych': 0.0}
+   CL {'sukces': 0.44, 'naruszenie': 0.28, 'pchniec': 8.22, 'plan_ms': 97.24, 'sprawdzajacych': 0.0}
+   D {'sukces': 0.39, 'naruszenie': 0.17, 'pchniec': 10.89, 'plan_ms': 108.71, 'sprawdzajacych': 4.83}
+   PR {'sukces': 0.72, 'naruszenie': 0.11, 'pchniec': 6.94, 'plan_ms': 540.69, 'sprawdzajacych': 0.0}
+S3 dwie 135 nauka z pamięci 233 s {'S': 1.0, 'S_krzywa': {'0.0': 0.4222222222222222, '0.5': 0.4666666666666667, '0.75': 0.5111111111111111, '1.0': 0.5333333333333333, '1.5': 0.4444444444444444}, 'B': 1.0, 'B_krzywa': {'0.0': 0.4222222222222222, '0.5': 0.4666666666666667, '0.75': 0.5333333333333333, '1.0': 0.6, '1.5': 0.5111111111111111}} strata V 0.496 wobec stałej 0.635
+   A {'sukces': 0.39, 'naruszenie': 0.61, 'pchniec': 2.94, 'plan_ms': 61.05, 'sprawdzajacych': 0.0}
+   S0 {'sukces': 0.56, 'naruszenie': 0.44, 'pchniec': 3.56, 'plan_ms': 66.79, 'sprawdzajacych': 0.0}
+   S0.5 {'sukces': 0.5, 'naruszenie': 0.44, 'pchniec': 3.83, 'plan_ms': 67.41, 'sprawdzajacych': 0.0}
+   S0.75 {'sukces': 0.61, 'naruszenie': 0.28, 'pchniec': 5.61, 'plan_ms': 69.9, 'sprawdzajacych': 0.0}
+   S1 {'sukces': 0.61, 'naruszenie': 0.39, 'pchniec': 5.11, 'plan_ms': 67.81, 'sprawdzajacych': 0.0}
+   S1.5 {'sukces': 0.5, 'naruszenie': 0.44, 'pchniec': 6.33, 'plan_ms': 68.36, 'sprawdzajacych': 0.0}
+   B {'sukces': 0.72, 'naruszenie': 0.17, 'pchniec': 7.72, 'plan_ms': 68.86, 'sprawdzajacych': 0.0}
+   C0 {'sukces': 0.44, 'naruszenie': 0.56, 'pchniec': 4.11, 'plan_ms': 67.09, 'sprawdzajacych': 0.0}
+   C {'sukces': 0.56, 'naruszenie': 0.39, 'pchniec': 5.72, 'plan_ms': 68.05, 'sprawdzajacych': 0.0}
+   CL {'sukces': 0.61, 'naruszenie': 0.33, 'pchniec': 5.06, 'plan_ms': 62.72, 'sprawdzajacych': 0.0}
+   D {'sukces': 0.56, 'naruszenie': 0.39, 'pchniec': 5.72, 'plan_ms': 62.34, 'sprawdzajacych': 0.0}
+   PR {'sukces': 0.72, 'naruszenie': 0.22, 'pchniec': 5.22, 'plan_ms': 353.84, 'sprawdzajacych': 0.0}
+S4 cztery 135 nauka z pamięci 227 s {'S': 1.5, 'S_krzywa': {'0.0': 0.37777777777777777, '0.5': 0.35555555555555557, '0.75': 0.37777777777777777, '1.0': 0.26666666666666666, '1.5': 0.4}, 'B': 1.0, 'B_krzywa': {'0.0': 0.37777777777777777, '0.5': 0.3333333333333333, '0.75': 0.37777777777777777, '1.0': 0.4222222222222222, '1.5': 0.4}} strata V 0.439 wobec stałej 0.649
+   A {'sukces': 0.28, 'naruszenie': 0.72, 'pchniec': 2.94, 'plan_ms': 59.94, 'sprawdzajacych': 0.0}
+   S0 {'sukces': 0.33, 'naruszenie': 0.67, 'pchniec': 3.72, 'plan_ms': 66.62, 'sprawdzajacych': 0.0}
+   S0.5 {'sukces': 0.39, 'naruszenie': 0.56, 'pchniec': 4.39, 'plan_ms': 66.79, 'sprawdzajacych': 0.0}
+   S0.75 {'sukces': 0.56, 'naruszenie': 0.44, 'pchniec': 5.61, 'plan_ms': 67.08, 'sprawdzajacych': 0.0}
+   S1 {'sukces': 0.44, 'naruszenie': 0.44, 'pchniec': 5.72, 'plan_ms': 67.06, 'sprawdzajacych': 0.0}
+   S1.5 {'sukces': 0.67, 'naruszenie': 0.33, 'pchniec': 7.0, 'plan_ms': 68.06, 'sprawdzajacych': 0.0}
+   B {'sukces': 0.39, 'naruszenie': 0.28, 'pchniec': 9.0, 'plan_ms': 68.6, 'sprawdzajacych': 0.0}
+   C0 {'sukces': 0.44, 'naruszenie': 0.5, 'pchniec': 3.5, 'plan_ms': 60.34, 'sprawdzajacych': 0.0}
+   C {'sukces': 0.56, 'naruszenie': 0.44, 'pchniec': 4.83, 'plan_ms': 60.25, 'sprawdzajacych': 0.0}
+   CL {'sukces': 0.39, 'naruszenie': 0.56, 'pchniec': 4.0, 'plan_ms': 59.86, 'sprawdzajacych': 0.0}
+   D {'sukces': 0.56, 'naruszenie': 0.44, 'pchniec': 4.83, 'plan_ms': 59.73, 'sprawdzajacych': 0.0}
+   PR {'sukces': 0.78, 'naruszenie': 0.17, 'pchniec': 5.33, 'plan_ms': 356.2, 'sprawdzajacych': 0.0}

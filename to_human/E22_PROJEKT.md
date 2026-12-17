@@ -52,8 +52,12 @@ Planista D dolicza cenę ruchu sprawdzającego: utratę jednego ruchu i ryzyko. 
 
 **Potwierdzone**, gdy spełnione są dwa pierwsze. **Odrzucone**, gdy na pewno C − S < +0,05. Jakość oceny niepewności (korelacja, pokrycie 50/80/95%, przewidywanie naruszeń) podajemy w osobnej tabeli i nie mieszamy z sukcesem.
 
-## Próba techniczna (2 życia, 18 zadań na planistę, bez wniosków)
-Planiści działają bez błędów. Nauka z pamięci trwa 285–650 s na życie. Pierwsza wersja D sprawdzała świat 3–5 razy na zadanie i traciła na tym. Dodaliśmy cenę ruchu, po czym w jednym powtórzonym życiu nie wykonała żadnego sprawdzenia.
+## Próba techniczna (4 życia, 72 zadania na planistę, bez wniosków)
+Cały kod działa bez błędów, razem z kontrolą, wszystkimi stałymi ostrożnościami i górną granicą. Pełny bieg potrwa według szacunku **2–4 h na Macu, 0 USD**.
+
+Dwie słabości widać już teraz:
+- **Planista D bywa zbyt ciekawski.** W jednym z czterech żyć sprawdzał świat prawie 5 razy na zadanie.
+- **Dostrajanie ostrożności na wyobrażonych zadaniach jest chwiejne.** Dlatego porównanie z S\* jest konieczne.
 
 ## Co mogłoby obalić pomysł
 - C nie wygrywa z C0: cały zysk daje lepsza decyzja, a ocena własnej niepewności jest zbędna.

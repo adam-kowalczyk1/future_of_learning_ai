@@ -2880,3 +2880,9 @@ Wszystko EKSPLORACYJNE albo drugorzędne. Raport: `to_human/RAPORT_E21.md`, `.ht
 
 ### Dopisek 1 do Iteracji 125 (E22) — po wynikach części C, przed biegiem (2026-12-17 01:24, zegar systemowy)
 Bez zmian w planistach, testach, progach i przewidywaniach. Część C wzmacnia powód, dla którego S musi wybierać z tych samych 16 propozycji co B i C: bez tego nie da się odróżnić samowiedzy od ostrożności. Ranking (0,543) nie wchodzi do głównego porównania, bo był słabszy od oceny wielkości (−0,054 [−0,099; −0,009], eksploracyjnie).
+
+### Dopisek 2 do Iteracji 125 (E22) — próba techniczna kompletnego kodu (2026-12-17 03:33, zegar systemowy; pełny bieg NIEURUCHOMIONY)
+**Zakres:** ziarna robocze 134–135, S3 i S4, 18 prób na planistę w każdym życiu, razem 72. Bez błędów. Dopisane i sprawdzone: wszystkie mnożniki stałej (S oraz S\*), kontrola z przetasowaną niepewnością (CL), prawdziwy pierwszy ruch (PR). Pliki: `logs/E22/planisci/`, `logs/E22/planisci_pilot2.log`; wcześniejsza próba: `logs/E22/planisci_pilot1/`.
+**Nie wyciągam wniosków o planistach** (2 ziarna). Co widziałem, zakresy z 4 żyć: A 0,28–0,44; S0 0,33–0,56; S0,5 0,39–0,61; S0,75 0,50–0,61; S1 0,44–0,61; S1,5 0,50–0,67; B 0,39–0,72; C0 0,44–0,61; C 0,56–0,61; CL 0,39–0,61; D 0,39–0,56; PR 0,72–0,83.
+**Uwagi techniczne, bez zmiany projektu:** (1) D w jednym z 4 żyć wykonał średnio 4,8 ruchu sprawdzającego na zadanie, w pozostałych 0, więc reguła ceny jest niestabilna; (2) mnożniki S i B dobierane na 45 wyobrażonych próbach różnią się między życiami od 0,5 do 1,5, dlatego porównanie z S\* jest konieczne.
+**Czas:** nauka z pamięci 4–11 min i próby 3–5 min na życie w pilocie (w biegu dwa razy więcej prób). Szacunek pełnego biegu: 2–4 h przy 5 procesach, 0 USD, niepewny.

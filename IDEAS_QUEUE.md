@@ -6,7 +6,7 @@ Ostatnia aktualizacja: 2026-12-03 09:35 (cel v4: priorytet nowości). Zakończon
 Warunki stałe: (a) bramka nowości PRZED prerejestracją — `ZNANE` / `CZĘŚCIOWO ZNANE` / `NIE ZNALAZŁEM`, szukać też pod nazwą zjawiska ogólnego; `ZNANE` tylko jako kontrola; (b) punkt odniesienia obejmuje najlepszą tanią metodę klasyczną (kompresory dla bpb; n-gram klasowy 59,6% dla gramatyki); (c) każda strona strojona z optimum wewnątrz siatki; (d) ENERGIA ≠ FLOPs; (e) czas zmierzony zegarem na spokojnej maszynie; (f) pierwszy test tani i zabójczy; (g) src/eval/ nietykalne po zapisaniu sumy.
 
 ## STAN 2026-12-17 02:48: po E21, E22-0 i E23
-- **Do decyzji użytkownika: pełny E22** (planista liczący szansę ukończenia wobec dostrojonej stałej ostrożności). PREREG Iteracja 125, ziarna 510–533. Najpierw próba techniczna nowych kontroli.
+- **Do decyzji użytkownika: pełny E22** (planista liczący szansę ukończenia wobec dostrojonej stałej ostrożności). PREREG Iteracja 125, ziarna 510–533. Próba techniczna kompletna, szacunek 2–4 h.
 - **Z E23:** (1) oczy w nowych barwach: skąd wziąć różnorodność bez etykiet z symulatora; (2) brakujące ramię V0 w nowym wyglądzie, żeby oddzielić oczy od fizyki; (3) rozpoznawanie rzeczy obcych („nie wiem”) zamiast zgadywania znanej przyczyny.
 - **E24:** tylko teoria i projekt, nieuruchomiony.
 - **Zużyte ziarna:** 480–503 (E21, E22-0), 540–563 (E23). Zarezerwowane: 510–533 (E22).
