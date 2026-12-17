@@ -31,3 +31,12 @@ def test_model_uczy_sie_pchniecia():
     with torch.no_grad():
         C, _ = M.rozwin(m, X["c"][:, 0], X["R"][:, 0], X["P"], X["N"], X["kt"], X["G"], X["jaw"])
     e = (C[:, -1] - X["c"][:, -1]).norm(dim=-1).mean(); assert e < 0.4 * (X["c"][:, 0] - X["c"][:, -1]).norm(dim=-1).mean()
+
+
+def test_model_skladany_dodaje_dotyki():
+    """M1: ruch od dwóch dotyków = suma ruchów od każdego z osobna (ponad to, co robi sama bryła)."""
+    from src.learning.ruch_skladany import Suma
+    z, jaw = _pchniecie(); X = D.paczka([z], jaw); torch.manual_seed(0); m = Suma(h=32, hb=16, ile=192).eval(); t = 45; st = (X["c"][:, t], X["R"][:, t], torch.zeros(1, 3), torch.eye(3)[None], X["P"], X["N"], X["kt"]); G0, G1 = X["G"][:, t], X["G"][:, t + 1]; J = X["jaw"][0, :, 0] > 0.5; daleko = torch.tensor([0.0, 0.0, 5.0])
+    f = lambda a, b: m(*st, torch.where((J & a | ~J & b)[:, None], G0, G0 + daleko), torch.where((J & a | ~J & b)[:, None], G1, G1 + daleko), X["jaw"])[0] - st[0]; T, F = torch.ones_like(J), torch.zeros_like(J)
+    with torch.no_grad():
+        assert torch.allclose(f(T, T) - f(F, F), f(T, F) + f(F, T) - 2 * f(F, F), atol=1e-6)

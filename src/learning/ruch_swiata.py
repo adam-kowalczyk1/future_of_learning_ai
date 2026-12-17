@@ -96,9 +96,9 @@ def punkty(c, R, P, kt):
     q = torch.gather(P, 1, kt[..., None].expand(-1, -1, 3)); return c[:, :, None] + torch.einsum("bki,btji->btkj", q, R)
 
 
-def ucz(D, seed, kroki=3000, start=None, dalej=None, lr=2e-3, B=256, dev="cpu", pomieszaj=False, **model):
+def ucz(D, seed, kroki=3000, start=None, dalej=None, lr=2e-3, B=256, dev="cpu", pomieszaj=False, klasa=None, **model):
     """D: dict tensorów c [n, T+1, 3], R, G [n, T+1, M, 3], P, N, kt, jaw. Najpierw pojedyncze kroki z szumem, potem rozwijanie po 8 kroków. pomieszaj: kontrola z ruchem chwytaka z innej interakcji."""
-    torch.manual_seed(seed); g = torch.Generator().manual_seed(seed); m = Model(**model).to(dev)
+    torch.manual_seed(seed); g = torch.Generator().manual_seed(seed); m = (klasa or Model)(**model).to(dev)
     if start is not None:
         m.load_state_dict(start.state_dict())
     n, T = D["c"].shape[0], D["c"].shape[1] - 1; X = punkty(D["c"], D["R"], D["P"], D["kt"]); ruch = (X[:, 1:] - X[:, :-1]).norm(dim=-1).amax(-1)

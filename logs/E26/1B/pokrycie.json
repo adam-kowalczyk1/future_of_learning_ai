@@ -1,0 +1,78 @@
+{
+ "oslep": {
+  "dotyk jednej lub dwóch szczęk": {
+   "krokow": 2553,
+   "ruchow": 271
+  },
+  "dotyk obu szczęk naraz": {
+   "krokow": 208,
+   "ruchow": 36
+  },
+  "obie szczęki z przeciwnych stron (bok–bok)": {
+   "krokow": 10,
+   "ruchow": 5
+  },
+  "ściskanie: obie wchodzą > 1 mm z przeciwnych stron": {
+   "krokow": 2,
+   "ruchow": 2
+  },
+  "dotyk boku i chwytak w górę > 1 mm/krok": {
+   "krokow": 550,
+   "ruchow": 173
+  },
+  "ściskanie i chwytak w górę > 1 mm/krok": {
+   "krokow": 0,
+   "ruchow": 0
+  },
+  "dotyk i przedmiot w górę > 1 mm/krok": {
+   "krokow": 126,
+   "ruchow": 77
+  },
+  "cały przedmiot > 3 mm nad stołem": {
+   "krokow": 3,
+   "ruchow": 3
+  },
+  "ściskanie, chwytak i przedmiot w górę, cały nad stołem": {
+   "krokow": 0,
+   "ruchow": 0
+  }
+ },
+ "ciekawosc": {
+  "dotyk jednej lub dwóch szczęk": {
+   "krokow": 8873,
+   "ruchow": 787
+  },
+  "dotyk obu szczęk naraz": {
+   "krokow": 896,
+   "ruchow": 174
+  },
+  "obie szczęki z przeciwnych stron (bok–bok)": {
+   "krokow": 154,
+   "ruchow": 47
+  },
+  "ściskanie: obie wchodzą > 1 mm z przeciwnych stron": {
+   "krokow": 65,
+   "ruchow": 24
+  },
+  "dotyk boku i chwytak w górę > 1 mm/krok": {
+   "krokow": 1631,
+   "ruchow": 485
+  },
+  "ściskanie i chwytak w górę > 1 mm/krok": {
+   "krokow": 9,
+   "ruchow": 6
+  },
+  "dotyk i przedmiot w górę > 1 mm/krok": {
+   "krokow": 836,
+   "ruchow": 346
+  },
+  "cały przedmiot > 3 mm nad stołem": {
+   "krokow": 158,
+   "ruchow": 37
+  },
+  "ściskanie, chwytak i przedmiot w górę, cały nad stołem": {
+   "krokow": 4,
+   "ruchow": 4
+  }
+ }
+}
