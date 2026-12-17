@@ -1,7 +1,10 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: POMIARY (gałąź pomiary-lokalne, M1 Max)
-ostatni_zapis: "2026-12-16 04:00 (zegar systemowy)"
+ostatni_zapis: "2026-12-17 02:47 (zegar systemowy)"
 iteracje_zakonczone:
+  124: "E23 (24/24, 2026-12-17): W1 POTWIERDZONE (z obrazu nie gorzej niż z zaszumionych współrzędnych, +0,017 [−0,020; +0,054]); W2 ODRZUCONE (sieć gorsza od geometrii w nowym wyglądzie, −0,126); W3, W4 NIEROZSTRZYGNIĘTE; nowy wygląd 0,540 → 0,292; findings 1zz-x"
+  123: "E22-0 (24/24, rozpoznanie bez werdyktu, 2026-12-17): ocena wielkości własnego błędu 0,62; przy 48 propozycjach gorsza od stałej ostrożności (−0,065), przy 16 lepsza od obecnego planisty (+0,149); kierunku błędu nie umie; findings 1zz-w"
+  122: "E21 CREATE POTWIERDZONE wąsko (24/24, 2026-12-16): T1 −7,0%, zbędne osie 0/48; równoważny stałej liczbie osi; próg zadań niespełniony; findings 1zz-v"
   121: "POTWIERDZONE (E19-R, świeże ziarna 454–477): kontekst odkryty bez etykiet poprawia nowe czynności, +0,067 przy 4000 i +0,050 przy 1000 pchnięciach; odwrócony szkodzi; tylko dwa znane światy; findings 1zz-s"
   120: "POTWIERDZONE na granicy progu (E20, 24 ziarna, 2026-12-16): B − A +0,051 [+0,021; +0,084] przy 1000, +0,086 [+0,055; +0,116] przy 4000 (drugorzędne); zysk głównie w światach podobnych do znanego 14°; prosta statystyka nie gorsza od ODKRYTY; jedna zmienna nie wystarcza w 5 z 6 światów; findings 1zz-u"
   119: "POTWIERDZONE (E19, 24/24): trzy nowe zadania pchania bez dotrenowania, 0,59 pierwszych prób, 0,87 w trzech; wzór 0,36, prawdziwa dynamika 0,92; findings 1zz-s"
@@ -135,6 +138,7 @@ iteracje_zakonczone:
   6: "POTWIERDZONE — tablice n-gramów 4×2^16: 1,6663 vs fp96 2,0366 przy równych FLOPs; kontrola przesuniętych indeksów 2,0539; 2^12 wierszy: 1,8025; koszt: pamięć 51,3 MB"
 petla_zewnetrzna_1: "zrobiona 20:10 (findings.md sekcja 1a): operator Problem Reformulation, kierunek DEEPEN na dwóch osiach"
 iteracje_w_toku:
+  125: "E22 planiści: projekt, prerejestracja i kod z kontrolami gotowe; pełny bieg NIEURUCHOMIONY, czeka na decyzję użytkownika. Przed biegiem: próba techniczna nowych kontroli na ziarnach 134–135"
   - "88: PRZERWANA, BEZ WERDYKTU — LLM, pułapka gotowej podpowiedzi w skali pakietu eskalacyjnego (8 warstw, d = 512, 30 000 kroków, seed 0). Ramię P0 doszło do 15 000 kroków (val bpb co 2500: 2,0729 / 2,0297 / 1,9707 / 1,8918 / 1,8345 / 1,7924; logs/esc_full_P0_s0.log, ostatni zapis 13:20); laptop zasnął ok. 13:20–13:30 i uruchomił się ponownie o 14:16:58 (pmset, kern.boottime) — proces zginął, PA i B nie zaczęte. Prerejestracja (PREREG.md, c976280) pozostaje w mocy; do powtórzenia na serwerze pełnym pakietem deploy/prior_order/run.sh (3 seedy)"
 petla_zewnetrzna_10: "zrobiona 13:30 (findings.md sekcja 1k): przepis ustalony (1 warstwa + tablice + Muon, wsad 256); słabe ogniwo = pomiar czasu; operator Problem Reformulation — czas jako zmienna pierwszego rzędu (zatrzymanie po czasie, harmonogram od ułamka czasu); kierunek: Iteracje 52 (narzędzie + tabela 104 s) i 53 (588 s)"
 petla_zewnetrzna_11: "zrobiona 16:00 (findings.md sekcja 1l): PIVOT po poleceniu użytkownika (cel v4). Okolica przepisu z tablicami zajęta przez prace z 2026 (COUNT, Direct access attention); brakowało klasycznego punktu odniesienia (PPMd na 3 MB: 1,85 bpb w 1 s CPU); operator Structural Bisociation — sortowanie kontekstów (BWT) × mały czytnik neuronowy → Iteracja 54"

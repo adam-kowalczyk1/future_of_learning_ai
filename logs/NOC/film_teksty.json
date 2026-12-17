@@ -1,0 +1,4 @@
+{"wynik_tytul": "Jak często to się udaje?",
+ "wynik": [["Znany wygląd", "54% pierwszych prób"], ["Nowe światło, barwy, kształt", "29%"], ["Przestawiona kamera", "52% z samokalibracją, 43% bez niej"], ["Gotowe współrzędne", "51%, czyli tyle samo co z kamerą"], "", "Główny powód porażek: klocek wjeżdża w zakazaną strefę.", "W nowym wyglądzie robot często w ogóle nie widzi klocka."],
+ "wynik_pod": "24 niezależne roboty, 576 prób w każdym warunku. Ten film pokazuje tylko jednego z nich.",
+ "ograniczenia": ["To symulacja. Na prawdziwym robocie niczego nie sprawdzono.", "Robot umie jedno: pchać jeden klocek.", "Nie ocenia tu ryzyka własnych błędów. Tę część badaliśmy osobno.", "Na nowych barwach jego sieć jest gorsza od prostego programu.", "Uszkodzony chwytak bierze za przestawioną kamerę.", "Planistę, cele i model ramienia dostał od nas."]}
