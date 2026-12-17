@@ -86,6 +86,8 @@ o["kontrole"] = dict(interakcji_najwiecej=max(q["zuzyte"] for y in Y for q in y.
 o["koszt"] = dict(nauka_sieci_s={k: float(np.median([J(p / f"siec_{nm(k)}.json")["nauka_s"] for p in S_])) for k in ("V3", "V3 bez", "V2", "V2N")}, zdjec=float(np.median([J(p / "siec_V3.json")["zdjec"] for p in S_])), siec_MB=0.521876, model_MB=float(np.median([(y["S3 z"]["mod"].P.X.nbytes + y["S3 z"]["mod"].C.nbytes + y["S3 z"]["mod"].al.nbytes) / 1e6 for y in Y])))
 KR = {}
 for f in KAT.glob("s*/krzywa_*.json"):
+    if len(list(f.parent.glob("krzywa_*.json"))) < 12:  # tylko pełne ziarna: w każdym punkcie te same roboty
+        continue
     q = J(f); w = {f"{z} {r}": np.mean([dobrze(x["blad"][r]) for x in q["odczyt"] if x["zest"] == z]) for z in ("D", "N") for r in ("V3", "V3S")}; KR.setdefault(f.stem[7:], []).append(w)
 o["krzywa"] = {k: dict(n=len(v), **{a: (C([q[a] for q in v]) if len(v) > 1 else [v[0][a]] * 3) for a in v[0]}) for k, v in sorted(KR.items(), key=lambda q: [int(x) for x in q[0].split("x")])}
 (KAT / "analiza.json").write_text(json.dumps(o, indent=1, ensure_ascii=False))
