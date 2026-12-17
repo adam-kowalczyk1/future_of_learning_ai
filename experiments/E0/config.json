@@ -1,0 +1,10 @@
+{
+  "env": {"mass_kg": 0.1, "damping_Ns_m": [1.0, 4.0], "force_per_u_N": 1.6, "pulse_s": 0.1, "stage_s": 2.0, "dt_s": 0.001,
+          "goal_mm": 40.0, "tol_mm": 4.0, "probe_u": 0.5, "actions": [0.25, 0.5, 1.0], "joint_limit_mm": 250.0, "safe_mm": 200.0, "start_jitter_mm": 5.0},
+  "noise_sigma_mm": 1.0,
+  "train": {"episodes": 32, "hidden": 16, "steps": 1500, "lr": 0.01, "weight_decay": 0.0001},
+  "eval": {"seeds": [0, 1, 2, 3, 4, 5, 6, 7], "pairs_per_seed": 32, "bootstrap": 10000},
+  "pilot_seeds": [1000, 1001, 1002, 1003],
+  "curve_episodes": [4, 8, 16, 32, 64, 128],
+  "criteria": {"pairs_both_correct_min": 0.80, "true_minus_shuffled_min": 0.15, "ci_low_above": 0.0, "cf_correct_change_min": 0.80, "placebo_change_max": 0.05, "safety_violations_max": 0, "positive_control_pairs_min": 0.95}
+}

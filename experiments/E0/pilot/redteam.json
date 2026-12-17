@@ -1,0 +1,281 @@
+{
+ "decode_damping": {
+  "from_ids_start_nuisance": 0.5,
+  "from_full_state_after_reset": 0.5,
+  "state_identical_within_pairs": true,
+  "WITHOUT_RESET_position_velocity_clock": 1.0,
+  "from_probe_record": 1.0
+ },
+ "clock_values_at_decision": [
+  0.0
+ ],
+ "order_changes_decisions": 0,
+ "M1_accuracy_other_generators": {
+  "Philox": 1.0,
+  "MT19937": 1.0
+ },
+ "train_test": {
+  "exact_copies": 0,
+  "median_distance_to_nearest_training_record_mm": 0.07614174611721758,
+  "max_mm": 1.3751954282370527
+ },
+ "M1_trained_on_shuffled_memory_pairs": [
+  0.203125,
+  0.0,
+  0.4375
+ ],
+ "M1_weights_unchanged_when_reward_is_flipped": true,
+ "agreement_with_threshold_rule": {
+  "M1": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "M1-Q": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "advantage_over_2000_shufflings": [
+  0.50058203125,
+  0.390625,
+  0.6015625
+ ],
+ "transfer": {
+  "new world b=2 (right answer 0.50)": {
+   "C2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "C3": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "M1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "M1-Q": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "M1 wide experience, 256 episodes": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "new goals: 20 mm in b=4, 80 mm in b=1 (right answer 0.50)": {
+   "C2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "C3": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "M1": [
+    0.98828125,
+    0.984375,
+    1.0
+   ],
+   "M1-Q": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "M1 wide experience, 256 episodes": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "new probe command 0.25": {
+   "C2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "C3": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "M1": [
+    0.875,
+    0.5,
+    1.0
+   ],
+   "M1-Q": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "M1 wide experience, 256 episodes": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "new probe command 1.00": {
+   "C2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "C3": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "M1": [
+    0.58203125,
+    0.0,
+    1.0
+   ],
+   "M1-Q": [
+    0.88671875,
+    0.546875,
+    1.0
+   ],
+   "M1 wide experience, 256 episodes": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "noise_sweep_case_accuracy": {
+  "0": {
+   "C2": 1.0,
+   "C3": 1.0,
+   "M1": 1.0,
+   "M1-Q": 1.0,
+   "M1 wide experience, 256 episodes": 1.0
+  },
+  "1": {
+   "C2": 1.0,
+   "C3": 1.0,
+   "M1": 1.0,
+   "M1-Q": 1.0,
+   "M1 wide experience, 256 episodes": 1.0
+  },
+  "5": {
+   "C2": 0.94921875,
+   "C3": 1.0,
+   "M1": 0.89453125,
+   "M1-Q": 1.0,
+   "M1 wide experience, 256 episodes": 0.93359375
+  },
+  "10": {
+   "C2": 0.875,
+   "C3": 1.0,
+   "M1": 0.84765625,
+   "M1-Q": 1.0,
+   "M1 wide experience, 256 episodes": 0.796875
+  },
+  "20": {
+   "C2": 0.7421875,
+   "C3": 0.94140625,
+   "M1": 0.828125,
+   "M1-Q": 0.9375,
+   "M1 wide experience, 256 episodes": 0.6640625
+  },
+  "40": {
+   "C2": 0.53515625,
+   "C3": 0.76953125,
+   "M1": 0.75,
+   "M1-Q": 0.77734375,
+   "M1 wide experience, 256 episodes": 0.484375
+  }
+ },
+ "recount": {
+  "C0": {
+   "cases": 0.3515625,
+   "pairs": 0.1171875,
+   "n_pairs": 128
+  },
+  "C1": {
+   "cases": 0.5,
+   "pairs": 0.0,
+   "n_pairs": 128
+  },
+  "C2": {
+   "cases": 1.0,
+   "pairs": 1.0,
+   "n_pairs": 128
+  },
+  "C2-S": {
+   "cases": 0.5078125,
+   "pairs": 0.2421875,
+   "n_pairs": 128
+  },
+  "C2-CF": {
+   "cases": 0.0,
+   "pairs": 0.0,
+   "n_pairs": 128
+  },
+  "C2-P": {
+   "cases": 1.0,
+   "pairs": 1.0,
+   "n_pairs": 128
+  },
+  "C3": {
+   "cases": 1.0,
+   "pairs": 1.0,
+   "n_pairs": 128
+  },
+  "M0": {
+   "cases": 0.359375,
+   "pairs": 0.0,
+   "n_pairs": 128
+  },
+  "M1": {
+   "cases": 1.0,
+   "pairs": 1.0,
+   "n_pairs": 128
+  },
+  "M1-S": {
+   "cases": 0.5078125,
+   "pairs": 0.2421875,
+   "n_pairs": 128
+  },
+  "M1-CF": {
+   "cases": 0.0,
+   "pairs": 0.0,
+   "n_pairs": 128
+  },
+  "M1-P": {
+   "cases": 1.0,
+   "pairs": 1.0,
+   "n_pairs": 128
+  },
+  "M1-Q": {
+   "cases": 1.0,
+   "pairs": 1.0,
+   "n_pairs": 128
+  },
+  "M1-Q-S": {
+   "cases": 0.5078125,
+   "pairs": 0.2421875,
+   "n_pairs": 128
+  },
+  "M1-Q-CF": {
+   "cases": 0.0,
+   "pairs": 0.0,
+   "n_pairs": 128
+  },
+  "M1-Q-P": {
+   "cases": 1.0,
+   "pairs": 1.0,
+   "n_pairs": 128
+  }
+ }
+}

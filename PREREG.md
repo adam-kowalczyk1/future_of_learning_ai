@@ -2935,3 +2935,6 @@ klocek przesuń 0,97 / 0,99 / 0,99 / 0,05 / 1,00; do siebie 0,96 / 0,96 / 0,82 /
 **Ciekawość wobec na oślep:** nietknięty 181 wobec 712 z 1000; błąd po 0,5 s +1,3 [0,0; +2,8] (przesunięty), −0,2 [−1,5; +1,2] (przewrócony); dryf przy „nietknięty” 9,9 wobec 3,6 mm. Zbiór egzaminacyjny jest z rozkładu życia na oślep, co mu sprzyja.
 **Kontrole:** model pomieszany 32,7 i 49,1 mm po 0,5 s; granica 3,7 i 7,3 mm. Niezależne przeliczenie bez numpy zgodne. Dane życia i wagi tylko lokalnie (1 GB).
 **Przewidywania:** dalej tak (0,8) ✓; więcej poruszonych ✓; ciekawość lepsza w obu rodzajach (0,5) ✗; > 5 uniesień (0,4) ✗; model lepszy na uniesieniach (0,1) ✗.
+
+## Iteracja 128 — E0: czy wynik własnej próby zmienia następną decyzję? (tylko symulacja, Mac, 0 USD; zapisane 2026-12-17 15:34, zegar systemowy, przed właściwym testem)
+Pełny protokół: `experiments/E0/E0_PREREGISTRATION.md`, audyt `E0_METHODOLOGICAL_AUDIT.md`, zamrożone skróty `FROZEN.sha256`. Ziarna 0–7 (osobne strumienie tego eksperymentu), 256 par, 512 przypadków na wariant. Kryteria i GO / NO-GO / INCONCLUSIVE w protokole. Dokumenty wejściowe 00–06 i plik pilotażu ODE nie były dostępne.

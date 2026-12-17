@@ -1,0 +1,18 @@
+{
+ "mode": "pilot",
+ "seconds": 322.6970839500427,
+ "physical_stages": 5632,
+ "sha": {
+  "config.json": "94649a62ed9f20039619466d0360af28b5f7664b2405022cada5530eacaaa1db",
+  "env.py": "c29598724f0bc9df2e0e697c693980f6cdb01b3854fa4f674f7ff42acfc9eb0d",
+  "models.py": "c23e8595ee725a68a4254848b3fa8c5ab6a2347ac452141122fd0584963d249d",
+  "run.py": "44d6af8b2c1312c19d2da821dffa0e92432f15142bc6e17c77d24c0688c3114b",
+  "analyze.py": "0d55b865bd1ad27f899355afb08ead2447632dc5c26490c5f3eb991a96bf3222"
+ },
+ "python": "3.14.7",
+ "machine": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+ "mujoco": "4.1.0",
+ "torch": "2.11.0",
+ "numpy": "2.2.6",
+ "time": "2026-12-17 15:24:12"
+}

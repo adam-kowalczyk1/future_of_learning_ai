@@ -1,0 +1,13 @@
+{
+ "max_abs_error_vs_ode_mm": 5.4276483751891647e-08,
+ "max_abs_v_end": 6.209396279046295e-09,
+ "max_peak_mm": 164.9999993790607,
+ "clocks": [
+  2.0
+ ],
+ "limit_contacts": 0,
+ "max_repeat_spread_mm": 0.0,
+ "reset_state_identical": true,
+ "reset_state_size": 18,
+ "order_independent": true
+}

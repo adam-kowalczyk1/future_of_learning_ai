@@ -10,3 +10,5 @@ to_human/film/dziecinstwo.mp4
 to_human/film/ODTWARZACZ.html
 logs/E26/etap1/*.pkl
 logs/E26/etap1/*.pt
+experiments/E0/raw/*.pt
+experiments/E0/pilot/*.pt

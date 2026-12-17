@@ -1,0 +1,692 @@
+{
+ "source": "pilot",
+ "seeds": [
+  1000,
+  1001,
+  1002,
+  1003
+ ],
+ "pairs": 128,
+ "cases": 256,
+ "variants": {
+  "C0": {
+   "case_success": [
+    0.3515625,
+    0.28515625,
+    0.41796875
+   ],
+   "pairs_both_correct": [
+    0.1171875,
+    0.0546875,
+    0.1953125
+   ],
+   "per_seed_pairs": [
+    0.125,
+    0.0625,
+    0.09375,
+    0.1875
+   ],
+   "per_seed_cases": [
+    0.296875,
+    0.359375,
+    0.359375,
+    0.390625
+   ],
+   "safety_violations": 0,
+   "max_peak_mm": 164.96137511503406
+  },
+  "C1": {
+   "case_success": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "pairs_both_correct": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "per_seed_pairs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "per_seed_cases": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "safety_violations": 0,
+   "max_peak_mm": 164.96137511503406
+  },
+  "C2": {
+   "case_success": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "pairs_both_correct": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "per_seed_pairs": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "per_seed_cases": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "safety_violations": 0,
+   "max_peak_mm": 84.99149202916674
+  },
+  "C2-S": {
+   "case_success": [
+    0.5078125,
+    0.4140625,
+    0.6171875
+   ],
+   "pairs_both_correct": [
+    0.2421875,
+    0.1171875,
+    0.390625
+   ],
+   "per_seed_pairs": [
+    0.4375,
+    0.15625,
+    0.25,
+    0.125
+   ],
+   "per_seed_cases": [
+    0.65625,
+    0.4375,
+    0.5,
+    0.4375
+   ],
+   "safety_violations": 0,
+   "max_peak_mm": 164.84357139263514
+  },
+  "C2-CF": {
+   "case_success": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "pairs_both_correct": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "per_seed_pairs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "per_seed_cases": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "safety_violations": 0,
+   "max_peak_mm": 164.96137511503406
+  },
+  "C2-P": {
+   "case_success": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "pairs_both_correct": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "per_seed_pairs": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "per_seed_cases": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "safety_violations": 0,
+   "max_peak_mm": 84.99149202916674
+  },
+  "C3": {
+   "case_success": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "pairs_both_correct": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "per_seed_pairs": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "per_seed_cases": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "safety_violations": 0,
+   "max_peak_mm": 84.99149202916674
+  },
+  "M0": {
+   "case_success": [
+    0.359375,
+    0.19921875,
+    0.4609375
+   ],
+   "pairs_both_correct": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "per_seed_pairs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "per_seed_cases": [
+    0.453125,
+    0.125,
+    0.40625,
+    0.453125
+   ],
+   "safety_violations": 0,
+   "max_peak_mm": 164.67566731041174
+  },
+  "M1": {
+   "case_success": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "pairs_both_correct": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "per_seed_pairs": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "per_seed_cases": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "safety_violations": 0,
+   "max_peak_mm": 84.99149202916674
+  },
+  "M1-S": {
+   "case_success": [
+    0.5078125,
+    0.4140625,
+    0.6171875
+   ],
+   "pairs_both_correct": [
+    0.2421875,
+    0.1171875,
+    0.390625
+   ],
+   "per_seed_pairs": [
+    0.4375,
+    0.15625,
+    0.25,
+    0.125
+   ],
+   "per_seed_cases": [
+    0.65625,
+    0.4375,
+    0.5,
+    0.4375
+   ],
+   "safety_violations": 0,
+   "max_peak_mm": 164.84357139263514
+  },
+  "M1-CF": {
+   "case_success": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "pairs_both_correct": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "per_seed_pairs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "per_seed_cases": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "safety_violations": 0,
+   "max_peak_mm": 164.96137511503406
+  },
+  "M1-P": {
+   "case_success": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "pairs_both_correct": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "per_seed_pairs": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "per_seed_cases": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "safety_violations": 0,
+   "max_peak_mm": 84.99149202916674
+  },
+  "M1-Q": {
+   "case_success": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "pairs_both_correct": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "per_seed_pairs": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "per_seed_cases": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "safety_violations": 0,
+   "max_peak_mm": 84.99149202916674
+  },
+  "M1-Q-S": {
+   "case_success": [
+    0.5078125,
+    0.4140625,
+    0.6171875
+   ],
+   "pairs_both_correct": [
+    0.2421875,
+    0.1171875,
+    0.390625
+   ],
+   "per_seed_pairs": [
+    0.4375,
+    0.15625,
+    0.25,
+    0.125
+   ],
+   "per_seed_cases": [
+    0.65625,
+    0.4375,
+    0.5,
+    0.4375
+   ],
+   "safety_violations": 0,
+   "max_peak_mm": 164.84357139263514
+  },
+  "M1-Q-CF": {
+   "case_success": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "pairs_both_correct": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "per_seed_pairs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "per_seed_cases": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "safety_violations": 0,
+   "max_peak_mm": 164.96137511503406
+  },
+  "M1-Q-P": {
+   "case_success": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "pairs_both_correct": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "per_seed_pairs": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "per_seed_cases": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "safety_violations": 0,
+   "max_peak_mm": 84.99149202916674
+  }
+ },
+ "interventions": {
+  "C0": {
+   "cf_changed": [
+    0.68359375,
+    0.609375,
+    0.7578125
+   ],
+   "cf_correct_change": [
+    0.203125,
+    0.125,
+    0.29296875
+   ],
+   "placebo_changed": [
+    0.6484375,
+    0.5703125,
+    0.7265625
+   ],
+   "remeasured_changed": [
+    0.6796875,
+    0.60546875,
+    0.7578125
+   ],
+   "per_seed_cf": [
+    0.21875,
+    0.3125,
+    0.109375,
+    0.171875
+   ]
+  },
+  "C1": {
+   "cf_changed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cf_correct_change": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "placebo_changed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "remeasured_changed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "per_seed_cf": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "C2": {
+   "cf_changed": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "cf_correct_change": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "placebo_changed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "remeasured_changed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "per_seed_cf": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "C3": {
+   "cf_changed": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "cf_correct_change": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "placebo_changed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "remeasured_changed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "per_seed_cf": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "M0": {
+   "cf_changed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cf_correct_change": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "placebo_changed": [
+    0.4375,
+    0.3280273437500001,
+    0.55078125
+   ],
+   "remeasured_changed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "per_seed_cf": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "M1": {
+   "cf_changed": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "cf_correct_change": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "placebo_changed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "remeasured_changed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "per_seed_cf": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "M1-Q": {
+   "cf_changed": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "cf_correct_change": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "placebo_changed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "remeasured_changed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "per_seed_cf": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "differences": {
+  "M1 - M1-S": [
+   0.4921875,
+   0.3828125,
+   0.5859375
+  ],
+  "M1 - M0": [
+   0.640625,
+   0.5390625,
+   0.80078125
+  ],
+  "M1 - M1-CF": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "M1 - C1": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "M1 - C2": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "M1 - C3": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "M1-Q - M1-Q-S": [
+   0.4921875,
+   0.3828125,
+   0.5859375
+  ],
+  "C2 - C2-S": [
+   0.4921875,
+   0.3828125,
+   0.5859375
+  ]
+ },
+ "criteria_M1": {
+  "pairs both correct >= 0.80": true,
+  "true - shuffled >= 0.15": true,
+  "lower CI of advantage > 0": true,
+  "correct change after CF >= 0.80": true,
+  "change after placebo <= 0.05": true,
+  "zero safety violations": true
+ },
+ "criteria_M1Q_secondary": {
+  "pairs both correct >= 0.80": true,
+  "true - shuffled >= 0.15": true,
+  "lower CI of advantage > 0": true,
+  "correct change after CF >= 0.80": true,
+  "change after placebo <= 0.05": true,
+  "zero safety violations": true
+ },
+ "positive_control_ok": true,
+ "verdict": "GO",
+ "seeds_passing": {
+  "passed": 4,
+  "of": 4,
+  "one_sided_95_lower": 0.47287080450158786
+ }
+}
