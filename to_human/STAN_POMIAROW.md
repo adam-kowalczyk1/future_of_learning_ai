@@ -2,6 +2,18 @@
 
 Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny test ze zmianą znaku po ziarnach (12 ziaren → minimum 1/4096), chyba że napisano inaczej. Szczegóły i pełne liczby: `findings.md` (sekcje 1z–1zg), raporty `to_human/RAPORT_E*.md`.
 
+## E23 — robot widzi kamerą (Iteracja 124, 2026-12-17 02:48)
+- **Stan:** testy skończone (24/24), krzywa uczenia niepełna. **Werdykty:** W1 POTWIERDZONE, W2 ODRZUCONE, W3 i W4 NIEROZSTRZYGNIĘTE.
+- **Raport:** `to_human/RAPORT_E23.md`, zbiorczy `to_human/RAPORT_ZBIORCZY_E21_E24.html`.
+
+## E22-0 — czy robot zna własne błędy (Iteracja 123, 2026-12-17 02:48)
+- **Stan:** diagnostyka skończona (24/24), bez werdyktu. Pełny E22 (Iteracja 125) zaprojektowany, **nieuruchomiony**.
+- **Raport:** `to_human/RAPORT_E22_0.md`, projekt `to_human/E22_PROJEKT.md`.
+
+## E21 — CREATE (Iteracja 122, 2026-12-16)
+- **Stan:** skończony (24/24). **Werdykt: POTWIERDZONE** w wąskim znaczeniu; równoważny stałej liczbie zmiennych, próg zadań niespełniony.
+- **Raport:** `to_human/RAPORT_E21.md` / `.html`.
+
 ## E19-R — czy odkryty kontekst pomaga w nowych czynnościach (Iteracja 121, 2026-12-16 04:00)
 - **Stan:** skończony (24/24). **Werdykt: POTWIERDZONE:** +0,067 [+0,019; +0,115] przy 4000 pchnięć, +0,050 [+0,023; +0,082] przy 1000.
 - **Raport:** `to_human/RAPORT_E19.md` / `.html`.
