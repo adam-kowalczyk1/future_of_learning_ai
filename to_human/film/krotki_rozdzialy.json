@@ -1,0 +1,33 @@
+{
+ "rozdzialy": [
+  {
+   "rozdzial": "Tytuł",
+   "start_s": 0.0
+  },
+  {
+   "rozdzial": "Pierwsze ruchy",
+   "start_s": 3.0
+  },
+  {
+   "rozdzial": "Dzieciństwo",
+   "start_s": 8.57
+  },
+  {
+   "rozdzial": "Etapy",
+   "start_s": 24.6
+  },
+  {
+   "rozdzial": "Zadanie 1",
+   "start_s": 32.17
+  },
+  {
+   "rozdzial": "Zadanie 2",
+   "start_s": 37.5
+  },
+  {
+   "rozdzial": "Wyniki",
+   "start_s": 43.97
+  }
+ ],
+ "dlugosc_s": 50.96666666666667
+}

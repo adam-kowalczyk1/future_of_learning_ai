@@ -1,0 +1,81 @@
+{
+ "rozdzialy": [
+  {
+   "rozdzial": "Tytuł",
+   "start_s": 0.0
+  },
+  {
+   "rozdzial": "Co wie na początku",
+   "start_s": 6.0
+  },
+  {
+   "rozdzial": "Pierwsze spojrzenia",
+   "start_s": 15.0
+  },
+  {
+   "rozdzial": "Pierwsze ruchy",
+   "start_s": 21.67
+  },
+  {
+   "rozdzial": "Dzieciństwo",
+   "start_s": 38.87
+  },
+  {
+   "rozdzial": "Znaczenie zmiennej",
+   "start_s": 93.9
+  },
+  {
+   "rozdzial": "Etapy: obrót",
+   "start_s": 101.9
+  },
+  {
+   "rozdzial": "Etapy: przejście",
+   "start_s": 113.5
+  },
+  {
+   "rozdzial": "Etapy: przeszkoda",
+   "start_s": 123.9
+  },
+  {
+   "rozdzial": "Statystyka etapów",
+   "start_s": 134.33
+  },
+  {
+   "rozdzial": "Nowe oczy",
+   "start_s": 143.33
+  },
+  {
+   "rozdzial": "Nowy świat 1",
+   "start_s": 150.33
+  },
+  {
+   "rozdzial": "Nowy świat 2",
+   "start_s": 184.3
+  },
+  {
+   "rozdzial": "Nowy wygląd",
+   "start_s": 205.57
+  },
+  {
+   "rozdzial": "Nowy wygląd 2",
+   "start_s": 228.07
+  },
+  {
+   "rozdzial": "Samokalibracja",
+   "start_s": 242.8
+  },
+  {
+   "rozdzial": "Po samokalibracji",
+   "start_s": 251.8
+  },
+  {
+   "rozdzial": "Wyniki",
+   "start_s": 271.4
+  },
+  {
+   "rozdzial": "Ograniczenia",
+   "start_s": 283.4
+  }
+ ],
+ "dlugosc_s": 293.4
+}

@@ -5,3 +5,6 @@ logs/*.pt
 .venv/
 .claude/scheduled_tasks.lock
 logs/*.pid
+to_human/film/glowny.mp4
+to_human/film/dziecinstwo.mp4
+to_human/film/ODTWARZACZ.html
