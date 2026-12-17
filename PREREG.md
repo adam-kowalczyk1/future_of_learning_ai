@@ -2961,3 +2961,14 @@ Pełny protokół: `experiments/E0/E0_PREREGISTRATION.md`, audyt `E0_METHODOLOGI
 ## Iteracja 130: FLOWER, nieudany zamiar (noc 17/18 grudnia 2026)
 
 Pełny protokół i kryteria K1–K7 oraz R1–R3: `experiments/FLOWER/FLOWER_PREREGISTRATION.md`, kod i analiza zamrożone w `experiments/FLOWER/FROZEN.sha256`. Zlecenie użytkownika z 2026-12-17 („NIGHT RESEARCH”). Zapisane przed głównym biegiem; wcześniej tylko pilotaż na ziarnach 0 i 900–903.
+
+## Iteracja 131 — E26.1C: brak doświadczenia czy budowa modelu? (zapisane 2026-12-17 ok. 23:30, przed wynikami transferu do robota)
+
+**Skąd:** E26.1B odrzucone, przyczyna nieoczyszczona (`experiments/FLOWER/E26_FAILURE_ANALYSIS.md`). Kod: `experiments/FLOWER/E26_1C.py`.
+**Warunek uruchomienia:** w życiach robota z transferu (sytuacja „jeden”, reguła „zamiar”, ziarna 0–15) wśród 2000 ruchów wziętych do nauki (125 ostatnich z pierwszych 2000 w każdym życiu) jest co najmniej 20 uniesień. Inaczej E26.1C nie ma sensu i go nie uruchamiam.
+**Plan:** ten sam model M0 i 4000 kroków jak w E26.1B, 3 ziarna nauki. Nauka na obu dawnych życiach (2000) + 2000 ruchów z życia „zamiar” albo z życia „ślepy” (te same 16 przedmiotów, ta sama liczba ruchów). Żadnych ręcznych chwytów. Ocena wyłącznie na zamrożonym egzaminie E26.1B.
+**Kryteria (294 udane podniesienia, błąd na końcu):**
+- **C1 „brak doświadczenia”** POTWIERDZONE, gdy model z życiem „zamiar” ma błąd co najmniej 20% mniejszy niż z życiem „ślepy” (cały przedział różnicy < 0) i zauważa ≥ 20% uniesień. ODRZUCONE, gdy różnica obejmuje 0 albo jest dodatnia.
+- **C2 „znane ruchy”**: pogorszenie przy przesuniętych i przewróconych najwyżej 10% (górna granica).
+- Jeśli C1 zostanie odrzucone przy ≥ 100 uniesieniach w danych, przyczyną jest budowa lub opis wejścia modelu, nie brak doświadczenia.
+**Przewidywania:** warunek uruchomienia spełniony 0,45; C1 przy uruchomieniu 0,55; C2 0,7.
