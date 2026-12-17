@@ -1,0 +1,74 @@
+[
+ {
+  "tryb": "obecny",
+  "czas_ms": 46.29320799722336,
+  "czas_p95_ms": 52.3942604631884,
+  "nauka_s": 0.054167125024832785,
+  "pamiec_MB": {
+   "model": 0.088
+  },
+  "pamiec_razem_MB": 0.088,
+  "szczyt_RAM_MB": 465.14176,
+  "szczyt_po_nauce_MB": 418.185216,
+  "sam_python_i_biblioteki_MB": 236.634112
+ },
+ {
+  "tryb": "prosta statystyka",
+  "czas_ms": 47.99922899110243,
+  "czas_p95_ms": 53.659466352837626,
+  "nauka_s": 0.06005866700434126,
+  "pamiec_MB": {
+   "model": 0.088,
+   "pomyłki": 0.048
+  },
+  "pamiec_razem_MB": 0.136,
+  "szczyt_RAM_MB": 504.2176,
+  "szczyt_po_nauce_MB": 483.049472,
+  "sam_python_i_biblioteki_MB": 231.047168
+ },
+ {
+  "tryb": "wielkość oceniona",
+  "czas_ms": 72.96610451885499,
+  "czas_p95_ms": 80.61875769344624,
+  "nauka_s": 0.055405457998858765,
+  "pamiec_MB": {
+   "model": 0.088,
+   "pomyłki": 0.048,
+   "odwrotność jądra": 8.0
+  },
+  "pamiec_razem_MB": 8.136,
+  "szczyt_RAM_MB": 522.846208,
+  "szczyt_po_nauce_MB": 384.45056,
+  "sam_python_i_biblioteki_MB": 234.225664
+ },
+ {
+  "tryb": "kierunek oceniony",
+  "czas_ms": 42.05902048852295,
+  "czas_p95_ms": 51.70008334971498,
+  "nauka_s": 0.05518808399210684,
+  "pamiec_MB": {
+   "model": 0.088,
+   "pomyłki": 0.048
+  },
+  "pamiec_razem_MB": 0.136,
+  "szczyt_RAM_MB": 463.405056,
+  "szczyt_po_nauce_MB": 391.266304,
+  "sam_python_i_biblioteki_MB": 230.965248
+ },
+ {
+  "tryb": "ranking",
+  "czas_ms": 50.031083505018614,
+  "czas_p95_ms": 56.15926461177878,
+  "nauka_s": 11.42709041602211,
+  "pamiec_MB": {
+   "model": 0.088,
+   "pomyłki": 0.048,
+   "odwrotność jądra": 8.0,
+   "ranking": 0.053288
+  },
+  "pamiec_razem_MB": 8.189288,
+  "szczyt_RAM_MB": 545.91488,
+  "szczyt_po_nauce_MB": 536.559616,
+  "sam_python_i_biblioteki_MB": 234.930176
+ }
+]

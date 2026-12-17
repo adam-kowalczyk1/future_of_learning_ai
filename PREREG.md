@@ -2848,6 +2848,17 @@ Wszystko EKSPLORACYJNE albo drugorzędne. Raport: `to_human/RAPORT_E21.md`, `.ht
 - **Odstępstwo od limitu procesów:** od 01:22:40 do 01:41:45 działało 5 procesów testu i 1 nauka sieci, czyli 6 zamiast 5. Kolejka zakładała, że sieci skończą się przed testami. Wyniki prób od tego nie zależą, ale czasy decyzji z pierwszych 5 ziaren mogą być zawyżone.
 - **Niezależne sprawdzenie** czterech pytań głównych: `scripts/E23_sprawdzenie.py` (inny kod, bez numpy), napisane i sprawdzone na pilocie przed obejrzeniem wyników głównych.
 
+### Dopisek 5 do Iteracji 124 (E23) — wyniki pełnego biegu (2026-12-17 02:45, zegar systemowy)
+**Dane:** 24 z 24 ziaren, koniec testów 02:43:36, bez błędów, wszystkie życia ≤ 1000 interakcji. Pliki: `logs/E23/bieg/analiza.json`; niezależne przeliczenie `sprawdzenie.json` (średnie zgodne, granice do 0,002).
+- **W1 POTWIERDZONE:** V3 0,512, V0 0,495; +0,017 [−0,020; +0,054], dolna granica > −0,05. Szum V0 (1,8 mm) jest większy niż błąd oczu w znanym wyglądzie (0,7 mm), więc to równość z V0, a nie z idealnym położeniem.
+- **W2 ODRZUCONE:** V3 0,508, V1s 0,635; −0,126 [−0,204; −0,058]. Sieć lepsza przy nowym świetle (+0,143) i kształtach (+0,115), gorsza przy barwach (−0,226).
+- **W3 NIEROZSTRZYGNIĘTE:** 4/24 wobec 0/24 żyć; +0,167 [0,000; +0,375], próg +0,20. Przy tej samej liczbie pchnięć 2/24.
+- **W4 NIEROZSTRZYGNIĘTE:** 0,699 [0,657; 0,739], próg 0,70 dla dolnej granicy. Fizyka sama: 0,48. Zgięty chwytak i zero serwa: kamera wskazana w 96% i 100%, „nie wiem” w 31% i 4%.
+**Drugorzędne:** sukces w N: V3 0,292, V1s 0,276, V3S 0,259, V2 0,127 (D: 0,540, 0,533, 0,502, 0,222). K: samokalibracja V3 +0,087 [+0,030; +0,142], V1 +0,174 [+0,115; +0,226]. D: V3 z samokalibracją − bez +0,009 [−0,045; +0,062]; błąd przewidywania +4,0% [+0,9; +7,3] wobec V0.
+**Przewidywania:** W1 tak (0,7); W2 nie (0,35); W3 nie (0,45); W4 nie (0,3); V3S gorsze od V3 w N: odczyt tak, sukces nierozstrzygnięty (0,5); V2 gorsze w D tak (0,95); zły powód przy zgiętym chwytaku w > 50%: tak, 65% bez „nie wiem” (0,6).
+**Brakuje:** krzywa uczenia w toku (kolejno po ziarnach do 07:20), kamera na nadgarstku odłożona. **Luka projektu:** w N nie ma V0, więc nie da się rozdzielić spadku na oczy i na nową bryłę.
+**Zmiana kolejki:** krzywa ruszy po `DEMO_statystyka`, a nie po filmie, bo testy skończyły się wcześniej. Limit 5 procesów zachowany.
+
 ## Iteracja 125 — E22: planista, który zna swoje granice (tylko symulacja, Mac, 0 USD; zapisane 2026-12-16 23:30, zegar systemowy, przed wynikami części C diagnostyki; **pełny bieg NIE uruchomiony, wymaga osobnej zgody użytkownika**)
 
 **Skąd:** polecenie użytkownika i wynik Iteracji 123. Plan: `plans/E22.json`. Projekt: `to_human/E22_PROJEKT.md`. Kod: `scripts/E22_planisci.py`. Literatura: `to_human/E22_LITERATURA.md`.

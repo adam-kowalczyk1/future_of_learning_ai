@@ -1,0 +1,146 @@
+{
+ "N V1: klocek zawsze widoczny": {
+  "prob": 331,
+  "sukces": [
+   0.5328687485759854,
+   0.4653118394154579,
+   0.6027205215136958
+  ]
+ },
+ "N V1: klocek choć raz niewidoczny": {
+  "prob": 245,
+  "sukces": [
+   0.018518518518518517,
+   0.0,
+   0.041666666666666664
+  ]
+ },
+ "N V1s: klocek zawsze widoczny": {
+  "prob": 326,
+  "sukces": [
+   0.4841863576238576,
+   0.42527937484968736,
+   0.5522337211399712
+  ]
+ },
+ "N V1s: klocek choć raz niewidoczny": {
+  "prob": 250,
+  "sukces": [
+   0.03356481481481482,
+   0.0,
+   0.08333333333333333
+  ]
+ },
+ "N V3: klocek zawsze widoczny": {
+  "prob": 344,
+  "sukces": [
+   0.4892521164192991,
+   0.41796402434245894,
+   0.5675703256474347
+  ]
+ },
+ "N V3: klocek choć raz niewidoczny": {
+  "prob": 232,
+  "sukces": [
+   0.024479166666666666,
+   0.0046875,
+   0.05001302083333315
+  ]
+ },
+ "N V3S: klocek zawsze widoczny": {
+  "prob": 507,
+  "sukces": [
+   0.2962380300472574,
+   0.25272093788570604,
+   0.340884056925657
+  ]
+ },
+ "N V3S: klocek choć raz niewidoczny": {
+  "prob": 69,
+  "sukces": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "N V2N: klocek zawsze widoczny": {
+  "prob": 536,
+  "sukces": [
+   0.30617996308617523,
+   0.2677104237798603,
+   0.3463360570677546
+  ]
+ },
+ "N V2N: klocek choć raz niewidoczny": {
+  "prob": 40,
+  "sukces": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "D V0: przyczyny": {
+  "prob": 576,
+  "sukces": 0.5069444444444444,
+  "zakaz": 0.4739583333333333,
+  "koniec_ruchow": 0.019097222222222224
+ },
+ "D V3: przyczyny": {
+  "prob": 576,
+  "sukces": 0.5399305555555556,
+  "zakaz": 0.4375,
+  "koniec_ruchow": 0.022569444444444444
+ },
+ "K V3: przyczyny": {
+  "prob": 576,
+  "sukces": 0.5190972222222222,
+  "zakaz": 0.4479166666666667,
+  "koniec_ruchow": 0.03298611111111111
+ },
+ "K V3_bez: przyczyny": {
+  "prob": 576,
+  "sukces": 0.4322916666666667,
+  "zakaz": 0.5121527777777778,
+  "koniec_ruchow": 0.05555555555555555
+ },
+ "N V3: przyczyny": {
+  "prob": 576,
+  "sukces": 0.2916666666666667,
+  "zakaz": 0.6475694444444444,
+  "koniec_ruchow": 0.06076388888888889
+ },
+ "N V3S: przyczyny": {
+  "prob": 576,
+  "sukces": 0.2586805555555556,
+  "zakaz": 0.6076388888888888,
+  "koniec_ruchow": 0.13368055555555555
+ },
+ "N V1s: przyczyny": {
+  "prob": 576,
+  "sukces": 0.2760416666666667,
+  "zakaz": 0.6909722222222222,
+  "koniec_ruchow": 0.03298611111111111
+ },
+ "fałszywe osie S1 ruch bez": {
+  "s551": [
+   376
+  ],
+  "s556": [
+   969
+  ],
+  "s561": [
+   940
+  ],
+  "s562": [
+   602
+  ]
+ },
+ "zgięty chwytak": {
+  "przypadkow": 48,
+  "zly_powod_bez_nie_wiem": 0.6458333333333334
+ },
+ "zero serwa": {
+  "przypadkow": 48,
+  "zly_powod_bez_nie_wiem": 0.9583333333333334
+ }
+}

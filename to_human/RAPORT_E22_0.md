@@ -52,6 +52,14 @@ Własna ocena przegrała ze stałą ostrożnością o 0,065 [0,028; 0,101]. Robo
 - Nawet prawdziwy skutek pierwszego ruchu nie daje 100%. Reszta porażek wynika z dalszych ruchów.
 
 ## Koszt
-Pomiar pamięci i czasu decyzji czeka, aż zwolni się komputer. Wynik dopiszę tutaj.
+| wybór na podstawie | czas decyzji (mediana / 95%) | wiedza trzymana w pamięci | szczyt RAM programu | nauka |
+|---|---|---|---|---|
+| obecny planista | 46 / 52 ms | 0,09 MB | 465 MB | – |
+| prosta statystyka | 48 / 54 ms | 0,14 MB | 504 MB | 0,1 s |
+| ocena wielkości błędu | 73 / 81 ms | 8,1 MB | 523 MB | 0,1 s |
+| ocena kierunku błędu | 42 / 52 ms | 0,14 MB | 463 MB | 0,1 s |
+| ranking z własnych pomyłek | 50 / 56 ms | 8,2 MB | 546 MB | 11 s |
+
+Ok. 235 MB z podanego RAM zajmuje sam Python z bibliotekami. Pomiar: jedno życie, 40 decyzji, jeden rdzeń; obok przez chwilę działała krótka analiza E23. Różnice kilku milisekund nic nie znaczą.
 
 Dane: `logs/E22/diagnoza/analiza.json`, `logs/E22/wybor/analiza.json`. Kryteria: `PREREG.md`, Iteracja 123. Plan pełnego biegu: [E22_PROJEKT.md](E22_PROJEKT.md), **nieuruchomiony**.

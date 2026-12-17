@@ -4418,3 +4418,11 @@ Kryteria: PREREG.md (Iteracja 108, dopiski 1–8); plan `plans/E15.json`; analiz
 - **[VERIFIED, logs/E22/wybor/analiza.json]** Przy 16 najlepszych propozycjach: obecny 0,448, prosta statystyka 0,495, **oceniona wielkość 0,597**, ranking z własnych pomyłek 0,543, oceniony kierunek 0,450. Z prawdziwą wielkością 0,722, z prawdziwą stroną 0,696, z prawdziwym skutkiem pierwszego ruchu 0,830. Brakuje tu stałej ostrożności na tych samych 16 propozycjach, więc nie wiadomo, ile daje samowiedza, a ile sama ostrożność.
 - **[VERIFIED]** Robot nie umie przewidzieć, w którą stronę się pomyli: zysk na własnych przeżyciach 0,000.
 - **[INFERRED]** Najwięcej do odzyskania leży w dokładności skutku pierwszego ruchu, nie w szukaniu dłuższych planów.
+
+### 1zz-x. E23 — robot widzi kamerą (Iteracja 124) (2026-12-17 02:45, zegar systemowy)
+- **[VERIFIED, logs/E23/bieg/analiza.json, 24 ziarna, kryteria przed biegiem] W1 POTWIERDZONE:** z obrazu nie gorzej niż z zaszumionych współrzędnych w znanym wyglądzie, 0,512 wobec 0,495 (+0,017 [−0,020; +0,054]).
+- **[VERIFIED] W2 ODRZUCONE:** sieć nie przerosła nauczyciela, 0,508 wobec 0,635 dobrych odczytów w nowym wyglądzie (−0,126 [−0,204; −0,058]). Lepsza przy świetle i kształcie, gorsza przy barwach.
+- **[VERIFIED] W3 i W4 NIEROZSTRZYGNIĘTE:** fałszywe zmienne 4/24 wobec 0/24 żyć (próg +0,20, wynik +0,167 [0; +0,375]); trafne wskazanie zmiany 0,699 [0,657; 0,739].
+- **[VERIFIED]** Nowy wygląd obniża sukces całego robota z 0,540 do 0,292 (V3), podobnie u każdej wersji oczu. Samokalibracja po przestawieniu kamery: +0,087 (V3), +0,174 (V1). Nauka widzenia z samego ruchu: 0,217 dobrych odczytów już w znanym wyglądzie.
+- **[VERIFIED]** Robot nie rozpoznaje uszkodzeń spoza swojego modelu: zgięty chwytak i zero serwa przypisuje kamerze w 96–100%.
+- **[HYPOTHESIS, eksploracyjne, dodatki.json]** Główna przyczyna spadku w nowym wyglądzie to gubienie klocka: 40% prób, sukces w nich 2%; w pozostałych 49%. Wybór prób po wyniku oczu nie jest losowy.
