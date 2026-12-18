@@ -35,3 +35,9 @@ Budowa modelu (składanie dotyków) **nie jest** główną przyczyną. **[Z]** D
 We FLOWER zamiar osiągał tylko uczeń, który łączył **zamiar** (cel do pobicia), **model świata** i **niepewność** co do skutków. W trudnym trybie H, gdzie pierwszy ślad zdarza się w 0,3% losowych prób, nie osiągnął go jednak nikt w 400 próbach. Robot jest bliżej trybu H niż S.
 
 **Transfer do robota:** sprawdzony w małym eksperymencie bez nauki modelu. Wyniki w [NIGHT_FINAL_REPORT.md](NIGHT_FINAL_REPORT.md).
+
+## Dopisek po E26.1C i transferze (18 grudnia, 2:25)
+
+- **Brak doświadczenia potwierdza się jako główna przyczyna.** Ten sam model, nauczony z 101 uniesieniami, które robot przeżył sam, zauważa 36% uniesień zamiast 0%. Błąd przy podnoszeniu spada o 18,6% (próg 20%, werdykt NIEROZSTRZYGNIĘTE).
+- **Mechanizm eksploracji też.** Te uniesienia przyniosła reguła „zamiar + powtarzalna sytuacja”, bez żadnej nauki modelu: 5 z 16 żyć, wobec 1 z 16 w sytuacji jak w E26.
+- **Częściowe sukcesy da się wykorzystać.** Robot pamiętał najwyższe chwilowe uniesienia i wracał do nich. Mój opis zamiaru (chwilowa wysokość) nagradzał jednak także podrzucanie.
