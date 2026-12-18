@@ -2,6 +2,10 @@
 
 Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny test ze zmianą znaku po ziarnach (12 ziaren → minimum 1/4096), chyba że napisano inaczej. Szczegóły i pełne liczby: `findings.md` (sekcje 1z–1zg), raporty `to_human/RAPORT_E*.md`.
 
+## Noc FLOWER i E26.1C (Iteracje 130–131, 2026-12-18 02:25)
+- **FLOWER:** kompetencję od zera sukcesów zdobywa tylko uczeń planujący próby modelem pod zamiar (13 z 24 światów), ciekawość nie. **Robot:** 5 z 16 żyć z uniesieniami przy jednym przedmiocie. **E26.1C:** z własnymi uniesieniami model zauważa 36% uniesień (NIEROZSTRZYGNIĘTE).
+- **Raport:** `experiments/FLOWER/NIGHT_FINAL_REPORT.md`.
+
 ## E26.1B — modele składające dotyki (Iteracja 129, 2026-12-17 22:17)
 - **Werdykt: ODRZUCONE.** 0 z 294 uniesień zauważonych; najpewniej brak doświadczenia. Etap 2 nieuruchomiony.
 - **Raport:** `to_human/RAPORT_E26_1B.md` i `.html`.

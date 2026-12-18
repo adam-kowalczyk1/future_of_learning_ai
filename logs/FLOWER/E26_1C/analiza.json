@@ -1,0 +1,247 @@
+{
+ "podniesienie udane": {
+  "n": 294,
+  "zamiar": {
+   "koniec": [
+    57.6,
+    51.9,
+    63.1
+   ],
+   "zauwazone_uniesienia": 0.359
+  },
+  "slepy": {
+   "koniec": [
+    70.8,
+    68.2,
+    73.6
+   ],
+   "zauwazone_uniesienia": 0.0
+  },
+  "M0": {
+   "koniec": [
+    72.8,
+    70.5,
+    75.2
+   ],
+   "zauwazone_uniesienia": 0.0
+  },
+  "B0": {
+   "koniec": [
+    32.7,
+    29.4,
+    36.1
+   ],
+   "zauwazone_uniesienia": 0.735
+  },
+  "nic": {
+   "koniec": [
+    68.7,
+    66.7,
+    70.8
+   ],
+   "zauwazone_uniesienia": 0.0
+  },
+  "zamiar − slepy": [
+   -13.2,
+   -20.2,
+   -6.6
+  ],
+  "zmiana_procent": -18.6
+ },
+ "podniesienie nieudane": {
+  "n": 606,
+  "zamiar": {
+   "koniec": [
+    43.6,
+    39.8,
+    47.7
+   ],
+   "zauwazone_uniesienia": 0.114
+  },
+  "slepy": {
+   "koniec": [
+    35.8,
+    32.8,
+    39.1
+   ],
+   "zauwazone_uniesienia": 0.0
+  },
+  "M0": {
+   "koniec": [
+    37.8,
+    35.0,
+    40.9
+   ],
+   "zauwazone_uniesienia": 0.0
+  },
+  "B0": {
+   "koniec": [
+    51.3,
+    47.1,
+    55.8
+   ],
+   "zauwazone_uniesienia": 0.332
+  },
+  "nic": {
+   "koniec": [
+    35.3,
+    31.7,
+    39.3
+   ],
+   "zauwazone_uniesienia": 0.0
+  },
+  "zamiar − slepy": [
+   7.8,
+   5.4,
+   10.4
+  ],
+  "zmiana_procent": 21.7
+ },
+ "znane: przesunięty": {
+  "n": 434,
+  "zamiar": {
+   "koniec": [
+    30.8,
+    27.1,
+    34.8
+   ],
+   "zauwazone_uniesienia": 0.028
+  },
+  "slepy": {
+   "koniec": [
+    21.5,
+    18.6,
+    24.5
+   ],
+   "zauwazone_uniesienia": 0.0
+  },
+  "M0": {
+   "koniec": [
+    27.0,
+    23.9,
+    30.4
+   ],
+   "zauwazone_uniesienia": 0.0
+  },
+  "B0": {
+   "koniec": [
+    31.7,
+    28.2,
+    35.3
+   ],
+   "zauwazone_uniesienia": 0.083
+  },
+  "nic": {
+   "koniec": [
+    44.4,
+    41.9,
+    46.7
+   ],
+   "zauwazone_uniesienia": 0.0
+  },
+  "zamiar − slepy": [
+   9.3,
+   7.0,
+   11.7
+  ],
+  "zmiana_procent": 43.4
+ },
+ "znane: przewrócony": {
+  "n": 464,
+  "zamiar": {
+   "koniec": [
+    60.2,
+    53.1,
+    68.2
+   ],
+   "zauwazone_uniesienia": 0.009
+  },
+  "slepy": {
+   "koniec": [
+    53.5,
+    46.0,
+    62.3
+   ],
+   "zauwazone_uniesienia": 0.0
+  },
+  "M0": {
+   "koniec": [
+    54.0,
+    46.9,
+    62.4
+   ],
+   "zauwazone_uniesienia": 0.0
+  },
+  "B0": {
+   "koniec": [
+    91.7,
+    85.3,
+    98.3
+   ],
+   "zauwazone_uniesienia": 0.121
+  },
+  "nic": {
+   "koniec": [
+    85.6,
+    79.8,
+    92.3
+   ],
+   "zauwazone_uniesienia": 0.0
+  },
+  "zamiar − slepy": [
+   6.7,
+   3.3,
+   10.1
+  ],
+  "zmiana_procent": 12.4
+ },
+ "znane: nietknięty": {
+  "n": 202,
+  "zamiar": {
+   "koniec": [
+    5.1,
+    4.2,
+    6.5
+   ],
+   "zauwazone_uniesienia": 0.0
+  },
+  "slepy": {
+   "koniec": [
+    4.7,
+    3.5,
+    6.1
+   ],
+   "zauwazone_uniesienia": 0.0
+  },
+  "M0": {
+   "koniec": [
+    8.2,
+    6.3,
+    10.6
+   ],
+   "zauwazone_uniesienia": 0.0
+  },
+  "B0": {
+   "koniec": [
+    1.0,
+    0.6,
+    1.5
+   ],
+   "zauwazone_uniesienia": 0.0
+  },
+  "nic": {
+   "koniec": [
+    0.2,
+    0.1,
+    0.2
+   ],
+   "zauwazone_uniesienia": 0.0
+  },
+  "zamiar − slepy": [
+   0.4,
+   -0.4,
+   1.3
+  ],
+  "zmiana_procent": 9.4
+ }
+}

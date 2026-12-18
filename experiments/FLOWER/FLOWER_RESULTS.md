@@ -108,4 +108,21 @@ Błąd przewidywania ruchów, które rysują (mniej = lepiej): B2 0,31; F 0,87; 
 - Świat 2D z prostą fizyką; wynik w żaden sposób nie przenosi się sam na robota.
 - Opis stanu (ręka, kredka, listek) i miarę rysunku dał człowiek.
 - Główne porównania mają po 24 światy; przy różnicach rzędu 0,03 to za mało (K5, K7).
-- Hipoteza o modelu lokalnym powstała po fakcie; sprawdza ją osobny test FLOWER-3.
+- Hipoteza o modelu lokalnym powstała po fakcie i została sprawdzona osobnym testem (niżej).
+
+## FLOWER-3: model lokalny (ziarna 200–223, zapisane przed wynikiem)
+
+Model i spis prób tylko z ostatnich K prób. Najlepszy błąd po 400 próbach (sukces):
+
+| | K = 5 | K = 20 | K = 80 | wszystkie |
+|---|---|---|---|---|
+| S, D | **0,118** (54%) | 0,160 (29%) | 0,183 (33%) | 0,232 (17%) |
+| S, F0 | **0,115** (50%) | 0,134 (46%) | 0,129 (38%) | 0,199 (21%) |
+| H, D | 0,477 (0%) | 0,389 (8%) | 0,360 (4%) | 0,416 (0%) |
+| H, F0 | 0,486 (8%) | 0,426 (8%) | 0,464 (0%) | 0,488 (4%) |
+
+- **L1 POTWIERDZONE:** w S okno 5 lepsze od pełnej pamięci: D −0,114 [−0,164; −0,066], F0 −0,084 [−0,129; −0,043].
+- **L2 ODRZUCONE:** w H różnica obejmuje zero (+0,061 i −0,002).
+- **L3 NIEROZSTRZYGNIĘTE:** dla D kolejność 5 ≤ 20 ≤ 80 ≤ wszystkie, dla F0 nie.
+
+**Znaczenie:** gdy pierwszy częściowy sukces już jest, model **lokalny** (to, co ruch zmienia tu i teraz) wystarcza i jest lepszy niż próba opisania całego świata. Model lokalny nie pomaga jednak znaleźć pierwszego częściowego sukcesu (tryb H). Wiedza o świecie nie jest więc warunkiem zdobycia umiejętności, przynajmniej w tym świecie.

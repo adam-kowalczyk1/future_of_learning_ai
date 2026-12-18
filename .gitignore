@@ -15,3 +15,5 @@ experiments/E0/pilot/*.pt
 logs/E26/1B/*.pkl
 logs/E26/1B/*.pt
 logs/FLOWER/**/*.npz
+logs/FLOWER/**/*.pkl
+logs/FLOWER/**/*.pt

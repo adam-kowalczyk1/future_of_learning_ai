@@ -4452,3 +4452,17 @@ Kryteria: PREREG.md (Iteracja 108, dopiski 1–8); plan `plans/E15.json`; analiz
 - `[VERIFIED, jeden robot]` Na 294 udanych podniesieniach nowych przedmiotów M1 gorszy od M0 o 15% (+10,9 mm [8,8; 12,8]), M2 o 5% (+3,8 [2,6; 5,0]). Wszystkie uczone modele: 0 zauważonych uniesień i nie lepiej niż „nic się nie rusza”. Reguła wygrywa tylko dzięki wpisanemu chwytowi (32,7 mm; bez niego 69,3).
 - `[VERIFIED]` Doświadczenia: 0 utrzymanych uniesień w 2000 ruchach, ściskanie z jazdą w górę 9 kroków w 6 ruchach. Przy dotyku boku przedmiot jechał w górę z chwytakiem w 5% (życia) i w 88% (podniesienia): doświadczenie uczy odwrotnej zależności.
 - `[INFERRED]` Główna przyczyna to brak doświadczenia. Budowa modelu nie jest oczyszczona: nie sprawdzono nauki na życiu z uniesieniami. `[eksploracyjne]` Dotyk z dwóch stron widać na wejściu tylko w ok. 20% kroków podnoszenia.
+
+### 1zz-C. FLOWER — nieudany zamiar: model + zamiar zdobywa kompetencję od zera sukcesów, ciekawość nie (Iteracja 130) (2026-12-18 02:25, zegar systemowy)
+
+- `[VERIFIED, 24 światy 2D, kryteria przed biegiem]` Tryb S (kredkę trzeba chwycić): planowanie próby modelem uczonym na własnych porażkach osiąga zamiar w 13 z 24 światów (F) i 9 z 24 (F0); 12 innych reguł, w tym ciekawość (błąd przewidywania, niezgoda, postęp modelu), postęp kompetencji, hindsight, CMA-ES i poprawianie najlepszej próby: 0 z 24. K1–K4, K6 POTWIERDZONE; K5, K7 NIEROZSTRZYGNIĘTE.
+- `[VERIFIED]` Przetasowanie wyników między próbami sprowadza do poziomu losu (0,593 wobec 0,145); zasłonięcie kredki zabiera 0,35 punktu.
+- `[VERIFIED, FLOWER-2, nowe ziarna]` Własny błąd: ramię D w głównym biegu losowało. Poprawione D = F0 (−0,009 [−0,06; 0,04]). Niepewność i rekord do pobicia niepotrzebne (M2 ODRZUCONE). Ciekawość daje najlepszą wiedzę (0,31 wobec 0,87) i pomaga przy nowym celu tak jak doświadczenie z F, ale nie osiąga zamiaru.
+- `[VERIFIED, FLOWER-3]` Model z 5 ostatnich prób lepszy od modelu wszystkiego w S (L1), bez różnicy w trudnym H (L2 ODRZUCONE). W H nikt nie osiąga zamiaru w 400 próbach.
+- `[VERIFIED, robot, 16 żyć × 2000 ruchów, bez nauki modelu]` Zamiar „wysoko” w powtarzalnej sytuacji: 5 z 16 żyć po 92–388 uniesień; jak w E26: 1 z 16; ślepy i pomieszany: przypadkowe 1–2. R1, R2 NIEROZSTRZYGNIĘTE; R3 ODRZUCONE (nowe przedmioty 2%). Miara zamiaru nagradzała podrzucanie (błąd mój).
+- `[INFERRED]` Metoda, która działa, to znane planowanie z modelem zastępczym (Astudillo i Frazier 2019). Nowe jest tylko ustalenie, czego brakowało robotowi E26.
+
+### 1zz-D. E26.1C — ten sam model z własnymi uniesieniami robota (Iteracja 131) (2026-12-18 02:25, zegar systemowy) — NIEROZSTRZYGNIĘTE
+
+- `[VERIFIED]` 101 własnych uniesień w danych: M0 zauważa 36% uniesień (bez nich 0%), błąd przy udanych podniesieniach −13,2 mm [−20,2; −6,6] (−18,6%, próg 20%). Znane ruchy gorsze o 12–43%, fałszywe uniesienia 11%.
+- `[INFERRED]` Brak doświadczenia był główną przyczyną porażki E26.1B; budowa modelu nie przeszkadza w nauczeniu się uniesienia, ale dane z jednego przedmiotu na życie psują resztę.

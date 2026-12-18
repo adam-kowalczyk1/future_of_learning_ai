@@ -2,6 +2,8 @@
 faza: POMIARY (gałąź pomiary-lokalne, M1 Max)
 ostatni_zapis: "2026-12-17 15:49 (zegar systemowy)"
 iteracje_zakonczone:
+  131: "E26.1C (2026-12-18): z 101 własnymi uniesieniami M0 zauważa 36% uniesień zamiast 0%, −18,6% błędu; NIEROZSTRZYGNIĘTE; findings 1zz-D"
+  130: "FLOWER (2026-12-18): model+zamiar zdobywa kompetencję od zera sukcesów w 2D (13/24), ciekawość nie; robot 5/16 przy jednym przedmiocie; findings 1zz-C"
   129: "E26.1B ODRZUCONE (2026-12-17, jeden robot): modele składające dotyki nie lepsze od M0 (+15%, +5%); 0/294 zauważonych uniesień; najpewniej brak doświadczenia; findings 1zz-B"
   128: "E0 GO (8/8, 2026-12-17): uczony model używa podanego wyniku własnej próby; prosty próg równie dobry; findings 1zz-A"
   127: "E26 etap 1 (2026-12-17, jeden robot, bez werdyktu): model ogólnych ruchów lepszy od reguły po 0,5 s (−13%, −28%), ale nie przewiduje uniesień (67 wobec 35 mm); ciekawość nie odkryła chwytu; findings 1zz-z"

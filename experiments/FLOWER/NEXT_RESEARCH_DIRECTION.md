@@ -21,6 +21,10 @@ Szkic z 18 grudnia ok. 0:45; uzupełniony po wynikach robota (część „Robot�
 
 ## Czego nie wiadomo i jak to sprawdzić tanio
 
-- **Hipoteza L (model lokalny):** FLOWER-3 w toku.
-- **Czy brak uniesień to brak doświadczenia:** E26.1C w kolejce (zależy od robota).
+- **Hipoteza L (model lokalny):** potwierdzona w trybie S, nie w H. Model lokalny pomaga po pierwszym częściowym sukcesie, nie przed nim.
+- **Czy brak uniesień to brak doświadczenia:** E26.1C mówi, że głównie tak: z 101 własnymi uniesieniami model zauważa 36% uniesień zamiast 0%.
+
+## Robot: plan E27
+
+Robot wybiera ruch, wyobrażając sobie jego skutek modelem świata, pod zamiar „utrzymany wysoko na końcu” (nie chwilowa wysokość, bo to prowadzi do podrzucania). Model douczany na bieżąco, głównie z ostatnich prób. Powtarzalna sytuacja: jeden przedmiot na kilkaset ruchów, potem nowy. 16 żyć. Rywale: zamiar bez modelu, ślepy, ciekawość z E26. Dodatkowo sprawdzić przeniesienie na nowe przedmioty. **Porzucić model świata jako drogę do umiejętności**, jeśli nie da więcej żyć z uniesieniem niż zamiar bez modelu.
 - **Skąd zamiar:** u nas zawsze od człowieka. Własne cele (E) nic nie dały. To osobne, trudne pytanie na później.

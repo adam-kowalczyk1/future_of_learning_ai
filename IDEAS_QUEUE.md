@@ -244,3 +244,6 @@ Raport `reports/Pytania integracja i myślenie.md`: tezy T-1 (przewaga pary = ś
 
 ## STAN 2026-12-17 22:17: E26.1B skończone (Iteracja 129, ODRZUCONE, findings 1zz-B)
 - Nie dokładać warstw do modelu. Kandydat: ten sam model M0 uczony na życiu, w którym robot sam przeżył uniesienia (zależy od transferu FLOWER, Iteracja 130).
+
+## STAN 2026-12-18 02:25: noc FLOWER (Iteracje 130–131)
+- **Następny (czeka na decyzję): E27** — robot planuje ruchy modelem świata pod zamiar „utrzymany wysoko na końcu”, model douczany lokalnie, powtarzalna sytuacja, 16 żyć; rywal: zamiar bez modelu (5/16). Projekt: experiments/FLOWER/NEXT_RESEARCH_DIRECTION.md.
