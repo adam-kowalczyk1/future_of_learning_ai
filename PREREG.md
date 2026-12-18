@@ -2974,3 +2974,7 @@ Pełny protokół i kryteria K1–K7 oraz R1–R3: `experiments/FLOWER/FLOWER_PR
 **Przewidywania:** warunek uruchomienia spełniony 0,45; C1 przy uruchomieniu 0,55; C2 0,7.
 
 **Dopisek 1 do Iteracji 131 (wynik, 2026-12-18 02:23, zegar systemowy).** Warunek spełniony: 101 uniesień w 2000 ruchach „zamiar” (0 w „ślepy”), zgodność odtworzenia 96%. Udane podniesienia, błąd na końcu: M0 + zamiar 57,6 [51,9; 63,1] mm, M0 + ślepy 70,8 [68,2; 73,6], dawny M0 72,8; zauważone uniesienia 36% wobec 0%. Różnica −13,2 mm [−20,2; −6,6] = −18,6%, czyli poniżej progu 20%. **C1 NIEROZSTRZYGNIĘTE** (przedział < 0, zauważanie ≥ 20%, ale zmiana < 20%). **C2 NIESPEŁNIONE:** przesunięte +43%, przewrócone +12% wobec „ślepy”; fałszywe uniesienia przy nieudanych 11%. Przewidywania: warunek 0,45 (tak), C1 0,55 (na granicy), C2 0,7 (nie).
+
+## Iteracja 132 — E27: samodzielne odkrywanie ciała (zapisane 2026-12-18 ok. 19:30, przed głównym biegiem)
+
+Protokół, modele, egzamin i kryteria P1–P8, A1–A6: `experiments/E27/E27_PREREGISTRATION.md`; kod i egzamin zamrożone w `experiments/E27/FROZEN.sha256`. Zlecenie użytkownika „E27 — SELF-DISCOVERY” z 2026-12-18. Pilotaż tylko na robotach 900–902 i 950. E27.3, E27.5 i E27.6 zapiszę osobno przed biegiem.

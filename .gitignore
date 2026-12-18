@@ -17,3 +17,4 @@ logs/E26/1B/*.pt
 logs/FLOWER/**/*.npz
 logs/FLOWER/**/*.pkl
 logs/FLOWER/**/*.pt
+logs/E27/*.pkl
