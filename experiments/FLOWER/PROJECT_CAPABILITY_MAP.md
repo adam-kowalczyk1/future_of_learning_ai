@@ -47,7 +47,11 @@ Status jest moją oceną. Formalne werdykty z prerejestracji podaję osobno, gdy
 | 24 | Rozpoznaje, że coś jest mu obce | **OBALONA** | 12–24 | – |
 | 25 | Wymyśla regułę spoza podanej listy | **OBALONA** | 12 | uczeń znający listę wygrywa w 5–6 ruchach |
 | 26 | Działa z obrazu kamery | **CZĘŚCIOWO POTWIERDZONA** | 24 | prosta geometria lepsza w nowym wyglądzie |
-| – | **E26.1B — uzupełnić po wyniku** (wiersze 1, 4, 20) | *brak wyniku* | *1 robot* | *reguła B0* |
+| – | **E26.1B** (wiersz 20): modele składające dotyki | **OBALONA**: 0 z 294 uniesień zauważonych, M1 +15%, M2 +5% błędu wobec M0 | 1 robot, 3 ziarna nauki | reguła z wpisanym chwytem 32,7 mm, uczone ok. 73–84 mm |
+| 15′ | Zauważa różnicę zamiar–wynik i ją zmniejsza (FLOWER, świat 2D) | **POTWIERDZONA** w prostym świecie | 24 + 24 | CMA-ES i poprawianie najlepszej próby: 0% przy chwytaniu kredki |
+| 17′ | Wykorzystuje częściowy sukces (FLOWER) | **POTWIERDZONA** w świecie 2D | 24 | sama informacja „udało się / nie” = los |
+| 16′ | Zmienia strategię po powtarzanej porażce (FLOWER) | **NIEPOTRZEBNA** (wyjście z zastoju bez zysku) | 72 | – |
+| 13′ | Robot zdobywa uniesienie z własnych prób, bez chwytu od nas | **WYNIK NIEJEDNOZNACZNY**: 5 z 16 żyć przy jednym przedmiocie, 1 z 16 jak w E26; nie przenosi na nowe przedmioty (2%) | 16 | ślepy 3 z 16 (po 1–2 przypadkowe) |
 
 ---
 
@@ -179,7 +183,7 @@ Liczby dotyczą robota z gotowymi współrzędnymi. Z kamery pokrętło ma 0,86,
 **20. Składa znane dotyki w uniesienie: WYNIK NIEJEDNOZNACZNY**
 - Model 67,0 mm, reguła 35,4 mm, „nic się nie rusza” 64,3 mm [S: `logs/E26/etap1/analiza.json`].
 - Jeden robot i nierozstrzygnięta przyczyna: brak doświadczenia albo budowa sieci. Reguła ma chwyt wpisany przez nas (`PREREG.md`, Iteracja 129).
-- **E26.1B — uzupełnić po wyniku.**
+- **E26.1B (dopisane 18.12, 1:50):** ODRZUCONE; najpewniej brak doświadczenia. Szczegóły: `to_human/RAPORT_E26_1B.md`. Noc FLOWER: `experiments/FLOWER/NIGHT_FINAL_REPORT.md`.
 
 ### Porażka, zamiar i samowiedza
 
@@ -237,7 +241,8 @@ Liczby dotyczą robota z gotowymi współrzędnymi. Z kamery pokrętło ma 0,86,
 | E23 | kamera | nowy wygląd; nie wie, czego nie zna |
 | E25 | nowe przedmioty i czynności | żadnego nowego rodzaju czynności |
 | E26, etap 1 | ogólny ruch i jeden model | zero utrzymanych uniesień; ciekawość tego nie zmieniła |
-| **E26.1B — uzupełnić po wyniku** | budowa modelu, te same dane | *brak wyniku* |
+| **E26.1B** | budowa modelu, te same dane | uniesienia nadal nieprzewidywane (ODRZUCONE) |
+| **FLOWER i transfer** | reguła wyboru prób: zamiar + model zamiast ciekawości; powtarzalna sytuacja | w 2D rozwiązane, na robocie częściowo |
 | E0 | najprostszy test przyczynowy | zapis podaje program, próg wystarcza |
 
 ## 4. Powtarzające się wzorce
@@ -288,4 +293,4 @@ Nie zmierzono więc: czy zapis „chciałem X, wyszło Y” uczy więcej niż sa
 - Surowe pliki sprawdzałem wybiórczo, tylko tam, gdzie stoi [S]. `findings.md` czytałem od Iteracji 91, wcześniejsze części tylko pobieżnie.
 - E7, E8, E11, E12 i E24 nie mają wyników w `logs/`. E13 to tylko rozpoznanie na 2 ziarnach.
 - Wyniki E14 i E26 opierają się na 1–2 ziarnach. Nie wolno z nich wnioskować o tendencji.
-- Katalogu `logs/E26/1B/` nie analizowałem. Bieg trwa.
+- E26.1B i FLOWER dopisane po wynikach (18.12): wiersze z primem (′) pochodzą z tej nocy.

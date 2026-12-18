@@ -1,6 +1,6 @@
 # Następny kierunek
 
-Szkic z 18 grudnia ok. 0:50; uzupełniony po wynikach robota (część „Robot”).
+Szkic z 18 grudnia ok. 0:45; uzupełniony po wynikach robota (część „Robot”).
 
 ## Jedno zdanie
 
