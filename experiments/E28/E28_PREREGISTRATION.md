@@ -260,3 +260,29 @@ Jednostka błędu: piksele.
 | razem | ok. 6–9 h | 0 USD, Mac, ≤ 5 procesów |
 
 Kod E28-B (W1, W5) jeszcze nie istnieje. To kilka godzin pracy, a nie obliczeń.
+
+---
+
+## Dopisek 1 (19.12, ok. 21:35, po pilotażach na robotach 99 i 198, przed biegami głównymi H1–H3 i E28)
+
+Progi i tezy bez zmian. Zmiany w sposobie liczenia, wynikające z pilotażu:
+
+1. **H2, definicja trafienia w kodzie** (`experiments/NEURON/h12.py`): pierwsza wersja kodu wymagała, żeby kanał chwytaka był odrzucony jako niewpływający, zanim porówna kolejność. Tekst prerejestracji mówi „dokładna kolejność 5 kanałów ruszających czubek”, a chwytak ocenia osobno H2b. Kod poprawiony do tekstu: kolejność liczona po usunięciu kanału chwytaka.
+2. **H3, szum demodulacji** (`experiments/NEURON/h3.py`): wariancję liczyłem z jednej częstotliwości bez drgania i 5 póz, czyli 5 próbek. To dało fałszywy alarm w kontroli „brak zmiany” na robocie 99 (statystyka 27,5 przy progu 11,6). Teraz liczę ją z 4 częstotliwości bez drgania (0,95; 1,55; 1,95; 2,15 Hz) × 5 póz, osobno dla każdego kanału. Próg bez zmian: kwantyl 0,99 rozkładu Gamma(5, 1) = 11,60 na kanał, alarm robota = alarm na którymkolwiek kanale.
+3. **H3b′:** dwie częstotliwości na kanał mierzę w dwóch kolejnych przebiegach po 20 s (f, potem f + 0,1 Hz), nie jednocześnie. W zbiorze f + 0,1 są pary harmoniczne (0,6 / 1,2 / 1,8 Hz). Przy amplitudzie 0,02 rad serwo jest praktycznie liniowe, więc nie oczekuję przecieku.
+4. **E28-A, miara R²:** łata bez zmienności (płaska ściana, lustro odbijające ścianę) dawała R² = 1 także przy pomieszanych komendach. Teraz łata ze zmiennością poniżej 10⁻³ mediany ma R² = 0.
+5. **E28-A, ustawienie sceny przed biegiem głównym (do ponownego pilotażu na 198–199):** pilot 198 pokazał, że pomiar jeszcze nie działa:
+   - kamera `front` z losowym przesunięciem ucina górę ramienia;
+   - ramię zajmuje tylko ok. 3,9 tys. pikseli;
+   - odbicia ramienia w lustrze przy pozie startowej prawie nie widać;
+   - przepływ DIS w ustawieniu „medium” wygładza ruch na sąsiednie łaty (IoU z ramieniem 0,18);
+   - σ jest prawie wszędzie ≤ 0, bo zmiana enkoderów po 1–4 okresach jest porównywalna z ich szumem.
+
+   Zmiany:
+   - kamera ucznia ustawiona dalej i z boku: (0,8; 0,25; 0,55), patrzy na (0,1; −0,02; 0,12); na niej losowe przesunięcie ±3 cm i obrót ±4°;
+   - obraz 480×640;
+   - przepływ DIS bez propagacji przestrzennej i bez wygładzania wariacyjnego;
+   - klatka przejściowa po 2–4 okresach;
+   - ruchy ±(0,02–0,05).
+
+   Bieg główny E28-A ruszy dopiero po pilotażu z tymi zmianami. Jeśli potrzebne będą dalsze zmiany, dopiszę je tu przed biegiem głównym.
