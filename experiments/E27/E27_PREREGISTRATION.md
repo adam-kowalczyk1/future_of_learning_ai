@@ -79,3 +79,17 @@ Reguły A–G jak w `e27_3.py`. Miara: błąd T0 i T3 modelu MLP i modelu łańc
 | R6 | Specjalizacja kosztuje wiedzę ogólną | po wszystkich celach błąd T3 modelu D6 większy niż B6 (przedział > 0) | przedział < 0 | 0,5 |
 
 Jednostka: robot; przedziały 95% bootstrap po robotach. Wynik każdej reguły to liczba osiągniętych celów z 8.
+
+# Część 3: testy przyczynowe (`przyczyny.py`)
+
+Zapisane 19 grudnia 2026 ok. 17:45, w trakcie biegu E27.5/6, **przed uruchomieniem testów przyczynowych** (ruszają po E27.5/6). Do tej pory progów nie było; uzupełniam je teraz, bez wglądu w wyniki. Roboty 0–11, model łańcucha z kolejnością z M5 (E27.1) i MLP, dzieciństwo 1000. Jednostka: robot; mediana po robotach i przedział 95% bootstrap.
+
+| Nr | Teza | POTWIERDZONA | ODRZUCONA |
+|---|---|---|---|
+| Ka | Wiedza nie siedzi w pojedynczym doświadczeniu | usunięcie jednego najbliższego doświadczenia zmienia przewidywanie łańcucha o < 1 mm i MLP o < 2 mm (mediana) | mediana powyżej progu |
+| Kb | Model używa treści doświadczeń lokalnie | podmiana skutków 50 doświadczeń (+3 cm) zmienia przewidywania blisko co najmniej 3 razy bardziej niż daleko (oba modele, mediana ilorazu) **i** sięganie do celu w tym obszarze pogarsza się o > 10 mm (mediana) | któryś warunek niespełniony |
+| Kc | Model korzysta z par polecenie–skutek, a nie z samego rozkładu skutków | tasowanie skutków daje błąd T0 ≥ 10 razy większy niż bez tasowania (oba modele, mediana) | mniej niż 10 razy |
+| Kf | Model ignoruje kanał bez wpływu na czubek (szczęka) | losowa wartość enkodera szczęki zmienia przewidywanie łańcucha o < 1 mm (mediana); MLP raportuję bez progu | ≥ 1 mm |
+| Kh | Ta sama wiedza i różne wyniki jednego eksperymentu dają różne decyzje, każda lepsza w swoim świecie | średnia różnica decyzji > 0,02 rad **i** u co najmniej 9 z 12 robotów każdy bliźniak sięga lepiej w swoim świecie niż drugi bliźniak | któryś warunek niespełniony |
+
+**Bez werdyktu (opisowo):** e i g. W kodzie „wyzerowany kontekst” to po prostu model sprzed adaptacji, a „zapamiętany stary kontekst” to model sprzed zmiany. Są więc równe tym wartościom z definicji i nic nie testują ponad E27.2. Wykryłem to przy czytaniu kodu przed biegiem i zostawiam bez zmian w implementacji. W testach b i h decyzję wykonuje prawdziwe ciało przez uprzywilejowaną funkcję `katy`, więc oceniają one decyzję modelu, a nie pełny łańcuch sterowania.
