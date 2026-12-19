@@ -1,0 +1,395 @@
+{
+ "so101_commit": "e68145d8bd793c27fa2c13e31369a616895c5acb",
+ "mujoco": "4.1.0",
+ "porownanie": {
+  "SO-ARM100": {
+   "geometria": {
+    "odl_kotwic_mm": [
+     107.0,
+     116.0,
+     135.0,
+     60.1
+    ],
+    "kat_osi_deg": [
+     90.0,
+     0.0,
+     0.0,
+     90.0
+    ],
+    "zgiecie_nadgarstka_do_czubka_mm": 160.5,
+    "masa_ramienia_kg": 0.609
+   },
+   "naped": {
+    "kp": [
+     50.0,
+     50.0,
+     50.0,
+     50.0,
+     50.0,
+     50.0
+    ],
+    "kv": [
+     5.128,
+     4.961,
+     4.63,
+     4.493,
+     4.473,
+     4.473
+    ],
+    "sila_max": [
+     3.5,
+     3.5,
+     3.5,
+     3.5,
+     3.5,
+     3.5
+    ],
+    "armatura": [
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1
+    ],
+    "tlumienie": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tarcie": [
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1
+    ],
+    "zakres_rad": [
+     [
+      -1.92,
+      1.92
+     ],
+     [
+      -3.32,
+      0.174
+     ],
+     [
+      -0.174,
+      3.14
+     ],
+     [
+      -1.66,
+      1.66
+     ],
+     [
+      -2.79,
+      2.79
+     ],
+     [
+      -0.174,
+      1.75
+     ]
+    ],
+    "timestep": 0.002
+   },
+   "skok_lokiec": {
+    "t90_ms": 210.0,
+    "przeregulowanie_pct": -0.8,
+    "blad_ustalony_po_skoku_mrad": 0.64,
+    "ugiecie_przed_skokiem_mrad": -1.79
+   },
+   "skok_bark": {
+    "t90_ms": 222.0,
+    "przeregulowanie_pct": -0.9,
+    "blad_ustalony_po_skoku_mrad": -8.54,
+    "ugiecie_przed_skokiem_mrad": -11.21
+   },
+   "poza_testowa_rad": [
+    0.0,
+    -0.234,
+    1.483,
+    0.0,
+    0.0,
+    0.788
+   ]
+  },
+  "SO-101": {
+   "geometria": {
+    "odl_kotwic_mm": [
+     64.8,
+     116.0,
+     135.0,
+     63.7
+    ],
+    "kat_osi_deg": [
+     90.0,
+     0.0,
+     0.0,
+     90.0
+    ],
+    "zgiecie_nadgarstka_do_czubka_mm": 160.6,
+    "masa_ramienia_kg": 0.498
+   },
+   "naped": {
+    "kp": [
+     998.22,
+     998.22,
+     998.22,
+     998.22,
+     998.22,
+     998.22
+    ],
+    "kv": [
+     2.731,
+     2.731,
+     2.731,
+     2.731,
+     2.731,
+     2.731
+    ],
+    "sila_max": [
+     2.94,
+     2.94,
+     2.94,
+     2.94,
+     2.94,
+     2.94
+    ],
+    "armatura": [
+     0.028,
+     0.028,
+     0.028,
+     0.028,
+     0.028,
+     0.028
+    ],
+    "tlumienie": [
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6
+    ],
+    "tarcie": [
+     0.052,
+     0.052,
+     0.052,
+     0.052,
+     0.052,
+     0.052
+    ],
+    "zakres_rad": [
+     [
+      -1.92,
+      1.92
+     ],
+     [
+      -1.745,
+      1.745
+     ],
+     [
+      -1.69,
+      1.69
+     ],
+     [
+      -1.658,
+      1.658
+     ],
+     [
+      -2.744,
+      2.841
+     ],
+     [
+      -0.175,
+      1.745
+     ]
+    ],
+    "timestep": 0.005
+   },
+   "skok_lokiec": {
+    "t90_ms": 100.0,
+    "przeregulowanie_pct": 17.7,
+    "blad_ustalony_po_skoku_mrad": 0.01,
+    "ugiecie_przed_skokiem_mrad": -0.13
+   },
+   "skok_bark": {
+    "t90_ms": 100.0,
+    "przeregulowanie_pct": 29.9,
+    "blad_ustalony_po_skoku_mrad": -0.4,
+    "ugiecie_przed_skokiem_mrad": -0.56
+   },
+   "poza_testowa_rad": [
+    0.0,
+    1.338,
+    0.0,
+    0.0,
+    0.049,
+    0.785
+   ]
+  }
+ },
+ "przyklad": {
+  "wiadomosc_ucznia": [
+   "krok",
+   [
+    0.10000000149011612,
+    -0.20000000298023224,
+    0.0,
+    0.30000001192092896,
+    -0.10000000149011612,
+    0.05000000074505806
+   ],
+   1
+  ],
+  "odpowiedz": {
+   "rgb": [
+    {
+     "ksztalt": [
+      240,
+      320,
+      3
+     ],
+     "typ": "uint8",
+     "sha256": "b60b429895dfa5bbaa4baa66248cdddea2c2e2555018cf99f1a7c0640ede9092",
+     "plik_bezstratny": "przyklad_rgb.png",
+     "piksel_0_0": [
+      218,
+      215,
+      205
+     ],
+     "piksel_srodek": [
+      117,
+      105,
+      88
+     ]
+    }
+   ],
+   "enkodery": [
+    -0.3176685571670532,
+    -0.5923269987106323,
+    -0.30753281712532043,
+    0.033954109996557236,
+    -0.07423530519008636,
+    -0.5357598662376404
+   ],
+   "komenda": [
+    0.10000000149011612,
+    -0.20000000298023224,
+    0.0,
+    0.30000001192092896,
+    -0.10000000149011612,
+    0.05000000074505806
+   ],
+   "czas": 0.03333333333333334
+  },
+  "klucze": [
+   "czas",
+   "enkodery",
+   "komenda",
+   "rgb"
+  ],
+  "czas_kroku_ms": 496.7
+ },
+ "testy": {
+  "1_kamera_przesunieta": {
+   "zmienione_px_pct": 32.47,
+   "zmienione_poza_ramieniem_pct_zmian": 50.3,
+   "zmienione_poza_ramieniem_px": 12544,
+   "max_zmiana_enkodera": 0.0072,
+   "zmiana_q_prawdziwa_mrad": 0.0,
+   "kostki_przesuniete_mm": 0.0,
+   "srednia_jasnosc": [
+    171.3,
+    181.0
+   ],
+   "zaliczony": true
+  },
+  "2_kamera_obrocona": {
+   "zmienione_px_pct": 38.58,
+   "zmienione_poza_ramieniem_pct_zmian": 50.5,
+   "zmienione_poza_ramieniem_px": 14956,
+   "max_zmiana_enkodera": 0.0064,
+   "zmiana_q_prawdziwa_mrad": 0.0,
+   "kostki_przesuniete_mm": 0.0,
+   "srednia_jasnosc": [
+    171.3,
+    169.7
+   ],
+   "zaliczony": true
+  },
+  "3_poza_zmieniona": {
+   "zmienione_px_pct": 61.8,
+   "zmienione_poza_ramieniem_pct_zmian": 44.6,
+   "zmienione_poza_ramieniem_px": 21189,
+   "max_zmiana_enkodera": 0.2512,
+   "zmiana_q_prawdziwa_mrad": 698.13,
+   "kostki_przesuniete_mm": 0.0,
+   "srednia_jasnosc": [
+    171.3,
+    158.9
+   ],
+   "zaliczony": true
+  },
+  "4_przedmiot_sie_rusza": {
+   "zmienione_px_pct": 4.5,
+   "zmienione_poza_ramieniem_pct_zmian": 100.0,
+   "zmienione_poza_ramieniem_px": 3453,
+   "max_zmiana_enkodera": 0.0024,
+   "zmiana_q_prawdziwa_mrad": 0.0,
+   "kostki_przesuniete_mm": 0.0,
+   "srednia_jasnosc": [
+    172.0,
+    170.9
+   ],
+   "zaliczony": true
+  },
+  "5_oswietlenie": {
+   "zmienione_px_pct": 82.29,
+   "zmienione_poza_ramieniem_pct_zmian": 89.0,
+   "zmienione_poza_ramieniem_px": 56250,
+   "max_zmiana_enkodera": 0.0061,
+   "zmiana_q_prawdziwa_mrad": 0.0,
+   "kostki_przesuniete_mm": 0.0,
+   "srednia_jasnosc": [
+    170.9,
+    163.6
+   ],
+   "zaliczony": true
+  },
+  "6_cien": {
+   "zmienione_px_pct": 31.25,
+   "zmienione_poza_ramieniem_pct_zmian": 44.4,
+   "zmienione_poza_ramieniem_px": 10648,
+   "max_zmiana_enkodera": 0.3065,
+   "zmiana_q_prawdziwa_mrad": 837.76,
+   "kostki_przesuniete_mm": 0.0,
+   "srednia_jasnosc": [
+    170.9,
+    185.5
+   ],
+   "zaliczony": true,
+   "poza_ramieniem_px_z_cieniem_vs_bez": [
+    10648,
+    193
+   ]
+  },
+  "6_cien_kontrola_bez_lampy": {
+   "zmienione_px_pct": 18.01,
+   "zmienione_poza_ramieniem_pct_zmian": 1.4,
+   "zmienione_poza_ramieniem_px": 193,
+   "max_zmiana_enkodera": 0.3022,
+   "zmiana_q_prawdziwa_mrad": 837.76,
+   "kostki_przesuniete_mm": 0.0,
+   "srednia_jasnosc": [
+    180.4,
+    188.9
+   ]
+  }
+ },
+ "krokow_na_s_240x320": 69.6
+}
