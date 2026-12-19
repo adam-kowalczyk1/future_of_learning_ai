@@ -29,9 +29,12 @@ UCZEN_KLUCZE = ("rgb", "enkodery", "komenda", "czas")
 KLOCKI = {"red_cube": (0.34, -0.12), "green_cube": (0.14, -0.16), "blue_cube": (0.36, 0.03), "yellow_cube": (0.10, 0.18)}
 
 
-def _model(katalog):
+def _model(katalog, scena=None):
+    """scena (strona eksperymentatora, E28): lustro — pionowe lustro z boku stołu; trzymany — klocek sztywno w chwytaku;
+    synchron — wiatraczek na stole obracany razem z łokciem ("komenda" albo "enkoder", ustawiany w _swiat)."""
     import warnings
     import mujoco
+    scena = scena or {}
     warnings.filterwarnings("ignore", message="Attaching a spec with an empty prefix")
     spec = mujoco.MjSpec.from_file(str(katalog / "so101_tabletop.xml"))
     ramie = mujoco.MjSpec.from_file(str(katalog / "robotstudio_so101/so101.xml"))
@@ -42,12 +45,24 @@ def _model(katalog):
         if not nazwa.startswith("_"):
             setattr(spec.option, nazwa, getattr(ramie.option, nazwa))
     spec.attach(ramie, site="so101_mount", prefix="")
+    G = mujoco.mjtGeom
+    if scena.get("lustro"):
+        spec.add_material(name="lustro", rgba=[0.6, 0.6, 0.65, 1], reflectance=0.9)
+        spec.worldbody.add_geom(name="lustro", type=G.mjGEOM_PLANE, size=[0.25, 0.2, 0.01], pos=[0.12, -0.22, 0.2],
+                                quat=[0.7071068, -0.7071068, 0, 0], material="lustro", contype=0, conaffinity=0)
+    if scena.get("trzymany"):
+        b = spec.body("gripper").add_body(name="trzymany", pos=[0.012, 0.0, -0.10])
+        b.add_geom(name="trzymany", type=G.mjGEOM_BOX, size=[0.012, 0.012, 0.03], rgba=[1.0, 0.5, 0.0, 1], mass=0.02, contype=0, conaffinity=0)
+    if scena.get("synchron"):
+        b = spec.worldbody.add_body(name="wiatrak", pos=[0.02, 0.25, 0.06], mocap=True)
+        b.add_geom(name="wiatrak", type=G.mjGEOM_BOX, size=[0.06, 0.008, 0.03], rgba=[0.6, 0.2, 0.8, 1], contype=0, conaffinity=0)
+        b.add_geom(name="wiatrak_noga", type=G.mjGEOM_CYLINDER, size=[0.006, 0.03], pos=[0, 0, -0.03], rgba=[0.3, 0.3, 0.3, 1], contype=0, conaffinity=0)
     return spec.compile()
 
 
 def _swiat(lacze_ucznia, lacze_eksp, cfg):
     import mujoco
-    m = _model(Path(cfg["katalog"]))
+    m = _model(Path(cfg["katalog"]), cfg["scena"])
     sub = max(1, round(1 / (cfg["fps"] * m.opt.timestep)))
     m.opt.timestep = 1 / (cfg["fps"] * sub)
     d = mujoco.MjData(m)
@@ -62,6 +77,15 @@ def _swiat(lacze_ucznia, lacze_eksp, cfg):
     przes = los.uniform(-cfg["przes"], cfg["przes"], 6)
     szum = np.random.default_rng(cfg["szum_ziarno"])
     kam = [m.camera(n).id for n in cfg["kamery"]]
+    if cfg["scena"].get("kamera_los"):  # nieznane uczniowi położenie i orientacja kamery tego robota: ±kamera_los m, ±kamera_kat °
+        lk = np.random.default_rng([cfg["robot"], 28])
+        for k in kam:
+            if m.cam_bodyid[k] == 0:  # tylko kamery w świecie, nie na ramieniu
+                m.cam_pos[k] += lk.uniform(-1, 1, 3) * cfg["scena"]["kamera_los"]
+                ax = lk.normal(size=3); ax /= np.linalg.norm(ax); th = np.radians(lk.uniform(-1, 1) * cfg["scena"].get("kamera_kat", 0.0))
+                dq = np.r_[np.cos(th / 2), np.sin(th / 2) * ax]; nq = np.zeros(4); mujoco.mju_mulQuat(nq, dq, m.cam_quat[k]); m.cam_quat[k] = nq
+    synchron = cfg["scena"].get("synchron")
+    mok = m.body("wiatrak").mocapid[0] if synchron else None
     ramie = {b for b in range(m.nbody) if m.body_rootid[b] == m.body("base").id}
     przedmiot = None  # (qpos_adr, środek xy, promień, okres)
 
@@ -92,6 +116,9 @@ def _swiat(lacze_ucznia, lacze_eksp, cfg):
                 f = 2 * np.pi * d.time / T
                 d.qpos[a:a + 3] = (c[0] + rr * np.cos(f), c[1] + rr * np.sin(f), 0.015)
                 d.qvel[v:v + 6] = 0
+            if synchron:  # wiatraczek: kąt = 1,5 × kąt łokcia (z komendy albo z prawdziwego stanu)
+                th = 1.5 * (d.ctrl[akt[2]] if synchron == "komenda" else d.qpos[qadr[2]])
+                d.mocap_quat[mok] = (np.cos(th / 2), 0, 0, np.sin(th / 2))
             mujoco.mj_step(m, d, nstep=sub)
 
     while True:
@@ -143,8 +170,14 @@ def _swiat(lacze_ucznia, lacze_eksp, cfg):
                 r.enable_segmentation_rendering()
                 seg = r.render()[..., 0].copy()
                 r.disable_segmentation_rendering()
-                geom_ramie = np.array([g for g in range(m.ngeom) if m.geom_bodyid[g] in ramie])
-                c.send({"q": d.qpos[qadr].copy(), "xyz_chwytak": d.xpos[m.body("gripper").id].copy(),
+                geom_ramie = np.array([g for g in range(m.ngeom) if m.geom_bodyid[g] in ramie and m.body(m.geom_bodyid[g]).name != "trzymany"])
+                obce = {n: m.body(n).id for n in ("trzymany",) if mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, n) >= 0}
+                el = {n: np.isin(seg, [g for g in range(m.ngeom) if m.geom_bodyid[g] == b]) for n, b in obce.items()}
+                if mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, "lustro") >= 0:
+                    el["lustro"] = seg == m.geom("lustro").id
+                if mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, "wiatrak") >= 0:
+                    el["wiatrak"] = np.isin(seg, [g for g in range(m.ngeom) if m.geom_bodyid[g] == m.body("wiatrak").id])
+                c.send({"q": d.qpos[qadr].copy(), "xyz_chwytak": d.xpos[m.body("gripper").id].copy(), "maski": el,
                         "kostki": np.array([d.xpos[m.body(n).id] for n in ("red_cube", "green_cube", "blue_cube", "yellow_cube")]),
                         "maska_ramienia": np.isin(seg, geom_ramie), "segmentacja": seg,
                         "perm": perm, "znak": znak, "przes": przes, "lo": lo, "hi": hi,
@@ -173,8 +206,8 @@ class Swiat:
     """Strona eksperymentatora. `zmysly` przekazać uczniowi; reszta zostaje u eksperymentatora."""
 
     def __init__(s, robot=0, szum_ziarno=None, kamery=("front",), rozmiar=(240, 320), fps=30,
-                 szum=0.002, przes=0.05, katalog=KATALOG):
-        cfg = dict(robot=robot, szum_ziarno=szum_ziarno if szum_ziarno is not None else 10_000 + robot,
+                 szum=0.002, przes=0.05, katalog=KATALOG, scena=None):
+        cfg = dict(robot=robot, scena=dict(scena or {}), szum_ziarno=szum_ziarno if szum_ziarno is not None else 10_000 + robot,
                    kamery=list(kamery), rozmiar=rozmiar, fps=fps, szum=szum, przes=przes, katalog=str(katalog))
         ctx = mp.get_context("spawn")
         u1, u2 = ctx.Pipe()

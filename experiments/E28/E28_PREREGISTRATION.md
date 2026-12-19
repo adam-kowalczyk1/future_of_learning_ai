@@ -1,0 +1,262 @@
+# E28: prerejestracja (most E27.1 → SO-101, H1–H3, E28 z obrazem RGB, H6)
+
+Zapisane 19 grudnia 2026 przed jakimkolwiek wynikiem na robotach głównych. Polecenie użytkownika z 19.12: SO-101 platformą docelową, SO-ARM100 i E27 bez zmian jako odniesienie. Kolejność prac:
+1. most E27.1 na SO-101;
+2. H0 (niezależna weryfikacja matematyki iteracji 1, commit `95206b40`);
+3. H1, H2, H3;
+4. E28 z obrazem i H6.
+
+**Co już widziałem przed zapisem:**
+- pilotaż techniczny E28 (`E28_INTEGRACJA.md`): sześć testów obrazu na robocie 0, bez ucznia;
+- przeniesione ciało SO-101 na robocie 0: B0 1,9 mm, odmowy 155 z 500 losowych poleceń (E27: 152 z 500);
+- egzamin robota pilotażowego 99.
+
+Pilotaże tanich kontroli idą **po** tym zapisie i tylko na robotach pilotażowych: 99 dla mostu i H1–H3, 198–199 dla E28. Robotów głównych (100–111, 200–211) i robotów E27 0–11 dla H1–H3 nie dotykam przed commitem tego pliku. Zmiany po pilotażu dopiszę z datą jako dopisek, zanim ruszy bieg główny danej części. Progów nie zmieniam.
+
+Wspólne zasady:
+- 12 robotów na część;
+- pary po robocie, mediany i średnie z przedziałami 95% bootstrap po robotach;
+- werdykty POTWIERDZONE / ODRZUCONE / NIEROZSTRZYGNIĘTE (stan pośredni = NIEROZSTRZYGNIĘTE);
+- tylko symulacja, Mac, 0 USD, ≤ 5 procesów.
+
+---
+
+## Część M: most E27.1 → SO-101 z uprzywilejowanym XYZ (S0)
+
+**Ciało:** `experiments/E28/so101/cialo.py` to `experiments/E27/cialo.py` przeniesione 1:1 na SO-101 (Menagerie `robotstudio_so101`, samo ramię, kolizje wyłączone jak w E27). Zmienione tylko:
+- plik modelu;
+- nazwy członów (`lower_arm`, `wrist`, `gripper`);
+- punkt czubka: miejsce `gripperframe`, czyli punkt chwytu między szczękami, a nie czubek szczęki stałej jak w E27;
+- krok fizyki 0,005 s z modelu.
+
+Napędy są takie, jak w modelu SO-101 (kp 998, przeregulowanie 18–30%), bez dopasowania do SO-ARM100.
+
+**Kod:** dzieciństwo, egzamin T0–T6 i modele M0–M5 to **ten sam, niezmieniony kod E27** (`egzamin.py`, `modele.py`, `e27_1.py`). Uruchamia go `so101/e27_1_so101.py` z wynikami w `logs/E28/so101/`.
+
+**Roboty:** 100–111 (świeże), pilotaż 99. N = 100, 300, 1000, 3000; M4 i M5 tylko przy N = 100 i 1000, jak w E27.
+
+**Kryteria:** P1–P8 z `experiments/E27/E27_PREREGISTRATION.md`, przepisane bez zmian, z tymi samymi progami. Dodatkowe kryterium przeniesienia:
+
+| Nr | Teza | POTWIERDZONE | ODRZUCONE |
+|---|---|---|---|
+| PM1 | wynik E27.1 przenosi się na SO-101 | P2, P3, P4, P5 POTWIERDZONE na SO-101 | któreś z P3, P4, P5 ODRZUCONE |
+| PM2 | błąd struktury podobny jak na SO-ARM100 | M5 T3 (średnia z 12) ≤ 2 × 4,9 mm | > 3 × 4,9 mm |
+
+**Przewidywania:** PM1 0,75; PM2 0,7.
+
+Ryzyko: przeregulowanie serw SO-101 przy odczycie po 0,6 s jest już wygaszone (czas do 90% wynosi 100 ms), więc nie powinno szkodzić.
+
+---
+
+## Część H: H1, H2, H3 (z iteracji 1 badań nad neuronem)
+
+Główne roboty: **E27 0–11 (SO-ARM100)**, na tych samych, zamrożonych egzaminach. Dzieciństwo odtwarzam deterministycznie z `egzamin.dziecinstwo(Cialo(s), N, s)`, czyli dokładnie te dane, na których uczyły się M1 i M5. Porównanie z liczbami M1, M4 i M5 z `logs/E27/e27_1/`.
+
+**Replikacja:** SO-101, roboty 100–111, po moście (porównanie z M5 z mostu).
+
+**Pilotaż:** SO-101, robot 99.
+
+### Pytanie centralne użytkownika: czy neuron fazowy wnosi nową własność, czy jest równoważny klasycznej reprezentacji sinusoidalnej?
+
+Rozkładam je na trzy porównania:
+
+| Model | Co to jest | Rola |
+|---|---|---|
+| **S** (klasyczna baza sinusoidalna) | regresja grzbietowa z cech ⊗ⱼ (1, cos eⱼ, sin eⱼ) po 6 kanałach enkoderów (729 cech), λ z 5-krotnej walidacji krzyżowej tylko na dzieciństwie | „reprezentacja sinusoidalna bez więzów grupy” |
+| **M5** (E27) | łańcuch obrotowy (iloczyn wykładników, czyli grupa), kolejność szukana przeglądem 120 permutacji | istniejący model grupowy |
+| **G** (fazowy z regułą H2) | ten sam łańcuch co M5 (`modele.M4` z podaną kolejnością), ale kolejność z reguły nawiasu Liego (H2), bez przeglądu permutacji | to, co JFP dodaje do M5 |
+
+- Jeśli S ekstrapoluje tak dobrze jak M5, to więzy grupy (generatory) nie są potrzebne, a neuron fazowy jest tylko bazą sinusoidalną.
+- Jeśli S ekstrapoluje źle, a G dorównuje M5, to nowa własność jest obliczeniowa (kolejność bez przeszukiwania), a nie reprezentacyjna, bo reprezentacja = M5.
+- Jeśli G jest gorszy od M5, to JFP nie wnosi nic ponad M5.
+
+### H1: dokładna baza bez więzów grupy źle ekstrapoluje
+
+Model S, N = 1000, 12 robotów E27.
+
+| | POTWIERDZONE | ODRZUCONE |
+|---|---|---|
+| H1 (główne) | S T3 (mediana błędów 12 robotów, ze średnich po przypadkach) > 2 × M5 T3 | S T3 ≤ 2 × M5 T3 |
+| H1b (pomocnicze) | S T0 ≤ 1,5 × M5 T0 | S T0 > 2 × M5 T0 |
+
+**Kontrole:**
+- (a) pomieszane pary enkoder–czubek: T0 rzędu rozrzutu danych (> 50 mm);
+- (b) S2: baza z cos 2u i sin 2u (5⁶ = 15 625 cech; przy N = 1000 tylko jako ciekawostka, z λ z walidacji krzyżowej): T0 nie lepsze o > 10% od S.
+
+**Przewidywania:** autor iteracji 1 daje 65% na H1. Moje: 70%.
+
+### H2: kolejność przegubów z nawiasu Liego
+
+Postępowanie:
+1. Dopasowuję do pierwszych N interakcji dzieciństwa (enkodery → czubek) wielomian 2. stopnia w 6 kanałach (28 wyrazów na współrzędną), najmniejsze kwadraty, wokół średniej enkoderów.
+2. Z wielomianu: Jᵢ (pierwsze pochodne), Hᵢⱼ (drugie).
+3. Kanał niewpływający, gdy |Jᵢ| < 1% średniej |J|. Idzie na koniec.
+4. Dla pozostałych: ωᵢ = (Jᵢ × Hᵢᵢ)/|Jᵢ|².
+5. Dla każdej pary: i przed j, gdy |Hᵢⱼ − ωᵢ×Jⱼ| < |Hᵢⱼ − ωⱼ×Jᵢ|.
+6. Kolejność: sortowanie po liczbie wygranych pojedynków (remisy i cykle rozstrzyga suma marginesów).
+
+Trafienie = dokładna kolejność 5 kanałów ruszających czubek.
+
+| | POTWIERDZONE | ODRZUCONE |
+|---|---|---|
+| H2 | ≥ 10/12 przy N = 300 **i** ≥ 11/12 przy N = 1000 | ≤ 8/12 przy N = 1000 |
+| H2b | kanał chwytaka rozpoznany jako niewpływający u ≥ 11/12 | ≤ 9/12 |
+| H2c (G wobec M5) | G T3 − M5 T3 (sparowane, N = 1000): przedział w [−1; +1] mm **i** czas G ≤ 1/5 czasu M5 | przedział całkiem > +1 mm |
+
+**Kontrola:** pomieszane pary dają dokładną kolejność u ≤ 1/12.
+
+**Wariant wrażliwości (bez werdyktu):** wielomian 3. stopnia.
+
+**Przewidywania:** autor 55%. Moje: 45%. Drugie pochodne z pudełka ±0,5 (to ok. ±0,8 rad na stawach) przy wielomianie 2. stopnia będą obciążone wyrazami 3. rzędu.
+
+### H3: drganie i demodulacja identyfikują wzmocnienie i opóźnienie
+
+**Środowisko:**
+- `experiments/NEURON/h3.py` na ciałach `Cialo(s)` z E27 (SO-ARM100, 0–11) i potem SO-101 (100–111);
+- uczeń czyta enkodery co 0,02 s (50 Hz). Przy tym samym szumie 0,003 rad to wymaganie jest nowe w stosunku do E27, które czytało raz po 0,6 s;
+- zmiany jak w E27.2: wzmocnienie 0,8 na kanale łokcia, opóźnienie 0,4 s wszystkich poleceń, masa +0,3 kg na chwytaku. Kontrola: brak zmiany.
+
+**Protokół (z iteracji 1):**
+- 5 losowych póz w pudełku;
+- w każdej 20 s drgania o amplitudzie 0,02 rad (w jednostkach kąta stawu, tj. polecenia przeliczonego przez ciało);
+- częstotliwości 0,5; 0,7; 1,1; 1,3; 1,7 Hz na 5 kanałach ramienia (losowo przypisane), chwytak bez drgania;
+- demodulacja odczytu każdego kanału jego częstotliwością: H = średnia(e·e^{−iωt}) / (ε/2);
+- zmiana: ΔH względem pomiaru przed zmianą, w tych samych pozach;
+- wzmocnienie: |H_po| / |H_przed|;
+- opóźnienie: −(arg H_po − arg H_przed)/ω.
+
+| | POTWIERDZONE | ODRZUCONE |
+|---|---|---|
+| H3a wzmocnienie | błąd względny wzmocnienia kanału łokcia < 5% u ≥ 11/12 | poza granicą u > 2 robotów |
+| H3b opóźnienie | błąd opóźnienia < 0,05 s na **każdym** z 5 kanałów u ≥ 11/12 | poza granicą u > 2 robotów |
+| H3c fałszywe alarmy | brak zmiany: test |ΔH|²/σ̂² z progiem dla p = 0,01 na kanał, alarm u ≤ 1/12 | ≥ 3/12 |
+| H3d masa | wykryta u ≥ 8/12 | ≤ 4/12 |
+
+**Moje przewidywanie przed pomiarem:** H3b w tej postaci będzie **ODRZUCONE**. Opóźnienie 0,4 s przy jednej częstotliwości na kanał daje przesunięcie fazy 2π·f·0,4. Dla f ≥ 1,25 Hz (kanały 1,3 i 1,7 Hz) przekracza ono π i zawija się, więc opóźnienie z fazy jest wtedy niejednoznaczne. To kontrprzykład do protokołu, nie do zasady.
+
+**Wariant H3b′** (zapisany teraz, oceniany osobno): każdy kanał drga dwiema częstotliwościami, f i f + 0,1 Hz (zbiór bez wspólnych harmonicznych). Opóźnienie liczone z różnicy faz (Δφ/Δω), jednoznaczne do 5 s. Te same progi co H3b.
+
+**Przewidywania:** H3a 0,85; H3b 0,1; H3b′ 0,7; H3c 0,7; H3d 0,3. Przy sztywnych serwach zmiana masy prawie nie rusza odpowiedzi poniżej 2 Hz.
+
+---
+
+## Część E: E28, odkrywanie ciała z obrazu RGB
+
+**Wejście ucznia (główny E28):** tylko interfejs `src/sim/so101_zmysly.py`, czyli:
+- RGB z kamery `front` 240×320;
+- enkodery z szumem i przesunięciem;
+- własne komendy;
+- czas.
+
+Kamera każdego robota ma nieznane uczniowi położenie (±3 cm) i orientację (±4°) (`scena["kamera_los"]=0.03, ["kamera_kat"]=4`).
+
+**Bez** XYZ, masek, geometrii, kalibracji kamery. **Cienie włączone w egzaminie głównym.**
+
+**Roboty:** 200–211 (świeże), pilotaż 198–199. Kolejność i znaki kanałów losowe dla każdego robota (interfejs).
+
+### E28-A: kontrolowalność i przynależność (H6), osobno
+
+**Świat:** scena SO-101 z czterema przeszkadzajkami jednocześnie:
+- **cień** (lampa z cieniem, zawsze);
+- **odbicie** (pionowe lustro z boku stołu);
+- **przedmiot trzymany** (klocek sztywno w chwytaku);
+- **element synchroniczny**: wiatraczek na stole, obracany o 1,5 × kąt łokcia. Wariant A1: według **komendy**. Wariant A2: według **stanu** (prawdziwego kąta).
+
+Do tego czerwony klocek krążący niezależnie (kontrola) i co 50 ruchów zmiana kierunku lampy (zdarzenie świata).
+
+**Dzieciństwo:** 400 małych ruchów, każdy zmienia 1–2 kanały o ±0,03 (ok. 2–5° na stawie). Uczeń zapisuje trzy klatki:
+- przed ruchem;
+- po jednym okresie 1/30 s (stan przejściowy, gdy serwo nie dogoniło komendy);
+- po 0,5 s.
+
+**Statystyki ucznia** (tylko z jego wejścia), na siatce łat 8×8 px:
+- **κ_faza** (z iteracji 1): zmiana fazy zespolonych filtrów Gabora (3 skale, 4 orientacje), regresja Δφ ≈ Σ gⱼ Δaⱼ, κ = R².
+- **κ_przepływ** (klasyczny odpowiednik): przepływ optyczny DIS w łacie, regresja na Δa, R².
+- **σ (stan zamiast komendy):** różnica R² regresji ruchu łaty w klatce przejściowej na zmianę enkoderów i na zmianę komendy.
+- **κ_świat:** zmiana łaty przy zdarzeniach świata bez ruchu własnego (zmiana lampy).
+
+**Mapy ucznia:**
+- **K (kontrolowalność)** = łaty z κ_faza powyżej progu Otsu;
+- **B (przynależność)** = K ∧ σ > 0 ∧ κ_świat poniżej progu Otsu.
+
+**Ocena (tylko eksperymentator):**
+- maski z segmentacji MuJoCo: ramię bez klocka, klocek, wiatraczek, lustro;
+- cień = piksele zmienione między renderem z cieniami i bez;
+- odbicie ramienia = piksele lustra zmieniające się przy ruchu ramienia, gdy klocek i lampa stoją.
+
+| Nr | Teza | POTWIERDZONE | ODRZUCONE |
+|---|---|---|---|
+| H6a (iteracja 1) | K pokrywa ramię | IoU(K, ramię) ≥ 0,7 (mediana z 12) | < 0,5 |
+| H6a-k1 | kontrola: pomieszane Δa | IoU ≤ 0,2 | > 0,35 |
+| H6a-k2 | kontrola: niezależny klocek | ≥ 90% jego pikseli poza K | < 75% |
+| H6b (iteracja 1, przewidywanie) | cień zaliczony do „ja” w sensie K | ≥ 50% pikseli cienia w K | < 20% |
+| H6c (moje) | przynależność oddziela cień | ≤ 20% cienia w B **i** IoU(B, ramię) ≥ 0,6 | > 50% cienia w B albo IoU < 0,4 |
+| H6d (moje) | przynależność oddziela element sterowany komendą (A1) | ≤ 20% wiatraczka w B (przy ≥ 50% w K) | > 50% w B |
+| H6e (moje, przewidywanie porażki) | element sterowany stanem (A2) | — | — |
+| H6f (moje, przewidywanie porażki) | odbicie | — | — |
+| H6g | klocek trzymany | — | — |
+
+H6e, H6f i H6g są opisowe, bez werdyktu:
+- **H6e:** przewiduję > 50% wiatraczka w B. Tych sygnałów nie da się odróżnić od ciała.
+- **H6f:** przewiduję > 50% odbicia w B. Odbicie jest sterowalne, idzie za stanem i nie zależy od lampy. Do odróżnienia trzeba spójności z jednym łańcuchem (E28-B).
+- **H6g:** przewiduję, że klocek jest w B, tak jak narzędzie wcielone w schemat ciała.
+
+**Porównanie faza / przepływ:** to samo dla κ_przepływ. Jeśli IoU dla przepływu jest ≥ IoU dla fazy − 0,05, faza nie daje tu nic ponad klasyczny przepływ.
+
+**Przewidywania:** H6a 0,4 (cień i odbicie zaniżają IoU); H6b 0,75; H6c 0,5; H6d 0,6.
+
+### E28-B: kolejność przegubów i przewidywanie ruchu z obrazu (właściwy E28)
+
+**Świat:** scena SO-101 z cieniami, bez lustra, wiatraczka i klocka trzymanego. Klocki na stole stoją.
+
+**Dzieciństwo:** N = 300 i 1000 interakcji. Polecenia jak w E27, z pudełka ±0,5 (1–2 kanały), odczyt po 0,6 s. Dodatkowo klatki pośrednie co 1/30 s, potrzebne do śledzenia punktów.
+
+**Egzamin (zamrożony przed nauką, osobna kopia świata), „przewidź, gdzie będzie ten punkt”:**
+- przypadek: stan startowy (obraz I₀, enkodery e₀), piksel zapytania u₀ na ramieniu (losowany z maski ramienia, tylko po stronie oceniającego), enkodery po ruchu e₁;
+- uczeń zwraca û₁;
+- prawda: rzut po ruchu tego samego punktu powierzchni ciała (punkt 3D z głębi i segmentacji przy u₀, przypięty do swojego członu);
+- przypadki z punktem zasłoniętym po ruchu odrzucone (test głębi);
+- zestawy T0–T3 jak w E27 (te same reguły poleceń), po 300 przypadków, 3 punkty zapytania na stan.
+
+Uczniowie:
+
+| Uczeń | Co dostał od człowieka |
+|---|---|
+| W0 | nic: û₁ = u₀ (punkt się nie rusza) |
+| W1 | MLP (zespół 5): (u₀, e₀, e₁) → Δu; cele z **własnego** przepływu optycznego ucznia (DIS) między klatkami dzieciństwa |
+| W5 | klasa „łańcuch przegubów obrotowych + kamera otworkowa o nieznanych parametrach”; kolejność szukana jak w M5; punkty śledzone przez ucznia jego przepływem; każdy punkt przypisany do członu przez dopasowanie |
+| W5-H2 | W5 z kolejnością z reguły H2 zastosowanej do torów punktów obrazu (zamiast czubka) |
+
+| Nr | Teza | POTWIERDZONE | ODRZUCONE |
+|---|---|---|---|
+| E1 | struktura z obrazu ekstrapoluje | W5 T3 < W1 T3 (sparowane, przedział < 0), N = 1000 | przedział > 0 |
+| E2 | kolejność z obrazu | W5 dokładna kolejność ≥ 9/12 | ≤ 6/12 |
+| E3 | wynik E27.1 przeżywa zejście na obraz | W5 T3 ≤ 3 × W5 T0 | W5 T3 > 6 × W5 T0 |
+| E4 | MLP z obrazu nie ekstrapoluje | W1 T3 > 3 × W1 T0 | W1 T3 < 1,5 × W1 T0 |
+| E5 (H2 z obrazu) | reguła H2 na torach obrazu | W5-H2 dokładna kolejność ≥ 9/12 | ≤ 6/12 |
+
+Jednostka błędu: piksele.
+
+**Wskaźnik pomocniczy (bez werdyktu):** błąd w mm przez uprzywilejowany rzut wsteczny na głębokość punktu.
+
+**Przewidywania:** E1 0,6; E2 0,4; E3 0,4; E4 0,8; E5 0,3.
+
+**Do ustalenia po pilotażu na 198–199** (dopisek przed biegiem głównym, bez zmiany progów):
+- rozmiar sieci W1;
+- liczba śledzonych punktów i reguła ich wyboru w W5;
+- liczba startów dopasowania W5.
+
+---
+
+## Koszty (szacunki przed pilotażem; uzupełnię liczbami z pilotażu)
+
+| Część | Obliczenia | Uwagi |
+|---|---|---|
+| M (most) | ok. 1,5 h przy 5 procesach (E27.1: M5 przy N = 1000 to 6–10 min na robota) | pilot 99 w toku |
+| H1, H2 | minuty | na istniejących danych E27 i mostu |
+| H3 | ok. 10–20 min | 4 warunki × 5 póz × 2 × 20 s symulacji na robota |
+| E28-A | ok. 15–30 min | 400 ruchów × 3 klatki + Gabor na robota |
+| E28-B | 3–6 h | dopasowanie łańcucha z kamerą to kilka razy więcej niż M5; renderowanie ok. 15 ms na klatkę |
+| razem | ok. 6–9 h | 0 USD, Mac, ≤ 5 procesów |
+
+Kod E28-B (W1, W5) jeszcze nie istnieje. To kilka godzin pracy, a nie obliczeń.
