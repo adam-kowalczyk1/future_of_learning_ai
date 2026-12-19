@@ -2,6 +2,10 @@
 
 Wszystko w symulacji; żadnych komend do ramienia ani portów. p = dokładny test ze zmianą znaku po ziarnach (12 ziaren → minimum 1/4096), chyba że napisano inaczej. Szczegóły i pełne liczby: `findings.md` (sekcje 1z–1zg), raporty `to_human/RAPORT_E*.md`.
 
+
+## E27 — samodzielne odkrywanie ciała (Iteracja 132, 2026-12-19 18:09)
+- **Wynik:** z podaną klasą „łańcuch” robot sam znajduje kolejność przegubów i przewiduje nowe ruchy z błędem ok. 5 mm (MLP 72 mm); sięga do 7,75 z 8 celów. Eksperymenty pod zamiar nie są lepsze od działania z douczaniem (R4 ODRZUCONE). Detektor zmian ciała: fałszywe alarmy 11/12. Wszystko przy idealnym pomiarze czubka.
+- **Raport:** `experiments/E27/E27_FINAL_REPORT.md`, strona `experiments/E27/E27_RESULTS.html`.
 ## Noc FLOWER i E26.1C (Iteracje 130–131, 2026-12-18 02:25)
 - **FLOWER:** kompetencję od zera sukcesów zdobywa tylko uczeń planujący próby modelem pod zamiar (13 z 24 światów), ciekawość nie. **Robot:** 5 z 16 żyć z uniesieniami przy jednym przedmiocie. **E26.1C:** z własnymi uniesieniami model zauważa 36% uniesień (NIEROZSTRZYGNIĘTE).
 - **Raport:** `experiments/FLOWER/NIGHT_FINAL_REPORT.md`.

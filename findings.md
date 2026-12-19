@@ -4466,3 +4466,11 @@ Kryteria: PREREG.md (Iteracja 108, dopiski 1–8); plan `plans/E15.json`; analiz
 
 - `[VERIFIED]` 101 własnych uniesień w danych: M0 zauważa 36% uniesień (bez nich 0%), błąd przy udanych podniesieniach −13,2 mm [−20,2; −6,6] (−18,6%, próg 20%). Znane ruchy gorsze o 12–43%, fałszywe uniesienia 11%.
 - `[INFERRED]` Brak doświadczenia był główną przyczyną porażki E26.1B; budowa modelu nie przeszkadza w nauczeniu się uniesienia, ale dane z jednego przedmiotu na życie psują resztę.
+
+### 1zz-E. E27 — robot sam znajduje kolejność przegubów; eksperymenty pod zamiar nie lepsze od działania z douczaniem (Iteracja 132) (2026-12-19 18:09, zegar systemowy)
+
+- `[VERIFIED, 12 robotów, S0 = idealny pomiar czubka]` Z klasą „łańcuch obrotowy” podaną przez człowieka robot sam znajduje kolejność przegubów (12/12, dokładnie 10/12) i przewiduje ruchy poza dzieciństwem z błędem 4,9 mm; MLP 72,3 mm, prawdziwa kinematyka 1,65 mm.
+- `[VERIFIED]` Zmianę geometrii i przesunięcie pomiaru odrabia w 5–25 interakcjach; zmian wzmocnienia, masy, opóźnienia nie (słaby model napędów). Detektor zmian: fałszywe alarmy 11/12 (mój błąd kalibracji).
+- `[VERIFIED]` Sięganie: plan w modelu z douczaniem 7,75/8 celów, CMA-ES na próbach 0,25/8. Eksperymenty pod bieżący zamiar lepsze od eksperymentów pod wiedzę ogólną (+2,7 celu), ale gorsze od samego działania z douczaniem (−0,67); przewidziane wcześniej z optymalności c (Elfving). Specjalizacja: +30 mm błędu T3.
+- `[HYPOTHESIS]` Reguła ciekawości E utknęła u 4/12 robotów, bo wybiera ruchy odrzucane przez warstwę bezpieczeństwa.
+- `[INFERRED]` Wszystko to górna granica: bez obrazu z kamery. Następny krok: E28, to samo z obrazu.

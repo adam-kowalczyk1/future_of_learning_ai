@@ -247,3 +247,6 @@ Raport `reports/Pytania integracja i myślenie.md`: tezy T-1 (przewaga pary = ś
 
 ## STAN 2026-12-18 02:25: noc FLOWER (Iteracje 130–131)
 - **Następny (czeka na decyzję): E27** — robot planuje ruchy modelem świata pod zamiar „utrzymany wysoko na końcu”, model douczany lokalnie, powtarzalna sytuacja, 16 żyć; rywal: zamiar bez modelu (5/16). Projekt: experiments/FLOWER/NEXT_RESEARCH_DIRECTION.md.
+
+## STAN 2026-12-19 18:09: E27 skończone (Iteracja 132, findings 1zz-E)
+- **Następny (czeka na decyzję): E28** — E27.1 z obrazu z kamery (S2) zamiast idealnego XYZ czubka. Projekt: `experiments/E27/E27_NEXT_DIRECTION.md`. Potem: naprawa detektora zmian, model granic ciała dla ciekawości, lepszy model napędów, L7.

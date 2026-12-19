@@ -1,7 +1,8 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: POMIARY (gałąź pomiary-lokalne, M1 Max)
-ostatni_zapis: "2026-12-17 15:49 (zegar systemowy)"
+ostatni_zapis: "2026-12-19 18:09 (zegar systemowy)"
 iteracje_zakonczone:
+  132: "E27 (2026-12-19, 12 robotów, S0): kolejność przegubów odkryta 12/12, T3 4,9 wobec 72 mm MLP; sięganie 7,75/8; R4 ODRZUCONE (eksperymenty pod zamiar nie lepsze od działania z douczaniem); A1 ODRZUCONE; findings 1zz-E"
   131: "E26.1C (2026-12-18): z 101 własnymi uniesieniami M0 zauważa 36% uniesień zamiast 0%, −18,6% błędu; NIEROZSTRZYGNIĘTE; findings 1zz-D"
   130: "FLOWER (2026-12-18): model+zamiar zdobywa kompetencję od zera sukcesów w 2D (13/24), ciekawość nie; robot 5/16 przy jednym przedmiocie; findings 1zz-C"
   129: "E26.1B ODRZUCONE (2026-12-17, jeden robot): modele składające dotyki nie lepsze od M0 (+15%, +5%); 0/294 zauważonych uniesień; najpewniej brak doświadczenia; findings 1zz-B"
