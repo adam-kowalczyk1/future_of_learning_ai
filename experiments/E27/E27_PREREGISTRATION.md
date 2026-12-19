@@ -51,3 +51,31 @@ Zmiany: długość +10% (przedramię), −10% (ramię), wzmocnienie 0,8, zakres 
 | A4 | Struktura adaptuje się lepiej przy zmianie geometrii | „Ł nowe” lub „Ł kontekst” po 10 interakcjach mniejszy błąd T3 niż najlepszy wariant MLP (długość ±10%, kamera, enkoder razem; przedział < 0) | przedział > 0 | 0,6 |
 | A5 | Pamięć krótka szkodzi bez zmiany | w kontroli okno 5 po 100 interakcjach gorsze od „zamrożony” (przedział > 0) | przedział < 0 | 0,7 |
 | A6 | Adaptacja nie niszczy starego ciała | po 100 interakcjach nowego ciała najlepszy wariant ma błąd na starym ciele ≤ 2 × błąd przed zmianą | > 4 × | 0,4 |
+
+# Część 2: E27.3, E27.5, E27.6
+
+Zapisane 19 grudnia 2026 rano, po wynikach E27.1 i E27.2, przed biegiem tych trzech części na robotach 0–11. Pilotaż: E27.5/E27.6 na robocie 900 (wieczorem 18.12), E27.3 na robocie 900 (rano 19.12, tylko czas i działanie). Poprawka przed biegiem: cele do sięgania i cele reguły F w E27.3 pochodzą z osobnej puli, a nie z punktów egzaminu (wcześniej był to drobny przeciek egzaminu do zadania).
+
+## E27.3: wybór eksperymentów przy poznawaniu ciała od zera (12 robotów, 200 interakcji)
+
+Reguły A–G jak w `e27_3.py`. Miara: błąd T0 i T3 modelu MLP i modelu łańcucha (z prawdziwą kolejnością) uczonych na danych zebranych daną regułą, po 50, 100 i 200 interakcjach.
+
+| Nr | Teza | POTWIERDZONA | ODRZUCONA | Szansa |
+|---|---|---|---|---|
+| Q1 | Któraś reguła uczy szybciej niż ruchy losowe (L5) | B, C, D, E, F albo G ma po 100 interakcjach mniejszy błąd T3 MLP niż A (przedział < 0, poprawka Holma na 6) | żadna nie ma przedziału < 0 | 0,6 |
+| Q2 | Niezgoda zespołu (C) lepsza od losu dla wiedzy ogólnej | C − A na (T0 + T3)/2 MLP po 100: przedział < 0 | przedział > 0 | 0,5 |
+| Q3 | Klasyczny plan D-optymalny (G) najlepszy dla łańcucha | G ma najmniejszy błąd T3 łańcucha po 50 i jest lepszy od A (przedział < 0) | G nie lepszy od A | 0,5 |
+| Q4 | Rozstrzyganie hipotez o ciele (E) pomaga łańcuchowi | E − A na T3 łańcucha po 50: przedział < 0 | przedział > 0 | 0,35 |
+
+## E27.5 i E27.6: sięganie do celu (12 robotów; dzieciństwo 100 i 1000; 8 celów po 24 interakcje)
+
+| Nr | Teza | POTWIERDZONA | ODRZUCONA | Szansa |
+|---|---|---|---|---|
+| R1 | Wiedza o ciele pomaga w nowej umiejętności (L6) | D (dzieciństwo 1000) osiąga więcej celów niż CMA-ES na prawdziwych próbach (Bc) i niż los (przedziały > 0) | D nie lepsze od Bc | 0,85 |
+| R2 | Dłuższe dzieciństwo zmniejsza liczbę prób | D: suma interakcji do sukcesu (porażka = 25) przy 1000 mniejsza niż przy 100 (przedział < 0) | przedział > 0 | 0,6 |
+| R3 | Eksperymenty pod bieżący zamiar lepsze od eksperymentów pod wiedzę ogólną (E27.6) | D6 osiąga więcej celów niż B6 i niż C6 (oba przedziały > 0), przy obu długościach dzieciństwa razem | D6 nie lepsze od B6 | 0,75 |
+| R4 | Osobny eksperyment pod zamiar daje więcej niż samo ponawianie planu | D6 osiąga więcej celów niż D (przedział > 0) | D6 nie lepsze od D (górna granica ≤ 0) | 0,15 |
+| R5 | To treść eksperymentów, a nie sam ich wybór | F6 (wyniki przemieszane) i E6 (bez douczania) osiągają mniej celów niż D6 (przedziały < 0) | któreś nie gorsze | 0,8 |
+| R6 | Specjalizacja kosztuje wiedzę ogólną | po wszystkich celach błąd T3 modelu D6 większy niż B6 (przedział > 0) | przedział < 0 | 0,5 |
+
+Jednostka: robot; przedziały 95% bootstrap po robotach. Wynik każdej reguły to liczba osiągniętych celów z 8.

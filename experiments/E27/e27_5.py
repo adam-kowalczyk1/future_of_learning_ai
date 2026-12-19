@@ -22,9 +22,23 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 K = Path(__file__).resolve().parents[2] / "logs/E27"; REG = ("A", "Bc", "C", "D", "Fj", "G", "D6", "B6", "C6", "E6", "F6"); BUD, NCEL, SUK = 24, 8, 10.0
 
 
+def pula_celow(seed, n_w, n_z, ziarno):
+    """Cele osiągalne z osobnej puli (nie z egzaminu): n_w z pudełka dzieciństwa, n_z spoza niego; wybrane prawdziwą symulacją na osobnej kopii ciała (uprzywilejowane, tylko do zadania)."""
+    from cialo import Cialo
+    c = Cialo(seed); r = np.random.default_rng([seed, ziarno]); W, Z = [], []
+    while len(W) < n_w or len(Z) < n_z:
+        x = r.uniform(-0.95, 0.95, 6); w = np.abs(x).max() <= 0.5
+        if (w and len(W) >= n_w) or (not w and (len(Z) >= n_z or np.abs(x).max() < 0.65)):
+            continue
+        c.reset(); e, y, z, o = c.wykonaj(x)
+        if not o:
+            (W if w else Z).append(y)
+    return np.array(W + Z)
+
+
 def cele(seed, c):
-    """8 celów: 4 z obszaru dzieciństwa, 4 spoza (osiągalne, wzięte z prawdziwej symulacji)."""
-    T = pickle.load(open(K / f"egzamin_s{seed}.pkl", "rb")); r = np.random.default_rng([seed, 50]); i = r.choice(300, 4, replace=False); j = r.choice(300, 4, replace=False); return np.r_[T["T0"]["Y"][i], T["T3"]["Y"][j]], T
+    """8 celów: 4 z obszaru dzieciństwa, 4 spoza (osiągalne). Osobna pula, nie egzamin."""
+    T = pickle.load(open(K / f"egzamin_s{seed}.pkl", "rb")); return pula_celow(seed, 4, 4, 50), T
 
 
 def jedno(a):
@@ -106,7 +120,7 @@ def jedno(a):
     for g in G[:4]:
         cc = plan(g, ep) if reg not in ("A", "Bc", "Fj", "G") else None
         if cc is not None:
-            y, o = c.wykonaj(cc); ep = c.wykonaj(c.c)[0] if o else ep; pow_.append(float(1e3 * np.linalg.norm(y - g)) if not o else 999.0)
+            ep, y, _, o = c.wykonaj(cc); pow_.append(float(1e3 * np.linalg.norm(y - g)) if not o else 999.0)
     out = dict(seed=seed, N0=N0, reg=reg, cele=wyn, model=w, powtorka_mm=pow_, czas_s=time.time() - t0)
     f.parent.mkdir(parents=True, exist_ok=True); tmp = f.with_suffix(".tmp"); tmp.write_text(json.dumps(out)); tmp.rename(f); return f"n{N0} {reg} s{seed} sukcesy {sum(q['prob_do_sukcesu'] is not None for q in wyn)}/8 ({time.time() - t0:.0f} s)"
 

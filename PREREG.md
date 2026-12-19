@@ -2978,3 +2978,5 @@ Pełny protokół i kryteria K1–K7 oraz R1–R3: `experiments/FLOWER/FLOWER_PR
 ## Iteracja 132 — E27: samodzielne odkrywanie ciała (zapisane 2026-12-18 ok. 19:30, przed głównym biegiem)
 
 Protokół, modele, egzamin i kryteria P1–P8, A1–A6: `experiments/E27/E27_PREREGISTRATION.md`; kod i egzamin zamrożone w `experiments/E27/FROZEN.sha256`. Zlecenie użytkownika „E27 — SELF-DISCOVERY” z 2026-12-18. Pilotaż tylko na robotach 900–902 i 950. E27.3, E27.5 i E27.6 zapiszę osobno przed biegiem.
+
+**Dopisek do Iteracji 132 (2026-12-19 rano, przed biegiem części 2):** kryteria Q1–Q4 (E27.3) i R1–R6 (E27.5, E27.6) w `experiments/E27/E27_PREREGISTRATION.md`, część 2; kod zamrożony w `experiments/E27/FROZEN2.sha256`. Wyniki E27.1 i E27.2 już znane (komputer został w nocy zrestartowany, ale biegi skończyły się wcześniej, 18.12 o 20:55).

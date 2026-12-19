@@ -1,0 +1,1 @@
+- **19:29** E27: główny bieg E27.1/E27.2 ruszył 19:29 (launchd, 5 procesów). Pilotaż E27.5/E27.6 na robocie 900 idzie w miejscu jednego wstrzymanego procesu (SIGSTOP/SIGCONT własnego procesu).
