@@ -1,0 +1,3797 @@
+{
+ "k31": {
+  "SO-ARM100": [
+   {
+    "reszta_max_mm": 2.7200464103316335e-12,
+    "wagi_szczeki_max": 1.0186296250935811e-14,
+    "wagi_max": 0.16012239639987008,
+    "reszta_max_mm_skala_1.1": 45.89974001775835,
+    "reszta_max_mm_stopnie": 549.509446291717,
+    "reszta_max_mm_tiki_4096": 499.36728322483805,
+    "reszta_max_mm_polecenia_c": 87.53278168121665
+   },
+   {
+    "reszta_max_mm": 3.3861802251067274e-12,
+    "wagi_szczeki_max": 5.879519961171642e-15,
+    "wagi_max": 0.15528354797897348,
+    "reszta_max_mm_skala_1.1": 44.784894615522234,
+    "reszta_max_mm_stopnie": 559.5732239651547,
+    "reszta_max_mm_tiki_4096": 503.0998884219637,
+    "reszta_max_mm_polecenia_c": 86.9016670346413
+   },
+   {
+    "reszta_max_mm": 3.3306690738754696e-12,
+    "wagi_szczeki_max": 1.0205703469823302e-14,
+    "wagi_max": 0.1571698088162705,
+    "reszta_max_mm_skala_1.1": 43.818272907475475,
+    "reszta_max_mm_stopnie": 542.7160965221713,
+    "reszta_max_mm_tiki_4096": 486.5502781149485,
+    "reszta_max_mm_polecenia_c": 83.23981794397788
+   }
+  ],
+  "SO-101": {
+   "reszta_max_mm": 3.0531133177191805e-12,
+   "wagi_szczeki_max": 1.301064291026055e-14,
+   "wagi_max": 0.15230663025065155,
+   "reszta_max_mm_skala_1.1": 43.404166245331055,
+   "reszta_max_mm_stopnie": 500.17955488151756,
+   "reszta_max_mm_tiki_4096": 547.4934311604289,
+   "reszta_max_mm_polecenia_c": 133.7016664682908
+  }
+ },
+ "tt": {
+  "SO-ARM100_s900": {
+   "rzedy": {
+    "0": {
+     "wyjscie_z_S": 4,
+     "wyjscie_z_reszta": 3,
+     "ciagly_od_podstawy": true
+    },
+    "1": {
+     "wyjscie_z_S": 9,
+     "wyjscie_z_reszta": 3,
+     "ciagly_od_podstawy": false
+    },
+    "2": {
+     "wyjscie_z_S": 9,
+     "wyjscie_z_reszta": 3,
+     "ciagly_od_podstawy": false
+    },
+    "3": {
+     "wyjscie_z_S": 9,
+     "wyjscie_z_reszta": 3,
+     "ciagly_od_podstawy": false
+    },
+    "4": {
+     "wyjscie_z_S": 8,
+     "wyjscie_z_reszta": 3,
+     "ciagly_od_podstawy": false
+    },
+    "01": {
+     "wyjscie_z_S": 4,
+     "wyjscie_z_reszta": 9,
+     "ciagly_od_podstawy": true
+    },
+    "02": {
+     "wyjscie_z_S": 6,
+     "wyjscie_z_reszta": 9,
+     "ciagly_od_podstawy": false
+    },
+    "03": {
+     "wyjscie_z_S": 6,
+     "wyjscie_z_reszta": 9,
+     "ciagly_od_podstawy": false
+    },
+    "04": {
+     "wyjscie_z_S": 5,
+     "wyjscie_z_reszta": 8,
+     "ciagly_od_podstawy": false
+    },
+    "12": {
+     "wyjscie_z_S": 11,
+     "wyjscie_z_reszta": 5,
+     "ciagly_od_podstawy": false
+    },
+    "13": {
+     "wyjscie_z_S": 15,
+     "wyjscie_z_reszta": 5,
+     "ciagly_od_podstawy": false
+    },
+    "14": {
+     "wyjscie_z_S": 15,
+     "wyjscie_z_reszta": 6,
+     "ciagly_od_podstawy": false
+    },
+    "23": {
+     "wyjscie_z_S": 15,
+     "wyjscie_z_reszta": 5,
+     "ciagly_od_podstawy": false
+    },
+    "24": {
+     "wyjscie_z_S": 15,
+     "wyjscie_z_reszta": 6,
+     "ciagly_od_podstawy": false
+    },
+    "34": {
+     "wyjscie_z_S": 11,
+     "wyjscie_z_reszta": 4,
+     "ciagly_od_podstawy": false
+    },
+    "012": {
+     "wyjscie_z_S": 4,
+     "wyjscie_z_reszta": 11,
+     "ciagly_od_podstawy": true
+    },
+    "013": {
+     "wyjscie_z_S": 6,
+     "wyjscie_z_reszta": 15,
+     "ciagly_od_podstawy": false
+    },
+    "014": {
+     "wyjscie_z_S": 5,
+     "wyjscie_z_reszta": 15,
+     "ciagly_od_podstawy": false
+    },
+    "023": {
+     "wyjscie_z_S": 6,
+     "wyjscie_z_reszta": 15,
+     "ciagly_od_podstawy": false
+    },
+    "024": {
+     "wyjscie_z_S": 5,
+     "wyjscie_z_reszta": 15,
+     "ciagly_od_podstawy": false
+    },
+    "034": {
+     "wyjscie_z_S": 5,
+     "wyjscie_z_reszta": 11,
+     "ciagly_od_podstawy": false
+    },
+    "123": {
+     "wyjscie_z_S": 8,
+     "wyjscie_z_reszta": 5,
+     "ciagly_od_podstawy": false
+    },
+    "124": {
+     "wyjscie_z_S": 9,
+     "wyjscie_z_reszta": 6,
+     "ciagly_od_podstawy": false
+    },
+    "134": {
+     "wyjscie_z_S": 9,
+     "wyjscie_z_reszta": 6,
+     "ciagly_od_podstawy": false
+    },
+    "234": {
+     "wyjscie_z_S": 9,
+     "wyjscie_z_reszta": 4,
+     "ciagly_od_podstawy": false
+    },
+    "0123": {
+     "wyjscie_z_S": 3,
+     "wyjscie_z_reszta": 8,
+     "ciagly_od_podstawy": true
+    },
+    "0124": {
+     "wyjscie_z_S": 3,
+     "wyjscie_z_reszta": 9,
+     "ciagly_od_podstawy": false
+    },
+    "0134": {
+     "wyjscie_z_S": 3,
+     "wyjscie_z_reszta": 9,
+     "ciagly_od_podstawy": false
+    },
+    "0234": {
+     "wyjscie_z_S": 3,
+     "wyjscie_z_reszta": 9,
+     "ciagly_od_podstawy": false
+    },
+    "1234": {
+     "wyjscie_z_S": 3,
+     "wyjscie_z_reszta": 4,
+     "ciagly_od_podstawy": false
+    }
+   },
+   "niezgodne_z_lancuchem_a_rzad_le_4": [
+    "0124",
+    "0134",
+    "0234",
+    "1234"
+   ]
+  },
+  "SO-101": {
+   "rzedy": {
+    "0": {
+     "wyjscie_z_S": 4,
+     "wyjscie_z_reszta": 3,
+     "ciagly_od_podstawy": true
+    },
+    "1": {
+     "wyjscie_z_S": 9,
+     "wyjscie_z_reszta": 3,
+     "ciagly_od_podstawy": false
+    },
+    "2": {
+     "wyjscie_z_S": 9,
+     "wyjscie_z_reszta": 3,
+     "ciagly_od_podstawy": false
+    },
+    "3": {
+     "wyjscie_z_S": 9,
+     "wyjscie_z_reszta": 3,
+     "ciagly_od_podstawy": false
+    },
+    "4": {
+     "wyjscie_z_S": 8,
+     "wyjscie_z_reszta": 3,
+     "ciagly_od_podstawy": false
+    },
+    "01": {
+     "wyjscie_z_S": 4,
+     "wyjscie_z_reszta": 9,
+     "ciagly_od_podstawy": true
+    },
+    "02": {
+     "wyjscie_z_S": 6,
+     "wyjscie_z_reszta": 9,
+     "ciagly_od_podstawy": false
+    },
+    "03": {
+     "wyjscie_z_S": 6,
+     "wyjscie_z_reszta": 9,
+     "ciagly_od_podstawy": false
+    },
+    "04": {
+     "wyjscie_z_S": 5,
+     "wyjscie_z_reszta": 8,
+     "ciagly_od_podstawy": false
+    },
+    "12": {
+     "wyjscie_z_S": 11,
+     "wyjscie_z_reszta": 5,
+     "ciagly_od_podstawy": false
+    },
+    "13": {
+     "wyjscie_z_S": 15,
+     "wyjscie_z_reszta": 5,
+     "ciagly_od_podstawy": false
+    },
+    "14": {
+     "wyjscie_z_S": 15,
+     "wyjscie_z_reszta": 6,
+     "ciagly_od_podstawy": false
+    },
+    "23": {
+     "wyjscie_z_S": 15,
+     "wyjscie_z_reszta": 5,
+     "ciagly_od_podstawy": false
+    },
+    "24": {
+     "wyjscie_z_S": 15,
+     "wyjscie_z_reszta": 6,
+     "ciagly_od_podstawy": false
+    },
+    "34": {
+     "wyjscie_z_S": 11,
+     "wyjscie_z_reszta": 4,
+     "ciagly_od_podstawy": false
+    },
+    "012": {
+     "wyjscie_z_S": 4,
+     "wyjscie_z_reszta": 11,
+     "ciagly_od_podstawy": true
+    },
+    "013": {
+     "wyjscie_z_S": 6,
+     "wyjscie_z_reszta": 15,
+     "ciagly_od_podstawy": false
+    },
+    "014": {
+     "wyjscie_z_S": 5,
+     "wyjscie_z_reszta": 15,
+     "ciagly_od_podstawy": false
+    },
+    "023": {
+     "wyjscie_z_S": 6,
+     "wyjscie_z_reszta": 15,
+     "ciagly_od_podstawy": false
+    },
+    "024": {
+     "wyjscie_z_S": 5,
+     "wyjscie_z_reszta": 15,
+     "ciagly_od_podstawy": false
+    },
+    "034": {
+     "wyjscie_z_S": 5,
+     "wyjscie_z_reszta": 11,
+     "ciagly_od_podstawy": false
+    },
+    "123": {
+     "wyjscie_z_S": 8,
+     "wyjscie_z_reszta": 5,
+     "ciagly_od_podstawy": false
+    },
+    "124": {
+     "wyjscie_z_S": 9,
+     "wyjscie_z_reszta": 6,
+     "ciagly_od_podstawy": false
+    },
+    "134": {
+     "wyjscie_z_S": 9,
+     "wyjscie_z_reszta": 6,
+     "ciagly_od_podstawy": false
+    },
+    "234": {
+     "wyjscie_z_S": 9,
+     "wyjscie_z_reszta": 4,
+     "ciagly_od_podstawy": false
+    },
+    "0123": {
+     "wyjscie_z_S": 3,
+     "wyjscie_z_reszta": 8,
+     "ciagly_od_podstawy": true
+    },
+    "0124": {
+     "wyjscie_z_S": 3,
+     "wyjscie_z_reszta": 9,
+     "ciagly_od_podstawy": false
+    },
+    "0134": {
+     "wyjscie_z_S": 3,
+     "wyjscie_z_reszta": 9,
+     "ciagly_od_podstawy": false
+    },
+    "0234": {
+     "wyjscie_z_S": 3,
+     "wyjscie_z_reszta": 9,
+     "ciagly_od_podstawy": false
+    },
+    "1234": {
+     "wyjscie_z_S": 3,
+     "wyjscie_z_reszta": 4,
+     "ciagly_od_podstawy": false
+    }
+   },
+   "niezgodne_z_lancuchem_a_rzad_le_4": [
+    "0124",
+    "0134",
+    "0234",
+    "1234"
+   ]
+  }
+ },
+ "uwarunkowanie": {
+  "SO-ARM100": [
+   {
+    "std_krzywizny_pudlo_0.5rad": 0.03657761043921004,
+    "std_u2_pudlo_0.5rad": 0.07447407535359508,
+    "polszerokosc_pudla_rad_staw": [
+     0.9119999999999999,
+     0.8298249999999999,
+     0.787075,
+     0.7885,
+     1.32525
+    ],
+    "std_krzywizny_staw": [
+     0.11672028971087339,
+     0.09763304030382687,
+     0.08826959763723065,
+     0.08857523769591245,
+     0.23054540924056455
+    ],
+    "iloczyn_5_dokument": 6.547517249899501e-08,
+    "iloczyn_5_prawdziwe_pudlo": 2.0541072831275277e-05,
+    "6kanalow": {
+     "cech": 729,
+     "smin_przez_sqrtN": 8.863202717310653e-09,
+     "smax_przez_sqrtN": 5.5430743061765275,
+     "std_najgorszego_wspolczynnika_przy_sigma_1": 3567872.428317767,
+     "ols_std_pred_mm_T0_mediana": 2.16560623001105,
+     "ols_std_pred_mm_T3_mediana": 202.84443272282016,
+     "ols_std_pred_mm_T3_p95": 3987.158112960946
+    },
+    "5ramie": {
+     "cech": 243,
+     "smin_przez_sqrtN": 2.450393732441035e-06,
+     "smax_przez_sqrtN": 3.9890919537822125,
+     "std_najgorszego_wspolczynnika_przy_sigma_1": 12905.181801204573,
+     "ols_std_pred_mm_T0_mediana": 0.47980347311802074,
+     "ols_std_pred_mm_T3_mediana": 14.62974489912239,
+     "ols_std_pred_mm_T3_p95": 168.3309100654835
+    }
+   },
+   {
+    "std_krzywizny_pudlo_0.5rad": 0.03657761043921004,
+    "std_u2_pudlo_0.5rad": 0.07447407535359508,
+    "polszerokosc_pudla_rad_staw": [
+     0.9119999999999999,
+     0.8298249999999999,
+     0.787075,
+     0.7885,
+     1.32525
+    ],
+    "std_krzywizny_staw": [
+     0.11672028971087339,
+     0.09763304030382687,
+     0.08826959763723065,
+     0.08857523769591245,
+     0.23054540924056455
+    ],
+    "iloczyn_5_dokument": 6.547517249899501e-08,
+    "iloczyn_5_prawdziwe_pudlo": 2.0541072831275277e-05,
+    "6kanalow": {
+     "cech": 729,
+     "smin_przez_sqrtN": 8.834880336403695e-09,
+     "smax_przez_sqrtN": 5.561423132443471,
+     "std_najgorszego_wspolczynnika_przy_sigma_1": 3579310.1205212343,
+     "ols_std_pred_mm_T0_mediana": 2.156338162694954,
+     "ols_std_pred_mm_T3_mediana": 218.8067732802864,
+     "ols_std_pred_mm_T3_p95": 3545.977416532541
+    },
+    "5ramie": {
+     "cech": 243,
+     "smin_przez_sqrtN": 2.317464435703203e-06,
+     "smax_przez_sqrtN": 4.003744087702119,
+     "std_najgorszego_wspolczynnika_przy_sigma_1": 13645.420449392266,
+     "ols_std_pred_mm_T0_mediana": 0.4920621903016522,
+     "ols_std_pred_mm_T3_mediana": 15.533281470295467,
+     "ols_std_pred_mm_T3_p95": 178.61237712389737
+    }
+   },
+   {
+    "std_krzywizny_pudlo_0.5rad": 0.03657761043921004,
+    "std_u2_pudlo_0.5rad": 0.07447407535359508,
+    "polszerokosc_pudla_rad_staw": [
+     0.9119999999999999,
+     0.8298249999999999,
+     0.787075,
+     0.7885,
+     1.32525
+    ],
+    "std_krzywizny_staw": [
+     0.11672028971087339,
+     0.09763304030382687,
+     0.08826959763723065,
+     0.08857523769591245,
+     0.23054540924056455
+    ],
+    "iloczyn_5_dokument": 6.547517249899501e-08,
+    "iloczyn_5_prawdziwe_pudlo": 2.0541072831275277e-05,
+    "6kanalow": {
+     "cech": 729,
+     "smin_przez_sqrtN": 8.808847848462964e-09,
+     "smax_przez_sqrtN": 5.557481209592574,
+     "std_najgorszego_wspolczynnika_przy_sigma_1": 3589887.933778034,
+     "ols_std_pred_mm_T0_mediana": 2.140786082590239,
+     "ols_std_pred_mm_T3_mediana": 226.75941149669382,
+     "ols_std_pred_mm_T3_p95": 3548.2213799431297
+    },
+    "5ramie": {
+     "cech": 243,
+     "smin_przez_sqrtN": 2.334712116006597e-06,
+     "smax_przez_sqrtN": 4.00071075545525,
+     "std_najgorszego_wspolczynnika_przy_sigma_1": 13544.61493769643,
+     "ols_std_pred_mm_T0_mediana": 0.4915158125092831,
+     "ols_std_pred_mm_T3_mediana": 15.080839973306876,
+     "ols_std_pred_mm_T3_p95": 164.58631729342946
+    }
+   }
+  ],
+  "SO-101": {
+   "std_krzywizny_pudlo_0.5rad": 0.03657761043921004,
+   "std_u2_pudlo_0.5rad": 0.07447407535359508,
+   "polszerokosc_pudla_rad_staw": [
+    0.9119335,
+    0.8290314175,
+    0.80275,
+    0.787579925,
+    1.32645023
+   ],
+   "std_krzywizny_staw": [
+    0.11670428651279044,
+    0.09745560457243538,
+    0.09165638372236615,
+    0.08837784441696712,
+    0.23090989159285355
+   ],
+   "iloczyn_5_dokument": 6.547517249899501e-08,
+   "iloczyn_5_prawdziwe_pudlo": 2.1273663635296606e-05,
+   "6kanalow": {
+    "cech": 729,
+    "smin_przez_sqrtN": 9.11649412763701e-09,
+    "smax_przez_sqrtN": 5.549731590063534,
+    "std_najgorszego_wspolczynnika_przy_sigma_1": 3468743.1548733306,
+    "ols_std_pred_mm_T0_mediana": 2.1572366138492534,
+    "ols_std_pred_mm_T3_mediana": 220.7419536328278,
+    "ols_std_pred_mm_T3_p95": 3518.4837288020926
+   },
+   "5ramie": {
+    "cech": 243,
+    "smin_przez_sqrtN": 2.4015298040876716e-06,
+    "smax_przez_sqrtN": 3.9951147780674594,
+    "std_najgorszego_wspolczynnika_przy_sigma_1": 13167.763542995928,
+    "ols_std_pred_mm_T0_mediana": 0.4921971954671433,
+    "ols_std_pred_mm_T3_mediana": 15.596438051193331,
+    "ols_std_pred_mm_T3_p95": 171.89361347441664
+   }
+  }
+ },
+ "k33": {
+  "SO-ARM100": [
+   {
+    "blad_wzoru_osi_max": 8.860376425916424e-08,
+    "blad_wzoru_Hij_max_m": 9.941709049140405e-08,
+    "blad_wzoru_Hii_max_m": 2.9961723210932884e-08,
+    "J_mm_na_rad_od_podstawy": [
+     357.4826209371858,
+     355.50129929755747,
+     298.2463885069935,
+     161.09468990296727,
+     11.499999999777128,
+     0.0
+    ],
+    "srodek": {
+     "zle_pary_stawy": [],
+     "dokladna": true,
+     "dokladna_ramie": true,
+     "pary_zle_ramie": 0,
+     "pary_dobre": 10,
+     "pary": 10,
+     "aktywne": [
+      0,
+      1,
+      3,
+      4,
+      5
+     ],
+     "szczeka_odrzucona": true,
+     "margines_min": 0.41135142298351385
+    },
+    "znaki_odwrocone_te_same_decyzje": true,
+    "znaki_kanalow_0_2_odwrocone_te_same_decyzje": true,
+    "hebb_dJ_podstawy_po_lokciu_wzgl": 0.05769340131158568,
+    "hebb_dJ_lokcia_po_podstawie_wzgl": 0.06915218123810711,
+    "losowe_pozy": {
+     "poz": 100,
+     "dokladna": 100,
+     "pary_zle": 0,
+     "pary": 1000,
+     "margines_min": 0.41076840149777183,
+     "margines_p05": 0.4109783091744913
+    },
+    "losowe_pozy_norma": {
+     "poz": 100,
+     "dokladna": 100,
+     "pary_zle": 0,
+     "pary": 1000,
+     "margines_min": 0.000653771218092962,
+     "margines_p05": 0.0028571849372040175
+    }
+   },
+   {
+    "blad_wzoru_osi_max": 8.395462235279152e-08,
+    "blad_wzoru_Hij_max_m": 1.0150261143155758e-07,
+    "blad_wzoru_Hii_max_m": 3.0325447135504634e-08,
+    "J_mm_na_rad_od_podstawy": [
+     361.2123574869917,
+     355.40370413272746,
+     304.50968730540507,
+     161.52990696670616,
+     11.499999999777128,
+     0.0
+    ],
+    "srodek": {
+     "zle_pary_stawy": [],
+     "dokladna": true,
+     "dokladna_ramie": true,
+     "pary_zle_ramie": 0,
+     "pary_dobre": 10,
+     "pary": 10,
+     "aktywne": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "szczeka_odrzucona": true,
+     "margines_min": 0.36865806982310395
+    },
+    "znaki_odwrocone_te_same_decyzje": true,
+    "znaki_kanalow_0_2_odwrocone_te_same_decyzje": true,
+    "hebb_dJ_podstawy_po_lokciu_wzgl": 0.05927751791686815,
+    "hebb_dJ_lokcia_po_podstawie_wzgl": 0.07031556920964095,
+    "losowe_pozy": {
+     "poz": 100,
+     "dokladna": 100,
+     "pary_zle": 0,
+     "pary": 1000,
+     "margines_min": 0.36829703077722054,
+     "margines_p05": 0.36864345706599627
+    },
+    "losowe_pozy_norma": {
+     "poz": 100,
+     "dokladna": 100,
+     "pary_zle": 0,
+     "pary": 1000,
+     "margines_min": 0.0008387680109043363,
+     "margines_p05": 0.005505994648842497
+    }
+   },
+   {
+    "blad_wzoru_osi_max": 8.413277931666883e-08,
+    "blad_wzoru_Hij_max_m": 9.915557488715366e-08,
+    "blad_wzoru_Hii_max_m": 2.9681297262894266e-08,
+    "J_mm_na_rad_od_podstawy": [
+     352.7911122510215,
+     345.00295137259974,
+     297.5193789305764,
+     164.61570116485785,
+     11.499999999777128,
+     0.0
+    ],
+    "srodek": {
+     "zle_pary_stawy": [],
+     "dokladna": true,
+     "dokladna_ramie": true,
+     "pary_zle_ramie": 0,
+     "pary_dobre": 10,
+     "pary": 10,
+     "aktywne": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "szczeka_odrzucona": true,
+     "margines_min": 0.3564592304413654
+    },
+    "znaki_odwrocone_te_same_decyzje": true,
+    "znaki_kanalow_0_2_odwrocone_te_same_decyzje": true,
+    "hebb_dJ_podstawy_po_lokciu_wzgl": 0.057810793081470746,
+    "hebb_dJ_lokcia_po_podstawie_wzgl": 0.06855060690377669,
+    "losowe_pozy": {
+     "poz": 100,
+     "dokladna": 100,
+     "pary_zle": 0,
+     "pary": 1000,
+     "margines_min": 0.35605177686780876,
+     "margines_p05": 0.35625387439502865
+    },
+    "losowe_pozy_norma": {
+     "poz": 100,
+     "dokladna": 100,
+     "pary_zle": 0,
+     "pary": 1000,
+     "margines_min": 0.0014337136556007545,
+     "margines_p05": 0.004648083210980967
+    }
+   },
+   {
+    "blad_wzoru_osi_max": 8.860376425916424e-08,
+    "blad_wzoru_Hij_max_m": 9.50954516674346e-08,
+    "blad_wzoru_Hii_max_m": 2.88832731442764e-08,
+    "J_mm_na_rad_od_podstawy": [
+     345.072891611907,
+     344.27260849630596,
+     285.2557083813501,
+     160.85976771503402,
+     11.499999999777128,
+     0.0
+    ],
+    "srodek": {
+     "zle_pary_stawy": [],
+     "dokladna": true,
+     "dokladna_ramie": true,
+     "pary_zle_ramie": 0,
+     "pary_dobre": 10,
+     "pary": 10,
+     "aktywne": [
+      0,
+      1,
+      2,
+      4,
+      5
+     ],
+     "szczeka_odrzucona": true,
+     "margines_min": 0.4373841012042706
+    },
+    "znaki_odwrocone_te_same_decyzje": true,
+    "znaki_kanalow_0_2_odwrocone_te_same_decyzje": true,
+    "hebb_dJ_podstawy_po_lokciu_wzgl": 0.054960326878041324,
+    "hebb_dJ_lokcia_po_podstawie_wzgl": 0.06648532654213232,
+    "losowe_pozy": {
+     "poz": 100,
+     "dokladna": 100,
+     "pary_zle": 0,
+     "pary": 1000,
+     "margines_min": 0.4367761811000294,
+     "margines_p05": 0.4372438987920914
+    },
+    "losowe_pozy_norma": {
+     "poz": 100,
+     "dokladna": 100,
+     "pary_zle": 0,
+     "pary": 1000,
+     "margines_min": 0.0001892839898489233,
+     "margines_p05": 0.0043437179525000185
+    }
+   },
+   {
+    "blad_wzoru_osi_max": 8.430435854779995e-08,
+    "blad_wzoru_Hij_max_m": 9.932261250687736e-08,
+    "blad_wzoru_Hii_max_m": 2.9852946223350695e-08,
+    "J_mm_na_rad_od_podstawy": [
+     354.1091674217326,
+     347.5819988844142,
+     297.9804496934323,
+     160.89147488938244,
+     11.499999999777128,
+     0.0
+    ],
+    "srodek": {
+     "zle_pary_stawy": [],
+     "dokladna": true,
+     "dokladna_ramie": true,
+     "pary_zle_ramie": 0,
+     "pary_dobre": 10,
+     "pary": 10,
+     "aktywne": [
+      0,
+      2,
+      3,
+      4,
+      5
+     ],
+     "szczeka_odrzucona": true,
+     "margines_min": 0.3681103423290724
+    },
+    "znaki_odwrocone_te_same_decyzje": true,
+    "znaki_kanalow_0_2_odwrocone_te_same_decyzje": true,
+    "hebb_dJ_podstawy_po_lokciu_wzgl": 0.05816874415922479,
+    "hebb_dJ_lokcia_po_podstawie_wzgl": 0.06912562748791923,
+    "losowe_pozy": {
+     "poz": 100,
+     "dokladna": 100,
+     "pary_zle": 0,
+     "pary": 1000,
+     "margines_min": 0.3675960265230589,
+     "margines_p05": 0.36795861984491535
+    },
+    "losowe_pozy_norma": {
+     "poz": 100,
+     "dokladna": 100,
+     "pary_zle": 0,
+     "pary": 1000,
+     "margines_min": 0.00019801344184231632,
+     "margines_p05": 0.004885701097940092
+    }
+   },
+   {
+    "blad_wzoru_osi_max": 8.407160714906466e-08,
+    "blad_wzoru_Hij_max_m": 9.904877624422903e-08,
+    "blad_wzoru_Hii_max_m": 2.973470183999405e-08,
+    "J_mm_na_rad_od_podstawy": [
+     353.68304338911827,
+     347.70937536134375,
+     297.12777913288255,
+     164.4333855147265,
+     11.499999999777128,
+     0.0
+    ],
+    "srodek": {
+     "zle_pary_stawy": [],
+     "dokladna": true,
+     "dokladna_ramie": true,
+     "pary_zle_ramie": 0,
+     "pary_dobre": 10,
+     "pary": 10,
+     "aktywne": [
+      0,
+      1,
+      2,
+      3,
+      5
+     ],
+     "szczeka_odrzucona": true,
+     "margines_min": 0.3749569957652295
+    },
+    "znaki_odwrocone_te_same_decyzje": true,
+    "znaki_kanalow_0_2_odwrocone_te_same_decyzje": true,
+    "hebb_dJ_podstawy_po_lokciu_wzgl": 0.05754272917109238,
+    "hebb_dJ_lokcia_po_podstawie_wzgl": 0.0684954050326136,
+    "losowe_pozy": {
+     "poz": 100,
+     "dokladna": 100,
+     "pary_zle": 0,
+     "pary": 1000,
+     "margines_min": 0.3747620767403437,
+     "margines_p05": 0.37495434675555134
+    },
+    "losowe_pozy_norma": {
+     "poz": 100,
+     "dokladna": 100,
+     "pary_zle": 0,
+     "pary": 1000,
+     "margines_min": 0.0004076807150816941,
+     "margines_p05": 0.0040154107610422245
+    }
+   },
+   {
+    "blad_wzoru_osi_max": 8.860376425916424e-08,
+    "blad_wzoru_Hij_max_m": 9.485562440715174e-08,
+    "blad_wzoru_Hii_max_m": 2.8979735986674588e-08,
+    "J_mm_na_rad_od_podstawy": [
+     344.31562867977686,
+     343.44920911596904,
+     284.62314068736913,
+     155.1563633561134,
+     11.499999999777128,
+     0.0
+    ],
+    "srodek": {
+     "zle_pary_stawy": [],
+     "dokladna": true,
+     "dokladna_ramie": true,
+     "pary_zle_ramie": 0,
+     "pary_dobre": 10,
+     "pary": 10,
+     "aktywne": [
+      0,
+      2,
+      3,
+      4,
+      5
+     ],
+     "szczeka_odrzucona": true,
+     "margines_min": 0.43668236171367797
+    },
+    "znaki_odwrocone_te_same_decyzje": true,
+    "znaki_kanalow_0_2_odwrocone_te_same_decyzje": true,
+    "hebb_dJ_podstawy_po_lokciu_wzgl": 0.05548490204324414,
+    "hebb_dJ_lokcia_po_podstawie_wzgl": 0.06712145359340153,
+    "losowe_pozy": {
+     "poz": 100,
+     "dokladna": 100,
+     "pary_zle": 0,
+     "pary": 1000,
+     "margines_min": 0.4360351712646167,
+     "margines_p05": 0.4364329738739812
+    },
+    "losowe_pozy_norma": {
+     "poz": 100,
+     "dokladna": 100,
+     "pary_zle": 0,
+     "pary": 1000,
+     "margines_min": 0.00017802835850300937,
+     "margines_p05": 0.0016214382757684883
+    }
+   },
+   {
+    "blad_wzoru_osi_max": 8.860376425916424e-08,
+    "blad_wzoru_Hij_max_m": 1.0121106631859773e-07,
+    "blad_wzoru_Hii_max_m": 3.057384079365015e-08,
+    "J_mm_na_rad_od_podstawy": [
+     363.8669879191004,
+     363.26948381663647,
+     303.6096612518767,
+     164.32471072636778,
+     11.499999999777128,
+     0.0
+    ],
+    "srodek": {
+     "zle_pary_stawy": [],
+     "dokladna": true,
+     "dokladna_ramie": true,
+     "pary_zle_ramie": 0,
+     "pary_dobre": 10,
+     "pary": 10,
+     "aktywne": [
+      0,
+      1,
+      3,
+      4,
+      5
+     ],
+     "szczeka_odrzucona": true,
+     "margines_min": 0.41850490230952425
+    },
+    "znaki_odwrocone_te_same_decyzje": true,
+    "znaki_kanalow_0_2_odwrocone_te_same_decyzje": true,
+    "hebb_dJ_podstawy_po_lokciu_wzgl": 0.058231051592581115,
+    "hebb_dJ_lokcia_po_podstawie_wzgl": 0.0697881525211947,
+    "losowe_pozy": {
+     "poz": 100,
+     "dokladna": 100,
+     "pary_zle": 0,
+     "pary": 1000,
+     "margines_min": 0.26768337419852095,
+     "margines_p05": 0.4182582118876629
+    },
+    "losowe_pozy_norma": {
+     "poz": 100,
+     "dokladna": 100,
+     "pary_zle": 0,
+     "pary": 1000,
+     "margines_min": 0.0007600815863016825,
+     "margines_p05": 0.0045378280208697545
+    }
+   },
+   {
+    "blad_wzoru_osi_max": 8.390869914465549e-08,
+    "blad_wzoru_Hij_max_m": 1.014454468830112e-07,
+    "blad_wzoru_Hii_max_m": 3.014705053819628e-08,
+    "J_mm_na_rad_od_podstawy": [
+     359.2839693034878,
+     350.8407240151705,
+     304.4179638051881,
+     166.37428372768974,
+     11.499999999777128,
+     0.0
+    ],
+    "srodek": {
+     "zle_pary_stawy": [],
+     "dokladna": true,
+     "dokladna_ramie": true,
+     "pary_zle_ramie": 0,
+     "pary_dobre": 10,
+     "pary": 10,
+     "aktywne": [
+      0,
+      2,
+      3,
+      4,
+      5
+     ],
+     "szczeka_odrzucona": true,
+     "margines_min": 0.34336124857934824
+    },
+    "znaki_odwrocone_te_same_decyzje": true,
+    "znaki_kanalow_0_2_odwrocone_te_same_decyzje": true,
+    "hebb_dJ_podstawy_po_lokciu_wzgl": 0.05904255990092139,
+    "hebb_dJ_lokcia_po_podstawie_wzgl": 0.06968394707684611,
+    "losowe_pozy": {
+     "poz": 100,
+     "dokladna": 100,
+     "pary_zle": 0,
+     "pary": 1000,
+     "margines_min": 0.34290555294677033,
+     "margines_p05": 0.34309006863147695
+    },
+    "losowe_pozy_norma": {
+     "poz": 100,
+     "dokladna": 100,
+     "pary_zle": 0,
+     "pary": 1000,
+     "margines_min": 0.00010253460695669326,
+     "margines_p05": 0.003918964401466732
+    }
+   },
+   {
+    "blad_wzoru_osi_max": 8.4059375536118e-08,
+    "blad_wzoru_Hij_max_m": 9.970048599140747e-08,
+    "blad_wzoru_Hii_max_m": 2.9778510838475986e-08,
+    "J_mm_na_rad_od_podstawy": [
+     354.25567504293974,
+     346.33893088112563,
+     299.1022698488145,
+     161.68010035456757,
+     11.499999999777128,
+     0.0
+    ],
+    "srodek": {
+     "zle_pary_stawy": [],
+     "dokladna": true,
+     "dokladna_ramie": true,
+     "pary_zle_ramie": 0,
+     "pary_dobre": 10,
+     "pary": 10,
+     "aktywne": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "szczeka_odrzucona": true,
+     "margines_min": 0.35317197636587
+    },
+    "znaki_odwrocone_te_same_decyzje": true,
+    "znaki_kanalow_0_2_odwrocone_te_same_decyzje": true,
+    "hebb_dJ_podstawy_po_lokciu_wzgl": 0.05846536571768957,
+    "hebb_dJ_lokcia_po_podstawie_wzgl": 0.06924617325512603,
+    "losowe_pozy": {
+     "poz": 100,
+     "dokladna": 100,
+     "pary_zle": 0,
+     "pary": 1000,
+     "margines_min": 0.2835824161435364,
+     "margines_p05": 0.3528275428493059
+    },
+    "losowe_pozy_norma": {
+     "poz": 100,
+     "dokladna": 100,
+     "pary_zle": 0,
+     "pary": 1000,
+     "margines_min": 5.596993061318135e-05,
+     "margines_p05": 0.006006782702620181
+    }
+   },
+   {
+    "blad_wzoru_osi_max": 8.860376425916424e-08,
+    "blad_wzoru_Hij_max_m": 9.323186399821432e-08,
+    "blad_wzoru_Hii_max_m": 2.8435498667525963e-08,
+    "J_mm_na_rad_od_podstawy": [
+     338.0608272359852,
+     335.20743208068956,
+     279.706740789897,
+     156.36095095056575,
+     11.499999999777128,
+     0.0
+    ],
+    "srodek": {
+     "zle_pary_stawy": [],
+     "dokladna": true,
+     "dokladna_ramie": true,
+     "pary_zle_ramie": 0,
+     "pary_dobre": 10,
+     "pary": 10,
+     "aktywne": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "szczeka_odrzucona": true,
+     "margines_min": 0.42384431594712946
+    },
+    "znaki_odwrocone_te_same_decyzje": true,
+    "znaki_kanalow_0_2_odwrocone_te_same_decyzje": true,
+    "hebb_dJ_podstawy_po_lokciu_wzgl": 0.0545062574141265,
+    "hebb_dJ_lokcia_po_podstawie_wzgl": 0.06587767752368275,
+    "losowe_pozy": {
+     "poz": 100,
+     "dokladna": 100,
+     "pary_zle": 0,
+     "pary": 1000,
+     "margines_min": 0.4231885901291461,
+     "margines_p05": 0.42361127674247046
+    },
+    "losowe_pozy_norma": {
+     "poz": 100,
+     "dokladna": 100,
+     "pary_zle": 0,
+     "pary": 1000,
+     "margines_min": 0.0012128407338641853,
+     "margines_p05": 0.005003673313192534
+    }
+   },
+   {
+    "blad_wzoru_osi_max": 8.860376425916424e-08,
+    "blad_wzoru_Hij_max_m": 9.86352897235824e-08,
+    "blad_wzoru_Hii_max_m": 2.9637047106812497e-08,
+    "J_mm_na_rad_od_podstawy": [
+     353.01479161780213,
+     348.01598962954574,
+     295.9192501379688,
+     154.76127774300969,
+     11.499999999777128,
+     0.0
+    ],
+    "srodek": {
+     "zle_pary_stawy": [],
+     "dokladna": true,
+     "dokladna_ramie": true,
+     "pary_zle_ramie": 0,
+     "pary_dobre": 10,
+     "pary": 10,
+     "aktywne": [
+      0,
+      1,
+      3,
+      4,
+      5
+     ],
+     "szczeka_odrzucona": true,
+     "margines_min": 0.3843739595205183
+    },
+    "znaki_odwrocone_te_same_decyzje": true,
+    "znaki_kanalow_0_2_odwrocone_te_same_decyzje": true,
+    "hebb_dJ_podstawy_po_lokciu_wzgl": 0.058269706058672266,
+    "hebb_dJ_lokcia_po_podstawie_wzgl": 0.06951243669461256,
+    "losowe_pozy": {
+     "poz": 100,
+     "dokladna": 100,
+     "pary_zle": 0,
+     "pary": 1000,
+     "margines_min": 0.3839288708560464,
+     "margines_p05": 0.3842089220807836
+    },
+    "losowe_pozy_norma": {
+     "poz": 100,
+     "dokladna": 100,
+     "pary_zle": 0,
+     "pary": 1000,
+     "margines_min": 5.85074152121303e-06,
+     "margines_p05": 0.003213640080308637
+    }
+   }
+  ],
+  "SO-101": {
+   "blad_wzoru_osi_max": 8.366350305059706e-08,
+   "blad_wzoru_Hij_max_m": 9.825885297528545e-08,
+   "blad_wzoru_Hii_max_m": 2.9463896684401534e-08,
+   "J_mm_na_rad_od_podstawy": [
+    352.5264221896869,
+    347.2838277605405,
+    294.6294827841675,
+    159.67854435612247,
+    12.001980003141469,
+    0.0
+   ],
+   "srodek": {
+    "zle_pary_stawy": [],
+    "dokladna": true,
+    "dokladna_ramie": true,
+    "pary_zle_ramie": 0,
+    "pary_dobre": 10,
+    "pary": 10,
+    "aktywne": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "szczeka_odrzucona": true,
+    "margines_min": 0.39371501111124363
+   },
+   "znaki_odwrocone_te_same_decyzje": true,
+   "znaki_kanalow_0_2_odwrocone_te_same_decyzje": true,
+   "hebb_dJ_podstawy_po_lokciu_wzgl": 0.04879065277779271,
+   "hebb_dJ_lokcia_po_podstawie_wzgl": 0.05837838799267257,
+   "losowe_pozy": {
+    "poz": 300,
+    "dokladna": 300,
+    "pary_zle": 0,
+    "pary": 3000,
+    "margines_min": 0.3936856156536106,
+    "margines_p05": 0.39397743838523863
+   },
+   "losowe_pozy_norma": {
+    "poz": 300,
+    "dokladna": 300,
+    "pary_zle": 0,
+    "pary": 3000,
+    "margines_min": 0.00042238107699184556,
+    "margines_p05": 0.00428465513076298
+   }
+  },
+  "kontrprzyklad_osie_przeciete": {
+   "H12": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kand_1_przed_2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kand_2_przed_1": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "podsumowanie_SO-ARM100": {
+   "srodek_dokladna": 12,
+   "szczeka_odrzucona": 12,
+   "losowe_dokladna": 1200,
+   "losowe_dokladna_norma": 1200,
+   "margines_min_norma": 5.85074152121303e-06,
+   "losowe_poz": 1200,
+   "blad_osi_max": 8.860376425916424e-08,
+   "blad_Hij_max": 1.0150261143155758e-07,
+   "margines_min": 0.26768337419852095
+  }
+ },
+ "k35": {
+  "t=3.00": {
+   "teoria_exp": 0.05000000000000001,
+   "zespolony": 0.0497225,
+   "zespolony_sigma2_na_skladowa": 0.222465,
+   "rzeczywisty_3D": 0.0294925
+  },
+  "t=4.61": {
+   "teoria_exp": 0.009999999999999995,
+   "zespolony": 0.009775,
+   "zespolony_sigma2_na_skladowa": 0.099675,
+   "rzeczywisty_3D": 0.0032925
+  },
+  "3D_wariancja_z_k30_P(S>3)": 0.0342425,
+  "cusum_S-1_prog6_FA_do": {
+   "25": 0.20175,
+   "100": 0.75205,
+   "400": 0.99755
+  }
+ },
+ "k34": {
+  "czestotliwosci": [
+   0.5,
+   0.7,
+   1.1,
+   1.3,
+   1.7,
+   1.9
+  ],
+  "wyniki": [
+   {
+    "opoznienie_wlasne_s": [
+     0.12344166797788675,
+     0.12257965467243324,
+     0.0995244414032617,
+     0.09601241532483369,
+     0.09625464133613183,
+     0.08881537174963038
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5189718611842693,
+     0.521948773192027,
+     -0.4092065076314579,
+     -0.27349297174607534,
+     -0.09201583257506989,
+     -0.037124383011133195
+    ],
+    "opoznienie_roznica_s": [
+     0.3955301932063825,
+     0.3993691185195937,
+     0.40035996005618946,
+     -0.369505387070909,
+     -0.18827047391120175,
+     -0.12593975476076358
+    ],
+    "wzm_stosunek_lokiec": 0.7770547563444035,
+    "wzm_stosunek_inne_max_odchyl": 0.00032636220885717826,
+    "masa_zmiana_modulu_wzgl": [
+     -0.00016761736652415316,
+     0.0034934680264415707,
+     -1.0676176739332632e-06,
+     0.004157329325014558,
+     0.02481065796262194,
+     0.014968885166326551
+    ],
+    "masa_zmiana_fazy_rad": [
+     0.00010660481737332565,
+     -0.0017220690647381824,
+     1.3725504197843974e-06,
+     -0.004135811189842443,
+     -0.044953913696518646,
+     -0.03417996847309656
+    ],
+    "faza_std_mc": [
+     0.007630128914618528,
+     0.00789195463242021,
+     0.007451392405093218,
+     0.00834245347556896,
+     0.009604054255547344,
+     0.009341628490587806
+    ],
+    "faza_std_wzor": [
+     0.007222644990328647,
+     0.007601643115043399,
+     0.00794974609488882,
+     0.008298973337645576,
+     0.009588771082680803,
+     0.009781846233316587
+    ],
+    "amplituda_odp_rad": [
+     0.01857547738115848,
+     0.017649352464927104,
+     0.016876523734040555,
+     0.016166346509561124,
+     0.013991790761624706,
+     0.01371561926551552
+    ],
+    "seed": 900
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.12343477718377766,
+     0.12301294286084873,
+     0.09950643213068207,
+     0.09571558212714043,
+     0.0948011876984885,
+     0.08813286847814998
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5189597103855843,
+     0.5223917777006855,
+     -0.4092169653073183,
+     -0.27371431478125563,
+     -0.09350526948010969,
+     -0.037822898610837916
+    ],
+    "opoznienie_roznica_s": [
+     0.3955249332018067,
+     0.39937883483983677,
+     0.40036751165290857,
+     -0.36942989690839606,
+     -0.1883064571785982,
+     -0.12595576708898792
+    ],
+    "wzm_stosunek_lokiec": 0.7772699839244174,
+    "wzm_stosunek_inne_max_odchyl": 0.001016669422744254,
+    "masa_zmiana_modulu_wzgl": [
+     -7.343843096097036e-05,
+     0.006323973017478446,
+     -1.3057515642067585e-06,
+     -0.0008562019298584689,
+     0.011695583737487691,
+     0.010644485566033035
+    ],
+    "masa_zmiana_fazy_rad": [
+     -4.556097687211864e-06,
+     -0.003131249327386298,
+     4.905830428979583e-07,
+     0.00045764384029840956,
+     -0.017985092141488926,
+     -0.019234812884041035
+    ],
+    "faza_std_mc": [
+     0.007745406818244959,
+     0.00752717721997054,
+     0.0078079032204550055,
+     0.008050588034104125,
+     0.010235432273912963,
+     0.010202561051875867
+    ],
+    "faza_std_wzor": [
+     0.007222897450551128,
+     0.007572425864415269,
+     0.007950859121297749,
+     0.00832041345539159,
+     0.00968462191076912,
+     0.009824338382325661
+    ],
+    "amplituda_odp_rad": [
+     0.018574828116900685,
+     0.017717450266559635,
+     0.016874161219962474,
+     0.01612468891952114,
+     0.013853310938323716,
+     0.013656296579864696
+    ],
+    "seed": 900
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.12344259179879234,
+     0.1229568855252191,
+     0.09951687758074017,
+     0.09589880307373533,
+     0.09535182822287463,
+     0.0884293040398117
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5189711041040858,
+     0.5223344008372572,
+     -0.4092054370268119,
+     -0.2736484188106037,
+     -0.0929441037745,
+     -0.03751925507577215
+    ],
+    "opoznienie_roznica_s": [
+     0.3955285123052934,
+     0.3993775153120381,
+     0.40036859448335693,
+     -0.369547221884339,
+     -0.18829593199737465,
+     -0.12594855911558384
+    ],
+    "wzm_stosunek_lokiec": 0.7772876948040511,
+    "wzm_stosunek_inne_max_odchyl": 0.0012909371693221594,
+    "masa_zmiana_modulu_wzgl": [
+     -0.00027450453425148513,
+     0.008142971620984873,
+     -2.646885701729218e-06,
+     0.0013551189010976294,
+     0.01710764762000805,
+     0.013186956589391619
+    ],
+    "masa_zmiana_fazy_rad": [
+     0.00012460723078260691,
+     -0.004026793617361042,
+     2.4918812338308947e-06,
+     -0.001291045676300832,
+     -0.027994853788075036,
+     -0.025806321283733457
+    ],
+    "faza_std_mc": [
+     0.00764874686785921,
+     0.007339813989252934,
+     0.007985911389403138,
+     0.007442315390573551,
+     0.010761683899789676,
+     0.010125813593305727
+    ],
+    "faza_std_wzor": [
+     0.007222492737404276,
+     0.007576190228486354,
+     0.00795002048013085,
+     0.008308811695471147,
+     0.009647185890507113,
+     0.00980475594213204
+    ],
+    "amplituda_odp_rad": [
+     0.01857586895936502,
+     0.017708647038129084,
+     0.016875941261446807,
+     0.016147204145102446,
+     0.013907068877153659,
+     0.013683571466931737
+    ],
+    "seed": 900
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.1234424026646347,
+     0.12329458749003398,
+     0.10198686599788981,
+     0.09547709829875468,
+     0.08930242767805932,
+     0.09222370010244259
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.518981951936227,
+     0.5226802722663464,
+     -0.4065310483214912,
+     -0.2738668266690191,
+     -0.09902300364867157,
+     -0.03368747104271986
+    ],
+    "opoznienie_roznica_s": [
+     0.39553954927159224,
+     0.3993856847763124,
+     0.40057299477152797,
+     -0.3693439249677738,
+     -0.1883254313267309,
+     -0.12591117114516243
+    ],
+    "wzm_stosunek_lokiec": 0.7821088093070699,
+    "wzm_stosunek_inne_max_odchyl": 0.00012420119836953347,
+    "masa_zmiana_modulu_wzgl": [
+     -3.571550422187819e-06,
+     0.011349277726006912,
+     0.007635097713230676,
+     -0.00016166555128749316,
+     0.0014844191110132687,
+     0.01888980456564271
+    ],
+    "masa_zmiana_fazy_rad": [
+     6.974207952900381e-09,
+     -0.005631455589076718,
+     -0.005820598646936265,
+     0.0001855298755968053,
+     -0.0024369953199915436,
+     -0.0435337173515171
+    ],
+    "faza_std_mc": [
+     0.0069912105773542515,
+     0.007733902147826182,
+     0.007810683999557121,
+     0.0077845746782856115,
+     0.00897596636230817,
+     0.009941777511024165
+    ],
+    "faza_std_wzor": [
+     0.007222631538864933,
+     0.007553511345923504,
+     0.008021974433724887,
+     0.008299479816096777,
+     0.009162662781576547,
+     0.010235829292769632
+    ],
+    "amplituda_odp_rad": [
+     0.018575511976216888,
+     0.017761815995999443,
+     0.016724570709918136,
+     0.01616535995301503,
+     0.01464247695765388,
+     0.013107299351383083
+    ],
+    "seed": 901
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.12344384554507193,
+     0.12271182573372728,
+     0.10247344135208936,
+     0.0954709141961804,
+     0.08940619900756962,
+     0.09218521993282829
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5189813785413472,
+     0.5220835272051875,
+     -0.40603357976529325,
+     -0.2738668457678779,
+     -0.0989204789697118,
+     -0.03372057288565782
+    ],
+    "opoznienie_roznica_s": [
+     0.3955375329962753,
+     0.39937170147146017,
+     0.4005838879735264,
+     -0.36933775996405827,
+     -0.18832667797728145,
+     -0.12590579281848613
+    ],
+    "wzm_stosunek_lokiec": 0.7823389766523275,
+    "wzm_stosunek_inne_max_odchyl": 0.000840773324022992,
+    "masa_zmiana_modulu_wzgl": [
+     -2.9956826967936223e-06,
+     0.005489397261089213,
+     0.014452575523039357,
+     -0.00010774288055115377,
+     0.0030623781347252077,
+     0.018162373255553366
+    ],
+    "masa_zmiana_fazy_rad": [
+     -2.2354723388407344e-07,
+     -0.002716176397440363,
+     -0.011007284855430252,
+     3.506018707278352e-05,
+     -0.004875280402431038,
+     -0.04276039305447752
+    ],
+    "faza_std_mc": [
+     0.007086420935064107,
+     0.007874521326139862,
+     0.008395199718241864,
+     0.008634290205128117,
+     0.009211516729039828,
+     0.010244555618044026
+    ],
+    "faza_std_wzor": [
+     0.007222309963137402,
+     0.007592696303818676,
+     0.007983976359250165,
+     0.008299812181097608,
+     0.009155179730622557,
+     0.010238365654245227
+    ],
+    "amplituda_odp_rad": [
+     0.0185763390569997,
+     0.017670149480693807,
+     0.016804167824788968,
+     0.016164712613080466,
+     0.014654445089835955,
+     0.013104052265837732
+    ],
+    "seed": 901
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.1234469488958532,
+     0.12280117871039473,
+     0.10224417129273494,
+     0.09547685672368407,
+     0.08935272388327632,
+     0.09167034326295796
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5189866513684207,
+     0.5221752538767076,
+     -0.4062618458921282,
+     -0.27386330195027675,
+     -0.09897643901618607,
+     -0.03424338603358066
+    ],
+    "opoznienie_roznica_s": [
+     0.39553970247256753,
+     0.3993740751663129,
+     0.4005848919060458,
+     -0.3693401586739608,
+     -0.18832916289946242,
+     -0.12591372929653863
+    ],
+    "wzm_stosunek_lokiec": 0.7826165894777167,
+    "wzm_stosunek_inne_max_odchyl": 0.001410429470937835,
+    "masa_zmiana_modulu_wzgl": [
+     -2.852280429732623e-06,
+     0.006605787039810407,
+     0.011134940254132086,
+     -0.00019590397093116607,
+     0.0022289073139767357,
+     0.014657725808756128
+    ],
+    "masa_zmiana_fazy_rad": [
+     -4.1674513660771385e-07,
+     -0.0032680585679974077,
+     -0.008339921656032595,
+     0.00016407821657005213,
+     -0.003405144708925873,
+     -0.032229663121628296
+    ],
+    "faza_std_mc": [
+     0.007105262912866873,
+     0.0072075158552779165,
+     0.007285446758174038,
+     0.007964284234150389,
+     0.009218332943394678,
+     0.010374281966434532
+    ],
+    "faza_std_wzor": [
+     0.007222231871251657,
+     0.007586663254651468,
+     0.008001610306683657,
+     0.008299396926860502,
+     0.009158933280532536,
+     0.010270506868738868
+    ],
+    "amplituda_odp_rad": [
+     0.018576539917533268,
+     0.017684201096935453,
+     0.016767134802593623,
+     0.016165521402618226,
+     0.01464843934775192,
+     0.0130630435639309
+    ],
+    "seed": 901
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.12343929510123694,
+     0.1118937949034186,
+     0.10818835320197054,
+     0.10369178134661543,
+     0.08895335868200713,
+     0.08864173745418556
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5189730500366282,
+     0.510982353383231,
+     -0.40075598430305254,
+     -0.2656435215324396,
+     -0.09925098114434282,
+     -0.03732245314186051
+    ],
+    "opoznienie_roznica_s": [
+     0.3955337549353912,
+     0.3990885584798124,
+     0.40014657158588596,
+     -0.369335302879055,
+     -0.18820433982634993,
+     -0.12596419059604608
+    ],
+    "wzm_stosunek_lokiec": 0.777041538603461,
+    "wzm_stosunek_inne_max_odchyl": 8.526300922673258e-05,
+    "masa_zmiana_modulu_wzgl": [
+     -2.5360339408475596e-06,
+     0.0008356079938904859,
+     0.0193844028622141,
+     0.010995588343187146,
+     -0.00011937762350588965,
+     0.013630589199161491
+    ],
+    "masa_zmiana_fazy_rad": [
+     -4.262615989005691e-07,
+     -0.000258413406872777,
+     -0.015754879190565334,
+     -0.011017687334036692,
+     0.00019507324425472464,
+     -0.028631170937832805
+    ],
+    "faza_std_mc": [
+     0.007430850341658686,
+     0.006798674285422505,
+     0.008167333349802726,
+     0.008815930247268523,
+     0.009175519996373145,
+     0.011015900539565485
+    ],
+    "faza_std_wzor": [
+     0.007222524535785747,
+     0.007413421657951275,
+     0.008130174279834713,
+     0.008835670899424738,
+     0.009145274525369545,
+     0.009792018164887555
+    ],
+    "amplituda_odp_rad": [
+     0.018575787175971362,
+     0.018097456861379188,
+     0.01650199295023168,
+     0.015184368021077194,
+     0.014670317252676025,
+     0.013701371503892428
+    ],
+    "seed": 902
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.12344309986663711,
+     0.11196359777854718,
+     0.10808140501303376,
+     0.10390855018872508,
+     0.08895056264386335,
+     0.08861712249287626
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5189783963665912,
+     0.5110570369352221,
+     -0.4008680552382613,
+     -0.2654266502500148,
+     -0.0992519629773721,
+     -0.03734504042406092
+    ],
+    "opoznienie_roznica_s": [
+     0.39553529649995406,
+     0.39909343915667495,
+     0.40014144883961394,
+     -0.36933520043873985,
+     -0.18820252562123543,
+     -0.12596216291693718
+    ],
+    "wzm_stosunek_lokiec": 0.7771522525584105,
+    "wzm_stosunek_inne_max_odchyl": 0.0007222945829528093,
+    "masa_zmiana_modulu_wzgl": [
+     -2.741774498660199e-06,
+     0.002378591390546969,
+     0.019852260591428195,
+     0.013516879265802695,
+     -0.0001317914522618313,
+     0.014040940074699249
+    ],
+    "masa_zmiana_fazy_rad": [
+     -4.5139696939453116e-07,
+     -0.0008769293389003435,
+     -0.0161226525226266,
+     -0.013622841648352021,
+     0.00019296324686225743,
+     -0.02985252672684868
+    ],
+    "faza_std_mc": [
+     0.00694070162649903,
+     0.00744626317066623,
+     0.007663379894380246,
+     0.00882674421033741,
+     0.009518770147849097,
+     0.009556324255378636
+    ],
+    "faza_std_wzor": [
+     0.007222306270654519,
+     0.007407888982301557,
+     0.008137704038394875,
+     0.008819993631350616,
+     0.00914544966519405,
+     0.009793484896961848
+    ],
+    "amplituda_odp_rad": [
+     0.018576348554355727,
+     0.018110973176099616,
+     0.016486723775770377,
+     0.015211357769364135,
+     0.01467003630894082,
+     0.013699319502867463
+    ],
+    "seed": 902
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.12344109917938134,
+     0.11177415410740088,
+     0.10784176561912504,
+     0.10484533571675919,
+     0.08894951473176578,
+     0.0883380387857577
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5189849377299619,
+     0.5108587238984538,
+     -0.4011051010925843,
+     -0.2644888909707154,
+     -0.0992502521787304,
+     -0.03762804173644886
+    ],
+    "opoznienie_roznica_s": [
+     0.3955438385505806,
+     0.39908456979105283,
+     0.4001440423791997,
+     -0.3693342266874746,
+     -0.1881997669104962,
+     -0.12596608052220656
+    ],
+    "wzm_stosunek_lokiec": 0.7769797486859569,
+    "wzm_stosunek_inne_max_odchyl": 0.000617174410694421,
+    "masa_zmiana_modulu_wzgl": [
+     -3.631302512685508e-06,
+     -0.0022383813694781818,
+     0.014801933692795366,
+     0.02022125346316095,
+     -6.460190979062919e-05,
+     0.010848039961029787
+    ],
+    "masa_zmiana_fazy_rad": [
+     1.1008125208747726e-06,
+     0.0009450056832970214,
+     -0.011637243046245178,
+     -0.020845504449368057,
+     4.9302036443159e-05,
+     -0.022355082061136174
+    ],
+    "faza_std_mc": [
+     0.006835282085476778,
+     0.007106901601396545,
+     0.008101037299519172,
+     0.00848836101011997,
+     0.00948397233235762,
+     0.009776744765121397
+    ],
+    "faza_std_wzor": [
+     0.007222983770057939,
+     0.007424277484118039,
+     0.0081542441333594,
+     0.008753258715146353,
+     0.009145458979718378,
+     0.009812715350062303
+    ],
+    "amplituda_odp_rad": [
+     0.01857460613523034,
+     0.018070994643854598,
+     0.016453282052362864,
+     0.015327329285701819,
+     0.014670021367710381,
+     0.013672472283539289
+    ],
+    "seed": 902
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.13362570863163453,
+     0.12272707398175231,
+     0.09996055314131046,
+     0.09547039564020432,
+     0.09144354448194673,
+     0.08615472288743213
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5297172408416307,
+     0.5220994003366081,
+     -0.4089753097103733,
+     -0.2738787429593914,
+     -0.09688374215432537,
+     -0.03990695442525272
+    ],
+    "opoznienie_roznica_s": [
+     0.3960915322099962,
+     0.39937232635485576,
+     0.40015504623922526,
+     -0.3693491385995957,
+     -0.18832728663627213,
+     -0.12606167731268483
+    ],
+    "wzm_stosunek_lokiec": 0.7786450283796786,
+    "wzm_stosunek_inne_max_odchyl": 0.0008818155767880143,
+    "masa_zmiana_modulu_wzgl": [
+     0.009202854141192596,
+     0.005292141900829828,
+     0.0005373616058419461,
+     -1.372126949727992e-06,
+     0.012065968651880699,
+     -0.00011250096643400376
+    ],
+    "masa_zmiana_fazy_rad": [
+     -0.002857754245529395,
+     -0.0026168352695436162,
+     -0.0004575590446665807,
+     1.1930322328296504e-06,
+     -0.018051605995559647,
+     0.00018557043619274672
+    ],
+    "faza_std_mc": [
+     0.006948463607234099,
+     0.008028255748100187,
+     0.007656190579596845,
+     0.008182326875875038,
+     0.009453631706245191,
+     0.009943025710480046
+    ],
+    "faza_std_wzor": [
+     0.007215357985974775,
+     0.007591642610437839,
+     0.007958706171618405,
+     0.008299473570698422,
+     0.009278046355931593,
+     0.009637234890255562
+    ],
+    "amplituda_odp_rad": [
+     0.01859423730752871,
+     0.01767260203549672,
+     0.016857523793054555,
+     0.016165372117535055,
+     0.014460380289457626,
+     0.013921428726993453
+    ],
+    "seed": 903
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.1339910634728835,
+     0.12279953623286197,
+     0.10008655330717106,
+     0.09546966816507124,
+     0.09156633308870928,
+     0.08615353456477517
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.530079779406194,
+     0.5221739766769914,
+     -0.40883049257050036,
+     -0.27387132159951066,
+     -0.096753964970401,
+     -0.03990887408636636
+    ],
+    "opoznienie_roznica_s": [
+     0.39608871593331046,
+     0.3993744404441294,
+     0.40017386321323756,
+     -0.3693409897645819,
+     -0.1883202980591103,
+     -0.12606240865114152
+    ],
+    "wzm_stosunek_lokiec": 0.7784490306345303,
+    "wzm_stosunek_inne_max_odchyl": 0.0002410883318204604,
+    "masa_zmiana_modulu_wzgl": [
+     0.016531377458375296,
+     0.006225176903184915,
+     0.0035701379401620326,
+     1.9961185659944647e-07,
+     0.013307811549675863,
+     -7.929803374573385e-05
+    ],
+    "masa_zmiana_fazy_rad": [
+     -0.004930863973245083,
+     -0.0030772211665298444,
+     -0.0027068602007685075,
+     1.7054714788771438e-07,
+     -0.022037827861882266,
+     0.00014852286432123928
+    ],
+    "faza_std_mc": [
+     0.007107006108790064,
+     0.007561660281692682,
+     0.008294576177384192,
+     0.007879888816324662,
+     0.00909090714383924,
+     0.009773822870946098
+    ],
+    "faza_std_wzor": [
+     0.007188708187483519,
+     0.007586735543980984,
+     0.007947936769439851,
+     0.00829930174586617,
+     0.00927092034520133,
+     0.009637340600215084
+    ],
+    "amplituda_odp_rad": [
+     0.018663169397192193,
+     0.017684032595076792,
+     0.01688036562719697,
+     0.016165706797781353,
+     0.014471495132565916,
+     0.013921276025773453
+    ],
+    "seed": 903
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.13411229824497592,
+     0.12266537372566919,
+     0.10009225052618567,
+     0.09546858794993644,
+     0.09166376332630351,
+     0.08615159014048587
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5301967079746875,
+     0.5220361217155188,
+     -0.4088082844310387,
+     -0.2738701933241714,
+     -0.09665293298308465,
+     -0.03990884381422553
+    ],
+    "opoznienie_roznica_s": [
+     0.39608440972971165,
+     0.39937074798984973,
+     0.40019037413368463,
+     -0.3693387812741078,
+     -0.18831669630938816,
+     -0.1260604339547114
+    ],
+    "wzm_stosunek_lokiec": 0.778408754525503,
+    "wzm_stosunek_inne_max_odchyl": 0.00015649225863723082,
+    "masa_zmiana_modulu_wzgl": [
+     0.018698133992828936,
+     0.004508548409803748,
+     0.003974034949206118,
+     3.1503549857703206e-07,
+     0.014136030382289055,
+     -3.667116952343896e-05
+    ],
+    "masa_zmiana_fazy_rad": [
+     -0.005570454708666189,
+     -0.0022250064730880295,
+     -0.00304605587260124,
+     1.6918398308679785e-07,
+     -0.023738168604870533,
+     3.0403575831564767e-05
+    ],
+    "faza_std_mc": [
+     0.00679717596561397,
+     0.007378468772928051,
+     0.008334077793706849,
+     0.008963089593980475,
+     0.009727580503287215,
+     0.010359911871744693
+    ],
+    "faza_std_wzor": [
+     0.007179371580871918,
+     0.007595815815307039,
+     0.007946902554754089,
+     0.008299330677336637,
+     0.009264216968904816,
+     0.009637429831108843
+    ],
+    "amplituda_odp_rad": [
+     0.018687440417130975,
+     0.01766289255982495,
+     0.01688256244814858,
+     0.016165650444120196,
+     0.014481966376684266,
+     0.01392114713166747
+    ],
+    "seed": 903
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.1263717132584851,
+     0.11170915466580476,
+     0.09987328751024108,
+     0.09547633095009313,
+     0.09626573232809135,
+     0.09321331932414634
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5215456108101214,
+     0.5108223389981653,
+     -0.408680805470236,
+     -0.27386532972770533,
+     -0.0918724121586835,
+     -0.03268850565755118
+    ],
+    "opoznienie_roznica_s": [
+     0.39517389755163634,
+     0.39911318433236054,
+     0.4005368161104319,
+     -0.3693416606777985,
+     -0.18813814448677488,
+     -0.12590182498169752
+    ],
+    "wzm_stosunek_lokiec": 0.7849038668293257,
+    "wzm_stosunek_inne_max_odchyl": 0.0008447659923742634,
+    "masa_zmiana_modulu_wzgl": [
+     0.01149932688917188,
+     -1.3723509956209412e-06,
+     0.003539078894337022,
+     -0.00013233003747514793,
+     0.020024282922107783,
+     0.024092155852193375
+    ],
+    "masa_zmiana_fazy_rad": [
+     -0.0024462516482116245,
+     2.372664858040965e-06,
+     -0.0024175334644985238,
+     0.00016641205170892564,
+     -0.031522302494845285,
+     -0.06251670308992482
+    ],
+    "faza_std_mc": [
+     0.006827393361029233,
+     0.007246838658368515,
+     0.0078044401033127465,
+     0.008560505929119881,
+     0.010017192334272267,
+     0.00980852773015297
+    ],
+    "faza_std_wzor": [
+     0.0072045024706466005,
+     0.007409673038353643,
+     0.007951015335273584,
+     0.008299496142480245,
+     0.00990204754252112,
+     0.010176119409062542
+    ],
+    "amplituda_odp_rad": [
+     0.018622254513287192,
+     0.018106612526022785,
+     0.01687382969251574,
+     0.016165328153269484,
+     0.013549124872796602,
+     0.013184208366354757
+    ],
+    "seed": 904
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.12608532305934847,
+     0.11169624091653435,
+     0.09973961937852557,
+     0.09547417924908293,
+     0.0965252325647836,
+     0.09251082313055767
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5212630452014417,
+     0.510807324537651,
+     -0.40879913893444497,
+     -0.27386381530243453,
+     -0.09161050281870335,
+     -0.03340261598150867
+    ],
+    "opoznienie_roznica_s": [
+     0.39517772214209324,
+     0.3991110836211166,
+     0.40055215077793843,
+     -0.3693379945515175,
+     -0.18813573538348696,
+     -0.12591343911206632
+    ],
+    "wzm_stosunek_lokiec": 0.7851629867801679,
+    "wzm_stosunek_inne_max_odchyl": 0.0003879019995128852,
+    "masa_zmiana_modulu_wzgl": [
+     0.004197421191066697,
+     -3.5744605413334796e-06,
+     0.0006312956799527925,
+     -0.0001977536269418545,
+     0.022026828644181373,
+     0.019365718647998964
+    ],
+    "masa_zmiana_fazy_rad": [
+     -0.0007956334562121963,
+     2.2213279052339523e-06,
+     -0.0005145111129215098,
+     0.0001767846403378716,
+     -0.03504345922701948,
+     -0.04489942721302394
+    ],
+    "faza_std_mc": [
+     0.006962945065932653,
+     0.007275947848784981,
+     0.007848324333749343,
+     0.008156954129541573,
+     0.009541509558826109,
+     0.01022609560270896
+    ],
+    "faza_std_wzor": [
+     0.007230174459689444,
+     0.007410038449663652,
+     0.007961479034461628,
+     0.008299567211054468,
+     0.00988412744389125,
+     0.010217487423798584
+    ],
+    "amplituda_odp_rad": [
+     0.018556132967191236,
+     0.018105719634434178,
+     0.016851652572248445,
+     0.01616518973077172,
+     0.013573689676867296,
+     0.013130828851082533
+    ],
+    "seed": 904
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.12564515290128822,
+     0.11169231260558618,
+     0.09971639230441415,
+     0.09547167315880183,
+     0.09662264576732502,
+     0.09166044341590986
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5208283999289572,
+     0.5108032338362077,
+     -0.4088250902279484,
+     -0.2738663757983633,
+     -0.09151201249186361,
+     -0.03426525538620146
+    ],
+    "opoznienie_roznica_s": [
+     0.39518324702766905,
+     0.39911092123062153,
+     0.40054942655854653,
+     -0.36933804895716515,
+     -0.1881346582591886,
+     -0.1259256988021113
+    ],
+    "wzm_stosunek_lokiec": 0.7857861164193914,
+    "wzm_stosunek_inne_max_odchyl": 0.0008413586574760323,
+    "masa_zmiana_modulu_wzgl": [
+     -0.0024380170526489,
+     -3.594014100549714e-06,
+     0.00015579295571721552,
+     -0.00019027755519396283,
+     0.020921376631613198,
+     0.01552557356246309
+    ],
+    "masa_zmiana_fazy_rad": [
+     0.0007376473589443837,
+     1.4841063923985436e-06,
+     -0.00020874526285824475,
+     0.00017138394689624725,
+     -0.03331360730985055,
+     -0.03343934267278901
+    ],
+    "faza_std_mc": [
+     0.007756344833205241,
+     0.007214816754222101,
+     0.008010856453302193,
+     0.00896203165327519,
+     0.008538192135580687,
+     0.010283980271968939
+    ],
+    "faza_std_wzor": [
+     0.007269198134430043,
+     0.007410307687709951,
+     0.007963501850630259,
+     0.008299766875250365,
+     0.009877427650423964,
+     0.01027128493982723
+    ],
+    "amplituda_odp_rad": [
+     0.018456516959488106,
+     0.01810506180094242,
+     0.01684737206903131,
+     0.01616480085122153,
+     0.013582896620278328,
+     0.01306205401134983
+    ],
+    "seed": 904
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.12343515553963741,
+     0.11228710079313407,
+     0.10953776909096535,
+     0.09801398123936654,
+     0.0889466425949027,
+     0.09236061868832783
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5189543791578803,
+     0.5114607497300991,
+     -0.3991768765708907,
+     -0.2711201440628702,
+     -0.09925677650835617,
+     -0.03355356177150036
+    ],
+    "opoznienie_roznica_s": [
+     0.395519223618243,
+     0.39917364893696505,
+     0.40037626342905297,
+     -0.36913412530223677,
+     -0.18820341910325888,
+     -0.1259141804598282
+    ],
+    "wzm_stosunek_lokiec": 0.7808265375444124,
+    "wzm_stosunek_inne_max_odchyl": 1.576195238905953e-05,
+    "masa_zmiana_modulu_wzgl": [
+     -0.0002685074202271043,
+     0.0007232999701711762,
+     0.01849359631381642,
+     0.011512125946306906,
+     -8.006509700786424e-07,
+     0.01945578809064963
+    ],
+    "masa_zmiana_fazy_rad": [
+     1.7583504455689326e-05,
+     -0.0002746838634753673,
+     -0.015173683938621377,
+     -0.011261424739396382,
+     -1.844939267224278e-07,
+     -0.045404639447126936
+    ],
+    "faza_std_mc": [
+     0.00741116110735121,
+     0.007453583923851735,
+     0.008040377844497517,
+     0.007780237313796115,
+     0.008541361183620633,
+     0.010076651939370206
+    ],
+    "faza_std_wzor": [
+     0.007222448538103144,
+     0.007410857993498434,
+     0.00829621573621573,
+     0.00838165214666725,
+     0.00914504914326034,
+     0.010226951715533731
+    ],
+    "amplituda_odp_rad": [
+     0.018575982638323284,
+     0.018103717378971488,
+     0.016171720084895664,
+     0.016006877439233066,
+     0.014670678806451551,
+     0.013118677234606023
+    ],
+    "seed": 905
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.12344131586682379,
+     0.11221252972963856,
+     0.10966452073738427,
+     0.09768194562244432,
+     0.08894424287739852,
+     0.09179611958747982
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5189711184104904,
+     0.5113824501536907,
+     -0.3990509126043032,
+     -0.27145030411419746,
+     -0.09926238183125492,
+     -0.03412424981007208
+    ],
+    "opoznienie_roznica_s": [
+     0.39552980254366665,
+     0.39916992042405214,
+     0.4003754757492216,
+     -0.3691322497366417,
+     -0.18820662470865343,
+     -0.12592036939755188
+    ],
+    "wzm_stosunek_lokiec": 0.7810218838928144,
+    "wzm_stosunek_inne_max_odchyl": 0.0004884595781260437,
+    "masa_zmiana_modulu_wzgl": [
+     -0.00024042584530348243,
+     -0.0007235409367566392,
+     0.01759956131420415,
+     0.007586775654861544,
+     -1.7762163330159453e-06,
+     0.016862968300029868
+    ],
+    "masa_zmiana_fazy_rad": [
+     0.0001417917896214127,
+     0.00036140980635630566,
+     -0.01445871340953412,
+     -0.007307423328757414,
+     1.8185823024392236e-06,
+     -0.0370566345661315
+    ],
+    "faza_std_mc": [
+     0.006736515579829143,
+     0.007562093685109166,
+     0.007718544017627163,
+     0.008358682030553831,
+     0.009690718402221467,
+     0.009729935372008527
+    ],
+    "faza_std_wzor": [
+     0.00722265459261906,
+     0.007416366657438447,
+     0.00828728790626488,
+     0.00840727600845009,
+     0.009145306553155466,
+     0.01026263832228848
+    ],
+    "amplituda_odp_rad": [
+     0.01857545268564991,
+     0.018090270458166177,
+     0.016189141751496813,
+     0.01595809136218914,
+     0.014670265875745396,
+     0.013073059230647225
+    ],
+    "seed": 905
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.12344582357455842,
+     0.11240595080934285,
+     0.1083006668561531,
+     0.09854387327401848,
+     0.08894371254742015,
+     0.09292329178729522
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5189792266574698,
+     0.5115769747083451,
+     -0.4004155939297555,
+     -0.2705978237017907,
+     -0.09925368915892341,
+     -0.03301687699562069
+    ],
+    "opoznienie_roznica_s": [
+     0.3955334030829114,
+     0.3991710238990022,
+     0.4003746483050004,
+     -0.3691416969758092,
+     -0.18819740170634355,
+     -0.12594016878291592
+    ],
+    "wzm_stosunek_lokiec": 0.7806476597810075,
+    "wzm_stosunek_inne_max_odchyl": 0.0003827085627440274,
+    "masa_zmiana_modulu_wzgl": [
+     -0.0001503674216321027,
+     0.004401002484511807,
+     0.0037437336558023837,
+     0.018034228332702407,
+     -3.075431087573577e-08,
+     0.02174489480503583
+    ],
+    "masa_zmiana_fazy_rad": [
+     0.00012098062733887335,
+     -0.0021240422599085916,
+     -0.003001879176845972,
+     -0.018400912043061865,
+     -1.2169213409019002e-06,
+     -0.05546107769681581
+    ],
+    "faza_std_mc": [
+     0.007598847032145288,
+     0.007507923353506692,
+     0.008185949566658938,
+     0.008551832354115774,
+     0.008487052867004033,
+     0.010385996297253328
+    ],
+    "faza_std_wzor": [
+     0.007222566831720876,
+     0.007399867768072006,
+     0.008384608888416278,
+     0.008342134273395594,
+     0.009145150151875154,
+     0.010193966031973185
+    ],
+    "amplituda_odp_rad": [
+     0.018575678394660275,
+     0.018130604877679195,
+     0.016001232786819815,
+     0.016082704288021134,
+     0.014670516768112101,
+     0.013161126712526236
+    ],
+    "seed": 905
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.12609154714520143,
+     0.11170608400435941,
+     0.1076033043996998,
+     0.10384540372442554,
+     0.08919766256213414,
+     0.08615831112469668
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5212671805806893,
+     0.5108179391727615,
+     -0.40086416736728514,
+     -0.2654900412373637,
+     -0.09886037429086293,
+     -0.039903082590417124
+    ],
+    "opoznienie_roznica_s": [
+     0.39517563343548784,
+     0.3991118551684021,
+     0.4006234373239241,
+     -0.36933544496178916,
+     -0.1880580368529971,
+     -0.1260613937151138
+    ],
+    "wzm_stosunek_lokiec": 0.7858584220421573,
+    "wzm_stosunek_inne_max_odchyl": 0.0012541418382361336,
+    "masa_zmiana_modulu_wzgl": [
+     0.0028096294712156578,
+     -1.2846053497606036e-06,
+     0.015562812360088829,
+     0.012295338910831344,
+     0.0018699011385820974,
+     -0.000121887232918505
+    ],
+    "masa_zmiana_fazy_rad": [
+     -0.0009461900031386667,
+     1.7746621018912428e-06,
+     -0.01267719914359837,
+     -0.012369772385305903,
+     -0.0029286010812185174,
+     0.0001845039192817341
+    ],
+    "faza_std_mc": [
+     0.00781806135653608,
+     0.00747009214203532,
+     0.008498863462967854,
+     0.008421287640048087,
+     0.009062611230570223,
+     0.00963558467221427
+    ],
+    "faza_std_wzor": [
+     0.007234762734277118,
+     0.007409621586666655,
+     0.008155393966544053,
+     0.00882456388068643,
+     0.009165181628120436,
+     0.009636944780697813
+    ],
+    "amplituda_odp_rad": [
+     0.018544364698283747,
+     0.018106738256567754,
+     0.01645096229567448,
+     0.015203479793899032,
+     0.014638452798179985,
+     0.013921847816198915
+    ],
+    "seed": 906
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.12567396798903052,
+     0.11169503061057404,
+     0.10718595372714329,
+     0.10456643366813105,
+     0.08912604149480313,
+     0.08615668865992589
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5208655875510078,
+     0.5108060787725017,
+     -0.4012934040567083,
+     -0.2647678897320921,
+     -0.09894605236171841,
+     -0.03990596123033862
+    ],
+    "opoznienie_roznica_s": [
+     0.3951916195619772,
+     0.3991110481619278,
+     0.4006115513070574,
+     -0.3693343234002231,
+     -0.18807209385652157,
+     -0.1260626498902645
+    ],
+    "wzm_stosunek_lokiec": 0.7856907274904578,
+    "wzm_stosunek_inne_max_odchyl": 0.0009632914217720945,
+    "masa_zmiana_modulu_wzgl": [
+     -0.00388709045308544,
+     -2.7022141143584477e-06,
+     0.010747736019868226,
+     0.01694187654728707,
+     0.0006334664138440971,
+     -0.00010326831414764204
+    ],
+    "masa_zmiana_fazy_rad": [
+     0.0007302914805346768,
+     1.3942453063472593e-06,
+     -0.008791488615134098,
+     -0.017328499682344758,
+     -0.0012399166632943233,
+     0.0001681279146195078
+    ],
+    "faza_std_mc": [
+     0.0064248513600379505,
+     0.007381771024879416,
+     0.007807317340487443,
+     0.009724120822194812,
+     0.00988451717820745,
+     0.009966572501724072
+    ],
+    "faza_std_wzor": [
+     0.0072710074928102175,
+     0.0074101788486213216,
+     0.008186406568438245,
+     0.008772967333220525,
+     0.009171073297839711,
+     0.009637084559837592
+    ],
+    "amplituda_odp_rad": [
+     0.018451924136050294,
+     0.018105376589520356,
+     0.01638864103906611,
+     0.015292896183706205,
+     0.01462904878119231,
+     0.013921645889578909
+    ],
+    "seed": 906
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.12615743585402717,
+     0.11170312852674821,
+     0.10814060678897043,
+     0.10451626607870403,
+     0.08922912882180328,
+     0.08615358244753961
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5213296934637339,
+     0.5108144529094795,
+     -0.40032293567134136,
+     -0.26481893677253515,
+     -0.09882798256548417,
+     -0.03990767523249672
+    ],
+    "opoznienie_roznica_s": [
+     0.3951722576097067,
+     0.3991113243827313,
+     0.4006273666305973,
+     -0.36933520285123916,
+     -0.18805711138728742,
+     -0.12606125768003631
+    ],
+    "wzm_stosunek_lokiec": 0.7851680514575855,
+    "wzm_stosunek_inne_max_odchyl": 0.00018296687543772894,
+    "masa_zmiana_modulu_wzgl": [
+     0.0041688579707093165,
+     -2.0263970597067527e-06,
+     0.022232153137980992,
+     0.018962893941037118,
+     0.002220769024708469,
+     -0.00011534183860328895
+    ],
+    "masa_zmiana_fazy_rad": [
+     -0.0013403038119554971,
+     2.0071538770920504e-06,
+     -0.018567414519301727,
+     -0.019411478062538397,
+     -0.003714870031029905,
+     0.00017034258456402208
+    ],
+    "faza_std_mc": [
+     0.007334872951892792,
+     0.007766088091294981,
+     0.007932393823522291,
+     0.008792382819114835,
+     0.00888617309448295,
+     0.009471747421284493
+    ],
+    "faza_std_wzor": [
+     0.007229447477523537,
+     0.0074097243653632764,
+     0.008117914847924802,
+     0.008776547343150427,
+     0.009163019397886009,
+     0.009637301153043284
+    ],
+    "amplituda_odp_rad": [
+     0.018557998943502328,
+     0.018106487101886917,
+     0.016526913765827933,
+     0.015286658113306307,
+     0.014641907085882656,
+     0.013921333008009282
+    ],
+    "seed": 906
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.12343166788007755,
+     0.12292729898261784,
+     0.09951219978469467,
+     0.09807323619390353,
+     0.0892834014029208,
+     0.09149386740468646
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5189511566600115,
+     0.5223038737514091,
+     -0.4092115670549705,
+     -0.2714861909120783,
+     -0.09904332363725345,
+     -0.03443530947889989
+    ],
+    "opoznienie_roznica_s": [
+     0.39551948877993387,
+     0.3993765747687913,
+     0.4003671422512438,
+     -0.36955942710598183,
+     -0.18832672504017428,
+     -0.12592917688358632
+    ],
+    "wzm_stosunek_lokiec": 0.7815489002672328,
+    "wzm_stosunek_inne_max_odchyl": 0.0016349274781892742,
+    "masa_zmiana_modulu_wzgl": [
+     -0.00014813940624236466,
+     0.007443534812653363,
+     -2.291752284278026e-06,
+     0.00982639345073788,
+     0.0012310017727339417,
+     0.013480215247329008
+    ],
+    "masa_zmiana_fazy_rad": [
+     -4.6947962885248256e-05,
+     -0.0036868795949801256,
+     2.1197523557789837e-06,
+     -0.009015264833109566,
+     -0.0020062260095910704,
+     -0.027439343487246342
+    ],
+    "faza_std_mc": [
+     0.006887081031048683,
+     0.008017654977097064,
+     0.008107166256084862,
+     0.00865578396490543,
+     0.008472952972279811,
+     0.01049514633528733
+    ],
+    "faza_std_wzor": [
+     0.007222772513423634,
+     0.007578214198203004,
+     0.007950438439063439,
+     0.008388117913731424,
+     0.009164366367077632,
+     0.010279469712083837
+    ],
+    "amplituda_odp_rad": [
+     0.018575149418127372,
+     0.01770391745878617,
+     0.016875054083909352,
+     0.015994538945424165,
+     0.014639755033360818,
+     0.013051653675507533
+    ],
+    "seed": 907
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.12343042958214649,
+     0.12300210179181972,
+     0.09951883294827718,
+     0.09811586191161523,
+     0.08936416737044549,
+     0.09186313473572283
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5189474017071615,
+     0.5223804783237951,
+     -0.4092092204843407,
+     -0.2714426823545265,
+     -0.0989615878451587,
+     -0.03406411663739757
+    ],
+    "opoznienie_roznica_s": [
+     0.39551697212501497,
+     0.3993783765319754,
+     0.4003628556582911,
+     -0.36955854426614165,
+     -0.1883257552156042,
+     -0.1259272513731204
+    ],
+    "wzm_stosunek_lokiec": 0.7814885223331048,
+    "wzm_stosunek_inne_max_odchyl": 0.0014454595816875138,
+    "masa_zmiana_modulu_wzgl": [
+     -0.0001660602063378036,
+     0.00878733987118041,
+     -1.9793510509513723e-06,
+     0.010835234174888742,
+     0.002438484823492404,
+     0.01733584139495936
+    ],
+    "masa_zmiana_fazy_rad": [
+     -5.379762135301724e-05,
+     -0.004353960177540444,
+     2.3708374187798516e-06,
+     -0.010158801991957447,
+     -0.003939113660555274,
+     -0.03722096373563094
+    ],
+    "faza_std_mc": [
+     0.007598094462526962,
+     0.0073489964440577515,
+     0.0077426952222476786,
+     0.00883403110837328,
+     0.00881253376687618,
+     0.009895957846432431
+    ],
+    "faza_std_wzor": [
+     0.007222722063302875,
+     0.007573177821418782,
+     0.007950073422659987,
+     0.008385058673948072,
+     0.009158434685268672,
+     0.010255726997253304
+    ],
+    "amplituda_odp_rad": [
+     0.018575279164021376,
+     0.017715691063075113,
+     0.0168758288782065,
+     0.016000374459731327,
+     0.014649236824911805,
+     0.013081869153295452
+    ],
+    "seed": 907
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.12343809936501957,
+     0.1227671458875568,
+     0.09951781600071907,
+     0.09860827562499787,
+     0.08940582255048571,
+     0.0928142173487169
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5189659432282716,
+     0.5221402925696249,
+     -0.40920650644790646,
+     -0.27094434478463963,
+     -0.09891847251888469,
+     -0.03311571293849178
+    ],
+    "opoznienie_roznica_s": [
+     0.39552784386325207,
+     0.399373146682068,
+     0.4003665866422835,
+     -0.3695526204096375,
+     -0.1883242950693704,
+     -0.12592993028720867
+    ],
+    "wzm_stosunek_lokiec": 0.7810583825510774,
+    "wzm_stosunek_inne_max_odchyl": 0.0002046233636197048,
+    "masa_zmiana_modulu_wzgl": [
+     -0.00024483699321553587,
+     0.006254341120021323,
+     -2.4884258669199966e-06,
+     0.016073937539610172,
+     0.0029231148005213203,
+     0.02175646039016943
+    ],
+    "masa_zmiana_fazy_rad": [
+     0.0001445868295958364,
+     -0.0030918723800789282,
+     2.5390404648536402e-06,
+     -0.01606393276530727,
+     -0.004841707682410631,
+     -0.052411893923908076
+    ],
+    "faza_std_mc": [
+     0.008142353486300526,
+     0.007613285346751594,
+     0.0068748743905793904,
+     0.00845102158882112,
+     0.008679049771454195,
+     0.010948280971261071
+    ],
+    "faza_std_wzor": [
+     0.007222782614781167,
+     0.007589018020265354,
+     0.007949991956221479,
+     0.008349524955723952,
+     0.00915547793926155,
+     0.010197558801041756
+    ],
+    "amplituda_odp_rad": [
+     0.018575123440019554,
+     0.0176787139379195,
+     0.01687600181091928,
+     0.016068468489097962,
+     0.014653967770994225,
+     0.01315648982933852
+    ],
+    "seed": 907
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.13533992537840767,
+     0.11169498187641472,
+     0.10214568067360486,
+     0.09547291146419884,
+     0.0891632747252448,
+     0.09200926112964493
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5310697835439919,
+     0.5108064059667208,
+     -0.40634706705446483,
+     -0.2738688925582461,
+     -0.09889125041565304,
+     -0.0341311136792175
+    ],
+    "opoznienie_roznica_s": [
+     0.3957298581655843,
+     0.3991114240903061,
+     0.4005981613628394,
+     -0.3693418040224449,
+     -0.18805452514089785,
+     -0.12614037480886245
+    ],
+    "wzm_stosunek_lokiec": 0.7823279490662185,
+    "wzm_stosunek_inne_max_odchyl": 0.0004454403350884206,
+    "masa_zmiana_modulu_wzgl": [
+     0.004838743499143261,
+     -3.198415723937309e-06,
+     0.009170172750832872,
+     -0.00014028753372019587,
+     0.001483307195103034,
+     0.015889201416041
+    ],
+    "masa_zmiana_fazy_rad": [
+     -0.0017762049881561073,
+     1.6046420755988899e-06,
+     -0.006942517340086038,
+     0.00017008698047659432,
+     -0.0024079669310745422,
+     -0.03411993179161544
+    ],
+    "faza_std_mc": [
+     0.007305330314318072,
+     0.007164672999482773,
+     0.008398375089649487,
+     0.00819258543365999,
+     0.009253264424170689,
+     0.008691568963862119
+    ],
+    "faza_std_wzor": [
+     0.0073116567528149455,
+     0.007410352341025998,
+     0.008010053989602802,
+     0.008299751917379148,
+     0.00916783800950656,
+     0.010249762636094478
+    ],
+    "amplituda_odp_rad": [
+     0.018349340400632862,
+     0.01810495270342459,
+     0.01674945996920056,
+     0.016164829983539197,
+     0.01463421130596618,
+     0.013089481523945673
+    ],
+    "seed": 908
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.13527186239660158,
+     0.1117046183262936,
+     0.10257174055847539,
+     0.09547541349199754,
+     0.08925931163785147,
+     0.09308319964485179
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5310006752393461,
+     0.5108163745823484,
+     -0.40591056851149304,
+     -0.27386609124557304,
+     -0.09878705307093419,
+     -0.03305972137345756
+    ],
+    "opoznienie_roznica_s": [
+     0.39572881284274464,
+     0.3991117562560548,
+     0.40060860002094056,
+     -0.36934150473757055,
+     -0.18804636470878566,
+     -0.12614292101830935
+    ],
+    "wzm_stosunek_lokiec": 0.7817851052330855,
+    "wzm_stosunek_inne_max_odchyl": 0.0006926930107320484,
+    "masa_zmiana_modulu_wzgl": [
+     0.004359816167047947,
+     -2.307967795545096e-06,
+     0.015057617340197949,
+     -0.00018858016705003422,
+     0.0028185279085748416,
+     0.022306437855045713
+    ],
+    "masa_zmiana_fazy_rad": [
+     -0.001601115419595231,
+     2.0166895392483746e-06,
+     -0.011797462597116606,
+     0.0001841394629567087,
+     -0.004676981707316433,
+     -0.05520994498722923
+    ],
+    "faza_std_mc": [
+     0.007279502687024635,
+     0.007440851780539928,
+     0.008770884994334252,
+     0.007986186462526693,
+     0.008384452608750984,
+     0.010263887297828483
+    ],
+    "faza_std_wzor": [
+     0.007315944207675216,
+     0.007409720705443738,
+     0.00797849222578989,
+     0.008299548221401155,
+     0.009160759683425872,
+     0.010184477780170382
+    ],
+    "amplituda_odp_rad": [
+     0.01833858690573867,
+     0.018106496045312524,
+     0.016815718415606376,
+     0.016165226717284785,
+     0.014645518852844056,
+     0.013173388125133979
+    ],
+    "seed": 908
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.1353154027304158,
+     0.11170019846563015,
+     0.10208206957954456,
+     0.09547196072322273,
+     0.0892063826431452,
+     0.09174033486070228
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5310444566305107,
+     0.5108122632444866,
+     -0.40641501069967984,
+     -0.27386302752011527,
+     -0.0988435367753783,
+     -0.0343988944736492
+    ],
+    "opoznienie_roznica_s": [
+     0.39572905390009494,
+     0.39911206477885647,
+     0.40059382881168465,
+     -0.369334988243338,
+     -0.1880499194185235,
+     -0.12613922933435148
+    ],
+    "wzm_stosunek_lokiec": 0.7826645466583702,
+    "wzm_stosunek_inne_max_odchyl": 0.0012369944681560607,
+    "masa_zmiana_modulu_wzgl": [
+     0.004694623476500626,
+     -2.837794255805548e-06,
+     0.009348396993636987,
+     -6.499549560934348e-05,
+     0.002152237572003779,
+     0.01530817518115768
+    ],
+    "masa_zmiana_fazy_rad": [
+     -0.001722542705318147,
+     1.9310660300985517e-06,
+     -0.007035113930547589,
+     -1.597200668038614e-05,
+     -0.003512203888505697,
+     -0.03265308186564951
+    ],
+    "faza_std_mc": [
+     0.007571290613221002,
+     0.007409639089677889,
+     0.0076400641809471126,
+     0.00802985416209721,
+     0.008844567343189936,
+     0.008862302895692445
+    ],
+    "faza_std_wzor": [
+     0.007313228895227612,
+     0.007410101289438213,
+     0.008014718427713445,
+     0.008299661731684097,
+     0.009164617960703425,
+     0.010267274908822786
+    ],
+    "amplituda_odp_rad": [
+     0.01834539579877484,
+     0.01810556609276239,
+     0.016739712051027558,
+     0.01616500563364092,
+     0.014639353132368837,
+     0.013067155583289065
+    ],
+    "seed": 908
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.12341336813339038,
+     0.11400044399355201,
+     0.09988665463916949,
+     0.09547350196944875,
+     0.0964628093728557,
+     0.09151279934004967
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5189249855344641,
+     0.5131359091508293,
+     -0.4090218773481498,
+     -0.27386682829226905,
+     -0.09167335021372708,
+     -0.03441995464499697
+    ],
+    "opoznienie_roznica_s": [
+     0.39551161740107377,
+     0.3991354651572772,
+     0.4001823771035897,
+     -0.36934033026171775,
+     -0.18813615958658278,
+     -0.12593275398504664
+    ],
+    "wzm_stosunek_lokiec": 0.7847343092131998,
+    "wzm_stosunek_inne_max_odchyl": 0.0007954014772306728,
+    "masa_zmiana_modulu_wzgl": [
+     -1.6906116172554775e-06,
+     -0.0009524455641178875,
+     -0.0005232223418553117,
+     -0.00011780773754066498,
+     0.019052830732003923,
+     0.014106988612045956
+    ],
+    "masa_zmiana_fazy_rad": [
+     6.244139285131822e-07,
+     0.00035701591346380435,
+     0.00043397264764221614,
+     0.00014990151897645746,
+     -0.030100331062759313,
+     -0.029879745282201838
+    ],
+    "faza_std_mc": [
+     0.006422052774960793,
+     0.007532456297909083,
+     0.008210963433782543,
+     0.007352135708865297,
+     0.010410405788743669,
+     0.01014793994085796
+    ],
+    "faza_std_wzor": [
+     0.007223174976040068,
+     0.007466998342326929,
+     0.007963503414969807,
+     0.008299683842645041,
+     0.009888401224669989,
+     0.010280530122100602
+    ],
+    "amplituda_odp_rad": [
+     0.018574114443443764,
+     0.017967605254372944,
+     0.016847368759556947,
+     0.016164962568891106,
+     0.013567823109287811,
+     0.013050307431283891
+    ],
+    "seed": 909
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.12341948490400831,
+     0.1144700677336882,
+     0.09995601629574463,
+     0.0954743307632937,
+     0.09639780460725697,
+     0.09240650612572071
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5189351451075835,
+     0.5136181772962918,
+     -0.4089642641103157,
+     -0.27386726301959413,
+     -0.09173903245579575,
+     -0.033513272711399616
+    ],
+    "opoznienie_roznica_s": [
+     0.39551566020357526,
+     0.3991481095626035,
+     0.4001706286848486,
+     -0.36934159378288783,
+     -0.1881368370630527,
+     -0.12591977883712033
+    ],
+    "wzm_stosunek_lokiec": 0.7840940533980785,
+    "wzm_stosunek_inne_max_odchyl": 0.00040831624128456756,
+    "masa_zmiana_modulu_wzgl": [
+     -1.5907995936093045e-06,
+     0.0056363947506368195,
+     0.000721193476321158,
+     -0.00011594520421065457,
+     0.021076909602024907,
+     0.01886428096936421
+    ],
+    "masa_zmiana_fazy_rad": [
+     1.3430823325814186e-06,
+     -0.00210070391552414,
+     -0.00046249968660046166,
+     0.00016876231166877484,
+     -0.033352834722765595,
+     -0.043536792248451354
+    ],
+    "faza_std_mc": [
+     0.006900207587564902,
+     0.007397761313802091,
+     0.008196156071289316,
+     0.008359792056364406,
+     0.010387129899361098,
+     0.0102046199860197
+    ],
+    "faza_std_wzor": [
+     0.007222923291535946,
+     0.007427570400536011,
+     0.007958555336747128,
+     0.008299650494064597,
+     0.00989289945801287,
+     0.010223852836447134
+    ],
+    "amplituda_odp_rad": [
+     0.01857476166294126,
+     0.01806298310417972,
+     0.016857843286018262,
+     0.016165027520849622,
+     0.013561653913435823,
+     0.013122653543261526
+    ],
+    "seed": 909
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.12344034296919736,
+     0.11500820919091516,
+     0.10011582981875632,
+     0.09547078098401271,
+     0.09492148338728133,
+     0.09324431930961899
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5189717854714013,
+     0.5141758970811101,
+     -0.40871422102268395,
+     -0.27386629192427253,
+     -0.09322829653601285,
+     -0.03266990192633309
+    ],
+    "opoznienie_roznica_s": [
+     0.39553144250220396,
+     0.399167687890195,
+     0.4002608582494687,
+     -0.36933707290828527,
+     -0.18814977992329418,
+     -0.12591422123595206
+    ],
+    "wzm_stosunek_lokiec": 0.7840161186638098,
+    "wzm_stosunek_inne_max_odchyl": 0.0007123113327820452,
+    "masa_zmiana_modulu_wzgl": [
+     1.6411031233953821e-06,
+     0.016069585249843588,
+     0.005164243371253985,
+     -4.6658066290228284e-05,
+     0.006668073115748241,
+     0.024011123207448692
+    ],
+    "masa_zmiana_fazy_rad": [
+     7.915390619184138e-07,
+     -0.006235473296600045,
+     -0.004223837365428954,
+     7.04132749066009e-06,
+     -0.009904874623277082,
+     -0.06419334265067184
+    ],
+    "faza_std_mc": [
+     0.007562230441812203,
+     0.00785846957435463,
+     0.008359379633984426,
+     0.008987799644377239,
+     0.008902037860590583,
+     0.01009755968585811
+    ],
+    "faza_std_wzor": [
+     0.007222219931815049,
+     0.007384483344079957,
+     0.007943620495674313,
+     0.008299799678323864,
+     0.009997484242190156,
+     0.01017504627246173
+    ],
+    "amplituda_odp_rad": [
+     0.01857657062740126,
+     0.01816837717665718,
+     0.016889537802447417,
+     0.01616473696351689,
+     0.01341978395762852,
+     0.013185598871731517
+    ],
+    "seed": 909
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.12343385192152768,
+     0.11184303817405915,
+     0.10176481571265093,
+     0.10236166457552143,
+     0.09607277042113828,
+     0.0861419286827353
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5189541224697382,
+     0.5109197341710169,
+     -0.4067494105164449,
+     -0.26670735450613736,
+     -0.09206670838859295,
+     -0.03991591360043673
+    ],
+    "opoznienie_roznica_s": [
+     0.3955202705482105,
+     0.3990766959969578,
+     0.40057668286181314,
+     -0.3690690190816588,
+     -0.18813947880973123,
+     -0.12605784228317204
+    ],
+    "wzm_stosunek_lokiec": 0.7825628478518392,
+    "wzm_stosunek_inne_max_odchyl": 0.001594179567142584,
+    "masa_zmiana_modulu_wzgl": [
+     -0.00021837387179923784,
+     -0.0007501674559886595,
+     0.004376616604541361,
+     0.011288636173357292,
+     0.016471335881527382,
+     -1.3927362162435841e-06
+    ],
+    "masa_zmiana_fazy_rad": [
+     -7.109102066863996e-06,
+     0.0002242770241024731,
+     -0.0035227861323915578,
+     -0.01149161525602504,
+     -0.025613794925214227,
+     2.1921060765428627e-06
+    ],
+    "faza_std_mc": [
+     0.006957938957825107,
+     0.007591896035905265,
+     0.008565429599520408,
+     0.008256773956613348,
+     0.01060278603293619,
+     0.009800261494032004
+    ],
+    "faza_std_wzor": [
+     0.0072226943667952235,
+     0.007418749651480559,
+     0.0080402450910962,
+     0.008639442594788146,
+     0.009915451613353428,
+     0.009637337601841274
+    ],
+    "amplituda_odp_rad": [
+     0.01857535039372256,
+     0.018084459639800928,
+     0.01668656578622973,
+     0.015529251705535213,
+     0.013530808669300017,
+     0.013921280356968555
+    ],
+    "seed": 910
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.12344078353647567,
+     0.11182995336718196,
+     0.10168091434013377,
+     0.10232498983927522,
+     0.0963392323161923,
+     0.08613802518410048
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5189717759568112,
+     0.510926938234947,
+     -0.4068381982978428,
+     -0.2667472298463914,
+     -0.09179825539154475,
+     -0.03991953627216805
+    ],
+    "opoznienie_roznica_s": [
+     0.39553099242033546,
+     0.39909698486776496,
+     0.4005717964529324,
+     -0.36907221968566656,
+     -0.18813748770773706,
+     -0.12605756145626854
+    ],
+    "wzm_stosunek_lokiec": 0.7822573002845912,
+    "wzm_stosunek_inne_max_odchyl": 0.0006599513657206124,
+    "masa_zmiana_modulu_wzgl": [
+     -8.435353961899761e-05,
+     -0.0030483824751201816,
+     0.0024779486890185165,
+     0.009483029218497085,
+     0.0155134713098668,
+     -9.129218340175882e-07
+    ],
+    "masa_zmiana_fazy_rad": [
+     6.477250420868726e-05,
+     0.001378763200969477,
+     -0.002214381304606596,
+     -0.009701428281692024,
+     -0.024279804365122077,
+     1.2791185258801034e-06
+    ],
+    "faza_std_mc": [
+     0.00723459380342722,
+     0.0074696851368775425,
+     0.007943806611407426,
+     0.008384532323256113,
+     0.009752237330349498,
+     0.009754922048338732
+    ],
+    "faza_std_wzor": [
+     0.007222714484818046,
+     0.007427359967434756,
+     0.008047273515623921,
+     0.008642514951161442,
+     0.009896933237036552,
+     0.009637632102736588
+    ],
+    "amplituda_odp_rad": [
+     0.01857529865426589,
+     0.01806349486738619,
+     0.016671991872713843,
+     0.015523731160217137,
+     0.013556126472381889,
+     0.01392085495895737
+    ],
+    "seed": 910
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.12343439058266371,
+     0.11182392759560349,
+     0.10166628264695148,
+     0.10213655498452072,
+     0.0959594811585461,
+     0.08613747653191389
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5189580322758472,
+     0.5109189605363085,
+     -0.4068493015070844,
+     -0.2669360125311433,
+     -0.09218076594863968,
+     -0.039920627437215445
+    ],
+    "opoznienie_roznica_s": [
+     0.39552364169318355,
+     0.39909503294070503,
+     0.40057532493687315,
+     -0.36907256751566403,
+     -0.18814024710718574,
+     -0.12605810396912934
+    ],
+    "wzm_stosunek_lokiec": 0.7824483090590593,
+    "wzm_stosunek_inne_max_odchyl": 0.0013058589836527634,
+    "masa_zmiana_modulu_wzgl": [
+     -9.707994416563448e-05,
+     -0.002955239306298596,
+     0.0024580156485953797,
+     0.00752852496420231,
+     0.01307196813442113,
+     -7.644272891349502e-07
+    ],
+    "masa_zmiana_fazy_rad": [
+     -1.3012846960507779e-05,
+     0.0013232879069023631,
+     -0.002183054170420687,
+     -0.007682088226207606,
+     -0.020148413770794432,
+     9.08301431878228e-07
+    ],
+    "faza_std_mc": [
+     0.007019370944145918,
+     0.007243271509731551,
+     0.008436273024377156,
+     0.008378295959641506,
+     0.009930424999706176,
+     0.009659351168628216
+    ],
+    "faza_std_wzor": [
+     0.007222866313290529,
+     0.007427113746322566,
+     0.00804850618152625,
+     0.00865609173666157,
+     0.009923370706101706,
+     0.009637692328424869
+    ],
+    "amplituda_odp_rad": [
+     0.018574908191657517,
+     0.018064093702135218,
+     0.016669438480141126,
+     0.015499382715845729,
+     0.01352001075274677,
+     0.013920767967897395
+    ],
+    "seed": 910
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.1269135615874525,
+     0.12245704387240257,
+     0.09952478776121053,
+     0.10453152745476779,
+     0.0894001897326243,
+     0.08615214154084716
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5221622874505332,
+     0.5218236920083665,
+     -0.4092101927841714,
+     -0.2650067407665949,
+     -0.09890400539309252,
+     -0.03990919827973506
+    ],
+    "opoznienie_roznica_s": [
+     0.3952487258630807,
+     0.39936664813596395,
+     0.4003559285455271,
+     -0.3695382682213627,
+     -0.1883041951257168,
+     -0.1260613398205822
+    ],
+    "wzm_stosunek_lokiec": 0.7849022215779111,
+    "wzm_stosunek_inne_max_odchyl": 0.0010015738980462263,
+    "masa_zmiana_modulu_wzgl": [
+     0.015676021243396177,
+     0.001550532880760347,
+     3.658501470660269e-07,
+     0.03181692022750893,
+     0.003296330115986512,
+     -5.931645411616504e-05
+    ],
+    "masa_zmiana_fazy_rad": [
+     -0.004977334108209947,
+     -0.0007621638516873575,
+     -6.107965906569419e-07,
+     -0.03557258512551762,
+     -0.005254782703500208,
+     7.320818331281239e-05
+    ],
+    "faza_std_mc": [
+     0.007615400264347902,
+     0.007436243315834925,
+     0.007735777468010843,
+     0.009148933907587602,
+     0.00923841384138507,
+     0.00955821309420016
+    ],
+    "faza_std_wzor": [
+     0.007177654452538987,
+     0.007609938607531334,
+     0.00794974099017628,
+     0.008498044308372482,
+     0.009154979462520457,
+     0.009637415861178616
+    ],
+    "amplituda_odp_rad": [
+     0.01869191106051767,
+     0.0176301131414134,
+     0.01687653457084674,
+     0.015787641695137508,
+     0.014654765660506537,
+     0.013921167311086613
+    ],
+    "seed": 911
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.1261887617171612,
+     0.12339955390068547,
+     0.09952143520246781,
+     0.10386790994592555,
+     0.08933979063206803,
+     0.08615759415975252
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5214164327788271,
+     0.5227872404419807,
+     -0.4092122089272391,
+     -0.2657528358854173,
+     -0.09899421364435923,
+     -0.03990675313509305
+    ],
+    "opoznienie_roznica_s": [
+     0.39522767106166595,
+     0.39938768654129514,
+     0.40035726496120216,
+     -0.3696207458313429,
+     -0.18833400427642727,
+     -0.12606434729484559
+    ],
+    "wzm_stosunek_lokiec": 0.7846773885592915,
+    "wzm_stosunek_inne_max_odchyl": 0.0010658387750647202,
+    "masa_zmiana_modulu_wzgl": [
+     0.004698263764375765,
+     0.012820812766121126,
+     -8.737995360608153e-07,
+     0.02584370975170791,
+     0.0019523183750542739,
+     -9.749449419227396e-05
+    ],
+    "masa_zmiana_fazy_rad": [
+     -0.0017428718190452327,
+     -0.006363302438824686,
+     -4.4662661505106277e-07,
+     -0.02742074358547197,
+     -0.003347124515384471,
+     0.00017858569672587552
+    ],
+    "faza_std_mc": [
+     0.007351317063423335,
+     0.007242554633185924,
+     0.007613308527992038,
+     0.009317578864457613,
+     0.009027804372515678,
+     0.009277986945850391
+    ],
+    "faza_std_wzor": [
+     0.007231280533863398,
+     0.007546476507792229,
+     0.007950012291464047,
+     0.008544377151162344,
+     0.0091602358542434,
+     0.009637075845735726
+    ],
+    "amplituda_odp_rad": [
+     0.018553294678820685,
+     0.017778373590834638,
+     0.016875958643993515,
+     0.01570203143850412,
+     0.014646356358590597,
+     0.013921658477903661
+    ],
+    "seed": 911
+   },
+   {
+    "opoznienie_wlasne_s": [
+     0.12644344579109348,
+     0.12284931755116874,
+     0.09952135879994144,
+     0.10388627394243503,
+     0.08933341988175615,
+     0.08615180228661773
+    ],
+    "opoznienie_bezwzgl_s": [
+     0.5216679614895212,
+     0.5222251643052825,
+     -0.40921520025154334,
+     -0.26573720052722816,
+     -0.09900159688336717,
+     -0.039908394730949356
+    ],
+    "opoznienie_roznica_s": [
+     0.39522451569842776,
+     0.3993758467541139,
+     0.40035435003942427,
+     -0.3696234744696632,
+     -0.1883350167651233,
+     -0.12606019701756707
+    ],
+    "wzm_stosunek_lokiec": 0.7850674121116608,
+    "wzm_stosunek_inne_max_odchyl": 0.0005026028303227736,
+    "masa_zmiana_modulu_wzgl": [
+     0.0076996830954327855,
+     0.006992504686172518,
+     -1.6290437423460702e-06,
+     0.024080364171934265,
+     0.0019779579335867936,
+     -1.6017651897182184e-05
+    ],
+    "masa_zmiana_fazy_rad": [
+     -0.0025853998426714872,
+     -0.00345521048878234,
+     5.85025039881073e-07,
+     -0.025504077562149428,
+     -0.0030425655922792136,
+     -1.9201463281582613e-05
+    ],
+    "faza_std_mc": [
+     0.007943668133855854,
+     0.0076234934229896245,
+     0.008632300696370238,
+     0.00875389403019798,
+     0.010492950339420297,
+     0.009255073915052849
+    ],
+    "faza_std_wzor": [
+     0.007211457003286974,
+     0.007583402485942016,
+     0.007950088814331463,
+     0.008543033759504012,
+     0.009160466812457206,
+     0.009637409358632675
+    ],
+    "amplituda_odp_rad": [
+     0.018604295718442965,
+     0.017691805083364424,
+     0.01687579620596597,
+     0.015704500582211983,
+     0.014645987087419966,
+     0.013921176703966651
+    ],
+    "seed": 911
+   }
+  ],
+  "podsumowanie": {
+   "opoznienie_wlasne_mediana_s": [
+    0.12344347270585451,
+    0.11320319740144744,
+    0.1008910562328539,
+    0.09684718047363901,
+    0.0893821785515349,
+    0.09015461957715842
+   ],
+   "opoznienie_roznica_mediana_s": [
+    0.39552817808427276,
+    0.3991688041571236,
+    0.4003716213941787,
+    -0.36933946997403433,
+    -0.18820297236224715,
+    -0.12595896500296255
+   ],
+   "opoznienie_roznica_min_s": [
+    0.3951722576097067,
+    0.3990766959969578,
+    0.40014144883961394,
+    -0.3696234744696632,
+    -0.1883350167651233,
+    -0.12614292101830935
+   ],
+   "opoznienie_bezwzgl_mediana_s": [
+    0.5189816652387871,
+    0.5123564419295872,
+    -0.4077650534886602,
+    -0.27248958132907686,
+    -0.09885195553312062,
+    -0.03577984624501654
+   ],
+   "wzm_stosunek_lokiec_mediana": 0.7822926246754048,
+   "wzm_stosunek_lokiec_zakres": [
+    0.7769797486859569,
+    0.7858584220421573
+   ],
+   "masa_zmiana_modulu_mediana": [
+    -2.797027464196411e-06,
+    0.001964562135653658,
+    0.003656935797982208,
+    0.005842927144608434,
+    0.002870821354548081,
+    0.014073964343372602
+   ],
+   "masa_zmiana_fazy_mediana": [
+    -2.5037473283031976e-06,
+    -0.0008195465952938504,
+    -0.00285436968880724,
+    -0.005721617259299929,
+    -0.004759344694863532,
+    -0.029866136004525257
+   ],
+   "faza_std_mc_mediana": [
+    0.0072570482452259276,
+    0.007449923547258983,
+    0.007998383921352666,
+    0.0084029099816521,
+    0.00924583913277788,
+    0.009942401610752105
+   ],
+   "faza_std_wzor_mediana": [
+    0.007222704425806635,
+    0.007427236856878661,
+    0.007970997820379848,
+    0.008331273864393592,
+    0.00916489979441193,
+    0.009999692327393696
+   ],
+   "amplituda_odp_mediana": [
+    0.018575324523994224,
+    0.018063794284760702,
+    0.01683154358758166,
+    0.016103696603771138,
+    0.014638902965274411,
+    0.013420947725798106
+   ]
+  }
+ }
+}

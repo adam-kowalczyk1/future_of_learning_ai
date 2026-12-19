@@ -1,0 +1,86 @@
+{
+ "platforma": "e27",
+ "roboty": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11
+ ],
+ "mediany_1000": {
+  "S": {
+   "T0": 3.03,
+   "T3": 35.63
+  },
+  "S2": {
+   "T0": 8.14,
+   "T3": 164.66
+  },
+  "G": {
+   "T0": 14.16,
+   "T3": 59.84
+  },
+  "M1": {
+   "T0": 3.11,
+   "T3": 70.91
+  },
+  "M5": {
+   "T0": 2.66,
+   "T3": 4.77
+  }
+ },
+ "S_pomieszane_T0_mediana": 216.1805630257523,
+ "H1_kontrola_b_S2_T0_lepsze_o_ponad_10pct": false,
+ "H2_trafione": {
+  "300": 7,
+  "1000": 3
+ },
+ "H2_pomieszane_trafione": 0,
+ "H2_zgodna_z_M5": 2,
+ "H2b_chwytak_slaby": 2,
+ "H2c_G_minus_M5_T3": [
+  43.897,
+  28.618,
+  57.672
+ ],
+ "H2c_czas_G_do_M5": 0.044,
+ "H3": {
+  "wzm_blad_wzgl": [
+   0.022,
+   0.019,
+   0.026
+  ],
+  "wzm_ok": 12,
+  "opoz_jedna_f_ok": 0,
+  "opoz_dwie_f_ok": 12,
+  "falszywe_alarmy": 1,
+  "masa_wykryta": 12,
+  "n": 12,
+  "opoz_jedna_f_kanaly": [
+   0.4,
+   0.4,
+   0.4,
+   -0.369,
+   -0.188
+  ]
+ },
+ "werdykty": {
+  "H1": "POTWIERDZONE",
+  "H1b": "POTWIERDZONE",
+  "H2": "ODRZUCONE",
+  "H2b": "ODRZUCONE",
+  "H2c": "ODRZUCONE",
+  "H3a": "POTWIERDZONE",
+  "H3b": "ODRZUCONE",
+  "H3b′": "POTWIERDZONE",
+  "H3c": "POTWIERDZONE",
+  "H3d": "POTWIERDZONE"
+ }
+}

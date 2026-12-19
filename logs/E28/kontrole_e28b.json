@@ -1,0 +1,28 @@
+{
+ "kotwica_rzut_px": {
+  "mediana": 2.842170943040401e-14,
+  "max": 6.355287432313019e-14,
+  "na_ramieniu": 200,
+  "widoczne": 200
+ },
+ "ramie_px_480x640": 5092,
+ "sledzenie_px": {
+  "gladki": {
+   "mediana": 0.65,
+   "p90": 5.32
+  },
+  "surowy": {
+   "mediana": 0.75,
+   "p90": 6.95
+  },
+  "bezposredni": {
+   "mediana": 0.53,
+   "p90": 34.81
+  },
+  "przesuniecie": {
+   "mediana": 2.56,
+   "p90": 43.41
+  }
+ },
+ "widoczne_po_ruchu": 0.908
+}

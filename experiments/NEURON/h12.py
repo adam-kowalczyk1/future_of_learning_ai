@@ -43,10 +43,12 @@ def ridge_cv(E, Y, stopien, r):
     return (lambda X: jadro(X, E, stopien) @ a + ym), float(lam)
 
 
-def kwadrat(E, Y):
-    """Wielomian 2. stopnia wokół średniej. → J [6,3], H [6,6,3]."""
+def kwadrat(E, Y, stopien=2):
+    """Wielomian 2. (albo 3., wariant wrażliwości) stopnia wokół średniej; pochodne w środku. → J [6,3], H [6,6,3]."""
     m = E.mean(0); X = E - m; n = X.shape[1]; iu = [(i, j) for i in range(n) for j in range(i, n)]
     F = np.c_[np.ones(len(X)), X, np.stack([X[:, i] * X[:, j] for i, j in iu], 1)]
+    if stopien == 3:
+        F = np.c_[F, np.stack([X[:, i] * X[:, j] * X[:, k] for i in range(n) for j in range(i, n) for k in range(j, n)], 1)]
     C = np.linalg.lstsq(F, Y, rcond=None)[0]; J = C[1:1 + n]; H = np.zeros((n, n, 3))
     for k, (i, j) in enumerate(iu):
         c = C[1 + n + k]
@@ -80,6 +82,7 @@ def jeden(s, Ns, z_G):
         J, H = kwadrat(E, Y); kl, sl = kolejnosc_lie(J, H)
         k5 = [x for x in kl if x != kol[5]]  # trafienie = kolejność 5 kanałów ruszających czubek (prerejestracja); chwytak osobno (H2b)
         w["H2"] = dict(kolejnosc=[int(x) for x in kl], slabe=sl, trafiona=k5 == kol[:5], chwytak_slaby=sl == [kol[5]])
+        J3, H3 = kwadrat(E, Y, 3); kl3, sl3 = kolejnosc_lie(J3, H3); w["H2_st3"] = dict(kolejnosc=[int(x) for x in kl3], slabe=sl3, trafiona=[x for x in kl3 if x != kol[5]] == kol[:5], chwytak_slaby=sl3 == [kol[5]])
         Jt, Ht = kwadrat(E, r.permutation(Y)); klt, _ = kolejnosc_lie(Jt, Ht); w["H2_pomieszane"] = dict(kolejnosc=[int(x) for x in klt], trafiona=[x for x in klt if x != kol[5]] == kol[:5])
         if N == 1000 or len(Ns) == 1:
             for nm, st in (("S", 1), ("S2", 2)):

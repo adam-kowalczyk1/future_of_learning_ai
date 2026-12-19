@@ -4474,3 +4474,11 @@ Kryteria: PREREG.md (Iteracja 108, dopiski 1–8); plan `plans/E15.json`; analiz
 - `[VERIFIED]` Sięganie: plan w modelu z douczaniem 7,75/8 celów, CMA-ES na próbach 0,25/8. Eksperymenty pod bieżący zamiar lepsze od eksperymentów pod wiedzę ogólną (+2,7 celu), ale gorsze od samego działania z douczaniem (−0,67); przewidziane wcześniej z optymalności c (Elfving). Specjalizacja: +30 mm błędu T3.
 - `[HYPOTHESIS]` Reguła ciekawości E utknęła u 4/12 robotów, bo wybiera ruchy odrzucane przez warstwę bezpieczeństwa.
 - `[INFERRED]` Wszystko to górna granica: bez obrazu z kamery. Następny krok: E28, to samo z obrazu.
+
+## 1zz-F. E28 etap 1: most na SO-101 i H0–H3 (2026-12-19, zegar systemowy ok. 22:32)
+
+- Wynik E27.1 przenosi się na SO-101 (Menagerie robotstudio_so101): łańcuch z kolejnością odkrytą przez robota T3 3,5 mm wobec MLP 67,3 mm; P1–P8, PM1, PM2 POTWIERDZONE [VERIFIED, logs/E28/so101/analiza.json].
+- Neuron fazowy z iteracji 1 jako reprezentacja = baza trygonometryczna (H0, matematycznie); ta klasa ekstrapoluje 7–8× gorzej od łańcucha (H1 POTWIERDZONE na obu platformach) [VERIFIED, logs/NEURON/analiza_h_*.json].
+- Reguła kolejności z mieszanych drugich pochodnych: zarejestrowana wersja (wielomian 2. stopnia) ODRZUCONA; wersja 3. stopnia opisowo 12/12 na obu platformach, przy błędzie jak M5 i 14–22× krótszym liczeniu [VERIFIED opisowo; wymaga nowej prerejestracji].
+- Drganie + demodulacja: wzmocnienie 12/12, opóźnienie 12/12 tylko z dwiema częstotliwościami na kanał [VERIFIED]. Próg fałszywych alarmów źle uwzględniał niepewność szumu (H3c ODRZUCONE na SO-101).
+- E28-A (H6): pierwsze ustawienie pomiaru nie działa (kamera, wygładzanie przepływu, szum enkoderów); E28-B: uczeń może śledzić punkty ciała własnym przepływem z medianą 0,65 px [VERIFIED, robot pilotażowy 198].

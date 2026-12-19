@@ -1,0 +1,65 @@
+{
+ "seed": 198,
+ "synchron": "komenda",
+ "ruchy": 400,
+ "progi": {
+  "prog_k": 0.10588235294117647,
+  "prog_swiat": 0.2627450980392157
+ },
+ "wyniki": {
+  "K": {
+   "IoU_ramie": 0.13232642019837693,
+   "cien_ramienia_w_mapie": 0.5618044515103339,
+   "cien_ramienia_px": 5032,
+   "odbicie_ramienia_w_mapie": 0.0,
+   "odbicie_ramienia_px": 2336,
+   "trzymany_w_mapie": 0.19735876742479824,
+   "trzymany_px": 1363,
+   "wiatrak_w_mapie": 0.28986784140969163,
+   "wiatrak_px": 1135,
+   "klocek_poza_mapa": 1.0
+  },
+  "B": {
+   "IoU_ramie": 0.011620400258231117,
+   "cien_ramienia_w_mapie": 0.0,
+   "cien_ramienia_px": 5032,
+   "odbicie_ramienia_w_mapie": 0.0,
+   "odbicie_ramienia_px": 2336,
+   "trzymany_w_mapie": 0.08290535583272193,
+   "trzymany_px": 1363,
+   "wiatrak_w_mapie": 0.05638766519823789,
+   "wiatrak_px": 1135,
+   "klocek_poza_mapa": 1.0
+  },
+  "K_przeplyw": {
+   "IoU_ramie": 0.18122093023255814,
+   "cien_ramienia_w_mapie": 0.7094594594594594,
+   "cien_ramienia_px": 5032,
+   "odbicie_ramienia_w_mapie": 0.0,
+   "odbicie_ramienia_px": 2336,
+   "trzymany_w_mapie": 0.43506969919295674,
+   "trzymany_px": 1363,
+   "wiatrak_w_mapie": 0.14625550660792952,
+   "wiatrak_px": 1135,
+   "klocek_poza_mapa": 1.0
+  },
+  "K_pomieszane": {
+   "IoU_ramie": 0.0,
+   "cien_ramienia_w_mapie": 0.0,
+   "cien_ramienia_px": 5032,
+   "odbicie_ramienia_w_mapie": 0.0,
+   "odbicie_ramienia_px": 2336,
+   "trzymany_w_mapie": 0.0,
+   "trzymany_px": 1363,
+   "wiatrak_w_mapie": 0.0,
+   "wiatrak_px": 1135,
+   "klocek_poza_mapa": 1.0
+  }
+ },
+ "czas_sym_s": 19.3,
+ "czas_s": 66.9,
+ "px": {
+  "ramie": 3869,
+  "klocek": 4417
+ }
+}

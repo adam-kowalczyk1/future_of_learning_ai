@@ -88,6 +88,18 @@ def _swiat(lacze_ucznia, lacze_eksp, cfg):
     mok = m.body("wiatrak").mocapid[0] if synchron else None
     ramie = {b for b in range(m.nbody) if m.body_rootid[b] == m.body("base").id}
     przedmiot = None  # (qpos_adr, środek xy, promień, okres)
+    kotwice = None  # punkty ciała przypięte do członów (tylko egzamin E28-B, strona eksperymentatora)
+
+    def kamera_k(k):
+        f = 0.5 * H / np.tan(np.radians(m.cam_fovy[k]) / 2); return d.cam_xpos[k], d.cam_xmat[k].reshape(3, 3), f
+
+    def glebia(k):
+        r.update_scene(d, camera=k); r.enable_depth_rendering(); g = r.render().copy(); r.disable_depth_rendering()
+        r.enable_segmentation_rendering(); sg = r.render()[..., 0].copy(); r.disable_segmentation_rendering(); return g, sg
+
+    def rzutuj(k, P):
+        c, R, f = kamera_k(k); pc = (P - c) @ R; z = -pc[:, 2]
+        return np.c_[W / 2 + f * pc[:, 0] / z - 0.5, H / 2 - f * pc[:, 1] / z - 0.5], z
 
     dom = np.deg2rad(np.array(DOM))
     dom[5] = lo[5] + DOM[5] / 100 * (hi[5] - lo[5])
@@ -145,10 +157,11 @@ def _swiat(lacze_ucznia, lacze_eksp, cfg):
             if co == "koniec":
                 r.close()
                 return
-            if co == "kamera":  # {"nazwa", "pos", "quat"} — przesunięcie/obrót w scenie, nie w kalibracji
+            if co == "kamera":  # {"nazwa", "pos", "quat", "fovy"} — przesunięcie/obrót w scenie, nie w kalibracji
                 i = m.camera(arg["nazwa"]).id
                 if "pos" in arg: m.cam_pos[i] = arg["pos"]
                 if "quat" in arg: m.cam_quat[i] = arg["quat"]
+                if "fovy" in arg: m.cam_fovy[i] = arg["fovy"]
             elif co == "swiatlo":  # {"i", "diffuse", "dir", "pos", "headlight"}
                 if "headlight" in arg: m.vis.headlight.diffuse[:] = arg["headlight"]
                 if "i" in arg:
@@ -164,6 +177,19 @@ def _swiat(lacze_ucznia, lacze_eksp, cfg):
                 d.qvel[:] = 0
                 komenda[:] = znak * (np.asarray(arg)[perm] - sr[perm]) / pol[perm]
                 mujoco.mj_forward(m, d)
+            elif co == "punkty":  # piksele [k, 2] (u, v) na kamerze 0 → punkty 3D przypięte do członów; zwraca, które trafiły w ramię
+                g, sg = glebia(kam[0]); c0, R0, f0 = kamera_k(kam[0]); uv = np.asarray(arg, float); u, v = uv[:, 0].astype(int), uv[:, 1].astype(int)
+                dd = g[v, u]; pc = np.c_[(u + 0.5 - W / 2) / f0 * dd, -(v + 0.5 - H / 2) / f0 * dd, -dd]; P = c0 + pc @ R0.T
+                geo = sg[v, u]; ok = (geo >= 0) & np.isin(m.geom_bodyid[np.maximum(geo, 0)], list(ramie))
+                b = m.geom_bodyid[np.maximum(geo, 0)]; lok = np.einsum("kji,kj->ki", d.xmat[b].reshape(-1, 3, 3), P - d.xpos[b])
+                kotwice = (b, lok); c.send({"na_ramieniu": ok, "czlon": b})
+                continue
+            elif co == "rzut":  # gdzie są teraz zakotwiczone punkty + czy widoczne (test głębi 5 mm)
+                b, lok = kotwice; P = d.xpos[b] + np.einsum("kij,kj->ki", d.xmat[b].reshape(-1, 3, 3), lok); uv, z = rzutuj(kam[0], P)
+                g, _ = glebia(kam[0]); ui, vi = np.round(uv[:, 0]).astype(int), np.round(uv[:, 1]).astype(int); wew = (ui >= 0) & (ui < W) & (vi >= 0) & (vi < H)
+                widoczny = wew.copy(); widoczny[wew] = g[vi[wew], ui[wew]] > z[wew] - 0.005
+                c.send({"uv": uv, "widoczny": widoczny})
+                continue
             mujoco.mj_forward(m, d)  # położenie kamer i lamp liczy się w forward
             if co == "prawda":  # TYLKO do oceny
                 r.update_scene(d, camera=kam[arg or 0])
@@ -227,6 +253,8 @@ class Swiat:
     def cienie(s, wl): return s._wyslij("cienie", bool(wl))
     def poza(s, q): return s._wyslij("poza", np.asarray(q, float))
     def prawda(s, kamera=0): return s._wyslij("prawda", kamera)
+    def punkty(s, uv): return s._wyslij("punkty", np.asarray(uv, float))
+    def rzut(s): return s._wyslij("rzut")
 
     def zamknij(s):
         s._e.send(("koniec", None))
