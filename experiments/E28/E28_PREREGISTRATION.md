@@ -358,7 +358,7 @@ Między progami: NIEROZSTRZYGNIĘTE.
   - uczeń wyłącznie z obrazu (W1 bez enkoderów: położenie piksela i wygląd łaty wokół niego).
 - **Niewykonana wcześniej kombinacja ruchów (wymóg 6):** zestaw T1 („dziura”) to stany, w których dwa kanały (bark i łokieć) są jednocześnie > 0,2. Takich stanów nie było w dzieciństwie. Zestaw T2 to ruchy 4–6 kanałów naraz, a w dzieciństwie były tylko ruchy 1–2 kanałów. Sprawdzę z danych, że w dzieciństwie nie było żadnej takiej kombinacji. Bez nowego progu: T1 i T2 raportuję dla W0, W1, W5 obok T0.
 
-### Dopisek 2b (20.12, ok. 09:30, po pilotażu 2 E28-A na 198–199, przed biegiem głównym E28-A)
+### Dopisek 2b (20.12, 09:14 wg zegara systemowego, po pilotażu 2 E28-A na 198–199, przed biegiem głównym E28-A)
 
 Pilotaż 2 (wyniki w `logs/E28/e28a/pilot2/`) nie przeszedł kontroli pomiaru: W-A1 (ramię ok. 5,1–5,4 tys. px, próg 15 tys.) i W-A3 (rozjazd stanu przejściowego 1,2 szumu, próg 3). W-A2 przeszła. To błąd ustawienia, a nie wynik ucznia. Werdyktów z pilotażu nie liczę.
 
@@ -367,3 +367,19 @@ Zmiany ustawienia (progi W-A i H6 bez zmian):
 - **Klatka przejściowa po 1 okresie** (1/30 s), jak w pierwotnym tekście części E. Dopisek 1 przesunął ją na 2–4 okresy. Po tylu okresach serwo SO-101 jest już prawie u celu, a σ nie da się zmierzyć.
 
 Pilotaż 3 na 198–199 z tymi zmianami. Bieg główny ruszy tylko wtedy, gdy oba roboty przejdą W-A1–W-A3.
+
+### Dopisek 2c (20.12, 09:33 wg zegara systemowego, po pilotażu 3 E28-A, przed biegiem głównym)
+
+Pilotaż 3 (`logs/E28/e28a/pilot3/`):
+- W-A1 przeszła na obu robotach (ramię 21,9–24,6 tys. px).
+- **W-A2 nie przeszła:** „statyczne tło” zmieniało się w 3,8–6,5% pikseli. To błąd **definicji kontroli**, nie sceny. Tło liczyłem z masek przy pozie startowej, a ramię w dzieciństwie przesuwa się (o ±0,3 wokół startu) i zasłania kawałki tego „tła”, podobnie jak jego ruchomy cień.
+- **W-A3 na granicy:** 2,5 (robot 198) i 3,2 (robot 199) przy progu 3. Serwo SO-101 przy jednym okresie 1/30 s jest już prawie u celu.
+
+Zmiany (progi W-A i H6 bez zmian):
+1. **W-A2:** tło statyczne = piksele, w których przez całe dzieciństwo nie było ramienia ani żadnego cienia. Eksperymentator co 10 ruchów zapisuje maskę ramienia i różnicę renderu z cieniami i bez. Uczeń tego nie dostaje.
+2. **Kamera 100 kl./s** zamiast 30, rząd wielkości docelowej OV9281 (ok. 80 kl./s). Przy 100 kl./s krok fizyki zostaje 5 ms.
+   - klatka przejściowa po 1 okresie (10 ms);
+   - klatka końcowa po 0,5 s (50 okresów);
+   - ślad niezależnego klocka: 20 klatek co 8 okresów.
+
+**Reguła stopu, ustalona teraz:** jeśli w pilotażu 4 (roboty 198, 199) którykolwiek robot nie przejdzie W-A1–W-A3, nie robię biegu głównego E28-A. H6a–H6d dostają wtedy NIEROZSTRZYGNIĘTE („pomiar nie działa”), a wyniki pilotaży raportuję wyłącznie opisowo. Dalszego strojenia sceny nie będzie.

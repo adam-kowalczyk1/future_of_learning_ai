@@ -1,0 +1,4 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /Users/admin/future_of_learning_ai/.venv, got /Users/admin/future_of_learning_ai/experiments/E28/../../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /Users/admin/future_of_learning_ai/.venv, got /Users/admin/future_of_learning_ai/experiments/E28/../../.venv
+usage: e28a.py [-h] [--synchron SYNCHRON] [--ruchy RUCHY] ziarna
+e28a.py: error: argument --synchron: expected one argument

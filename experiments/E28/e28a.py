@@ -20,19 +20,22 @@ import mujoco  # noqa: E402  (tylko strona eksperymentatora: ustawienie kamery w
 OUT = R / "logs/E28/e28a"
 LATA = 8  # łata 8×8 px
 ZDARZENIE_CO = 50
+FPS, PO = 100, 50  # dopisek 2c: kamera 100 kl./s (rząd docelowej OV9281, ok. 80 kl./s; przy 100 krok fizyki zostaje 5 ms), klatka końcowa po 0,5 s = 50 okresów
 
 
 # ---------- UCZEŃ ----------
-def dziecinstwo(z, swiat_zdarzenie, n, seed):
+def dziecinstwo(z, swiat_zdarzenie, n, seed, oko=None):
     """Małe ruchy 1–2 kanałów o ±(0,01–0,03); trzy klatki: przed, przejściowa (po 1–4 okresach, losowo), po 0,5 s. Co 50 ruchów zdarzenie świata (lampa)."""
-    r = np.random.default_rng([seed, 5]); o = z.krok(z.obserwuj()["komenda"], 15); a0 = o["komenda"].copy(); a = a0.copy(); D = dict(I0=[], I1=[], I2=[], e0=[], e1=[], e2=[], da=[], Iw0=[], Iw1=[])
+    r = np.random.default_rng([seed, 5]); o = z.krok(z.obserwuj()["komenda"], PO); a0 = o["komenda"].copy(); a = a0.copy(); D = dict(I0=[], I1=[], I2=[], e0=[], e1=[], e2=[], da=[], Iw0=[], Iw1=[])
     for k in range(n):
         if k and k % ZDARZENIE_CO == 0:  # zdarzenie świata: uczeń tylko patrzy
             D["Iw0"].append(z.obserwuj()["rgb"][0]); swiat_zdarzenie(r); D["Iw1"].append(z.krok(a, 1)["rgb"][0])
-            z.krok(a, 14)
+            z.krok(a, PO - 1)
+        if oko is not None and k % 10 == 0:
+            oko()  # eksperymentator: zapis, gdzie bywa ramię i jego cień (tylko W-A2); uczniowi nic nie zwraca
         o0 = z.obserwuj(); j = r.choice(6, r.integers(1, 3), replace=False); da = np.zeros(6); da[j] = r.choice([-1, 1], len(j)) * r.uniform(0.02, 0.05, len(j))  # dopisek 1
         a = np.clip(a + da, a0 - 0.3, a0 + 0.3); da = a - o0["komenda"]; t1 = 1  # dopisek 2b: klatka przejściowa po 1 okresie (jak w części E); 2–4 okresy dawały rozjazd stanu tylko 1,2 szumu
-        o1 = z.krok(a, t1); o2 = z.krok(a, 15 - t1)
+        o1 = z.krok(a, t1); o2 = z.krok(a, PO - t1)
         for q, v in (("I0", o0["rgb"][0]), ("I1", o1["rgb"][0]), ("I2", o2["rgb"][0]), ("e0", o0["enkodery"]), ("e1", o1["enkodery"]), ("e2", o2["enkodery"]), ("da", da)):
             D[q].append(v)
     return {q: np.array(v) for q, v in D.items()}
@@ -114,9 +117,9 @@ def mapy(S):
 
 
 # ---------- EKSPERYMENTATOR (tylko ocena) ----------
-def kamera_ucznia(w, s):
+def kamera_ucznia(w, s, C0=(0.45, 0.115, 0.335)):
     """Dopisek 1/2b: kamera z boku, w połowie drogi od (0,8; 0,25; 0,55) do celu (0,1; −0,02; 0,12), czyli (0,45; 0,115; 0,335); plus nieznane uczniowi przesunięcie ±3 cm i obrót ±4° (ziarno [robot, 28])."""
-    lk = np.random.default_rng([s, 28]); C = np.add((0.45, 0.115, 0.335), lk.uniform(-1, 1, 3) * 0.03); q = lookat(C, (0.1, -0.02, 0.12))
+    lk = np.random.default_rng([s, 28]); C = np.add(C0, lk.uniform(-1, 1, 3) * 0.03); q = lookat(C, (0.1, -0.02, 0.12))
     ax = lk.normal(size=3); ax /= np.linalg.norm(ax); th = np.radians(lk.uniform(-1, 1) * 4.0); nq = np.zeros(4); mujoco.mju_mulQuat(nq, np.r_[np.cos(th / 2), np.sin(th / 2) * ax], q)
     w.kamera(nazwa="front", pos=C, quat=nq)
 
@@ -153,11 +156,13 @@ def ocena(w, mapy_ucznia, M, maska_klocka):
 KAT = ("ramie", "cien_ramienia", "odbicie_ramienia", "trzymany", "wiatrak", "klocek_niezalezny")
 
 
-def walidacja(D, M, maska_klocka, perm):
+def walidacja(D, M, maska_klocka, perm, slad=None):
     """Dopisek 2, W-A1–W-A3: czy pomiar w ogóle może działać (niezależnie od mechanizmu ucznia). Maski tylko do oceny."""
     px = {k: int(M[k].sum()) if k in M else 0 for k in KAT[:-1]}; px["klocek_niezalezny"] = int(maska_klocka.sum())
     zm = np.array([np.abs(a.astype(int) - b.astype(int)).max(-1) > 10 for a, b in zip(D["I0"][:100], D["I2"][:100])])  # piksele zmienione przez ruch
     tlo = ~(M["ramie"] | M.get("cien_ramienia", False) | M.get("odbicie_ramienia", False) | M.get("trzymany", False) | M.get("wiatrak", False) | M.get("lustro", False) | maska_klocka)
+    if slad is not None:
+        tlo &= ~slad  # dopisek 2c: bez miejsc, które ramię i jego cień zajmowały w dzieciństwie
     zmiana = {k: float(zm[:, M[k]].mean()) for k in KAT[:-1] if k in M and M[k].sum()}; zmiana["tlo_statyczne"] = float(zm[:, tlo].mean())
     ruszone = np.abs(D["da"]) > 1e-6; d1, d2 = (D["e1"] - D["e0"])[ruszone], (D["e2"] - D["e0"])[ruszone]
     sigma_mozliwa = float(np.median(np.abs(d2 - d1)) / (0.002 * np.sqrt(2)))  # rozjazd stanu przejściowego od końcowego w jednostkach szumu enkodera
@@ -213,21 +218,27 @@ def kontrola_syntetyczna():
 
 def robot(s, synchron, n):
     scena = dict(lustro=True, trzymany=True, synchron=synchron)
-    w = Swiat(robot=s, scena=scena, rozmiar=(480, 640)); z = w.zmysly; t0 = time.time()
+    w = Swiat(robot=s, scena=scena, rozmiar=(480, 640), fps=FPS); z = w.zmysly; t0 = time.time()
     try:
         kamera_ucznia(w, s)
         w.przedmiot(srodek=(0.30, -0.10), promien=0.05, okres=7.0)
         M = maski_oceny(w)
         def zdarzenie(r):
             w.swiatlo(i=1, dir=tuple(np.r_[r.uniform(-0.6, 0.6, 2), -1.0]))
-        D = dziecinstwo(z, zdarzenie, n, s); tsym = time.time() - t0
+        slad = np.zeros_like(M["ramie"])
+
+        def oko():
+            nonlocal slad
+            on = z.obserwuj()["rgb"][0].astype(int); w.cienie(False); off = z.obserwuj()["rgb"][0].astype(int); w.cienie(True)
+            slad = slad | w.prawda()["maska_ramienia"] | (np.abs(on - off).max(-1) > 10)
+        D = dziecinstwo(z, zdarzenie, n, s, oko); tsym = time.time() - t0
         # ślad klocka niezależnego: piksele, w których zmienia się obraz przy nieruchomym ramieniu (eksperymentator: 20 klatek bez komend)
-        a = z.obserwuj()["komenda"]; kl = [z.krok(a, 3)["rgb"][0].astype(int) for _ in range(20)]; p = w.prawda()
+        a = z.obserwuj()["komenda"]; kl = [z.krok(a, 8)["rgb"][0].astype(int) for _ in range(20)]; p = w.prawda()
         ruch = np.zeros(kl[0].shape[:2], bool)
         for i in range(1, len(kl)):
             ruch |= np.abs(kl[i] - kl[i - 1]).max(-1) > 10
         maska_klocka = ruch & ~p["maska_ramienia"] & ~p["maski"].get("wiatrak", False)
-        S = statystyki(D, s); mp, progi = mapy(S); wyn = ocena(w, mp, M, maska_klocka); wal = walidacja(D, M, maska_klocka, w.prawda()["perm"])
+        S = statystyki(D, s); mp, progi = mapy(S); wyn = ocena(w, mp, M, maska_klocka); wal = walidacja(D, M, maska_klocka, w.prawda()["perm"], slad)
         pkt = punkty_ucznia(D["I0"][0], mp, dict(M, klocek_niezalezny=maska_klocka))
     finally:
         w.zamknij()
