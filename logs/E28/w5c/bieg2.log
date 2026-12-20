@@ -1,0 +1,25 @@
+17:29:18 START
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+17:44:42 punkt kontrolny ck_s219.npz 20 / 200
+17:44:57 punkt kontrolny ck_s216.npz 20 / 200
+17:44:57 punkt kontrolny ck_s218.npz 20 / 200
+17:44:58 punkt kontrolny ck_s217.npz 21 / 200
+17:59:43 punkt kontrolny ck_s219.npz 34 / 200
+18:00:09 punkt kontrolny ck_s216.npz 36 / 200
+18:00:14 punkt kontrolny ck_s218.npz 34 / 200
+18:00:36 punkt kontrolny ck_s217.npz 37 / 200
