@@ -286,3 +286,74 @@ Progi i tezy bez zmian. Zmiany w sposobie liczenia, wynikające z pilotażu:
    - ruchy ±(0,02–0,05).
 
    Bieg główny E28-A ruszy dopiero po pilotażu z tymi zmianami. Jeśli potrzebne będą dalsze zmiany, dopiszę je tu przed biegiem głównym.
+
+---
+
+## Dopisek 2 (20.12, ok. 09:50, przed wynikami pilotażu 2 E28-A, przed H2c3 i przed kodem E28-B)
+
+Polecenie użytkownika z 20.12: pełny plan E28, z dodatkowymi wymaganiami. Progi z części E i dopisku 1 bez zmian. Dopisuję tylko nowe rzeczy.
+
+### A. Czy pomiar E28-A działa (sprawdzane przed interpretacją)
+
+Każdy robot E28-A dostaje cztery kontrole pomiaru. Nie zależą one od mechanizmu ucznia (`walidacja()` i `kontrola_syntetyczna()` w `experiments/E28/e28a.py`):
+
+- **W-A1, maski oceny:** ramię ≥ 15 000 px (480×640), cień ramienia ≥ 500 px, odbicie ramienia ≥ 300 px, klocek trzymany ≥ 200 px, wiatraczek ≥ 200 px, ślad niezależnego klocka ≥ 200 px.
+- **W-A2, zjawisko jest w obrazie ucznia:** w pierwszych 100 ruchach co najmniej 5% pikseli ramienia zmienia się o > 10 poziomów, a statyczne tło (bez wszystkich elementów) najwyżej 1%.
+- **W-A3, σ da się zmierzyć:** mediana |Δe(klatka przejściowa) − Δe(klatka końcowa)| na ruszonych kanałach ≥ 3 × szum różnicy enkoderów (0,002·√2).
+- **W-A4, kod statystyk na sztucznych obrazach** (teksturowany kwadrat przesuwany o G·Δa, tło stoi):
+  - κ_faza i κ_przepływ: mediana w kwadracie ≥ 0,5, poza nim ≤ 0,1;
+  - pomieszane Δa: ≤ 0,1 wszędzie.
+
+**Reguła:**
+- Robot, który nie przejdzie W-A1–W-A3, wypada z werdyktów H6. Podaję go osobno z przyczyną.
+- Gdy wypadnie więcej niż 4 z 12 robotów w wariancie albo nie przejdzie W-A4, wszystkie werdykty H6 w tym wariancie brzmią NIEROZSTRZYGNIĘTE („pomiar nie działa”), a nie ODRZUCONE. Porażki pomiaru nie przypisuję mechanizmowi uczenia.
+
+**Poprawka kodu R²:** reguła z dopisku 1 („łata ze zmiennością poniżej 10⁻³ mediany ma R² = 0”) nie działała, gdy ponad połowa łat stoi. W float32 ich zmienność to nie zero, tylko ok. 10⁻²⁷. Mediana była wtedy liczbą z szumu numerycznego, a stojące łaty dostawały R² = 1. Wykryłem to na sztucznych obrazach (W-A4) przed pilotażem 2. Teraz liczę medianę tylko z łat o zmienności > 10⁻⁸ × największa.
+
+**Wymóg 3 (punkty wybrane przez ucznia):** uczeń sam wybiera do 400 narożników Shi–Tomasi na swoim pierwszym obrazie. Podaję, ile z nich leży na ramieniu, cieniu ramienia, odbiciu, klocku trzymanym, wiatraczku, niezależnym klocku i tle. Liczę to dla wszystkich narożników oraz dla tych w jego mapach K i B. Kategorie biorę z prawdziwych masek, wyłącznie do oceny.
+
+**Wymóg 8, zjawiska nierozróżnialne z obserwacji ucznia (bez werdyktu, w raporcie jako takie):**
+- klocek trzymany sztywno: kinematycznie jest częścią ostatniego członu;
+- wiatraczek sterowany prawdziwym kątem (A2): ruch jest deterministyczną funkcją stanu ciała;
+- odbicie w płaskim lustrze: sztywny obraz ciała w odbitej geometrii. W E28-A nie da się go odróżnić żadną statystyką łaty; ewentualnie dopiero spójnością z jednym łańcuchem w 3D.
+
+H6e, H6f i H6g już są opisowe. Nie liczę ich jako porażek.
+
+### H2c3: reguła kolejności z wielomianem 3. stopnia (niezależna prerejestracja na świeżych robotach)
+
+Skąd: w H2 wersja 3. stopnia trafiła opisowo 12/12 na obu platformach (roboty 0–11 i 100–111). Tu sprawdzam to na nowych robotach, z progami ustalonymi teraz.
+
+- **Roboty:** 300–311 na SO-ARM100 (ciało E27) i 300–311 na SO-101. Nigdzie wcześniej nie używane.
+- **Dane:** dzieciństwo E27 (1–2 kanały, pudełko ±0,5, dziura), XYZ czubka. Uprzywilejowany pomiar, jak E27.1.
+- **Metoda:** `kwadrat(E, Y, 3)` i `kolejnosc_lie` z `experiments/NEURON/h12.py` bez zmian.
+- **Trafienie:** dokładna kolejność 5 kanałów ruszających czubek (jak w dopisku 1).
+- **Kod:** `experiments/NEURON/h2c3.py`; pilot technicznie na robocie 98 SO-ARM100, wynik w `logs/NEURON/h2c3/pilot/`, poza werdyktem.
+
+| Nr | Teza | POTWIERDZONE | ODRZUCONE |
+|---|---|---|---|
+| H2c3-a | reguła 3. stopnia trafia kolejność (N = 1000, bez szumu) | ≥ 11/12 na **obu** platformach | ≤ 8/12 na którejkolwiek |
+| H2c3-b | odporna na szum pomiaru XYZ σ = 1 mm na oś | ≥ 10/12 na obu | ≤ 6/12 na którejkolwiek |
+| H2c3-c | niezmiennicza względem nieznanych skal kanałów: mnożnik log-jednostajny 0,25–4, losowy znak, przesunięcie ±0,5 | ≥ 11/12 na obu | ≤ 8/12 na którejkolwiek |
+| H2c3-d | wystarcza N = 300 doświadczeń | ≥ 10/12 na obu | ≤ 6/12 na którejkolwiek |
+| H2c3-k | kontrola: pomieszane Y | ≤ 1/12 na każdej | ≥ 3/12 na którejkolwiek (kontrola zawiodła) |
+
+Między progami: NIEROZSTRZYGNIĘTE.
+
+**Opisowo:**
+- krzywa trafień od N (50, 100, 200, 300, 500, 1000);
+- krzywa od szumu (0,5; 1; 2; 5 mm);
+- warunek „razem”: skale + 1 mm + N = 300.
+
+**Przewidywania:**
+- H2c3-a 0,85;
+- H2c3-b 0,6;
+- H2c3-c 0,8: z rachunku wynika, że porównanie di < dj nie zależy od skali, znaku ani przesunięcia kanałów;
+- H2c3-d 0,7.
+
+### E28-B: wymagania 2–6 (szczegóły w dopisku 3, po pilotażu na 198–199)
+
+- **Wybór punktów bez MuJoCo:** uczeń wybiera punkty do śledzenia sam, narożnikami Shi–Tomasi na własnym obrazie. Żadnych masek, głębi, geometrii ani kalibracji. Prawdziwe maski i głębia służą wyłącznie egzaminowi i ocenie (ile punktów ucznia wpadło na ramię, tło, cień i klocki).
+- **Kontrole dodatkowe:**
+  - pomieszane enkodery (permutacja między interakcjami) dla W1 i W5;
+  - uczeń wyłącznie z obrazu (W1 bez enkoderów: położenie piksela i wygląd łaty wokół niego).
+- **Niewykonana wcześniej kombinacja ruchów (wymóg 6):** zestaw T1 („dziura”) to stany, w których dwa kanały (bark i łokieć) są jednocześnie > 0,2. Takich stanów nie było w dzieciństwie. Zestaw T2 to ruchy 4–6 kanałów naraz, a w dzieciństwie były tylko ruchy 1–2 kanałów. Sprawdzę z danych, że w dzieciństwie nie było żadnej takiej kombinacji. Bez nowego progu: T1 i T2 raportuję dla W0, W1, W5 obok T0.
