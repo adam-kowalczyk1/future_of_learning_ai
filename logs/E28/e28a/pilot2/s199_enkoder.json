@@ -1,0 +1,117 @@
+{
+ "seed": 199,
+ "synchron": "enkoder",
+ "ruchy": 400,
+ "progi": {
+  "prog_k": 0.21568627450980393,
+  "prog_swiat": 0.0392156862745098
+ },
+ "wyniki": {
+  "K": {
+   "IoU_ramie": 0.02823920265780731,
+   "cien_ramienia_w_mapie": 0.15603885135135134,
+   "cien_ramienia_px": 4736,
+   "odbicie_ramienia_w_mapie": 0.3941884355738186,
+   "odbicie_ramienia_px": 6814,
+   "trzymany_w_mapie": 0.0,
+   "trzymany_px": 577,
+   "wiatrak_w_mapie": 0.5498981670061099,
+   "wiatrak_px": 491,
+   "klocek_poza_mapa": 1.0
+  },
+  "B": {
+   "IoU_ramie": 0.02492833104823632,
+   "cien_ramienia_w_mapie": 0.09966216216216216,
+   "cien_ramienia_px": 4736,
+   "odbicie_ramienia_w_mapie": 0.16231288523627824,
+   "odbicie_ramienia_px": 6814,
+   "trzymany_w_mapie": 0.0,
+   "trzymany_px": 577,
+   "wiatrak_w_mapie": 0.0,
+   "wiatrak_px": 491,
+   "klocek_poza_mapa": 1.0
+  },
+  "K_przeplyw": {
+   "IoU_ramie": 0.056642564439658184,
+   "cien_ramienia_w_mapie": 0.8709881756756757,
+   "cien_ramienia_px": 4736,
+   "odbicie_ramienia_w_mapie": 0.6868212503668917,
+   "odbicie_ramienia_px": 6814,
+   "trzymany_w_mapie": 1.0,
+   "trzymany_px": 577,
+   "wiatrak_w_mapie": 0.3258655804480652,
+   "wiatrak_px": 491,
+   "klocek_poza_mapa": 0.9815436241610739
+  },
+  "K_pomieszane": {
+   "IoU_ramie": 0.0,
+   "cien_ramienia_w_mapie": 0.0,
+   "cien_ramienia_px": 4736,
+   "odbicie_ramienia_w_mapie": 0.0,
+   "odbicie_ramienia_px": 6814,
+   "trzymany_w_mapie": 0.0,
+   "trzymany_px": 577,
+   "wiatrak_w_mapie": 0.0,
+   "wiatrak_px": 491,
+   "klocek_poza_mapa": 1.0
+  }
+ },
+ "walidacja": {
+  "px": {
+   "ramie": 5087,
+   "cien_ramienia": 4736,
+   "odbicie_ramienia": 6814,
+   "trzymany": 577,
+   "wiatrak": 491,
+   "klocek_niezalezny": 1788
+  },
+  "frakcja_pikseli_zmienionych": {
+   "ramie": 0.31310595635934735,
+   "cien_ramienia": 0.11388513513513514,
+   "odbicie_ramienia": 0.0980686821250367,
+   "trzymany": 0.37700173310225304,
+   "wiatrak": 0.004684317718940937,
+   "tlo_statyczne": 0.0073113410140679515
+  },
+  "rozjazd_przejsciowy_w_szumach": 1.2295796461111705,
+  "W_A1_maski": false,
+  "W_A2_zmiana": true,
+  "W_A3_sigma": false,
+  "pomiar_dziala": false
+ },
+ "punkty_ucznia": {
+  "wszystkie": {
+   "tlo": 132,
+   "ramie": 44,
+   "cien_ramienia": 18,
+   "odbicie_ramienia": 35,
+   "trzymany": 5,
+   "wiatrak": 3,
+   "klocek_niezalezny": 2
+  },
+  "K": {
+   "tlo": 19,
+   "ramie": 5,
+   "cien_ramienia": 4,
+   "odbicie_ramienia": 23,
+   "trzymany": 0,
+   "wiatrak": 2,
+   "klocek_niezalezny": 0
+  },
+  "B": {
+   "tlo": 2,
+   "ramie": 2,
+   "cien_ramienia": 3,
+   "odbicie_ramienia": 10,
+   "trzymany": 0,
+   "wiatrak": 0,
+   "klocek_niezalezny": 0
+  }
+ },
+ "czas_sym_s": 22.2,
+ "czas_s": 140.5,
+ "px": {
+  "ramie": 5087,
+  "klocek": 1788
+ }
+}

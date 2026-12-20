@@ -289,7 +289,7 @@ Progi i tezy bez zmian. Zmiany w sposobie liczenia, wynikające z pilotażu:
 
 ---
 
-## Dopisek 2 (20.12, ok. 09:50, przed wynikami pilotażu 2 E28-A, przed H2c3 i przed kodem E28-B)
+## Dopisek 2 (20.12, ok. 09:10, przed wynikami pilotażu 2 E28-A, przed H2c3 i przed kodem E28-B)
 
 Polecenie użytkownika z 20.12: pełny plan E28, z dodatkowymi wymaganiami. Progi z części E i dopisku 1 bez zmian. Dopisuję tylko nowe rzeczy.
 
@@ -357,3 +357,13 @@ Między progami: NIEROZSTRZYGNIĘTE.
   - pomieszane enkodery (permutacja między interakcjami) dla W1 i W5;
   - uczeń wyłącznie z obrazu (W1 bez enkoderów: położenie piksela i wygląd łaty wokół niego).
 - **Niewykonana wcześniej kombinacja ruchów (wymóg 6):** zestaw T1 („dziura”) to stany, w których dwa kanały (bark i łokieć) są jednocześnie > 0,2. Takich stanów nie było w dzieciństwie. Zestaw T2 to ruchy 4–6 kanałów naraz, a w dzieciństwie były tylko ruchy 1–2 kanałów. Sprawdzę z danych, że w dzieciństwie nie było żadnej takiej kombinacji. Bez nowego progu: T1 i T2 raportuję dla W0, W1, W5 obok T0.
+
+### Dopisek 2b (20.12, ok. 09:30, po pilotażu 2 E28-A na 198–199, przed biegiem głównym E28-A)
+
+Pilotaż 2 (wyniki w `logs/E28/e28a/pilot2/`) nie przeszedł kontroli pomiaru: W-A1 (ramię ok. 5,1–5,4 tys. px, próg 15 tys.) i W-A3 (rozjazd stanu przejściowego 1,2 szumu, próg 3). W-A2 przeszła. To błąd ustawienia, a nie wynik ucznia. Werdyktów z pilotażu nie liczę.
+
+Zmiany ustawienia (progi W-A i H6 bez zmian):
+- **Kamera w połowie drogi do celu:** (0,45; 0,115; 0,335), patrzy na (0,1; −0,02; 0,12), plus losowe ±3 cm i ±4°. Przegląd samego renderu (bez ucznia) na robotach 198, 199, 200 i 205 dał: ramię 21–25 tys. px, cień ramienia ok. 23 tys., odbicie ok. 20 tys., klocek trzymany 3,2–4,4 tys., wiatraczek 4,2–4,8 tys.
+- **Klatka przejściowa po 1 okresie** (1/30 s), jak w pierwotnym tekście części E. Dopisek 1 przesunął ją na 2–4 okresy. Po tylu okresach serwo SO-101 jest już prawie u celu, a σ nie da się zmierzyć.
+
+Pilotaż 3 na 198–199 z tymi zmianami. Bieg główny ruszy tylko wtedy, gdy oba roboty przejdą W-A1–W-A3.

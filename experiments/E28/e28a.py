@@ -31,7 +31,7 @@ def dziecinstwo(z, swiat_zdarzenie, n, seed):
             D["Iw0"].append(z.obserwuj()["rgb"][0]); swiat_zdarzenie(r); D["Iw1"].append(z.krok(a, 1)["rgb"][0])
             z.krok(a, 14)
         o0 = z.obserwuj(); j = r.choice(6, r.integers(1, 3), replace=False); da = np.zeros(6); da[j] = r.choice([-1, 1], len(j)) * r.uniform(0.02, 0.05, len(j))  # dopisek 1
-        a = np.clip(a + da, a0 - 0.3, a0 + 0.3); da = a - o0["komenda"]; t1 = int(r.integers(2, 5))  # dopisek 1: klatka przejściowa po 2–4 okresach
+        a = np.clip(a + da, a0 - 0.3, a0 + 0.3); da = a - o0["komenda"]; t1 = 1  # dopisek 2b: klatka przejściowa po 1 okresie (jak w części E); 2–4 okresy dawały rozjazd stanu tylko 1,2 szumu
         o1 = z.krok(a, t1); o2 = z.krok(a, 15 - t1)
         for q, v in (("I0", o0["rgb"][0]), ("I1", o1["rgb"][0]), ("I2", o2["rgb"][0]), ("e0", o0["enkodery"]), ("e1", o1["enkodery"]), ("e2", o2["enkodery"]), ("da", da)):
             D[q].append(v)
@@ -115,8 +115,8 @@ def mapy(S):
 
 # ---------- EKSPERYMENTATOR (tylko ocena) ----------
 def kamera_ucznia(w, s):
-    """Dopisek 1: kamera z boku, (0,8; 0,25; 0,55) → (0,1; −0,02; 0,12), plus nieznane uczniowi przesunięcie ±3 cm i obrót ±4° (ziarno [robot, 28])."""
-    lk = np.random.default_rng([s, 28]); C = np.add((0.8, 0.25, 0.55), lk.uniform(-1, 1, 3) * 0.03); q = lookat(C, (0.1, -0.02, 0.12))
+    """Dopisek 1/2b: kamera z boku, w połowie drogi od (0,8; 0,25; 0,55) do celu (0,1; −0,02; 0,12), czyli (0,45; 0,115; 0,335); plus nieznane uczniowi przesunięcie ±3 cm i obrót ±4° (ziarno [robot, 28])."""
+    lk = np.random.default_rng([s, 28]); C = np.add((0.45, 0.115, 0.335), lk.uniform(-1, 1, 3) * 0.03); q = lookat(C, (0.1, -0.02, 0.12))
     ax = lk.normal(size=3); ax /= np.linalg.norm(ax); th = np.radians(lk.uniform(-1, 1) * 4.0); nq = np.zeros(4); mujoco.mju_mulQuat(nq, np.r_[np.cos(th / 2), np.sin(th / 2) * ax], q)
     w.kamera(nazwa="front", pos=C, quat=nq)
 
