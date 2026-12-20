@@ -1,0 +1,120 @@
+{
+ "n300": {
+  "N": 300,
+  "roboty": 12,
+  "mediany_px": {
+   "W0": {
+    "T0": 62.282478925647524,
+    "T1": 56.816466705532605,
+    "T2": 57.47329758349045,
+    "T3": 63.297740592494876
+   },
+   "W1": {
+    "T0": 37.98930700360258,
+    "T1": 35.89283989616801,
+    "T2": 36.599339813226436,
+    "T3": 49.71648538356949
+   },
+   "W1_obraz": {
+    "T0": 58.86797210853125,
+    "T1": 52.58234862226399,
+    "T2": 55.35335512377257,
+    "T3": 61.43001689688051
+   },
+   "W1_pomieszane": {
+    "T0": 71.90422567938562,
+    "T1": 68.64522824096824,
+    "T2": 67.79090229324967,
+    "T3": 75.86772968901732
+   }
+  },
+  "W5_minus_W1_T3": {
+   "mediana": NaN,
+   "ci95": [
+    NaN,
+    NaN
+   ]
+  },
+  "kolejnosc_W5": null,
+  "kolejnosc_zagniezdzenie": 11,
+  "W5_T3_do_T0": null,
+  "W1_T3_do_T0": 1.2782063991804344,
+  "werdykty": {
+   "E1": "NIEROZSTRZYGNIĘTE (implementacja W5 nie przeszła sprawdzenia na danych syntetycznych, dopisek 3)",
+   "E2": "NIEROZSTRZYGNIĘTE (implementacja W5 nie przeszła sprawdzenia na danych syntetycznych, dopisek 3)",
+   "E3": "NIEROZSTRZYGNIĘTE (implementacja W5 nie przeszła sprawdzenia na danych syntetycznych, dopisek 3)",
+   "E4": "ODRZUCONE",
+   "E5": "NIEROZSTRZYGNIĘTE (nie do wykonania w zarejestrowanej postaci: reguła H2 wymaga wektorów 3D, tory obrazu są 2D)",
+   "E2z": "POTWIERDZONE"
+  },
+  "kategorie_punktow_ucznia": {
+   "ramie": 11531,
+   "przedmiot": 8252,
+   "cien": 5584,
+   "tlo": 14878
+  },
+  "sprawdzenie_dzieciinstwa": {
+   "polecenia_w_dziurze": 0,
+   "max_kanalow_naraz": 2
+  }
+ },
+ "n1000": {
+  "N": 1000,
+  "roboty": 12,
+  "mediany_px": {
+   "W0": {
+    "T0": 62.282478925647524,
+    "T1": 56.816466705532605,
+    "T2": 57.47329758349045,
+    "T3": 63.297740592494876
+   },
+   "W1": {
+    "T0": 33.863616231478595,
+    "T1": 33.652397596224574,
+    "T2": 32.98434439048849,
+    "T3": 43.7159474319311
+   },
+   "W1_obraz": {
+    "T0": 59.132839010791024,
+    "T1": 52.73561134734939,
+    "T2": 55.707679063689355,
+    "T3": 61.48384589374088
+   },
+   "W1_pomieszane": {
+    "T0": 67.0103170878244,
+    "T1": 64.65958297352023,
+    "T2": 63.44170149105881,
+    "T3": 72.99338411343885
+   }
+  },
+  "W5_minus_W1_T3": {
+   "mediana": NaN,
+   "ci95": [
+    NaN,
+    NaN
+   ]
+  },
+  "kolejnosc_W5": null,
+  "kolejnosc_zagniezdzenie": 12,
+  "W5_T3_do_T0": null,
+  "W1_T3_do_T0": 1.259291727513463,
+  "werdykty": {
+   "E1": "NIEROZSTRZYGNIĘTE (implementacja W5 nie przeszła sprawdzenia na danych syntetycznych, dopisek 3)",
+   "E2": "NIEROZSTRZYGNIĘTE (implementacja W5 nie przeszła sprawdzenia na danych syntetycznych, dopisek 3)",
+   "E3": "NIEROZSTRZYGNIĘTE (implementacja W5 nie przeszła sprawdzenia na danych syntetycznych, dopisek 3)",
+   "E4": "ODRZUCONE",
+   "E5": "NIEROZSTRZYGNIĘTE (nie do wykonania w zarejestrowanej postaci: reguła H2 wymaga wektorów 3D, tory obrazu są 2D)",
+   "E2z": "POTWIERDZONE"
+  },
+  "kategorie_punktow_ucznia": {
+   "ramie": 11531,
+   "przedmiot": 8252,
+   "cien": 5584,
+   "tlo": 14878
+  },
+  "sprawdzenie_dzieciinstwa": {
+   "polecenia_w_dziurze": 0,
+   "max_kanalow_naraz": 2
+  }
+ }
+}

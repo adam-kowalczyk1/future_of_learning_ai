@@ -4482,3 +4482,27 @@ Kryteria: PREREG.md (Iteracja 108, dopiski 1–8); plan `plans/E15.json`; analiz
 - Reguła kolejności z mieszanych drugich pochodnych: zarejestrowana wersja (wielomian 2. stopnia) ODRZUCONA; wersja 3. stopnia opisowo 12/12 na obu platformach, przy błędzie jak M5 i 14–22× krótszym liczeniu [VERIFIED opisowo; wymaga nowej prerejestracji].
 - Drganie + demodulacja: wzmocnienie 12/12, opóźnienie 12/12 tylko z dwiema częstotliwościami na kanał [VERIFIED]. Próg fałszywych alarmów źle uwzględniał niepewność szumu (H3c ODRZUCONE na SO-101).
 - E28-A (H6): pierwsze ustawienie pomiaru nie działa (kamera, wygładzanie przepływu, szum enkoderów); E28-B: uczeń może śledzić punkty ciała własnym przepływem z medianą 0,65 px [VERIFIED, robot pilotażowy 198].
+
+## 1zz-G. E28 etap 2: obraz RGB, reguła kolejności 3. stopnia, kontrole pomiaru (2026-12-20 11:03, zegar systemowy)
+
+Raport: `experiments/E28/E28_ETAP2_RAPORT.md`; prerejestracja: dopiski 2, 2b, 2c i 3 w `experiments/E28/E28_PREREGISTRATION.md`.
+
+- **H2c3** `[VERIFIED]` (`logs/NEURON/h2c3/analiza.json`, przeliczone niezależnie): reguła kolejności z nawiasu Liego na wielomianie 3. stopnia, XYZ czubka.
+  - 24 świeże roboty: 12/12 na SO-ARM100 i 12/12 na SO-101;
+  - tak samo przy szumie 1–5 mm, przy nieznanych skalach i znakach kanałów, przy N = 200 i więcej;
+  - N = 100: 9 i 8 z 12; N = 50: 1 i 2 z 12;
+  - pomieszane XYZ: 0/24;
+  - wszystkie 5 werdyktów POTWIERDZONE.
+- **E28-A** `[VERIFIED]` (`logs/E28/analiza_e28a_stop.json`): po 4 pilotażach pomiar nie przeszedł bramki. Robot 199 miał zmianę tła 1,02% przy progu 1%. Według reguły stopu bez biegu głównego; H6a–H6d NIEROZSTRZYGNIĘTE (pomiar nie działa). Opisowo, na 2 robotach:
+  - mapa K z fazy Gabora nie obejmuje ramienia (IoU ≤ 0,03), za to łapie odbicie (17–48%) i wiatraczek (45–71%);
+  - K z przepływu: IoU 0,12–0,17, cień w mapie 71–76%.
+- **E28-B** `[VERIFIED]` (`logs/E28/analiza_e28b.json`, przeliczone niezależnie z `s*_przewidywania.npz`):
+  - W5 (łańcuch z obrazu) w mojej implementacji nie odzyskuje łańcucha nawet z danych syntetycznych, więc E1–E3 i E5 NIEROZSTRZYGNIĘTE;
+  - W1 (MLP; punkty wybrane przez ucznia, śledzone jego przepływem), N = 1000: T0/T1/T2/T3 = 33,9/33,7/33,0/43,7 px wobec W0 (punkt stoi) 62,3/56,8/57,5/63,3;
+  - kontrole: sam obraz 59,1 px na T0; przetasowane enkodery 67,0 px;
+  - E4 ODRZUCONE (T3/T0 = 1,26), bo W1 jest słaby już na T0;
+  - **E2z POTWIERDZONE:** reguła zagnieżdżenia (kanał bliżej podstawy porusza więcej punktów ucznia) daje dokładną kolejność 6 kanałów z obrazu u 12/12 robotów (N = 300: 11/12);
+  - punkty wybrane przez ucznia: 28,7% ramię, 20,5% przedmioty, 13,9% cień, 37,0% tło.
+- **Wniosek dla pytania o neuron fazowy:** jako reprezentacja nic nie dodaje (H0, H1), a w obrazie widzi tylko ruchy rzędu ułamka długości fali (E28-A, opisowo). Nowe i potwierdzone są dwie tanie reguły kolejności:
+  - z nawiasu Liego przy pomiarze 3D (H2c3);
+  - z zagnieżdżenia przy samym obrazie (E2z).

@@ -1,0 +1,122 @@
+10:07:20 START
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+10:18:16 201 300 {'W0': (58.9, 67.5), 'W1': (40.0, 49.6), 'W1_obraz': (56.8, 64.4), 'W1_pomieszane': (70.6, 82.6)} kol [3, 5, 1, 0, 2, 4] [3, 5, 1, 0, 2, 4]
+10:18:16 202 300 {'W0': (53.8, 60.0), 'W1': (36.2, 43.6), 'W1_obraz': (51.9, 57.7), 'W1_pomieszane': (60.5, 72.6)} kol [2, 4, 1, 3, 0, 5] [2, 4, 1, 3, 0, 5]
+10:18:19 200 300 {'W0': (62.7, 59.1), 'W1': (37.7, 46.1), 'W1_obraz': (59.5, 57.0), 'W1_pomieszane': (79.3, 75.5)} kol [4, 2, 1, 0, 3, 5] [4, 2, 1, 0, 3, 5]
+10:18:41 202 1000 {'W0': (53.8, 60.0), 'W1': (32.7, 40.8), 'W1_obraz': (51.1, 57.4), 'W1_pomieszane': (59.4, 70.5)} kol [2, 4, 1, 3, 0, 5] [2, 4, 1, 3, 0, 5]
+10:18:42 201 1000 {'W0': (58.9, 67.5), 'W1': (35.7, 43.8), 'W1_obraz': (56.7, 65.0), 'W1_pomieszane': (66.6, 78.2)} kol [3, 5, 1, 0, 2, 4] [3, 5, 1, 0, 2, 4]
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+10:18:46 200 1000 {'W0': (62.7, 59.1), 'W1': (32.8, 41.5), 'W1_obraz': (60.0, 57.7), 'W1_pomieszane': (67.4, 64.5)} kol [4, 2, 1, 0, 3, 5] [4, 2, 1, 0, 3, 5]
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+10:31:54 203 300 {'W0': (53.7, 55.5), 'W1': (34.7, 46.6), 'W1_obraz': (52.2, 54.8), 'W1_pomieszane': (62.2, 61.9)} kol [1, 4, 2, 5, 0, 3] [1, 4, 2, 5, 0, 3]
+10:31:56 204 300 {'W0': (63.8, 61.6), 'W1': (38.7, 46.9), 'W1_obraz': (59.5, 59.5), 'W1_pomieszane': (75.4, 72.8)} kol [1, 2, 0, 4, 5, 3] [1, 2, 0, 4, 5, 3]
+10:32:03 205 300 {'W0': (57.2, 70.3), 'W1': (37.6, 48.4), 'W1_obraz': (53.8, 67.5), 'W1_pomieszane': (67.1, 76.9)} kol [2, 5, 1, 4, 3, 0] [2, 5, 1, 4, 3, 0]
+10:32:17 203 1000 {'W0': (53.7, 55.5), 'W1': (32.3, 42.4), 'W1_obraz': (51.7, 54.5), 'W1_pomieszane': (59.2, 70.2)} kol [1, 4, 2, 5, 0, 3] [1, 4, 2, 5, 0, 3]
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+10:32:19 204 1000 {'W0': (63.8, 61.6), 'W1': (34.8, 41.5), 'W1_obraz': (59.9, 59.3), 'W1_pomieszane': (67.7, 67.8)} kol [1, 2, 0, 4, 5, 3] [1, 2, 0, 4, 5, 3]
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+10:32:34 205 1000 {'W0': (57.2, 70.3), 'W1': (32.1, 43.6), 'W1_obraz': (54.9, 68.5), 'W1_pomieszane': (62.1, 77.6)} kol [2, 5, 1, 4, 3, 0] [2, 5, 1, 4, 3, 0]
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+10:45:12 207 300 {'W0': (61.9, 62.6), 'W1': (33.2, 52.2), 'W1_obraz': (58.3, 61.7), 'W1_pomieszane': (70.7, 71.1)} kol [4, 1, 0, 5, 2, 3] [4, 1, 0, 5, 2, 3]
+10:45:13 206 300 {'W0': (64.3, 76.0), 'W1': (40.0, 53.8), 'W1_obraz': (61.2, 71.8), 'W1_pomieszane': (73.2, 85.2)} kol [1, 2, 0, 5, 4, 3] [1, 2, 0, 5, 4, 3]
+10:45:22 208 300 {'W0': (67.4, 73.7), 'W1': (38.3, 52.4), 'W1_obraz': (63.5, 69.5), 'W1_pomieszane': (73.9, 84.0)} kol [0, 4, 3, 1, 2, 5] [0, 4, 3, 1, 2, 5]
+10:45:35 207 1000 {'W0': (61.9, 62.6), 'W1': (32.9, 47.3), 'W1_obraz': (58.4, 61.3), 'W1_pomieszane': (69.3, 74.6)} kol [4, 1, 0, 5, 2, 3] [4, 1, 0, 5, 2, 3]
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+10:45:38 206 1000 {'W0': (64.3, 76.0), 'W1': (35.5, 49.8), 'W1_obraz': (61.5, 73.4), 'W1_pomieszane': (71.6, 92.4)} kol [1, 2, 0, 5, 4, 3] [1, 2, 0, 5, 4, 3]
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+10:45:50 208 1000 {'W0': (67.4, 73.7), 'W1': (35.5, 44.3), 'W1_obraz': (64.1, 69.8), 'W1_pomieszane': (78.8, 85.6)} kol [0, 4, 3, 1, 2, 5] [0, 4, 3, 1, 2, 5]
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+11:00:09 209 300 {'W0': (64.7, 64.3), 'W1': (40.8, 51.7), 'W1_obraz': (62.1, 63.1), 'W1_pomieszane': (73.1, 76.3)} kol [0, 4, 3, 5, 2, 1] [0, 4, 3, 2, 5, 1]
+11:00:18 210 300 {'W0': (51.9, 64.0), 'W1': (32.9, 49.9), 'W1_obraz': (49.3, 61.1), 'W1_pomieszane': (61.4, 75.0)} kol [5, 1, 0, 4, 2, 3] [5, 1, 0, 4, 2, 3]
+11:00:30 211 300 {'W0': (62.9, 61.7), 'W1': (43.5, 51.2), 'W1_obraz': (59.5, 59.9), 'W1_pomieszane': (73.2, 76.9)} kol [2, 4, 3, 5, 0, 1] [2, 4, 3, 5, 0, 1]
+11:00:39 209 1000 {'W0': (64.7, 64.3), 'W1': (37.6, 44.5), 'W1_obraz': (61.6, 62.6), 'W1_pomieszane': (70.9, 74.4)} kol [0, 4, 3, 2, 5, 1] [0, 4, 3, 2, 5, 1]
+11:00:48 210 1000 {'W0': (51.9, 64.0), 'W1': (30.5, 41.9), 'W1_obraz': (49.9, 61.7), 'W1_pomieszane': (55.5, 66.7)} kol [5, 1, 0, 4, 2, 3] [5, 1, 0, 4, 2, 3]
+11:00:57 211 1000 {'W0': (62.9, 61.7), 'W1': (37.1, 46.4), 'W1_obraz': (60.0, 59.6), 'W1_pomieszane': (65.5, 71.6)} kol [2, 4, 3, 5, 0, 1] [2, 4, 3, 5, 0, 1]
+11:00:57 KONIEC
