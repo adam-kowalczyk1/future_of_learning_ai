@@ -37,30 +37,47 @@ def zdarzenie_lampy(w, r):
 
 
 # ---------- UCZEŃ ----------
-def dziecinstwo(z, polecenia, zdarzenie, oko=None):
+def dziecinstwo(z, polecenia, zdarzenie, oko=None, ck=None, co_s=900):
     """Jak e28b.dziecinstwo, plus: test lampy na starcie odcinka (przesunięcie narożnika przy zmianie lamp) i śledzenie gładkie z kontrolą w przód i z powrotem.
-    `zdarzenie()` i `oko(...)` należą do eksperymentatora; uczeń dostaje tylko kolejne obrazy."""
+    `zdarzenie()` i `oko(...)` należą do eksperymentatora; uczeń dostaje tylko kolejne obrazy.
+    Punkt kontrolny (dopisek 5c, tylko infrastruktura): co `co_s` s zapis U, E, LP gotowych odcinków do `ck`. Wznowienie odtwarza świat od początku tymi samymi
+    wywołaniami (krok, obserwuj, zdarzenie lampy, oko), ale bez śledzenia; enkodery z odtworzenia muszą się zgadzać bit w bit z zapisanymi, inaczej błąd."""
     D1 = B.dis(True); ns = len(polecenia) // B.SEG; MP = B.MAXP
-    U = np.full((ns, MP, B.SEG + 1, 2), np.nan, np.float32); E = np.zeros((ns, B.SEG + 1, 6), np.float32); LP = np.full((ns, MP), np.nan, np.float32)
-    o = z.krok(np.zeros(6), B.KR); g = B.szary(o["rgb"][0])
+    U = np.full((ns, MP, B.SEG + 1, 2), np.nan, np.float32); E = np.zeros((ns, B.SEG + 1, 6), np.float32); LP = np.full((ns, MP), np.nan, np.float32); s0 = 0
+    if ck is not None and Path(ck).exists():
+        C = np.load(ck); s0 = int(C["s"]); U[:s0], E[:s0], LP[:s0] = C["U"], C["E"], C["LP"]
+    o = z.krok(np.zeros(6), B.KR); g = B.szary(o["rgb"][0]); tck = time.time()
     for s in range(ns):
+        od = s < s0  # odtwarzanie gotowego odcinka
         x = cv2.goodFeaturesToTrack(g, MP, 0.01, 8).reshape(-1, 2).astype(np.float32); n = len(x); zyje = np.ones(n, bool)
         przywroc = zdarzenie(); gB = B.szary(z.obserwuj()["rgb"][0]); przywroc()
-        LP[s, :n] = np.linalg.norm(B.probka(D1.calc(g, gB, None), x), axis=1)
-        U[s, :n, 0], E[s, 0] = x, o["enkodery"]
+        if od:
+            assert np.array_equal(E[s, 0], o["enkodery"]), f"odtworzenie rozjechane: odcinek {s}"
+        else:
+            LP[s, :n] = np.linalg.norm(B.probka(D1.calc(g, gB, None), x), axis=1)
+            U[s, :n, 0], E[s, 0] = x, o["enkodery"]
         if oko is not None:
             oko(s, 0, x)
         for t in range(B.SEG):
             kl, xs = [g], x.copy()
             for _ in range(B.KR):
-                o = z.krok(polecenia[s * B.SEG + t], 1); g2 = B.szary(o["rgb"][0]); x = x + B.probka(D1.calc(g, g2, None), np.clip(x, 0, [B.W - 1, B.H - 1]).astype(np.float32)); g = g2; kl.append(g)
-            xb = x.copy()
-            for i in range(B.KR, 0, -1):
-                xb = xb + B.probka(D1.calc(kl[i], kl[i - 1], None), np.clip(xb, 0, [B.W - 1, B.H - 1]).astype(np.float32))
-            zyje &= (np.linalg.norm(xb - xs, axis=1) < FB) & (x[:, 0] >= 0) & (x[:, 0] <= B.W - 1) & (x[:, 1] >= 0) & (x[:, 1] <= B.H - 1)
-            x = np.clip(x, 0, [B.W - 1, B.H - 1]).astype(np.float32); U[s, :n, t + 1] = np.where(zyje[:, None], x, np.nan); E[s, t + 1] = o["enkodery"]
+                o = z.krok(polecenia[s * B.SEG + t], 1); g2 = B.szary(o["rgb"][0])
+                if not od:
+                    x = x + B.probka(D1.calc(g, g2, None), np.clip(x, 0, [B.W - 1, B.H - 1]).astype(np.float32)); kl.append(g2)
+                g = g2
+            if od:
+                assert np.array_equal(E[s, t + 1], o["enkodery"]), f"odtworzenie rozjechane: odcinek {s}"
+            else:
+                xb = x.copy()
+                for i in range(B.KR, 0, -1):
+                    xb = xb + B.probka(D1.calc(kl[i], kl[i - 1], None), np.clip(xb, 0, [B.W - 1, B.H - 1]).astype(np.float32))
+                zyje &= (np.linalg.norm(xb - xs, axis=1) < FB) & (x[:, 0] >= 0) & (x[:, 0] <= B.W - 1) & (x[:, 1] >= 0) & (x[:, 1] <= B.H - 1)
+                x = np.clip(x, 0, [B.W - 1, B.H - 1]).astype(np.float32); U[s, :n, t + 1] = np.where(zyje[:, None], x, np.nan); E[s, t + 1] = o["enkodery"]
             if oko is not None:
                 oko(s, t + 1, None)
+        if ck is not None and not od and (time.time() - tck > co_s or s == ns - 1):
+            tmp = Path(str(ck) + ".tmp.npz"); np.savez(tmp, U=U[:s + 1], E=E[:s + 1], LP=LP[:s + 1], s=s + 1); tmp.replace(ck); tck = time.time()
+            print(time.strftime("%H:%M:%S"), "punkt kontrolny", Path(ck).name, s + 1, "/", ns, flush=True)
     return dict(U=U, E=E, LP=LP)
 
 
@@ -192,10 +209,12 @@ def robot(s, Ns=(300, 1000), out="logs/E28/w5c", egz_kat=None):
             if x is not None and sg in (0, 10, 59, 100, 199):
                 obr[sg] = z.obserwuj()["rgb"][0].copy()
         try:
-            B.kamera_ucznia(w, s, B.KAMERA); k2 = B.klucz(w.prawda()["perm"]); P = B.program(s, max(Ns), k2); D = dziecinstwo(z, P, lambda: zdarzenie_lampy(w, r), oko); perm = w.prawda()["perm"]
+            B.kamera_ucznia(w, s, B.KAMERA); k2 = B.klucz(w.prawda()["perm"]); P = B.program(s, max(Ns), k2); ck = O / f"ck_s{s}.npz"
+            D = dziecinstwo(z, P, lambda: zdarzenie_lampy(w, r), oko, ck); perm = w.prawda()["perm"]
         finally:
             w.zamknij()
         np.savez_compressed(fd, **D, perm=perm, obr_klucze=np.array(sorted(obr)), obr=np.array([obr[q] for q in sorted(obr)]), kat=json.dumps(kat), czas_sym_s=time.time() - t0)
+        ck.unlink()
     if not fe.exists():
         pickle.dump(B.egzamin(s), open(fe, "wb"))
     Z = np.load(fd); D = {q: Z[q] for q in ("U", "E", "LP")}; D["F"] = np.zeros(D["U"].shape[:3] + (16,), np.float16); T = pickle.load(open(fe, "rb"))

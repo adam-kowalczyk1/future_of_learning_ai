@@ -518,3 +518,10 @@ Werdykty E1–E3 z części E28-B zostają NIEROZSTRZYGNIĘTE, a E1c–E9c to no
 - **Pusty model ciała.** Robot 214 przerwał się na kontroli „W5c-pomieszane” (N = 300), bo model ciała był pusty. Poprawka kodu (`e28b.W5_pred`): przy pustym modelu przewidywanie = punkt stoi. Robot 214 przeliczony z zapisanych danych. Progi i tezy bez zmian.
 - **Bieg niepełny.** Moim błędem przy zmianie limitu czasu zatrzymały się roboty 216–219, a 220–223 nie wystartowały. Gotowe są 212–215. Zgodnie z prerejestracją (12 robotów) E1c, E3c, E8c i E9c brzmią NIEROZSTRZYGNIĘTE (bieg niepełny). Liczby z 4 robotów raportuję tylko opisowo.
 - **Dokończenie.** Jeśli dokończę roboty 216–223 tym samym kodem i ustawieniami, werdykt policzę na wszystkich 12 według progów z dopisku 5, bez zmian.
+
+### Dopisek 5c (20.12, 17:29 wg zegara systemowego, po starcie dokończenia 216–223, przed jakimkolwiek ich wynikiem)
+
+- **Zgoda użytkownika na dokończenie** robotów 216–223 w ramach reszty budżetu; model, progi i tezy E1c, E3c, E8c, E9c bez zmian.
+- **Tylko infrastruktura: punkt kontrolny dzieciństwa** (`w5c.dziecinstwo`, argument `ck`). Co 15 min zapis gotowych odcinków (U, E, LP). Wznowienie odtwarza świat od początku tymi samymi wywołaniami (krok, obserwuj, zdarzenie lampy, ocena kategorii), bez śledzenia, i sprawdza, że enkodery zgadzają się bit w bit. Test `experiments/E28/test_punkt_kontrolny.py` na robocie pilotażowym 198: przerwane i wznowione dzieciństwo = dzieciństwo bez przerwy (U, E, LP, kategorie identyczne). Uczeń, egzamin i ocena bez zmian.
+- **Bieg:** launchd `pl.future.w5c2`, start 17:29:18, 4 roboty naraz, limit 110 min (reszta budżetu 7 h). Jeśli limit zatrzyma bieg przed 12 robotami, werdykty zostają NIEROZSTRZYGNIĘTE (bieg niepełny), jak w dopisku 5b.
+- **Wspólna ocena:** werdykty na 12 robotach skryptem `analiza_w5c.py` bez zmian progów; przedziały ufności jak w dopisku 5 (bootstrap median po robotach); dodatkowo audyt (tylko odczyt) jako opis, bez nowych tez.
