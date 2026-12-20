@@ -18,3 +18,7 @@ logs/FLOWER/**/*.npz
 logs/FLOWER/**/*.pkl
 logs/FLOWER/**/*.pt
 logs/E27/*.pkl
+logs/E28/e28b/**/egzamin_*.pkl
+logs/E28/e28b/**/dane_*.npz
+logs/E28/e28b/egzamin_*.pkl
+logs/E28/e28b/dane_*.npz
