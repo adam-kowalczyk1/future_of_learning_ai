@@ -368,7 +368,7 @@ Zmiany ustawienia (progi W-A i H6 bez zmian):
 
 Pilotaż 3 na 198–199 z tymi zmianami. Bieg główny ruszy tylko wtedy, gdy oba roboty przejdą W-A1–W-A3.
 
-### Dopisek 2c (20.12, 09:33 wg zegara systemowego, po pilotażu 3 E28-A, przed biegiem głównym)
+### Dopisek 2c (20.12, 09:28 wg zegara systemowego, po pilotażu 3 E28-A, przed biegiem głównym)
 
 Pilotaż 3 (`logs/E28/e28a/pilot3/`):
 - W-A1 przeszła na obu robotach (ramię 21,9–24,6 tys. px).

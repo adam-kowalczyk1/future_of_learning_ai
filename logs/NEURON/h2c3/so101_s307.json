@@ -1,0 +1,206 @@
+{
+ "platforma": "so101",
+ "seed": 307,
+ "kolejnosc_prawdziwa": [
+  5,
+  3,
+  4,
+  1,
+  2,
+  0
+ ],
+ "n_ok": 958,
+ "czysto": {
+  "kolejnosc": [
+   5,
+   3,
+   4,
+   1,
+   2
+  ],
+  "slabe": [
+   0
+  ],
+  "trafiona": true
+ },
+ "szum": {
+  "0.5": {
+   "kolejnosc": [
+    5,
+    3,
+    4,
+    1,
+    2
+   ],
+   "slabe": [
+    0
+   ],
+   "trafiona": true
+  },
+  "1.0": {
+   "kolejnosc": [
+    5,
+    3,
+    4,
+    1,
+    2
+   ],
+   "slabe": [
+    0
+   ],
+   "trafiona": true
+  },
+  "2.0": {
+   "kolejnosc": [
+    5,
+    3,
+    4,
+    1,
+    2
+   ],
+   "slabe": [
+    0
+   ],
+   "trafiona": true
+  },
+  "5.0": {
+   "kolejnosc": [
+    5,
+    3,
+    4,
+    1,
+    2,
+    0
+   ],
+   "slabe": [],
+   "trafiona": true
+  }
+ },
+ "skale": {
+  "kolejnosc": [
+   5,
+   3,
+   4,
+   1,
+   2,
+   0
+  ],
+  "slabe": [],
+  "trafiona": true,
+  "skale": [
+   -0.256,
+   -0.653,
+   -3.091,
+   2.794,
+   -0.711,
+   -0.369
+  ],
+  "przesuniecia": [
+   0.016,
+   -0.089,
+   0.072,
+   -0.421,
+   -0.455,
+   -0.497
+  ]
+ },
+ "N": {
+  "50": {
+   "kolejnosc": [
+    5,
+    3,
+    4,
+    1,
+    2,
+    0
+   ],
+   "slabe": [],
+   "trafiona": true
+  },
+  "100": {
+   "kolejnosc": [
+    5,
+    3,
+    4,
+    1,
+    0,
+    2
+   ],
+   "slabe": [],
+   "trafiona": true
+  },
+  "200": {
+   "kolejnosc": [
+    5,
+    3,
+    4,
+    1,
+    2,
+    0
+   ],
+   "slabe": [],
+   "trafiona": true
+  },
+  "300": {
+   "kolejnosc": [
+    5,
+    3,
+    4,
+    1,
+    2,
+    0
+   ],
+   "slabe": [],
+   "trafiona": true
+  },
+  "500": {
+   "kolejnosc": [
+    5,
+    3,
+    4,
+    1,
+    2,
+    0
+   ],
+   "slabe": [],
+   "trafiona": true
+  },
+  "1000": {
+   "kolejnosc": [
+    5,
+    3,
+    4,
+    1,
+    2
+   ],
+   "slabe": [
+    0
+   ],
+   "trafiona": true
+  }
+ },
+ "razem": {
+  "kolejnosc": [
+   5,
+   3,
+   4,
+   1,
+   2,
+   0
+  ],
+  "slabe": [],
+  "trafiona": true
+ },
+ "pomieszane": {
+  "kolejnosc": [
+   4,
+   3,
+   0,
+   2,
+   1,
+   5
+  ],
+  "slabe": [],
+  "trafiona": false
+ }
+}

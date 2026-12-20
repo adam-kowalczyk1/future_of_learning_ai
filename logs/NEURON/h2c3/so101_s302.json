@@ -1,0 +1,206 @@
+{
+ "platforma": "so101",
+ "seed": 302,
+ "kolejnosc_prawdziwa": [
+  0,
+  4,
+  3,
+  1,
+  5,
+  2
+ ],
+ "n_ok": 926,
+ "czysto": {
+  "kolejnosc": [
+   0,
+   4,
+   3,
+   1,
+   5
+  ],
+  "slabe": [
+   2
+  ],
+  "trafiona": true
+ },
+ "szum": {
+  "0.5": {
+   "kolejnosc": [
+    0,
+    4,
+    3,
+    1,
+    5
+   ],
+   "slabe": [
+    2
+   ],
+   "trafiona": true
+  },
+  "1.0": {
+   "kolejnosc": [
+    0,
+    4,
+    3,
+    1,
+    5
+   ],
+   "slabe": [
+    2
+   ],
+   "trafiona": true
+  },
+  "2.0": {
+   "kolejnosc": [
+    0,
+    4,
+    3,
+    1,
+    5,
+    2
+   ],
+   "slabe": [],
+   "trafiona": true
+  },
+  "5.0": {
+   "kolejnosc": [
+    0,
+    4,
+    3,
+    1,
+    5
+   ],
+   "slabe": [
+    2
+   ],
+   "trafiona": true
+  }
+ },
+ "skale": {
+  "kolejnosc": [
+   0,
+   4,
+   3,
+   1,
+   5,
+   2
+  ],
+  "slabe": [],
+  "trafiona": true,
+  "skale": [
+   -1.459,
+   0.512,
+   -0.25,
+   -0.751,
+   1.211,
+   -0.358
+  ],
+  "przesuniecia": [
+   0.062,
+   -0.412,
+   -0.075,
+   0.082,
+   0.168,
+   -0.094
+  ]
+ },
+ "N": {
+  "50": {
+   "kolejnosc": [
+    0,
+    4,
+    5,
+    3,
+    1,
+    2
+   ],
+   "slabe": [],
+   "trafiona": false
+  },
+  "100": {
+   "kolejnosc": [
+    0,
+    4,
+    3,
+    1,
+    5,
+    2
+   ],
+   "slabe": [],
+   "trafiona": true
+  },
+  "200": {
+   "kolejnosc": [
+    0,
+    4,
+    3,
+    1,
+    5,
+    2
+   ],
+   "slabe": [],
+   "trafiona": true
+  },
+  "300": {
+   "kolejnosc": [
+    0,
+    4,
+    3,
+    1,
+    2,
+    5
+   ],
+   "slabe": [],
+   "trafiona": true
+  },
+  "500": {
+   "kolejnosc": [
+    0,
+    4,
+    3,
+    1,
+    5,
+    2
+   ],
+   "slabe": [],
+   "trafiona": true
+  },
+  "1000": {
+   "kolejnosc": [
+    0,
+    4,
+    3,
+    1,
+    5
+   ],
+   "slabe": [
+    2
+   ],
+   "trafiona": true
+  }
+ },
+ "razem": {
+  "kolejnosc": [
+   0,
+   4,
+   3,
+   1,
+   2,
+   5
+  ],
+  "slabe": [],
+  "trafiona": true
+ },
+ "pomieszane": {
+  "kolejnosc": [
+   3,
+   1,
+   4,
+   5,
+   2,
+   0
+  ],
+  "slabe": [],
+  "trafiona": false
+ }
+}

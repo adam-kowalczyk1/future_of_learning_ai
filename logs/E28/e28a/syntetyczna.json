@@ -1,0 +1,14 @@
+{
+ "k_faza": {
+  "w_kwadracie": 0.6233656456118273,
+  "poza": 0.0
+ },
+ "k_przeplyw": {
+  "w_kwadracie": 0.8322346852780292,
+  "poza": 0.0
+ },
+ "k_faza_pomieszane": {
+  "w_kwadracie": 0.03675216898713818,
+  "poza": 0.0
+ }
+}

@@ -1,0 +1,193 @@
+{
+ "pilotaz4_przeszedl": {
+  "s198_komenda": true,
+  "s199_enkoder": false
+ },
+ "bieg_glowny": false,
+ "werdykty": {
+  "H6a": "NIEROZSTRZYGNIĘTE (pomiar nie działa: reguła stopu z dopisku 2c)",
+  "H6a-k1": "NIEROZSTRZYGNIĘTE (pomiar nie działa: reguła stopu z dopisku 2c)",
+  "H6a-k2": "NIEROZSTRZYGNIĘTE (pomiar nie działa: reguła stopu z dopisku 2c)",
+  "H6b": "NIEROZSTRZYGNIĘTE (pomiar nie działa: reguła stopu z dopisku 2c)",
+  "H6c": "NIEROZSTRZYGNIĘTE (pomiar nie działa: reguła stopu z dopisku 2c)",
+  "H6d": "NIEROZSTRZYGNIĘTE (pomiar nie działa: reguła stopu z dopisku 2c)"
+ },
+ "opisowo_pilotaz4": {
+  "s198_komenda": {
+   "walidacja": {
+    "frakcja_pikseli_zmienionych": {
+     "ramie": 0.2727707562888609,
+     "cien_ramienia": 0.18102845836490697,
+     "odbicie_ramienia": 0.07570254887404108,
+     "trzymany": 0.14295825771324863,
+     "wiatrak": 0.011767134599504542,
+     "tlo_statyczne": 0.006478669558929863
+    },
+    "rozjazd_przejsciowy_w_szumach": 8.800019624695736,
+    "W_A1_maski": true,
+    "W_A2_zmiana": true,
+    "W_A3_sigma": true,
+    "pomiar_dziala": true
+   },
+   "px": {
+    "ramie": 24607,
+    "cien_ramienia": 23754,
+    "odbicie_ramienia": 20205,
+    "trzymany": 4408,
+    "wiatrak": 4844,
+    "klocek_niezalezny": 4866
+   },
+   "mapy": {
+    "K": {
+     "IoU_ramie": 0.006,
+     "cien_ramienia_w_mapie": 0.001,
+     "odbicie_ramienia_w_mapie": 0.17,
+     "trzymany_w_mapie": 0.0,
+     "wiatrak_w_mapie": 0.711,
+     "klocek_poza_mapa": 0.99
+    },
+    "B": {
+     "IoU_ramie": 0.0,
+     "cien_ramienia_w_mapie": 0.0,
+     "odbicie_ramienia_w_mapie": 0.0,
+     "trzymany_w_mapie": 0.0,
+     "wiatrak_w_mapie": 0.086,
+     "klocek_poza_mapa": 1.0
+    },
+    "K_przeplyw": {
+     "IoU_ramie": 0.165,
+     "cien_ramienia_w_mapie": 0.76,
+     "odbicie_ramienia_w_mapie": 0.505,
+     "trzymany_w_mapie": 0.108,
+     "wiatrak_w_mapie": 0.53,
+     "klocek_poza_mapa": 0.856
+    },
+    "K_pomieszane": {
+     "IoU_ramie": 0.0,
+     "cien_ramienia_w_mapie": 0.0,
+     "odbicie_ramienia_w_mapie": 0.0,
+     "trzymany_w_mapie": 0.0,
+     "wiatrak_w_mapie": 0.0,
+     "klocek_poza_mapa": 1.0
+    }
+   },
+   "punkty_ucznia": {
+    "wszystkie": {
+     "tlo": 160,
+     "ramie": 128,
+     "cien_ramienia": 37,
+     "odbicie_ramienia": 56,
+     "trzymany": 13,
+     "wiatrak": 6,
+     "klocek_niezalezny": 0
+    },
+    "K": {
+     "tlo": 28,
+     "ramie": 1,
+     "cien_ramienia": 1,
+     "odbicie_ramienia": 20,
+     "trzymany": 0,
+     "wiatrak": 5,
+     "klocek_niezalezny": 0
+    },
+    "B": {
+     "tlo": 0,
+     "ramie": 0,
+     "cien_ramienia": 0,
+     "odbicie_ramienia": 0,
+     "trzymany": 0,
+     "wiatrak": 0,
+     "klocek_niezalezny": 0
+    }
+   }
+  },
+  "s199_enkoder": {
+   "walidacja": {
+    "frakcja_pikseli_zmienionych": {
+     "ramie": 0.2920159817351598,
+     "cien_ramienia": 0.08053950793517507,
+     "odbicie_ramienia": 0.07971963974433469,
+     "trzymany": 0.1574220430107527,
+     "wiatrak": 0.012852644836272041,
+     "tlo_statyczne": 0.010203469654322351
+    },
+    "rozjazd_przejsciowy_w_szumach": 10.38182245944597,
+    "W_A1_maski": true,
+    "W_A2_zmiana": false,
+    "W_A3_sigma": true,
+    "pomiar_dziala": false
+   },
+   "px": {
+    "ramie": 21900,
+    "cien_ramienia": 23818,
+    "odbicie_ramienia": 20652,
+    "trzymany": 3720,
+    "wiatrak": 4764,
+    "klocek_niezalezny": 4732
+   },
+   "mapy": {
+    "K": {
+     "IoU_ramie": 0.0,
+     "cien_ramienia_w_mapie": 0.012,
+     "odbicie_ramienia_w_mapie": 0.475,
+     "trzymany_w_mapie": 0.0,
+     "wiatrak_w_mapie": 0.452,
+     "klocek_poza_mapa": 0.992
+    },
+    "B": {
+     "IoU_ramie": 0.0,
+     "cien_ramienia_w_mapie": 0.0,
+     "odbicie_ramienia_w_mapie": 0.0,
+     "trzymany_w_mapie": 0.0,
+     "wiatrak_w_mapie": 0.0,
+     "klocek_poza_mapa": 1.0
+    },
+    "K_przeplyw": {
+     "IoU_ramie": 0.118,
+     "cien_ramienia_w_mapie": 0.709,
+     "odbicie_ramienia_w_mapie": 0.556,
+     "trzymany_w_mapie": 0.183,
+     "wiatrak_w_mapie": 0.244,
+     "klocek_poza_mapa": 0.969
+    },
+    "K_pomieszane": {
+     "IoU_ramie": 0.0,
+     "cien_ramienia_w_mapie": 0.0,
+     "odbicie_ramienia_w_mapie": 0.0,
+     "trzymany_w_mapie": 0.0,
+     "wiatrak_w_mapie": 0.0,
+     "klocek_poza_mapa": 1.0
+    }
+   },
+   "punkty_ucznia": {
+    "wszystkie": {
+     "tlo": 155,
+     "ramie": 114,
+     "cien_ramienia": 41,
+     "odbicie_ramienia": 71,
+     "trzymany": 11,
+     "wiatrak": 8,
+     "klocek_niezalezny": 0
+    },
+    "K": {
+     "tlo": 26,
+     "ramie": 0,
+     "cien_ramienia": 1,
+     "odbicie_ramienia": 48,
+     "trzymany": 0,
+     "wiatrak": 7,
+     "klocek_niezalezny": 0
+    },
+    "B": {
+     "tlo": 2,
+     "ramie": 0,
+     "cien_ramienia": 0,
+     "odbicie_ramienia": 0,
+     "trzymany": 0,
+     "wiatrak": 0,
+     "klocek_niezalezny": 0
+    }
+   }
+  }
+ }
+}

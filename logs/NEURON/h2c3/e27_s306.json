@@ -1,0 +1,202 @@
+{
+ "platforma": "e27",
+ "seed": 306,
+ "kolejnosc_prawdziwa": [
+  1,
+  3,
+  5,
+  4,
+  2,
+  0
+ ],
+ "n_ok": 942,
+ "czysto": {
+  "kolejnosc": [
+   1,
+   3,
+   5,
+   4,
+   2,
+   0
+  ],
+  "slabe": [],
+  "trafiona": true
+ },
+ "szum": {
+  "0.5": {
+   "kolejnosc": [
+    1,
+    3,
+    5,
+    4,
+    2
+   ],
+   "slabe": [
+    0
+   ],
+   "trafiona": true
+  },
+  "1.0": {
+   "kolejnosc": [
+    1,
+    3,
+    5,
+    4,
+    2,
+    0
+   ],
+   "slabe": [],
+   "trafiona": true
+  },
+  "2.0": {
+   "kolejnosc": [
+    1,
+    3,
+    5,
+    4,
+    2,
+    0
+   ],
+   "slabe": [],
+   "trafiona": true
+  },
+  "5.0": {
+   "kolejnosc": [
+    1,
+    3,
+    5,
+    4,
+    2,
+    0
+   ],
+   "slabe": [],
+   "trafiona": true
+  }
+ },
+ "skale": {
+  "kolejnosc": [
+   1,
+   3,
+   5,
+   4,
+   2,
+   0
+  ],
+  "slabe": [],
+  "trafiona": true,
+  "skale": [
+   -0.273,
+   -0.514,
+   2.701,
+   -0.26,
+   -2.179,
+   3.936
+  ],
+  "przesuniecia": [
+   0.036,
+   0.198,
+   0.396,
+   -0.094,
+   0.428,
+   0.196
+  ]
+ },
+ "N": {
+  "50": {
+   "kolejnosc": [
+    1,
+    5,
+    3,
+    4,
+    0,
+    2
+   ],
+   "slabe": [],
+   "trafiona": false
+  },
+  "100": {
+   "kolejnosc": [
+    3,
+    5,
+    1,
+    4,
+    2,
+    0
+   ],
+   "slabe": [],
+   "trafiona": false
+  },
+  "200": {
+   "kolejnosc": [
+    1,
+    3,
+    5,
+    4,
+    2,
+    0
+   ],
+   "slabe": [],
+   "trafiona": true
+  },
+  "300": {
+   "kolejnosc": [
+    1,
+    3,
+    5,
+    4,
+    2,
+    0
+   ],
+   "slabe": [],
+   "trafiona": true
+  },
+  "500": {
+   "kolejnosc": [
+    1,
+    3,
+    5,
+    4,
+    2,
+    0
+   ],
+   "slabe": [],
+   "trafiona": true
+  },
+  "1000": {
+   "kolejnosc": [
+    1,
+    3,
+    5,
+    4,
+    2,
+    0
+   ],
+   "slabe": [],
+   "trafiona": true
+  }
+ },
+ "razem": {
+  "kolejnosc": [
+   1,
+   3,
+   5,
+   4,
+   2,
+   0
+  ],
+  "slabe": [],
+  "trafiona": true
+ },
+ "pomieszane": {
+  "kolejnosc": [
+   2,
+   4,
+   0,
+   3,
+   1,
+   5
+  ],
+  "slabe": [],
+  "trafiona": false
+ }
+}
