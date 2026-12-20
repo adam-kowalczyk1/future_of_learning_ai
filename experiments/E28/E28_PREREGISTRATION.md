@@ -512,3 +512,9 @@ Między progami: NIEROZSTRZYGNIĘTE.
 - odsetek narożników odrzuconych testem lampy.
 
 Werdykty E1–E3 z części E28-B zostają NIEROZSTRZYGNIĘTE, a E1c–E9c to nowe tezy.
+
+### Dopisek 5b (20.12, 14:45 wg zegara systemowego, po części biegu W5c)
+
+- **Pusty model ciała.** Robot 214 przerwał się na kontroli „W5c-pomieszane” (N = 300), bo model ciała był pusty. Poprawka kodu (`e28b.W5_pred`): przy pustym modelu przewidywanie = punkt stoi. Robot 214 przeliczony z zapisanych danych. Progi i tezy bez zmian.
+- **Bieg niepełny.** Moim błędem przy zmianie limitu czasu zatrzymały się roboty 216–219, a 220–223 nie wystartowały. Gotowe są 212–215. Zgodnie z prerejestracją (12 robotów) E1c, E3c, E8c i E9c brzmią NIEROZSTRZYGNIĘTE (bieg niepełny). Liczby z 4 robotów raportuję tylko opisowo.
+- **Dokończenie.** Jeśli dokończę roboty 216–223 tym samym kodem i ustawieniami, werdykt policzę na wszystkich 12 według progów z dopisku 5, bez zmian.

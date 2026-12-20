@@ -1,0 +1,78 @@
+13:10:46 START
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+Traceback (most recent call last):
+  File "/Users/admin/future_of_learning_ai/experiments/E28/w5c.py", line 227, in <module>
+    robot(s, out=out, egz_kat=ek)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/experiments/E28/w5c.py", line 212, in robot
+    M = uczen_W5c(D, ns, s, kol, pm); P[nm] = {t: B.W5_pred(M, *v[:3]) for t, v in q.items()}; info[nm] = M["info"]
+                                                  ~~~~~~~~~^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/Users/admin/future_of_learning_ai/experiments/E28/e28b.py", line 228, in W5_pred
+    c = np.flatnonzero(dist < 5) if (dist < 5).any() else np.argsort(dist)[:5]; c = c[z[c] <= 1.03 * z[c].min()]; kk = np.bincount(k[c].numpy()).argmax(); zz = float(np.median(z[c][k[c].numpy() == kk]))
+                                                                                                     ~~~~~~~~^^
+  File "/Users/admin/miniforge3/lib/python3.14/site-packages/numpy/_core/_methods.py", line 48, in _amin
+    return umr_minimum(a, axis, None, out, keepdims, initial, where)
+ValueError: zero-size array to reduction operation minimum which has no identity
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+13:40:58 212 300 {'W0': (56.0, 59.2, 39.8, 35.2), 'W1': (36.0, 45.3, 22.1, 27.2), 'W1_pomieszane': (59.2, 62.1, 45.1, 41.5), 'W5c': (30.8, 35.1, 13.3, 15.0), 'W5c_pomieszane': (55.2, 65.6, 37.3, 41.0)} kol True
+13:40:59 215 300 {'W0': (66.8, 58.6, 37.1, 35.8), 'W1': (37.8, 43.4, 22.0, 27.8), 'W1_pomieszane': (70.0, 65.4, 41.8, 47.7), 'W5c': (45.7, 41.1, 22.0, 17.5), 'W5c_pomieszane': (68.3, 60.4, 39.0, 37.0)} kol True
+13:41:00 213 300 {'W0': (56.1, 63.1, 31.8, 32.9), 'W1': (33.1, 46.7, 18.9, 33.6), 'W1_pomieszane': (55.3, 69.2, 34.4, 47.4), 'W5c': (23.6, 35.4, 12.8, 20.9), 'W5c_pomieszane': (166.5, 257.1, 141.4, 201.4)} kol True
+13:45:33 212 1000 {'W0': (56.0, 59.2, 39.8, 35.2), 'W1': (31.0, 43.8, 18.1, 26.0), 'W1_pomieszane': (57.6, 62.8, 42.8, 40.6), 'W5c': (15.5, 25.4, 9.4, 15.1), 'W5c_pomieszane': (56.5, 59.7, 40.7, 35.0)} kol True
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+13:45:47 215 1000 {'W0': (66.8, 58.6, 37.1, 35.8), 'W1': (33.3, 38.7, 17.1, 24.9), 'W1_pomieszane': (67.0, 62.1, 43.2, 36.9), 'W5c': (21.9, 26.1, 14.0, 14.2), 'W5c_pomieszane': (69.5, 62.4, 43.5, 39.7)} kol False
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+13:46:07 213 1000 {'W0': (56.1, 63.1, 31.8, 32.9), 'W1': (28.0, 40.6, 15.8, 25.3), 'W1_pomieszane': (57.4, 65.5, 33.9, 35.3), 'W5c': (14.2, 20.3, 5.9, 11.2), 'W5c_pomieszane': (56.5, 64.0, 31.5, 34.3)} kol False
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+14:38:34 LIMIT
+xargs: .venv/bin/python: terminated with signal 15; aborting
+xargs: .venv/bin/python: terminated with signal 15; aborting
+xargs: .venv/bin/python: terminated with signal 15; aborting
+xargs: .venv/bin/python: terminated with signal 15; aborting
+Process SpawnProcess-1:
+14:38:34 KONIEC
+14:38:35 limit 2 h zastąpiony twardym stopem o 16:30 (obciążenie maszyny przez inne programy)

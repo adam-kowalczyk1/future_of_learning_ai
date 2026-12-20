@@ -223,6 +223,8 @@ def W5_pred(M, u0, e0, e1):
     """Model ciała = chmura punktów ucznia (tory zgodne z łańcuchem) w układzie odniesienia. Dla piksela zapytania: rzut chmury przy e0,
     punkty w promieniu 5 px, przednie (głębokość ≤ 1,03 × najmniejszej), człon = najczęstszy wśród nich, głębokość = mediana; potem ruch tego członu e0 → e1."""
     L, Xr, k = M["L"], M["Xr"], M["k"]; T = lambda a: torch.tensor(np.asarray(a), dtype=torch.float32); out = []
+    if len(Xr) == 0:  # dopisek 5: pusty model ciała → uczeń nie przewiduje ruchu (punkt stoi)
+        return np.asarray(u0, float).copy()
     for i in range(len(u0)):
         e = T(e0[i] - M["em"]).expand(len(Xr), 6); X = L.ruch(Xr, e, k); uv = L.rzut(X).numpy(); z = X[:, 2].numpy(); dist = np.linalg.norm(uv - u0[i], axis=1)
         c = np.flatnonzero(dist < 5) if (dist < 5).any() else np.argsort(dist)[:5]; c = c[z[c] <= 1.03 * z[c].min()]; kk = np.bincount(k[c].numpy()).argmax(); zz = float(np.median(z[c][k[c].numpy() == kk]))

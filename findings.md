@@ -4528,3 +4528,21 @@ Raport: `experiments/E28/E28_ETAP2_RAPORT.md`; prerejestracja: dopiski 2, 2b, 2c
 - reguła członów: trafna u 51–76% jednoznacznych torów ramienia (a nie 9%).
 
 Wynik samego ucznia bez zmian.
+
+## 1zz-I. E28 etap 4: łańcuch z obrazu po oddzieleniu cieni i członów (2026-12-20 14:45, zegar systemowy)
+
+`[VERIFIED]` (`logs/E28/analiza_w5c.json`, przeliczone niezależnie z `s*_n1000_przewidywania.npz`; raport `experiments/E28/E28_ETAP4_W5C.md`).
+
+- **W5c:**
+  - zmiany lampy w dzieciństwie (test „przesuwa się bez mojego ruchu” odrzuca 85% narożników cienia i 7% ramienia);
+  - gładkie śledzenie z kontrolą w przód i z powrotem;
+  - człon toru z gęstości jego punktu w układzie członu przez wiele odcinków.
+- **Świeże roboty 212–215** (4 z 12 zaplanowanych; bieg przerwany moim błędem), N = 1000, średnie px T0/T3:
+  - W5c: 16,1 / 22,8 (mediany 8,3 / 12,7);
+  - MLP na tych samych torach: 31,6 / 40,8;
+  - punkt stoi: 59,2 / 59,5;
+  - przetasowane enkodery: ≈ punkt stoi;
+  - W5c lepszy od MLP na T3 u 4/4 robotów.
+- **Werdykty E1c, E3c, E8c, E9c:** NIEROZSTRZYGNIĘTE (bieg niepełny). Na 4 robotach wszystkie liczby leżą po stronie POTWIERDZONE.
+- **Diagnostyka:** z prawdziwymi torami i członami łańcuch daje 1,9 / 2,4 px. Pozostała strata W5c to przypisanie członów.
+- **Do zrobienia:** roboty 216–223 (ok. 75 min bez obciążenia maszyny).
