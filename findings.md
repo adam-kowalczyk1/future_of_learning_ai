@@ -4521,3 +4521,10 @@ Raport: `experiments/E28/E28_ETAP2_RAPORT.md`; prerejestracja: dopiski 2, 2b, 2c
   - tylko 38–46% ruchomych punktów ucznia leży na ramieniu (reszta głównie cienie);
   - błąd śledzenia rośnie z p90 13 px po 1 interakcji do 101 px po 5. Przepływ wygładzony z kontrolą w przód i z powrotem: 4,8 i 11,6 px.
 - **Wniosek:** wąskim gardłem jest percepcja (przypisanie do członów, cienie, śledzenie), nie klasa modelu. Następny krok: oddzielić cienie (zdarzenia lampy albo sztywność) i wyznaczać człony grupowaniem ruchu.
+
+**Korekta do 1zz-H (2026-12-20 12:49).** W diagnostyce prawdziwe człony były przesunięte o 1–2, bo do ciał ramienia należą też podstawa i mocowanie kamery. Po poprawce (`logs/E28/w5c/diagnoza/poprawka.json`), mediana T0 / T3:
+- prawdziwe tory i człony: 1,9 / 2,4 px (a nie 7,5 / 9,4);
+- tory ucznia z prawdziwymi członami: 9,2 / 15,0 px przy dawnym śledzeniu i 6,6 / 7,5 px przy gładkim z kontrolą w przód i z powrotem;
+- reguła członów: trafna u 51–76% jednoznacznych torów ramienia (a nie 9%).
+
+Wynik samego ucznia bez zmian.

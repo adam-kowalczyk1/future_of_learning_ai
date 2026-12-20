@@ -1,0 +1,94 @@
+{
+ "prog_lampy_px": 1.0,
+ "test_lampy": {
+  "ramie": {
+   "n": 2889,
+   "odrzucone": 0.071,
+   "mediana_przesuniecia": 0.25
+  },
+  "cien": {
+   "n": 1306,
+   "odrzucone": 0.846,
+   "mediana_przesuniecia": 4.51
+  },
+  "przedmiot": {
+   "n": 2185,
+   "odrzucone": 0.121,
+   "mediana_przesuniecia": 0.2
+  },
+  "tlo": {
+   "n": 3758,
+   "odrzucone": 0.416,
+   "mediana_przesuniecia": 0.52
+  }
+ },
+ "sledzenie_na_ramieniu": {
+  "1": {
+   "mediana": 0.25,
+   "p90": 5.4,
+   "n": 1663
+  },
+  "2": {
+   "mediana": 1.36,
+   "p90": 8.9,
+   "n": 1166
+  },
+  "5": {
+   "mediana": 3.33,
+   "p90": 14.4,
+   "n": 561
+  }
+ },
+ "grupy": {
+  "liczba": 40,
+  "tory": 416,
+  "tory_na_ramieniu": 0.606,
+  "kategorie": {
+   "ramie": 289,
+   "cien": 15,
+   "przedmiot": 8,
+   "tlo": 104
+  },
+  "czystosc_wazona": 0.565,
+  "jednoznaczne_trafne": 0.579,
+  "do_dop_rownowazne": 0.42,
+  "tory_jednoznaczne": 38,
+  "tory_do_dop": 88
+ },
+ "W5c_info": {
+  "tory_w_grupach": 416,
+  "grupy": 40,
+  "tory_do_dopasowania": 88,
+  "tory_jednoznaczne": 38,
+  "w_modelu": 37,
+  "mediana_straty_dopasowania": 0.5444533228874207,
+  "czas_s": 19.479746103286743,
+  "k_hist": [
+   0,
+   15,
+   11,
+   11,
+   0,
+   0,
+   0
+  ],
+  "skale": [
+   1.5,
+   1.5,
+   2.1659998893737793,
+   0.9340000152587891,
+   1.7920000553131104,
+   1.5
+  ]
+ },
+ "egzamin_mediana_px": {
+  "T0": {
+   "W5c": 14.2,
+   "W0": 26.0
+  },
+  "T3": {
+   "W5c": 21.7,
+   "W0": 32.2
+  }
+ }
+}

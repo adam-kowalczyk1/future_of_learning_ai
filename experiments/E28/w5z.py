@@ -50,6 +50,51 @@ def _sub(Tr, m):
     return {q: v[m] for q, v in Tr.items() if torch.is_tensor(v)}
 
 
+MARG = (4.0, 3.0, 2.0)
+GEST = (4.0, 0.03, 3)  # kandydat (tor, k): strata < 4 i ≤ min + max(1, 0,5·min); promień = 3% mediany głębokości; ≥ 3 sąsiadów z innych odcinków
+
+
+@torch.no_grad()
+def gestosc(L, Tr, Ls, Ds, rundy=3):
+    """Człon toru = ten, przy którym jego punkt w układzie odniesienia członu ma najwięcej sąsiadów (ten sam człon, INNE odcinki, czyli inne pozy).
+    Przy złym członie punkty z różnych póz się rozjeżdżają, przy dobrym nakładają (spójność 3D przez całe dzieciństwo)."""
+    n = len(Ls); mn = Ls.min(1).values; kand = (Ls < GEST[0]) & (Ls <= mn[:, None] + torch.clamp(0.5 * mn[:, None], min=1.0)); ti, ki = torch.nonzero(kand, as_tuple=True)
+    X = L.ruch(L.wstecz(Tr["u0"][ti], Ds[ti, ki]), Tr["e0"][ti], ki, True); rho = GEST[1] * float(Ds[ti, ki].median()); seg = torch.as_tensor(Tr["seg"])[ti]
+    akt = torch.ones(len(ti), dtype=torch.bool)  # start: wszyscy kandydaci liczą się jako sąsiedzi (bez samowzmacniania pierwszego wyboru)
+    for _ in range(rundy):
+        g = torch.zeros(len(ti))
+        for a in range(0, len(ti), 2000):
+            dd = torch.cdist(X[a:a + 2000], X[akt]); sam = (ki[a:a + 2000, None] == ki[akt][None]) & (seg[a:a + 2000, None] != seg[akt][None])
+            g[a:a + 2000] = ((dd < rho) & sam).sum(1).float()
+        sc = g - 1e-3 * Ls[ti, ki]  # remis: mniejsza strata
+        naj = torch.full((n,), -1e9); naj.scatter_reduce_(0, ti, sc, reduce="amax"); akt = sc >= naj[ti]
+    k = torch.zeros(n, dtype=torch.long); gg = torch.zeros(n); k[ti[akt]] = ki[akt]; gg[ti[akt]] = (sc[akt] + 1e-3 * Ls[ti[akt], ki[akt]]).round()
+    return k, (k > 0) & (gg >= GEST[2])  # człon wygrywa, gdy jego strata < 4 i następna > 3 × ta + 2
+
+
+def przy_kazdym_czlonie(L, Tr, sk):
+    """Strata toru przy każdym członie k = 1..6, z głębokością dopasowaną osobno (siatka, potem LBFGS głębokości przy zamrożonym łańcuchu). → [n, 7] (k = 0: inf)."""
+    n = len(Tr["u0"]); Ls = torch.full((n, 7), float("inf")); Ds = torch.ones(n, 7)
+    for p in L.parameters():
+        p.requires_grad_(False)
+    for k in range(1, 7):
+        kk = torch.full((n,), k)
+        with torch.no_grad():
+            naj = torch.full((n,), float("inf")); dd = torch.ones(n)
+            for d in B.DG * sk:
+                l = B._strata(L.przewiduj(Tr["u0"], d.expand(n), Tr["e0"], Tr["Et"], kk), Tr["Ut"], Tr["wa"]); b = l < naj; naj[b], dd[b] = l[b], d
+        ld = torch.nn.Parameter(dd.log()); o = torch.optim.LBFGS([ld], max_iter=50, line_search_fn="strong_wolfe")
+
+        def zam():
+            o.zero_grad(); q = B._strata(L.przewiduj(Tr["u0"], ld.exp(), Tr["e0"], Tr["Et"], kk), Tr["Ut"], Tr["wa"]).sum(); q.backward(); return q
+        o.step(zam)
+        with torch.no_grad():
+            Ls[:, k] = B._strata(L.przewiduj(Tr["u0"], ld.exp(), Tr["e0"], Tr["Et"], kk), Tr["Ut"], Tr["wa"]); Ds[:, k] = ld.exp()
+    for p in L.parameters():
+        p.requires_grad_(True)
+    return Ls, Ds
+
+
 def W5z(D, ns, seed, kol, Tr=None, starty=8, max_torow=4000):
     t0 = time.time(); em = D["E"][:ns].reshape(-1, 6).mean(0) if D is not None else 0.0; Tr = Tr if Tr is not None else B.tory(D, ns, em)
     dol, gora, do_dop, jedn = etykiety(Tr, kol); r = np.random.default_rng([seed, 21]); idx = np.flatnonzero(do_dop.numpy()); idx = r.permutation(idx)[:max_torow]
@@ -68,12 +113,10 @@ def W5z(D, ns, seed, kol, Tr=None, starty=8, max_torow=4000):
     S2 = _sub(S, ok); ld2 = torch.nn.Parameter(ld.data[ok].clone()); _lbfgs(L, ld2, S2, kS[ok], 300)
     # model ciała: człon toru = ten, który przy dopasowanym łańcuchu wyraźnie najlepiej tłumaczy jego ruch (margines), albo jednoznaczny z danych
     if WYBOR_CZLONU == "margines":
-        with torch.no_grad():
-            n = len(Tr["u0"]); Ls = torch.full((n, 7), float("inf")); sk = float(ld2.exp().median())
-            for k in range(1, 7):
-                for d in B.DG * sk:
-                    Ls[:, k] = torch.minimum(Ls[:, k], B._strata(L.przewiduj(Tr["u0"], d.expand(n), Tr["e0"], Tr["Et"], torch.full((n,), k)), Tr["Ut"], Tr["wa"]))
-            s2, i2 = Ls.sort(1); jedn = (s2[:, 0] < 4.0) & (s2[:, 1] > 3 * s2[:, 0] + 2.0); dol = i2[:, 0]
+        Ls, Ds = przy_kazdym_czlonie(L, Tr, float(ld2.exp().median()))
+        s2, i2 = Ls.sort(1); jedn = (s2[:, 0] < MARG[0]) & (s2[:, 1] > MARG[1] * s2[:, 0] + MARG[2]); dol = i2[:, 0]
+    if WYBOR_CZLONU == "gestosc":
+        Ls, Ds = przy_kazdym_czlonie(L, Tr, float(ld2.exp().median())); dol, jedn = gestosc(L, Tr, Ls, Ds)
     J = _sub(Tr, jedn); kJ = dol[jedn]; ldJ = torch.nn.Parameter(torch.zeros(int(jedn.sum())))
     for p in L.parameters():
         p.requires_grad_(False)

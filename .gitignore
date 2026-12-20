@@ -25,3 +25,7 @@ logs/E28/e28b/dane_*.npz
 logs/E28/w5z/**/dane*.npz
 logs/E28/w5z/**/egzamin_*.pkl
 logs/E28/w5z/diagnoza/*.npz
+logs/E28/w5c/**/dane*.npz
+logs/E28/w5c/**/egzamin_*.pkl
+logs/E28/w5c/dane*.npz
+logs/E28/w5c/egzamin_*.pkl

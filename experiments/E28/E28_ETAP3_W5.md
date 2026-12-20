@@ -83,3 +83,37 @@ Próby, które nie pomogły (zostają w plikach):
 3. **Lepsze śledzenie jako stała część ucznia:** przepływ wygładzony z kontrolą „w przód i z powrotem”.
 
 Koszt etapu: ok. 45 min obliczeń. Razem dziś ok. 2 h 45 min z budżetu 7 h, 0 USD.
+
+## Korekta (2026-12-20 12:49, zegar systemowy): błąd w prawdzie diagnostycznej
+
+W diagnostyce z sekcji 3 prawdziwy człon punktu wyznaczałem przez numerowanie kolejnych id ciał MuJoCo od 1. Do ciał ramienia należy jednak podstawa (bez przegubu) oraz mocowanie kamery na chwytaku. Przez to wszystkie człony prawdy były przesunięte o 1, a szczęka chwytaka o 2.
+
+Poprawne przypisanie:
+
+| ciało | człon |
+|---|---|
+| podstawa | 0 |
+| bark | 1 |
+| ramię | 2 |
+| przedramię | 3 |
+| nadgarstek | 4 |
+| chwytak i mocowanie kamery | 5 |
+| szczęka | 6 |
+
+Kod poprawki: `w5c.czlon_prawdziwy`. Przeliczenie z tych samych zapisanych danych: `experiments/E28/diagnoza_poprawka.py` → `logs/E28/w5c/diagnoza/poprawka.json`.
+
+Poprawione liczby (robot 199, N = 300, mediana T0 / T3; punkt stoi 26,0 / 32,2):
+
+| | śledzenie jak e28b | śledzenie gładkie + w przód i z powrotem |
+|---|---|---|
+| prawdziwe tory i prawdziwe człony | **1,9 / 2,4** (było błędnie 7,5 / 9,4) | 1,9 / 2,3 |
+| tory ucznia, prawdziwe człony | 9,2 / 15,0 (było błędnie 12,5 / 19,5) | 6,6 / 7,5 |
+| tory i człony ucznia | 20,0 / 27,0 | 16,3 / 23,9 |
+| reguła członów: trafne wśród jednoznacznych torów ramienia | 51% (było błędnie 9%) | 76% |
+
+Wniosek z sekcji 3 trzyma się, a nawet staje się wyraźniejszy:
+- sam model łańcucha jest bardzo dobry;
+- przy gładkim śledzeniu tory ucznia wystarczają;
+- większość straty bierze się z przypisania członów.
+
+Wyniki samego ucznia z sekcji 2 i z pliku `proba.json` nie zależały od prawdy i są bez zmian.

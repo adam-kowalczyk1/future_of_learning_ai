@@ -448,3 +448,67 @@ Progi ustawione na danych syntetycznych: ruch ≥ 4 px, stoi ≤ 0,6 px, zmiana 
 **Diagnostyka** po stronie eksperymentatora (`diagnoza_w5z.py`, `diagnoza_sledzenia.py`, `diagnoza_w5z_proba.py`): prawdziwe położenie i człon punktów ucznia z kotwic. Służy tylko do znalezienia przyczyny, nie do werdyktu.
 
 Wyniki: `logs/E28/w5z/`. Opis: `experiments/E28/E28_ETAP3_W5.md`.
+
+## Dopisek 5 (20.12, 13:10 wg zegara systemowego): W5c — oddzielenie cieni i członów; prerejestracja na świeżych robotach 212–223, przed jakimkolwiek wynikiem na nich
+
+Polecenie użytkownika: „oddziel cienie i człony”. Projekt i ustawienia wybrane na danych diagnostycznych i pilotażu robotów 198–199. Robotów 200–223 przy tym nie używałem.
+
+**Korekta wcześniejszej diagnostyki:** prawdziwe człony w `diagnoza_w5z.py` i `diagnoza_sledzenia.py` były przesunięte o 1–2. Poprawione w `w5c.czlon_prawdziwy`, przeliczone w `logs/E28/w5c/diagnoza/poprawka.json`. Po korekcie (robot 199, N = 300, mediana T0 / T3):
+- prawdziwe tory i człony: 1,9 / 2,4 px;
+- tory ucznia z gładkim śledzeniem, prawdziwe człony: 6,6 / 7,5 px;
+- tory i człony ucznia: 16,3 / 23,9 px.
+
+Wąskim gardłem jest przypisanie członów.
+
+**Świat W5c:** na początku każdego odcinka (co 5 interakcji) eksperymentator zmienia kierunek obu lamp i od razu je przywraca:
+- górna lampa odchylona o 20–35°;
+- boczna przesunięta o 15–30 cm.
+
+Uczeń widzi jedną dodatkową klatkę. Egzamin jest bez zmian (lampy domyślne, ten sam `e28b.egzamin`).
+
+**Uczeń W5c** (`experiments/E28/w5c.py`, `w5z.py`), wyłącznie z RGB, enkoderów, komend i czasu:
+1. **Test lampy:** narożnik, który przy zmianie lamp przesuwa się o ≥ 1 px, choć ciało stoi, nie jest ciałem. Na diagnostyce odrzuca 85% narożników na cieniach i 7% na ramieniu.
+2. **Śledzenie:** DIS z propagacją i wygładzaniem, z kontrolą w przód i z powrotem (3 px).
+3. **Kolejność:** reguła zagnieżdżenia na torach po teście lampy.
+4. **Łańcuch:** dopasowanie W5z (etykiety pewne dla przewidywania, 8 startów LBFGS).
+5. **Człon toru:** ten, przy którym jego punkt w układzie odniesienia członu ma najwięcej sąsiadów z innych odcinków (promień 2% mediany głębokości). Do modelu ciała wchodzi przy ≥ max(3, 3·odcinki/60) sąsiadach.
+
+**Porównania na tych samych danych dzieciństwa:**
+- W0 (punkt stoi);
+- W1 (MLP na torach W5c);
+- W1-pomieszane i W5c-pomieszane (enkodery przetasowane między odcinkami).
+
+**Pilotaż** (`logs/E28/w5c/pilot/`, poza werdyktem). N = 1000, po ostatecznej zmianie progu sąsiadów; średnie T0 / T3 w px:
+
+| uczeń | robot 198 | robot 199 |
+|---|---|---|
+| W5c | 21,9 / 24,6 | 16,3 / 21,5 |
+| W1 | 35,3 / 39,9 | 34,5 / 44,7 |
+| W0 | 61,4 / 58,5 | 58,0 / 63,5 |
+
+**Roboty:** 212–223 (świeże), N = 300 i 1000, 4 roboty naraz.
+
+**Miary:** jak w dopisku 3:
+- błąd zestawu = średnia odległość w px;
+- stosunki = mediana po robotach ze stosunków liczonych dla każdego robota osobno.
+
+| Nr | Teza (N = 1000) | POTWIERDZONE | ODRZUCONE |
+|---|---|---|---|
+| E1c | struktura z obrazu ekstrapoluje lepiej niż MLP: W5c T3 < W1 T3 | przedział 95% (bootstrap mediany różnic par) < 0 | przedział > 0 |
+| E3c | wynik E27.1 przeżywa zejście na obraz: W5c T3 / W5c T0 | ≤ 3 | > 6 |
+| E8c | W5c co najmniej o połowę lepszy niż punkt stoi: W5c T0 / W0 T0 | ≤ 0,5 | ≥ 0,75 |
+| E9c | kontrola: przetasowane enkodery niszczą W5c: W5c-pomieszane T0 / W0 T0 | ≥ 0,9 | ≤ 0,6 |
+
+Między progami: NIEROZSTRZYGNIĘTE.
+
+**Przewidywania:** E1c 0,8; E3c 0,85; E8c 0,75; E9c 0,9.
+
+**Opisowo:**
+- mediany błędów;
+- T1 (stany niewidziane) i T2 (4–6 kanałów naraz);
+- N = 300;
+- reguła zagnieżdżenia na torach po teście lampy;
+- kategorie punktów ucznia;
+- odsetek narożników odrzuconych testem lampy.
+
+Werdykty E1–E3 z części E28-B zostają NIEROZSTRZYGNIĘTE, a E1c–E9c to nowe tezy.

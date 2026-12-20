@@ -1,0 +1,95 @@
+{
+ "W0_mediana_px": {
+  "T0": 26.0,
+  "T3": 32.2
+ },
+ "surowe": {
+  "bez_lampy": {
+   "poruszone": 7052,
+   "na_ramieniu": 0.333,
+   "jednoznaczne": 822,
+   "jednoznaczne_na_ramieniu": 0.293,
+   "jednoznaczne_trafne_na_ramieniu": 0.506,
+   "tory_ucznia_prawdziwe_czlony": {
+    "mediana_straty": 18.92,
+    "w_modelu": 405,
+    "egzamin_mediana_px": {
+     "T0": 9.2,
+     "T3": 15.0
+    }
+   },
+   "tory_i_czlony_ucznia": {
+    "mediana_straty": 12.33,
+    "w_modelu": 411,
+    "egzamin_mediana_px": {
+     "T0": 20.0,
+     "T3": 27.0
+    }
+   }
+  },
+  "prawdziwe_tory_prawdziwe_czlony": {
+   "mediana_straty": 0.15,
+   "w_modelu": 1893,
+   "egzamin_mediana_px": {
+    "T0": 1.9,
+    "T3": 2.4
+   }
+  }
+ },
+ "gladkie_lampa": {
+  "bez_lampy": {
+   "poruszone": 3466,
+   "na_ramieniu": 0.411,
+   "jednoznaczne": 232,
+   "jednoznaczne_na_ramieniu": 0.427,
+   "jednoznaczne_trafne_na_ramieniu": 0.758,
+   "tory_ucznia_prawdziwe_czlony": {
+    "mediana_straty": 1.9,
+    "w_modelu": 959,
+    "egzamin_mediana_px": {
+     "T0": 6.6,
+     "T3": 7.5
+    }
+   },
+   "tory_i_czlony_ucznia": {
+    "mediana_straty": 2.08,
+    "w_modelu": 288,
+    "egzamin_mediana_px": {
+     "T0": 16.3,
+     "T3": 23.9
+    }
+   }
+  },
+  "test_lampy": {
+   "poruszone": 2264,
+   "na_ramieniu": 0.61,
+   "jednoznaczne": 154,
+   "jednoznaczne_na_ramieniu": 0.597,
+   "jednoznaczne_trafne_na_ramieniu": 0.772,
+   "tory_ucznia_prawdziwe_czlony": {
+    "mediana_straty": 1.83,
+    "w_modelu": 926,
+    "egzamin_mediana_px": {
+     "T0": 6.8,
+     "T3": 7.2
+    }
+   },
+   "tory_i_czlony_ucznia": {
+    "mediana_straty": 1.66,
+    "w_modelu": 221,
+    "egzamin_mediana_px": {
+     "T0": 15.0,
+     "T3": 19.0
+    }
+   }
+  },
+  "prawdziwe_tory_prawdziwe_czlony": {
+   "mediana_straty": 0.16,
+   "w_modelu": 1903,
+   "egzamin_mediana_px": {
+    "T0": 1.9,
+    "T3": 2.3
+   }
+  }
+ }
+}
