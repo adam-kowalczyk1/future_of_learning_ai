@@ -2996,3 +2996,5 @@ Protokół, modele, egzaminy i kryteria PM1–PM2 (+ P1–P8 z E27 bez zmian), H
   - E28-A bez biegu głównego (reguła stopu), H6a–H6d NIEROZSTRZYGNIĘTE;
   - E28-B: E2z POTWIERDZONE 12/12, E4 ODRZUCONE, E1–E3 i E5 NIEROZSTRZYGNIĘTE (implementacja W5 / reguła 3D).
 - Szczegóły: findings 1zz-G.
+
+**Dopisek 3 do Iteracji 133 (2026-12-20 11:54, zegar systemowy).** Próba naprawy W5 (dopisek 4 w `experiments/E28/E28_PREREGISTRATION.md`): tylko syntetyka i roboty pilotażowe, bez biegu głównego, werdykty bez zmian. Szczegóły: findings 1zz-H.

@@ -1,0 +1,76 @@
+{
+ "czlony_ciala_id": [
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13
+ ],
+ "blad_sledzenia_px": {
+  "po_1_interakcjach": {
+   "mediana": 0.41041049361228943,
+   "p90": 13.266679763793945,
+   "n": 2410
+  },
+  "po_2_interakcjach": {
+   "mediana": 2.858804225921631,
+   "p90": 43.2592887878418,
+   "n": 2127
+  },
+  "po_3_interakcjach": {
+   "mediana": 5.683992862701416,
+   "p90": 55.669918060302734,
+   "n": 1966
+  },
+  "po_4_interakcjach": {
+   "mediana": 6.776700496673584,
+   "p90": 65.95584869384766,
+   "n": 1921
+  },
+  "po_5_interakcjach": {
+   "mediana": 10.921814918518066,
+   "p90": 101.15062713623047,
+   "n": 1815
+  }
+ },
+ "tory_poruszone": 7052,
+ "poruszone_na_ramieniu": 0.37918320298194885,
+ "etykiety": {
+  "jednoznaczne": 822,
+  "jednoznaczne_na_ramieniu": 0.3479318618774414,
+  "jednoznaczne_trafne": 0.09002432972192764,
+  "do_dopasowania": 1509,
+  "do_dop_na_ramieniu": 0.33797216415405273
+ },
+ "prawdziwe_tory_prawdziwe_czlony": {
+  "mediana_straty": 1.4057756662368774,
+  "w_modelu": 1411,
+  "egzamin_mediana_px": {
+   "T0": 7.5002785281773985,
+   "T3": 9.408624629949706
+  }
+ },
+ "tory_ucznia_prawdziwe_czlony": {
+  "mediana_straty": 18.37834930419922,
+  "w_modelu": 442,
+  "egzamin_mediana_px": {
+   "T0": 12.51716152942343,
+   "T3": 19.518941713710767
+  }
+ },
+ "tory_ucznia_czlony_z_reguly_jednoznaczne": {
+  "mediana_straty": 14.631678581237793,
+  "w_modelu": 187,
+  "egzamin_mediana_px": {
+   "T0": 23.90241917549384,
+   "T3": 34.58233439419912
+  }
+ },
+ "W0_mediana_px": {
+  "T0": 25.95466296812392,
+  "T3": 32.23002671514175
+ }
+}

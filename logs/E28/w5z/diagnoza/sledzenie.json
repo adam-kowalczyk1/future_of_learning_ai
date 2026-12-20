@@ -1,0 +1,131 @@
+{
+ "surowy": {
+  "blad": {
+   "1": {
+    "mediana": 0.41,
+    "p90": 13.3,
+    "zachowane_na_ramieniu": 2410
+   },
+   "2": {
+    "mediana": 2.86,
+    "p90": 43.3,
+    "zachowane_na_ramieniu": 2127
+   },
+   "5": {
+    "mediana": 10.92,
+    "p90": 101.2,
+    "zachowane_na_ramieniu": 1815
+   }
+  },
+  "odcinek_1": {
+   "poruszone": 3739,
+   "poruszone_na_ramieniu": 0.417,
+   "do_dop": 786,
+   "do_dop_rownowazne_prawdzie": 0.393,
+   "jednoznaczne": 20,
+   "jednoznaczne_trafne": 0.0
+  },
+  "odcinek_2": {
+   "poruszone": 5483,
+   "poruszone_na_ramieniu": 0.41,
+   "do_dop": 1116,
+   "do_dop_rownowazne_prawdzie": 0.298,
+   "jednoznaczne": 89,
+   "jednoznaczne_trafne": 0.034
+  },
+  "odcinek_5": {
+   "poruszone": 7052,
+   "poruszone_na_ramieniu": 0.379,
+   "do_dop": 1509,
+   "do_dop_rownowazne_prawdzie": 0.151,
+   "jednoznaczne": 822,
+   "jednoznaczne_trafne": 0.09
+  }
+ },
+ "gladki": {
+  "blad": {
+   "1": {
+    "mediana": 0.27,
+    "p90": 10.8,
+    "zachowane_na_ramieniu": 2410
+   },
+   "2": {
+    "mediana": 2.28,
+    "p90": 39.4,
+    "zachowane_na_ramieniu": 2127
+   },
+   "5": {
+    "mediana": 8.95,
+    "p90": 106.7,
+    "zachowane_na_ramieniu": 1815
+   }
+  },
+  "odcinek_1": {
+   "poruszone": 3582,
+   "poruszone_na_ramieniu": 0.427,
+   "do_dop": 753,
+   "do_dop_rownowazne_prawdzie": 0.405,
+   "jednoznaczne": 16,
+   "jednoznaczne_trafne": 0.0
+  },
+  "odcinek_2": {
+   "poruszone": 5259,
+   "poruszone_na_ramieniu": 0.418,
+   "do_dop": 1118,
+   "do_dop_rownowazne_prawdzie": 0.296,
+   "jednoznaczne": 96,
+   "jednoznaczne_trafne": 0.021
+  },
+  "odcinek_5": {
+   "poruszone": 6722,
+   "poruszone_na_ramieniu": 0.393,
+   "do_dop": 1531,
+   "do_dop_rownowazne_prawdzie": 0.153,
+   "jednoznaczne": 868,
+   "jednoznaczne_trafne": 0.092
+  }
+ },
+ "gladki_fb": {
+  "blad": {
+   "1": {
+    "mediana": 0.14,
+    "p90": 4.8,
+    "zachowane_na_ramieniu": 2075
+   },
+   "2": {
+    "mediana": 0.81,
+    "p90": 8.0,
+    "zachowane_na_ramieniu": 1513
+   },
+   "5": {
+    "mediana": 2.2,
+    "p90": 11.6,
+    "zachowane_na_ramieniu": 781
+   }
+  },
+  "odcinek_1": {
+   "poruszone": 1959,
+   "poruszone_na_ramieniu": 0.456,
+   "do_dop": 397,
+   "do_dop_rownowazne_prawdzie": 0.466,
+   "jednoznaczne": 11,
+   "jednoznaczne_trafne": 0.0
+  },
+  "odcinek_2": {
+   "poruszone": 2803,
+   "poruszone_na_ramieniu": 0.462,
+   "do_dop": 543,
+   "do_dop_rownowazne_prawdzie": 0.387,
+   "jednoznaczne": 43,
+   "jednoznaczne_trafne": 0.023
+  },
+  "odcinek_5": {
+   "poruszone": 3466,
+   "poruszone_na_ramieniu": 0.45,
+   "do_dop": 422,
+   "do_dop_rownowazne_prawdzie": 0.204,
+   "jednoznaczne": 231,
+   "jednoznaczne_trafne": 0.108
+  }
+ }
+}

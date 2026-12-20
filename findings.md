@@ -4506,3 +4506,18 @@ Raport: `experiments/E28/E28_ETAP2_RAPORT.md`; prerejestracja: dopiski 2, 2b, 2c
 - **Wniosek dla pytania o neuron fazowy:** jako reprezentacja nic nie dodaje (H0, H1), a w obrazie widzi tylko ruchy rzędu ułamka długości fali (E28-A, opisowo). Nowe i potwierdzone są dwie tanie reguły kolejności:
   - z nawiasu Liego przy pomiarze 3D (H2c3);
   - z zagnieżdżenia przy samym obrazie (E2z).
+
+## 1zz-H. E28 etap 3: próba naprawy łańcucha z obrazu (2026-12-20 11:54, zegar systemowy)
+
+`[VERIFIED]` (`logs/E28/w5z/`; raport `experiments/E28/E28_ETAP3_W5.md`). Bez werdyktów: tylko syntetyka i roboty pilotażowe.
+
+- **Syntetyka:** W5z przechodzi (mediana 3,4–5,2 px na T0 i 4,5–6,3 na T3 wobec 27–39 i 27–55 dla „punkt stoi”).
+- **Prawdziwy obraz:** W5z ≈ MLP (T0 36,6–40,9 wobec 35,3–36,4 px).
+- **Diagnostyka (robot 199, wiedza uprzywilejowana tylko do diagnozy):**
+  - prawdziwe tory i człony: 7,5 / 9,4 px;
+  - tory ucznia z prawdziwymi członami: 12,5 / 19,5 px;
+  - tory i człony ucznia: 23,9 / 34,6 px;
+  - punkt stoi: 26,0 / 32,2 px;
+  - tylko 38–46% ruchomych punktów ucznia leży na ramieniu (reszta głównie cienie);
+  - błąd śledzenia rośnie z p90 13 px po 1 interakcji do 101 px po 5. Przepływ wygładzony z kontrolą w przód i z powrotem: 4,8 i 11,6 px.
+- **Wniosek:** wąskim gardłem jest percepcja (przypisanie do członów, cienie, śledzenie), nie klasa modelu. Następny krok: oddzielić cienie (zdarzenia lampy albo sztywność) i wyznaczać człony grupowaniem ruchu.

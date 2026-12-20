@@ -432,3 +432,19 @@ Opisowo: E2z przy N = 300. Przewidywanie E2z: 0,7.
 - liczba poleceń w dziurze w dzieciństwie musi wynieść 0, a najwięcej kanałów zmienionych naraz 2 (zapisywane w pliku).
 
 Procesy: 3 roboty naraz. Każdy ma osobny proces symulatora, razem 6 procesów systemu, z czego 3 obliczeniowe.
+
+## Dopisek 4 (20.12, 11:54 wg zegara systemowego): próba naprawy W5 (W5z), wyłącznie roboty pilotażowe i dane syntetyczne
+
+Polecenie użytkownika: „napraw W5”. Wszystkie próby z tego dopisku dotyczą wyłącznie danych syntetycznych i robotów pilotażowych 198–199. Robotów 200–211 nie użyłem, nowych robotów też nie. Żaden werdykt się nie zmienia: E1–E3 i E5 zostają NIEROZSTRZYGNIĘTE. Biegu głównego W5z nie było, bo żadna wersja nie zadziałała na prawdziwych danych pilotażu.
+
+**W5z** (`experiments/E28/w5z.py`):
+- kolejność z reguły zagnieżdżenia;
+- człon punktu z samych danych: ruszył się przy zmianie kanału albo stał przy dużej zmianie;
+- dopasowanie tylko na torach, których etykieta jest dla przewidywania pewna;
+- wiele startów LBFGS.
+
+Progi ustawione na danych syntetycznych: ruch ≥ 4 px, stoi ≤ 0,6 px, zmiana duża > 0,1, brak zmiany ≤ 0,005.
+
+**Diagnostyka** po stronie eksperymentatora (`diagnoza_w5z.py`, `diagnoza_sledzenia.py`, `diagnoza_w5z_proba.py`): prawdziwe położenie i człon punktów ucznia z kotwic. Służy tylko do znalezienia przyczyny, nie do werdyktu.
+
+Wyniki: `logs/E28/w5z/`. Opis: `experiments/E28/E28_ETAP3_W5.md`.

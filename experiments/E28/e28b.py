@@ -27,6 +27,7 @@ OUT = R / "logs/E28/e28b"
 SEG, KR, PUD, H, W, MAXP = 5, 18, 0.5, 480, 640, 300
 KAMERA = (0.8, 0.25, 0.55)  # dopisek 1 (E28-B): dalej i z boku, całe pole pracy ramienia w kadrze
 BEZ_W5 = False
+FB_PX = None  # dopisek 4: kontrola toru w przód i z powrotem (px); None = jak w biegu z dopisku 3
 MAX_TOROW = 8000  # dopasowanie łańcucha na losowych ≤ 8000 torach; przypisanie członu i głębokości potem dla wszystkich
 RUCH_PX = 1.5  # punkt „poruszony”, gdy odszedł od startu odcinka o ≥ 1,5 px
 
@@ -56,8 +57,14 @@ def dziecinstwo(z, polecenia, ocena=None, zapis=()):
         if s in zapis:
             obr[s] = o["rgb"][0].copy()
         for t in range(SEG):
+            kl, xs = [g], x.copy()
             for _ in range(KR):
-                o = z.krok(polecenia[s * SEG + t], 1); g2 = szary(o["rgb"][0]); x = x + probka(D1.calc(g, g2, None), x); g = g2
+                o = z.krok(polecenia[s * SEG + t], 1); g2 = szary(o["rgb"][0]); x = x + probka(D1.calc(g, g2, None), x); g = g2; kl.append(g)
+            if FB_PX is not None:  # śledzenie z powrotem przez te same klatki; tor, który nie wraca na miejsce, uczeń odrzuca
+                xb = x.copy()
+                for i in range(KR, 0, -1):
+                    xb = xb + probka(D1.calc(kl[i], kl[i - 1], None), np.clip(xb, 0, [W - 1, H - 1]).astype(np.float32))
+                zyje &= np.linalg.norm(xb - xs, axis=1) < FB_PX
             zyje &= (x[:, 0] >= 0) & (x[:, 0] <= W - 1) & (x[:, 1] >= 0) & (x[:, 1] <= H - 1); x = np.clip(x, 0, [W - 1, H - 1]).astype(np.float32)
             U[s, :n, t + 1] = np.where(zyje[:, None], x, np.nan); F[s, :n, t + 1] = lata(g, x); E[s, t + 1] = o["enkodery"]
     return dict(U=U, F=F, E=E), kat, obr
@@ -360,6 +367,8 @@ def robot(s, Ns):
 
 if __name__ == "__main__":
     import argparse
-    p = argparse.ArgumentParser(); p.add_argument("ziarna"); p.add_argument("--N", default="300,1000"); p.add_argument("--bez-W5", action="store_true"); a = p.parse_args(); z0, z1 = map(int, a.ziarna.split("-")); BEZ_W5 = a.bez_W5
+    p = argparse.ArgumentParser(); p.add_argument("ziarna"); p.add_argument("--N", default="300,1000"); p.add_argument("--bez-W5", action="store_true"); p.add_argument("--fb", type=float); p.add_argument("--out"); a = p.parse_args(); z0, z1 = map(int, a.ziarna.split("-")); BEZ_W5 = a.bez_W5; FB_PX = a.fb
+    if a.out:
+        OUT = R / a.out
     for s in range(z0, z1 + 1):
         robot(s, [int(x) for x in a.N.split(",")])
