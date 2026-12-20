@@ -45,12 +45,17 @@ def e28b(N=1000):
     K = R / "logs/E28/e28b"; O = [json.load(open(f)) for s in ROBOTY if (f := K / f"s{s}_n{N}.json").exists()]
     m = lambda o, w, t: o["wyniki"][w][t]["srednia"]; uc = list(O[0]["wyniki"]) if O else []
     tab = {w: {t: med([m(o, w, t) for o in O]) for t in ("T0", "T1", "T2", "T3")} for w in uc}
-    d = [m(o, "W5", "T3") - m(o, "W1", "T3") for o in O]; ci = boot(d) if O else [np.nan] * 2
-    kol = sum(o["info"]["W5"]["kolejnosc"] == o["kolejnosc_prawdziwa"] for o in O); kol_z = sum(o["info"]["W5"].get("kolejnosc_zagniezdzenie") == o["kolejnosc_prawdziwa"] for o in O)
-    r3 = med([m(o, "W5", "T3") / m(o, "W5", "T0") for o in O]); r4 = med([m(o, "W1", "T3") / m(o, "W1", "T0") for o in O])
-    W = {"E1": "POTWIERDZONE" if ci[1] < 0 else "ODRZUCONE" if ci[0] > 0 else "NIEROZSTRZYGNIĘTE", "E2": "POTWIERDZONE" if kol >= 9 else "ODRZUCONE" if kol <= 6 else "NIEROZSTRZYGNIĘTE",
-         "E3": "POTWIERDZONE" if r3 <= 3 else "ODRZUCONE" if r3 > 6 else "NIEROZSTRZYGNIĘTE", "E4": "POTWIERDZONE" if r4 > 3 else "ODRZUCONE" if r4 < 1.5 else "NIEROZSTRZYGNIĘTE",
+    d = [m(o, "W5", "T3") - m(o, "W1", "T3") for o in O if "W5" in o["wyniki"]]; ci = boot(d) if d else [np.nan] * 2
+    jest5 = O and "W5" in O[0]["wyniki"]; d = d if jest5 else []; ci = ci if jest5 else [np.nan] * 2
+    kol = sum(o["info"]["W5"]["kolejnosc"] == o["kolejnosc_prawdziwa"] for o in O) if jest5 else None; kol_z = sum(o["info"]["zagniezdzenie"]["trafiona"] for o in O)
+    r3 = med([m(o, "W5", "T3") / m(o, "W5", "T0") for o in O]) if jest5 else None; r4 = med([m(o, "W1", "T3") / m(o, "W1", "T0") for o in O])
+    W = {"E1": "POTWIERDZONE" if ci[1] < 0 else "ODRZUCONE" if ci[0] > 0 else "NIEROZSTRZYGNIĘTE", "E2": "POTWIERDZONE" if (kol or 0) >= 9 else "ODRZUCONE" if (kol or 0) <= 6 else "NIEROZSTRZYGNIĘTE",
+         "E3": "POTWIERDZONE" if (r3 or 99) <= 3 else "ODRZUCONE" if (r3 or 0) > 6 else "NIEROZSTRZYGNIĘTE", "E4": "POTWIERDZONE" if r4 > 3 else "ODRZUCONE" if r4 < 1.5 else "NIEROZSTRZYGNIĘTE",
          "E5": "NIEROZSTRZYGNIĘTE (nie do wykonania w zarejestrowanej postaci: reguła H2 wymaga wektorów 3D, tory obrazu są 2D)"}
+    if "W5" not in uc:  # dopisek 3: W5 nie przeszedł sprawdzenia na danych syntetycznych
+        for e in ("E1", "E2", "E3"):
+            W[e] = "NIEROZSTRZYGNIĘTE (implementacja W5 nie przeszła sprawdzenia na danych syntetycznych, dopisek 3)"
+    kz = sum(o["info"]["zagniezdzenie"]["trafiona"] for o in O); W["E2z"] = "POTWIERDZONE" if kz >= 9 else "ODRZUCONE" if kz <= 6 else "NIEROZSTRZYGNIĘTE"
     kat = {}
     for o in O:
         for q in o["kategorie_punktow"].values():

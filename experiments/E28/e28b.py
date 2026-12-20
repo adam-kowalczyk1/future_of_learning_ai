@@ -26,6 +26,7 @@ torch.set_num_threads(1)
 OUT = R / "logs/E28/e28b"
 SEG, KR, PUD, H, W, MAXP = 5, 18, 0.5, 480, 640, 300
 KAMERA = (0.8, 0.25, 0.55)  # dopisek 1 (E28-B): dalej i z boku, całe pole pracy ramienia w kadrze
+BEZ_W5 = False
 MAX_TOROW = 8000  # dopasowanie łańcucha na losowych ≤ 8000 torach; przypisanie członu i głębokości potem dla wszystkich
 RUCH_PX = 1.5  # punkt „poruszony”, gdy odszedł od startu odcinka o ≥ 1,5 px
 
@@ -115,7 +116,7 @@ class Lan(torch.nn.Module):
         Xr = s.ruch(s.wstecz(u0, d), e0, k, True); return torch.stack([s.rzut(s.ruch(Xr, E[:, t], k)) for t in range(E.shape[1])], 1)
 
 
-DG = torch.tensor(np.geomspace(0.5, 2.0, 16), dtype=torch.float32)
+DG = torch.tensor(np.geomspace(0.4, 2.5, 24), dtype=torch.float32)
 
 
 def tory(D, ns, em, pomieszaj=None):
@@ -133,20 +134,33 @@ def _strata(P, Q, wa):
 
 
 @torch.no_grad()
-def przypisz(L, Tr):
-    """Dla każdego toru: najlepsze (k, głębokość) z siatki 7 × 16 przy bieżącym łańcuchu."""
+def przypisz(L, Tr, skala=1.0):
+    """Dla każdego toru: najlepsze (k, głębokość) z siatki 7 × 24 przy bieżącym łańcuchu; siatka wokół bieżącej mediany głębokości (skala sceny jest wolna)."""
     n = len(Tr["u0"]); naj = torch.full((n,), float("inf")); kk = torch.zeros(n, dtype=torch.long); dd = torch.ones(n)
     for k in range(7):
-        for d in DG:
+        for d in DG * skala:
             l = _strata(L.przewiduj(Tr["u0"], d.expand(n), Tr["e0"], Tr["Et"], torch.full((n,), k)), Tr["Ut"], Tr["wa"]); b = l < naj
             naj[b], kk[b], dd[b] = l[b], k, d
     return kk, dd, naj
 
 
-def dopasuj(kol, Tr, starty=2, rundy=6, kroki=150, seed=0):
-    g = torch.Generator().manual_seed(seed); naj = None
+def k_z_danych(Tr, kol):
+    """Start członu z samych danych (dopisek 3): punkt poruszony w interakcji ⇒ niesie go któryś ze zmienionych kanałów, więc k > najmniejsza pozycja
+    zmienionego kanału w łańcuchu; bierzemy najmniejsze k zgodne ze wszystkimi takimi interakcjami."""
+    poz = torch.tensor([kol.index(j) for j in range(6)]); E = torch.cat([Tr["e0"][:, None], Tr["Et"]], 1); U = torch.cat([Tr["u0"][:, None], Tr["Ut"]], 1)
+    zm = (E[:, 1:] - E[:, :-1]).abs() > 0.05; ru = ((U[:, 1:] - U[:, :-1]).norm(dim=-1) >= RUCH_PX) & (Tr["wa"] > 0)
+    pmin = torch.where(zm, poz.expand_as(zm), torch.full_like(zm, 6, dtype=torch.long)).min(-1).values
+    dol = torch.where(ru & (pmin < 6), pmin + 1, torch.zeros_like(pmin)).max(1).values
+    gora = torch.where(~ru & (pmin < 6) & (Tr["wa"] > 0), pmin, torch.full_like(pmin, 6)).min(1).values  # nieporuszony ⇒ k ≤ najmniejsza pozycja zmienionego
+    return dol, dol == gora
+
+
+def dopasuj(kol, Tr, starty=2, rundy=6, kroki=150, seed=0, wstep=600):
+    g = torch.Generator().manual_seed(seed); naj = None; k0, pewne = k_z_danych(Tr, kol)
     for _ in range(starty):
         L = Lan(kol, g); ld = torch.nn.Parameter(torch.zeros(len(Tr["u0"]))); o = torch.optim.Adam(list(L.parameters()) + [ld], 0.01)
+        for _ in range(wstep):  # najpierw łańcuch przy członach z danych
+            l = _strata(L.przewiduj(Tr["u0"], ld.exp(), Tr["e0"], Tr["Et"], k0), Tr["Ut"], Tr["wa"]).mean() + 1e-3 * (ld ** 2).mean(); o.zero_grad(); l.backward(); o.step()
         for _ in range(rundy):
             k, d, _ = przypisz(L, Tr); ld.data = d.log()
             for _ in range(kroki):
@@ -280,6 +294,9 @@ def miara(P, Q):
 
 
 def obrazy(s, N, D, M, T, P, obr):
+    if M is None:  # bez W5 (dopisek 3): tory ucznia kolorem — poruszone (zielone) / stojące (białe)
+        dm = np.nanmax(np.linalg.norm(D["U"] - D["U"][:, :, :1], axis=-1), -1); si, pi = np.nonzero(~np.isnan(D["U"][:, :, 0, 0])); r = dm[si, pi] >= RUCH_PX
+        M = dict(tor_seg=si, tor_u0=D["U"][si, pi, 0], tor_k=r.astype(int) * 2, tor_dobre=np.ones(len(si), bool)); P = dict(P, W5=P["W1"])
     """Wymóg 4: (1) obrazy dzieciństwa ucznia z jego torami pokolorowanymi członem z W5 (szare = poza modelem ciała);
     (2) egzamin: start (biały), prawda (zielony), W5 (czerwony), W1 (niebieski)."""
     kol = [(255, 255, 255), (230, 25, 75), (60, 180, 75), (255, 225, 25), (0, 130, 200), (245, 130, 48), (145, 30, 180)]; kaf = []
@@ -327,7 +344,8 @@ def robot(s, Ns):
         P["W0"] = {t: v[0].copy() for t, v in q.items()}
         for nm, tr in (("W1", "pelny"), ("W1_obraz", "obraz"), ("W1_pomieszane", "pomieszane")):
             t1 = time.time(); m = W1(D, ns, s, tr); P[nm] = {t: m(*v) for t, v in q.items()}; info[nm] = dict(czas_s=time.time() - t1)
-        for nm, kw in (("W5", {}), ("W4", dict(kol=kol_prawda)), ("W5_pomieszane", dict(pomieszaj=np.random.default_rng([s, 13]), kol=kolejnosc_zagniezdzenie(D, ns)[0]))):
+        kz, fr = kolejnosc_zagniezdzenie(D, ns); info["zagniezdzenie"] = dict(kolejnosc=kz, frakcje=fr, trafiona=kz == kol_prawda); MW5 = None
+        for nm, kw in () if BEZ_W5 else (("W5", {}), ("W4", dict(kol=kol_prawda)), ("W5_pomieszane", dict(pomieszaj=np.random.default_rng([s, 13]), kol=kz))):
             M = W5(D, ns, s, **kw); P[nm] = {t: W5_pred(M, v[0], v[1], v[2]) for t, v in q.items()}; info[nm] = M["info"]
             if nm == "W5":
                 MW5 = M
@@ -337,11 +355,11 @@ def robot(s, Ns):
                  egzamin_n={t: len(T[t]["u0"]) for t in q}, czas_s=time.time() - t0)
         np.savez_compressed(OUT / f"s{s}_n{N}_przewidywania.npz", **{f"{nm}_{t}": v for nm, pp in P.items() for t, v in pp.items()}, **{f"prawda_{t}": T[t]["u1"] for t in q})
         obrazy(s, N, D, MW5, T, P, obr); tmp = f.with_suffix(".tmp"); tmp.write_text(json.dumps(o, ensure_ascii=False, indent=1)); tmp.rename(f)
-        print(time.strftime("%H:%M:%S"), s, N, {nm: (round(v["T0"]["srednia"], 1), round(v["T3"]["srednia"], 1)) for nm, v in wyn.items()}, "kol", info["W5"]["kolejnosc"], kol_prawda, flush=True)
+        print(time.strftime("%H:%M:%S"), s, N, {nm: (round(v["T0"]["srednia"], 1), round(v["T3"]["srednia"], 1)) for nm, v in wyn.items()}, "kol", kz, kol_prawda, flush=True)
 
 
 if __name__ == "__main__":
     import argparse
-    p = argparse.ArgumentParser(); p.add_argument("ziarna"); p.add_argument("--N", default="300,1000"); a = p.parse_args(); z0, z1 = map(int, a.ziarna.split("-"))
+    p = argparse.ArgumentParser(); p.add_argument("ziarna"); p.add_argument("--N", default="300,1000"); p.add_argument("--bez-W5", action="store_true"); a = p.parse_args(); z0, z1 = map(int, a.ziarna.split("-")); BEZ_W5 = a.bez_W5
     for s in range(z0, z1 + 1):
         robot(s, [int(x) for x in a.N.split(",")])

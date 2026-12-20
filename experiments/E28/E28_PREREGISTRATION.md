@@ -383,3 +383,52 @@ Zmiany (progi W-A i H6 bez zmian):
    - ślad niezależnego klocka: 20 klatek co 8 okresów.
 
 **Reguła stopu, ustalona teraz:** jeśli w pilotażu 4 (roboty 198, 199) którykolwiek robot nie przejdzie W-A1–W-A3, nie robię biegu głównego E28-A. H6a–H6d dostają wtedy NIEROZSTRZYGNIĘTE („pomiar nie działa”), a wyniki pilotaży raportuję wyłącznie opisowo. Dalszego strojenia sceny nie będzie.
+
+## Dopisek 3 (20.12, 10:07 wg zegara systemowego, po pilotażu E28-B na 198–199, przed biegiem głównym E28-B na 200–211)
+
+**Pilotaż E28-B** (`logs/E28/e28b/s19{8,9}_n{300,1000}.*`). Średnie błędy w pikselach (T0 / T3):
+
+| uczeń | robot 198, N = 1000 | robot 199, N = 1000 |
+|---|---|---|
+| W0 | 61 / 59 | 58 / 64 |
+| W1 | 36 / 42 | 35 / 45 |
+| W5 | 56 / 80 | 45 / 65 |
+| W4 (W5 z prawdziwą kolejnością) | 57 / 77 | 43 / 52 |
+
+**Sprawdzenie implementacji W5 na danych syntetycznych:** tory wygenerowane z losowego łańcucha tej samej klasy, z szumem 0,5 px, przy prawdziwych `u0` i enkoderach robota 199.
+- Ustawienia z pilotażu: mediana straty 18,6. Dłużej (12 rund × 300 kroków): 6,9.
+- Ze znanym członem każdego punktu: 3 z 12 startów LBFGS dochodzą do poziomu szumu (0,27).
+- Z członem nieznanym, przy każdym z wypróbowanych startów (z danych, z punktów „pewnych”, siatka głębokości za skalą sceny): najlepsza mediana straty ok. 5,3, człon trafiony w 75%.
+
+**Wniosek:** moja implementacja W5 nie odzyskuje łańcucha nawet z idealnych danych własnej klasy. To błąd implementacji ucznia, a nie wynik o mechanizmie. W5, W4 i W5-pomieszane nie wchodzą do biegu głównego, żeby nie liczyć bez sensu. Zgodnie z wymaganiem 1 użytkownika:
+- **E1, E2, E3:** NIEROZSTRZYGNIĘTE („implementacja ucznia nie przeszła sprawdzenia na danych syntetycznych”), nie ODRZUCONE;
+- **E5:** NIEROZSTRZYGNIĘTE także z innego powodu: reguła H2 wymaga wektorów 3D, a tory obrazu są 2D.
+
+**Bieg główny E28-B** (roboty 200–211, N = 300 i 1000; `e28b.py --bez-W5`): W0, W1, W1-obraz (kontrola wyłącznie z obrazu), W1-pomieszane (kontrola przetasowanych enkoderów). Ustawienia W1 ustalone na pilotażu:
+- MLP 14 → 128 → 128 → 2, zespół 5, 3000 kroków po 256 próbek;
+- ≤ 40 000 losowych próbek (u, e_t, e_t+1) → Δu ze wszystkich torów ucznia.
+
+**Punkty ucznia:** do 300 narożników Shi–Tomasi na jego obrazie, nowe co 5 interakcji, śledzone przepływem DIS bez wygładzania klatka po klatce (1/30 s). Do oceny co 10. odcinek eksperymentator dzieli je na ramię, przedmiot, cień i tło (`kategorie()`).
+
+**Miary werdyktów** (ustalone teraz):
+- błąd zestawu = średnia odległość w pikselach;
+- stosunek T3/T0 = mediana po robotach ze stosunków liczonych dla każdego robota osobno;
+- E4 (W1 nie ekstrapoluje): progi jak w części E28-B, N = 1000.
+
+**Nowa hipoteza E2z, reguła zagnieżdżenia** (czysto z danych ucznia: własne tory i własne enkodery):
+- dla każdego kanału liczę, jaka część śledzonych punktów rusza się (≥ 1,5 px) w interakcjach, w których zmienił się tylko ten kanał (|Δe| > 0,05);
+- kolejność łańcucha = malejąco po tej części, bo przegub bliżej podstawy niesie więcej ciała;
+- w pilotażu: dokładna kolejność wszystkich 6 kanałów 4 z 4 (198 i 199, N = 300 i 1000).
+
+| Nr | Teza | POTWIERDZONE | ODRZUCONE |
+|---|---|---|---|
+| E2z | reguła zagnieżdżenia daje dokładną kolejność 6 kanałów z obrazu (N = 1000) | ≥ 9/12 | ≤ 6/12 |
+
+Opisowo: E2z przy N = 300. Przewidywanie E2z: 0,7.
+
+**Kontrole (opisowo, bez progów):**
+- W1-pomieszane i W1-obraz wobec W0;
+- T1 (stany nigdy niewidziane w dzieciństwie) i T2 (ruch 4–6 kanałów naraz, w dzieciństwie najwyżej 2) wobec T0 dla W0 i W1;
+- liczba poleceń w dziurze w dzieciństwie musi wynieść 0, a najwięcej kanałów zmienionych naraz 2 (zapisywane w pliku).
+
+Procesy: 3 roboty naraz. Każdy ma osobny proces symulatora, razem 6 procesów systemu, z czego 3 obliczeniowe.
