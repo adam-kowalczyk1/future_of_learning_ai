@@ -1,0 +1,90 @@
+09:33:50 CZEKAM NA KONIEC PAKIETU A
+11:01:57 START
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+11:04:19 224 {'W0': (100.2, 98.7), 'W1_stary': (83.9, 88.7), 'W5c_stary': (62.7, 64.9), 'W5c_poza_K5': (62.7, 64.9), 'W5c_od_zera_K5': (100.2, 98.7), 'W1_dostrojony_K5': (83.9, 88.7), 'W5c_poza_K10': (62.7, 64.9), 'W5c_od_zera_K10': (100.2, 98.7), 'W1_dostrojony_K10': (88.8, 92.3), 'W5c_poza_K20': (42.4, 44.0), 'W5c_od_zera_K20': (100.2, 98.7), 'W1_dostrojony_K20': (80.3, 85.0)} {'poza_K5': None, 'poza_K10': 0.0, 'poza_K20': 23.643904863805595}
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+11:04:57 225 {'W0': (78.2, 91.7), 'W1_stary': (64.3, 80.1), 'W5c_stary': (52.1, 70.5), 'W5c_poza_K5': (52.1, 70.5), 'W5c_od_zera_K5': (78.2, 91.7), 'W1_dostrojony_K5': (63.5, 79.8), 'W5c_poza_K10': (44.6, 64.4), 'W5c_od_zera_K10': (78.2, 91.7), 'W1_dostrojony_K10': (60.6, 77.6), 'W5c_poza_K20': (45.7, 65.8), 'W5c_od_zera_K20': (78.2, 91.7), 'W1_dostrojony_K20': (61.0, 80.8)} {'poza_K5': 0.0, 'poza_K10': 25.173621907410993, 'poza_K20': 26.25777987006757}
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+11:05:27 226 {'W0': (97.9, 121.8), 'W1_stary': (77.1, 105.7), 'W5c_stary': (59.0, 63.9), 'W5c_poza_K5': (59.0, 63.9), 'W5c_od_zera_K5': (97.9, 121.8), 'W1_dostrojony_K5': (86.7, 108.8), 'W5c_poza_K10': (51.4, 65.4), 'W5c_od_zera_K10': (97.9, 121.8), 'W1_dostrojony_K10': (79.6, 106.8), 'W5c_poza_K20': (53.1, 64.7), 'W5c_od_zera_K20': (96.8, 117.9), 'W1_dostrojony_K20': (78.8, 106.2)} {'poza_K5': 0.0, 'poza_K10': 29.09023301806729, 'poza_K20': 25.747381531687587}
+11:05:28 227 {'W0': (96.5, 108.5), 'W1_stary': (77.8, 90.4), 'W5c_stary': (61.7, 64.6), 'W5c_poza_K5': (61.7, 64.6), 'W5c_od_zera_K5': (96.5, 108.5), 'W1_dostrojony_K5': (81.8, 94.6), 'W5c_poza_K10': (44.0, 42.5), 'W5c_od_zera_K10': (96.5, 108.5), 'W1_dostrojony_K10': (78.3, 90.5), 'W5c_poza_K20': (48.4, 48.7), 'W5c_od_zera_K20': (96.5, 108.5), 'W1_dostrojony_K20': (63.2, 86.8)} {'poza_K5': 0.0, 'poza_K10': 23.843612947686456, 'poza_K20': 35.881717426483064}
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+11:07:49 228 {'W0': (76.7, 106.1), 'W1_stary': (59.1, 86.8), 'W5c_stary': (46.0, 60.2), 'W5c_poza_K5': (27.7, 34.5), 'W5c_od_zera_K5': (76.7, 106.1), 'W1_dostrojony_K5': (66.0, 92.0), 'W5c_poza_K10': (25.8, 32.8), 'W5c_od_zera_K10': (77.5, 107.6), 'W1_dostrojony_K10': (56.3, 88.8), 'W5c_poza_K20': (28.9, 36.0), 'W5c_od_zera_K20': (76.7, 106.1), 'W1_dostrojony_K20': (55.5, 90.6)} {'poza_K5': 23.70028132644289, 'poza_K10': 23.070630305208862, 'poza_K20': 25.017041063132524}
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+11:08:14 229 {'W0': (84.9, 102.8), 'W1_stary': (64.7, 88.9), 'W5c_stary': (62.6, 74.0), 'W5c_poza_K5': (62.6, 74.0), 'W5c_od_zera_K5': (84.9, 102.8), 'W1_dostrojony_K5': (59.9, 83.5), 'W5c_poza_K10': (63.3, 72.8), 'W5c_od_zera_K10': (84.9, 102.8), 'W1_dostrojony_K10': (58.5, 81.2), 'W5c_poza_K20': (60.3, 71.7), 'W5c_od_zera_K20': (59.2, 71.9), 'W1_dostrojony_K20': (54.8, 79.8)} {'poza_K5': 0.0, 'poza_K10': 47.40448317637334, 'poza_K20': 22.428450242734122}
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+11:08:45 231 {'W0': (93.0, 100.4), 'W1_stary': (73.1, 83.0), 'W5c_stary': (59.7, 63.2), 'W5c_poza_K5': (37.7, 47.1), 'W5c_od_zera_K5': (93.0, 100.4), 'W1_dostrojony_K5': (75.9, 86.0), 'W5c_poza_K10': (39.5, 46.7), 'W5c_od_zera_K10': (93.0, 100.4), 'W1_dostrojony_K10': (72.1, 81.3), 'W5c_poza_K20': (43.5, 46.6), 'W5c_od_zera_K20': (93.0, 100.4), 'W1_dostrojony_K20': (69.8, 79.1)} {'poza_K5': 16.306358916176638, 'poza_K10': 16.729363574146554, 'poza_K20': 19.1675362324296}
+11:08:48 230 {'W0': (87.5, 116.6), 'W1_stary': (74.2, 101.9), 'W5c_stary': (62.4, 90.3), 'W5c_poza_K5': (62.4, 90.3), 'W5c_od_zera_K5': (87.5, 116.6), 'W1_dostrojony_K5': (93.0, 109.7), 'W5c_poza_K10': (75.1, 100.3), 'W5c_od_zera_K10': (87.5, 116.6), 'W1_dostrojony_K10': (97.6, 133.4), 'W5c_poza_K20': (72.4, 97.2), 'W5c_od_zera_K20': (87.5, 116.6), 'W1_dostrojony_K20': (76.2, 110.5)} {'poza_K5': 0.0, 'poza_K10': 41.32241370862654, 'poza_K20': 36.33047534516913}
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+11:11:28 232 {'W0': (113.3, 118.1), 'W1_stary': (96.6, 97.7), 'W5c_stary': (78.9, 89.0), 'W5c_poza_K5': (89.2, 101.3), 'W5c_od_zera_K5': (113.3, 118.1), 'W1_dostrojony_K5': (102.3, 105.0), 'W5c_poza_K10': (74.0, 81.4), 'W5c_od_zera_K10': (113.3, 118.1), 'W1_dostrojony_K10': (102.9, 105.6), 'W5c_poza_K20': (77.5, 87.4), 'W5c_od_zera_K20': (511.7, 896.3), 'W1_dostrojony_K20': (96.6, 104.7)} {'poza_K5': 59.911336125564674, 'poza_K10': 29.575669273716194, 'poza_K20': 22.09407150860925}
+11:11:52 233 {'W0': (98.7, 90.6), 'W1_stary': (77.5, 80.5), 'W5c_stary': (65.8, 69.8), 'W5c_poza_K5': (69.6, 64.6), 'W5c_od_zera_K5': (98.7, 90.6), 'W1_dostrojony_K5': (87.5, 112.7), 'W5c_poza_K10': (66.7, 64.0), 'W5c_od_zera_K10': (98.7, 90.6), 'W1_dostrojony_K10': (73.6, 85.7), 'W5c_poza_K20': (66.0, 67.6), 'W5c_od_zera_K20': (94.0, 90.3), 'W1_dostrojony_K20': (73.3, 79.8)} {'poza_K5': 18.224501577575772, 'poza_K10': 17.066680087210308, 'poza_K20': 20.188367381546392}
+11:12:31 235 {'W0': (103.5, 109.7), 'W1_stary': (84.3, 96.9), 'W5c_stary': (60.2, 59.1), 'W5c_poza_K5': (59.0, 59.7), 'W5c_od_zera_K5': (103.5, 109.7), 'W1_dostrojony_K5': (95.4, 103.0), 'W5c_poza_K10': (51.0, 52.5), 'W5c_od_zera_K10': (103.5, 109.7), 'W1_dostrojony_K10': (91.0, 99.9), 'W5c_poza_K20': (39.7, 41.0), 'W5c_od_zera_K20': (103.5, 109.7), 'W1_dostrojony_K20': (81.5, 98.0)} {'poza_K5': 8.337057649605665, 'poza_K10': 13.678057015075895, 'poza_K20': 20.199744407304443}
+11:12:48 234 {'W0': (87.0, 104.4), 'W1_stary': (71.7, 92.1), 'W5c_stary': (64.2, 76.1), 'W5c_poza_K5': (60.8, 73.0), 'W5c_od_zera_K5': (87.0, 104.4), 'W1_dostrojony_K5': (68.6, 88.8), 'W5c_poza_K10': (60.4, 75.8), 'W5c_od_zera_K10': (87.0, 104.4), 'W1_dostrojony_K10': (66.5, 85.4), 'W5c_poza_K20': (60.6, 74.8), 'W5c_od_zera_K20': (81.7, 101.0), 'W1_dostrojony_K20': (66.2, 82.5)} {'poza_K5': 21.691296308288184, 'poza_K10': 16.64871243452963, 'poza_K20': 19.236336830732796}
+11:12:48 ROBOTY KONIEC
+{"roboty": [224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235], "T0_przed_zmiana": [17.794496753037887, 25.598326113937354, 16.738205593797137, 14.865670365977664, 15.396092572886264, 32.066521651254796, 31.564881616653864, 15.633830933923612, 25.00823407801232, 32.622030937583865, 32.56473782304559, 11.735176798803284], "interakcje_do_kryterium": [null, null, null, null, null, null, null, null, null, null, null, null], "roznica_T3_K20": {"mediana": -24.89097012718258, "ci": [-46.309293395436775, -10.714785825950024], "roboty": [-40.996, -15.001, -41.548, -38.031, -54.587, -8.16, -13.27, -32.469, -17.313, -12.159, -7.773, -57.05]}, "obrot_oszacowany": [23.643904863805595, 26.25777987006757, 25.747381531687587, 35.881717426483064, 25.017041063132524, 22.428450242734122, 36.33047534516913, 19.1675362324296, 22.09407150860925, 20.188367381546392, 19.236336830732796, 20.199744407304443], "werdykt_H2d": "ODRZUCONE"}
+{'W0': (94.8, 105.2), 'W1_stary': (75.7, 89.6), 'W5c_stary': (62.0, 67.3), 'W5c_poza_K5': (61.3, 64.8), 'W5c_od_zera_K5': (94.8, 105.2), 'W1_dostrojony_K5': (82.9, 93.3), 'W5c_poza_K10': (55.9, 64.7), 'W5c_od_zera_K10': (94.8, 106.0), 'W1_dostrojony_K10': (75.9, 89.6), 'W5c_poza_K20': (50.7, 65.2), 'W5c_od_zera_K20': (93.5, 103.5), 'W1_dostrojony_K20': (71.5, 85.9)}
+11:12:49 KONIEC

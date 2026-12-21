@@ -4617,3 +4617,29 @@ Wersja na 8 robotach została w `logs/E28/w5c/etap5_8robotow/`.
   - `e28b.tory` bierze tylko tory poruszone o ≥ 1,5 px;
   - `w5z.gestosc` zwraca tylko k > 0 (`k_hist[0] = 0` u wszystkich robotów).
   - Skutek: na punktach podstawy W5c przewiduje ruch 2–9 px (mediana), gdzie „punkt stoi” ma 0.
+
+## 1zz-L. E28.5: wybór między dwiema przyszłościami, sięganie, samodzielne wykrywanie światła, prawdziwość geometrii (2026-12-21 11:14, zegar systemowy)
+
+`[VERIFIED]` Źródła:
+- `logs/E28/e285/` (cz1.json, cz3/analiza.json, pakietA/analiza.json, perspektywa/analiza.json, geometria/);
+- niezależne przeliczenie: `logs/E28/e285/sprawdzenie.json`;
+- raport: `experiments/E28/E28_5_RAPORT.md`; kryteria zamrożone: dopiski 6–8.
+
+- **Wybór A/B** (212–223, 960 świeżych par, modele z etapu 5 co do bitu):
+  - W5c trafia 0,88; MLP z tym samym filtrem 0,78 (+0,10 [0,03; 0,16]); serwo wizualne 0,54; bez obrazu 0,64; losowo 0,47; prawdziwa geometria 1,00. **D1–D4 POTWIERDZONE.**
+  - Pary trudne (lokalny kierunek myli): W5c 0,80–0,85, serwo 0,10.
+  - Komendy zamienione: 0,12. Model na przetasowanych enkoderach: 0,52.
+  - Pewność W5c: AUROC 0,82, ECE 0,085. Błąd modelu ciała a trafność: Spearman −0,69.
+  - W 17,5% par lepszy ruch w 2D jest gorszy w 3D; celu 2D nie da się rozróżnić w głębokości.
+- **Sięganie** (≤ 4 kroki, 144 cele): serwo wizualne kończy 9,4 px od celu, W5c 20,2, MLP 34,2. **D5 ODRZUCONE.** W5c wybiera lepiej, serwo dochodzi lepiej, bo poprawia się co krok.
+- **Filtr lampy a struktura:**
+  - przy równym filtrze W5c − MLP T3 −17,0 px (eksploracyjnie, 212–223) i −9,3 px [−23,6; −6,9] na świeżych 224–235. **H1 POTWIERDZONE;**
+  - filtr dla MLP nie zmienia prawie nic, dla łańcucha 18–21 px; bez filtra łańcuch nie jest lepszy od MLP.
+- **Samodzielne wykrywanie zmiany światła:** czułość 0,995, precyzja 1,00, wyuczony próg 1,30 px; bez straty jakości (−2,5 px [−4,4; −0,3]). **H4a, H4b POTWIERDZONE.** Zmiana lamp zawsze w oknie nieruchomym; renderer bez szumu.
+- **Geometria nieprawdziwa, H2a i H2b ODRZUCONE:**
+  - ogniskowa myli się ×1,5, a głębokość tego nie kompensuje;
+  - stosunek ramię / przedramię myli się ×2,2;
+  - dobre są tylko kąty podstawa–bark–łokieć (3–5°);
+  - różne geometrie dają prawie ten sam obraz (0,6 px).
+- **Nowa perspektywa:** uczeń odtwarza obrót kamery (mediana błędu 3,2°), ale T0 po 20 interakcjach jest 1,8–3,4 raza gorsze niż przed zmianą, 0/12 robotów osiąga kryterium. **H2d ODRZUCONE.** Lepiej niż douczony MLP (−24,9 px T3).
+- **Podstawa:** przyczyna w kodzie (brak klasy „nieruchome”, błędnie przypisane punkty na podstawie). Dodanie punktów nieruchomych nie wystarcza: 5,7 px. **H5a ODRZUCONE,** H5b NIEROZSTRZYGNIĘTE.

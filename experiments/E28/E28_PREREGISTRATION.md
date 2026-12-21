@@ -731,3 +731,21 @@ Jednostka: robot, n = 12. Przedziały różnic: bootstrap mediany, 98,75%.
 - **Przewidywanie:** 0,15 na POTWIERDZONE. Pilotaż sugeruje częściową, ale niepełną generalizację, zgodną z błędną ogniskową i skalą.
 
 **Roboty:** 224–235 (świeże, modele z pakietu A), 4 procesy, limit 40 min.
+
+### Dopisek 9 (21.12, 11:14 wg zegara systemowego): wyniki E28.5 (dopiski 6–8), kryteria bez zmian
+
+Raport: `E28_5_RAPORT.md`. Niezależne przeliczenie: `logs/E28/e285/sprawdzenie.json` (różnica odległości z surowych skutków 0,0 px).
+
+| teza | werdykt |
+|---|---|
+| D1 trafność wyboru | POTWIERDZONE: W5c 0,88 wobec MLP z filtrem 0,78, +0,10 [0,03; 0,16] |
+| D2 redukcja odległości | POTWIERDZONE |
+| D3 pary trudne | POTWIERDZONE, przedział [0,71; 0,86] |
+| D4 nowe konfiguracje | POTWIERDZONE |
+| D5 sięganie | ODRZUCONE: serwo wizualne 9,4 px wobec W5c 20,2 |
+| H1 struktura przy równym filtrze (224–235) | POTWIERDZONE, −9,3 px [−23,6; −6,9] |
+| H4a, H4b samodzielne wykrywanie światła | POTWIERDZONE |
+| H5a podstawa | ODRZUCONE, 5,7 px |
+| H5b | NIEROZSTRZYGNIĘTE |
+| H2a, H2b geometria | ODRZUCONE |
+| H2d nowa perspektywa | ODRZUCONE, 0/12 robotów osiągnęło kryterium |
