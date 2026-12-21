@@ -9,3 +9,8 @@
 | testy kodu (2 krótkie sesje) | 08:36:52 | 08:45:00 | 1 |
 | egzamin części 3 (212–223) | 08:47:26 | | |
 | pilotaż pakietu A (199, N = 300) | 08:50:09 | | |
+| geometria 212–223 (CPU, 1 proces) | 09:02:46 | | |
+| (koniec) egzamin części 3 | | 09:18:06 | 31 |
+| pakiet A (224–235) | 09:17:26 | | |
+| (koniec) geometria 212–223 | | 09:12:13 | 10 |
+| pilotaż części 2d (199) | 09:19:37 | | |

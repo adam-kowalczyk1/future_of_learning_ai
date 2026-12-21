@@ -1,0 +1,61 @@
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+212 f 544 log_f 0.27 log_f/Z -0.11 stosunek 0.7 / 0.86 katy [0, 7, 10, 51] kierunki [14, 9, 15, 10, 68]
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+213 f 515 log_f 0.21 log_f/Z -0.16 stosunek 25.87 / 0.86 katy [0, 5, 12, 75] kierunki [6, 3, 2, 13, 76]
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+214 f 633 log_f 0.42 log_f/Z 0.03 stosunek 2.29 / 0.86 katy [1, 3, 86, 36] kierunki [6, 3, 6, 81, 66]
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+215 f 359 log_f -0.15 log_f/Z -0.66 stosunek 0.75 / 0.86 katy [7, 1, 36, 17] kierunki [8, 7, 6, 37, 42]
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+216 f 523 log_f 0.23 log_f/Z -0.13 stosunek 1.18 / 0.86 katy [6, 8, 14, 57] kierunki [10, 8, 3, 16, 72]
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+217 f 1321 log_f 1.16 log_f/Z 0.77 stosunek 8.2 / 0.86 katy [3, 18, 19, 31] kierunki [47, 26, 9, 27, 14]
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+218 f 1083 log_f 0.96 log_f/Z 0.53 stosunek 0.59 / 0.86 katy [1, 1, 15, 59] kierunki [14, 3, 4, 14, 55]
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+219 f 811 log_f 0.67 log_f/Z 0.32 stosunek 0.44 / 0.86 katy [3, 4, 2, 26] kierunki [38, 28, 27, 28, 64]
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+220 f 349 log_f -0.17 log_f/Z -0.56 stosunek 0.78 / 0.86 katy [0, 4, 3, 8] kierunki [6, 1, 3, 5, 7]
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+221 f 657 log_f 0.46 log_f/Z 0.06 stosunek 0.81 / 0.86 katy [5, 1, 5, 9] kierunki [10, 6, 7, 11, 4]
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+222 f 357 log_f -0.15 log_f/Z -0.51 stosunek 12.65 / 0.86 katy [4, 4, 20, 54] kierunki [8, 3, 2, 21, 34]
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+223 f 495 log_f 0.17 log_f/Z -0.23 stosunek 1.68 / 0.86 katy [1, 5, 52, 31] kierunki [7, 2, 5, 46, 16]
+09:12:13 GEOMETRIA 212-223 KONIEC
