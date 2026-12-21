@@ -4573,3 +4573,47 @@ Wynik samego ucznia bez zmian.
   - Do modelu ciała trafia ok. 10% narożników ucznia. Na egzaminie W5c przewiduje 100% punktów, 52% / 41% z błędem < 10 px (T0 / T3).
 - **Korekta 1zz-I:** „MLP na tych samych torach” było nieścisłe. MLP uczy się na wszystkich torach dzieciństwa bez filtra lampy, W5c na torach po teście lampy. Część przewagi W5c może pochodzić z filtra; kontrola (W1 na torach po teście lampy) nie jest zrobiona.
 - **Słabość W5c:** rusza punkty, które stoją. Na podstawie 10,9 px wobec 0 dla „punkt stoi”; na połowie punktów z najmniejszym ruchem 12,4 wobec 9,9.
+
+## 1zz-K. E28 etap 5, komplet: W5c na 12 robotach, oficjalne werdykty (2026-12-21 08:14, zegar systemowy)
+
+`[VERIFIED]` Źródła:
+- `logs/E28/analiza_w5c.json`;
+- `logs/E28/w5c/sprawdzenie.json`: drugi kod liczy błędy z `s*_n1000_przewidywania.npz`, różnica z JSON 0,0 px; drugi bootstrap rng(1) daje ten sam przedział;
+- `logs/E28/w5c/audyt.json`;
+- raport `experiments/E28/E28_ETAP5_PELNY.md`.
+
+Wersja na 8 robotach została w `logs/E28/w5c/etap5_8robotow/`.
+
+- **Bieg:** roboty 220–223 dokończone z punktów kontrolnych (133–136/200), za zgodą użytkownika na dodatkowe 1,5 h.
+  - Czas: 07:57:50–08:13:22, ok. 16 min.
+  - Odtworzenie bit w bit, bez błędów. Kod i progi bez zmian.
+- **N = 1000, 12 robotów, średnie px; mediana po robotach i przedział 95%:**
+
+  | test | W5c | MLP | punkt stoi |
+  |---|---|---|---|
+  | T0 | 16,8 [14,9; 22,0] | 30,2 [28,4; 32,8] | 55,3 [53,5; 60,0] |
+  | T1 | 22,5 [15,2; 27,0] | 33,8 [28,4; 48,3] | 65,8 [56,2; 68,3] |
+  | T2 | 17,8 [14,9; 20,7] | 30,2 [29,1; 32,3] | 57,8 [54,5; 62,0] |
+  | T3 | 23,0 [20,0; 28,1] | 40,3 [38,0; 42,8] | 59,6 [58,5; 64,1] |
+
+- **Werdykty według dopisku 5:**
+  - E1c POTWIERDZONE: W5c − MLP T3 = −18,0 px [−20,8; −11,0], 12/12 robotów;
+  - E3c POTWIERDZONE: T3/T0 1,31 [1,19; 1,42];
+  - E8c POTWIERDZONE: W5c T0 / W0 T0 = 0,31 [0,26; 0,38];
+  - E9c POTWIERDZONE: przetasowane / W0 = 1,01 [1,00; 1,03].
+- **Opisowo:**
+  - N = 300: W5c − MLP T3 −11,4 [−24,0; −3,1], 10/12;
+  - kolejność członów trafiona 7/12;
+  - ogniskowa ucznia 349–1321 px wobec prawdziwej 416;
+  - test lampy odrzuca 31% narożników;
+  - do modelu ciała trafia 9,8% narożników (2,6–11,5%).
+- **Audyt, 12 robotów:**
+  - te same punkty egzaminu dla wszystkich uczniów;
+  - W5c < 10 px na 52% / 44% punktów (T0 / T3), MLP na 36% / 28%;
+  - W5c lepszy od MLP na 73% punktów;
+  - punkty gładkie: W5c 19,3 wobec MLP 42,4 px.
+- **Zastrzeżenie (bez zmian):** MLP uczył się bez filtra lampy. E1c mówi „łańcuch z filtrem lepszy od MLP bez filtra”, nie „struktura sama w sobie”. Rozdzielenie: E28.5 część 1 (`experiments/E28/E28_5_PROJEKT.md`, nieuruchomiony).
+- **Słabość W5c, przyczyna znaleziona w kodzie:** model ciała nie ma klasy „nieruchome”.
+  - `e28b.tory` bierze tylko tory poruszone o ≥ 1,5 px;
+  - `w5z.gestosc` zwraca tylko k > 0 (`k_hist[0] = 0` u wszystkich robotów).
+  - Skutek: na punktach podstawy W5c przewiduje ruch 2–9 px (mediana), gdzie „punkt stoi” ma 0.

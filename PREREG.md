@@ -3002,3 +3002,5 @@ Protokół, modele, egzaminy i kryteria PM1–PM2 (+ P1–P8 z E27 bez zmian), H
 **Dopisek 4 do Iteracji 133 (2026-12-20 14:45, zegar systemowy).** W5c (dopisek 5 i 5b w `experiments/E28/E28_PREREGISTRATION.md`): bieg niepełny, 4/12 robotów; E1c, E3c, E8c, E9c NIEROZSTRZYGNIĘTE; opisowo W5c T3 22,8 px wobec MLP 40,8. Szczegóły: findings 1zz-I.
 
 **Dopisek 5 do Iteracji 133 (2026-12-21 01:33, zegar systemowy).** Dokończenie W5c (dopisek 5c i 5d w `experiments/E28/E28_PREREGISTRATION.md`): 8/12 robotów (GPU zajęte przez inne programy, granica budżetu 7 h). E1c, E3c, E8c, E9c NIEROZSTRZYGNIĘTE. Opisowo W5c T3 24,8 px [20,3; 30,3] wobec MLP 40,3 [37,3; 41,7]. Szczegóły: findings 1zz-J.
+
+**Dopisek 6 do Iteracji 133 (2026-12-21 08:14, zegar systemowy).** Dokończenie W5c na 220–223 za zgodą użytkownika (+1,5 h; zużyte ok. 16 min). Komplet 12/12. Werdykty według dopisku 5, bez zmian: E1c, E3c, E8c, E9c POTWIERDZONE. W5c − MLP T3 −18,0 px [−20,8; −11,0]. Zastrzeżenie: MLP bez filtra lampy. Projekt E28.5 tylko na papierze. Szczegóły: findings 1zz-K, dopisek 5e w `experiments/E28/E28_PREREGISTRATION.md`.

@@ -1,0 +1,50 @@
+07:54:50 CZEKAM NA WOLNE GPU
+07:55:50 GPU 22% (1/3)
+07:56:50 GPU 13% (2/3)
+07:57:50 GPU 12% (3/3)
+07:57:50 START
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+08:09:03 punkt kontrolny ck_s221.npz 200 / 200
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+08:09:12 punkt kontrolny ck_s220.npz 200 / 200
+08:09:14 punkt kontrolny ck_s222.npz 200 / 200
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+08:09:19 punkt kontrolny ck_s223.npz 200 / 200
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+08:11:27 221 300 {'W0': (62.9, 59.3, 38.7, 31.2), 'W1': (35.3, 48.2, 18.9, 29.6), 'W1_pomieszane': (69.9, 63.2, 51.7, 39.9), 'W5c': (25.4, 26.0, 11.8, 13.7), 'W5c_pomieszane': (62.9, 59.4, 41.2, 33.9)} kol False
+08:11:32 222 300 {'W0': (53.8, 53.7, 28.7, 24.6), 'W1': (34.2, 44.4, 20.1, 24.2), 'W1_pomieszane': (54.4, 58.9, 31.5, 32.6), 'W5c': (27.1, 25.8, 10.4, 11.7), 'W5c_pomieszane': (53.3, 55.1, 29.7, 28.3)} kol True
+08:11:35 223 300 {'W0': (54.6, 68.1, 31.7, 36.5), 'W1': (34.7, 51.4, 20.3, 36.4), 'W1_pomieszane': (56.8, 70.1, 33.9, 38.4), 'W5c': (16.4, 20.9, 9.4, 13.4), 'W5c_pomieszane': (62.6, 83.1, 40.4, 55.8)} kol False
+08:11:42 220 300 {'W0': (53.8, 66.6, 26.9, 31.6), 'W1': (32.0, 59.9, 16.0, 33.2), 'W1_pomieszane': (62.0, 72.7, 36.8, 40.2), 'W5c': (18.6, 27.3, 10.2, 18.5), 'W5c_pomieszane': (59.7, 75.8, 25.6, 30.2)} kol True
+08:13:01 221 1000 {'W0': (62.9, 59.3, 38.7, 31.2), 'W1': (35.8, 39.5, 16.2, 21.8), 'W1_pomieszane': (64.1, 60.3, 37.0, 33.3), 'W5c': (21.4, 30.0, 13.4, 20.8), 'W5c_pomieszane': (63.3, 68.2, 37.2, 34.1)} kol False
+08:13:04 222 1000 {'W0': (53.8, 53.7, 28.7, 24.6), 'W1': (29.8, 37.1, 17.4, 20.9), 'W1_pomieszane': (55.6, 54.6, 31.3, 28.5), 'W5c': (12.6, 18.5, 7.1, 9.4), 'W5c_pomieszane': (54.1, 53.8, 28.8, 25.3)} kol True
+08:13:09 223 1000 {'W0': (54.6, 68.1, 31.7, 36.5), 'W1': (30.6, 47.9, 16.9, 31.2), 'W1_pomieszane': (56.0, 72.0, 33.7, 44.1), 'W5c': (15.6, 20.8, 7.7, 11.0), 'W5c_pomieszane': (57.6, 72.1, 35.6, 42.8)} kol False
+08:13:22 220 1000 {'W0': (53.8, 66.6, 26.9, 31.6), 'W1': (28.9, 46.2, 14.5, 25.1), 'W1_pomieszane': (55.3, 66.7, 27.7, 36.5), 'W5c': (10.6, 14.2, 5.8, 9.6), 'W5c_pomieszane': (54.8, 67.3, 27.9, 32.9)} kol True
+08:13:22 KONIEC

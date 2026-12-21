@@ -533,3 +533,15 @@ Werdykty E1–E3 z części E28-B zostają NIEROZSTRZYGNIĘTE, a E1c–E9c to no
 - **Werdykty E1c, E3c, E8c, E9c: NIEROZSTRZYGNIĘTE (bieg niepełny: 8/12)**, zgodnie z dopiskami 5b i 5c. Model, progi, tezy i kod ucznia bez zmian.
 - **Jeśli roboty 220–223 zostaną dokończone** z tych punktów kontrolnych tym samym kodem, werdykt policzę na 12 robotach według progów z dopisku 5.
 - **Audyt (tylko opis):** MLP (W1) uczy się na wszystkich torach dzieciństwa, bez filtra lampy, a W5c na torach po teście lampy. Ta różnica była w dopisku 5 zapisana nieściśle („W1 na torach W5c”). Nie zmieniam tego po wynikach. Opisuję ją jako zastrzeżenie w raporcie `E28_ETAP5_RAPORT.md`.
+
+### Dopisek 5e (21.12, 08:14 wg zegara systemowego, po dokończeniu 220–223)
+
+- **Zgoda użytkownika (21.12 rano):** dodatkowe 1,5 h obliczeń na dokończenie robotów 220–223 z punktów kontrolnych, bez zmiany kryteriów, modeli i danych egzaminacyjnych.
+- **Bieg:** `logs/E28/w5c/bieg4.sh` (launchd), ten sam kod co w b8c3226e. Start o 07:57:50, gdy GPU było poniżej 40% przez 3 minuty. Koniec o 08:13:22, czyli ok. 16 min biegu.
+- **Odtworzenie** 133–136 odcinków z punktów kontrolnych zgodne bit w bit: w `bieg4.log` brak błędów, „rozjechane” i Traceback.
+- **Komplet 12/12 robotów.** Werdykty liczę według progów z dopisku 5, bez zmian:
+  - E1c **POTWIERDZONE**: W5c T3 − W1 T3 = −18,0 px [−20,8; −11,0], 12/12 robotów;
+  - E3c **POTWIERDZONE**: 1,31 (próg ≤ 3);
+  - E8c **POTWIERDZONE**: 0,31 (próg ≤ 0,5);
+  - E9c **POTWIERDZONE**: 1,01 (próg ≥ 0,9).
+- **Zastrzeżenie z dopisku 5d pozostaje.** MLP uczył się bez filtra lampy, więc E1c porównuje łańcuch z filtrem z MLP bez filtra. Rozdzielenie tych dwóch czynników to część 1 projektu E28.5 (`E28_5_PROJEKT.md`, nieuruchomiony).
