@@ -1,0 +1,33 @@
+{
+ "roboty": 2,
+ "budzet_40_na_okres": true,
+ "P1 E−A zmiany": {
+  "mediana": 0.25,
+  "ci99": [
+   0.0,
+   0.5
+  ]
+ },
+ "P2 C−B zmiany": {
+  "mediana": -2.875,
+  "ci99": [
+   -3.0,
+   -2.75
+  ]
+ },
+ "P4 E−bliźniak X2": {
+  "mediana": 0.0,
+  "ci99": [
+   0.0,
+   0.0
+  ]
+ },
+ "P5 E R0−P0": {
+  "mediana": 0.0,
+  "ci99": [
+   -1.0,
+   1.0
+  ]
+ },
+ "zgodnosc_median_z_analiza": true
+}

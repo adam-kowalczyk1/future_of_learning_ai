@@ -1,0 +1,16 @@
+198 B logs/E29/pilot_b/B_q40000 3 q_b=40000
+198 B logs/E29/pilot_b/B_q160000 3 q_b=160000
+198 D logs/E29/pilot_b/D_lr0.0001 3 lr_d=0.0001
+198 C logs/E29/pilot_b/C_q100 3 q=100
+198 E logs/E29/pilot_b/E_sen1000 3 sen=1000
+198 Eaug logs/E29/pilot_b/E_sen1000 3 sen=1000
+198 Eaug logs/E29/pilot_b/E_sen0_8000 3 sen0=8000
+198 E logs/E29/pilot_b/E_sen0_8000 3 sen0=8000
+199 B logs/E29/pilot_b/B_q40000 3 q_b=40000
+199 B logs/E29/pilot_b/B_q160000 3 q_b=160000
+199 D logs/E29/pilot_b/D_lr0.0001 3 lr_d=0.0001
+199 C logs/E29/pilot_b/C_q100 3 q=100
+199 E logs/E29/pilot_b/E_sen1000 3 sen=1000
+199 Eaug logs/E29/pilot_b/E_sen1000 3 sen=1000
+199 Eaug logs/E29/pilot_b/E_sen0_8000 3 sen0=8000
+199 E logs/E29/pilot_b/E_sen0_8000 3 sen0=8000

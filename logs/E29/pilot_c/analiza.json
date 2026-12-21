@@ -1,0 +1,1755 @@
+{
+ "roboty": [
+  198,
+  199
+ ],
+ "n": 2,
+ "G_mediana": {
+  "A": {
+   "P0": 3.0,
+   "zmiany": 0.75,
+   "R0": 5.5,
+   "R1": 0.0,
+   "X1": 1.0,
+   "X2": 0.0
+  },
+  "B": {
+   "P0": 1.5,
+   "zmiany": 3.5,
+   "R0": 5.5,
+   "R1": 1.0,
+   "X1": 3.0,
+   "X2": 2.0
+  },
+  "C": {
+   "P0": 4.0,
+   "zmiany": 0.625,
+   "R0": 2.5,
+   "R1": 0.5,
+   "X1": 0.5,
+   "X2": 0.5
+  },
+  "D": {
+   "P0": 3.0,
+   "zmiany": 0.875,
+   "R0": 1.5,
+   "R1": 0.0,
+   "X1": 1.0,
+   "X2": 0.0
+  },
+  "E": {
+   "P0": 2.5,
+   "zmiany": 1.0,
+   "R0": 2.5,
+   "R1": 1.5,
+   "X1": 0.0,
+   "X2": 0.5
+  },
+  "E0": {
+   "P0": 0.5,
+   "zmiany": 0.5,
+   "R0": 0.5,
+   "R1": 0.5,
+   "X1": 0.0,
+   "X2": 0.0
+  },
+  "Eaug": {
+   "P0": 2.0,
+   "zmiany": 1.125,
+   "R0": 2.5,
+   "R1": 0.5,
+   "X1": 0.0,
+   "X2": 0.0
+  },
+  "Ebliz": {
+   "P0": 2.5,
+   "zmiany": 3.625,
+   "R0": 4.5,
+   "R1": 1.0,
+   "X1": 1.0,
+   "X2": 0.5
+  }
+ },
+ "G_okresy": {
+  "A": [
+   3.0,
+   0.5,
+   1.0,
+   1.0,
+   0.5,
+   5.5,
+   0.0,
+   1.0,
+   0.0
+  ],
+  "B": [
+   1.5,
+   4.0,
+   3.0,
+   4.5,
+   2.5,
+   5.5,
+   1.0,
+   3.0,
+   2.0
+  ],
+  "C": [
+   4.0,
+   0.5,
+   0.0,
+   1.0,
+   1.0,
+   2.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "D": [
+   3.0,
+   1.0,
+   1.0,
+   0.5,
+   1.0,
+   1.5,
+   0.0,
+   1.0,
+   0.0
+  ],
+  "E": [
+   2.5,
+   0.5,
+   1.0,
+   1.0,
+   1.5,
+   2.5,
+   1.5,
+   0.0,
+   0.5
+  ],
+  "E0": [
+   0.5,
+   0.0,
+   0.5,
+   0.5,
+   1.0,
+   0.5,
+   0.5,
+   0.0,
+   0.0
+  ],
+  "Eaug": [
+   2.0,
+   1.0,
+   0.5,
+   1.0,
+   2.0,
+   2.5,
+   0.5,
+   0.0,
+   0.0
+  ],
+  "Ebliz": [
+   2.5,
+   4.0,
+   2.5,
+   3.5,
+   4.5,
+   4.5,
+   1.0,
+   1.0,
+   0.5
+  ]
+ },
+ "tezy_glowne": {
+  "P1: E − A (zmiany)": {
+   "mediana": 0.25,
+   "ci": [
+    0.0,
+    0.5
+   ],
+   "roboty": [
+    0.0,
+    0.5
+   ],
+   "dodatnie": 1,
+   "werdykt": "NIEROZSTRZYGNIĘTE (bieg niepełny: 2/24)"
+  },
+  "P2: C − B (zmiany)": {
+   "mediana": -2.875,
+   "ci": [
+    -3.0,
+    -2.75
+   ],
+   "roboty": [
+    -2.75,
+    -3.0
+   ],
+   "dodatnie": 0,
+   "werdykt": "NIEROZSTRZYGNIĘTE (bieg niepełny: 2/24)"
+  },
+  "P3: podmiana historii, skuteczność decyzji E (px)": {
+   "mediana": -2.9114385671306016,
+   "ci": [
+    -14.20466446542109,
+    8.381787331159886
+   ],
+   "roboty": [
+    8.38,
+    -14.2
+   ],
+   "dodatnie": 1,
+   "werdykt": "NIEROZSTRZYGNIĘTE (bieg niepełny: 2/24)",
+   "roznica_decyzji": 0.4467991857773664,
+   "przewidywanie_gorsze_o_px": {
+    "mediana": -2.702908070711981,
+    "ci": [
+     -10.146974535764334,
+     4.741158394340372
+    ],
+    "roboty": [
+     4.74,
+     -10.15
+    ],
+    "dodatnie": 1
+   }
+  },
+  "P4: E − bliźniak bez zmian (X2: uczenie się uczenia)": {
+   "mediana": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "roboty": [
+    0.0,
+    0.0
+   ],
+   "dodatnie": 0,
+   "werdykt": "NIEROZSTRZYGNIĘTE (bieg niepełny: 2/24)"
+  },
+  "P5: E po powrocie do bazy (R0 − P0)": {
+   "mediana": 0.0,
+   "ci": [
+    -1.0,
+    1.0
+   ],
+   "roboty": [
+    -1.0,
+    1.0
+   ],
+   "dodatnie": 1,
+   "werdykt": "NIEROZSTRZYGNIĘTE (bieg niepełny: 2/24)"
+  }
+ },
+ "opisowo": {
+  "E − A (zmiany)": {
+   "mediana": 0.25,
+   "ci": [
+    0.0,
+    0.5
+   ],
+   "roboty": [
+    0.0,
+    0.5
+   ],
+   "dodatnie": 1
+  },
+  "E − B (zmiany)": {
+   "mediana": -2.5,
+   "ci": [
+    -2.75,
+    -2.25
+   ],
+   "roboty": [
+    -2.25,
+    -2.75
+   ],
+   "dodatnie": 0
+  },
+  "E − C (zmiany)": {
+   "mediana": 0.375,
+   "ci": [
+    0.25,
+    0.5
+   ],
+   "roboty": [
+    0.5,
+    0.25
+   ],
+   "dodatnie": 2
+  },
+  "C − A (zmiany)": {
+   "mediana": -0.125,
+   "ci": [
+    -0.5,
+    0.25
+   ],
+   "roboty": [
+    -0.5,
+    0.25
+   ],
+   "dodatnie": 1
+  },
+  "C − B (zmiany)": {
+   "mediana": -2.875,
+   "ci": [
+    -3.0,
+    -2.75
+   ],
+   "roboty": [
+    -2.75,
+    -3.0
+   ],
+   "dodatnie": 0
+  },
+  "B − A (zmiany)": {
+   "mediana": 2.75,
+   "ci": [
+    2.25,
+    3.25
+   ],
+   "roboty": [
+    2.25,
+    3.25
+   ],
+   "dodatnie": 2
+  },
+  "D − A (zmiany)": {
+   "mediana": 0.125,
+   "ci": [
+    -0.25,
+    0.5
+   ],
+   "roboty": [
+    -0.25,
+    0.5
+   ],
+   "dodatnie": 1
+  },
+  "E0 − A (zmiany)": {
+   "mediana": -0.25,
+   "ci": [
+    -0.25,
+    -0.25
+   ],
+   "roboty": [
+    -0.25,
+    -0.25
+   ],
+   "dodatnie": 0
+  },
+  "Eaug − A (zmiany)": {
+   "mediana": 0.375,
+   "ci": [
+    0.0,
+    0.75
+   ],
+   "roboty": [
+    0.0,
+    0.75
+   ],
+   "dodatnie": 1
+  },
+  "Eaug − E (zmiany)": {
+   "mediana": 0.125,
+   "ci": [
+    0.0,
+    0.25
+   ],
+   "roboty": [
+    0.0,
+    0.25
+   ],
+   "dodatnie": 1
+  },
+  "E − Ebliz (zmiany)": {
+   "mediana": -2.625,
+   "ci": [
+    -3.0,
+    -2.25
+   ],
+   "roboty": [
+    -3.0,
+    -2.25
+   ],
+   "dodatnie": 0
+  },
+  "Eaug − C (zmiany)": {
+   "mediana": 0.5,
+   "ci": [
+    0.5,
+    0.5
+   ],
+   "roboty": [
+    0.5,
+    0.5
+   ],
+   "dodatnie": 2
+  },
+  "E − A (X2)": {
+   "mediana": 0.5,
+   "ci": [
+    0.0,
+    1.0
+   ],
+   "roboty": [
+    1.0,
+    0.0
+   ],
+   "dodatnie": 1
+  },
+  "E − B (X2)": {
+   "mediana": -1.5,
+   "ci": [
+    -2.0,
+    -1.0
+   ],
+   "roboty": [
+    -1.0,
+    -2.0
+   ],
+   "dodatnie": 0
+  },
+  "E − C (X2)": {
+   "mediana": 0.0,
+   "ci": [
+    -1.0,
+    1.0
+   ],
+   "roboty": [
+    1.0,
+    -1.0
+   ],
+   "dodatnie": 1
+  },
+  "C − A (X2)": {
+   "mediana": 0.5,
+   "ci": [
+    0.0,
+    1.0
+   ],
+   "roboty": [
+    0.0,
+    1.0
+   ],
+   "dodatnie": 1
+  },
+  "C − B (X2)": {
+   "mediana": -1.5,
+   "ci": [
+    -2.0,
+    -1.0
+   ],
+   "roboty": [
+    -2.0,
+    -1.0
+   ],
+   "dodatnie": 0
+  },
+  "B − A (X2)": {
+   "mediana": 2.0,
+   "ci": [
+    2.0,
+    2.0
+   ],
+   "roboty": [
+    2.0,
+    2.0
+   ],
+   "dodatnie": 2
+  },
+  "D − A (X2)": {
+   "mediana": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "roboty": [
+    0.0,
+    0.0
+   ],
+   "dodatnie": 0
+  },
+  "E0 − A (X2)": {
+   "mediana": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "roboty": [
+    0.0,
+    0.0
+   ],
+   "dodatnie": 0
+  },
+  "Eaug − A (X2)": {
+   "mediana": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "roboty": [
+    0.0,
+    0.0
+   ],
+   "dodatnie": 0
+  },
+  "Eaug − E (X2)": {
+   "mediana": -0.5,
+   "ci": [
+    -1.0,
+    0.0
+   ],
+   "roboty": [
+    -1.0,
+    0.0
+   ],
+   "dodatnie": 0
+  },
+  "E − Ebliz (X2)": {
+   "mediana": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "roboty": [
+    0.0,
+    0.0
+   ],
+   "dodatnie": 0
+  },
+  "Eaug − C (X2)": {
+   "mediana": -0.5,
+   "ci": [
+    -1.0,
+    0.0
+   ],
+   "roboty": [
+    0.0,
+    -1.0
+   ],
+   "dodatnie": 0
+  },
+  "E − A (X1)": {
+   "mediana": -1.0,
+   "ci": [
+    -2.0,
+    0.0
+   ],
+   "roboty": [
+    0.0,
+    -2.0
+   ],
+   "dodatnie": 0
+  },
+  "E − B (X1)": {
+   "mediana": -3.0,
+   "ci": [
+    -4.0,
+    -2.0
+   ],
+   "roboty": [
+    -2.0,
+    -4.0
+   ],
+   "dodatnie": 0
+  },
+  "E − C (X1)": {
+   "mediana": -0.5,
+   "ci": [
+    -1.0,
+    0.0
+   ],
+   "roboty": [
+    0.0,
+    -1.0
+   ],
+   "dodatnie": 0
+  },
+  "C − A (X1)": {
+   "mediana": -0.5,
+   "ci": [
+    -1.0,
+    0.0
+   ],
+   "roboty": [
+    0.0,
+    -1.0
+   ],
+   "dodatnie": 0
+  },
+  "C − B (X1)": {
+   "mediana": -2.5,
+   "ci": [
+    -3.0,
+    -2.0
+   ],
+   "roboty": [
+    -2.0,
+    -3.0
+   ],
+   "dodatnie": 0
+  },
+  "B − A (X1)": {
+   "mediana": 2.0,
+   "ci": [
+    2.0,
+    2.0
+   ],
+   "roboty": [
+    2.0,
+    2.0
+   ],
+   "dodatnie": 2
+  },
+  "D − A (X1)": {
+   "mediana": 0.0,
+   "ci": [
+    -1.0,
+    1.0
+   ],
+   "roboty": [
+    1.0,
+    -1.0
+   ],
+   "dodatnie": 1
+  },
+  "E0 − A (X1)": {
+   "mediana": -1.0,
+   "ci": [
+    -2.0,
+    0.0
+   ],
+   "roboty": [
+    0.0,
+    -2.0
+   ],
+   "dodatnie": 0
+  },
+  "Eaug − A (X1)": {
+   "mediana": -1.0,
+   "ci": [
+    -2.0,
+    0.0
+   ],
+   "roboty": [
+    0.0,
+    -2.0
+   ],
+   "dodatnie": 0
+  },
+  "Eaug − E (X1)": {
+   "mediana": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "roboty": [
+    0.0,
+    0.0
+   ],
+   "dodatnie": 0
+  },
+  "E − Ebliz (X1)": {
+   "mediana": -1.0,
+   "ci": [
+    -1.0,
+    -1.0
+   ],
+   "roboty": [
+    -1.0,
+    -1.0
+   ],
+   "dodatnie": 0
+  },
+  "Eaug − C (X1)": {
+   "mediana": -0.5,
+   "ci": [
+    -1.0,
+    0.0
+   ],
+   "roboty": [
+    0.0,
+    -1.0
+   ],
+   "dodatnie": 0
+  },
+  "E − A (R1)": {
+   "mediana": 1.5,
+   "ci": [
+    1.0,
+    2.0
+   ],
+   "roboty": [
+    1.0,
+    2.0
+   ],
+   "dodatnie": 2
+  },
+  "E − B (R1)": {
+   "mediana": 0.5,
+   "ci": [
+    0.0,
+    1.0
+   ],
+   "roboty": [
+    0.0,
+    1.0
+   ],
+   "dodatnie": 1
+  },
+  "E − C (R1)": {
+   "mediana": 1.0,
+   "ci": [
+    0.0,
+    2.0
+   ],
+   "roboty": [
+    0.0,
+    2.0
+   ],
+   "dodatnie": 1
+  },
+  "C − A (R1)": {
+   "mediana": 0.5,
+   "ci": [
+    0.0,
+    1.0
+   ],
+   "roboty": [
+    1.0,
+    0.0
+   ],
+   "dodatnie": 1
+  },
+  "C − B (R1)": {
+   "mediana": -0.5,
+   "ci": [
+    -1.0,
+    0.0
+   ],
+   "roboty": [
+    0.0,
+    -1.0
+   ],
+   "dodatnie": 0
+  },
+  "B − A (R1)": {
+   "mediana": 1.0,
+   "ci": [
+    1.0,
+    1.0
+   ],
+   "roboty": [
+    1.0,
+    1.0
+   ],
+   "dodatnie": 2
+  },
+  "D − A (R1)": {
+   "mediana": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "roboty": [
+    0.0,
+    0.0
+   ],
+   "dodatnie": 0
+  },
+  "E0 − A (R1)": {
+   "mediana": 0.5,
+   "ci": [
+    0.0,
+    1.0
+   ],
+   "roboty": [
+    0.0,
+    1.0
+   ],
+   "dodatnie": 1
+  },
+  "Eaug − A (R1)": {
+   "mediana": 0.5,
+   "ci": [
+    0.0,
+    1.0
+   ],
+   "roboty": [
+    0.0,
+    1.0
+   ],
+   "dodatnie": 1
+  },
+  "Eaug − E (R1)": {
+   "mediana": -1.0,
+   "ci": [
+    -1.0,
+    -1.0
+   ],
+   "roboty": [
+    -1.0,
+    -1.0
+   ],
+   "dodatnie": 0
+  },
+  "E − Ebliz (R1)": {
+   "mediana": 0.5,
+   "ci": [
+    0.0,
+    1.0
+   ],
+   "roboty": [
+    0.0,
+    1.0
+   ],
+   "dodatnie": 1
+  },
+  "Eaug − C (R1)": {
+   "mediana": 0.0,
+   "ci": [
+    -1.0,
+    1.0
+   ],
+   "roboty": [
+    -1.0,
+    1.0
+   ],
+   "dodatnie": 1
+  },
+  "E − A (R0)": {
+   "mediana": -3.0,
+   "ci": [
+    -3.0,
+    -3.0
+   ],
+   "roboty": [
+    -3.0,
+    -3.0
+   ],
+   "dodatnie": 0
+  },
+  "E − B (R0)": {
+   "mediana": -3.0,
+   "ci": [
+    -4.0,
+    -2.0
+   ],
+   "roboty": [
+    -4.0,
+    -2.0
+   ],
+   "dodatnie": 0
+  },
+  "E − C (R0)": {
+   "mediana": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "roboty": [
+    0.0,
+    0.0
+   ],
+   "dodatnie": 0
+  },
+  "C − A (R0)": {
+   "mediana": -3.0,
+   "ci": [
+    -3.0,
+    -3.0
+   ],
+   "roboty": [
+    -3.0,
+    -3.0
+   ],
+   "dodatnie": 0
+  },
+  "C − B (R0)": {
+   "mediana": -3.0,
+   "ci": [
+    -4.0,
+    -2.0
+   ],
+   "roboty": [
+    -4.0,
+    -2.0
+   ],
+   "dodatnie": 0
+  },
+  "B − A (R0)": {
+   "mediana": 0.0,
+   "ci": [
+    -1.0,
+    1.0
+   ],
+   "roboty": [
+    1.0,
+    -1.0
+   ],
+   "dodatnie": 1
+  },
+  "D − A (R0)": {
+   "mediana": -4.0,
+   "ci": [
+    -5.0,
+    -3.0
+   ],
+   "roboty": [
+    -5.0,
+    -3.0
+   ],
+   "dodatnie": 0
+  },
+  "E0 − A (R0)": {
+   "mediana": -5.0,
+   "ci": [
+    -5.0,
+    -5.0
+   ],
+   "roboty": [
+    -5.0,
+    -5.0
+   ],
+   "dodatnie": 0
+  },
+  "Eaug − A (R0)": {
+   "mediana": -3.0,
+   "ci": [
+    -3.0,
+    -3.0
+   ],
+   "roboty": [
+    -3.0,
+    -3.0
+   ],
+   "dodatnie": 0
+  },
+  "Eaug − E (R0)": {
+   "mediana": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "roboty": [
+    0.0,
+    0.0
+   ],
+   "dodatnie": 0
+  },
+  "E − Ebliz (R0)": {
+   "mediana": -2.0,
+   "ci": [
+    -4.0,
+    0.0
+   ],
+   "roboty": [
+    -4.0,
+    0.0
+   ],
+   "dodatnie": 0
+  },
+  "Eaug − C (R0)": {
+   "mediana": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "roboty": [
+    0.0,
+    0.0
+   ],
+   "dodatnie": 0
+  },
+  "E − A (P0)": {
+   "mediana": -0.5,
+   "ci": [
+    -2.0,
+    1.0
+   ],
+   "roboty": [
+    -2.0,
+    1.0
+   ],
+   "dodatnie": 1
+  },
+  "E − B (P0)": {
+   "mediana": 1.0,
+   "ci": [
+    -1.0,
+    3.0
+   ],
+   "roboty": [
+    3.0,
+    -1.0
+   ],
+   "dodatnie": 1
+  },
+  "E − C (P0)": {
+   "mediana": -1.5,
+   "ci": [
+    -2.0,
+    -1.0
+   ],
+   "roboty": [
+    -2.0,
+    -1.0
+   ],
+   "dodatnie": 0
+  },
+  "C − A (P0)": {
+   "mediana": 1.0,
+   "ci": [
+    0.0,
+    2.0
+   ],
+   "roboty": [
+    0.0,
+    2.0
+   ],
+   "dodatnie": 1
+  },
+  "C − B (P0)": {
+   "mediana": 2.5,
+   "ci": [
+    0.0,
+    5.0
+   ],
+   "roboty": [
+    5.0,
+    0.0
+   ],
+   "dodatnie": 1
+  },
+  "B − A (P0)": {
+   "mediana": -1.5,
+   "ci": [
+    -5.0,
+    2.0
+   ],
+   "roboty": [
+    -5.0,
+    2.0
+   ],
+   "dodatnie": 1
+  },
+  "D − A (P0)": {
+   "mediana": 0.0,
+   "ci": [
+    -1.0,
+    1.0
+   ],
+   "roboty": [
+    -1.0,
+    1.0
+   ],
+   "dodatnie": 1
+  },
+  "E0 − A (P0)": {
+   "mediana": -2.5,
+   "ci": [
+    -5.0,
+    0.0
+   ],
+   "roboty": [
+    -5.0,
+    0.0
+   ],
+   "dodatnie": 0
+  },
+  "Eaug − A (P0)": {
+   "mediana": -1.0,
+   "ci": [
+    -4.0,
+    2.0
+   ],
+   "roboty": [
+    -4.0,
+    2.0
+   ],
+   "dodatnie": 1
+  },
+  "Eaug − E (P0)": {
+   "mediana": -0.5,
+   "ci": [
+    -2.0,
+    1.0
+   ],
+   "roboty": [
+    -2.0,
+    1.0
+   ],
+   "dodatnie": 1
+  },
+  "E − Ebliz (P0)": {
+   "mediana": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "roboty": [
+    0.0,
+    0.0
+   ],
+   "dodatnie": 0
+  },
+  "Eaug − C (P0)": {
+   "mediana": -2.0,
+   "ci": [
+    -4.0,
+    0.0
+   ],
+   "roboty": [
+    -4.0,
+    0.0
+   ],
+   "dodatnie": 0
+  },
+  "pamięć sytuacji: (E − bliźniak na R1) − (E − bliźniak na X2)": {
+   "mediana": 0.5,
+   "ci": [
+    0.0,
+    1.0
+   ],
+   "roboty": [
+    0.0,
+    1.0
+   ],
+   "dodatnie": 1
+  },
+  "oszczędność: E na R1 − E przy pierwszym spotkaniu tej zmiany (Z1)": {
+   "mediana": 1.0,
+   "ci": [
+    1.0,
+    1.0
+   ],
+   "roboty": [
+    1.0,
+    1.0
+   ],
+   "dodatnie": 2
+  },
+  "sonda B: skuteczność zgodna − podmieniona (px)": {
+   "mediana": -26.57845102326194,
+   "ci": [
+    -41.06683648828582,
+    -12.090065558238056
+   ],
+   "roboty": [
+    -12.09,
+    -41.07
+   ],
+   "dodatnie": 0,
+   "roznica_decyzji": 0.3132723882893902
+  },
+  "sonda C: skuteczność zgodna − podmieniona (px)": {
+   "mediana": 17.56393477748941,
+   "ci": [
+    8.919012423777284,
+    26.20885713120154
+   ],
+   "roboty": [
+    26.21,
+    8.92
+   ],
+   "dodatnie": 2,
+   "roznica_decyzji": 0.438567632537099
+  },
+  "sonda D: skuteczność zgodna − podmieniona (px)": {
+   "mediana": 10.393998759690477,
+   "ci": [
+    2.814923597922641,
+    17.973073921458315
+   ],
+   "roboty": [
+    17.97,
+    2.81
+   ],
+   "dodatnie": 2,
+   "roznica_decyzji": 0.44662438244814784
+  },
+  "sonda E0: skuteczność zgodna − podmieniona (px)": {
+   "mediana": 11.012459386625665,
+   "ci": [
+    5.941179637086562,
+    16.083739136164766
+   ],
+   "roboty": [
+    5.94,
+    16.08
+   ],
+   "dodatnie": 2,
+   "roznica_decyzji": 0.5265152011124062
+  },
+  "sonda Eaug: skuteczność zgodna − podmieniona (px)": {
+   "mediana": -4.482128999732144,
+   "ci": [
+    -7.058464878756093,
+    -1.9057931207081942
+   ],
+   "roboty": [
+    -7.06,
+    -1.91
+   ],
+   "dodatnie": 0,
+   "roznica_decyzji": 0.3783243439458169
+  },
+  "adaptacja w okresie zmiany, A: G(21–40) − G(1–20)": {
+   "mediana": 0.5,
+   "ci": [
+    0.5,
+    0.5
+   ],
+   "roboty": [
+    0.5,
+    0.5
+   ],
+   "dodatnie": 2
+  },
+  "adaptacja w okresie zmiany, B: G(21–40) − G(1–20)": {
+   "mediana": -0.25,
+   "ci": [
+    -1.25,
+    0.75
+   ],
+   "roboty": [
+    -1.25,
+    0.75
+   ],
+   "dodatnie": 1
+  },
+  "adaptacja w okresie zmiany, C: G(21–40) − G(1–20)": {
+   "mediana": 0.125,
+   "ci": [
+    -0.25,
+    0.5
+   ],
+   "roboty": [
+    0.5,
+    -0.25
+   ],
+   "dodatnie": 1
+  },
+  "adaptacja w okresie zmiany, D: G(21–40) − G(1–20)": {
+   "mediana": 0.375,
+   "ci": [
+    0.0,
+    0.75
+   ],
+   "roboty": [
+    0.75,
+    0.0
+   ],
+   "dodatnie": 1
+  },
+  "adaptacja w okresie zmiany, E: G(21–40) − G(1–20)": {
+   "mediana": 0.25,
+   "ci": [
+    0.0,
+    0.5
+   ],
+   "roboty": [
+    0.0,
+    0.5
+   ],
+   "dodatnie": 1
+  },
+  "adaptacja w okresie zmiany, E0: G(21–40) − G(1–20)": {
+   "mediana": -0.5,
+   "ci": [
+    -0.75,
+    -0.25
+   ],
+   "roboty": [
+    -0.75,
+    -0.25
+   ],
+   "dodatnie": 0
+  },
+  "adaptacja w okresie zmiany, Eaug: G(21–40) − G(1–20)": {
+   "mediana": 0.625,
+   "ci": [
+    0.25,
+    1.0
+   ],
+   "roboty": [
+    1.0,
+    0.25
+   ],
+   "dodatnie": 2
+  },
+  "adaptacja w okresie zmiany, Ebliz: G(21–40) − G(1–20)": {
+   "mediana": 1.375,
+   "ci": [
+    0.25,
+    2.5
+   ],
+   "roboty": [
+    2.5,
+    0.25
+   ],
+   "dodatnie": 2
+  }
+ },
+ "rozklad_bledu": {
+  "A": {
+   "P0": {
+    "widzenie_px": 0.0,
+    "przewidywanie_px": 19.3348064696126,
+    "sterowanie_px": 2.2296622284282455,
+    "blad_koncowy_px": 16.459821060964472,
+    "falszywe_u_celu": 0.0,
+    "ruchow_na_cel": 6.222222222222222
+   },
+   "zmiany": {
+    "widzenie_px": 0.0,
+    "przewidywanie_px": 41.21075795035883,
+    "sterowanie_px": 3.4704383380285666,
+    "blad_koncowy_px": 39.160066158256,
+    "falszywe_u_celu": 0.0,
+    "ruchow_na_cel": 7.445887445887445
+   },
+   "X2": {
+    "widzenie_px": 0.0,
+    "przewidywanie_px": 117.39531027196753,
+    "sterowanie_px": 25.586211657919048,
+    "blad_koncowy_px": 139.78954740334447,
+    "falszywe_u_celu": 0.0,
+    "ruchow_na_cel": 8.0
+   }
+  },
+  "B": {
+   "P0": {
+    "widzenie_px": 0.0,
+    "przewidywanie_px": 26.391378717862608,
+    "sterowanie_px": 19.862331399987017,
+    "blad_koncowy_px": 35.53161157693143,
+    "falszywe_u_celu": 0.0,
+    "ruchow_na_cel": 6.666666666666667
+   },
+   "zmiany": {
+    "widzenie_px": 0.0,
+    "przewidywanie_px": 33.07000766208271,
+    "sterowanie_px": 6.197476338155879,
+    "blad_koncowy_px": 5.255824093720937,
+    "falszywe_u_celu": 0.0,
+    "ruchow_na_cel": 6.162962962962963
+   },
+   "X2": {
+    "widzenie_px": 0.0,
+    "przewidywanie_px": 47.01000954778779,
+    "sterowanie_px": 81.0850070956221,
+    "blad_koncowy_px": 91.15294741425467,
+    "falszywe_u_celu": 0.0,
+    "ruchow_na_cel": 6.666666666666667
+   }
+  },
+  "C": {
+   "P0": {
+    "widzenie_px": 0.0,
+    "przewidywanie_px": 22.69468930945149,
+    "sterowanie_px": 2.4371519824000405,
+    "blad_koncowy_px": 10.431257161308082,
+    "falszywe_u_celu": 0.0,
+    "ruchow_na_cel": 5.833333333333334
+   },
+   "zmiany": {
+    "widzenie_px": 0.0,
+    "przewidywanie_px": 48.666412038624365,
+    "sterowanie_px": 6.599789672220884,
+    "blad_koncowy_px": 39.38400296864012,
+    "falszywe_u_celu": 0.0,
+    "ruchow_na_cel": 7.478260869565217
+   },
+   "X2": {
+    "widzenie_px": 0.0,
+    "przewidywanie_px": 105.40470225473985,
+    "sterowanie_px": 7.677584715239835,
+    "blad_koncowy_px": 97.19529916023703,
+    "falszywe_u_celu": 0.0,
+    "ruchow_na_cel": 7.333333333333334
+   }
+  },
+  "D": {
+   "P0": {
+    "widzenie_px": 0.0,
+    "przewidywanie_px": 27.98345215460785,
+    "sterowanie_px": 2.5918081785817035,
+    "blad_koncowy_px": 19.94386621460487,
+    "falszywe_u_celu": 0.0,
+    "ruchow_na_cel": 5.833333333333334
+   },
+   "zmiany": {
+    "widzenie_px": 0.0,
+    "przewidywanie_px": 51.265871363083896,
+    "sterowanie_px": 3.6250467029104034,
+    "blad_koncowy_px": 51.70446758828173,
+    "falszywe_u_celu": 0.0,
+    "ruchow_na_cel": 7.142857142857142
+   },
+   "X2": {
+    "widzenie_px": 0.0,
+    "przewidywanie_px": 89.83077471717228,
+    "sterowanie_px": 42.83048190302287,
+    "blad_koncowy_px": 141.17255787837087,
+    "falszywe_u_celu": 0.0,
+    "ruchow_na_cel": 8.0
+   }
+  },
+  "E": {
+   "P0": {
+    "widzenie_px": 0.0,
+    "przewidywanie_px": 24.24764240972212,
+    "sterowanie_px": 5.020316156383659,
+    "blad_koncowy_px": 13.779249909548799,
+    "falszywe_u_celu": 0.0,
+    "ruchow_na_cel": 7.333333333333334
+   },
+   "zmiany": {
+    "widzenie_px": 0.0,
+    "przewidywanie_px": 45.716803373040456,
+    "sterowanie_px": 3.3857214505061735,
+    "blad_koncowy_px": 45.922968479969796,
+    "falszywe_u_celu": 0.0,
+    "ruchow_na_cel": 7.636363636363637
+   },
+   "X2": {
+    "widzenie_px": 0.0,
+    "przewidywanie_px": 79.73793713530146,
+    "sterowanie_px": 30.22849143999265,
+    "blad_koncowy_px": 86.1938602176258,
+    "falszywe_u_celu": 0.0,
+    "ruchow_na_cel": 8.0
+   }
+  },
+  "E0": {
+   "P0": {
+    "widzenie_px": 0.0,
+    "przewidywanie_px": 59.90827581746828,
+    "sterowanie_px": 62.027931485076934,
+    "blad_koncowy_px": 96.59117228842564,
+    "falszywe_u_celu": 0.0,
+    "ruchow_na_cel": 7.333333333333334
+   },
+   "zmiany": {
+    "widzenie_px": 0.0,
+    "przewidywanie_px": 69.15616629341247,
+    "sterowanie_px": 20.65172103614215,
+    "blad_koncowy_px": 70.1724244180597,
+    "falszywe_u_celu": 0.0,
+    "ruchow_na_cel": 7.636363636363637
+   },
+   "X2": {
+    "widzenie_px": 0.0,
+    "przewidywanie_px": 195.40865758070538,
+    "sterowanie_px": 25.808077448982523,
+    "blad_koncowy_px": 268.14278010796113,
+    "falszywe_u_celu": 0.0,
+    "ruchow_na_cel": 8.0
+   }
+  },
+  "Eaug": {
+   "P0": {
+    "widzenie_px": 0.0,
+    "przewidywanie_px": 31.51581308522009,
+    "sterowanie_px": 8.712489141218288,
+    "blad_koncowy_px": 46.87078311180808,
+    "falszywe_u_celu": 0.0,
+    "ruchow_na_cel": 6.666666666666667
+   },
+   "zmiany": {
+    "widzenie_px": 0.0,
+    "przewidywanie_px": 45.80158455178661,
+    "sterowanie_px": 5.977663332655081,
+    "blad_koncowy_px": 42.43073281022971,
+    "falszywe_u_celu": 0.0,
+    "ruchow_na_cel": 7.445887445887445
+   },
+   "X2": {
+    "widzenie_px": 0.0,
+    "przewidywanie_px": 114.07550788857651,
+    "sterowanie_px": 45.485144700352436,
+    "blad_koncowy_px": 105.62228316581084,
+    "falszywe_u_celu": 0.0,
+    "ruchow_na_cel": 8.0
+   }
+  },
+  "Ebliz": {
+   "P0": {
+    "widzenie_px": 0.0,
+    "przewidywanie_px": 24.24764240972212,
+    "sterowanie_px": 5.020316156383659,
+    "blad_koncowy_px": 13.779249909548799,
+    "falszywe_u_celu": 0.0,
+    "ruchow_na_cel": 7.333333333333334
+   },
+   "zmiany": {
+    "widzenie_px": 0.0,
+    "przewidywanie_px": 18.42526567193127,
+    "sterowanie_px": 1.9431794410174845,
+    "blad_koncowy_px": 7.194772500471739,
+    "falszywe_u_celu": 0.0,
+    "ruchow_na_cel": 5.835543766578249
+   },
+   "X2": {
+    "widzenie_px": 0.0,
+    "przewidywanie_px": 108.39109376171513,
+    "sterowanie_px": 45.774730257064,
+    "blad_koncowy_px": 117.05775342750242,
+    "falszywe_u_celu": 0.0,
+    "ruchow_na_cel": 7.333333333333334
+   }
+  }
+ },
+ "wlasne_sledzenie": {
+  "A": {
+   "G_wlasne": 1.0,
+   "G_idealne": 2.6666666666666665,
+   "strata_przez_widzenie": {
+    "mediana": 1.6666666666666665,
+    "ci": [
+     1.6666666666666665,
+     1.6666666666666665
+    ],
+    "roboty": [
+     1.67
+    ],
+    "dodatnie": 1
+   },
+   "widzenie_px": 13.769610882251618,
+   "przewidywanie_px_wlasne": 28.70870224523386,
+   "przewidywanie_px_idealne": 29.09991319239454,
+   "sterowanie_px_wlasne": 2.449340523568068,
+   "blad_koncowy_wlasne": 27.1872721001569,
+   "blad_koncowy_idealne": 18.984421783403484,
+   "falszywe_u_celu": 0.037037037037037035
+  },
+  "B": {
+   "G_wlasne": 1.6666666666666667,
+   "G_idealne": 2.0,
+   "strata_przez_widzenie": {
+    "mediana": 0.33333333333333326,
+    "ci": [
+     0.33333333333333326,
+     0.33333333333333326
+    ],
+    "roboty": [
+     0.33
+    ],
+    "dodatnie": 1
+   },
+   "widzenie_px": 8.817322121327447,
+   "przewidywanie_px_wlasne": 33.58771122487346,
+   "przewidywanie_px_idealne": 32.19766366166684,
+   "sterowanie_px_wlasne": 43.29740732715511,
+   "blad_koncowy_wlasne": 49.36091084013788,
+   "blad_koncowy_idealne": 24.62595535122403,
+   "falszywe_u_celu": 0.0967741935483871
+  },
+  "C": {
+   "G_wlasne": 0.6666666666666666,
+   "G_idealne": 2.3333333333333335,
+   "strata_przez_widzenie": {
+    "mediana": 1.666666666666667,
+    "ci": [
+     1.666666666666667,
+     1.666666666666667
+    ],
+    "roboty": [
+     1.67
+    ],
+    "dodatnie": 1
+   },
+   "widzenie_px": 11.71849987607522,
+   "przewidywanie_px_wlasne": 32.08251933409999,
+   "przewidywanie_px_idealne": 35.73140330469459,
+   "sterowanie_px_wlasne": 4.063700387997241,
+   "blad_koncowy_wlasne": 25.153206969902428,
+   "blad_koncowy_idealne": 14.964633537745001,
+   "falszywe_u_celu": 0.10714285714285714
+  },
+  "E": {
+   "G_wlasne": 0.6666666666666666,
+   "G_idealne": 1.6666666666666667,
+   "strata_przez_widzenie": {
+    "mediana": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "roboty": [
+     1.0
+    ],
+    "dodatnie": 1
+   },
+   "widzenie_px": 21.59631199817852,
+   "przewidywanie_px_wlasne": 34.9841555332037,
+   "przewidywanie_px_idealne": 47.834930038987025,
+   "sterowanie_px_wlasne": 10.261442780315232,
+   "blad_koncowy_wlasne": 43.371960837017994,
+   "blad_koncowy_idealne": 45.23762326688335,
+   "falszywe_u_celu": 0.038461538461538464
+  },
+  "roznice_na_zmianach": {
+   "E_w − A_w": {
+    "mediana": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "roboty": [
+     0.0
+    ],
+    "dodatnie": 0
+   },
+   "C_w − B_w": {
+    "mediana": -2.0,
+    "ci": [
+     -2.0,
+     -2.0
+    ],
+    "roboty": [
+     -2.0
+    ],
+    "dodatnie": 0
+   },
+   "B_w − A_w": {
+    "mediana": 2.0,
+    "ci": [
+     2.0,
+     2.0
+    ],
+    "roboty": [
+     2.0
+    ],
+    "dodatnie": 1
+   },
+   "C_w − A_w": {
+    "mediana": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "roboty": [
+     0.0
+    ],
+    "dodatnie": 0
+   },
+   "E_w − B_w": {
+    "mediana": -2.0,
+    "ci": [
+     -2.0,
+     -2.0
+    ],
+    "roboty": [
+     -2.0
+    ],
+    "dodatnie": 0
+   }
+  },
+  "roboty": [
+   198
+  ]
+ },
+ "cele_znane_nowe": {
+  "A": {
+   "znane": 0.2226190476190476,
+   "nowe": 0.25757575757575757
+  },
+  "B": {
+   "znane": 0.5274784482758621,
+   "nowe": 0.3928571428571429
+  },
+  "C": {
+   "znane": 0.25,
+   "nowe": 0.1534090909090909
+  },
+  "D": {
+   "znane": 0.2105911330049261,
+   "nowe": 0.13257575757575757
+  },
+  "E": {
+   "znane": 0.24074074074074073,
+   "nowe": 0.21395881006864986
+  },
+  "E0": {
+   "znane": 0.07407407407407407,
+   "nowe": 0.07828282828282829
+  },
+  "Eaug": {
+   "znane": 0.2037037037037037,
+   "nowe": 0.19090909090909092
+  },
+  "Ebliz": {
+   "znane": 0.39822024471635153,
+   "nowe": 0.4497751124437781
+  }
+ },
+ "koszt": {
+  "A": {
+   "t_decyzje_s": 5.162316000000005,
+   "t_uczenie_w_ruchu_s": 0.0024000000000049537,
+   "t_sen_s": 0.0,
+   "kroki_sen": 0.0,
+   "t_dane_s": 0.0,
+   "zegar_s": 48.047287583351135
+  },
+  "B": {
+   "t_decyzje_s": 0.04036849999999581,
+   "t_uczenie_w_ruchu_s": 0.025301500000000865,
+   "t_sen_s": 0.0,
+   "kroki_sen": 0.0,
+   "t_dane_s": 0.0,
+   "zegar_s": 62.6327645778656
+  },
+  "C": {
+   "t_decyzje_s": 5.861769000000007,
+   "t_uczenie_w_ruchu_s": 1.4633114999999974,
+   "t_sen_s": 0.0,
+   "kroki_sen": 0.0,
+   "t_dane_s": 0.0,
+   "zegar_s": 69.1187230348587
+  },
+  "D": {
+   "t_decyzje_s": 2.9216199999998436,
+   "t_uczenie_w_ruchu_s": 201.03838150000013,
+   "t_sen_s": 0.0,
+   "kroki_sen": 0.0,
+   "t_dane_s": 0.0,
+   "zegar_s": 248.67175900936127
+  },
+  "E": {
+   "t_decyzje_s": 3.539165999999982,
+   "t_uczenie_w_ruchu_s": 0.7637065000000245,
+   "t_sen_s": 19.833785500000005,
+   "kroki_sen": 5700.0,
+   "t_dane_s": 4.5902575,
+   "zegar_s": 66.9763572216034
+  },
+  "E0": {
+   "t_decyzje_s": 1.8390914999999968,
+   "t_uczenie_w_ruchu_s": 0.12618700000002203,
+   "t_sen_s": 27.458984,
+   "kroki_sen": 5700.0,
+   "t_dane_s": 0.08250599999999997,
+   "zegar_s": 82.4501953125
+  },
+  "Eaug": {
+   "t_decyzje_s": 3.665653999999943,
+   "t_uczenie_w_ruchu_s": 0.805582999999995,
+   "t_sen_s": 21.156197000000002,
+   "kroki_sen": 5700.0,
+   "t_dane_s": 20.366628499999997,
+   "zegar_s": 84.41581499576569
+  },
+  "Ebliz": {
+   "t_decyzje_s": 4.008551999999998,
+   "t_uczenie_w_ruchu_s": 0.8497834999999743,
+   "t_sen_s": 20.612086999999995,
+   "kroki_sen": 5700.0,
+   "t_dane_s": 4.804631499999999,
+   "zegar_s": 60.86610949039459
+  }
+ },
+ "bramka_1": false
+}

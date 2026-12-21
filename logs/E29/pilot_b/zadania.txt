@@ -1,0 +1,28 @@
+198 B logs/E29/pilot_b/B_q400 3 q_b=400
+198 B logs/E29/pilot_b/B_q2500 3 q_b=2500
+198 B logs/E29/pilot_b/B_q10000 3 q_b=10000
+198 B logs/E29/pilot_b/B_sondy 3 sondy_cel=1
+198 C logs/E29/pilot_b/C_q25 3 q=25
+198 C logs/E29/pilot_b/C_q400 3 q=400
+198 C logs/E29/pilot_b/C_q2500 3 q=2500
+198 D logs/E29/pilot_b/D_lr0.0003 3 lr_d=0.0003
+198 D logs/E29/pilot_b/D_lr0.001 3 lr_d=0.001
+198 D logs/E29/pilot_b/D_lr0.003 3 lr_d=0.003
+198 A logs/E29/pilot_b/baza 3
+198 E logs/E29/pilot_b/baza 3
+198 E0 logs/E29/pilot_b/baza 3
+198 Eaug logs/E29/pilot_b/baza 3
+199 B logs/E29/pilot_b/B_q400 3 q_b=400
+199 B logs/E29/pilot_b/B_q2500 3 q_b=2500
+199 B logs/E29/pilot_b/B_q10000 3 q_b=10000
+199 B logs/E29/pilot_b/B_sondy 3 sondy_cel=1
+199 C logs/E29/pilot_b/C_q25 3 q=25
+199 C logs/E29/pilot_b/C_q400 3 q=400
+199 C logs/E29/pilot_b/C_q2500 3 q=2500
+199 D logs/E29/pilot_b/D_lr0.0003 3 lr_d=0.0003
+199 D logs/E29/pilot_b/D_lr0.001 3 lr_d=0.001
+199 D logs/E29/pilot_b/D_lr0.003 3 lr_d=0.003
+199 A logs/E29/pilot_b/baza 3
+199 E logs/E29/pilot_b/baza 3
+199 E0 logs/E29/pilot_b/baza 3
+199 Eaug logs/E29/pilot_b/baza 3
