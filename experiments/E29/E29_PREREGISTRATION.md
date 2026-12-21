@@ -102,3 +102,13 @@ Mniej niż 24 roboty: wszystko NIEROZSTRZYGNIĘTE.
 - Zużyte do tej chwili: ok. 58 min (testy 6, pilotaże 31 + 7 + 14).
 - Bieg główny: warunek I ok. 65 min, warunek W ok. 50 min, 4 procesy naraz. Twardy limit biegu: 200 min. Punkt kontrolny po każdym okresie życia.
 - Razem najwyżej ok. 4,3 h z 5 h.
+
+## Dopisek 1 (21.12, 15:25 wg zegara systemowego): luka w planerze i diagnoza po fakcie
+
+**Napisane po obejrzeniu wyników warunku I.** Kryteria, werdykty P1–P5 i ich dane zostają bez zmian.
+
+- **Luka (mój błąd):** projekt przewidywał w planerze karę za duży ruch, ρ‖a‖². W `e29.py` jej nie ma i prerejestracja tego nie odnotowała. Warianty z planerem CEM (A, C, D, E, E0, Eaug, bliźniak) poruszają naraz wszystkimi kanałami prawie maksymalnym krokiem. Serwo (B) robi najmniejszy wystarczający ruch.
+- **Skutek:** porównania z B, także P2, mieszają jakość modelu ze sposobem planowania. Porównania między wariantami CEM (P1, P3, P4, P5) mają ten sam planer.
+- **Diagnoza** (`e29_diag.py`, eksploracyjna, bez werdyktu): A, C i E z karą na tych samych 24 robotach, tych samych celach i zmianach, 9 okresów, w tym samym budżecie. Porównanie z zapisanym B.
+- **Siła kary** wybrana tylko na 198–199, okresy P0–Z4, suma trafień A + C + E: ρ = 30: 37; 100: 44; **300: 52**. Najlepsza wartość leży na krawędzi siatki.
+- **Drugie zastrzeżenie:** na X2 zarówno E, jak i bliźniak trafiają 0 celów. P4 jest formalnie ODRZUCONE według zamrożonej reguły, ale przy takiej podłodze test nie mógł pokazać uczenia się uczenia. Reguła powinna była wymagać wyniku powyżej podłogi. Reguły nie zmieniam; w raporcie opiszę to wprost.
