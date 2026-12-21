@@ -1,0 +1,11 @@
+B − Bzap: mediana +1.00 [+0.50; +1.50] n=24
+Bjedn − B: mediana -0.25 [-0.75; +0.25] n=24
+Bjedn − Bhebb: mediana +2.38 [+2.00; +3.00] n=24
+B − Bslepe: mediana +3.25 [+2.62; +3.75] n=24
+Wkot − Wabs: mediana +4.00 [+2.50; +5.50] n=24
+Wkotu − B: mediana +0.88 [+0.38; +1.50] n=24
+śledzenie pew − stare: mediana +0.00 [-0.33; +0.33] n=24
+śledzenie pew+Wkotu − stare: mediana +1.00 [+0.33; +1.67] n=24
+śledzenie pew+Wkotu − pew: mediana +0.83 [+0.33; +1.67] n=24
+śledzenie stare+Wkotu − stare: mediana +0.67 [+0.00; +1.33] n=24
+pliki/okresy: {'Bjedn': (24, 120), 'Wabs': (24, 120), 'Bbezp': (24, 120), 'Wkotu': (24, 120), 'Bslepe': (24, 120), 'Wkot': (24, 120), 'Bhebb': (24, 120), 'Bzamr': (24, 120), 'B': (24, 120), 'Bzap': (24, 120)} niezgodności: 0 []

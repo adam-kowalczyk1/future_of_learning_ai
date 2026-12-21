@@ -1,0 +1,133 @@
+e30.py: OK
+e30_serwo.py: OK
+sledzenie.py: OK
+rozklad.py: OK
+e30_analiza.py: OK
+sprawdzenie_e30.py: OK
+kolejka.py: OK
+../E29/e29.py: OK
+START D Mon Dec 21 21:50:58 CET 2026
+START C Mon Dec 21 22:13:20 CET 2026
+START T Mon Dec 21 22:27:25 CET 2026
+ok logs/E30/egzT 212 stare 3
+ok logs/E30/egzT 213 stare 3
+ok logs/E30/egzT 214 stare 3
+ok logs/E30/egzT 215 stare 3
+ok logs/E30/egzT 216 stare 3
+ok logs/E30/egzT 217 stare 3
+ok logs/E30/egzT 219 stare 3
+ok logs/E30/egzT 218 stare 3
+ok logs/E30/egzT 220 stare 3
+ok logs/E30/egzT 223 stare 3
+ok logs/E30/egzT 222 stare 3
+ok logs/E30/egzT 221 stare 3
+ok logs/E30/egzT 226 stare 3
+ok logs/E30/egzT 224 stare 3
+ok logs/E30/egzT 225 stare 3
+ok logs/E30/egzT 227 stare 3
+ok logs/E30/egzT 229 stare 3
+ok logs/E30/egzT 228 stare 3
+ok logs/E30/egzT 230 stare 3
+ok logs/E30/egzT 231 stare 3
+ok logs/E30/egzT 232 stare 3
+ok logs/E30/egzT 234 stare 3
+ok logs/E30/egzT 233 stare 3
+ok logs/E30/egzT 235 stare 3
+ok logs/E30/egzT 214 pew+Wkotu 3
+ok logs/E30/egzT 213 pew+Wkotu 3
+ok logs/E30/egzT 212 pew+Wkotu 3
+ok logs/E30/egzT 215 pew+Wkotu 3
+ok logs/E30/egzT 216 pew+Wkotu 3
+ok logs/E30/egzT 217 pew+Wkotu 3
+ok logs/E30/egzT 218 pew+Wkotu 3
+ok logs/E30/egzT 219 pew+Wkotu 3
+ok logs/E30/egzT 220 pew+Wkotu 3
+ok logs/E30/egzT 222 pew+Wkotu 3
+ok logs/E30/egzT 221 pew+Wkotu 3
+ok logs/E30/egzT 223 pew+Wkotu 3
+ok logs/E30/egzT 224 pew+Wkotu 3
+ok logs/E30/egzT 226 pew+Wkotu 3
+ok logs/E30/egzT 225 pew+Wkotu 3
+ok logs/E30/egzT 227 pew+Wkotu 3
+ok logs/E30/egzT 228 pew+Wkotu 3
+ok logs/E30/egzT 229 pew+Wkotu 3
+ok logs/E30/egzT 230 pew+Wkotu 3
+ok logs/E30/egzT 231 pew+Wkotu 3
+ok logs/E30/egzT 233 pew+Wkotu 3
+ok logs/E30/egzT 232 pew+Wkotu 3
+ok logs/E30/egzT 234 pew+Wkotu 3
+ok logs/E30/egzT 235 pew+Wkotu 3
+ok logs/E30/egzT 212 pew 3
+ok logs/E30/egzT 213 pew 3
+ok logs/E30/egzT 214 pew 3
+ok logs/E30/egzT 215 pew 3
+ok logs/E30/egzT 216 pew 3
+ok logs/E30/egzT 217 pew 3
+ok logs/E30/egzT 218 pew 3
+ok logs/E30/egzT 219 pew 3
+ok logs/E30/egzT 220 pew 3
+ok logs/E30/egzT 221 pew 3
+ok logs/E30/egzT 222 pew 3
+ok logs/E30/egzT 223 pew 3
+ok logs/E30/egzT 224 pew 3
+ok logs/E30/egzT 225 pew 3
+ok logs/E30/egzT 226 pew 3
+ok logs/E30/egzT 227 pew 3
+ok logs/E30/egzT 228 pew 3
+ok logs/E30/egzT 229 pew 3
+ok logs/E30/egzT 230 pew 3
+ok logs/E30/egzT 231 pew 3
+ok logs/E30/egzT 232 pew 3
+ok logs/E30/egzT 233 pew 3
+ok logs/E30/egzT 234 pew 3
+ok logs/E30/egzT 235 pew 3
+ok logs/E30/egzT 212 stare+Wkotu 3
+ok logs/E30/egzT 213 stare+Wkotu 3
+ok logs/E30/egzT 214 stare+Wkotu 3
+ok logs/E30/egzT 215 stare+Wkotu 3
+ok logs/E30/egzT 216 stare+Wkotu 3
+ok logs/E30/egzT 217 stare+Wkotu 3
+ok logs/E30/egzT 218 stare+Wkotu 3
+ok logs/E30/egzT 219 stare+Wkotu 3
+ok logs/E30/egzT 220 stare+Wkotu 3
+ok logs/E30/egzT 221 stare+Wkotu 3
+ok logs/E30/egzT 222 stare+Wkotu 3
+ok logs/E30/egzT 223 stare+Wkotu 3
+ok logs/E30/egzT 224 stare+Wkotu 3
+ok logs/E30/egzT 225 stare+Wkotu 3
+ok logs/E30/egzT 226 stare+Wkotu 3
+ok logs/E30/egzT 227 stare+Wkotu 3
+ok logs/E30/egzT 228 stare+Wkotu 3
+ok logs/E30/egzT 229 stare+Wkotu 3
+ok logs/E30/egzT 230 stare+Wkotu 3
+ok logs/E30/egzT 231 stare+Wkotu 3
+ok logs/E30/egzT 232 stare+Wkotu 3
+ok logs/E30/egzT 233 stare+Wkotu 3
+ok logs/E30/egzT 234 stare+Wkotu 3
+ok logs/E30/egzT 235 stare+Wkotu 3
+ok logs/E30/egzT 212 kom+Wkotu 3
+ok logs/E30/egzT 213 kom+Wkotu 3
+ok logs/E30/egzT 214 kom+Wkotu 3
+ok logs/E30/egzT 215 kom+Wkotu 3
+ok logs/E30/egzT 216 kom+Wkotu 3
+ok logs/E30/egzT 217 kom+Wkotu 3
+ok logs/E30/egzT 218 kom+Wkotu 3
+ok logs/E30/egzT 219 kom+Wkotu 3
+ok logs/E30/egzT 220 kom+Wkotu 3
+ok logs/E30/egzT 221 kom+Wkotu 3
+ok logs/E30/egzT 222 kom+Wkotu 3
+ok logs/E30/egzT 223 kom+Wkotu 3
+ok logs/E30/egzT 224 kom+Wkotu 3
+ok logs/E30/egzT 226 kom+Wkotu 3
+ok logs/E30/egzT 225 kom+Wkotu 3
+ok logs/E30/egzT 227 kom+Wkotu 3
+ok logs/E30/egzT 228 kom+Wkotu 3
+ok logs/E30/egzT 229 kom+Wkotu 3
+ok logs/E30/egzT 230 kom+Wkotu 3
+ok logs/E30/egzT 231 kom+Wkotu 3
+ok logs/E30/egzT 232 kom+Wkotu 3
+ok logs/E30/egzT 233 kom+Wkotu 3
+ok logs/E30/egzT 234 kom+Wkotu 3
+ok logs/E30/egzT 235 kom+Wkotu 3
+KONIEC
+KONIEC NOCY Tue Dec 22 00:17:43 CET 2026

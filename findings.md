@@ -4656,3 +4656,16 @@ Wersja na 8 robotach została w `logs/E28/w5c/etap5_8robotow/`.
 - **Luka (błąd własny):** planer CEM bez kary za duży ruch, wbrew projektowi. Po fakcie z karą: w domu W5c dorównuje serwu, po zmianach serwo nadal +2,0 celu [1,5; 2,25]; korektor nadal nic nie wnosi.
 - **Własne śledzenie punktu:** serwo spada z 3,3 do 0,8 celu na okres. Widzenie ogranicza bardziej niż sposób korekty.
 - **[HYPOTHESIS]** Po zmianie model ciała to mocne, fałszywe przekonanie; brakuje oceny, na ile mu dziś ufać.
+
+## 1zz-N. E30: model przegrywał z serwem przez sposób podłączenia; teraz ogranicza widzenie (2026-12-22 00:21, zegar systemowy)
+
+`[VERIFIED]` 24 roboty (212–235), kryteria zapisane wcześniej (`ede249ec`), przedziały 99,6%. Źródła: `logs/E30/analiza.json`, `sprawdzenie.txt` (drugi kod); raport `experiments/E30/E30_RAPORT.md`; teoria `research_notes/jednostka/JEDNOSTKA.md`.
+
+- **D5 POTWIERDZONE:** używanie tylko różnicy przewidywań („kotwica”) daje zamrożonemu W5c po zmianie napędów +4,0 celu [2,75; 5,5]. Przyczyna: stały błąd 23,5 px (C1), po kotwicy zostaje 20% błędu małego kroku (C2).
+- **D6 POTWIERDZONE:** W5c z kotwicą i uczeniem serwa − samo serwo +0,9 celu [0,25; 1,5] po zmianach. Po samej zmianie kamery przewagi nie wykazano (+0,25 [−0,5; 1,0]).
+- **C3 POTWIERDZONE:** po zmianie kamery w 83% póz krok z W5c może oddalać od celu; kotwica tego nie naprawia, potrzebne jest uczenie.
+- **D1, D3, D4 POTWIERDZONE:** serwo potrzebuje zapominania, wspólnej sumy przewidywań i patrzenia. **D2 NIEROZSTRZYGNIĘTE:** jednostki lokalne − pełne serwo −0,25 [−0,75; 0,25].
+- **Śledzenie:** dokładności nie udało się poprawić (pilotaż: ok. 67–70% ruchów ≤ 5 px, stare 68%). **T1 ODRZUCONE:** samoocena nie daje serwu więcej trafień. **T2 POTWIERDZONE:** W5c z kotwicą, uczeniem i samooceną − stare serwo +1,0 [0,33; 1,5], zysk pochodzi z modelu. **T3 NIEROZSTRZYGNIĘTE.**
+- **Po fakcie:** własne widzenie zabiera najlepszemu układowi ok. 2,7 celu [2,0; 3,3] na 40 ruchów.
+- **Korekta do 1zz-M:** wariant C z E29 z konstrukcji nie mógł usunąć stałego błędu; werdykty E29 bez zmian, ale nie dowodzą, że łączenie modelu z serwem nie działa.
+- **[HYPOTHESIS]** Pamięć wielu list relacji skróci powrót do znanej sytuacji (J5), niezbadane.

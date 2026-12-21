@@ -1,0 +1,7 @@
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+231 kom+Wkotu P0 trafione 2 / 7 błąd śledzenia med 3.9 72 s
+231 kom+Wkotu Z1:N2 trafione 4 / 8 błąd śledzenia med 4.2 79 s
+231 kom+Wkotu Z2:K1 trafione 0 / 5 błąd śledzenia med 109.4 88 s

@@ -1,0 +1,7 @@
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+217 stare P0 trafione 1 / 6 błąd śledzenia med 3.9 80 s
+217 stare Z1:N1 trafione 1 / 6 błąd śledzenia med 10.0 81 s
+217 stare Z2:K2 trafione 0 / 6 błąd śledzenia med 313.9 81 s

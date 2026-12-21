@@ -154,7 +154,7 @@ Opisy opieram na streszczeniach i omówieniach, nie na pełnej lekturze wszystki
 1. **Pętla z relacji jako podstawa.** Działa od pierwszych 6 ruchów i niczego nie zakłada.
 2. **Model świata jako podpowiedź.** Podaje początkowe `w`, ale tylko jako różnicę przewidywań (zakotwiczenie) i z niepewnością, która rośnie, gdy model się myli.
 3. **Pamięć jako zbiór list relacji.** Nowa sytuacja najpierw sprawdza, czy pasuje stara lista. Uczenie od zera tylko wtedy, gdy żadna nie pasuje.
-4. **Własna pewność pomiaru jako część mózgu.** Patrz E30: robot może sam rozpoznać, że zgubił punkt.
+4. **Pewność pomiaru musi obejmować całą historię celu.** W E30 robot rozpoznawał nieudany pojedynczy ruch, ale nie błąd zebrany wcześniej, i sama samoocena nie dała więcej trafień (T1 ODRZUCONE). Najpierw potrzebne jest lepsze widzenie.
 
 ## 6. Przewidywania, które można obalić [H]
 

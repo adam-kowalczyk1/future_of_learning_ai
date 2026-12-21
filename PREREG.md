@@ -3016,3 +3016,5 @@ Protokół, modele, egzaminy i kryteria PM1–PM2 (+ P1–P8 z E27 bez zmian), H
 ## Iteracja 135 — E30: śledzenie punktu, serwo rozebrane na operacje, kotwica modelu (zapisane 2026-12-21 21:50, przed wynikami na robotach 212–235)
 
 Protokół, warianty i kryteria D1–D6, T1–T3, C1–C3: `experiments/E30/E30_PREREGISTRATION.md`; kod zamrożony w `experiments/E30/FROZEN.sha256`; plan `plans/E30.json`. Pilotaż tylko na 198–199. Bez treningu nowych sieci i bez badania utraty napędu.
+
+**Dopisek do Iteracji 135 (wynik, 2026-12-22 00:21, zegar systemowy).** Kryteria bez zmian. D1, D3–D6, T2, C1–C3 POTWIERDZONE; T1 ODRZUCONE; D2, T3 NIEROZSTRZYGNIĘTE. Porównanie z idealnym pomiarem na celach części T dodane po fakcie. Szczegóły: findings 1zz-N.
