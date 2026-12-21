@@ -1,0 +1,162 @@
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+15:03:04 198 A P0 trafione 5 / 6 mediana końcowa 5.8
+15:03:10 198 A Z1:K2 trafione 0 / 5 mediana końcowa 107.5
+15:03:16 198 A Z2:N2 trafione 0 / 5 mediana końcowa 28.9
+15:03:27 198 A Z3:K1 trafione 0 / 5 mediana końcowa 68.0
+15:03:32 198 A Z4:N1 trafione 1 / 6 mediana końcowa 36.5
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+15:03:45 199 A P0 trafione 5 / 9 mediana końcowa 4.3
+15:03:51 199 A Z1:N2 trafione 0 / 5 mediana końcowa 26.1
+15:04:05 199 A Z2:K1 trafione 0 / 5 mediana końcowa 52.8
+15:04:12 199 A Z3:N1 trafione 0 / 5 mediana końcowa 18.1
+15:04:19 199 A Z4:K2 trafione 0 / 5 mediana końcowa 43.6
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+15:04:33 198 C P0 trafione 2 / 6 mediana końcowa 19.0
+15:04:40 198 C Z1:K2 trafione 1 / 5 mediana końcowa 18.6
+15:04:47 198 C Z2:N2 trafione 3 / 6 mediana końcowa 13.1
+15:04:59 198 C Z3:K1 trafione 0 / 5 mediana końcowa 154.7
+15:05:04 198 C Z4:N1 trafione 0 / 5 mediana końcowa 50.0
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+15:05:18 199 C P0 trafione 5 / 8 mediana końcowa 5.2
+15:05:25 199 C Z1:N2 trafione 1 / 6 mediana końcowa 23.9
+15:05:39 199 C Z2:K1 trafione 0 / 5 mediana końcowa 42.8
+15:05:47 199 C Z3:N1 trafione 0 / 5 mediana końcowa 25.5
+15:05:54 199 C Z4:K2 trafione 1 / 6 mediana końcowa 34.2
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+15:06:58 198 E P0 trafione 3 / 7 mediana końcowa 24.5
+15:07:08 198 E Z1:K2 trafione 1 / 5 mediana końcowa 77.9
+15:07:18 198 E Z2:N2 trafione 2 / 6 mediana końcowa 12.4
+15:07:32 198 E Z3:K1 trafione 0 / 5 mediana końcowa 74.0
+15:07:41 198 E Z4:N1 trafione 0 / 5 mediana końcowa 14.7
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+15:08:35 199 E P0 trafione 6 / 9 mediana końcowa 4.4
+15:08:44 199 E Z1:N2 trafione 1 / 6 mediana końcowa 18.8
+15:09:01 199 E Z2:K1 trafione 0 / 5 mediana końcowa 55.9
+15:09:11 199 E Z3:N1 trafione 0 / 5 mediana końcowa 50.9
+15:09:21 199 E Z4:K2 trafione 0 / 5 mediana końcowa 50.1
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+15:09:36 198 A P0 trafione 2 / 6 mediana końcowa 13.4
+15:09:42 198 A Z1:K2 trafione 0 / 5 mediana końcowa 73.1
+15:09:50 198 A Z2:N2 trafione 2 / 6 mediana końcowa 21.2
+15:10:03 198 A Z3:K1 trafione 1 / 6 mediana końcowa 63.2
+15:10:09 198 A Z4:N1 trafione 1 / 6 mediana końcowa 38.2
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+15:10:25 199 A P0 trafione 8 / 10 mediana końcowa 4.1
+15:10:32 199 A Z1:N2 trafione 1 / 6 mediana końcowa 31.2
+15:10:46 199 A Z2:K1 trafione 0 / 5 mediana końcowa 55.2
+15:10:54 199 A Z3:N1 trafione 4 / 7 mediana końcowa 9.4
+15:11:01 199 A Z4:K2 trafione 1 / 5 mediana końcowa 46.3
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+15:11:16 198 C P0 trafione 4 / 7 mediana końcowa 3.5
+15:11:22 198 C Z1:K2 trafione 1 / 5 mediana końcowa 20.1
+15:11:29 198 C Z2:N2 trafione 0 / 5 mediana końcowa 39.9
+15:11:41 198 C Z3:K1 trafione 0 / 5 mediana końcowa 86.0
+15:11:47 198 C Z4:N1 trafione 0 / 5 mediana końcowa 33.3
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+15:12:00 199 C P0 trafione 3 / 7 mediana końcowa 12.9
+15:12:07 199 C Z1:N2 trafione 1 / 5 mediana końcowa 35.9
+15:12:21 199 C Z2:K1 trafione 3 / 6 mediana końcowa 18.3
+15:12:28 199 C Z3:N1 trafione 1 / 6 mediana końcowa 18.9
+15:12:35 199 C Z4:K2 trafione 0 / 5 mediana końcowa 93.0
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+15:13:52 198 E P0 trafione 2 / 6 mediana końcowa 12.8
+15:14:08 198 E Z1:K2 trafione 0 / 5 mediana końcowa 74.1
+15:14:26 198 E Z2:N2 trafione 2 / 6 mediana końcowa 21.4
+15:14:54 198 E Z3:K1 trafione 2 / 6 mediana końcowa 42.5
+15:15:09 198 E Z4:N1 trafione 1 / 6 mediana końcowa 21.6
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+15:16:32 199 E P0 trafione 3 / 6 mediana końcowa 10.1
+15:16:48 199 E Z1:N2 trafione 1 / 6 mediana końcowa 28.3
+15:17:18 199 E Z2:K1 trafione 0 / 5 mediana końcowa 67.4
+15:17:35 199 E Z3:N1 trafione 0 / 5 mediana końcowa 42.3
+15:17:52 199 E Z4:K2 trafione 0 / 5 mediana końcowa 52.3
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+15:18:16 198 A P0 trafione 6 / 9 mediana końcowa 4.6
+15:18:29 198 A Z1:K2 trafione 1 / 5 mediana końcowa 116.2
+15:18:40 198 A Z2:N2 trafione 0 / 5 mediana końcowa 20.9
+15:19:02 198 A Z3:K1 trafione 3 / 6 mediana końcowa 15.6
+15:19:11 198 A Z4:N1 trafione 1 / 6 mediana końcowa 37.6
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+15:19:33 199 A P0 trafione 6 / 9 mediana końcowa 4.9
+15:19:44 199 A Z1:N2 trafione 1 / 6 mediana końcowa 24.3
+15:20:07 199 A Z2:K1 trafione 1 / 5 mediana końcowa 94.4
+15:20:18 199 A Z3:N1 trafione 0 / 5 mediana końcowa 29.8
+15:20:28 199 A Z4:K2 trafione 0 / 5 mediana końcowa 55.1
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+15:20:50 198 C P0 trafione 2 / 6 mediana końcowa 22.0
+15:21:01 198 C Z1:K2 trafione 2 / 6 mediana końcowa 78.3
+15:21:13 198 C Z2:N2 trafione 4 / 7 mediana końcowa 4.9
+15:21:32 198 C Z3:K1 trafione 0 / 5 mediana końcowa 108.7
+15:21:40 198 C Z4:N1 trafione 1 / 5 mediana końcowa 54.0
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+15:22:00 199 C P0 trafione 5 / 8 mediana końcowa 4.1
+15:22:12 199 C Z1:N2 trafione 2 / 6 mediana końcowa 21.2
+15:22:34 199 C Z2:K1 trafione 1 / 6 mediana końcowa 77.1
+15:22:43 199 C Z3:N1 trafione 0 / 5 mediana końcowa 21.3
+15:22:47 199 C Z4:K2 trafione 0 / 5 mediana końcowa 47.0
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+15:23:21 198 E P0 trafione 4 / 7 mediana końcowa 6.3
+15:23:26 198 E Z1:K2 trafione 0 / 5 mediana końcowa 159.7
+15:23:32 198 E Z2:N2 trafione 2 / 6 mediana końcowa 16.7
+15:23:41 198 E Z3:K1 trafione 0 / 5 mediana końcowa 51.6
+15:23:47 198 E Z4:N1 trafione 1 / 6 mediana końcowa 26.0
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+15:24:20 199 E P0 trafione 3 / 6 mediana końcowa 11.3
+15:24:26 199 E Z1:N2 trafione 2 / 6 mediana końcowa 18.8
+15:24:36 199 E Z2:K1 trafione 2 / 6 mediana końcowa 65.4
+15:24:43 199 E Z3:N1 trafione 1 / 6 mediana końcowa 34.4
+15:24:48 199 E Z4:K2 trafione 1 / 5 mediana końcowa 40.9
