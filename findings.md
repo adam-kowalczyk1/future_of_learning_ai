@@ -4546,3 +4546,30 @@ Wynik samego ucznia bez zmian.
 - **Werdykty E1c, E3c, E8c, E9c:** NIEROZSTRZYGNIĘTE (bieg niepełny). Na 4 robotach wszystkie liczby leżą po stronie POTWIERDZONE.
 - **Diagnostyka:** z prawdziwymi torami i członami łańcuch daje 1,9 / 2,4 px. Pozostała strata W5c to przypisanie członów.
 - **Do zrobienia:** roboty 216–223 (ok. 75 min bez obciążenia maszyny).
+
+## 1zz-J. E28 etap 5: W5c na 8 z 12 robotów i audyt W5c (2026-12-21 01:33, zegar systemowy)
+
+`[VERIFIED]` (`logs/E28/analiza_w5c.json` i `logs/E28/w5c/sprawdzenie.json`: błędy przeliczone z `s*_n1000_przewidywania.npz`, różnica z JSON 0,0 px; `logs/E28/w5c/audyt.json`; raport `experiments/E28/E28_ETAP5_RAPORT.md`).
+
+- **Bieg:** 8 z 12 robotów (212–219).
+  - 216–219 wznowione z punktów kontrolnych, odtworzenie bit w bit.
+  - 220–223 zatrzymane na 133–136/200 odcinkach: GPU zajęte przez inne programy, granica 7 h.
+- **N = 1000, 8 robotów, średnie px; mediana po robotach i przedział 95%:**
+
+  | test | W5c | MLP | punkt stoi |
+  |---|---|---|---|
+  | T0 | 19,4 [15,5; 26,4] | 30,0 [28,0; 33,3] | 56,0 [51,6; 62,3] |
+  | T3 | 24,8 [20,3; 30,3] | 40,3 [37,3; 41,7] | 59,5 [58,3; 63,1] |
+
+  - Przetasowane enkodery: ≈ punkt stoi.
+  - W5c − MLP na T3: −15,8 px [−20,3; −8,6]; W5c lepszy u 8/8 robotów.
+- **N = 300:** W5c T3 38,2 wobec MLP 45,6; przedział różnicy obejmuje 0.
+- **Werdykty E1c, E3c, E8c, E9c:** NIEROZSTRZYGNIĘTE (8/12). Na 8 robotach wszystkie liczby leżą po stronie POTWIERDZONE: E3c 1,19, E8c 0,33, E9c 1,01.
+- **Audyt:**
+  - 3D wyłącznie z obliczeń ucznia: piksel × wyuczona głębokość × wyuczona ogniskowa, cofnięty przez wyuczony łańcuch.
+  - Zaprogramowane: łańcuch 6 przegubów obrotowych (jeden na kanał), kamera otworkowa ze środkiem w środku kadru, chwila zmiany lampy, reguła cienia 1 px.
+  - Wyuczone: kolejność (5/8 trafionych), osie, skale, ogniskowa (359–1321 px wobec prawdziwej 416), głębokości, człony.
+  - Egzamin: te same 300 punktów dla wszystkich uczniów, nic nie odrzucone. Na punktach bez tekstury W5c 20,9 px wobec MLP 41,9.
+  - Do modelu ciała trafia ok. 10% narożników ucznia. Na egzaminie W5c przewiduje 100% punktów, 52% / 41% z błędem < 10 px (T0 / T3).
+- **Korekta 1zz-I:** „MLP na tych samych torach” było nieścisłe. MLP uczy się na wszystkich torach dzieciństwa bez filtra lampy, W5c na torach po teście lampy. Część przewagi W5c może pochodzić z filtra; kontrola (W1 na torach po teście lampy) nie jest zrobiona.
+- **Słabość W5c:** rusza punkty, które stoją. Na podstawie 10,9 px wobec 0 dla „punkt stoi”; na połowie punktów z najmniejszym ruchem 12,4 wobec 9,9.

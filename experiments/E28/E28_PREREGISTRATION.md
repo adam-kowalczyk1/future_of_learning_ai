@@ -525,3 +525,11 @@ Werdykty E1–E3 z części E28-B zostają NIEROZSTRZYGNIĘTE, a E1c–E9c to no
 - **Tylko infrastruktura: punkt kontrolny dzieciństwa** (`w5c.dziecinstwo`, argument `ck`). Co 15 min zapis gotowych odcinków (U, E, LP). Wznowienie odtwarza świat od początku tymi samymi wywołaniami (krok, obserwuj, zdarzenie lampy, ocena kategorii), bez śledzenia, i sprawdza, że enkodery zgadzają się bit w bit. Test `experiments/E28/test_punkt_kontrolny.py` na robocie pilotażowym 198: przerwane i wznowione dzieciństwo = dzieciństwo bez przerwy (U, E, LP, kategorie identyczne). Uczeń, egzamin i ocena bez zmian.
 - **Bieg:** launchd `pl.future.w5c2`, start 17:29:18, 4 roboty naraz, limit 110 min (reszta budżetu 7 h). Jeśli limit zatrzyma bieg przed 12 robotami, werdykty zostają NIEROZSTRZYGNIĘTE (bieg niepełny), jak w dopisku 5b.
 - **Wspólna ocena:** werdykty na 12 robotach skryptem `analiza_w5c.py` bez zmian progów; przedziały ufności jak w dopisku 5 (bootstrap median po robotach); dodatkowo audyt (tylko odczyt) jako opis, bez nowych tez.
+
+### Dopisek 5d (21.12, 01:33 wg zegara systemowego, po zakończeniu dokończenia)
+
+- **Wynik dokończenia: 8 z 12 robotów** (212–219). Roboty 216–219 wznowione z punktów kontrolnych; odtworzenie zgodne bit w bit (żaden błąd „odtworzenie rozjechane”).
+- **220–223 niedokończone.** GPU zajęte przez inne programy, więc tempo spadło z ok. 7 do ok. 2,2 odcinka na minutę. Robotów 220–223 nie dało się skończyć w 7 h. Zatrzymałem je o 01:30:26, zaraz po trzecim punkcie kontrolnym (133–136/200 odcinków zapisanych). Wcześniej przesunąłem własny limit z 01:33:46 na 01:38:46, w granicy budżetu.
+- **Werdykty E1c, E3c, E8c, E9c: NIEROZSTRZYGNIĘTE (bieg niepełny: 8/12)**, zgodnie z dopiskami 5b i 5c. Model, progi, tezy i kod ucznia bez zmian.
+- **Jeśli roboty 220–223 zostaną dokończone** z tych punktów kontrolnych tym samym kodem, werdykt policzę na 12 robotach według progów z dopisku 5.
+- **Audyt (tylko opis):** MLP (W1) uczy się na wszystkich torach dzieciństwa, bez filtra lampy, a W5c na torach po teście lampy. Ta różnica była w dopisku 5 zapisana nieściśle („W1 na torach W5c”). Nie zmieniam tego po wynikach. Opisuję ją jako zastrzeżenie w raporcie `E28_ETAP5_RAPORT.md`.

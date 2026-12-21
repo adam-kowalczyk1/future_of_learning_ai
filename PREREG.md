@@ -3000,3 +3000,5 @@ Protokół, modele, egzaminy i kryteria PM1–PM2 (+ P1–P8 z E27 bez zmian), H
 **Dopisek 3 do Iteracji 133 (2026-12-20 11:54, zegar systemowy).** Próba naprawy W5 (dopisek 4 w `experiments/E28/E28_PREREGISTRATION.md`): tylko syntetyka i roboty pilotażowe, bez biegu głównego, werdykty bez zmian. Szczegóły: findings 1zz-H.
 
 **Dopisek 4 do Iteracji 133 (2026-12-20 14:45, zegar systemowy).** W5c (dopisek 5 i 5b w `experiments/E28/E28_PREREGISTRATION.md`): bieg niepełny, 4/12 robotów; E1c, E3c, E8c, E9c NIEROZSTRZYGNIĘTE; opisowo W5c T3 22,8 px wobec MLP 40,8. Szczegóły: findings 1zz-I.
+
+**Dopisek 5 do Iteracji 133 (2026-12-21 01:33, zegar systemowy).** Dokończenie W5c (dopisek 5c i 5d w `experiments/E28/E28_PREREGISTRATION.md`): 8/12 robotów (GPU zajęte przez inne programy, granica budżetu 7 h). E1c, E3c, E8c, E9c NIEROZSTRZYGNIĘTE. Opisowo W5c T3 24,8 px [20,3; 30,3] wobec MLP 40,3 [37,3; 41,7]. Szczegóły: findings 1zz-J.

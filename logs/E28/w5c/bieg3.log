@@ -1,0 +1,95 @@
+20:52:30 CZEKAM NA WOLNE GPU
+21:22:32 GPU 99% (0/3)
+21:52:35 GPU 99% (0/3)
+22:22:37 GPU 99% (0/3)
+22:52:40 GPU 98% (0/3)
+23:22:43 GPU 99% (0/3)
+23:52:45 GPU 99% (0/3)
+00:11:46 GPU 0% (1/3)
+00:12:46 GPU 1% (2/3)
+00:13:46 GPU 18% (3/3)
+00:13:46 START
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+00:28:50 punkt kontrolny ck_s218.npz 130 / 200
+00:28:52 punkt kontrolny ck_s216.npz 130 / 200
+00:28:52 punkt kontrolny ck_s217.npz 132 / 200
+00:28:53 punkt kontrolny ck_s219.npz 129 / 200
+00:38:30 punkt kontrolny ck_s217.npz 200 / 200
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+00:38:54 punkt kontrolny ck_s218.npz 200 / 200
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+00:39:06 punkt kontrolny ck_s216.npz 200 / 200
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+00:39:27 punkt kontrolny ck_s219.npz 200 / 200
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+00:42:28 216 300 {'W0': (51.6, 56.3, 28.9, 33.4), 'W1': (32.3, 38.0, 18.7, 23.3), 'W1_pomieszane': (56.0, 63.0, 36.9, 41.3), 'W5c': (39.3, 43.9, 14.6, 21.3), 'W5c_pomieszane': (50.8, 71.4, 29.1, 40.4)} kol True
+00:42:30 218 300 {'W0': (53.1, 65.0, 23.2, 36.5), 'W1': (33.9, 48.2, 19.4, 26.5), 'W1_pomieszane': (55.1, 67.8, 29.7, 36.4), 'W5c': (48.4, 65.6, 21.9, 32.0), 'W5c_pomieszane': (53.9, 65.9, 23.5, 35.6)} kol False
+00:42:32 217 300 {'W0': (48.1, 62.4, 18.1, 29.8), 'W1': (31.0, 46.0, 13.7, 28.1), 'W1_pomieszane': (53.4, 64.9, 25.0, 35.0), 'W5c': (15.4, 20.3, 7.8, 13.8), 'W5c_pomieszane': (49.2, 65.2, 17.1, 35.4)} kol False
+00:42:38 219 300 {'W0': (57.6, 58.3, 24.8, 29.8), 'W1': (39.5, 39.2, 19.6, 23.3), 'W1_pomieszane': (63.6, 60.8, 34.6, 36.5), 'W5c': (26.4, 27.7, 14.0, 18.5), 'W5c_pomieszane': (60.0, 66.3, 30.0, 43.6)} kol True
+00:44:04 216 1000 {'W0': (51.6, 56.3, 28.9, 33.4), 'W1': (29.0, 35.8, 16.7, 21.4), 'W1_pomieszane': (54.7, 58.2, 30.5, 36.2), 'W5c': (17.0, 21.8, 8.6, 11.8), 'W5c_pomieszane': (51.5, 56.5, 28.2, 31.9)} kol True
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+00:44:10 218 1000 {'W0': (53.1, 65.0, 23.2, 36.5), 'W1': (28.0, 41.7, 17.4, 20.5), 'W1_pomieszane': (55.0, 65.9, 27.7, 32.5), 'W5c': (22.1, 24.2, 12.2, 15.0), 'W5c_pomieszane': (52.9, 64.2, 22.1, 33.5)} kol False
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+00:44:19 219 1000 {'W0': (57.6, 58.3, 24.8, 29.8), 'W1': (35.0, 37.3, 15.2, 21.7), 'W1_pomieszane': (58.2, 60.3, 25.2, 33.8), 'W5c': (30.0, 30.3, 9.7, 13.3), 'W5c_pomieszane': (56.5, 60.8, 28.7, 35.3)} kol True
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+00:44:31 217 1000 {'W0': (48.1, 62.4, 18.1, 29.8), 'W1': (26.1, 39.9, 11.4, 22.8), 'W1_pomieszane': (48.5, 68.3, 18.2, 35.5), 'W5c': (26.4, 31.4, 10.8, 14.5), 'W5c_pomieszane': (53.0, 80.1, 30.2, 60.7)} kol True
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+00:59:17 punkt kontrolny ck_s220.npz 68 / 200
+00:59:19 punkt kontrolny ck_s221.npz 68 / 200
+00:59:45 punkt kontrolny ck_s222.npz 68 / 200
+00:59:55 limit przedłużony do 01:38:46 (85 min biegu; reszta budżetu 7 h); Blender znów zajmuje GPU
+00:59:57 punkt kontrolny ck_s223.npz 66 / 200
+01:14:39 punkt kontrolny ck_s220.npz 101 / 200
+01:14:40 punkt kontrolny ck_s221.npz 102 / 200
+01:14:50 punkt kontrolny ck_s222.npz 101 / 200
+01:15:07 punkt kontrolny ck_s223.npz 99 / 200
+01:29:51 punkt kontrolny ck_s220.npz 135 / 200
+01:29:55 punkt kontrolny ck_s222.npz 134 / 200
+01:30:02 punkt kontrolny ck_s221.npz 136 / 200
+01:30:20 punkt kontrolny ck_s223.npz 133 / 200
+01:30:26 STOP po trzecim punkcie kontrolnym robotów 220–223 (do limitu 01:38:46 nie zdążą do następnego, praca po nim przepadłaby)
+xargs: caffeinate: terminated with signal 15; aborting
+xargs: caffeinate: terminated with signal 15; aborting
+xargs: caffeinate: terminated with signal 15; aborting
+xargs: caffeinate: terminated with signal 15; aborting
+Process SpawnProcess-1:
+01:30:26 KONIEC
