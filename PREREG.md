@@ -3010,3 +3010,5 @@ Protokół, modele, egzaminy i kryteria PM1–PM2 (+ P1–P8 z E27 bez zmian), H
 **Dopisek 8 do Iteracji 133 (2026-12-21 09:02, zegar systemowy).** E28.5 pakiet A na świeżych robotach 224–235 (świat z oknem nieruchomym i zmianą lampy w losowej klatce): H1, H4a, H4b, H5a, H5b, H2a, H2b zamrożone po pilotażu na 199 (próg narożnika zmieniony na Otsu, bo percentyl dawał 0,03 px). Szczegóły: dopisek 7 w `experiments/E28/E28_PREREGISTRATION.md`.
 
 **Dopisek 9 do Iteracji 133 (2026-12-21 11:14, zegar systemowy).** Wyniki E28.5 (dopiski 6–8, kryteria bez zmian): D1–D4 i H1, H4a, H4b POTWIERDZONE; D5, H5a, H2a, H2b, H2d ODRZUCONE; H5b NIEROZSTRZYGNIĘTE. Budżet ok. 3,2 h z 4,5 h. Szczegóły: findings 1zz-L, `experiments/E28/E28_5_RAPORT.md`.
+
+**Iteracja 134, E29 etap 1 (2026-12-21 16:34, zegar systemowy).** Prerejestracja `experiments/E29/E29_PREREGISTRATION.md` (`194f8267`), kryteria bez zmian. P1, P2, P4 ODRZUCONE (P4 przy podłodze), P3, P5 NIEROZSTRZYGNIĘTE. Diagnoza planera po fakcie: dopisek 1. Szczegóły: findings 1zz-M.

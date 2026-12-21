@@ -4643,3 +4643,16 @@ Wersja na 8 robotach została w `logs/E28/w5c/etap5_8robotow/`.
   - różne geometrie dają prawie ten sam obraz (0,6 px).
 - **Nowa perspektywa:** uczeń odtwarza obrót kamery (mediana błędu 3,2°), ale T0 po 20 interakcjach jest 1,8–3,4 raza gorsze niż przed zmianą, 0/12 robotów osiąga kryterium. **H2d ODRZUCONE.** Lepiej niż douczony MLP (−24,9 px T3).
 - **Podstawa:** przyczyna w kodzie (brak klasy „nieruchome”, błędnie przypisane punkty na podstawie). Dodanie punktów nieruchomych nie wystarcza: 5,7 px. **H5a ODRZUCONE,** H5b NIEROZSTRZYGNIĘTE.
+
+## 1zz-M. E29 etap 1: uczony korektor nie nauczył się poprawiać błędów ruchowych; klasyczne serwo najlepsze (2026-12-21 16:34, zegar systemowy)
+
+`[VERIFIED]` 24 roboty (212–235), 9 okresów po 40 interakcji, idealny pomiar położenia punktu. Źródła: `logs/E29/etap1/analiza.json`, `sprawdzenie.json` (drugi kod), `diagnoza.json`; raport `experiments/E29/E29_ETAP1_RAPORT.md`; prerejestracja `194f8267`, dopisek 1 po fakcie.
+
+- **P1 ODRZUCONE:** korektor z historii − zamrożony W5c po zmianach 0,0 celu [−0,25; 0,25] (99%). Wersja ze sztucznymi zmianami też 0,0.
+- **P2 ODRZUCONE:** W5c + serwo − samo serwo −2,6 [−3,1; −1,8]. Serwo lepsze od zamrożonego W5c u 24/24 robotów, bez dzieciństwa i modelu ciała.
+- **P3 NIEROZSTRZYGNIĘTE:** podmiana historii zmienia decyzje korektora, ale nie ich skuteczność (−0,5 px [−14,9; 8,0]). U serwa właściwa pamięć daje +11,5 px [0,5; 15,3] (95%).
+- **P4 ODRZUCONE formalnie:** E = bliźniak bez zmian w całkiem nowym świecie, ale oba przy 0 celach, więc test słaby.
+- **P5 NIEROZSTRZYGNIĘTE.** W5c uczony po każdym ruchu psuje się w domu: −2,5 celu [−3; −1].
+- **Luka (błąd własny):** planer CEM bez kary za duży ruch, wbrew projektowi. Po fakcie z karą: w domu W5c dorównuje serwu, po zmianach serwo nadal +2,0 celu [1,5; 2,25]; korektor nadal nic nie wnosi.
+- **Własne śledzenie punktu:** serwo spada z 3,3 do 0,8 celu na okres. Widzenie ogranicza bardziej niż sposób korekty.
+- **[HYPOTHESIS]** Po zmianie model ciała to mocne, fałszywe przekonanie; brakuje oceny, na ile mu dziś ufać.
