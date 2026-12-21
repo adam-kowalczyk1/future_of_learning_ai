@@ -107,7 +107,7 @@ Każdy uczeń ma ≤ 4 własne kroki ze śledzeniem punktu i wspólną regułę 
 - **po lewej:** obraz ucznia przed decyzją; biały punkt to chwytak teraz, czerwony krzyż to cel, niebieskie A i B to przyszłości przewidziane przez W5c (gruba linia = wybór), pomarańczowe to MLP;
 - **w środku i po prawej:** prawdziwy obraz po A i po B, zielony punkt to prawdziwy skutek, w nagłówku odległość 2D i 3D.
 
-W zestawie są też przypadki, w których W5c wybrał źle.
+Jest też przypadek, w którym W5c wybrał źle (robot 217). W ostatnim wierszu widać typowy błąd MLP w nowej konfiguracji: przewiduje prawie brak ruchu.
 
 ## 2. Część 1: czy przewaga W5c nad MLP bierze się z filtra lampy?
 
