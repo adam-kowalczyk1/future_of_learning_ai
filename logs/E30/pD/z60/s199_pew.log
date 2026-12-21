@@ -1,0 +1,6 @@
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+199 pew P0 trafione 1 / 6 błąd śledzenia med 4.9 89 s
+199 pew Z1:N2 trafione 2 / 6 błąd śledzenia med 4.4 103 s

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/Users/admin/future_of_learning_ai/experiments/E30/pilot_ruchy.py", line 18, in <module>
+    U, fb = S.ruch([np.array(I[i]) for i in range(a, a + 109, k)], uv[a]); W.append(dict(plik=f.name, ruch=m, e=np.linalg.norm(U - uv[a + 108], axis=1).round(2).tolist(), fb=fb.round(2).tolist(), U=U.round(2).tolist(), uv=uv[a + 108].tolist(), u0=uv[a].tolist(), vis=bool(vis[a + 108]), vis_ruch=float(vis[a:a + 109].mean()), dl=float(np.linalg.norm(uv[a + 108] - uv[a]))))
+            ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/experiments/E30/sledzenie.py", line 101, in ruch
+    G = G[:n + 1] + ([G[-1]] if n + 1 < len(G) else []); U = np.array([tor(KOMISJA[k], G, u) for k in kto]); return U, np.array([np.linalg.norm(tor(KOMISJA[k], G[::-1], x) - u) for k, x in zip(kto, U)])
+                                                                       ~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/experiments/E30/sledzenie.py", line 91, in tor
+    u = np.array(t.krok(g), float)
+                 ~~~~~~^^^
+  File "/Users/admin/future_of_learning_ai/experiments/E30/sledzenie.py", line 81, in krok
+    F = s.d.calc(s.g[o[1]:o[1] + r, o[0]:o[0] + r], g[o2[1]:o2[1] + r, o2[0]:o2[0] + r], None); x, y = np.clip(s.u - o, 0, r - 1).astype(np.float32)
+cv2.error: OpenCV(4.13.0) /Users/xperience/GHA-OpenCV-Python/_work/opencv-python/opencv-python/opencv/modules/video/src/dis_flow.cpp:1447: error: (-215:Assertion failed) I0.isContinuous() in function 'calc'
+

@@ -1,0 +1,7 @@
+pA {} wag
+pA {} pew
+pA {} ideal
+pB {"krok0":25} wag
+pC {"krok0":80} wag
+pA {} kom
+pA {} stare

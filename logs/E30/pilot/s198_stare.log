@@ -1,0 +1,25 @@
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+198 stare P0 trafione 2 / 6 błąd śledzenia med 3.6 128 s
+Process SpawnProcess-1:
+Traceback (most recent call last):
+  File "/Users/admin/miniforge3/lib/python3.14/multiprocessing/process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/Users/admin/miniforge3/lib/python3.14/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/src/sim/so101_zmysly.py", line 150, in _swiat
+    c.send(obs())
+    ~~~~~~^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/multiprocessing/connection.py", line 216, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/multiprocessing/connection.py", line 442, in _send_bytes
+    self._send(buf)
+    ~~~~~~~~~~^^^^^
+  File "/Users/admin/miniforge3/lib/python3.14/multiprocessing/connection.py", line 404, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe

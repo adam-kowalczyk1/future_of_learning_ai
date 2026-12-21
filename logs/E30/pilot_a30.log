@@ -1,0 +1,3 @@
+dis          fps 30 końce ruchów n=46 | mediana   5.3 p75  18.1 p90 141.5 ≤5px 0.48 | widoczne (n=33) mediana   3.4 ≤5px 0.61 | po ruchu 1: 3.1, 3: 5.1, 5: 10.4
+lk           fps 30 końce ruchów n=46 | mediana   7.8 p75  28.8 p90  68.1 ≤5px 0.30 | widoczne (n=33) mediana   5.6 ≤5px 0.39 | po ruchu 1: 4.0, 3: 7.8, 5: 18.6
+gr40         fps 30 końce ruchów n=46 | mediana   5.8 p75  26.5 p90  69.5 ≤5px 0.46 | widoczne (n=33) mediana   4.5 ≤5px 0.58 | po ruchu 1: 4.2, 3: 4.6, 5: 19.3

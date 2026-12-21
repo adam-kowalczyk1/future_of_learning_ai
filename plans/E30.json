@@ -1,0 +1,141 @@
+{
+  "id": "E30",
+  "teza": [
+    "T1",
+    "T2"
+  ],
+  "pytanie": "Które operacje dają serwu przewagę, czy kotwica naprawia zamrożony model W5c i czy samoocena śledzenia pomaga w pętli?",
+  "ciala": [
+    "SO-101 w MuJoCo, 12 robotów o różnych ukrytych odwzorowaniach enkoderów i kamerach (src/sim/so101_zmysly.py)",
+    "to samo ramię po zmianie napędów (wzmocnienia i przesunięcia kanałów) oraz po zmianie kamery: dwa rodzaje zmian i zadania na celach znanych i nowych"
+  ],
+  "zadanie_przed": "doprowadzenie zaznaczonego punktu chwytaka do celu w obrazie w świecie z dzieciństwa",
+  "zadanie_po": "to samo po niezapowiedzianej zmianie kamery, napędów albo obu naraz (także niewidziane kombinacje)",
+  "odleglosc_zadan": {
+    "definicja": "parametry zmiany: kąt obrotu kamery 15–35°, odległość ×0,85–1,15, wzmocnienia kanałów ×0,6–1,4, przesunięcia ±0,1; nowość: widziana, niewidziana kombinacja widzianych, nowe wartości",
+    "przez_liczbe_prob": false
+  },
+  "zmiany": [
+    {
+      "nazwa": "kamera",
+      "przewidziana": false
+    },
+    {
+      "nazwa": "napedy",
+      "przewidziana": false
+    },
+    {
+      "nazwa": "kamera+napedy (niewidziana kombinacja)",
+      "przewidziana": false
+    }
+  ],
+  "uczniowie": [
+    {
+      "nazwa": "Wkotu (W5c z kotwicą i uczeniem serwa)",
+      "rola": "badany",
+      "koszt_z_gory": {
+        "proby": 1000,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "Wabs (W5c bez kotwicy)",
+      "rola": "bez_mechanizmu",
+      "koszt_z_gory": {
+        "proby": 1000,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "B (serwo wizualne, Kalman)",
+      "rola": "klasyka",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "Bjedn (niezależne jednostki)",
+      "rola": "inny",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "Bslepe (bez patrzenia)",
+      "rola": "przeciety_kanal",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "Bhebb (bez wspólnej sumy błędu)",
+      "rola": "kontrola_negatywna",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "Bzap, Bzamr, Bbezp",
+      "rola": "inny",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "Wkot (kotwica bez uczenia)",
+      "rola": "jeden_model_tej_samej_wielkosci",
+      "koszt_z_gory": {
+        "proby": 1000,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    }
+  ],
+  "miara": {
+    "kryterium": "cel osiągnięty: prawdziwa odległość punktu od celu <= 10 px; G = liczba osiągniętych celów w 40 interakcjach okresu",
+    "sustain": 1,
+    "budzet_po_zmianie": 40
+  },
+  "ziarna": {
+    "pilot": 2,
+    "glowne": 24
+  },
+  "werdykt": {
+    "potwierdzone": "przedział 99,6% mediany różnic par > 0 i mediana >= 0,5 celu na okres",
+    "odrzucone": "przedział 99,6% cały < 0,5 celu (wykluczony najmniejszy ważny efekt)"
+  },
+  "przewidywania": [
+    {
+      "tekst": "D5: Wkot > Wabs po zmianie napędów",
+      "p": 0.9
+    },
+    {
+      "tekst": "D6: Wkotu > B po zmianach",
+      "p": 0.7
+    },
+    {
+      "tekst": "D2: Bjedn nie gorsze od B",
+      "p": 0.6
+    },
+    {
+      "tekst": "T1: pew > stare",
+      "p": 0.35
+    },
+    {
+      "tekst": "T2: pew+Wkotu > stare",
+      "p": 0.8
+    }
+  ]
+}
