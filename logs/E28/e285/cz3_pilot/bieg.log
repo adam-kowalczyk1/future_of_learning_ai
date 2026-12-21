@@ -1,0 +1,73 @@
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+08:38:32 198 para 0 komórka (0, 0) próba 1 1.0 s
+08:38:35 198 para 1 komórka (0, 1) próba 1 3.7 s
+08:38:37 198 para 2 komórka (1, 0) próba 4 2.1 s
+08:38:47 198 para 3 komórka (1, 1) próba 7 9.2 s
+08:38:48 198 para 4 komórka (0, 0) próba 1 1.7 s
+08:38:50 198 para 5 komórka (0, 1) próba 4 2.2 s
+08:38:51 198 para 6 komórka (1, 0) próba 0 0.9 s
+08:38:52 198 para 7 komórka (1, 1) próba 0 1.1 s
+08:38:54 198 para 8 komórka (0, 0) próba 0 1.4 s
+08:38:55 198 para 9 komórka (0, 1) próba 1 1.1 s
+08:38:58 198 para 10 komórka (1, 0) próba 10 2.6 s
+08:38:59 198 para 11 komórka (1, 1) próba 0 1.0 s
+08:38:59 198 para 12 komórka (0, 0) próba 0 0.9 s
+08:39:05 198 para 13 komórka (0, 1) próba 4 5.3 s
+08:39:06 198 para 14 komórka (1, 0) próba 2 1.0 s
+08:39:09 198 para 15 komórka (1, 1) próba 5 3.2 s
+08:39:11 198 para 16 komórka (0, 0) próba 1 1.8 s
+08:39:12 198 para 17 komórka (0, 1) próba 1 1.6 s
+08:39:13 198 para 18 komórka (1, 0) próba 0 1.0 s
+08:39:15 198 para 19 komórka (1, 1) próba 0 1.3 s
+08:39:15 198 para 20 komórka (0, 0) próba 0 0.8 s
+08:39:17 198 para 21 komórka (0, 1) próba 0 1.8 s
+08:39:18 198 para 22 komórka (1, 0) próba 0 0.9 s
+08:39:21 198 para 23 komórka (1, 1) próba 9 3.3 s
+08:39:29 198 cel 0 {'W5c': 6.0, 'W1_f': 7.8, 'VS': 22.2, 'ORAKEL': 0.7, 'LOS': 34.3} 8.1 s
+08:39:46 198 cel 1 {'W5c': 3.1, 'W1_f': 125.6, 'VS': 129.4, 'ORAKEL': 8.0, 'LOS': 113.5} 16.3 s
+08:39:55 198 cel 2 {'W5c': 6.2, 'W1_f': 10.9, 'VS': 6.5, 'ORAKEL': 0.7, 'LOS': 76.5} 9.6 s
+08:40:11 198 cel 3 {'W5c': 75.9, 'W1_f': 26.6, 'VS': 104.9, 'ORAKEL': 2.4, 'LOS': 207.2} 16.0 s
+08:40:29 198 cel 4 {'W5c': 7.5, 'W1_f': 26.0, 'VS': 19.6, 'ORAKEL': 0.7, 'LOS': 121.6} 17.5 s
+08:40:48 198 cel 5 {'W5c': 8.9, 'W1_f': 56.9, 'VS': 163.2, 'ORAKEL': 138.9, 'LOS': 210.4} 19.5 s
+08:40:49 198 sesja 139 s
+08:40:51 198 decyzje 24
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+08:40:54 199 para 0 komórka (0, 0) próba 0 1.1 s
+08:40:56 199 para 1 komórka (0, 1) próba 0 1.5 s
+08:40:57 199 para 2 komórka (1, 0) próba 0 0.8 s
+08:41:00 199 para 3 komórka (1, 1) próba 4 3.4 s
+08:41:01 199 para 4 komórka (0, 0) próba 0 0.8 s
+08:41:03 199 para 5 komórka (0, 1) próba 0 1.9 s
+08:41:03 199 para 6 komórka (1, 0) próba 0 0.8 s
+08:41:09 199 para 7 komórka (1, 1) próba 9 5.5 s
+08:41:10 199 para 8 komórka (0, 0) próba 2 1.2 s
+08:41:17 199 para 9 komórka (0, 1) próba 4 6.7 s
+08:41:18 199 para 10 komórka (1, 0) próba 1 1.2 s
+08:41:19 199 para 11 komórka (1, 1) próba 1 1.0 s
+08:41:20 199 para 12 komórka (0, 0) próba 0 1.1 s
+08:41:22 199 para 13 komórka (0, 1) próba 1 1.6 s
+08:41:24 199 para 14 komórka (1, 0) próba 3 2.3 s
+08:41:27 199 para 15 komórka (1, 1) próba 4 3.4 s
+08:41:28 199 para 16 komórka (0, 0) próba 0 0.8 s
+08:41:29 199 para 17 komórka (0, 1) próba 0 0.8 s
+08:41:30 199 para 18 komórka (1, 0) próba 0 1.2 s
+08:41:31 199 para 19 komórka (1, 1) próba 0 1.1 s
+08:41:32 199 para 20 komórka (0, 0) próba 0 0.8 s
+08:41:38 199 para 21 komórka (0, 1) próba 5 6.2 s
+08:41:40 199 para 22 komórka (1, 0) próba 1 1.4 s
+08:41:44 199 para 23 komórka (1, 1) próba 3 4.1 s
+08:42:00 199 cel 0 {'W5c': 17.6, 'W1_f': 21.1, 'VS': 30.1, 'ORAKEL': 3.0, 'LOS': 192.6} 16.1 s
+08:42:10 199 cel 1 {'W5c': 12.0, 'W1_f': 154.7, 'VS': 1.2, 'ORAKEL': 1.7, 'LOS': 280.3} 10.3 s
+08:42:30 199 cel 2 {'W5c': 44.6, 'W1_f': 38.5, 'VS': 31.7, 'ORAKEL': 20.1, 'LOS': 132.9} 19.7 s
+08:42:44 199 cel 3 {'W5c': 11.7, 'W1_f': 27.5, 'VS': 19.6, 'ORAKEL': 6.2, 'LOS': 176.8} 14.1 s
+08:43:00 199 cel 4 {'W5c': 33.6, 'W1_f': 47.9, 'VS': 105.0, 'ORAKEL': 1.9, 'LOS': 188.7} 16.3 s
+08:43:20 199 cel 5 {'W5c': 37.0, 'W1_f': 149.6, 'VS': 7.9, 'ORAKEL': 1.2, 'LOS': 176.1} 19.5 s
+08:43:20 199 sesja 148 s
+08:43:22 199 decyzje 24
+08:43:22 PILOT KONIEC

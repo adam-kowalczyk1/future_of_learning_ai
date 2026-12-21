@@ -545,3 +545,101 @@ Werdykty E1–E3 z części E28-B zostają NIEROZSTRZYGNIĘTE, a E1c–E9c to no
   - E8c **POTWIERDZONE**: 0,31 (próg ≤ 0,5);
   - E9c **POTWIERDZONE**: 1,01 (próg ≥ 0,9).
 - **Zastrzeżenie z dopisku 5d pozostaje.** MLP uczył się bez filtra lampy, więc E1c porównuje łańcuch z filtrem z MLP bez filtra. Rozdzielenie tych dwóch czynników to część 1 projektu E28.5 (`E28_5_PROJEKT.md`, nieuruchomiony).
+
+## Dopisek 6 (21.12, 08:46 wg zegara systemowego): E28.5. Część 1 (eksploracyjna) wykonana; część 3, czyli wybór między dwiema przyszłościami (E28-D1) i sięganie do celu, zamrożona przed egzaminem
+
+**Zgoda użytkownika (21.12 rano):** E28.5 z budżetem 4,5 h obliczeń, ≤ 5 procesów, 0 USD.
+- Kolejność: część 1 na zapisanych danych 212–223 (charakter eksploracyjny), potem priorytetowo część 3 z testem wyboru A/B przed sięganiem, potem reszta, jeśli starczy budżetu.
+- Projekt: `E28_5_PROJEKT.md`. Wyniki E28 (dopiski 5–5e) zostają bez zmian. Nowe pliki trafiają do `logs/E28/e285/`.
+
+### Część 1: wykonana, eksploracyjna, bez werdyktu
+
+Roboty 212–223 są już oglądane w etapie 5.
+
+Modele dopasowane ponownie (`e285.py modele`) odtwarzają przewidywania etapu 5 co do bitu (W5c, W1, W5c-pomieszane: różnica 0,0 px). Część 3 używa więc dokładnie modeli z etapu 5.
+
+**T3, N = 1000, mediana różnic po robotach i przedział 95%:**
+
+| porównanie | różnica [przedział 95%] | lepszy pierwszy |
+|---|---|---|
+| W5c − W1_f (MLP z tym samym filtrem lampy) | −17,0 px [−20,2; −9,7] | 12/12 |
+| W5c_bez − W1_bez (oba bez filtra) | +2,9 [−0,6; +7,1] | 3/12 |
+| W1_f − W1_bez (filtr dla MLP) | −0,9 [−1,6; 0,0] | — |
+| W5c − W5c_bez (filtr dla łańcucha) | −21,0 [−22,7; −17,2] | — |
+
+Plik: `logs/E28/e285/cz1.json`.
+
+### Część 3: pilotaż (roboty pilotażowe 198–199, 48 par, 12 celów; ziarna 900–901)
+
+**Zmiany protokołu po pilotażu**, przed egzaminem i bez wglądu w dane egzaminu:
+1. **Świat osiada 3 s przed pomiarami.** W pilotażu klocki osiadały przez pierwsze sekundy, więc obraz startowy różnił się w 9 parach o 1–48 jednostek jasności, przy identycznych stawach.
+2. **Ruchy próbne serwa wizualnego idą przed zdjęciem obrazu ucznia.**
+3. **Para jest ważna tylko wtedy, gdy obraz startowy obu gałęzi jest identyczny z obrazem ucznia co do piksela, a stawy co do bitu.** Inaczej ewaluator losuje nową parę przed jakąkolwiek decyzją ucznia. W teście po poprawce warunek spełniło 12/12 par.
+4. **Wspólna reguła stopu przy sięganiu.** Uczeń nie rusza się, gdy według własnego pomiaru jest ≤ 5 px od celu albo gdy przewidywany zysk < 2 px. W pilotażu W5c doszedł do 5 px i potem się oddalił.
+
+**Liczby z pilotażu** (opisowo, 2 roboty; nie służyły do ustawiania progów):
+
+| uczeń | trafność wyboru |
+|---|---|
+| W5c | 0,85 |
+| MLP z filtrem | 0,77 |
+| serwo wizualne | 0,50 (1,0 na łatwych, 0,04 na trudnych) |
+| losowo | 0,46 |
+| bez obrazu | 0,60 |
+| prawdziwa geometria | 1,00 |
+
+Sięganie (mediana końcowego błędu 2D): W5c 11,9 px, MLP 33,0, serwo 26,2, prawdziwa geometria 2,2.
+
+### Część 3: egzamin (zamrożone tu, przed jakimkolwiek wynikiem)
+
+**Roboty i modele**
+- Roboty 212–223 z modelami z `logs/E28/e285/modele/`: zamrożone, z dzieciństwa N = 1000.
+- Pary i cele są świeże: ziarno 2851, nieużywane wcześniej.
+- Na robota: 80 par (po 20 w komórkach znane/nowe × łatwe/trudne) i 12 celów sięgania (6 znanych, 6 nowych).
+- Kod: `e285_wybor.py` (sesja, decyzje) i `e285_analiza.py` (`cz3`, `werdykty3`), w wersji z tego commitu.
+
+**Zadanie wyboru**
+- Ewaluator ustawia stan startowy i punkt na chwytaku (prawdziwa maska, tylko u ewaluatora).
+- Cel g to piksel tego punktu w wylosowanej konfiguracji c*.
+- Komendy A i B to losowe ruchy 1–3 kanałów, fizycznie wykonane. Prawdziwa geometria różnicuje je o ≥ 10 px.
+- Komórki:
+  - **trudne:** prawdziwy lokalny Jakobian w starcie wybiera źle (margines ≥ 5 px);
+  - **łatwe:** wybiera dobrze (margines ≥ 5 px);
+  - **znane:** start i komendy w pudełku dzieciństwa ±0,5;
+  - **nowe:** start z kanałem ≥ 0,65, komendy do ±0,95.
+- Uczeń dostaje tylko obraz startowy, enkodery, własną bieżącą komendę, punkt i cel na obrazie oraz komendy A i B.
+- Ewaluator wykonuje obie gałęzie po 1,2 s z identycznego stanu. Skutki zapisuje osobno (`ocena`); decyzje czytają tylko `uczen`.
+- Pary z remisem (|dA − dB| < 5 px) nie wchodzą do trafności.
+
+**Uczniowie**
+
+| grupa | kto |
+|---|---|
+| badany | W5c |
+| uczciwe kontrole | W1_f (MLP z tym samym filtrem lampy); VS (klasyczne serwo wizualne: Jakobian obrazu z 6 własnych ruchów próbnych ±0,05); LOS (losowy wybór); BEZ_OBRAZU (MLP z samych enkoderów); BEZ_KOMEND (MLP z samego obrazu, bez enkoderów) |
+| opisowo | W5c_pom (model uczony na przetasowanych enkoderach, „bez poprawnych komend”); ZAMIANA (W5c z komendami A i B zamienionymi na wejściu); W1_bez; W5c_bez; W5c_300 (słabszy model) |
+| uprzywilejowane | ORAKEL (prawdziwa geometria, poza statyczna); LIN_PRAWDA (prawdziwy lokalny Jakobian) |
+
+**Sięganie (generowanie ruchu)**
+- Każde ramię ma ≤ 4 własne kroki ze śledzeniem punktu: W5c i W1_f (CEM na własnym modelu), VS (Newton + Broyden), ORAKEL (prawdziwy Jakobian), LOS (1 krok).
+- Miara: prawdziwy błąd 2D po ostatnim kroku, plus opisowo 3D.
+
+**Tezy** (jednostka: robot, n = 12; przedziały różnic to bootstrap mediany, 98,75%)
+
+| teza | POTWIERDZONE | ODRZUCONE |
+|---|---|---|
+| D1: trafność wyboru W5c > każdej uczciwej kontroli | dolna granica > 0 dla wszystkich 5 | górna granica < +0,05 dla którejkolwiek |
+| D2: rzeczywista redukcja odległości W5c > każdej uczciwej kontroli | dolna granica > 0 dla wszystkich | górna granica < +2 px dla którejkolwiek |
+| D3: trudne pary, trafność W5c (przedział 95% mediany) | dolna granica > 0,5 i mediana ≥ 0,65 | górna granica < 0,55 |
+| D4: nowe konfiguracje | przedział W5c − W1_f > 0 i mediana trafności W5c ≥ 0,75 | górna granica < 0 albo mediana < 0,6 |
+| D5: sięganie, końcowy błąd 2D W5c (mediana po celach robota) | < W1_f i < VS (górne granice < 0) | dolna granica > 0 wobec któregokolwiek |
+
+- Strata względem lepszej komendy w parze = −redukcja + stała pary, więc liczy się razem z D2.
+- **Ważność:** mediana trafności ORAKEL ≥ 0,9 i wszystkie pary z identycznym startem. Inaczej wszystko jest NIEROZSTRZYGNIĘTE.
+- **Opisowo:**
+  - 3D (trafność i strata w mm; cel 2D nie wyznacza 3D, przypadek nierozróżnialny);
+  - kalibracja pewności W5c i W1_f: p = Φ(|margines| / (√2 · własny błąd z dzieciństwa)), AUROC i ECE;
+  - jakość modelu (W5c_300, Spearman błędu T3 z trafnością);
+  - wszystkie komórki osobno.
+- **Przewidywania:** D1 0,5; D2 0,5; D3 0,6; D4 0,6; D5 0,6.
+- **Ograniczenie:** pary, w których gałąź trąca klocek, odpadają (warunek identycznego startu), więc egzamin obejmuje ruchy bez kontaktu z przedmiotami.
