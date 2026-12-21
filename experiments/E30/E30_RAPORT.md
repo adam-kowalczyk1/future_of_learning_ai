@@ -1,6 +1,6 @@
 # E30: dlaczego serwo wygrywało i co zmienia lepsze użycie modelu
 
-22.12.2026. Kryteria zapisane przed egzaminem: [E30_PREREGISTRATION.md](E30_PREREGISTRATION.md), commit `ede249ec`. 24 roboty (212–235), tylko symulacja, bez treningu nowych sieci. Koszt 0 USD, ok. 3,7 h (20:48–0:30).
+22.12.2026. Kryteria zapisane przed egzaminem: [E30_PREREGISTRATION.md](E30_PREREGISTRATION.md), commit `ede249ec`. 24 roboty (212–235), tylko symulacja, bez treningu nowych sieci. Koszt 0 USD, ok. 3,6 h (20:48–0:22).
 
 ## Krótko
 
