@@ -186,9 +186,58 @@ def rysunek(kat, roboty, plik, ile=6):
 
 
 
+
+def pakietA(kat="logs/E28/e285/pakietA", roboty=range(224, 236), geom="logs/E28/e285/geometria"):
+    """Dopisek 7: H1, H4a, H4b, H5a, H5b (12 świeżych robotów 224–235, N = 1000), H2a, H2b (geometria tych robotów). Różnice: bootstrap mediany, 98,75%."""
+    K = R / kat; O_ = [json.load(open(f)) for s in roboty if (f := K / f"s{s}_n1000.json").exists()]; S = [o["seed"] for o in O_]
+    sr = lambda o, u, t: o["wyniki"][u][t]["srednia"]; UCZ = list(O_[0]["wyniki"]) if O_ else []
+    tab = {u: {t: ms([sr(o, u, t) for o in O_]) for t in ("T0", "T1", "T2", "T3")} for u in UCZ}
+    d = lambda a, b, t: np.array([sr(o, a, t) - sr(o, b, t) for o in O_]); A = 0.625
+    roz = {"H1: W5c_wyr − W1_f (T3)": ms(d("W5c_wyr", "W1_f", "T3"), a=A), "W5c_bez − W1_bez (T3)": ms(d("W5c_bez", "W1_bez", "T3"), a=A), "W1_f − W1_bez (T3)": ms(d("W1_f", "W1_bez", "T3"), a=A),
+           "W5c_wyr − W5c_bez (T3)": ms(d("W5c_wyr", "W5c_bez", "T3"), a=A), "H4b: W5c_auto − W5c_wyr (T3)": ms(d("W5c_auto", "W5c_wyr", "T3"), a=A),
+           "H5b: W5c_S − W5c_wyr (T0)": ms(d("W5c_S", "W5c_wyr", "T0"), a=A), "H5b: W5c_S − W5c_wyr (T3)": ms(d("W5c_S", "W5c_wyr", "T3"), a=A),
+           "W5c_R − W5c_wyr (T0)": ms(d("W5c_R", "W5c_wyr", "T0"), a=A), "W5c_R − W5c_wyr (T3)": ms(d("W5c_R", "W5c_wyr", "T3"), a=A)} if O_ else {}
+    baza = {u: ms([np.nanmean([o["baza_srednia_px"][u]["T0"], o["baza_srednia_px"][u]["T3"]]) for o in O_]) for u in ("W0", "W5c_wyr", "W5c_S", "W5c_R", "W1_f")} if O_ else {}
+    det = {k: ms([o["wykrywanie"][k] for o in O_]) for k in ("czulosc", "precyzja", "prog_px", "pary_stoje", "pary_oflagowane")} if O_ else {}
+    G = [json.load(open(f)) for s in S if (f := R / geom / f"s{s}.json").exists()]
+    geo = dict(abs_log_f=ms([abs(g["log_f"]) for g in G]), abs_log_f_do_Z=ms([abs(g["log_f_do_Z"]) for g in G]), abs_log_stosunek=ms([abs(g["log_blad_stosunku"]) for g in G]),
+               blad_katow_sredni=ms([float(np.mean(g["blad_katow"])) for g in G]), kierunek_osi_blad=ms([float(np.mean(g["kierunek_osi_blad"][:4])) for g in G]),
+               ogniskowe=[g["ogniskowa"] for g in G]) if G else {}
+    W = {}
+    if len(O_) < 12:
+        W = {h: f"NIEROZSTRZYGNIĘTE (bieg niepełny: {len(O_)}/12)" for h in ("H1", "H4a", "H4b", "H5a", "H5b", "H2a", "H2b")}
+    else:
+        c = roz["H1: W5c_wyr − W1_f (T3)"]["ci"]; W["H1"] = "POTWIERDZONE" if c[1] < 0 else "ODRZUCONE" if c[0] > -3 else "NIEROZSTRZYGNIĘTE"
+        cz, pr = det["czulosc"]["mediana"], det["precyzja"]["mediana"]; W["H4a"] = "POTWIERDZONE" if cz >= 0.95 and pr >= 0.95 else "ODRZUCONE" if cz < 0.8 or pr < 0.8 else "NIEROZSTRZYGNIĘTE"
+        c = roz["H4b: W5c_auto − W5c_wyr (T3)"]["ci"]; W["H4b"] = "POTWIERDZONE" if c[1] < 2 else "ODRZUCONE" if c[0] > 2 else "NIEROZSTRZYGNIĘTE"
+        b = baza["W5c_S"]["mediana"]; W["H5a"] = "POTWIERDZONE" if b <= 2 else "ODRZUCONE" if b > 5 else "NIEROZSTRZYGNIĘTE"
+        c0, c3 = roz["H5b: W5c_S − W5c_wyr (T0)"]["ci"], roz["H5b: W5c_S − W5c_wyr (T3)"]["ci"]
+        W["H5b"] = "POTWIERDZONE" if c0[1] < 1 and c3[1] < 1 else "ODRZUCONE" if c0[0] > 1 or c3[0] > 1 else "NIEROZSTRZYGNIĘTE"
+        if len(G) < 12:
+            W["H2a"] = W["H2b"] = f"NIEROZSTRZYGNIĘTE (geometria {len(G)}/12)"
+        else:
+            lf, lz = geo["abs_log_f"]["mediana"], geo["abs_log_f_do_Z"]["mediana"]; W["H2a"] = "POTWIERDZONE" if lf >= 0.2 and lz <= 0.1 else "ODRZUCONE" if lz > 0.2 else "NIEROZSTRZYGNIĘTE"
+            ls, ka = geo["abs_log_stosunek"]["mediana"], geo["blad_katow_sredni"]["mediana"]
+            W["H2b"] = "POTWIERDZONE" if ls <= np.log(1.25) and ka <= 15 else "ODRZUCONE" if ls > np.log(1.5) or ka > 30 else "NIEROZSTRZYGNIĘTE"
+    wyn = dict(roboty=S, bledy_srednie_px=tab, roznice=roz, podstawa_srednia_px=baza, wykrywanie=det, geometria=geo, werdykty=W)
+    json.dump(wyn, open(K / "analiza.json", "w"), ensure_ascii=False, indent=1); return wyn
+
+
+def geometria_eksploracyjna(roboty=range(212, 224), geom="logs/E28/e285/geometria"):
+    G = [json.load(open(f)) for s in roboty if (f := R / geom / f"s{s}.json").exists()]
+    return dict(charakter="EKSPLORACYJNY (212–223)", n=len(G), abs_log_f=ms([abs(g["log_f"]) for g in G]), abs_log_f_do_Z=ms([abs(g["log_f_do_Z"]) for g in G]),
+                abs_log_stosunek=ms([abs(g["log_blad_stosunku"]) for g in G]), blad_katow_sredni=ms([float(np.mean(g["blad_katow"])) for g in G]),
+                blad_katow_kazdy=[g["blad_katow"] for g in G], kierunek_osi_blad=[g["kierunek_osi_blad"] for g in G],
+                starty=[dict(robot=g["robot"], prawie_najlepsze=g.get("prawie_najlepsze"), f=[round(x["ogniskowa"]) for x in g.get("starty", []) if x["strata"] <= 1.1 * min(y["strata"] for y in g["starty"])],
+                             rozn_px=[round(x["rozn_przewidywan_px"], 2) for x in g.get("starty", []) if x["strata"] <= 1.1 * min(y["strata"] for y in g["starty"])]) for g in G])
+
 if __name__ == "__main__":
     if sys.argv[1] == "rysunek":
         print(rysunek(sys.argv[2], [int(x) for x in sys.argv[3].split(",")], sys.argv[4])); sys.exit()
+    if sys.argv[1] == "pakietA":
+        w = pakietA(); print(json.dumps(dict(W=w["werdykty"], roz={k: (round(v["mediana"], 2), [round(x, 2) for x in v["ci"]]) for k, v in w["roznice"].items()}, baza=w["podstawa_srednia_px"], det=w["wykrywanie"]), ensure_ascii=False)); sys.exit()
+    if sys.argv[1] == "geom":
+        w = geometria_eksploracyjna(); json.dump(w, open(O / "geometria_212_223.json", "w"), ensure_ascii=False, indent=1); print(json.dumps(w, ensure_ascii=False)[:3000]); sys.exit()
     if sys.argv[1] == "cz1":
         w = cz1(); print(json.dumps(w["roznice"], ensure_ascii=False, indent=1)); print({u: {t: round(v["mediana"], 1) for t, v in d.items()} for u, d in w["bledy_srednie_px"].items()})
     else:

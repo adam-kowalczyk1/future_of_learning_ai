@@ -643,3 +643,62 @@ Sięganie (mediana końcowego błędu 2D): W5c 11,9 px, MLP 33,0, serwo 26,2, pr
   - wszystkie komórki osobno.
 - **Przewidywania:** D1 0,5; D2 0,5; D3 0,6; D4 0,6; D5 0,6.
 - **Ograniczenie:** pary, w których gałąź trąca klocek, odpadają (warunek identycznego startu), więc egzamin obejmuje ruchy bez kontaktu z przedmiotami.
+
+## Dopisek 7 (21.12, 09:02 wg zegara systemowego): E28.5 pakiet A na świeżych robotach 224–235 (części 1, 4, 5 oraz 2a–2b), zamrożony przed biegiem
+
+### Świat
+
+Jak W5c (etap 5), z jedną zmianą:
+- Na początku odcinka uczeń stoi: 6 klatek uspokojenia, potem 3 klatki testu, ta sama komenda.
+- Eksperymentator zmienia lampy na klatce testu 1 albo 2 (losowo, ziarno [robot, 43]) i od razu je przywraca.
+- Uczeń nie wie, na której klatce była zmiana. Zapisuje przesunięcia narożników w 3 parach klatek testu i statystyki |ΔI| par.
+
+Kod: `e285_pakiet.py`, analiza: `e285_analiza.py pakietA`, oba w wersji z tego commitu. N = 1000; egzamin: `e28b.egzamin` (300 punktów na test).
+
+### Uczniowie (wszyscy na tych samych danych dzieciństwa)
+
+| uczeń | filtr cieni |
+|---|---|
+| W5c_wyr | test lampy na prawdziwej parze klatek, próg 1 px (= W5c z etapu 5) |
+| W5c_auto | sam wykrywa zmianę (opis niżej) |
+| W5c_bez | bez filtra |
+| W1_f | MLP z filtrem W5c_wyr |
+| W1_bez | MLP bez filtra |
+| W5c_S | model W5c_wyr + punkty nieruchome (opis w części 5) |
+| W5c_R | model W5c_wyr + reguła: brak punktu modelu w promieniu 5 px oznacza, że punkt stoi |
+| W0 | punkt stoi |
+
+**Jak W5c_auto wykrywa zmianę:**
+- **Zaprogramowane:** „zmiana obrazu, gdy stoję, to nie ja”.
+- **Miara zmiany:** średnia |ΔI| pary klatek. Pary, w których enkodery zmieniły się o ≥ 0,01, odpadają.
+- **Wyuczone z własnych danych:** granica „zmiana / brak” (Otsu na log miary) i próg przesunięcia narożnika (Otsu na log przesunięć w parach uznanych za zmienione).
+- **Zmiana po pilotażu** (robot 199, N = 300): pierwotny próg (99,5. percentyl przesunięć w parach spokojnych) wyszedł 0,03 px. Renderer nie ma szumu, więc W5c_auto odrzucał wszystko i jego model był pusty. Po zmianie próg na danych pilotażu wynosi 1,17 px; zgodność decyzji odrzucenia z wyrocznią to 94,6%.
+- **Wykrywanie w pilotażu:** czułość 0,98, precyzja 1,00.
+
+### Część 5 (W5c_S): bez zmian wobec projektu
+
+- Punkty „nie rusza się, cokolwiek robię” wchodzą do modelu jako człon 0, z głębokością 3 × mediana chmury.
+- **Pilotaż (robot 199):** ani ta wersja, ani dwie inne próbowane na pilotażu nie zmieniły błędu na punktach podstawy (T0 4,3 px, T3 10,2 px wobec 0 dla W0).
+- **Przyczyna widoczna w pilotażu:** do punktów egzaminu na podstawie najbliżej (mediana 1,9 px) leżą punkty ruchomego modelu ciała, a punkty nieruchome dopiero dalej (2,2 px). Model ciała zawiera więc punkty na podstawie, błędnie przypisane do ruchomych członów.
+
+### Tezy
+
+Jednostka: robot, n = 12. Przedziały różnic: bootstrap mediany, 98,75%.
+
+| teza | POTWIERDZONE | ODRZUCONE |
+|---|---|---|
+| H1: struktura przy równym filtrze, W5c_wyr T3 − W1_f T3 | górna granica < 0 | dolna granica > −3 px |
+| H4a: wykrywanie (prawda tylko do oceny), czułość i precyzja na parach klatek, mediany | obie ≥ 0,95 | któraś < 0,8 |
+| H4b: bez straty, W5c_auto T3 − W5c_wyr T3 | górna granica < 2 px | dolna granica > 2 px |
+| H5a: podstawa, W5c_S na prawdziwych punktach podstawy (średnia T0 i T3), mediana | ≤ 2 px | > 5 px |
+| H5b: bez szkody, W5c_S − W5c_wyr na T0 i T3 | obie górne granice < 1 px | któraś dolna granica > 1 px |
+| H2a: ogniskowa kompensowana głębokością | mediana \|log(f/415,7)\| ≥ 0,2 i mediana \|log((f/Z̄)/(f/Z̄)_prawda)\| ≤ 0,1 | ta druga > 0,2 |
+| H2b: proporcje (stosunek ramię/przedramię) i kąty między kolejnymi osiami | mediana \|log błędu stosunku\| ≤ log 1,25 i mediana średniego błędu kątów ≤ 15° | > log 1,5 albo > 30° |
+
+- **Geometria** (`e285_geometria.py`, prawda z osobnej instancji MuJoCo, tylko do oceny): Z̄ ucznia to mediana głębokości jego chmury; Z̄_prawda to mediana głębokości pikseli ramienia przy pozie odniesienia ucznia.
+- **Opisowo:**
+  - 2c: 8 startów, rozrzut parametrów wobec rozrzutu przewidywań;
+  - W5c_bez − W1_bez, W1_f − W1_bez, W5c_R, kierunki osi w układzie kamery.
+- **Przewidywania:** H1 0,8; H4a 0,7; H4b 0,6; H5a 0,15; H5b 0,6; H2a 0,4; H2b 0,4.
+- **Eksploracyjnie, równolegle:** ta sama geometria na robotach 212–223.
+- **Budżet:** limit 120 min biegu (pozostałe ok. 3,4 h z 4,5 h). Część 2d tylko wtedy, gdy po pakiecie A zostanie budżet.
