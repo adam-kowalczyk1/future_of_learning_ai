@@ -1,0 +1,17 @@
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+09:25:45 199 {'W0': (99.9, 100.5), 'W1_stary': (88.1, 90.4), 'W5c_stary': (67.3, 58.6), 'W5c_poza_K5': (82.3, 91.5), 'W5c_od_zera_K5': (99.9, 100.5), 'W1_dostrojony_K5': (91.2, 93.7), 'W5c_poza_K10': (84.2, 92.6), 'W5c_od_zera_K10': (99.9, 100.5), 'W1_dostrojony_K10': (90.9, 95.7), 'W5c_poza_K20': (80.9, 82.9), 'W5c_od_zera_K20': (99.9, 100.5), 'W1_dostrojony_K20': (96.1, 97.0)} {'poza_K5': 20.065858109724317, 'poza_K10': 25.225773797006045, 'poza_K20': 28.431419943867066}
+09:25:45 PILOT 2d KONIEC
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+09:32:45 199 {'W0': (99.9, 100.5), 'W1_stary': (88.1, 90.4), 'W5c_stary': (67.3, 58.6), 'W5c_poza_K5': (82.3, 91.5), 'W5c_od_zera_K5': (99.9, 100.5), 'W1_dostrojony_K5': (91.2, 93.7), 'W5c_poza_K10': (84.2, 92.6), 'W5c_od_zera_K10': (99.9, 100.5), 'W1_dostrojony_K10': (90.9, 95.7), 'W5c_poza_K20': (80.9, 82.9), 'W5c_od_zera_K20': (99.9, 100.5), 'W1_dostrojony_K20': (96.1, 97.0)} {'poza_K5': 20.065858109724317, 'poza_K10': 25.225773797006045, 'poza_K20': 28.431419943867066}
+09:32:46 PILOT 2d v2 KONIEC
+09:32:48 199 {'W0': (99.9, 100.5), 'W1_stary': (88.1, 90.4), 'W5c_stary': (67.3, 58.6), 'W5c_poza_K5': (60.5, 63.4), 'W5c_od_zera_K5': (99.9, 100.5), 'W1_dostrojony_K5': (91.2, 93.7), 'W5c_poza_K10': (44.6, 42.7), 'W5c_od_zera_K10': (99.9, 100.5), 'W1_dostrojony_K10': (90.9, 95.7), 'W5c_poza_K20': (40.7, 39.5), 'W5c_od_zera_K20': (99.9, 100.5), 'W1_dostrojony_K20': (96.1, 97.0)} {'poza_K5': 8.753468825860207, 'poza_K10': 20.15933307234009, 'poza_K20': 19.548394168741304}

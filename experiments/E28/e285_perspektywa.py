@@ -20,6 +20,7 @@ import e285 as X5  # noqa: E402
 import w5c as C  # noqa: E402
 from kontrole_e28b import lookat  # noqa: E402
 
+STARTY = [np.zeros(3)] + [np.eye(3)[i] * sg * np.radians(25) for i in range(3) for sg in (-1, 1)]
 R = Path(__file__).resolve().parents[2]; CEL = np.array((0.1, -0.02, 0.12)); KI = (5, 10, 20)
 
 
@@ -41,34 +42,52 @@ def przewiduj_T(L, Rr, t, u0, d, e0, E, k):
     return torch.stack([L.rzut(L.ruch(Xr, E[:, i], k) @ Rr.T + t) for i in range(E.shape[1])], 1)
 
 
-def poza(M, Tr, seed):
-    """Uczeń: szacuje (obrót, przesunięcie) całego łańcucha z nowych torów; człon i głębokość toru dobierane na siatce, na przemian z LBFGS. 7 startów obrotu."""
-    L = M["L"]; n = len(Tr["u0"]); dm = float(M["Xr"][:, 2].median()) if len(M["Xr"]) else 1.0; naj = None
-    starty = [np.zeros(3)] + [np.eye(3)[i] * sg * np.radians(25) for i in range(3) for sg in (-1, 1)]
-    for r0 in starty:
-        rv = torch.nn.Parameter(torch.tensor(r0, dtype=torch.float32)); t = torch.nn.Parameter(torch.zeros(3)); ld = torch.nn.Parameter(torch.full((n,), float(np.log(dm)))); k = torch.ones(n, dtype=torch.long)
-        for _ in range(3):
+def _model_w_pozie(M, Rr, t):
+    L2 = copy.deepcopy(M["L"])
+    with torch.no_grad():
+        L2.w.data = M["L"].w.data @ Rr.T; L2.p.data = M["L"].p.data @ Rr.T + t
+    return dict(M, L=L2, Xr=M["Xr"] @ Rr.T + t)
+
+
+def poza(M, Tr, seed, starty=None):
+    """Uczeń szacuje tylko 6 parametrów (obrót, przesunięcie) całego swojego łańcucha: na przemian łączy każdy nowy tor z najbliższym przednim punktem własnego
+    modelu ciała (promień malejący 30 → 8 px) i dopasowuje położenie kamery tak, by punkty modelu leżały na torach i ruszały się tak samo. 7 startów obrotu
+    wokół środka modelu ciała; wybór startu po średnim błędzie uciętym na 50 (niepołączony tor = 50)."""
+    L, Xr, kc = M["L"], M["Xr"], M["k"]; n = len(Tr["u0"]); u0, Ut, wa = Tr["u0"], Tr["Ut"], Tr["wa"]; seg = np.asarray(Tr["seg"]); sr = Xr.median(0).values; H = torch.nn.functional.huber_loss; naj = None
+    for r0 in starty if starty is not None else STARTY:
+        rv = torch.nn.Parameter(torch.tensor(r0, dtype=torch.float32)); t = torch.nn.Parameter((sr - sr @ Rm(rv).T).detach().clone()); prom = 30.0
+        for _ in range(12):
             with torch.no_grad():
-                Rr = Rm(rv); best = torch.full((n,), float("inf"))
-                for kk in range(1, 7):
-                    for dd in B.DG * dm:
-                        l = B._strata(przewiduj_T(L, Rr, t, Tr["u0"], dd.expand(n), Tr["e0"], Tr["Et"], torch.full((n,), kk)), Tr["Ut"], Tr["wa"]); b = l < best
-                        best[b], k[b], ld.data[b] = l[b], kk, float(np.log(dd))
-            o = torch.optim.LBFGS([rv, t, ld], max_iter=100, line_search_fn="strong_wolfe")
+                Mp = _model_w_pozie(M, Rm(rv), t); idx = torch.full((n,), -1)
+                for sg in np.unique(seg):
+                    it = np.flatnonzero(seg == sg); X = Mp["L"].ruch(Mp["Xr"], Tr["e0"][it[0]].expand(len(Xr), 6), kc); uv, z = Mp["L"].rzut(X), X[:, 2]
+                    dd = torch.cdist(u0[it], uv); z_ = torch.where(dd < prom, z.expand_as(dd), torch.inf); prz = z_ <= 1.03 * z_.min(1, keepdim=True).values; dd = torch.where(prz, dd, torch.inf); m = dd.min(1)
+                    idx[it] = torch.where(m.values < prom, m.indices, -1)
+            ok = idx >= 0; prom = max(8.0, 0.7 * prom)
+            if int(ok.sum()) < 20:
+                break
+            x, kk, a, b, w_, e0, E = Xr[idx[ok]], kc[idx[ok]], u0[ok], Ut[ok], wa[ok], Tr["e0"][ok], Tr["Et"][ok]; o = torch.optim.LBFGS([rv, t], max_iter=40, line_search_fn="strong_wolfe")
+
+            def strata():
+                Rr = Rm(rv); f = lambda e: L.rzut(L.ruch(x, e, kk) @ Rr.T + t); p0 = f(e0); q = H(p0, a, delta=5.0, reduction="none").sum(-1)
+                r_ = torch.stack([H(f(E[:, i]) - p0, b[:, i] - a, delta=5.0, reduction="none").sum(-1) * w_[:, i] for i in range(E.shape[1])], 1).sum(1) / w_.sum(1).clamp(min=1)
+                return q + r_
+
             def zam():
-                o.zero_grad(); l = B._strata(przewiduj_T(L, Rm(rv), t, Tr["u0"], ld.exp(), Tr["e0"], Tr["Et"], k), Tr["Ut"], Tr["wa"]).mean(); l.backward(); return l
+                o.zero_grad(); l = strata().mean(); l.backward(); return l
             try:
                 o.step(zam)
             except RuntimeError:
                 break
         with torch.no_grad():
-            q = float(B._strata(przewiduj_T(L, Rm(rv), t, Tr["u0"], ld.exp(), Tr["e0"], Tr["Et"], k), Tr["Ut"], Tr["wa"]).median())
+            q = torch.full((n,), 50.0)
+            if int(ok.sum()) >= 20:
+                q[ok] = strata().clamp(max=50.0)
+            q = float(q.mean())  # średnia ucięta na 50: niepołączony albo źle przewidziany tor kosztuje tyle samo
         if naj is None or q < naj[0]:
-            naj = (q, Rm(rv).detach(), t.detach().clone())
-    q, Rr, t = naj; L2 = copy.deepcopy(L)
-    with torch.no_grad():
-        L2.w.data = L.w.data @ Rr.T; L2.p.data = L.p.data @ Rr.T + t
-    return dict(M, L=L2, Xr=M["Xr"] @ Rr.T + t), dict(strata=q, obrot_st=float(np.degrees(np.arccos(np.clip((float(Rr.trace()) - 1) / 2, -1, 1)))), t=t.tolist())
+            naj = (q, Rm(rv).detach(), t.detach().clone(), float(ok.float().mean()))
+    q, Rr, t, po = naj
+    return _model_w_pozie(M, Rr, t), dict(strata=q, polaczone=po, obrot_st=float(np.degrees(np.arccos(np.clip((float(Rr.trace()) - 1) / 2, -1, 1)))), t=t.tolist())
 
 
 def robot(s, modele, kat):
@@ -76,16 +95,20 @@ def robot(s, modele, kat):
     if f.exists():
         return
     t0 = time.time(); MOD = pickle.load(open(R / modele, "rb")); M = MOD["M"]["W5c_wyr"] if "W5c_wyr" in MOD["M"] else MOD["M"]["W5c"]; W1 = MOD["M"]["W1_f"]
-    w = B.Swiat(robot=s, szum_ziarno=[s, 61], rozmiar=(B.H, B.W)); z = w.zmysly; r = np.random.default_rng([s, 64])
-    try:
-        kamera_nowa(w, s); P = B.program(s + 50_000, max(KI), B.klucz(w.prawda()["perm"])); D = C.dziecinstwo(z, P, lambda: C.zdarzenie_lampy(w, r))
-    finally:
-        w.zamknij()
-    stary = B.kamera_ucznia; B.kamera_ucznia = kamera_nowa
-    try:
-        T = B.egzamin(s)
-    finally:
-        B.kamera_ucznia = stary
+    fd = O / f"dane_s{s}.pkl"
+    if not fd.exists():  # świat i egzamin w nowym widoku osobno od dopasowań (do ponownych analiz)
+        w = B.Swiat(robot=s, szum_ziarno=[s, 61], rozmiar=(B.H, B.W)); z = w.zmysly; r = np.random.default_rng([s, 64])
+        try:
+            kamera_nowa(w, s); P = B.program(s + 50_000, max(KI), B.klucz(w.prawda()["perm"])); D = C.dziecinstwo(z, P, lambda: C.zdarzenie_lampy(w, r))
+        finally:
+            w.zamknij()
+        stary = B.kamera_ucznia; B.kamera_ucznia = kamera_nowa
+        try:
+            T = B.egzamin(s)
+        finally:
+            B.kamera_ucznia = stary
+        pickle.dump(dict(D=D, T=T), open(fd, "wb"))
+    Z = pickle.load(open(fd, "rb")); D, T = Z["D"], Z["T"]
     q = {t: (T[t]["u0"], T[t]["e0"], T[t]["e1"]) for t in ("T0", "T3")}; Uf = np.where((D["LP"] < C.LAMPA_PX)[:, :, None, None], D["U"], np.nan); wyn = {}; info = {}
     wyn["W0"] = {t: B.miara(v[0].copy(), T[t]["u1"]) for t, v in q.items()}; wyn["W1_stary"] = {t: B.miara(X5.mlp_pred(W1, *v), T[t]["u1"]) for t, v in q.items()}
     wyn["W5c_stary"] = {t: B.miara(B.W5_pred(M, *v), T[t]["u1"]) for t, v in q.items()}

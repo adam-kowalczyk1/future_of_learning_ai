@@ -702,3 +702,32 @@ Jednostka: robot, n = 12. Przedziały różnic: bootstrap mediany, 98,75%.
 - **Przewidywania:** H1 0,8; H4a 0,7; H4b 0,6; H5a 0,15; H5b 0,6; H2a 0,4; H2b 0,4.
 - **Eksploracyjnie, równolegle:** ta sama geometria na robotach 212–223.
 - **Budżet:** limit 120 min biegu (pozostałe ok. 3,4 h z 4,5 h). Część 2d tylko wtedy, gdy po pakiecie A zostanie budżet.
+
+## Dopisek 8 (21.12, 09:33 wg zegara systemowego): E28.5 część 2d, nowa perspektywa kamery; zamrożona po pilotażu na 199, przed biegiem na 224–235
+
+**Protokół** (`e285_perspektywa.py`):
+- Po dzieciństwie eksperymentator przesuwa kamerę: obrót wokół pionu przez środek pola pracy o 20–30°, odległość × 0,85–1,15. Uczniowi o tym nie mówi.
+- Uczeń wykonuje 20 interakcji z tym samym śledzeniem i testem lampy co w etapie 5. Uczy się z pierwszych K = 5, 10, 20.
+- Egzamin T0 i T3 w nowym widoku: `e28b.egzamin`, 300 punktów.
+
+**Uczniowie**
+
+| uczeń | co się dopasowuje |
+|---|---|
+| W5c_poza | tylko 6 parametrów (obrót i przesunięcie całego łańcucha i modelu ciała względem kamery); łańcuch, ogniskowa, model ciała zamrożone |
+| W5c_od_zera | cały W5c na K nowych interakcjach |
+| W1_dostrojony | W1_f z pakietu A douczony na tych samych interakcjach (300 kroków) |
+| W1_stary, W5c_stary, W0 | bez uczenia w nowym widoku |
+
+**Zmiana po pilotażu** (robot 199, modele N = 300):
+- Pierwsza wersja szacowania położenia kamery dawała każdemu torowi swobodną głębokość. Pogarszała wynik: 82 / 83 px wobec 67 / 59 px bez oszacowania.
+- Nowa wersja dopasowuje model ciała do obrazu: łączy każdy tor z najbliższym punktem modelu, promień 30 → 8 px. Startuje z 7 obrotów wokół środka modelu ciała i wybiera start po średnim błędzie uciętym na 50.
+- Pilotaż nowej wersji (T0 / T3, px): K = 5: 60,5 / 63,4; K = 10: 44,6 / 42,7; K = 20: 40,7 / 39,5. Porównanie: W1_stary 88 / 90, W1_dostrojony 96 / 97, W5c_od_zera i W0 ok. 100.
+
+**Teza H2d (z projektu E28.5):** geometria ucznia generalizuje na nową perspektywę po oszacowaniu położenia kamery.
+- Kryterium na robota: T0 ≤ 1,25 × T0 W5c_wyr tego robota przed zmianą kamery (pakiet A). Brak przy K = 20 oznacza wynik cenzurowany.
+- **POTWIERDZONE:** kryterium przy K ≤ 10 u ≥ 9 z 12 robotów i W5c_poza_K20 − W1_dostrojony_K20 na T3 < 0 (przedział 98,75%).
+- **ODRZUCONE:** brak kryterium przy K = 20 u ≥ 6 z 12 robotów.
+- **Przewidywanie:** 0,15 na POTWIERDZONE. Pilotaż sugeruje częściową, ale niepełną generalizację, zgodną z błędną ogniskową i skalą.
+
+**Roboty:** 224–235 (świeże, modele z pakietu A), 4 procesy, limit 40 min.

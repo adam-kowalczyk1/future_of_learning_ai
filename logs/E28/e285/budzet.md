@@ -14,3 +14,4 @@
 | pakiet A (224–235) | 09:17:26 | | |
 | (koniec) geometria 212–223 | | 09:12:13 | 10 |
 | pilotaż części 2d (199) | 09:19:37 | | |
+| (koniec) pilotaż części 2d (199, 3 próby) | | 09:32:48 | 8 |

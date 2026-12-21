@@ -223,6 +223,22 @@ def pakietA(kat="logs/E28/e285/pakietA", roboty=range(224, 236), geom="logs/E28/
     json.dump(wyn, open(K / "analiza.json", "w"), ensure_ascii=False, indent=1); return wyn
 
 
+def perspektywa(kat="logs/E28/e285/perspektywa", stare="logs/E28/e285/pakietA", roboty=range(224, 236)):
+    """Dopisek 8 (H2d): nowa kamera, ile interakcji do T0 ≤ 1,25 × T0 W5c_wyr sprzed zmiany; W5c_poza_K20 − W1_dostrojony_K20 na T3 (przedział 98,75%)."""
+    K = R / kat; O_ = [(json.load(open(f)), json.load(open(R / stare / f"s{s}_n1000.json"))) for s in roboty if (f := K / f"s{s}.json").exists() and (R / stare / f"s{s}_n1000.json").exists()]
+    sr = lambda o, u, t: o["wyniki"][u][t]["srednia"]; KI = (5, 10, 20); krok, tab = [], {}
+    for n, a in O_:
+        prog = 1.25 * a["wyniki"]["W5c_wyr"]["T0"]["srednia"]; krok.append(next((k for k in KI if sr(n, f"W5c_poza_K{k}", "T0") <= prog), None))
+    for u in (O_[0][0]["wyniki"] if O_ else []):
+        tab[u] = {t: ms([sr(n, u, t) for n, _ in O_]) for t in ("T0", "T3")}
+    d = ms([sr(n, "W5c_poza_K20", "T3") - sr(n, "W1_dostrojony_K20", "T3") for n, _ in O_], a=0.625) if O_ else None
+    W = f"NIEROZSTRZYGNIĘTE (bieg niepełny: {len(O_)}/12)" if len(O_) < 12 else \
+        "POTWIERDZONE" if sum(k is not None and k <= 10 for k in krok) >= 9 and d["ci"][1] < 0 else "ODRZUCONE" if sum(k is None for k in krok) >= 6 else "NIEROZSTRZYGNIĘTE"
+    wyn = dict(roboty=[n["robot"] for n, _ in O_], T0_przed_zmiana=[sr(a, "W5c_wyr", "T0") for _, a in O_], interakcje_do_kryterium=krok, bledy_srednie_px=tab, roznica_T3_K20=d,
+               obrot_oszacowany=[n["info"]["poza_K20"].get("obrot_st") for n, _ in O_], werdykt_H2d=W)
+    json.dump(wyn, open(K / "analiza.json", "w"), ensure_ascii=False, indent=1); return wyn
+
+
 def geometria_eksploracyjna(roboty=range(212, 224), geom="logs/E28/e285/geometria"):
     G = [json.load(open(f)) for s in roboty if (f := R / geom / f"s{s}.json").exists()]
     return dict(charakter="EKSPLORACYJNY (212–223)", n=len(G), abs_log_f=ms([abs(g["log_f"]) for g in G]), abs_log_f_do_Z=ms([abs(g["log_f_do_Z"]) for g in G]),
@@ -236,6 +252,8 @@ if __name__ == "__main__":
         print(rysunek(sys.argv[2], [int(x) for x in sys.argv[3].split(",")], sys.argv[4])); sys.exit()
     if sys.argv[1] == "pakietA":
         w = pakietA(); print(json.dumps(dict(W=w["werdykty"], roz={k: (round(v["mediana"], 2), [round(x, 2) for x in v["ci"]]) for k, v in w["roznice"].items()}, baza=w["podstawa_srednia_px"], det=w["wykrywanie"]), ensure_ascii=False)); sys.exit()
+    if sys.argv[1] == "perspektywa":
+        w = perspektywa(); print(json.dumps({k: v for k, v in w.items() if k != "bledy_srednie_px"}, ensure_ascii=False)); print({u: (round(v["T0"]["mediana"], 1), round(v["T3"]["mediana"], 1)) for u, v in w["bledy_srednie_px"].items()}); sys.exit()
     if sys.argv[1] == "geom":
         w = geometria_eksploracyjna(); json.dump(w, open(O / "geometria_212_223.json", "w"), ensure_ascii=False, indent=1); print(json.dumps(w, ensure_ascii=False)[:3000]); sys.exit()
     if sys.argv[1] == "cz1":
