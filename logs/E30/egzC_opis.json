@@ -1,0 +1,122 @@
+{
+ "roboty": 24,
+ "dom": {
+  "zero_px": 0.9,
+  "blad_wzgl_J_w5c": 0.34,
+  "blad_wzgl_J_sondy": 0.157,
+  "ro_w5c": 0.571,
+  "ro_sondy": 0.172,
+  "ro_prawdziwy": 0.007,
+  "udzial_ro_ponizej_1": {
+   "w5c": 0.73,
+   "sondy": 0.99
+  },
+  "bledy_px_wg_kroku": {
+   "0.05": {
+    "przesuniecie": 8.422,
+    "w5c": 4.917,
+    "w5c_zakotwiczony": 3.184,
+    "sondy": 1.2
+   },
+   "0.1": {
+    "przesuniecie": 16.11,
+    "w5c": 8.339,
+    "w5c_zakotwiczony": 7.05,
+    "sondy": 2.89
+   },
+   "0.2": {
+    "przesuniecie": 31.223,
+    "w5c": 14.86,
+    "w5c_zakotwiczony": 12.42,
+    "sondy": 8.166
+   },
+   "0.4": {
+    "przesuniecie": 58.283,
+    "w5c": 25.771,
+    "w5c_zakotwiczony": 24.647,
+    "sondy": 29.328
+   }
+  }
+ },
+ "kamera": {
+  "zero_px": 1.314,
+  "blad_wzgl_J_w5c": 0.664,
+  "blad_wzgl_J_sondy": 0.173,
+  "ro_w5c": 1.858,
+  "ro_sondy": 0.179,
+  "ro_prawdziwy": 0.001,
+  "udzial_ro_ponizej_1": {
+   "w5c": 0.2,
+   "sondy": 1.0
+  },
+  "bledy_px_wg_kroku": {
+   "0.05": {
+    "przesuniecie": 15.542,
+    "w5c": 17.699,
+    "w5c_zakotwiczony": 10.627,
+    "sondy": 3.021
+   },
+   "0.1": {
+    "przesuniecie": 34.596,
+    "w5c": 30.167,
+    "w5c_zakotwiczony": 22.23,
+    "sondy": 6.908
+   },
+   "0.2": {
+    "przesuniecie": 64.283,
+    "w5c": 49.379,
+    "w5c_zakotwiczony": 41.535,
+    "sondy": 19.592
+   },
+   "0.4": {
+    "przesuniecie": 123.398,
+    "w5c": 87.756,
+    "w5c_zakotwiczony": 80.574,
+    "sondy": 60.572
+   }
+  }
+ },
+ "napedy": {
+  "zero_px": 23.47,
+  "blad_wzgl_J_w5c": 0.497,
+  "blad_wzgl_J_sondy": 0.178,
+  "ro_w5c": 0.694,
+  "ro_sondy": 0.207,
+  "ro_prawdziwy": 0.007,
+  "udzial_ro_ponizej_1": {
+   "w5c": 0.62,
+   "sondy": 0.98
+  },
+  "bledy_px_wg_kroku": {
+   "0.05": {
+    "przesuniecie": 8.287,
+    "w5c": 24.691,
+    "w5c_zakotwiczony": 4.287,
+    "sondy": 1.457
+   },
+   "0.1": {
+    "przesuniecie": 16.989,
+    "w5c": 26.826,
+    "w5c_zakotwiczony": 9.029,
+    "sondy": 3.154
+   },
+   "0.2": {
+    "przesuniecie": 32.295,
+    "w5c": 28.784,
+    "w5c_zakotwiczony": 17.714,
+    "sondy": 8.115
+   },
+   "0.4": {
+    "przesuniecie": 60.735,
+    "w5c": 41.209,
+    "w5c_zakotwiczony": 32.323,
+    "sondy": 29.047
+   }
+  }
+ },
+ "dryf_J_wg_oddalenia": {
+  "0.1": 0.175,
+  "0.2": 0.358,
+  "0.4": 0.64
+ }
+}

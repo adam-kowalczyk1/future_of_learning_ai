@@ -1,0 +1,261 @@
+{
+ "serwo_mediany": {
+  "B": {
+   "P": 3.0,
+   "K": 3.0,
+   "N": 3.5,
+   "Z": 3.25,
+   "n": 24
+  },
+  "Bbezp": {
+   "P": 3.0,
+   "K": 2.5,
+   "N": 4.0,
+   "Z": 2.88,
+   "n": 24
+  },
+  "Bhebb": {
+   "P": 0.5,
+   "K": 0.0,
+   "N": 0.5,
+   "Z": 0.5,
+   "n": 24
+  },
+  "Bjedn": {
+   "P": 3.0,
+   "K": 2.5,
+   "N": 3.5,
+   "Z": 2.75,
+   "n": 24
+  },
+  "Bslepe": {
+   "P": 0.0,
+   "K": 0.0,
+   "N": 0.0,
+   "Z": 0.0,
+   "n": 24
+  },
+  "Bzamr": {
+   "P": 3.0,
+   "K": 0.25,
+   "N": 3.0,
+   "Z": 1.5,
+   "n": 24
+  },
+  "Bzap": {
+   "P": 3.0,
+   "K": 1.25,
+   "N": 3.0,
+   "Z": 2.12,
+   "n": 24
+  },
+  "Wabs": {
+   "P": 6.0,
+   "K": 0.75,
+   "N": 0.5,
+   "Z": 0.88,
+   "n": 24
+  },
+  "Wkot": {
+   "P": 6.0,
+   "K": 1.25,
+   "N": 4.75,
+   "Z": 2.88,
+   "n": 24
+  },
+  "Wkotu": {
+   "P": 5.5,
+   "K": 3.0,
+   "N": 4.5,
+   "Z": 4.0,
+   "n": 24
+  }
+ },
+ "D1 zapominanie: B > Bzap": {
+  "mediana": 1.0,
+  "ci996": [
+   0.5,
+   1.5
+  ],
+  "dodatnie": 20,
+  "n": 24,
+  "werdykt": "POTWIERDZONE"
+ },
+ "D2 jednostki lokalne nie gorsze: Bjedn >= B": {
+  "mediana": -0.25,
+  "ci996": [
+   -0.75,
+   0.25
+  ],
+  "n": 24,
+  "werdykt": "NIEROZSTRZYGNIĘTE"
+ },
+ "D3 wspólna suma: Bjedn > Bhebb": {
+  "mediana": 2.375,
+  "ci996": [
+   2.0,
+   3.0
+  ],
+  "dodatnie": 24,
+  "n": 24,
+  "werdykt": "POTWIERDZONE"
+ },
+ "D4 patrzenie: B > Bslepe": {
+  "mediana": 3.25,
+  "ci996": [
+   2.625,
+   3.75
+  ],
+  "dodatnie": 24,
+  "n": 24,
+  "werdykt": "POTWIERDZONE"
+ },
+ "D5 kotwica po zmianie napędów: Wkot > Wabs": {
+  "mediana": 4.0,
+  "ci996": [
+   2.75,
+   5.5
+  ],
+  "dodatnie": 23,
+  "n": 24,
+  "werdykt": "POTWIERDZONE"
+ },
+ "D6 model z kotwicą i uczeniem: Wkotu > B": {
+  "mediana": 0.875,
+  "ci996": [
+   0.25,
+   1.5
+  ],
+  "dodatnie": 20,
+  "n": 24,
+  "werdykt": "POTWIERDZONE"
+ },
+ "opisowo": {
+  "Wkot-B P": {
+   "mediana": 2.5,
+   "ci996": [
+    1.0,
+    4.0
+   ]
+  },
+  "Wkot-B K": {
+   "mediana": -1.5,
+   "ci996": [
+    -2.25,
+    -1.0
+   ]
+  },
+  "Wkot-B N": {
+   "mediana": 1.0,
+   "ci996": [
+    -0.25,
+    3.0
+   ]
+  },
+  "Wkotu-B P": {
+   "mediana": 3.0,
+   "ci996": [
+    1.0,
+    3.0
+   ]
+  },
+  "Wkotu-B K": {
+   "mediana": 0.25,
+   "ci996": [
+    -0.5,
+    1.0
+   ]
+  },
+  "Wkotu-B N": {
+   "mediana": 1.5,
+   "ci996": [
+    0.0,
+    2.0
+   ]
+  },
+  "Wkotu-Wkot P": {
+   "mediana": 0.0,
+   "ci996": [
+    -1.0,
+    1.0
+   ]
+  },
+  "Wkotu-Wkot K": {
+   "mediana": 2.0,
+   "ci996": [
+    1.25,
+    3.0
+   ]
+  },
+  "Wkotu-Wkot N": {
+   "mediana": 0.5,
+   "ci996": [
+    -1.5,
+    1.5
+   ]
+  },
+  "Wkot-Wabs P": {
+   "mediana": 0.0,
+   "ci996": [
+    0.0,
+    0.0
+   ]
+  },
+  "Wkot-Wabs K": {
+   "mediana": 0.0,
+   "ci996": [
+    0.0,
+    0.5
+   ]
+  },
+  "Wkot-Wabs N": {
+   "mediana": 4.0,
+   "ci996": [
+    2.75,
+    5.5
+   ]
+  },
+  "Bbezp-B P": {
+   "mediana": -1.0,
+   "ci996": [
+    -1.0,
+    1.0
+   ]
+  },
+  "Bbezp-B K": {
+   "mediana": -0.5,
+   "ci996": [
+    -1.0,
+    0.25
+   ]
+  },
+  "Bbezp-B N": {
+   "mediana": 0.0,
+   "ci996": [
+    -0.5,
+    1.0
+   ]
+  },
+  "B-Bzamr P": {
+   "mediana": 0.5,
+   "ci996": [
+    -1.0,
+    2.0
+   ]
+  },
+  "B-Bzamr K": {
+   "mediana": 2.5,
+   "ci996": [
+    1.5,
+    3.0
+   ]
+  },
+  "B-Bzamr N": {
+   "mediana": 0.25,
+   "ci996": [
+    -1.0,
+    2.5
+   ]
+  }
+ }
+}

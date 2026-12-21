@@ -25,7 +25,7 @@ Oznaczenia: **[W]** wiedza z publikacji albo z naszych plików, **[M]** własne 
 | 8 | Zapominanie | P ← P + qI | Stara wiedza traci ważność |
 | 9 | Błąd do celu | e = cel − u | Liczony z obserwacji, nie z przewidywania |
 | 10 | Odwrócenie | a = Jᵀ(JJᵀ + μI)⁻¹ e | Te same wagi czytane wstecz: kto może zmniejszyć ten błąd |
-| 11 | Pobudzenie | 6 ruchów próbnych | Bez własnego ruchu wpływu nie da się poznać |
+| 11 | Pobudzenie | własny ruch, próbny albo zwykły | Bez własnego ruchu wpływu nie da się poznać (osobne ruchy próbne okazały się niekonieczne, część 7) |
 
 Wszystko sprowadza się do pięciu działań podstawowych: **odejmowanie, mnożenie dwóch sygnałów, wspólna suma, dzielenie przez sumę i pamięć, która wycieka.** Nie ma tu warstw, funkcji nieliniowych ani propagacji wstecznej.
 
@@ -47,7 +47,22 @@ Stąd główny wniosek: **liczy się nie wielkość błędu modelu, lecz jego ro
 
 ### 1.3. Dlaczego nasz model przegrał
 
-@@ROZKLAD@@
+Pomiar na 24 robotach, po 20 póz w każdym z 5 światów (E30 część C, `logs/E30/egzC_opis.json`). Model zamrożony, bez uczenia. „Sondy” to wpływ policzony z 6 ruchów próbnych. Mediany.
+
+| | Dom | Zmiana kamery | Zmiana napędów |
+|---|---|---|---|
+| Ruch przewidywany przez model przy **zerowej** komendzie | 0,9 px | 1,3 px | **23,5 px** |
+| Błąd wpływu, model | 34% | **66%** | 50% |
+| Błąd wpływu, sondy | 16% | 17% | 18% |
+| Udział póz, w których krok z modelu nie zmniejsza błędu (ρ ≥ 1) | 27% | **80%** | 38% |
+| To samo dla sond | 1% | 0% | 2% |
+
+Są więc **dwie różne awarie**:
+
+- **Po zmianie napędów psuje stały błąd.** C1: 23,5 px [17,9; 28,3], POTWIERDZONE. Liczenie tylko różnicy przewidywań („kotwica”) zostawia 20% błędu małego kroku [13%; 27%], C2 POTWIERDZONE.
+- **Po zmianie kamery psuje kierunek.** U typowego robota w 83% póz [73%; 89%] krok z modelu może oddalać od celu, C3 POTWIERDZONE. Kotwica tego nie naprawi, trzeba nauczyć się wpływu od nowa.
+
+Jest też druga strona. Wpływ zależy od pozy: po przesunięciu komendy o 0,1 / 0,2 / 0,4 zmienia się o 18% / 36% / 64%. Dlatego sondy wygrywają przy małych krokach (1,2 wobec 4,9 px w domu), a przy dużym kroku 0,4 lepszy jest model (25,8 wobec 29,3 px). **Serwo zna dokładnie jedno miejsce, model zna niedokładnie całą okolicę.** To tłumaczy, czemu ich połączenie jest najlepsze.
 
 Wariant C z E29 (model + serwo) uczył się poprawki liniowej w ruchu: R·a. Dla a = 0 taka poprawka wynosi zero, więc **z samej konstrukcji nie mogła usunąć stałego błędu**. To był błąd mojego projektu, a nie dowód, że łączenie modelu z serwem nie działa. Werdykty E29 pozostają bez zmian.
 
@@ -153,4 +168,35 @@ Opisy opieram na streszczeniach i omówieniach, nie na pełnej lekturze wszystki
 
 J1–J4 sprawdza część D eksperymentu E30, bez treningu sieci. J5 wymaga nowego mechanizmu pamięci, więc czeka na decyzję.
 
-@@WYNIKI_D@@
+## 7. Co pokazał egzamin (E30 część D) [W]
+
+24 roboty, 5 okresów po 40 ruchów, idealny pomiar punktu, kryteria zapisane wcześniej. Liczby to cele na 40 ruchów, mediana robotów. Pełny zapis: `logs/E30/egzD_analiza.json`.
+
+| Wariant | Dom | Zmiana kamery | Zmiana napędów |
+|---|---|---|---|
+| Pełne serwo | 3,0 | 3,0 | 3,5 |
+| Same jednostki lokalne | 3,0 | 2,5 | 3,5 |
+| Bez wspólnej sumy (Hebb) | 0,5 | 0,0 | 0,5 |
+| Bez patrzenia w trakcie | 0,0 | 0,0 | 0,0 |
+| Bez zapominania | 3,0 | 1,25 | 3,0 |
+| Nauka tylko w 6 pierwszych ruchach | 3,0 | 0,25 | 3,0 |
+| Bez ruchów próbnych | 3,0 | 2,5 | 4,0 |
+| Model W5c bez kotwicy | 6,0 | 0,75 | 0,5 |
+| Model W5c z kotwicą | 6,0 | 1,25 | 4,75 |
+| Model W5c z kotwicą i uczeniem serwa | 5,5 | 3,0 | 4,5 |
+
+| | Wynik | Werdykt |
+|---|---|---|
+| J1 | jednostki lokalne − pełne serwo: −0,25 [−0,75; 0,25] | NIEROZSTRZYGNIĘTE (stratę 0,5 celu trudno wykluczyć) |
+| J2 | ze wspólną sumą − bez niej: +2,4 [2,0; 3,0] | POTWIERDZONE |
+| J3 | kotwica po zmianie napędów: +4,0 [2,75; 5,5]; po zmianie kamery 0,0 [0,0; 0,5] | część o napędach POTWIERDZONA; brak zysku po zmianie kamery tylko opisowo |
+| J4 | model z kotwicą i uczeniem, bez ruchów próbnych, − serwo: +0,9 [0,25; 1,5] | POTWIERDZONE, i to z przewagą |
+| J5 | pamięć list relacji | nie badane |
+
+**Co z tego wynika**
+
+- Najważniejsze operacje to **patrzenie po każdym ruchu** i **wspólna suma**. Bez którejkolwiek z nich układ prawie nie działa.
+- Zapominanie i ciągłe uczenie liczą się głównie po zmianie kamery, czyli tam, gdzie zmienia się kierunek wpływu.
+- **Ruchy próbne nie są wyraźnie potrzebne.** Zwykłe działanie też uczy (opisowo). To przeczy mojej tezie, że bez operacji 11 wpływu nie da się poznać: potrzebny jest własny ruch, ale nie musi być próbny.
+- Model świata ma wiedzę, której serwo nie ma: w domu 6,0 wobec 3,0. Po zmianie napędów psuł go głównie stały błąd. Po zmianie kamery kotwica nie wystarcza, potrzebne jest uczenie.
+- Najlepszy układ to podpowiedź modelu poprawiana regułą serwa.

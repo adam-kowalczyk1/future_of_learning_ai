@@ -1,0 +1,14 @@
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+225 B [5, 4, 2, 2, 2] 23 s
+225 Bzap [8, 6, 2, 1, 1] 23 s
+225 Bjedn [5, 4, 2, 6, 2] 24 s
+225 Bhebb [1, 0, 0, 1, 2] 21 s
+225 Bzamr [6, 3, 2, 6, 1] 23 s
+225 Bbezp [9, 6, 2, 2, 4] 25 s
+225 Bslepe [0, 0, 0, 0, 0] 21 s
+225 Wabs [5, 1, 0, 0, 1] 23 s
+225 Wkot [4, 5, 0, 3, 1] 24 s
+225 Wkotu [10, 6, 3, 4, 3] 26 s
