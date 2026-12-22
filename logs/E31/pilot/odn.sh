@@ -1,0 +1,1 @@
+for m in xfeat dis kom; do .venv/bin/python -W ignore experiments/E31/odniesienie.py logs/E30/surowe 's19[89]_c300[12]_[0-4].npz' $m logs/E31/pilot/tory >> logs/E31/pilot/odn.log 2>&1; done; echo KONIEC $(date) >> logs/E31/pilot/odn.log

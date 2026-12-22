@@ -1,0 +1,53 @@
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+Traceback (most recent call last):
+  File "/Users/admin/future_of_learning_ai/experiments/E31/e31.py", line 125, in <module>
+    bieg(int(sys.argv[1]), sys.argv[2], sys.argv[3].split(","), *[int(x) for x in sys.argv[4:]])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/experiments/E31/e31.py", line 111, in bieg
+    sw = sw or E.Sw(s, 3101); ok, j = swiaty31(s, sw); wu, _, pm = w.partition("@"); ucz = J.WAR[wu](MOD, sw.k, s); pom = Pomiar(pm) if pm else None; t = time.time(); W = []
+                                                                                                                          ~~~~~~^^^^
+  File "/Users/admin/future_of_learning_ai/experiments/E31/e31.py", line 44, in __init__
+    s.m = _MOD.setdefault(s.net, None) or modele.MODELE[s.net](); _MOD[s.net] = s.m
+                                          ~~~~~~~~~~~~~^^^^^^^
+KeyError: 'tapir512'
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+Traceback (most recent call last):
+  File "/Users/admin/future_of_learning_ai/experiments/E31/e31.py", line 125, in <module>
+    bieg(int(sys.argv[1]), sys.argv[2], sys.argv[3].split(","), *[int(x) for x in sys.argv[4:]])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/experiments/E31/e31.py", line 111, in bieg
+    sw = sw or E.Sw(s, 3101); ok, j = swiaty31(s, sw); wu, _, pm = w.partition("@"); ucz = J.WAR[wu](MOD, sw.k, s); pom = Pomiar(pm) if pm else None; t = time.time(); W = []
+                                                                                                                          ~~~~~~^^^^
+  File "/Users/admin/future_of_learning_ai/experiments/E31/e31.py", line 44, in __init__
+    s.m = _MOD.setdefault(s.net, None) or modele.MODELE[s.net](); _MOD[s.net] = s.m
+                                          ~~~~~~~~~~~~~^^^^^^^
+KeyError: 'tapir512'
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+Traceback (most recent call last):
+  File "/Users/admin/future_of_learning_ai/experiments/E31/e31.py", line 125, in <module>
+    bieg(int(sys.argv[1]), sys.argv[2], sys.argv[3].split(","), *[int(x) for x in sys.argv[4:]])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/experiments/E31/e31.py", line 111, in bieg
+    sw = sw or E.Sw(s, 3101); ok, j = swiaty31(s, sw); wu, _, pm = w.partition("@"); ucz = J.WAR[wu](MOD, sw.k, s); pom = Pomiar(pm) if pm else None; t = time.time(); W = []
+                                                                                                                          ~~~~~~^^^^
+  File "/Users/admin/future_of_learning_ai/experiments/E31/e31.py", line 44, in __init__
+    s.m = _MOD.setdefault(s.net, None) or modele.MODELE[s.net](); _MOD[s.net] = s.m
+                                          ~~~~~~~~~~~~~^^^^^^^
+KeyError: 'tapir512'
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+Traceback (most recent call last):
+  File "/Users/admin/future_of_learning_ai/experiments/E31/e31.py", line 125, in <module>
+    bieg(int(sys.argv[1]), sys.argv[2], sys.argv[3].split(","), *[int(x) for x in sys.argv[4:]])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/admin/future_of_learning_ai/experiments/E31/e31.py", line 111, in bieg
+    sw = sw or E.Sw(s, 3101); ok, j = swiaty31(s, sw); wu, _, pm = w.partition("@"); ucz = J.WAR[wu](MOD, sw.k, s); pom = Pomiar(pm) if pm else None; t = time.time(); W = []
+                                                                                                                          ~~~~~~^^^^
+  File "/Users/admin/future_of_learning_ai/experiments/E31/e31.py", line 44, in __init__
+    s.m = _MOD.setdefault(s.net, None) or modele.MODELE[s.net](); _MOD[s.net] = s.m
+                                          ~~~~~~~~~~~~~^^^^^^^
+KeyError: 'tapir512'
+KONIEC Tue Dec 22 08:53:47 CET 2026

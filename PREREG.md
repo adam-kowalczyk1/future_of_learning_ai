@@ -3018,3 +3018,7 @@ Protokół, modele, egzaminy i kryteria PM1–PM2 (+ P1–P8 z E27 bez zmian), H
 Protokół, warianty i kryteria D1–D6, T1–T3, C1–C3: `experiments/E30/E30_PREREGISTRATION.md`; kod zamrożony w `experiments/E30/FROZEN.sha256`; plan `plans/E30.json`. Pilotaż tylko na 198–199. Bez treningu nowych sieci i bez badania utraty napędu.
 
 **Dopisek do Iteracji 135 (wynik, 2026-12-22 00:21, zegar systemowy).** Kryteria bez zmian. D1, D3–D6, T2, C1–C3 POTWIERDZONE; T1 ODRZUCONE; D2, T3 NIEROZSTRZYGNIĘTE. Porównanie z idealnym pomiarem na celach części T dodane po fakcie. Szczegóły: findings 1zz-N.
+
+## Iteracja 136 — E31: pamięć relacji i gotowe śledzenie punktów w pętli (zapisane 2026-12-22 09:10, przed wynikami na robotach 236–247)
+
+Protokół, warianty i kryteria J1–J3, M1–M9, W1–W3: `experiments/E31/E31_PREREGISTRATION.md`; kod zamrożony w `experiments/E31/FROZEN.sha256`; plan `plans/E31.json`. Strojenie tylko na robotach 198–199 i 212–219. Ustawienia części W zostaną zamrożone osobnym dopiskiem przed jej biegiem. Etap 3 (teoria hierarchii): `research_notes/jednostka/HIERARCHIA.md`, bez treningu.

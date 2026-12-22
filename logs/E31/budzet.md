@@ -1,0 +1,5 @@
+- START Tue Dec 22 07:56:29 CET 2026: budżet 5 h, 0 USD, ≤5 procesów; zgoda na pobranie 4 modeli (22.12)
+- 08:24 błąd: przez ok. 15 s 9 moich procesów (4 odtworzenia naraz + 5); limit 5 przekroczony, od tej pory odtworzenia pojedynczo
+- 08:45 przyjęta miara limitu: 5 zadań; każde zadanie z symulatorem ma pomocniczy proces symulatora, który pracuje na zmianę z głównym (tak samo liczone w E28–E30)
+- 08:47 obciążenie komputera 184 (cudze zadania: node, kompilacja Xcode; nietknięte): biegi wolniejsze, opóźnienia z pilotażu zanieczyszczone; pomiar opóźnienia powtórzyć osobno i podać obciążenie
+- 08:53 przez ok. 45 s 6 zadań zamiast 5 (dzieciństwo 243 wznowione razem z pilotażem); wstrzymane ponownie

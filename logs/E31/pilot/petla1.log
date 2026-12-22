@@ -1,0 +1,6 @@
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+08:27:24 198 C [6, 3, 10, 5, 9, 4, 6, 9, 10, 11] 85 s
+08:31:55 198 D [6, 4, 9, 6, 10, 5, 4, 8, 8, 12] 271 s

@@ -1,0 +1,165 @@
+{
+  "id": "E31",
+  "teza": [
+    "T1",
+    "T2"
+  ],
+  "pytanie": "Czy pamięć wcześniejszych relacji (cała lista albo osobny wybór każdej jednostki) skraca dochodzenie do siebie po zmianie ciała i czy gotowy model śledzenia punktów zastąpi idealny pomiar w pętli?",
+  "ciala": [
+    "SO-101 w MuJoCo, 12 nowych robotów 236–247 o różnych ukrytych odwzorowaniach enkoderów i kamerach",
+    "to samo ramię po zmianie kamery, napędów, obu naraz oraz po utracie jednego napędu"
+  ],
+  "zadanie_przed": "doprowadzenie zaznaczonego punktu chwytaka do celu w obrazie w świecie z dzieciństwa",
+  "zadanie_po": "to samo po niezapowiedzianej zmianie kamery, napędów albo obu naraz (także niewidziane kombinacje)",
+  "odleglosc_zadan": {
+    "definicja": "parametry zmiany: kąt obrotu kamery 15–35°, odległość ×0,85–1,15, wzmocnienia kanałów ×0,6–1,4, przesunięcia ±0,1; nowość: widziana, niewidziana kombinacja widzianych, nowe wartości",
+    "przez_liczbe_prob": false
+  },
+  "zmiany": [
+    {
+      "nazwa": "kamera",
+      "przewidziana": false
+    },
+    {
+      "nazwa": "napedy",
+      "przewidziana": false
+    },
+    {
+      "nazwa": "kamera+napedy (niewidziana kombinacja)",
+      "przewidziana": false
+    },
+    {
+      "nazwa": "utrata jednego napędu ramienia",
+      "przewidziana": false
+    }
+  ],
+  "uczniowie": [
+    {
+      "nazwa": "E (jednostki, każda wybiera wspomnienie osobno)",
+      "rola": "badany",
+      "koszt_z_gory": {
+        "proby": 1000,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "D (jednostki, przywoływana cała lista)",
+      "rola": "inny",
+      "koszt_z_gory": {
+        "proby": 1000,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "C (jednostki bez trwałej pamięci)",
+      "rola": "bez_mechanizmu",
+      "koszt_z_gory": {
+        "proby": 1000,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "A (serwo wizualne, Kalman)",
+      "rola": "klasyka",
+      "koszt_z_gory": {
+        "proby": 0,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "Etas, Dtas (wspomnienia z przetasowanymi wagami)",
+      "rola": "kontrola_negatywna",
+      "koszt_z_gory": {
+        "proby": 1000,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "B (model W5c + serwo z E30)",
+      "rola": "jeden_model_tej_samej_wielkosci",
+      "koszt_z_gory": {
+        "proby": 1000,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "Dwyr (przywołanie wskazane przez ewaluator, sufit)",
+      "rola": "inny",
+      "koszt_z_gory": {
+        "proby": 1000,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "C@tapir512, C@tapir512+, C@hyb, C@dis (pomiar z obrazu)",
+      "rola": "inny",
+      "koszt_z_gory": {
+        "proby": 1000,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    }
+  ],
+  "miara": {
+    "kryterium": "cel osiągnięty: prawdziwa odległość punktu od celu <= 10 px; G = liczba osiągniętych celów w 40 interakcjach okresu",
+    "sustain": 1,
+    "budzet_po_zmianie": 40
+  },
+  "ziarna": {
+    "pilot": 2,
+    "glowne": 12
+  },
+  "werdykt": {
+    "potwierdzone": "przedział 99,6% mediany różnic par > 0 i mediana >= 0,5 celu na okres",
+    "odrzucone": "przedział 99,6% cały < 0,5 celu (wykluczony najmniejszy ważny efekt)"
+  },
+  "przewidywania": [
+    {
+      "tekst": "J1: C > A po zmianach",
+      "p": 0.85
+    },
+    {
+      "tekst": "J2: C > B po zmianach",
+      "p": 0.7
+    },
+    {
+      "tekst": "J3: C > A po utracie napędu",
+      "p": 0.75
+    },
+    {
+      "tekst": "M2: E > C w R0 i R1",
+      "p": 0.2
+    },
+    {
+      "tekst": "M3: mniejszy błąd pierwszych 5 ruchów w R0 i R1",
+      "p": 0.55
+    },
+    {
+      "tekst": "M6: E > C w całkiem nowym świecie",
+      "p": 0.1
+    },
+    {
+      "tekst": "M9: sufit Dwyr > C",
+      "p": 0.35
+    },
+    {
+      "tekst": "W1: C@hyb > C@dis",
+      "p": 0.35
+    },
+    {
+      "tekst": "W2: samoocena pomaga",
+      "p": 0.6
+    },
+    {
+      "tekst": "W3: widzenie wystarcza",
+      "p": 0.15
+    }
+  ]
+}
