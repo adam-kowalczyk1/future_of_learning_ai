@@ -50,6 +50,31 @@ class Tapir:
         return (p[:, 0], w[:, 0]) if not isinstance(I, list) else (p.transpose(1, 0, 2), w.T)
 
 
+class TapirO(Tapir):
+    """TAPIR z odświeżanym wzorcem: ten sam punkt śledzony dwa razy naraz, wzorcem ze startu (bez dryfu) i wzorcem pobranym z ostatniej klatki, w której model był pewny (≥ ODSW).
+    Wynik: wzorzec startowy, gdy jego pewność ≥ 0,5; inaczej ten pewniejszy. Klatka po klatce, bez przyszłości. Zwraca jeden punkt."""
+    ODSW = 0.7
+
+    def start(s, I, P):
+        P = np.asarray(P, float)[:1]; super().start(I, np.vstack([P, P])); return P, np.ones(1)
+
+    @torch.no_grad()
+    def krok(s, I):
+        if isinstance(I, list):
+            o = [s.krok(i) for i in I]; return np.stack([x[0] for x in o]), np.stack([x[1] for x in o])
+        x = s._x(I); fg = s.m.get_feature_grids(x, is_training=False); o = s.m.estimate_trajectories(x.shape[-3:-1], is_training=False, feature_grids=fg, query_features=s.qf, query_points_in_video=None, query_chunk_size=256, causal_context=s.st, get_causal_context=True)
+        s.st = o["causal_context"]; q = o["tracks"][-1][0, :, 0]; w = ((1 - sig(o["occlusion"][-1][0, :, 0])) * (1 - sig(o["expected_dist"][-1][0, :, 0]))).cpu().numpy().astype(float); p = q.cpu().numpy().astype(float); i = 0 if w[0] >= 0.5 else int(w.argmax())
+        if w[i] >= s.ODSW:
+            n = s.m.get_query_features(x, is_training=False, query_points=torch.tensor([[[0.0, p[i, 1], p[i, 0]]]], dtype=torch.float32, device=DEV), feature_grids=fg)
+            for a in ("lowres", "hires"):
+                for c, d in zip(getattr(s.qf, a), getattr(n, a)):
+                    c[:, 1] = d[:, 0]
+            for d in s.st:
+                for k in d:
+                    d[k] = d[k].clone(); d[k][:, 1] = 0
+        return p[i:i + 1] / s.sk, w[i:i + 1]
+
+
 class TapNext:
     """TAPNext++ 256 (Google, Apache 2.0): sieć rekurencyjna, punkty to żetony; uczona także na ponowne odnajdywanie."""
 
@@ -112,7 +137,7 @@ class CoTr:
         return t[-(16 - n) - 1], v[-(16 - n) - 1]
 
 
-MODELE = dict(tapir=Tapir, tapir512=lambda: Tapir((512, 512)), tapnext=TapNext, cotr=CoTr)
+MODELE = dict(tapir=Tapir, tapir512=lambda: Tapir((512, 512)), tapiro512=lambda: TapirO((512, 512)), tapnext=TapNext, cotr=CoTr)
 
 
 class XF:

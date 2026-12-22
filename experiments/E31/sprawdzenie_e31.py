@@ -33,7 +33,7 @@ if __name__ == "__main__":
     G = {}
     if len(sys.argv) > 3:
         G = czytaj(sys.argv[3])
-    Z = ("Z1", "Z2", "Z3", "Z4", "R0", "R1", "X1", "X2", "U1"); T = dict(J1=("C", "A", Z), J2=("C", "B", Z), J3=("C", "A", ("U1",)), M1=("D", "C", ("R0", "R1")), M2=("E", "C", ("R0", "R1")), M4=("E", "D", ("X1", "U1")), M6=("E", "C", ("X2",)), M7=("E", "Etas", ("R0", "R1", "X1")), M8=("E", "C", ("Z2", "Z3", "Z4", "X2", "U1")), M9=("Dwyr", "C", ("R0", "R1", "X1", "U1")), W1=("C@tapir512+", "C@dis", ("Z1", "Z2")), W2=("C@tapir512+", "C@tapir512", ("Z1", "Z2")), W3=("C@tapir512+", "C", ("Z1", "Z2")))
+    Z = ("Z1", "Z2", "Z3", "Z4", "R0", "R1", "X1", "X2", "U1"); T = dict(J1=("C", "A", Z), J2=("C", "B", Z), J3=("C", "A", ("U1",)), M1=("D", "C", ("R0", "R1")), M2=("E", "C", ("R0", "R1")), M4=("E", "D", ("X1", "U1")), M6=("E", "C", ("X2",)), M7=("E", "Etas", ("R0", "R1", "X1")), M8=("E", "C", ("Z2", "Z3", "Z4", "X2", "U1")), M9=("Dwyr", "C", ("R0", "R1", "X1", "U1")), W1=("C@tapir512+", "C@dis", ("Z1", "Z2")), W2=("C@tapir512+", "C@tapir512", ("Z1", "Z2")), W3=("C@tapir512+", "C@ideal", ("Z1", "Z2")))
     for t, (a, b, okr) in T.items():
         k = next((k for k in W if k.startswith(t + " ")), None)
         if k:

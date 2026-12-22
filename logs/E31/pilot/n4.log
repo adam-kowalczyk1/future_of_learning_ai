@@ -1,0 +1,21 @@
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+213 Z1:N1 nagrane
+213 Z2:K2 nagrane
+s213_c101_0_tapir512_k6 błędy [30.9, 32.1, 25.4] ms 262
+s213_c101_1_tapir512_k6 błędy [0.6, 1.0, 0.5] ms 263
+s213_c101_2_tapir512_k6 błędy [2.2, 5.9, 6.4] ms 263
+s213_c101_3_tapir512_k6 błędy [1.5, 1.4, 1.6] ms 260
+s213_c101_4_tapir512_k6 błędy [3.8, 4.5, 4.9] ms 267
+s213_c102_0_tapir512_k6 błędy [6.1, 2.9, 3.0] ms 248
+s213_c102_1_tapir512_k6 błędy [0.2, 1.3, 7.5] ms 259
+s213_c102_2_tapir512_k6 błędy [161.1, 190.0, 110.2] ms 252
+s213_c102_3_tapir512_k6 błędy [6.4, 10.6, 25.2] ms 255
+s213_c102_4_tapir512_k6 błędy [3.4, 1.0, 2.3] ms 252
+s213_c101_0_tapiro512_k6 błędy [119.5, 192.7, 25.4] ms 548
+s213_c101_1_tapiro512_k6 błędy [0.6, 1.0, 0.5] ms 502
+s213_c101_2_tapiro512_k6 błędy [2.2, 7.5, 9.9] ms 505
+s213_c101_3_tapiro512_k6 błędy [1.5, 1.4, 1.6] ms 499
+s213_c101_4_tapiro512_k6 błędy [3.8, 4.5, 4.9] ms 521

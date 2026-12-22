@@ -60,13 +60,13 @@ def pamiec(D, W, d=""):
 
 
 def widzenie(D, W):
-    """D: biegi części W: ten sam uczeń C z różnymi pomiarami, w tym „C” = pomiar idealny, wszystkie od okresu Z1."""
+    """D: biegi części W: ten sam uczeń C z różnymi pomiarami, w tym „C@ideal”, wszystkie od okresu Z1."""
     okr = ("Z1", "Z2"); X = D; r = lambda a, b: roz(X, a, b, okr)
     ma = lambda *w: set(w) <= set(D)
     if ma("C@tapir512+", "C@dis"): W["W1 gotowy model poprawia sterowanie: C@tapir512+ > C@dis"] = lepszy(r("C@tapir512+", "C@dis"))
     if ma("C@tapir512+", "C@tapir512"): W["W2 samoocena pomaga: C@tapir512+ > C@tapir512"] = lepszy(r("C@tapir512+", "C@tapir512"))
-    if ma("C@tapir512+"): W["W3 widzenie wystarcza: C@tapir512+ ≥ pomiar idealny − 0,5"] = niegorszy(r("C@tapir512+", "C"))
-    W["cele opisowo widzenie"] = {f"{x} - {y}": dict(mediana=round(float(np.median(d)), 3), ci996=boot(d)) for x in D for y in ("C@dis", "C") if x != y and x.startswith("C@") for d in [r(x, y)]}
+    if ma("C@tapir512+"): W["W3 widzenie wystarcza: C@tapir512+ ≥ pomiar idealny − 0,5"] = niegorszy(r("C@tapir512+", "C@ideal"))
+    W["cele opisowo widzenie"] = {f"{x} - {y}": dict(mediana=round(float(np.median(d)), 3), ci996=boot(d)) for x in D for y in ("C@dis", "C@ideal") if x != y and x.startswith("C@") for d in [r(x, y)]}
     for w in [x for x in D if "@" in x]:
         K = [k for Z in D[w].values() for o in Z.values() for n in okr if n in o for c in o[n]["cele"] for k in c["kroki"]]; e = np.array([np.hypot(*np.subtract(k["m"], k["u2"])) for k in K]); z = np.array([k["zm"] for k in K]); nr = np.array([i for Z in D[w].values() for o in Z.values() for n in okr if n in o for c in o[n]["cele"] for i in range(len(c["kroki"]))]); pw = np.array([k["w"] for k in K]); zl = e > 10
         W.setdefault("widzenie opisowo", {})[w] = dict(n=len(K), cele=round(float(np.median(list(na_robota(D, w, okr).values()))), 2), pokrycie=round(float(z.mean()), 2), blad_med=round(float(np.median(e)), 1), blad_p90=round(float(np.percentile(e, 90)), 1), zmierzone_med=round(float(np.median(e[z])), 1), zmierzone_ponad10=round(float(np.mean(e[z] > 10)), 2), po_ruchu={int(i) + 1: round(float(np.median(e[nr == i])), 1) for i in range(8) if (nr == i).sum() > 10}, auc=None if w.endswith("dis") or not zl.any() or zl.all() else round(float((pw[zl][:, None] < pw[~zl][None]).mean() + 0.5 * (pw[zl][:, None] == pw[~zl][None]).mean()), 2), ms=float(np.median([k["ms"] for k in K])))

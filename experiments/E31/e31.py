@@ -2,9 +2,10 @@
 UCZEŃ (jednostki.py): własne komendy, położenie punktu i celu w obrazie; nie dostaje informacji o zmianie świata, jego nazwie, liczbie światów ani geometrii.
 Budżet: 40 ruchów na okres dla każdego wariantu, 10 okresów.
   python e31.py ROBOT KATALOG WARIANT[@POMIAR][,...] [DO_OKRESU] [OD_OKRESU]
-POMIAR (domyślnie ideal): dis = śledzenie z E29 (36 klatek na ruch); tapir, tapir512, cotr, tapnext = gotowy model (6 klatek na ruch, tylko klatki do bieżącej włącznie), restart na starcie celu;
+Bez POMIARU: idealny, komenda skokowa (część P). Z POMIAREM komenda narasta płynnie (rampa), dla każdego tak samo: ideal = prawda; dis = śledzenie z E29 (36 klatek na ruch); tapir, tapir512, cotr, tapnext = gotowy model (6 klatek na ruch, tylko klatki do bieżącej włącznie), restart na starcie celu;
   hyb = przepływ (dis) prowadzi punkt przez wszystkie 36 klatek, a tapir512 (co 6. klatka) przestawia go na swoje położenie, gdy pewność ≥ PROG_W; gdy nie, zostaje przepływ;
-  dopisek + (np. tapir+) = samoocena: gdy własna pewność modelu < PROG_W, robot przyjmuje położenie z WŁASNEGO przewidywania i nie uczy się z tego ruchu ani z następnego (nie ma dwóch pomiarów)."""
+  dopisek + (np. tapir512+) = samoocena: gdy własna pewność modelu < PROG_W, robot nie uczy się z tego ruchu, wraca do ostatniej pewnej komendy (ruch z budżetu; ta sama komenda = to samo miejsce)
+  i następny krok robi o połowę krótszy (po udanym kroku skala rośnie ×1,5 do 1)."""
 import json
 import os
 import pickle
@@ -34,18 +35,23 @@ def swiaty31(s, sw):
 PROG_W, KROK_KL, _MOD = float(os.environ.get("E31_PROG", 0.5)), 6, {}
 
 
+def rampa(c, cn, i, n=27):
+    """Płynny ruch: komenda dochodzi do celu w pierwszych n z 36 klatek (reszta na uspokojenie). Budżet i czas ruchu bez zmian."""
+    return c + (cn - c) * min(1.0, i / n)
+
+
 class Pomiar:
     """Położenie punktu z obrazu. Prawda tylko na starcie celu (wskazanie punktu do śledzenia), tak samo dla każdej metody."""
 
     def __init__(s, nm):
-        s.nm, s.samo = nm.rstrip("+"), nm.endswith("+"); s.k = 1 if s.nm in ("dis", "hyb") else KROK_KL; s.D, s.net = B.dis(True), "tapir512" if s.nm == "hyb" else s.nm
-        if s.nm != "dis":
+        s.nm, s.samo = nm.rstrip("+"), nm.endswith("+"); s.k = 1 if s.nm in ("dis", "hyb") else 36 if s.nm == "ideal" else KROK_KL; s.D, s.net = B.dis(True), "tapir512" if s.nm == "hyb" else s.nm
+        if s.nm not in ("dis", "ideal"):
             import modele31 as modele
             s.m = _MOD.setdefault(s.net, None) or modele.MODELE[s.net](); _MOD[s.net] = s.m
 
     def start(s, rgb, u):
         s.u, s.g = u.copy(), B.szary(rgb)
-        if s.nm != "dis":
+        if s.nm not in ("dis", "ideal"):
             s.m.start(rgb.copy(), np.array([u], float) if s.net.startswith("tapir") else __import__("porownaj31").sasiedzi(B.szary(rgb), u))  # TAPIR śledzi punkty niezależnie (sprawdzone: 41 i 1 punkt dają to samo), reszta potrzebuje sąsiadów
 
     def ruch(s, G):
@@ -67,26 +73,31 @@ class Pomiar:
 def okres(sw, ucz, oi, n_max=E.OKR, pom=None):
     n, gi, cele = 0, 0, []
     while n < n_max:
-        c0, g, nowe = E.cel(sw, oi + ZIARNO, gi); o = sw.reset(c0); u, _ = sw.punkt(); e, c, ut, zm = o["enkodery"].astype(float), c0.copy(), u.copy(), True; ucz.nowy_cel(u, g); d0 = float(np.linalg.norm(g - u)); kroki = []
+        c0, g, nowe = E.cel(sw, oi + ZIARNO, gi); o = sw.reset(c0); u, _ = sw.punkt(); e, c, ut, zm = o["enkodery"].astype(float), c0.copy(), u.copy(), True; ucz.nowy_cel(u, g); d0 = float(np.linalg.norm(g - u)); kroki = []; pewne, wroc, skala = (c.copy(), u.copy()), False, 1.0
         if pom:
             pom.start(o["rgb"][0], u)
         for _ in range(E.MAXR):
-            if n >= n_max or np.linalg.norm(u - g) <= E.STOP_PX:
+            if n >= n_max or (not wroc and np.linalg.norm(u - g) <= E.STOP_PX):
                 break
-            cn, pred = ucz.ruch(u, e, c, g); cn = np.clip(c + np.clip(cn - c, -E.AMAX, E.AMAX), -E.DOM, E.DOM); cn = cn if V.dozwolona(cn, sw.k, E.DOM) else c.copy()
+            cn, pred = ucz.ruch(u, e, c, g); cn = np.clip(c + np.clip((cn - c) * skala, -E.AMAX, E.AMAX), -E.DOM, E.DOM); cn = pewne[0].copy() if wroc else cn if V.dozwolona(cn, sw.k, E.DOM) else c.copy()
             pred = ucz.przewiduj(u, e, c, cn) if hasattr(ucz, "przewiduj") else pred; zw, w, t0 = zm, 1.0, 0.0
             if pom:
                 G = []
-                for _ in range(E.KRW // pom.k):
-                    o = sw.krok(cn, pom.k); G.append(o["rgb"][0].copy())
-                t0 = time.time(); u2, w = pom.ruch(G); t0 = time.time() - t0; u2 = np.asarray(u2, float); zm = not (pom.samo and w < PROG_W); u2 = u2 if zm else np.clip(np.asarray(pred, float), 0, [B.W - 1, B.H - 1])
+                for i in range(1, E.KRW // 3 + 1):  # komenda zmienia się co 3 klatki, tak samo dla każdego pomiaru; obraz co pom.k klatek
+                    for _ in range(1 if pom.k > 1 else 3):
+                        o = sw.krok(rampa(c, cn, 3 * i), 3 if pom.k > 1 else 1)
+                        if pom.k == 1 or 3 * i % pom.k == 0:
+                            G.append(o["rgb"][0].copy())
+                t0 = time.time(); u2, w = (sw.punkt()[0], 1.0) if pom.nm == "ideal" else pom.ruch(G); t0 = time.time() - t0; u2 = np.asarray(u2, float); zm = not (pom.samo and w < PROG_W); byl = wroc
+                if pom.samo:
+                    u2 = u2 if zm else pewne[1].copy() if byl else np.asarray(pred if pred is not None else u, float); wroc = not zm and not byl; skala = 0.5 * skala if wroc else min(1.0, 1.5 * skala) if zm and not byl else skala; pewne = (cn.copy(), u2.copy()) if zm else pewne
                 ut2, vis = sw.punkt()
             else:
                 o = sw.krok(cn, E.KRW); ut2, vis = sw.punkt(); u2 = ut2.copy()
             e2 = o["enkodery"].astype(float); n += 1
             if zm and zw:
                 ucz.obserwuj(u, e, c, cn, u2, e2, g, pred)
-            kroki.append(dict(c=c.round(4).tolist(), cn=cn.round(4).tolist(), e=e.round(4).tolist(), e2=e2.round(4).tolist(), u=ut.round(2).tolist(), u2=ut2.round(2).tolist(), pred=np.round(pred, 2).tolist(), d=float(np.linalg.norm(ut2 - g)), vis=bool(vis), **(dict(m=u2.round(2).tolist(), w=round(w, 3), zm=zm, ms=round(1e3 * t0)) if pom else {}), **(ucz.zapis() if hasattr(ucz, "zapis") else {}))); u, ut, e, c = u2, ut2, e2, cn
+            kroki.append(dict(c=c.round(4).tolist(), cn=cn.round(4).tolist(), e=e.round(4).tolist(), e2=e2.round(4).tolist(), u=ut.round(2).tolist(), u2=ut2.round(2).tolist(), pred=np.round(pred, 2).tolist(), d=float(np.linalg.norm(ut2 - g)), vis=bool(vis), **(dict(m=u2.round(2).tolist(), w=round(w, 3), zm=zm, powrot=byl, ms=round(1e3 * t0)) if pom else {}), **(ucz.zapis() if hasattr(ucz, "zapis") else {}))); u, ut, e, c = u2, ut2, e2, cn
         dk = kroki[-1]["d"] if kroki else d0
         cele.append(dict(gi=gi, nowe=int(nowe), g=np.round(g, 2).tolist(), d0=d0, d=dk, trafiony=bool(kroki) and dk <= E.TRAF_PX, ruchy=len(kroki), kroki=kroki, n_po=n)); gi += 1
     return cele

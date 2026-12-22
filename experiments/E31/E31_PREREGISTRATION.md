@@ -58,7 +58,7 @@ Ten sam uczeń C, te same roboty i cele (przesunięcie 60), okresy Z1 i Z2 (jedn
 | M9 | Sufit: nawet idealne przywołanie pomaga: Dwyr > C | R0, R1, X1, U1 | niepewne |
 | W1 | Gotowy model poprawia sterowanie: C@tapir512+ > C@dis | Z1, Z2 | niepewne |
 | W2 | Samoocena pomaga: C@tapir512+ > C@tapir512 | Z1, Z2 | tak |
-| W3 | Widzenie wystarcza: C@tapir512+ ≥ idealny − 0,5 | Z1, Z2 | nie |
+| W3 | Widzenie wystarcza: C@tapir512+ ≥ C@ideal − 0,5 | Z1, Z2 | nie |
 
 Rozdzielenie pojęć: **przypominanie** = R0, R1 (M1–M3), **generalizacja** = X1 przed nauką (M5), **przyspieszenie uczenia nowego** = X2 (M6). Zysku w R0 i R1 nie wolno opisać jako szybszego uczenia się.
 
@@ -84,3 +84,21 @@ Zestaw 160 wchodzi do analizy tylko wtedy, gdy jest pełny dla wszystkich robot�
 - Każdy okres ma dokładnie 40 ruchów, każda para robot–wariant występuje raz.
 - Najważniejsze liczby liczy drugi, osobno napisany kod.
 - Kryteriów, wariantów ani ustawień nie zmieniam po starcie.
+
+## Dopisek W (22.12.2026, przed jakimkolwiek biegiem części W na robotach 236–247; część P już trwa)
+
+**Co pokazał pilotaż widzenia (roboty 198, 199, 213, bez wartości dowodowej):**
+- Na 20 nagraniach z E30 (96 końców ruchów) najdokładniejszy był BootsTAPIR 512: mediana 6,4 px, dla widocznych punktów 3,6 px; dawny przepływ 5,7 i 4,5 px; CoTracker3 7,3 i 4,5 px; XFeat 27,5 px. TAPNext++ tylko na 10 nagraniach (ok. 10 razy wolniejszy), bez przewagi.
+- Te nagrania okazały się **niereprezentatywne**: serwo robiło małe ruchy (mediana 33 px), a uczeń C robi ruchy 100–340 px. W pętli pierwsza wersja dała 0 celów (robot 198), idealny pomiar 16.
+- Naprawa 1: komenda narasta płynnie przez 27 z 36 klatek zamiast skokiem (ten sam czas i budżet).
+- Naprawa 2: samoocena. Pierwsza wersja (jazda na własnym przewidywaniu) dawała błędy do 600 px. Nowa: przy pewności < 0,5 robot cofa się do ostatniej pewnej komendy, ruch kosztuje budżet, a następny krok jest o połowę krótszy.
+- Robot 213, okresy Z1 i Z2: idealny 3 i 6 celów, `tapir512+` 5 i 2.
+- Odświeżanie wzorca punktu i łączenie z przepływem nie dały wyraźnego zysku i nie wchodzą do egzaminu.
+
+**Zamrożone ustawienia:** warianty `C@ideal`, `C@dis`, `C@tapir512`, `C@tapir512+`; dla wszystkich ta sama płynna komenda. W3 porównuje z `C@ideal`, a nie z częścią P. Próg pewności 0,5. Każdy bieg to osobny proces. Kryteria W1–W3 bez zmian.
+
+**Granica etapu 1:** 2 h zegarowe, w których liczyło się widzenie; do tej chwili ok. 70 min. Część W kończy się po następnych 50 min pracy. Do analizy wchodzą roboty, które mają komplet czterech wariantów.
+
+**Reguła „widzenie działa” (część R, tylko opisowa):** mediana celów `C@tapir512+` ≥ 70% `C@ideal` i większa niż `C@dis`. Wtedy C i E (dalej A) z `tapir512+` na 10 okresach, w kolejności numerów robotów, do końca budżetu.
+
+**Odstępstwo:** `e31.py` zmieniono o 09:16–09:24 w trakcie części P. Zmiany dotyczą gałęzi z obrazem; w gałęzi idealnej doszło tylko mnożenie przez skalę równą 1. Kontrola: ponowny bieg jednego życia części P zamrożonym plikiem i nowym plikiem musi dać identyczny wynik.

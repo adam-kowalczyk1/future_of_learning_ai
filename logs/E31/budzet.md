@@ -3,3 +3,5 @@
 - 08:45 przyjęta miara limitu: 5 zadań; każde zadanie z symulatorem ma pomocniczy proces symulatora, który pracuje na zmianę z głównym (tak samo liczone w E28–E30)
 - 08:47 obciążenie komputera 184 (cudze zadania: node, kompilacja Xcode; nietknięte): biegi wolniejsze, opóźnienia z pilotażu zanieczyszczone; pomiar opóźnienia powtórzyć osobno i podać obciążenie
 - 08:53 przez ok. 45 s 6 zadań zamiast 5 (dzieciństwo 243 wznowione razem z pilotażem); wstrzymane ponownie
+- 09:13 porównanie na nagraniach E30 niereprezentatywne: ruchy C w pętli są 3–10 razy większe; nowe nagrania ruchów C (roboty 199, 213), stary pilotaż w pętli (0 celów) zachowany
+- 09:16 e31.py zmieniony w trakcie części P (tylko funkcja rampa i gałąź 'if pom', czyli część W); gałąź idealnego pomiaru bez zmian (git diff względem 0aaf79d6)
