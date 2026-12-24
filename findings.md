@@ -4669,3 +4669,15 @@ Wersja na 8 robotach została w `logs/E28/w5c/etap5_8robotow/`.
 - **Po fakcie:** własne widzenie zabiera najlepszemu układowi ok. 2,7 celu [2,0; 3,3] na 40 ruchów.
 - **Korekta do 1zz-M:** wariant C z E29 z konstrukcji nie mógł usunąć stałego błędu; werdykty E29 bez zmian, ale nie dowodzą, że łączenie modelu z serwem nie działa.
 - **[HYPOTHESIS]** Pamięć wielu list relacji skróci powrót do znanej sytuacji (J5), niezbadane.
+
+## 1zz-O. E31: pamięć relacji bez zysku, jednostki dwupoziomowe biją serwo, gotowe śledzenie nierozstrzygnięte (2026-12-24 16:45, zegar systemowy)
+
+`[VERIFIED]` Kryteria zapisane wcześniej (`0aaf79d6`, dopisek W `7fedf247`), przedziały 99,6%. Pamięć: 12 nowych robotów 236–247, 2 zestawy celów, idealny pomiar punktu; widzenie: 6 robotów 236–241. Źródła: `logs/E31/analiza.json`, `sprawdzenie.txt` (drugi kod), `czulosc.log`; raport `experiments/E31/E31_RAPORT.md`; teoria `research_notes/jednostka/HIERARCHIA.md`.
+
+- **J1, J3 POTWIERDZONE:** jednostki w dwóch poziomach − serwo +2,4 celu na 40 ruchów [0,6; 4,0]; po utracie napędu +3,0 [0,5; 6,25]. **J2 NIEROZSTRZYGNIĘTE:** wobec W5c z serwem z E30 +1,4 [−0,7; 2,6].
+- **M1, M2, M3 ODRZUCONE:** pamięć nie pomaga po powrocie do znanego świata (cała lista −0,25 [−1,4; 0,25], osobny wybór −0,25 [−1,0; 0,4], błąd pierwszych 5 ruchów ×1,07 [0,92; 2,8]). To rozstrzyga hipotezę J5 z 1zz-N dla tego zadania na „nie”.
+- **M4–M9 NIEROZSTRZYGNIĘTE**, w tym sufit z podpowiedzianym przywołaniem (+0,06 [−0,6; 0,8]) i przetasowana pamięć (+0,3 [0,0; 0,8]). Najbliżej zysku: błąd w niewidzianej kombinacji ×0,89 [0,55; 1,06].
+- **W1–W3 NIEROZSTRZYGNIĘTE:** cele idealny 6,5, BootsTAPIR 512 4,75, z samooceną 3,5, dawne śledzenie 3,0. Pamięci z obrazem nie badano (54% < 70%).
+- **Po fakcie, opisowo:** C też pamięta stan z dzieciństwa; E przywołuje wspomnienie w pierwszych 5 ruchach w 71% okresów całkiem nowego świata (fałszywie); błąd ruchów 11–40 to nadal ok. połowa długości ruchu we wszystkich wariantach; po utracie napędu 34% nieudanych celów C kończy się bez ruchu punktu.
+- **Granica werdyktów:** J1, J3, M2, M3 zmieniają się na NIEROZSTRZYGNIĘTE przy 5, 7, 9 i 5 z 200 ziaren bootstrapu.
+- **[HYPOTHESIS]** Skracanie ruchu przy niepewnym śledzeniu da więcej niż cofanie się; pamięć opłaci się dopiero przy zadaniach, których nauka trwa setki ruchów. Niezbadane.

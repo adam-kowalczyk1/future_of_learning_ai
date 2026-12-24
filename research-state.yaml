@@ -1,7 +1,8 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: POMIARY (gałąź pomiary-lokalne, M1 Max)
-ostatni_zapis: "2026-12-22 00:21 (zegar systemowy)"
+ostatni_zapis: "2026-12-24 16:45 (zegar systemowy)"
 iteracje_zakonczone:
+  136: "E31 (2026-12-22 i 24, 12 nowych robotów): pamięć wcześniejszych relacji nie pomaga po powrocie do znanego świata (M1–M3 ODRZUCONE), nawet idealne przywołanie bez wyraźnego zysku; jednostki w dwóch poziomach biją serwo o 2,4 celu [0,6; 4,0] i o 3,0 po utracie napędu; gotowe śledzenie w pętli NIEROZSTRZYGNIĘTE (6 robotów); findings 1zz-O"
   135: "E30 (2026-12-22, 24 roboty): W5c przegrywał z serwem przez stały błąd po zmianie napędów (23,5 px) i zły kierunek po zmianie kamery; z kotwicą i uczeniem serwa bije serwo o 0,9 celu [0,25; 1,5]; dokładności śledzenia nie poprawiono, samoocena bez zysku (T1 ODRZUCONE); główne ograniczenie: widzenie; findings 1zz-N"
   134: "E29 etap 1 (2026-12-21, 24 roboty, idealny pomiar punktu): uczony korektor z historii nie poprawia błędów po zmianach kamery i napędów (E − A 0,0 [−0,25; 0,25], P1 ODRZUCONE); klasyczne serwo najlepsze (P2 ODRZUCONE); uczenie się uczenia ODRZUCONE formalnie, przy podłodze; historia zmienia decyzje korektora, ale nie ich skuteczność (P3 NIEROZSTRZYGNIĘTE); luka w planerze (brak kary za ruch) zdiagnozowana po fakcie; bramka 1 niespełniona; findings 1zz-M"
   133: "E28 (2026-12-19–21, SO-101 z obrazu RGB): W5c na 12 robotach — E1c, E3c, E8c, E9c POTWIERDZONE; W5c T3 23,0 px wobec MLP 40,3; zastrzeżenie: MLP bez filtra lampy; E28.5 (2026-12-21): wybór A/B W5c 0,88 wobec MLP 0,78 POTWIERDZONE, sięganie ODRZUCONE (serwo lepsze), geometria nieprawdziwa ODRZUCONE, samodzielne wykrywanie światła POTWIERDZONE; findings 1zz-K, 1zz-L"

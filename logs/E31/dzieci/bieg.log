@@ -1,0 +1,85 @@
+WARNINGWARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+WARNING
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+08:12:09 punkt kontrolny ck_s238.npz 123 / 200
+08:12:09 punkt kontrolny ck_s239.npz 124 / 200
+08:12:10 punkt kontrolny ck_s237.npz 123 / 200
+08:12:13 punkt kontrolny ck_s236.npz 123 / 200
+08:23:33 punkt kontrolny ck_s239.npz 200 / 200
+08:23:40 punkt kontrolny ck_s238.npz 200 / 200
+08:23:45 punkt kontrolny ck_s237.npz 200 / 200
+08:23:49 punkt kontrolny ck_s236.npz 200 / 200
+08:24:36 239 model gotowy
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+08:24:41 238 model gotowy
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+08:24:46 236 model gotowy
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+08:24:57 237 model gotowy
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+08:39:48 punkt kontrolny ck_s241.npz 52 / 200
+08:40:00 punkt kontrolny ck_s240.npz 52 / 200
+08:40:05 punkt kontrolny ck_s243.npz 50 / 200
+08:40:06 punkt kontrolny ck_s242.npz 51 / 200
+08:54:53 punkt kontrolny ck_s241.npz 95 / 200
+08:55:06 punkt kontrolny ck_s240.npz 96 / 200
+08:55:19 punkt kontrolny ck_s242.npz 96 / 200
+09:09:58 punkt kontrolny ck_s241.npz 151 / 200
+09:10:12 punkt kontrolny ck_s240.npz 152 / 200
+09:10:23 punkt kontrolny ck_s242.npz 152 / 200
+09:17:57 punkt kontrolny ck_s241.npz 200 / 200
+09:18:02 punkt kontrolny ck_s240.npz 200 / 200
+09:18:14 punkt kontrolny ck_s242.npz 200 / 200
+09:19:18 240 model gotowy
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+09:19:25 241 model gotowy
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+09:19:47 242 model gotowy
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+09:34:46 punkt kontrolny ck_s244.npz 50 / 200
+09:34:52 punkt kontrolny ck_s245.npz 49 / 200
+09:34:58 punkt kontrolny ck_s246.npz 46 / 200
+09:50:13 punkt kontrolny ck_s244.npz 80 / 200
+10:05:35 punkt kontrolny ck_s244.npz 105 / 200
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+15:21:31 punkt kontrolny ck_s244.npz 137 / 200
+15:21:36 punkt kontrolny ck_s245.npz 106 / 200
+15:21:36 punkt kontrolny ck_s243.npz 105 / 200
+15:36:39 punkt kontrolny ck_s243.npz 165 / 200
+15:36:39 punkt kontrolny ck_s244.npz 198 / 200
+15:36:45 punkt kontrolny ck_s245.npz 167 / 200
+15:37:08 punkt kontrolny ck_s244.npz 200 / 200
+15:38:57 244 model gotowy
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+15:43:59 punkt kontrolny ck_s245.npz 200 / 200
+15:44:17 punkt kontrolny ck_s243.npz 200 / 200
+15:45:37 245 model gotowy
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+15:45:54 243 model gotowy
+15:54:05 punkt kontrolny ck_s246.npz 113 / 200
+16:00:54 punkt kontrolny ck_s247.npz 85 / 200
+16:09:13 punkt kontrolny ck_s246.npz 185 / 200
+16:11:51 punkt kontrolny ck_s246.npz 200 / 200
+16:13:28 246 model gotowy
+16:15:55 punkt kontrolny ck_s247.npz 173 / 200
+16:19:04 punkt kontrolny ck_s247.npz 200 / 200
+16:20:05 247 model gotowy

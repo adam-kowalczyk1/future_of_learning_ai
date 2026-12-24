@@ -1,0 +1,16 @@
+pliki 192 | każdy okres ma 40 ruchów, trafienia policzone od nowa zgodne
+J1: moje +2.417 [+0.64; +3.97] n=12 | raport +2.417 [0.639, 3.972] POTWIERDZONE | ZGODNE
+J2: moje +1.361 [-0.69; +2.64] n=12 | raport +1.361 [-0.694, 2.639] NIEROZSTRZYGNIĘTE | ZGODNE
+J3: moje +3.000 [+0.50; +6.25] n=12 | raport +3.000 [0.5, 6.25] POTWIERDZONE | ZGODNE
+M1: moje -0.250 [-1.38; +0.25] n=12 | raport -0.250 [-1.375, 0.25] ODRZUCONE | ZGODNE
+M2: moje -0.250 [-1.00; +0.50] n=12 | raport -0.250 [-1.0, 0.375] ODRZUCONE | ZGODNE
+M4: moje +0.125 [-0.25; +0.88] n=12 | raport +0.125 [-0.25, 0.875] NIEROZSTRZYGNIĘTE | ZGODNE
+M6: moje -0.500 [-1.25; +1.00] n=12 | raport -0.500 [-1.25, 0.5] NIEROZSTRZYGNIĘTE | NIEZGODNE
+M7: moje +0.333 [-0.00; +0.83] n=12 | raport +0.333 [-0.0, 0.833] NIEROZSTRZYGNIĘTE | ZGODNE
+M8: moje -0.150 [-0.80; +0.30] n=12 | raport -0.150 [-0.8, 0.3] NIEROZSTRZYGNIĘTE | ZGODNE
+M9: moje +0.062 [-0.62; +0.88] n=12 | raport +0.062 [-0.625, 0.812] NIEROZSTRZYGNIĘTE | ZGODNE
+W1: moje +0.750 [-2.00; +3.00] n=6 | raport +0.750 [-2.0, 3.0] NIEROZSTRZYGNIĘTE | ZGODNE
+W2: moje -1.000 [-3.00; +0.50] n=6 | raport -1.000 [-3.0, 0.5] NIEROZSTRZYGNIĘTE | ZGODNE
+W3: moje -3.000 [-5.50; +0.00] n=6 | raport -3.000 [-5.5, 0.0] NIEROZSTRZYGNIĘTE | ZGODNE
+M3: moje 1.072 n=12 | raport 1.072 [0.919, 2.78] ODRZUCONE | ZGODNE
+M5: moje 0.890 n=12 | raport 0.89 [0.55, 1.062] NIEROZSTRZYGNIĘTE | ZGODNE

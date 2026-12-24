@@ -12,3 +12,4 @@
 - WZNOWIENIE 24.12 15:04: użytkownik napisał „kontynuuj”; zużyte dotąd ok. 2 h 27 min z 5 h, więc nowy koniec budżetu: 17:37. Komputer był restartowany, wstrzymane dzieciństwa ruszą z punktów kontrolnych (243: 08:40, 244: 10:05, 245 i 246: 09:34)
 - 15:07 kontrola z dopisku W: życie 236 C nowym e31.py identyczne co do cyfry z biegiem zamrożonym plikiem (10 okresów). Start r1, r2 (część P). Część W zamknięta: 6 robotów (236–241)
 - 15:07 reguła „widzenie działa” niespełniona (3,5 / 6,5 = 54% < 70%): część R nie rusza. Kolejka 2P: zestaw celów 160, wchodzi do analizy tylko w komplecie
+- 16:42 koniec części P: 96 + 96 plików (oba zestawy celów w komplecie). Analiza, kontrola i raport od 16:42; po fakcie dodane czulosc.py i dlaczego.py
