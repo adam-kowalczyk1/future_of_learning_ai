@@ -1,0 +1,37 @@
+
+== ideal: cele na robota 6.5, z tego z punktem widocznym po każdym ruchu 4.5; punkt niewidoczny po 18% ruchów
+
+== tapir512: cele na robota 4.75, z tego z punktem widocznym po każdym ruchu 4.0; punkt niewidoczny po 22% ruchów
+  punkt widoczny: n 376, mediana błędu 2.28 px, błąd > 10 px 22%, model pewny (≥ 0,5) 76%, z pewnych błędne 3%
+  punkt niewidoczny: n 104, mediana błędu 22.32 px, błąd > 10 px 67%, model pewny (≥ 0,5) 19%, z pewnych błędne 25%
+  nietrafione cele 46 pierwsza rzecz, która poszła źle: {'niewidoczny': 21, 'blad_przy_widocznym': 13, 'bez_bledu': 12}
+
+== tapir512+: cele na robota 3.5, z tego z punktem widocznym po każdym ruchu 3.0; punkt niewidoczny po 15% ruchów
+  punkt widoczny: n 407, mediana błędu 1.79 px, błąd > 10 px 11%, model pewny (≥ 0,5) 89%, z pewnych błędne 4%
+  punkt niewidoczny: n 73, mediana błędu 40.77 px, błąd > 10 px 68%, model pewny (≥ 0,5) 29%, z pewnych błędne 19%
+  nietrafione cele 44 pierwsza rzecz, która poszła źle: {'niewidoczny': 16, 'blad_przy_widocznym': 14, 'bez_bledu': 14}
+  cofnięcia 73, ruchy niepewne 97 z 480, razem bez powtórzeń 156; po cofnięciu punkt widoczny 89%, model pewny 81%
+
+== dis: cele na robota 3.0, z tego z punktem widocznym po każdym ruchu 2.5; punkt niewidoczny po 18% ruchów
+  punkt widoczny: n 396, mediana błędu 9.03 px, błąd > 10 px 46%, model pewny (≥ 0,5) 100%, z pewnych błędne 46%
+  punkt niewidoczny: n 84, mediana błędu 34.11 px, błąd > 10 px 85%, model pewny (≥ 0,5) 100%, z pewnych błędne 85%
+  nietrafione cele 57 pierwsza rzecz, która poszła źle: {'niewidoczny': 18, 'blad_przy_widocznym': 27, 'bez_bledu': 12}
+
+== część P (idealny pomiar, 12 robotów, wariant C): utrata widoczności w ruchu, gdy punkt był widoczny
+  ruch 0-20 px: n 3973, utrata na ruch 3%, na 100 px drogi 50%
+  ruch 20-40 px: n 1214, utrata na ruch 6%, na 100 px drogi 20%
+  ruch 40-80 px: n 1258, utrata na ruch 11%, na 100 px drogi 20%
+  ruch 80-120 px: n 571, utrata na ruch 14%, na 100 px drogi 14%
+  ruch 120-200 px: n 579, utrata na ruch 23%, na 100 px drogi 15%
+  ruch 200-999 px: n 414, utrata na ruch 49%, na 100 px drogi 15%
+  utrat 761: poza kadrem 21%, reszta zasłonięta
+
+== moc: różnica tapir512+ − tapir512, odchylenie między robotami przy 2 okresach 1.22, jednego okresu 1.41
+  odch. 0.7, prawdziwy zysk 0.75: szansa POTWIERDZONE (99%) 12 robotów 66%, 16 robotów 73%
+  odch. 0.7, prawdziwy zysk 1.0: szansa POTWIERDZONE (99%) 12 robotów 90%, 16 robotów 96%
+  odch. 0.7, prawdziwy zysk 1.5: szansa POTWIERDZONE (99%) 12 robotów 100%, 16 robotów 100%
+  odch. 1.0, prawdziwy zysk 0.75: szansa POTWIERDZONE (99%) 12 robotów 36%, 16 robotów 49%
+  odch. 1.0, prawdziwy zysk 1.0: szansa POTWIERDZONE (99%) 12 robotów 62%, 16 robotów 74%
+  odch. 1.0, prawdziwy zysk 1.5: szansa POTWIERDZONE (99%) 12 robotów 95%, 16 robotów 98%
+
+== dzieciństwo [s na robota] [1603, 1599, 1595, 1587, 3203, 3194, 3206, 2277, 1848, 2259, 1970, 2004] mediana 1987

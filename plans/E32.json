@@ -1,0 +1,119 @@
+{
+  "id": "E32",
+  "teza": [
+    "T1",
+    "T2"
+  ],
+  "pytanie": "Czy robot, który patrzy w trakcie ruchu i przy niepewnym śledzeniu wraca do ostatniego widocznego miejsca, osiąga więcej celów niż robot ufający każdemu pomiarowi?",
+  "ciala": [
+    "SO-101 w MuJoCo, 16 nowych robotów 248–263 (co najmniej 12) o różnych ukrytych odwzorowaniach enkoderów i kamerach",
+    "to samo ramię po zmianie kamery albo napędów (okresy Z1–Z4)"
+  ],
+  "zadanie_przed": "doprowadzenie zaznaczonego punktu chwytaka do celu w obrazie w świecie z dzieciństwa",
+  "zadanie_po": "to samo po niezapowiedzianej zmianie kamery albo napędów",
+  "odleglosc_zadan": {
+    "definicja": "parametry zmiany: kąt obrotu kamery 15–35°, odległość ×0,85–1,15, wzmocnienia kanałów ×0,6–1,4, przesunięcia ±0,1",
+    "przez_liczbe_prob": false
+  },
+  "zmiany": [
+    {
+      "nazwa": "kamera",
+      "przewidziana": false
+    },
+    {
+      "nazwa": "napedy",
+      "przewidziana": false
+    }
+  ],
+  "uczniowie": [
+    {
+      "nazwa": "S (BootsTAPIR 512 + stop w trakcie ruchu)",
+      "rola": "badany",
+      "koszt_z_gory": {
+        "proby": 1000,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "T (BootsTAPIR 512 bez samooceny)",
+      "rola": "bez_mechanizmu",
+      "koszt_z_gory": {
+        "proby": 1000,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "K (własne przewidywanie przy niepewnym pomiarze)",
+      "rola": "klasyka",
+      "koszt_z_gory": {
+        "proby": 1000,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "L (stop w losowych chwilach)",
+      "rola": "kontrola_negatywna",
+      "koszt_z_gory": {
+        "proby": 1000,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "O (prawda tylko dla widocznego punktu + stop, sufit)",
+      "rola": "inny",
+      "koszt_z_gory": {
+        "proby": 1000,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    },
+    {
+      "nazwa": "I (prawda zawsze, odniesienie)",
+      "rola": "inny",
+      "koszt_z_gory": {
+        "proby": 1000,
+        "kroki_symulacji": 0,
+        "godziny_gpu": 0
+      }
+    }
+  ],
+  "miara": {
+    "kryterium": "cel osiągnięty: prawdziwa odległość punktu od celu <= 10 px; G = liczba osiągniętych celów w 40 interakcjach okresu",
+    "sustain": 1,
+    "budzet_po_zmianie": 40
+  },
+  "ziarna": {
+    "pilot": 6,
+    "glowne": 16
+  },
+  "werdykt": {
+    "potwierdzone": "V1, V2: przedział 99% mediany różnic par > 0 i mediana >= 0,5 celu na okres",
+    "odrzucone": "V1, V2: przedział 99% cały < 0,5 celu (wykluczony najmniejszy ważny efekt)"
+  },
+  "przewidywania": [
+    {
+      "tekst": "bramka: mediana O − T >= 0,5 celu",
+      "p": 0.65
+    },
+    {
+      "tekst": "V1: S > T",
+      "p": 0.45
+    },
+    {
+      "tekst": "V2: S > L",
+      "p": 0.6
+    },
+    {
+      "tekst": "V3: S >= O − 0,5",
+      "p": 0.35
+    },
+    {
+      "tekst": "V4: mniej fałszywych trafień u S niż u T",
+      "p": 0.6
+    }
+  ]
+}

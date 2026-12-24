@@ -3024,3 +3024,5 @@ Protokół, warianty i kryteria D1–D6, T1–T3, C1–C3: `experiments/E30/E30_
 Protokół, warianty i kryteria J1–J3, M1–M9, W1–W3: `experiments/E31/E31_PREREGISTRATION.md`; kod zamrożony w `experiments/E31/FROZEN.sha256`; plan `plans/E31.json`. Strojenie tylko na robotach 198–199 i 212–219. Ustawienia części W zostaną zamrożone osobnym dopiskiem przed jej biegiem. Etap 3 (teoria hierarchii): `research_notes/jednostka/HIERARCHIA.md`, bez treningu.
 
 **Dopisek do Iteracji 136 (wynik, 2026-12-24 16:45, zegar systemowy).** Kryteria bez zmian. J1, J3 POTWIERDZONE; M1–M3 ODRZUCONE; J2, M4–M9, W1–W3 NIEROZSTRZYGNIĘTE. Część R nie ruszyła zgodnie z regułą. Czułość na ziarno i diagnoza dodane po fakcie. Szczegóły: findings 1zz-O.
+
+**Projekt E32 (2026-12-24, tylko na papierze, nic nie uruchomiono).** Zatrzymanie i powrót w trakcie ruchu przy niepewnym śledzeniu; kryteria to szkic, zostaną zamrożone po pilotażu na 236–241. Zarezerwowane roboty: 248–263. `experiments/E32/E32_PROJEKT.md`, `plans/E32.json`.
