@@ -1,0 +1,4 @@
+logs/E31/egzP inne niż u C {'A': '32/760', 'B': '34/852', 'D': '38/954', 'Dtas': '39/946', 'Dwyr': '32/979', 'E': '56/964', 'Etas': '47/962'}
+logs/E31/egzP2 inne niż u C {'A': '32/751', 'B': '30/838', 'D': '18/956', 'Dtas': '22/951', 'Dwyr': '18/965', 'E': '19/962', 'Etas': '13/948'}
+logs/E31/egzW inne niż u C@ideal {'C@dis': '0/89', 'C@tapir512+': '0/86', 'C@tapir512': '1/94'}
+logs/E32/pilot inne niż u O {'O0': '1/172', 'OK': '3/168'}

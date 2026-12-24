@@ -1,0 +1,7 @@
+podobieństwo nowego kroku do złego (1 = ten sam) 0.669 ; przewidziane przesunięcie [45.7 15.2] → [39.9 13.3]
+ruchów 30 | paczka a klatka po klatce: największa różnica px (i 50 × pewność) 0.005
+ruchy zaczęte przy pewnym śledzeniu 23
+ruchy niepewne na końcu 4 ; pierwsze niepewne spojrzenie (1–6) [2 0 1 1 0 0]
+ruchy z niepewnym spojrzeniem w środku, ale pewne na końcu 0
+spojrzenia: widać i pewny 110 widać i niepewny 16 nie widać i pewny 9 nie widać i niepewny 3 ; błąd > 10 px wśród pewnych 0.05
+OK

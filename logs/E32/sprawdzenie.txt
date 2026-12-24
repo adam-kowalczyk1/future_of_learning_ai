@@ -1,0 +1,7 @@
+  robot 239 O inny cel niż w E31: [('Z2:K1', 2)] z 17
+O − T: [-0.5, -2.0, 0.5, 1.5, 0.5, -1.0] mediana 0.0 średnia -0.17
+  robot 239 O0 inny cel niż w E31: [('Z2:K1', 2)] z 17
+O0 − T: [0.0, -1.5, 0.5, 0.5, 0.5, -1.5] mediana 0.25 średnia -0.25
+  robot 236 OK inny cel niż w E31: [('Z1:K1', 5)] z 18
+  robot 239 OK inny cel niż w E31: [('Z2:K1', 2)] z 17
+OK − T: [-1.0, -2.5, 0.0, 0.5, 0.5, -0.5] mediana -0.25 średnia -0.5

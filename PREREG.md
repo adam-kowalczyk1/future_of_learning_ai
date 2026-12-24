@@ -3026,3 +3026,5 @@ Protokół, warianty i kryteria J1–J3, M1–M9, W1–W3: `experiments/E31/E31_
 **Dopisek do Iteracji 136 (wynik, 2026-12-24 16:45, zegar systemowy).** Kryteria bez zmian. J1, J3 POTWIERDZONE; M1–M3 ODRZUCONE; J2, M4–M9, W1–W3 NIEROZSTRZYGNIĘTE. Część R nie ruszyła zgodnie z regułą. Czułość na ziarno i diagnoza dodane po fakcie. Szczegóły: findings 1zz-O.
 
 **Projekt E32 (2026-12-24, tylko na papierze, nic nie uruchomiono).** Zatrzymanie i powrót w trakcie ruchu przy niepewnym śledzeniu; kryteria to szkic, zostaną zamrożone po pilotażu na 236–241. Zarezerwowane roboty: 248–263. `experiments/E32/E32_PROJEKT.md`, `plans/E32.json`.
+
+**Dopisek do projektu E32 (wynik, 2026-12-24 19:02, zegar systemowy).** Iteracja 137. Bramka sufitu z projektu (`9dcd8faa`) nie przeszła: O − T mediana 0,0 celu, próg 0,5. Egzamin się nie odbył, roboty 248–263 pozostają nieużyte. Wariant OK dodany po bramce, tylko opisowo. Szczegóły: findings 1zz-P.

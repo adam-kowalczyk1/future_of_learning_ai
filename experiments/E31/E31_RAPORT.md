@@ -134,3 +134,5 @@ Dane: `logs/E31/analiza.json`, `sprawdzenie.txt`, `czulosc.log`, `dlaczego.log`,
 3. **Pamięć i hierarchię odłożyć.** Wrócić do nich przy zadaniu, którego nauka jest droga (setki ruchów) i w którym części zadania się powtarzają. Najpierw sprawdzić sam sufit: jeśli idealne przywołanie nie pomaga, nie budować reszty.
 
 **Dopisek z 24.12.2026, po analizie do projektu E32 (wyniki i werdykty bez zmian).** Punkt 1 rekomendacji był zbyt prosty. Punkt gubi się głównie wtedy, gdy zasłoni go ramię, a krótsze ruchy raczej same tego nie naprawią. Poza tym idealny pomiar widzi przez ramię, więc 6,5 celu nie jest uczciwym sufitem dla kamery. Szczegóły: [E32_PROJEKT.md](../E32/E32_PROJEKT.md).
+
+**Dopisek 2 z 24.12.2026, po kontroli w E32 (werdykty bez zmian).** Warianty nie dostały w 100% tych samych celów: w części o pamięci 1–6% celów różniło się od celów wariantu C, w części z kamerą 1 z 94. Dobór celu zależy minimalnie od stanu symulatora po poprzednim celu. To dodatkowy szum w porównaniach; reguła losowania była dla wszystkich ta sama. Liczby: `logs/E32/cele_zgodnosc.log`.

@@ -1,0 +1,10 @@
+O       mediana 4.50 średnia 4.33 [4.0, 5.0, 1.0, 6.5, 4.0, 5.5] | niewidoczny 4%, stop 25%, powroty 2%, niepewne 4%, ruch med 11 px, fałszywe 0/52, cele z 8 ruchami bez trafienia 30/89
+O0      mediana 4.75 średnia 4.25 [4.5, 5.5, 1.0, 5.5, 4.0, 5.0] | niewidoczny 4%, stop 24%, powroty 3%, niepewne 4%, ruch med 12 px, fałszywe 0/51, cele z 8 ruchami bez trafienia 30/91
+dis31   mediana 3.00 średnia 2.75 [5.0, 2.5, 0.0, 3.5, 2.0, 3.5] | niewidoczny 18%, stop 0%, powroty 0%, niepewne 0%, ruch med 25 px, fałszywe 19/52, cele z 8 ruchami bez trafienia 33/90
+I31     mediana 6.50 średnia 6.00 [6.5, 7.5, 1.0, 6.5, 8.0, 6.5] | niewidoczny 18%, stop 0%, powroty 0%, niepewne 0%, ruch med 17 px, fałszywe 0/72, cele z 8 ruchami bez trafienia 20/99
++31     mediana 3.50 średnia 3.50 [3.0, 4.0, 1.0, 4.0, 2.5, 6.5] | niewidoczny 15%, stop 0%, powroty 15%, niepewne 20%, ruch med 31 px, fałszywe 2/44, cele z 8 ruchami bez trafienia 35/86
+T31     mediana 4.75 średnia 4.50 [4.5, 7.0, 0.5, 5.0, 3.5, 6.5] | niewidoczny 22%, stop 0%, powroty 0%, niepewne 0%, ruch med 22 px, fałszywe 12/66, cele z 8 ruchami bez trafienia 30/100
+O − T31: mediana +0.00, średnia -0.17 [-0.5, -2.0, 0.5, 1.5, 0.5, -1.0]
+O0 − T31: mediana +0.25, średnia -0.25 [0.0, -1.5, 0.5, 0.5, 0.5, -1.5]
+O − O0: mediana +0.00, średnia +0.08 [-0.5, -0.5, 0.0, 1.0, 0.0, 0.5]
+O − I31: mediana -1.75, średnia -1.67 [-2.5, -2.5, 0.0, 0.0, -4.0, -1.0]

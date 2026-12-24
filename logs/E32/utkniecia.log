@@ -1,0 +1,16 @@
+O zatrzymań w celu 0-0: celów 99, trafione 70%, ruchów 446 z 960
+O zatrzymań w celu 1-1: celów 27, trafione 78%, ruchów 144 z 960
+O zatrzymań w celu 2-3: celów 7, trafione 43%, ruchów 51 z 960
+O zatrzymań w celu 4-8: celów 40, trafione 2%, ruchów 319 z 960
+  po zatrzymaniu następny ruch też zatrzymany 72% ; po zwykłym 12%
+O0 zatrzymań w celu 0-0: celów 111, trafione 67%, ruchów 503 z 960
+O0 zatrzymań w celu 1-1: celów 29, trafione 79%, ruchów 153 z 960
+O0 zatrzymań w celu 2-3: celów 7, trafione 29%, ruchów 40 z 960
+O0 zatrzymań w celu 4-8: celów 34, trafione 3%, ruchów 264 z 960
+  po zatrzymaniu następny ruch też zatrzymany 74% ; po zwykłym 9%
+idealny trafienia 72 z tego przez moment niewidoczne 26
+T trafienia 54 z tego przez moment niewidoczne 10
+wspólne cele I i O 86 | I trafia z zasłonięciem: 23 z tego O trafia 12 | I trafia bez zasłonięcia: 39 z tego O trafia 34
+OK: ruchy zakończone na ślepo 287 z 960 | błąd własnego położenia mediana 83 px, p90 369 | po ruchu na ślepo następny widoczny 16%
+  pierwszy ruch na ślepo 97 błąd mediana 42 px przy ruchu mediana 82 px
+  cele z zasłonięciem 80 trafione 18% | bez 112 trafione 69%

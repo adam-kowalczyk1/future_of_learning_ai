@@ -1,0 +1,4 @@
+- START Thu Dec 24 18:44:37 CET 2026: zgoda użytkownika („Tak masz całą noc”) na E32: 16 robotów, 0 USD, ≤5 procesów, tylko symulacja; plan 6,5 h
+- 18:53 bramka sufitu NIE PRZESZŁA: mediana O − T = 0,00 (próg 0,5), O0 − T = +0,25, 6 robotów, Z1–Z2. Egzamin na 248–263 się nie odbywa, dzieciństwa nie ruszają
+- 18:53 po bramce, tylko opisowo: wariant OK (K z bezbłędnym okiem, przejazd na ślepo) na tych samych robotach pilotażowych; komputer obciążony cudzym programem, 3 zadania naraz
+- 19:01 koniec: raport, kontrola, rejestry; żaden proces E32 nie działa

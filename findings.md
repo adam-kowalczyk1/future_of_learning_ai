@@ -4681,3 +4681,13 @@ Wersja na 8 robotach została w `logs/E28/w5c/etap5_8robotow/`.
 - **Po fakcie, opisowo:** C też pamięta stan z dzieciństwa; E przywołuje wspomnienie w pierwszych 5 ruchach w 71% okresów całkiem nowego świata (fałszywie); błąd ruchów 11–40 to nadal ok. połowa długości ruchu we wszystkich wariantach; po utracie napędu 34% nieudanych celów C kończy się bez ruchu punktu.
 - **Granica werdyktów:** J1, J3, M2, M3 zmieniają się na NIEROZSTRZYGNIĘTE przy 5, 7, 9 i 5 z 200 ziaren bootstrapu.
 - **[HYPOTHESIS]** Skracanie ruchu przy niepewnym śledzeniu da więcej niż cofanie się; pamięć opłaci się dopiero przy zadaniach, których nauka trwa setki ruchów. Niezbadane.
+
+## 1zz-P. E32: zatrzymywanie przy utracie widoczności nie pomaga nawet z bezbłędnym okiem (2026-12-24 19:02, zegar systemowy)
+
+`[VERIFIED]` Bramka zapisana przed biegami (`9dcd8faa`), 6 robotów pilotażowych 236–241, bez egzaminu i bez werdyktów V1–V4. Źródła: `logs/E32/bramka.log`, `sprawdzenie.txt` (drugi kod), `utkniecia.log`; raport `experiments/E32/E32_RAPORT.md`.
+
+- **Bramka NIE PRZESZŁA:** bezbłędne oko ze stopem − BootsTAPIR 512 = 0,0 celu na 40 ruchów (próg +0,5); bez omijania napędów +0,25, średnio −0,25.
+- **Mechanizm:** punkt niewidoczny po 4% ruchów zamiast 22%, ale robot utyka na krawędzi zasłonięcia (po stopie 72% następnych ruchów też ze stopem; cele z ≥ 4 stopami trafione w 2%).
+- **Po bramce, opisowo:** przejazd na ślepo na własnym przewidywaniu −0,25 celu; błąd własnego położenia po pierwszym ślepym ruchu 42 px przy ruchu 82 px.
+- **Poprawka do 1zz-O:** hipoteza „skracanie ruchu da więcej niż cofanie” jest mało prawdopodobna: punkt gubi się głównie za ramieniem (79% utrat), a ryzyko na 100 px drogi jest podobne dla ruchów średnich i długich (`logs/E32/diagnoza.log`). Cele wariantów E31 różniły się w 1–6% przypadków; werdykty bez zmian.
+- **[HYPOTHESIS]** Ogranicza wiedza o położeniu własnego punktu za ramieniem, a nie model śledzenia. Niezbadane.
