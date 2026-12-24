@@ -1,0 +1,1 @@
+- START Thu Dec 24 19:33:23 CET 2026: zgoda („Tak”) na sprawdzenie na zapisach E31, bez symulatora

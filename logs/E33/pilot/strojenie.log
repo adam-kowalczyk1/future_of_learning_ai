@@ -1,0 +1,29 @@
+s213_C G1 zasłonięte po ≥3 widzianych 10.1 14 | zasłonięte wszystkie 13.6 61 | widoczne po ≥3 2.4 | po 1 9.1 | długość ruchu 27 | C widoczne 7.2 | okresy (≥3, wszystkie pozy) [1.8, 3.1, 2.8, 3.7, 6.9, 2.3, 2.0, 4.4, 2.1, 1.5] 127 s
+s199_C G1 zasłonięte po ≥3 widzianych 10.4 30 | zasłonięte wszystkie 14.0 77 | widoczne po ≥3 2.4 | po 1 11.6 | długość ruchu 20 | C widoczne 10.2 | okresy (≥3, wszystkie pozy) [3.0, 1.8, 13.1, 9.7, 3.8, 1.5, 1.7, 6.1, 2.5, 1.5] 189 s
+s198_C G1 zasłonięte po ≥3 widzianych 21.2 10 | zasłonięte wszystkie 22.5 70 | widoczne po ≥3 2.6 | po 1 8.1 | długość ruchu 30 | C widoczne 8.2 | okresy (≥3, wszystkie pozy) [3.2, 9.1, 7.0, 3.3, 2.7, 2.2, 2.0, 2.2, 1.8, 1.8] 189 s
+s212_C G1 zasłonięte po ≥3 widzianych 9.0 30 | zasłonięte wszystkie 14.6 92 | widoczne po ≥3 2.3 | po 1 9.8 | długość ruchu 20 | C widoczne 10.3 | okresy (≥3, wszystkie pozy) [3.1, 14.0, 1.4, 5.8, 1.7, 3.3, 3.1, 4.7, 1.5, 1.2] 193 s
+s213_C G1 zasłonięte po ≥3 widzianych 16.2 14 | zasłonięte wszystkie 17.2 61 | widoczne po ≥3 2.9 | po 1 10.9 | długość ruchu 27 | C widoczne 7.2 | okresy (≥3, wszystkie pozy) [1.9, 3.9, 2.4, 3.6, 7.1, 3.1, 3.4, 4.2, 2.3, 1.5] 156 s
+s199_C G1 zasłonięte po ≥3 widzianych 9.0 30 | zasłonięte wszystkie 14.0 77 | widoczne po ≥3 2.5 | po 1 11.9 | długość ruchu 20 | C widoczne 10.2 | okresy (≥3, wszystkie pozy) [3.0, 2.3, 15.8, 7.2, 4.0, 1.4, 1.8, 4.6, 2.4, 1.4] 214 s
+s212_C G1 zasłonięte po ≥3 widzianych 10.1 30 | zasłonięte wszystkie 15.7 92 | widoczne po ≥3 2.5 | po 1 10.2 | długość ruchu 20 | C widoczne 10.3 | okresy (≥3, wszystkie pozy) [3.6, 10.5, 1.6, 5.5, 2.2, 3.7, 3.3, 4.7, 1.3, 1.3] 214 s
+s198_C G1 zasłonięte po ≥3 widzianych 20.7 10 | zasłonięte wszystkie 20.9 70 | widoczne po ≥3 2.6 | po 1 8.3 | długość ruchu 30 | C widoczne 8.2 | okresy (≥3, wszystkie pozy) [3.5, 8.8, 6.3, 3.1, 3.0, 2.6, 2.1, 2.3, 1.8, 1.6] 216 s
+s213_C G1 zasłonięte po ≥3 widzianych 8.5 14 | zasłonięte wszystkie 12.4 61 | widoczne po ≥3 2.1 | po 1 8.3 | długość ruchu 27 | C widoczne 7.2 | okresy (≥3, wszystkie pozy) [1.7, 1.9, 2.5, 1.6, 6.7, 1.4, 2.1, 4.5, 2.0, 1.6] 81 s
+s198_C G1 zasłonięte po ≥3 widzianych 21.1 10 | zasłonięte wszystkie 24.1 70 | widoczne po ≥3 2.3 | po 1 8.6 | długość ruchu 30 | C widoczne 8.2 | okresy (≥3, wszystkie pozy) [2.9, 11.9, 8.3, 3.2, 2.4, 1.7, 1.6, 2.3, 1.7, 1.4] 99 s
+s199_C G1 zasłonięte po ≥3 widzianych 15.0 30 | zasłonięte wszystkie 14.5 77 | widoczne po ≥3 2.3 | po 1 11.1 | długość ruchu 20 | C widoczne 10.2 | okresy (≥3, wszystkie pozy) [2.6, 1.8, 17.8, 15.7, 3.8, 1.3, 1.6, 6.0, 2.3, 1.0] 99 s
+s212_C G1 zasłonięte po ≥3 widzianych 7.7 30 | zasłonięte wszystkie 15.4 92 | widoczne po ≥3 2.9 | po 1 11.2 | długość ruchu 20 | C widoczne 10.3 | okresy (≥3, wszystkie pozy) [2.5, 11.2, 3.2, 7.1, 3.4, 2.5, 3.4, 4.3, 1.6, 1.1] 104 s
+== ch1
+G1: żyć 4 | zasłonięte ≥3 (11.7, 84), wszystkie (15.9, 300), do 10 px 30% | na życie: ≥3 [21.2, 10.4, 9.0, 10.1] wszystkie [22.5, 14.0, 14.6, 13.6]
+   zasłonięte wg widzianych póz {1: (20.9, 157), 2: (10.7, 59), 3: (11.5, 37), 4: (11.2, 18), 5: (13.8, 16)} | widoczne {1: 9.3, 2: 3.4, 3: 2.8, 4: 2.8, 5: 2.7}
+   zasłonięte wg okresu [(26.9, 35), (71.9, 17), (20.0, 51), (16.2, 22), (16.8, 16), (9.7, 34), (11.5, 39), (18.1, 43), (23.2, 16), (9.7, 27)] | ≥3: [(28.2, 9), (31.9, 5), (18.4, 17), (15.5, 7), (24.5, 2), (3.9, 11), (5.4, 11), (15.8, 12), None, (5.1, 10)]
+   pierwsze zasłonięcie: geometria (15.2, 129) C z E31 (53.3, 129) | widoczne: geometria (3.6, 1300) C (14.8, 1300)
+== sx3
+G1: żyć 4 | zasłonięte ≥3 (12.7, 84), wszystkie (16.0, 300), do 10 px 27% | na życie: ≥3 [20.7, 9.0, 10.1, 16.2] wszystkie [20.9, 14.0, 15.7, 17.2]
+   zasłonięte wg widzianych póz {1: (20.3, 157), 2: (14.3, 59), 3: (12.2, 37), 4: (14.3, 18), 5: (11.5, 16)} | widoczne {1: 10.1, 2: 3.7, 3: 3.0, 4: 3.0, 5: 2.7}
+   zasłonięte wg okresu [(27.4, 35), (51.6, 17), (20.0, 51), (14.3, 22), (15.8, 16), (11.6, 34), (13.4, 39), (16.2, 43), (21.3, 16), (11.8, 27)] | ≥3: [(30.5, 9), (27.4, 5), (18.1, 17), (13.1, 7), (43.2, 2), (4.5, 11), (8.4, 11), (13.9, 12), None, (10.5, 10)]
+   pierwsze zasłonięcie: geometria (14.3, 129) C z E31 (53.3, 129) | widoczne: geometria (3.8, 1300) C (14.8, 1300)
+== sig3
+G1: żyć 4 | zasłonięte ≥3 (11.3, 84), wszystkie (16.9, 300), do 10 px 34% | na życie: ≥3 [21.1, 15.0, 7.7, 8.5] wszystkie [24.1, 14.5, 15.4, 12.4]
+   zasłonięte wg widzianych póz {1: (25.6, 157), 2: (8.5, 59), 3: (11.8, 37), 4: (11.6, 18), 5: (10.4, 16)} | widoczne {1: 9.6, 2: 3.5, 3: 2.7, 4: 2.7, 5: 2.5}
+   zasłonięte wg okresu [(27.1, 35), (51.8, 17), (27.8, 51), (18.0, 22), (24.6, 16), (6.9, 34), (11.1, 39), (17.2, 43), (25.5, 16), (7.0, 27)] | ≥3: [(27.1, 9), (35.5, 5), (19.6, 17), (16.9, 7), (24.2, 2), (2.9, 11), (5.6, 11), (12.6, 12), None, (3.0, 10)]
+   pierwsze zasłonięcie: geometria (16.3, 129) C z E31 (53.3, 129) | widoczne: geometria (3.6, 1300) C (14.8, 1300)
+
+[exited with code 0]

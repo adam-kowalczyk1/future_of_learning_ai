@@ -3028,3 +3028,7 @@ Protokół, warianty i kryteria J1–J3, M1–M9, W1–W3: `experiments/E31/E31_
 **Projekt E32 (2026-12-24, tylko na papierze, nic nie uruchomiono).** Zatrzymanie i powrót w trakcie ruchu przy niepewnym śledzeniu; kryteria to szkic, zostaną zamrożone po pilotażu na 236–241. Zarezerwowane roboty: 248–263. `experiments/E32/E32_PROJEKT.md`, `plans/E32.json`.
 
 **Dopisek do projektu E32 (wynik, 2026-12-24 19:02, zegar systemowy).** Iteracja 137. Bramka sufitu z projektu (`9dcd8faa`) nie przeszła: O − T mediana 0,0 celu, próg 0,5. Egzamin się nie odbył, roboty 248–263 pozostają nieużyte. Wariant OK dodany po bramce, tylko opisowo. Szczegóły: findings 1zz-P.
+
+## Iteracja 138 — E33: położenie zasłoniętego punktu z modelu własnego ciała (zapisane 2026-12-24 19:48, przed wynikami na robotach 236–247)
+
+Tylko zapisy E31, bez symulatora. Kryteria H1–H3: `experiments/E33/E33_PREREGISTRATION.md`; kod: `experiments/E33/FROZEN.sha256`.
