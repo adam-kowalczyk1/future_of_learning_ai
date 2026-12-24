@@ -1,0 +1,163 @@
+{
+ "H1 zasłonięty punkt po co najmniej 3 widzianych pozach: błąd ≤ 10 px": {
+  "mediana": 21.3,
+  "ci99": [
+   6.78,
+   36.365
+  ],
+  "n": 12,
+  "roboty": [
+   6.8,
+   11.2,
+   25.3,
+   6.2,
+   105.5,
+   17.3,
+   46.7,
+   7.9,
+   25.3,
+   3.8,
+   26.0,
+   28.9
+  ],
+  "werdykt": "NIEROZSTRZYGNIĘTE"
+ },
+ "H2 pierwszy raz zasłonięty: geometria < uczeń C z E31": {
+  "iloraz": 0.39,
+  "ci99": [
+   0.278,
+   0.681
+  ],
+  "n": 12,
+  "mediany": [
+   16.0,
+   53.8
+  ],
+  "werdykt": "POTWIERDZONE"
+ },
+ "H3 doszlifowanie modelu ciała w życiu pomaga: G1 < G0, wszystkie zasłonięte": {
+  "iloraz": 0.642,
+  "ci99": [
+   0.483,
+   0.833
+  ],
+  "n": 12,
+  "mediany": [
+   19.4,
+   35.2
+  ],
+  "werdykt": "POTWIERDZONE"
+ },
+ "opisowo": {
+  "zasłonięte wszystkie": {
+   "mediana": 19.4,
+   "n": 1960,
+   "do10": 0.28
+  },
+  "zasłonięte ≥3": {
+   "mediana": 21.3,
+   "n": 462,
+   "do10": 0.42
+  },
+  "widoczne": {
+   "mediana": 3.6,
+   "n": 7640,
+   "do10": 0.69
+  },
+  "widoczne, uczeń C": {
+   "mediana": 13.6,
+   "n": 7640,
+   "do10": 0.44
+  },
+  "pierwszy raz zasłonięte": {
+   "mediana": 16.0,
+   "n": 761,
+   "do10": 0.32
+  },
+  "pierwszy raz zasłonięte, uczeń C": {
+   "mediana": 53.8,
+   "n": 761,
+   "do10": 0.15
+  },
+  "zasłonięte po 1 widzianych": {
+   "mediana": 31.6,
+   "n": 1038,
+   "do10": 0.17
+  },
+  "zasłonięte po 2 widzianych": {
+   "mediana": 16.8,
+   "n": 460,
+   "do10": 0.39
+  },
+  "zasłonięte po 3 widzianych": {
+   "mediana": 18.1,
+   "n": 209,
+   "do10": 0.45
+  },
+  "zasłonięte po 4 widzianych": {
+   "mediana": 11.2,
+   "n": 115,
+   "do10": 0.45
+  },
+  "zasłonięte po 5 widzianych": {
+   "mediana": 15.3,
+   "n": 82,
+   "do10": 0.41
+  },
+  "zasłonięte, okres 0": {
+   "mediana": 19.8,
+   "n": 181,
+   "do10": 0.26
+  },
+  "zasłonięte, okres 1": {
+   "mediana": 25.2,
+   "n": 187,
+   "do10": 0.22
+  },
+  "zasłonięte, okres 2": {
+   "mediana": 23.1,
+   "n": 214,
+   "do10": 0.2
+  },
+  "zasłonięte, okres 3": {
+   "mediana": 22.7,
+   "n": 134,
+   "do10": 0.27
+  },
+  "zasłonięte, okres 4": {
+   "mediana": 25.1,
+   "n": 234,
+   "do10": 0.24
+  },
+  "zasłonięte, okres 5": {
+   "mediana": 11.7,
+   "n": 171,
+   "do10": 0.49
+  },
+  "zasłonięte, okres 6": {
+   "mediana": 27.0,
+   "n": 259,
+   "do10": 0.35
+  },
+  "zasłonięte, okres 7": {
+   "mediana": 55.4,
+   "n": 209,
+   "do10": 0.19
+  },
+  "zasłonięte, okres 8": {
+   "mediana": 51.8,
+   "n": 217,
+   "do10": 0.19
+  },
+  "zasłonięte, okres 9": {
+   "mediana": 10.1,
+   "n": 154,
+   "do10": 0.48
+  },
+  "zasłonięte ≥3, druga połowa życia": {
+   "mediana": 17.5,
+   "n": 264,
+   "do10": 0.48
+  }
+ }
+}

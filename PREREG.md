@@ -3032,3 +3032,5 @@ Protokół, warianty i kryteria J1–J3, M1–M9, W1–W3: `experiments/E31/E31_
 ## Iteracja 138 — E33: położenie zasłoniętego punktu z modelu własnego ciała (zapisane 2026-12-24 19:48, przed wynikami na robotach 236–247)
 
 Tylko zapisy E31, bez symulatora. Kryteria H1–H3: `experiments/E33/E33_PREREGISTRATION.md`; kod: `experiments/E33/FROZEN.sha256`.
+
+**Dopisek do E33 (wynik, 2026-12-24 20:19, zegar systemowy).** H1 NIEROZSTRZYGNIĘTE, H2 i H3 POTWIERDZONE. Po wyniku dodane, tylko opisowo: `diagnoza.py`, `uczciwe_c.py`, `uczciwe_h2.py` (w H2 uczeń C nie znał enkoderów po ruchu). Szczegóły: findings 1zz-Q.

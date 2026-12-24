@@ -1,0 +1,8 @@
+G0: żyć 6 | zasłonięte ≥3 (27.1, 31), wszystkie (39.5, 104), do 10 px 8% | na życie: ≥3 [34.7, 24.6, 53.4, None, 31.4, 20.5] wszystkie [30.6, 24.6, 268.8, 39.8, 84.3, 9.3]
+   zasłonięte wg widzianych póz {1: (84.3, 61), 2: (23.9, 12), 3: (31.9, 11), 4: (137.0, 5), 5: (24.6, 5)} | widoczne {1: 29.2, 2: 9.2, 3: 10.7, 4: 8.6, 5: 8.3}
+   zasłonięte wg okresu [(72.8, 64), (25.6, 40), None, None, None, None, None, None, None, None] | ≥3: [(31.4, 16), (24.6, 15), None, None, None, None, None, None, None, None]
+   pierwsze zasłonięcie: geometria (35.1, 43) C z E31 (53.5, 43) | widoczne: geometria (11.8, 376) C (17.4, 376)
+G1: żyć 6 | zasłonięte ≥3 (30.1, 31), wszystkie (44.6, 104), do 10 px 12% | na życie: ≥3 [39.4, 23.9, 76.8, None, 31.4, 15.7] wszystkie [36.6, 23.9, 268.8, 114.6, 84.3, 9.3]
+   zasłonięte wg widzianych póz {1: (112.8, 61), 2: (19.2, 12), 3: (31.9, 11), 4: (48.2, 5), 5: (23.9, 5)} | widoczne {1: 26.1, 2: 11.2, 3: 11.3, 4: 8.1, 5: 8.4}
+   zasłonięte wg okresu [(72.8, 64), (31.1, 40), None, None, None, None, None, None, None, None] | ≥3: [(31.4, 16), (26.6, 15), None, None, None, None, None, None, None, None]
+   pierwsze zasłonięcie: geometria (44.4, 43) C z E31 (53.5, 43) | widoczne: geometria (12.5, 376) C (17.4, 376)

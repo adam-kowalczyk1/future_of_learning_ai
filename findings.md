@@ -4691,3 +4691,13 @@ Wersja na 8 robotach została w `logs/E28/w5c/etap5_8robotow/`.
 - **Po bramce, opisowo:** przejazd na ślepo na własnym przewidywaniu −0,25 celu; błąd własnego położenia po pierwszym ślepym ruchu 42 px przy ruchu 82 px.
 - **Poprawka do 1zz-O:** hipoteza „skracanie ruchu da więcej niż cofanie” jest mało prawdopodobna: punkt gubi się głównie za ramieniem (79% utrat), a ryzyko na 100 px drogi jest podobne dla ruchów średnich i długich (`logs/E32/diagnoza.log`). Cele wariantów E31 różniły się w 1–6% przypadków; werdykty bez zmian.
 - **[HYPOTHESIS]** Ogranicza wiedza o położeniu własnego punktu za ramieniem, a nie model śledzenia. Niezbadane.
+
+## 1zz-Q. E33: położenie zasłoniętego punktu z modelu własnego ciała — lepsze niż u ucznia C, ale próg 10 px nierozstrzygnięty (2026-12-24 20:19, zegar systemowy)
+
+`[VERIFIED]` Tylko zapisy E31 (12 robotów, 24 życia), kryteria przed wynikiem (`8c6fbaa9`), przedziały 99%. Źródła: `logs/E33/wyniki.json`, `sprawdzenie.txt` (drugi kod), `uczciwe_h2.log`; raport `experiments/E33/E33_RAPORT.md`.
+
+- **H1 NIEROZSTRZYGNIĘTE:** punkt zasłonięty po ≥ 3 widzianych pozach: 21,3 px [6,8; 36,4], próg 10 px; 4 z 12 robotów poniżej progu.
+- **H2 POTWIERDZONE:** pierwsze zasłonięcie 16,0 px wobec 53,8 px u C, iloraz 0,39 [0,28; 0,68]. **Zastrzeżenie:** C przewidywał bez enkoderów po ruchu; na równych warunkach (po fakcie) 38,5 px, iloraz 0,53 [0,35; 0,80].
+- **H3 POTWIERDZONE:** doszlifowanie modelu ciała na własnych widzianych pozach: iloraz 0,64 [0,48; 0,83].
+- **Po fakcie, opisowo:** największe błędy w światach z nową kombinacją zmian (ok. 52–55 px) i poza kadrem (82 px); z BootsTAPIR ok. 30 px (31 póz) i bez zysku z doszlifowania.
+- Wpływu na liczbę trafień nie badano.

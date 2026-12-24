@@ -1,7 +1,8 @@
 # Stan pętli badawczej (aktualizowany po każdej iteracji)
 faza: POMIARY (gałąź pomiary-lokalne, M1 Max)
-ostatni_zapis: "2026-12-24 19:02 (zegar systemowy)"
+ostatni_zapis: "2026-12-24 20:20 (zegar systemowy)"
 iteracje_zakonczone:
+  138: "E33 (2026-12-24, zapisy E31, 12 robotów): położenie zasłoniętego punktu z modelu ciała i enkoderów: 21,3 px [6,8; 36,4] wobec progu 10 px NIEROZSTRZYGNIĘTE; lepsze od ucznia C (iloraz 0,39, na równych enkoderach 0,53) i doszlifowanie modelu pomaga (0,64) POTWIERDZONE; wpływu na trafienia nie badano; findings 1zz-Q"
   137: "E32 (2026-12-24, 6 robotów pilotażowych): zatrzymywanie i powrót przy utracie widoczności nie pomaga nawet z bezbłędnym okiem (0,0 celu, próg bramki 0,5); robot utyka na krawędzi zasłonięcia; przejazd na ślepo też bez zysku; egzaminu nie było; findings 1zz-P"
   136: "E31 (2026-12-22 i 24, 12 nowych robotów): pamięć wcześniejszych relacji nie pomaga po powrocie do znanego świata (M1–M3 ODRZUCONE), nawet idealne przywołanie bez wyraźnego zysku; jednostki w dwóch poziomach biją serwo o 2,4 celu [0,6; 4,0] i o 3,0 po utracie napędu; gotowe śledzenie w pętli NIEROZSTRZYGNIĘTE (6 robotów); findings 1zz-O"
   135: "E30 (2026-12-22, 24 roboty): W5c przegrywał z serwem przez stały błąd po zmianie napędów (23,5 px) i zły kierunek po zmianie kamery; z kotwicą i uczeniem serwa bije serwo o 0,9 celu [0,25; 1,5]; dokładności śledzenia nie poprawiono, samoocena bez zysku (T1 ODRZUCONE); główne ograniczenie: widzenie; findings 1zz-N"
