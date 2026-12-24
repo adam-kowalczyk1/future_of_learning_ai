@@ -38,3 +38,17 @@ if __name__ == "__main__":
         k = next((k for k in W if k.startswith(t + " ")), None)
         if k:
             DD = G if t[0] == "W" else D; m, l, h, n = porownaj(DD, a, b, okr); q = W[k]; ok = abs(m - q["mediana"]) < 0.01 and abs(l - q["ci996"][0]) < 0.35 and abs(h - q["ci996"][1]) < 0.35 and n == q["n"]; print(f"{t}: moje {m:+.3f} [{l:+.2f}; {h:+.2f}] n={n} | raport {q['mediana']:+.3f} {q['ci996']} {q['werdykt']} | {'ZGODNE' if ok else 'NIEZGODNE'}")
+    # M3 i M5: iloraz błędów przewidywania w pierwszych 5 ruchach (dopisane po zamrożeniu; kryteriów nie zmienia, tylko liczy to samo drugim kodem)
+    def pierwsze(s, w, okr):
+        x = []
+        for O in D[(s, w)].values():
+            y = []
+            for o in O:
+                if o["nazwa"].split(":")[0] in okr:
+                    k = [q for c in o["cele"] for q in c["kroki"]][:5]; odl = lambda a, b: ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5; y.append(sum(min(odl(q["pred"], q["u2"]), 100) for q in k) / sum(odl(q["u"], q["u2"]) for q in k))
+            x.append(st.mean(y))
+        return st.mean(x)
+    for t, okr in (("M3", ("R0", "R1")), ("M5", ("X1",))):
+        q = next((W[k] for k in W if k.startswith(t + " ")), None); R = sorted({s for s, w in D if w == "E"} & {s for s, w in D if w == "C"})
+        if q:
+            m = st.median(pierwsze(s, "E", okr) / pierwsze(s, "C", okr) for s in R); print(f"{t}: moje {m:.3f} n={len(R)} | raport {q['iloraz']} {q['ci996']} {q['werdykt']} | {'ZGODNE' if abs(m - q['iloraz']) < 0.002 else 'NIEZGODNE'}")

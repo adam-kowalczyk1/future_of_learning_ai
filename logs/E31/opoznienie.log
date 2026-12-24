@@ -1,0 +1,5 @@
+dis ms/ruch (36 klatek) 741 obciążenie 7.5
+tapir512 ms/klatkę med 315 p95 375 | ms/ruch naraz med 567 | n klatek 108 obciążenie 5.8
+tapir ms/klatkę med 138 p95 154 | ms/ruch naraz med 195 | n klatek 108 obciążenie 4.1
+cotr ms/klatkę med 0 p95 319 | ms/ruch naraz med None | n klatek 108 obciążenie 4.1
+tapnext ms/klatkę med 576 p95 598 | ms/ruch naraz med None | n klatek 18 obciążenie 4.1

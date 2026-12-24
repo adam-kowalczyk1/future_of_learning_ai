@@ -1,0 +1,195 @@
+{
+ "mediany cele/40": {},
+ "mediany błąd 5 ruchów": {},
+ "opisowo cele": {},
+ "opisowo błąd pierwszych 5 ruchów (iloraz)": {},
+ "RGB mediany": {
+  "C@dis": {
+   "Z1": 3.0,
+   "Z2": 1.5,
+   "zmiany": 3.0,
+   "n": 6
+  },
+  "C@ideal": {
+   "Z1": 6.0,
+   "Z2": 5.5,
+   "zmiany": 6.5,
+   "n": 6
+  },
+  "C@tapir512+": {
+   "Z1": 3.0,
+   "Z2": 3.0,
+   "zmiany": 3.5,
+   "n": 6
+  },
+  "C@tapir512": {
+   "Z1": 4.0,
+   "Z2": 3.5,
+   "zmiany": 4.75,
+   "n": 6
+  }
+ },
+ "W1 gotowy model poprawia sterowanie: C@tapir512+ > C@dis": {
+  "mediana": 0.75,
+  "ci996": [
+   -2.0,
+   3.0
+  ],
+  "dodatnie": 5,
+  "n": 6,
+  "werdykt": "NIEROZSTRZYGNIĘTE"
+ },
+ "W2 samoocena pomaga: C@tapir512+ > C@tapir512": {
+  "mediana": -1.0,
+  "ci996": [
+   -3.0,
+   0.5
+  ],
+  "dodatnie": 1,
+  "n": 6,
+  "werdykt": "NIEROZSTRZYGNIĘTE"
+ },
+ "W3 widzenie wystarcza: C@tapir512+ ≥ pomiar idealny − 0,5": {
+  "mediana": -3.0,
+  "ci996": [
+   -5.5,
+   0.0
+  ],
+  "n": 6,
+  "werdykt": "NIEROZSTRZYGNIĘTE"
+ },
+ "cele opisowo widzenie": {
+  "C@dis - C@ideal": {
+   "mediana": -3.0,
+   "ci996": [
+    -6.0,
+    -1.0
+   ]
+  },
+  "C@ideal - C@dis": {
+   "mediana": 3.0,
+   "ci996": [
+    1.0,
+    6.0
+   ]
+  },
+  "C@tapir512+ - C@dis": {
+   "mediana": 0.75,
+   "ci996": [
+    -2.0,
+    3.0
+   ]
+  },
+  "C@tapir512+ - C@ideal": {
+   "mediana": -3.0,
+   "ci996": [
+    -5.5,
+    0.0
+   ]
+  },
+  "C@tapir512 - C@dis": {
+   "mediana": 1.5,
+   "ci996": [
+    -0.5,
+    4.5
+   ]
+  },
+  "C@tapir512 - C@ideal": {
+   "mediana": -1.0,
+   "ci996": [
+    -4.5,
+    0.0
+   ]
+  }
+ },
+ "widzenie opisowo": {
+  "C@dis": {
+   "n": 480,
+   "cele": 3.0,
+   "pokrycie": 1.0,
+   "blad_med": 11.1,
+   "blad_p90": 105.6,
+   "zmierzone_med": 11.1,
+   "zmierzone_ponad10": 0.53,
+   "po_ruchu": {
+    "1": 4.5,
+    "2": 7.8,
+    "3": 10.9,
+    "4": 13.3,
+    "5": 17.8,
+    "6": 19.2,
+    "7": 22.2,
+    "8": 35.0
+   },
+   "auc": null,
+   "ms": 2782.0
+  },
+  "C@ideal": {
+   "n": 480,
+   "cele": 6.5,
+   "pokrycie": 1.0,
+   "blad_med": 0.0,
+   "blad_p90": 0.0,
+   "zmierzone_med": 0.0,
+   "zmierzone_ponad10": 0.0,
+   "po_ruchu": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0,
+    "6": 0.0,
+    "7": 0.0,
+    "8": 0.0
+   },
+   "auc": null,
+   "ms": 46.0
+  },
+  "C@tapir512+": {
+   "n": 480,
+   "cele": 3.5,
+   "pokrycie": 0.8,
+   "blad_med": 2.2,
+   "blad_p90": 53.9,
+   "zmierzone_med": 1.6,
+   "zmierzone_ponad10": 0.05,
+   "po_ruchu": {
+    "1": 2.6,
+    "2": 1.0,
+    "3": 2.3,
+    "4": 2.3,
+    "5": 3.0,
+    "6": 3.0,
+    "7": 3.2,
+    "8": 4.6
+   },
+   "auc": 0.95,
+   "ms": 1171.5
+  },
+  "C@tapir512": {
+   "n": 480,
+   "cele": 4.75,
+   "pokrycie": 1.0,
+   "blad_med": 3.5,
+   "blad_p90": 71.9,
+   "zmierzone_med": 3.5,
+   "zmierzone_ponad10": 0.31,
+   "po_ruchu": {
+    "1": 2.6,
+    "2": 2.6,
+    "3": 3.1,
+    "4": 4.3,
+    "5": 4.9,
+    "6": 10.6,
+    "7": 11.3,
+    "8": 12.6
+   },
+   "auc": 0.95,
+   "ms": 1272.5
+  }
+ },
+ "RGB pamięć (tylko opisowo)": {
+  "opisowo cele": {},
+  "opisowo błąd pierwszych 5 ruchów (iloraz)": {}
+ }
+}

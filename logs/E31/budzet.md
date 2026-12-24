@@ -5,3 +5,10 @@
 - 08:53 przez ok. 45 s 6 zadań zamiast 5 (dzieciństwo 243 wznowione razem z pilotażem); wstrzymane ponownie
 - 09:13 porównanie na nagraniach E30 niereprezentatywne: ruchy C w pętli są 3–10 razy większe; nowe nagrania ruchów C (roboty 199, 213), stary pilotaż w pętli (0 celów) zachowany
 - 09:16 e31.py zmieniony w trakcie części P (tylko funkcja rampa i gałąź 'if pom', czyli część W); gałąź idealnego pomiaru bez zmian (git diff względem 0aaf79d6)
+- 09:29 start części W; dotąd widzenie ok. 70 min zegarowych; granica: 10:19 pracy części W
+- 09:48 dzieciństwa 245 i 246 wstrzymane (SIGSTOP), miejsca dla w2 i w3, żeby część W miała więcej robotów przed granicą 10:19; decyzja o kolejności prac, bez zmiany kryteriów; w chwili decyzji widziałem w dzienniku cele W robota 236 i jednego wariantu 237
+- 10:19 granica etapu 1: w1–w3 dostały STOP (kończą rozpoczęte biegi)
+- 10:19 polecenie użytkownika: po 10:19 zatrzymać się; kolejki w1–w3 i r1 dostały STOP (kończą tylko rozpoczęte biegi), dzieciństwa 243–246 wstrzymane (SIGSTOP, stan w pamięci i w punktach kontrolnych); 247 nierozpoczęte
+- WZNOWIENIE 24.12 15:04: użytkownik napisał „kontynuuj”; zużyte dotąd ok. 2 h 27 min z 5 h, więc nowy koniec budżetu: 17:37. Komputer był restartowany, wstrzymane dzieciństwa ruszą z punktów kontrolnych (243: 08:40, 244: 10:05, 245 i 246: 09:34)
+- 15:07 kontrola z dopisku W: życie 236 C nowym e31.py identyczne co do cyfry z biegiem zamrożonym plikiem (10 okresów). Start r1, r2 (część P). Część W zamknięta: 6 robotów (236–241)
+- 15:07 reguła „widzenie działa” niespełniona (3,5 / 6,5 = 54% < 70%): część R nie rusza. Kolejka 2P: zestaw celów 160, wchodzi do analizy tylko w komplecie
