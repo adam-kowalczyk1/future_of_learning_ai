@@ -1,0 +1,2 @@
+- START Sat Dec 26 15:04:32 CET 2026: zgoda użytkownika na pilotaż E34 bez limitu czasu („póki ty nie będziesz zadowolony”), 0 USD, ≤5 procesów, tylko symulacja
+- Sat Dec 26 15:07:32 CET 2026: użytkownik: rysik = Apple Pencil (biały); raport o stanie o 20:00, potem można pracować dalej

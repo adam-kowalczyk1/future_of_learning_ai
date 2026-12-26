@@ -1,0 +1,155 @@
+"""E34: scena ramię SO-101 + Apple Pencil 1. gen. w dłoni. `model(ziarno, wyglad)` buduje jeden losowy świat.
+
+Liczby z prawdziwego ramienia (experiments/R1/PROCEDURA.md): serwa przy P = 16 uginają się pod ciężarem o 1–4°,
+kamera na ramieniu spóźnia się o 73 ms, nieruchoma o ok. 150 ms. Tu serwo jest więc miękką sprężyną, a nie sztywnym napędem z Menagerie."""
+import re
+from pathlib import Path
+
+import mujoco
+import numpy as np
+
+from siatki import uprosc
+
+KAT = Path(__file__).resolve().parents[2] / "data/so101_tabletop/robotstudio_so101"
+STAWY = ("shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper")
+DL, PROM = 0.1757, 0.00445  # Apple Pencil 1. gen.: długość i promień (m), 20,7 g; oś z rysika biegnie od nasadki (−) do końcówki (+)
+CHWYT = (-0.0035, 0.0, -0.088)  # środek chwytu w układzie członu „gripper”
+KROK, PODKROKI = 0.1, 20       # decyzja 10 razy na sekundę
+CZUJ = [("chwyt_p", 3), ("chwyt_R", 9), ("rys_p", 3), ("rys_R", 9), ("dlon_p", 3), ("st", 3), ("ru", 3), ("dl", 3), ("sl", 3)]  # ostatnie cztery: kontakt [czy, siła 3D bez „czy”]
+
+DODATKI = """
+<asset>
+  <texture name="tlo" type="skybox" builtin="gradient" rgb1="0.8 0.78 0.74" rgb2="0.5 0.48 0.45" width="64" height="384"/>
+  <material name="stol" rgba="0.08 0.07 0.07 1" specular="0.3" shininess="0.3"/>
+  <material name="sciana" rgba="0.85 0.82 0.76 1"/>
+  <material name="bialy" rgba="0.94 0.94 0.95 1" specular="0.6" shininess="0.7"/>
+  <material name="srebro" rgba="0.6 0.6 0.62 1" specular="0.9" shininess="0.9"/>
+  <material name="skora" rgba="0.80 0.58 0.47 1"/>
+  <material name="rekaw" rgba="0.1 0.1 0.1 1"/>
+</asset>
+<worldbody>
+  <light name="l1" pos="0 0 1.6" dir="0.2 0 -1" diffuse="0.7 0.7 0.7"/>
+  <light name="l2" pos="0.8 -0.6 1.0" dir="-0.6 0.5 -0.6" diffuse="0.25 0.25 0.25"/>
+  <geom name="stol" type="box" size="0.45 0.6 0.015" pos="0.25 0 -0.0172" material="stol"/>
+  <geom name="sciana" class="ozdoba" type="box" size="0.01 1.6 1.2" pos="-0.35 0 0.3" material="sciana"/>
+  <geom name="drzwi1" class="ozdoba" type="box" size="0.012 0.02 1.2" pos="-0.345 -0.3 0.3" rgba="0.5 0.48 0.45 1"/>
+  <geom name="drzwi2" class="ozdoba" type="box" size="0.012 0.03 1.2" pos="-0.345 0.4 0.3" rgba="0.5 0.48 0.45 1"/>
+  %GRATY%
+  <camera name="stala" pos="0.85 0.1 0.35" xyaxes="0 1 0 -0.3 0 1" fovy="42.5"/>
+  <body name="rysik" pos="0.3 0 0.2">
+    <freejoint name="rysik"/>
+    <inertial pos="0 0 -0.005" mass="0.0207" diaginertia="5.3e-5 5.3e-5 2.0e-7"/>
+    <geom name="rysik" type="capsule" size="%R% %HC%" group="3" condim="4" friction="0.5 0.005 0.0005" solref="0.01 1"/>
+    <geom class="ozdoba" type="cylinder" size="%R% 0.0765" pos="0 0 -0.0015" material="bialy"/>
+    <geom class="ozdoba" type="capsule" size="%R% 0.0045" pos="0 0 -0.0788" material="bialy"/>
+    <geom class="ozdoba" type="cylinder" size="0.00452 0.0022" pos="0 0 -0.0708" material="srebro"/>
+    <geom name="konc" class="ozdoba" type="ellipsoid" size="%R% %R% 0.0130" pos="0 0 0.0748" material="bialy"/>
+  </body>
+  <body name="dlon" mocap="true" pos="0.3 0 0.15">
+    <geom name="pal1" class="dlon" type="capsule" size="0.008 0.018" pos="0.012 0.018 0" euler="1.35 0 0.3"/>
+    <geom name="pal2" class="dlon" type="capsule" size="0.008 0.022" pos="-0.012 0.022 0" euler="1.5 0 -0.2"/>
+    <geom name="pal3" class="dlon" type="capsule" size="0.008 0.022" pos="0.002 0.045 -0.022" euler="0 1.5 0"/>
+    <geom name="pal4" class="dlon" type="capsule" size="0.0075 0.02" pos="0.002 0.045 -0.038" euler="0 1.5 0"/>
+    <geom name="wnetrze" class="dlon" type="ellipsoid" size="0.035 0.028 0.042" pos="0.002 0.062 -0.018"/>
+    <geom name="nadg" class="dlon" type="capsule" size="0.024 0.03" pos="0.002 0.11 -0.045" euler="1.0 0 0"/>
+    <geom name="reka" class="ozdoba" type="capsule" size="0.036 0.12" pos="0.002 0.24 -0.13" euler="1.0 0 0" material="rekaw"/>
+  </body>
+</worldbody>
+<equality><weld name="trzyma" body1="dlon" body2="rysik" solref="0.02 1" solimp="0.9 0.95 0.001"/></equality>
+<contact><exclude body1="dlon" body2="rysik"/></contact>
+<sensor>
+  <framepos name="chwyt_p" objtype="site" objname="chwyt"/><framexaxis name="chwyt_x" objtype="site" objname="chwyt"/><frameyaxis name="chwyt_y" objtype="site" objname="chwyt"/><framezaxis name="chwyt_z" objtype="site" objname="chwyt"/>
+  <framepos name="rys_p" objtype="xbody" objname="rysik"/><framezaxis name="rys_z" objtype="xbody" objname="rysik"/>
+  <framepos name="dlon_p" objtype="xbody" objname="dlon"/>
+  <contact name="st" body1="gripper" body2="rysik" num="1" reduce="netforce" data="found force"/>
+  <contact name="ru" body1="moving_jaw_so101_v1" body2="rysik" num="1" reduce="netforce" data="found force"/>
+  <contact name="dl" subtree1="base" body2="dlon" num="1" reduce="netforce" data="found force"/>
+  <contact name="sl" subtree1="base" geom2="stol" num="1" reduce="netforce" data="found force"/>
+</sensor>
+"""
+
+
+def _xml(r, wyglad):
+    t = (KAT / "so101.xml").read_text()
+    t = t.replace('meshdir="assets"', f'meshdir="{KAT}/assets"')
+    t = t.replace('<site group="3" name="gripperframe"', f'<site group="4" name="chwyt" pos="{CHWYT[0]} {CHWYT[1]} {CHWYT[2]}"/><site group="3" name="gripperframe"')
+    t = t.replace('<default class="so101">', '<default class="ozdoba"><geom contype="0" conaffinity="0" group="2"/></default><default class="dlon"><geom group="1" material="skora" condim="1" friction="0.4"/></default><default class="so101">', 1)
+    g = ""
+    if wyglad:  # graty na stole i przy ścianie: sieć ma nie mylić ich z rysikiem
+        for i in range(r.integers(0, 7)):
+            p = (r.uniform(-0.3, 0.6), r.choice([-1, 1]) * r.uniform(0.3, 0.6), 0) if r.random() < .5 else (-0.3, r.uniform(-0.8, 0.8), r.uniform(0, 0.6))
+            s = r.uniform(0.004, 0.08, 3); k = r.uniform(0, 1, 3) if r.random() < .6 else np.full(3, r.uniform(.7, 1))
+            g += f'<geom class="ozdoba" type="{r.choice(["box", "cylinder", "capsule"])}" size="{s[0]} {s[1]} {s[2]}" pos="{p[0]} {p[1]} {p[2] + s[2]}" euler="0 0 {r.uniform(0, 3)}" rgba="{k[0]} {k[1]} {k[2]} 1"/>\n'
+    d = DODATKI.replace("%GRATY%", g).replace("%R%", str(PROM)).replace("%HC%", str(DL / 2 - PROM))
+    return t.replace("</mujoco>", d + "</mujoco>")
+
+
+_SIATKI = {}
+
+
+def model(ziarno=0, wyglad=False, losuj=True):
+    """wyglad=False: sama fizyka (bez ozdób, szybka). wyglad=True: do rysowania. To samo ziarno → ta sama fizyka."""
+    rf, rw = np.random.default_rng([34, ziarno]), np.random.default_rng([35, ziarno])
+    sp = mujoco.MjSpec.from_string(_xml(rw, wyglad))
+    for m in sp.meshes:
+        if "gripper_part" in m.file: continue
+        if m.file not in _SIATKI: _SIATKI[m.file] = uprosc(KAT / "assets" / m.file)
+        w, f = _SIATKI[m.file]; m.name = Path(m.file).stem; m.file = ""; m.uservert, m.userface = w.ravel(), f.ravel(); m.inertia = mujoco.mjtMeshInertia.mjMESH_INERTIA_CONVEX
+    if not wyglad:
+        for g in list(sp.geoms):
+            if g.contype == 0 and g.conaffinity == 0 and g.name not in ("rysik",) and not (g.mass > 0): sp.delete(g)
+    m = sp.compile()
+    m.opt.timestep = KROK / PODKROKI
+    u = (lambda a, b, n=None: rf.uniform(a, b, n)) if losuj else (lambda a, b, n=None: np.full(n, (a + b) / 2) if n else (a + b) / 2)
+    kp = u(15, 40, 6); kv = u(0.6, 1.6, 6); F = u(1.6, 2.9, 6); F[5] = u(0.35, 0.9)
+    kp[5] = u(8, 20); kv[5] = u(.3, .8)
+    m.actuator_gainprm[:, 0] = kp; m.actuator_biasprm[:, 1] = -kp; m.actuator_biasprm[:, 2] = -kv
+    m.actuator_forcerange[:, 0], m.actuator_forcerange[:, 1] = -F, F
+    v = [m.joint(n).dofadr[0] for n in STAWY]; m.dof_frictionloss[v] = u(0.03, 0.15, 6)
+    for b in ("gripper", "moving_jaw_so101_v1"):
+        i = m.body_geomadr[m.body(b).id]; m.geom_friction[i:i + m.body_geomnum[m.body(b).id], 0] = u(0.5, 1.1)
+    r = m.body("rysik").id; k = u(0.85, 1.2); m.body_mass[r] *= k; m.body_inertia[r] *= k
+    v = m.jnt_dofadr[m.joint("rysik").id]; m.dof_armature[v + 3:v + 6] = 5e-6  # bez tego lekki rysik w szczękach wybuchał (171 razy na 128 światów; z tym 0)
+    if wyglad: _wyglad(m, rw)
+    return m
+
+
+def _patrz(poz, cel, obrot=0.0):
+    z = np.asarray(poz, float) - cel; z /= np.linalg.norm(z); x = np.cross([0, 0, 1], z); x /= np.linalg.norm(x); R = np.stack([x, np.cross(z, x), z], 1)
+    c, s = np.cos(obrot), np.sin(obrot); q = np.zeros(4); mujoco.mju_mat2Quat(q, (R @ np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])).ravel()); return q
+
+
+def _wyglad(m, r):
+    """Wygląd wokół prawdziwego stanowiska z 23.12: białe ramię, czarny stół, jasne drzwi; do tego losowe odchyłki."""
+    def mat(n, k): m.mat_rgba[m.material(n).id, :3] = np.clip(k, 0, 1)
+    szary = lambda a, b, s=.04: r.uniform(a, b) + r.normal(0, s, 3)
+    ramie = szary(.75, .97, .02) if r.random() < .75 else r.uniform(0, 1, 3)
+    for i in range(m.nmat):
+        n = m.material(i).name
+        if n.endswith("_material"): mat(n, szary(.03, .15, .01) if "sts" in n or (n.startswith("moving_jaw") and r.random() < .7) else ramie)
+    mat("stol", szary(.02, .2, .02) if r.random() < .7 else r.uniform(0, 1, 3)); mat("sciana", szary(.5, .95) if r.random() < .7 else r.uniform(0, 1, 3))
+    mat("skora", np.array([.80, .58, .47]) * r.uniform(.35, 1.2) + r.normal(0, .03, 3)); mat("rekaw", r.uniform(0, 1, 3) if r.random() < .5 else szary(.02, .2, .02))
+    mat("bialy", szary(.85, 1., .015)); m.geom_rgba[m.geom("konc").id] = [*np.clip(szary(.35, 1., .02), 0, 1), 1] ; m.geom_matid[m.geom("konc").id] = -1
+    m.light_diffuse[:] = r.uniform(.1, .9, (2, 1)) * (1 + r.normal(0, .05, (2, 3))); m.light_pos[:, :2] += r.uniform(-.8, .8, (2, 2)); m.light_dir[:] = np.array([.2, 0, .05]) - m.light_pos; m.light_dir[:] /= np.linalg.norm(m.light_dir, axis=1, keepdims=True)
+    m.vis.headlight.ambient[:] = r.uniform(.1, .45); m.vis.headlight.diffuse[:] = r.uniform(0, .35); m.light_castshadow[:] = 0
+    k = m.camera("stala").id; a = r.uniform(-.6, .6); o = r.uniform(.6, .85)  # kamera przed ramieniem, trochę z boku, jak boczna z 23.12
+    m.cam_pos[k] = [.12 + o * np.cos(a), o * np.sin(a), r.uniform(.2, .5)]; m.cam_quat[k] = _patrz(m.cam_pos[k], np.array([.15, 0, .15]) + r.uniform(-.03, .03, 3), r.normal(0, .03)); m.cam_fovy[k] = r.uniform(40, 45)
+    k = m.camera("wrist_cam").id; m.cam_pos[k] += r.uniform(-.006, .006, 3); q = np.r_[1, r.normal(0, .05, 3) / 2]; mujoco.mju_mulQuat(m.cam_quat[k], m.cam_quat[k].copy(), q / np.linalg.norm(q)); m.cam_fovy[k] = r.uniform(70, 82)
+
+
+if __name__ == "__main__":
+    import time, sys, cv2
+    m = model(0, False, losuj=False); print("fizyka: geometrii", m.ngeom, "czujniki", m.nsensordata, [(m.sensor(i).name, m.sensor_adr[i], m.sensor_dim[i]) for i in range(m.nsensor)])
+    d = mujoco.MjData(m); t = time.time(); mujoco.mj_step(m, d, 5000); print("kroków/s", round(5000 / (time.time() - t)))
+    rz = []
+    for z in range(int(sys.argv[2]) if len(sys.argv) > 2 else 6):
+        m = model(z, True); d = mujoco.MjData(m); q = [m.joint(n).qposadr[0] for n in STAWY]; d.qpos[q] = np.array([0, -.6, .5, .6, 0, .9]) + .3 * np.random.default_rng(z).normal(size=6); mujoco.mj_forward(m, d)
+        s = d.site("chwyt"); R = s.xmat.reshape(3, 3); d.qpos[m.joint("rysik").qposadr[0]:][:3] = s.xpos + .07 * -R[:, 2]; d.mocap_pos[0] = d.qpos[m.joint("rysik").qposadr[0]:][:3] - [0, 0, .04]; mujoco.mj_forward(m, d)
+        rr = mujoco.Renderer(m, 240, 320); rr.scene.flags[mujoco.mjtRndFlag.mjRND_SHADOW] = 0; o = []
+        for c in ("stala", "wrist_cam"): rr.update_scene(d, camera=c); o.append(rr.render().copy())
+        if z == 0:
+            r2 = mujoco.Renderer(m, 96, 128); r2.scene.flags[mujoco.mjtRndFlag.mjRND_SHADOW] = 0; t = time.time()
+            for _ in range(300): r2.update_scene(d, camera="stala"); r2.render()
+            print("obrazów 128x96/s", round(300 / (time.time() - t)))
+        rz.append(np.vstack(o))
+    cv2.imwrite(sys.argv[1], np.hstack(rz)[:, :, ::-1])
