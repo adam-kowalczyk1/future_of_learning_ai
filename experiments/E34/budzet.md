@@ -16,3 +16,4 @@
 - Sat Dec 26 18:03:23 CET 2026: sprawdzian etapu 1: S1 68,3, S2 75,8 (próg 80, NIEZALICZONY), S3 74,1, S4 71,6, zasłonięte 0,0, 20°/s 71,2%; ruszył nauczyciel d415_n1
 - Sat Dec 26 18:05:09 CET 2026: etap 2: wzorzyste tła, ściany, kartki; uczeń przerobiony na jedną kamerę (zmienna D415=1), sprawdzony na pustych danych, jeszcze nie uczony
 - Sat Dec 26 18:20:47 CET 2026: pokaz nauczyciela D415 (ziarno 8888, 10 prób bez wybierania): 9 złapanych, 1 uderzenie w dłoń; nauczyciel zatrzymany po 17 min (ocena 93,0%, 128 światów) → nauczyciel_d415.pt; start etap2.sh: patrzenie 18 min, potem ruch 90 min
+- Sat Dec 26 20:29:35 CET 2026: sprawdzian etapu 2 (D415, ziarno 6000): S2 64,3 (próg 80, NIEZALICZONY), S3 58,2 (próg 60, NIEZALICZONY), zasłonięte 0,1, 20°/s 56,4%

@@ -18,6 +18,17 @@ Sprawdzian 2026-12-26 17:53–18:02, raz, na końcowej wadze `logs/E34/ruch3/sie
 Ograniczenia: jedno ziarno nauki, tylko symulacja; w S2 było 4 „wybuchy” fizyki na 1000 prób, liczone jako niezaliczone. Kamery z etapu 1 nie są docelowe.
 Wcześniejsze nieudane podejście: `uczen1` (1–2%, oczy i ruch uczone naraz, za mało kroków). Przebieg: `budzet.md`.
 
-## Etap 2: jedyna kamera D415 na nadgarstku (w toku)
+## Etap 2: jedyna kamera D415 na nadgarstku
 
 Ustawienie dopasowane do prawdziwej klatki z ramienia; szczegóły w `E34_PROJEKT.md`.
+
+Sprawdzian 2026-12-26, raz, na końcowej wadze `logs/E34/d415_r1/siec_egzamin.pt`, po 1000 nowych prób na warunek, ziarno 6000, do 20 s na próbę. Progi zapisane wcześniej (`E34_KRYTERIA_2.md`, commit 91337bd6).
+
+| Sprawdzian | Wynik (95%) | Próg | |
+|---|---|---|---|
+| S2 gdziekolwiek w zasięgu | 64,3% (61,3–67,3) | 80% | **niezaliczony** |
+| S3 dłoń do 5 cm/s | 58,2% (55,1–61,3) | 60% | **niezaliczony** |
+| Zasłonięty obraz | 0,1% (1 z 1000) | najwyżej połowa S2 | zaliczony: sieć naprawdę patrzy |
+| 20°/s (bez progu, warunek gotowości) | 56,4% (53,3–59,5) | podawane | |
+
+**Wniosek: sieć z jedną kamerą D415 łapie w większości prób, ale oba progi są niespełnione; nie nadaje się jeszcze na prawdziwe ramię.** W S2: 13,4% uderzenie w dłoń, 10,4% upuszczenie bez uderzenia, 11,8% koniec czasu bez puszczenia rysika przez dłoń, 0,1% inne. Odsetki policzone drugi raz z plików npz: zgodne. Program sprawdzianu podał też 19 „wybuchów” fizyki w S2. Jedno ziarno nauki, tylko symulacja.
