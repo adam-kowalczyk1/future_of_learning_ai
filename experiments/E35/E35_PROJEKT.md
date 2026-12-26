@@ -24,3 +24,11 @@ Wzór: https://www.youtube.com/shorts/wvhLQgMWFYU. Długopis robi pełne kółka
 - `szukaj_ruchu.py`: ruch z bujaniem nadgarstka kręci końcami rysika ok. 0,9 obr/s (fizyka policzona, bez sieci); po dopracowaniu 10–11 z 12 nowych fizyk bez upuszczenia przez 15 s. **Użytkownik odrzucił:** nadgarstek ma się prawie nie ruszać.
 - `szukaj_spokojny.py`: z karą za ruch nadgarstka 4 z 4 prób kończą się rysikiem, który się nie kręci (wynik negatywny; po ok. 5–8 pokoleń szukania, więc nie dowód niemożliwości).
 - Geometria: pełny obrót między szczękami przy nieruchomym nadgarstku wymaga, by od osi obrotu do końca rysika było najwyżej ok. 58–68 mm (chwyt 10–20 mm bliżej końców palców). Połowa Apple Pencila ma 88 mm. Brakuje więc 2–3 cm: potrzebny rysik do ok. 12 cm albo dłuższe palce chwytaka [INFERRED, model z siatek i brył].
+
+## Nauczyciel z dwoma palcami (2026-12-26, od 20:20)
+Prośba użytkownika: najpierw nauczyciel, czyli dwa palce, w których rysik kręci się idealnie jak na filmie (ruchy nie muszą być te same), potem ramię odwzorowuje to u siebie. Klatki filmu obejrzane; podane przez użytkownika współrzędne zgadzają się z nimi na oko (sprawdzone m.in. 0,07 s).
+- `palce.py` (CEM, ruch okresowy, bez sieci). Rysik trzymany za środek: 5 z 5 szukań stanęło na ok. pół obrotu (wynik negatywny).
+- **Pionowa oś stożka i chwyt ok. 35 mm nad środkiem rysika:** wahadło stożkowe, z rachunku ok. 2 obr/s bez napędu; palce tylko uzupełniają straty. Pełne obroty także wtedy, gdy dłoń stoi, a rusza się jeden palec z jednym stawem. Start: rysik już rozpędzony.
+- Ślepy ruch jest kruchy: na 24 nowych fizykach przez 5 s rysik utrzymało 10 (A), 15 (B), 3 i 0 (C) z 24, mediana 1,1–2,5 obrotu. Rysik się zsuwa, bo nic tego nie koryguje.
+- Wariant D (dzisiejszy chwytak, palec tylko się otwiera i zamyka, dłoń przesuwa się do 10 mm): pół obrotu, nie kręci (jedno szukanie, 150 s; nie dowód niemożliwości).
+- `nauczyciel_palce.py`: sieć ucząca się od zera (SAC), zna stan rysika, palce do ok. 200°/s, połowa prób od bezruchu. Warianty A (4 ruchy), C (2), J (jeden staw). Założenie do sprawdzenia: mały opór obrotu w styku (0,3–1,2 mm), typowy dla twardych palców, nie dla miękkiej gumy [HYPOTHESIS].
