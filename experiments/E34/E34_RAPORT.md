@@ -38,3 +38,17 @@ Sprawdzian 2026-12-26, raz, na końcowej wadze `logs/E34/d415_r1/siec_egzamin.pt
 - Zawodzi patrzenie: gdy to nauczyciel kieruje ramieniem, oczy `d415_r1` mylą się (mediana) o 3 mm do 3 cm od rysika, 16 mm przy 3–6 cm, 32 mm przy 6–12 cm, choć rysik na klatkach jest wyraźny. Oczy z samego etapu patrzenia: 2, 13 i 27 mm.
 - Nowe i znane wyglądy otoczenia dają podobny błąd, więc to nie wygląd jest główną przyczyną.
 - 73% klatek pokazywało rysik już do 3 cm od chwytu, a nauka patrzenia trwała 18 min.
+
+### Drugi sprawdzian: większe oko i dłuższa nauka (`d415_r2`)
+2026-12-27 ok. 00:42–00:52, raz, na końcowej wadze `logs/E34/d415_r2/siec_egzamin.pt`, po 1000 nowych prób na warunek, ziarno 6100. Progi te same co poprzednio, zapisane przed nauką (`E34_KRYTERIA_2.md`, commit 6d003639).
+
+| Sprawdzian | Wynik (95%) | Próg | |
+|---|---|---|---|
+| S2 gdziekolwiek w zasięgu | 85,5% (83,3–87,7) | 80% | **zaliczony** |
+| S3 dłoń do 5 cm/s | 80,4% (77,9–82,9) | 60% | **zaliczony** |
+| Zasłonięty obraz | 0,0% (0 z 1000) | najwyżej połowa S2 | zaliczony: sieć naprawdę patrzy |
+| 20°/s (bez progu, warunek gotowości) | 83,0% (80,7–85,3) | podawane | |
+
+**Wniosek: w symulacji sieć z jedną kamerą D415 spełnia wszystkie zapisane progi.** Mediana czasu udanej próby w S2: 4,9 s (przy 20°/s 7,3 s). Porażki w S2: 5,8% uderzenie w dłoń, 6,5% upuszczenie bez uderzenia, 2,2% inne (głównie koniec czasu). W S3 uderzenia w dłoń: 8,8%. Odsetki policzone drugi raz z plików npz: zgodne. „Wybuchy” fizyki: 4 w S2, 7 w S3, 9 przy 20°/s, liczone jako niezaliczone.
+
+Ograniczenia: jedno ziarno nauki, tylko symulacja. Zmieniono naraz trzy rzeczy (większe oko, inny dobór klatek, dłuższa nauka), więc nie wiadomo, która pomogła. Pierwszy wynik (64,3% i 58,2%) zostaje. Przed prawdziwym ramieniem brakuje: przejściówki z prawdziwych enkoderów i klatek na wejścia sieci, uzgodnienia ograniczenia prędkości ze strażnikiem (dziś 10°/s, sieć sprawdzona przy 20°/s), masy D415 i osobnej zgody użytkownika.
