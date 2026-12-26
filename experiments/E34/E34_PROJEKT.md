@@ -96,3 +96,9 @@ Decyzja użytkownika: „Ja chciałem, żeby ta nowa D415 była na nadgarstku i 
 - Geometria (600 losowych startów, ziarno 31, bez zasłaniania, kamera w miejscu i kierunku obecnej kamery na nadgarstku): na starcie choć kawałek rysika jest w kadrze D415 w 9,8% prób, ponad połowa rysika w 3,3%. Dla obecnego obiektywu w symulacji: 16,8% i 9,3%.
 - Wniosek: ramię musi najpierw samo się rozejrzeć. Obecny nauczyciel tego nie uczy, bo zna położenie rysika od razu. Potrzebny nowy nauczyciel, nagradzany też za trzymanie rysika w kadrze, i uczeń, który szuka, gdy nic nie widzi.
 - Przed nauką: masa i kształt kamery w fizyce, położenie wg prawdziwego uchwytu (do czasu zdjęcia: miejsce obecnej kamery, z szerszym losowaniem), osobne kryteria zapisane przed oceną.
+
+### D415: miejsce ze zdjęcia i pochylenie (2026-12-26 ok. 17:05)
+
+- Użytkownik przysłał zdjęcie: D415 jest zamocowana w miejscu starej kamery. Porównanie ze zdjęciem „na oko”: ten sam kierunek patrzenia, ok. 1–2 cm wyżej. Do potwierdzenia jedną klatką z D415 (gdzie w kadrze są szczęki).
+- W fizyce dodana obudowa (zderza się) i masa 72 g, niepotwierdzona, do zważenia. Kod: `scena.model(d415=True)`, `swiat2.py` (nauczyciel zna tylko to, co kamera już pokazała).
+- Sama geometria, 1500 położeń, ziarno 33, bez zasłaniania: rysik w kadrze w pozie chwytu 37%, na starcie 5%. Po pochyleniu kamery o 25° bardziej w dół: 82% i 11%. O 40°: 88% i 17%.
