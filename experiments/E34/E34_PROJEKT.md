@@ -1,10 +1,10 @@
 # E34: ramię patrzy i łapie rysik, sieć neuronowa uczona od zera w symulacji
 
-Projekt, 2026-12-26 14:57. **Nic nie uruchomiono.** Zlecenie: ramię SO-101 ma z obrazu kamery złapać biały rysik podany ręką, gdziekolwiek on jest, na bieżąco poprawiać błędy; sieć neuronowa, bez ręcznie pisanego algorytmu.
+Projekt, 2026-12-26 14:57. zmieniony 2026-12-26 15:02 (nasze metody, znikanie rysika). **Nic nie uruchomiono.** Zlecenie: ramię SO-101 ma z obrazu kamery złapać biały rysik podany ręką, gdziekolwiek on jest, na bieżąco poprawiać błędy; sieć neuronowa, bez ręcznie pisanego algorytmu.
 
 ## Zasada
 
-Jedna mała sieć. Co 0,1 s dostaje obraz i odczyty sześciu napędów, oddaje mały ruch sześciu napędów. Nie dostaje położenia rysika, modelu ramienia ani planu chwytu.
+Jedna mała sieć z krótką pamięcią (kilka ostatnich sekund). Co 0,1 s dostaje obraz, odczyty sześciu napędów i wiedzę o własnym ciele (niżej), oddaje mały ruch sześciu napędów. Nie dostaje położenia rysika, wymiarów ramienia z symulatora ani planu chwytu.
 
 | Co | Kto to daje |
 |---|---|
@@ -13,6 +13,33 @@ Jedna mała sieć. Co 0,1 s dostaje obraz i odczyty sześciu napędów, oddaje m
 | Bezpieczne granice ruchu, kolejność trudności | program |
 
 Metoda: uczenie ze wzmocnieniem z obrazu (rodzina SAC). Pierwowzór: Squint (arXiv 2602.21203): SO-101 uczony od zera z obrazu, 15 min na jednej karcie RTX 3090, 96% w symulacji i 73 z 80 prób na prawdziwym ramieniu. **Różnice:** tam klocki i puszki, nieruchome, tylko kamera na nadgarstku, obraz 16×16. Cienkiego ani ruchomego przedmiotu tam nie było, więc wynik nie przenosi się wprost.
+
+## Nasze metody w tym zadaniu
+
+| Metoda | Co u nas pokazała | Jak jej używam |
+|---|---|---|
+| **Wiedza o własnym ciele** (jednostki C, E31) | po zmianach +2,4 celu na 40 ruchów wobec klasycznego serwa, po utracie napędu +3,0; POTWIERDZONE | ramię najpierw rusza się samo i uczy się, co robi każda komenda; sieć dostaje na wejściu „ten ruch przesunie mój chwytak w obrazie tak”. Po zmianie poprawia się w kilka ruchów, bez nowej nauki całej sieci |
+| **Tylko różnica przewidywań** („kotwica”, E30) i douczanie ciała w trakcie życia (E33) | +4,0 celu po zmianie napędów; błąd położenia mniejszy o ok. 36%; POTWIERDZONE | ciało mówi, o ile chwytak się przesunie, a nie gdzie jest; douczane na bieżąco |
+| **Zamiar i nauka na własnych porażkach** (FLOWER, E26.1C) | w świecie 2D, gdzie kredkę trzeba chwycić: 13 z 24 światów, 12 innych reguł 0 z 24. Na robocie powtarzalna sytuacja: 5 z 16 żyć zamiast 1 z 16 (NIEROZSTRZYGNIĘTE) | to samo położenie rysika powtarzane kilka razy; prawie udane próby są punktem startu następnych. Zaliczone dopiero trzymanie przez 1 s, bo wcześniej nagradzałem podrzucanie |
+
+**Czego nie biorę, bo u nas nie pomogło:** pamięć dawnych światów (E31), odruch „stój, gdy nie widzisz” (E32), sama ciekawość (FLOWER, E26).
+
+**Granice:**
+- Wyniki C dotyczyły prowadzenia punktu na chwytaku do celu na obrazie, nie chwytania.
+- C musi widzieć punkt na własnym chwytaku. W nauce dostanie go z symulatora z zakłóceniami i zasłonięciami jak w prawdziwym śledzeniu, a egzamin użyje prawdziwego śledzenia obrazu.
+- Ciało nie powie, gdzie jest rysik trzymany przez człowieka. Powie tylko, gdzie jest chwytak i jak własny ruch zmienia widok z nadgarstka.
+
+**Porównanie:** A = zwykła sieć z obrazem, odczytami i pamięcią; B = A z naszymi metodami. Te same próby i ten sam czas. Jeśli B nie jest lepsze, piszę to wprost i zostaje prostsze A.
+
+## Gdy rysik zniknie z kadru
+
+Nie wpisuję gotowego odruchu; sieć ma się tego nauczyć z prób, w których rysik celowo znika:
+
+1. **Zasłoni go chwytak albo dłoń** na 0,5–2 s: dokończyć ruch na podstawie tego, co było widać przed chwilą.
+2. **Ręka wyjdzie poza kadr i wróci w innym miejscu:** nie gonić na ślepo, rozejrzeć się kamerą na nadgarstku, po powrocie rysika podjechać od nowa.
+3. **Rysik nie wróci:** ustawić się tak, żeby widzieć jak najwięcej, i czekać spokojnie.
+
+Skąd sieć wie, że to dobre: punkty za ponowne zobaczenie i złapanie rysika, kara za szybki ruch na ślepo i za dotknięcie dłoni. Pamięć kilku sekund mówi jej, gdzie rysik był i w którą stronę uciekał. D415 stoi nieruchomo, więc rozglądać się może tylko kamera na nadgarstku.
 
 ## Kamery
 
@@ -26,8 +53,9 @@ Metoda: uczenie ze wzmocnieniem z obrazu (rodzina SAC). Pierwowzór: Squint (arX
 1. Rysik nieruchomy w powietrzu, trzymany przez uproszczoną dłoń, blisko chwytaka.
 2. Rysik w dowolnym miejscu w zasięgu i pod różnym kątem.
 3. Dłoń powoli się rusza, do 5 cm/s.
-4. Rysik ucieka albo wypada: ramię ma spróbować jeszcze raz w tej samej próbie.
-5. Rysik leży na stole.
+4. Rysik znika z kadru (trzy przypadki wyżej).
+5. Rysik ucieka albo wypada: ramię ma spróbować jeszcze raz w tej samej próbie.
+6. Rysik leży na stole.
 
 W każdej próbie losowane: światło, tło, kolory, położenie kamer, grubość i długość rysika, tarcie, siła i opóźnienie napędów.
 
@@ -36,14 +64,14 @@ W każdej próbie losowane: światło, tło, kolory, położenie kamer, gruboś�
 ## Poprawianie błędów
 
 1. **W trakcie ruchu:** nowa decyzja 10 razy na sekundę z nowego obrazu.
-2. **Po chybieniu:** ponowna próba, ćwiczona w etapie 4.
-3. **Nauka na własnych błędach:** po zmianie (przesunięta kamera, cieńszy rysik, słabszy napęd) sieć dalej uczy się na swoich próbach. Porównanie: ta sama sieć zamrożona.
+2. **Po chybieniu:** ponowna próba, ćwiczona w etapie 5.
+3. **Po zmianie** (przesunięta kamera, słabszy napęd): najpierw w kilka ruchów poprawia się wiedza o ciele, potem wolniej sama sieć na swoich próbach. Porównanie: to samo ramię bez tej nauki.
 
 ## Sprawdzian (szkic; zamrożony przed egzaminem)
 
 - Zaliczone: rysik w chwytaku przez 1 s po puszczeniu przez dłoń, bez uderzenia dłoni, w 10 s.
-- Progi: etap 2 co najmniej 80%, etap 3 co najmniej 60%, na nowych położeniach i wyglądach, 3 niezależne nauki.
-- Kontrole: ruch losowy; ta sama sieć z zasłoniętym obrazem (musi wypaść dużo gorzej, inaczej nie patrzy).
+- Progi: etap 2 co najmniej 80%, etap 3 co najmniej 60%, etap 4 co najmniej 50% złapanych po powrocie rysika, na nowych położeniach i wyglądach, 3 niezależne nauki.
+- Kontrole: ruch losowy; ta sama sieć z zasłoniętym obrazem (musi wypaść dużo gorzej, inaczej nie patrzy); w etapie 4 sieć bez pamięci.
 
 ## Ryzyka
 
@@ -56,6 +84,6 @@ W każdej próbie losowane: światło, tło, kolory, położenie kamer, gruboś�
 
 Zmierzone 26.12, 3 procesy naraz: obraz 64×64 bez cieni 238/s na proces (z cieniami 60/s); fizyka ok. 380 razy szybsza od rzeczywistości na 1 rdzeniu. Wąskim gardłem jest obraz. Milion obrazów przy 5 procesach to ok. 14 min samego rysowania, o ile szybkość się utrzyma; czas nauki sieci niezmierzony.
 
-- **Pilotaż na Macu, 0 USD, do 5 procesów, limit 3 h:** scena z rysikiem i dłonią, testy, pomiar czasu nauki, etap 1.
-- **Bramka:** etap 1 co najmniej 50% na nowych położeniach. Bez tego nie idę dalej, tylko opisuję przyczynę.
+- **Pilotaż na Macu, 0 USD, do 5 procesów, limit 4 h:** scena z rysikiem i dłonią, testy, pomiar czasu nauki, etap 1 dla A i B. Jedno ziarno na wariant, więc to tylko sprawdzenie, czy działa, a nie dowód, który lepszy.
+- **Bramka:** A lub B łapie w etapie 1 co najmniej 50% na nowych położeniach. Bez tego nie idę dalej, tylko opisuję przyczynę.
 - **Potem** decyzja: dalej Mac czy wynajęta karta NVIDIA. Kod Squint i jego symulator wymagają NVIDIA (na Macu bez liczenia na karcie). Cena do sprawdzenia i osobnej zgody.
