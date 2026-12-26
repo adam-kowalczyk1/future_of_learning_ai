@@ -11,3 +11,4 @@
 - Sat Dec 26 16:50:50 CET 2026: pokaz na żywo dla użytkownika (waga z 7. min ruch3, ziarno 8888, 8 prób bez wybierania): 2 złapane, 4 uderzenia w dłoń, 2 upuszczone; ruch3 wstrzymany w sumie ok. 1,5 min. Kolejność od użytkownika: dokończyć i sprawdzić wersję z dwiema kamerami, potem trudniejszy etap z jedną kamerą
 - Sat Dec 26 16:53:38 CET 2026: etap 2 = tylko D415 na nadgarstku (decyzja użytkownika); policzona widoczność na starcie, dopisane do E34_PROJEKT.md
 - Sat Dec 26 17:00:49 CET 2026: D415 wstawiona do modelu wg zdjęcia; policzone, że pochylenie jej o ok. 25° w dół daje rysik w kadrze przy chwycie w 82% zamiast 37% położeń; bez nauki
+- Sat Dec 26 17:23:11 CET 2026: sprawdzian ustawiony w kolejce: ruszy sam po końcu ruch3, raz, na końcowej wadze, ziarno 5000
