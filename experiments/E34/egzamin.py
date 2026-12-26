@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
+import swiat
 import uczen as U
 
 WAR = dict(S1=dict(poziom=.3), S2=dict(poziom=1.0), S3=dict(poziom=1.0, ruch=.05), S4=dict(poziom=1.0, znika=1.0), SLEPY=dict(poziom=1.0), WOLNO=dict(poziom=1.0))
@@ -16,7 +17,7 @@ def proby(kl, siec, slepy=False, wolno=False):
     n = kl.n; kl.sw.reset(np.arange(n)); kl.nowe(np.arange(n))
     if wolno: kl.sw.vmax[:] = np.radians(20)
     i1, i2, c = kl.widok(); h = torch.zeros((1, n, siec.h), device=U.URZ); zyw = np.ones(n, bool); w = {k: np.zeros(n) for k in ("udane", "dlon", "upadl", "czas", "puszczony", "wybuch")}
-    for t in range(121):
+    for t in range(swiat.LIMIT + 1):
         if slepy: i1[:] = 0; i2[:] = 0
         a, h = siec.krok(i1, i2, c, h); _, _, _, f = kl.krok(a); w["czas"][zyw & (f["udane"] > 0) & (w["udane"] == 0)] = (t + 1) / 10
         for k in ("udane", "dlon", "upadl"): w[k][zyw] = np.maximum(w[k], f[k])[zyw]
