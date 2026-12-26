@@ -11,10 +11,14 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from nauczyciel import URZ, Aktor
-from oczy import H, HN, W, WN, Oczy
-from swiat import LIMIT, N_AKC, Swiat
+from oczy import D415, H, HN, W, WN, Oczy
+from swiat import N_AKC, Swiat
+
+if D415: from swiat2 import N_RUCH, SwiatD as Swiat
 
 N_POM = 13  # położenie rysika względem chwytaka 3, oś 3, położenie w świecie 3, czy puszczony 1, położenie dłoni względem chwytaka 3
+N_CEL = N_POM  # tyle liczb ma wzór odpowiedzi
+if D415: N_POM, N_CEL = 14, 15  # etap 2: + czy widać teraz; we wzorze jeszcze: czy rysik był już kiedyś widziany
 N_CIALO = 19  # 6 odczytów, 6 różnic cel–odczyt, 6 liczb poprzedniego ruchu, dozwolona prędkość: wszystko dostępne na prawdziwym ramieniu
 SZUM_ENK = np.radians(.3)
 
@@ -34,12 +38,12 @@ class Oko(nn.Module):
 class Uczen(nn.Module):
     """oczy: obraz → cechy (uczone w oko.py). Reszta: cechy + ciało → pamięć → ruch."""
     def __init__(s, h=512):
-        super().__init__(); s.h = h; s.o1, s.o2 = Oko(3, H, W), Oko(1, HN, WN); s.wid = nn.Sequential(nn.LazyLinear(512), nn.LayerNorm(512), nn.SiLU(), nn.Linear(512, 256), nn.LayerNorm(256), nn.SiLU()); s.zgad = nn.Linear(256, N_POM + N_AKC)
+        super().__init__(); s.h = h; s.o1 = Oko(3, H, W); s.o2 = None if D415 else Oko(1, HN, WN); s.wid = nn.Sequential(nn.LazyLinear(512), nn.LayerNorm(512), nn.SiLU(), nn.Linear(512, 256), nn.LayerNorm(256), nn.SiLU()); s.zgad = nn.Linear(256, N_POM + N_AKC)
         s.l = nn.Sequential(nn.LazyLinear(h), nn.LayerNorm(h), nn.SiLU()); s.g = nn.GRU(h, h, batch_first=True); s.akc = nn.Sequential(nn.Linear(h, 256), nn.SiLU(), nn.Linear(256, N_AKC)); s.pom = nn.Sequential(nn.Linear(h, 256), nn.SiLU(), nn.Linear(256, N_POM))
 
     def oczy(s, i1, i2, c):
         """[B,k,H,W] w 0..1 → cechy [B,256+N_POM] (opis i wprost zgadnięte położenie rysika)"""
-        w = s.wid(torch.cat([s.o1(i1 * 2 - 1), s.o2(i2 * 2 - 1), c], 1)); z = s.zgad(w); return torch.cat([w, z[:, :N_POM]], 1), z
+        w = s.wid(torch.cat([s.o1(i1 * 2 - 1), c] if D415 else [s.o1(i1 * 2 - 1), s.o2(i2 * 2 - 1), c], 1)); z = s.zgad(w); return torch.cat([w, z[:, :N_POM]], 1), z
 
     def ruch(s, f, c, h0, zer=None):
         """f [B,T,·], c [B,T,19], h0 [1,B,h], zer [B,T]: 1 = przed tym krokiem zaczęła się nowa próba."""
@@ -74,7 +78,7 @@ class Psuj:
 class Klasa:
     """Światy + kamery z opóźnieniem + znikanie rysika. Daje uczniowi dokładnie to, co da prawdziwe ramię."""
     def __init__(s, n, ziarno, procesy=int(os.environ.get("OCZY", 4)), znika=0.0, wyg=0, **kw):
-        s.sw = Swiat(n, ziarno, **kw); s.n, s.nq = n, s.sw.m0.nq; s.oczy = Oczy(n, s.nq, procesy, 400, wyg); s.r = np.random.default_rng(ziarno + 7); s.znika = znika
+        s.sw = Swiat(n, ziarno, **kw); s.n, s.nq = n, s.sw.m0.nq; s.oczy = Oczy(n, s.nq, procesy, 400, wyg); s.r = np.random.default_rng(ziarno + 7); s.znika = 0 if D415 else znika
         s.hist = np.repeat(s._teraz()[None], 4, 0); s.op1, s.op2 = s.r.integers(1, 3, n), s.r.integers(0, 2, n); s.ukryj = np.zeros((n, 2), int); s.nowe(np.arange(n))
 
     def _teraz(s): return np.concatenate([s.sw.stan[:, 1:1 + s.nq], s.sw.dp, s.sw.dq], 1)
@@ -97,7 +101,7 @@ class Klasa:
         if len(k): s.nowe(k)
         return o
 
-    def pomoc(s): w = s.sw; return np.concatenate([w.wek * 10, w.osg, w.p * 4, (w.eq[:, None] == 0), np.einsum("nij,ni->nj", w.R, w.dp - w.g) * 5], 1).astype(np.float32)
+    def pomoc(s): w = s.sw; return np.concatenate([w.wek * 10, w.osg, w.p * 4, (w.eq[:, None] == 0), np.einsum("nij,ni->nj", w.R, w.dp - w.g) * 5] + ([w.wid[:, None], w.tw[:, None] >= 0] if D415 else []), 1).astype(np.float32)
 
 
 T1 = lambda i: torch.as_tensor(i, device=URZ).permute(*range(i.ndim - 3), -1, -3, -2).contiguous().float() / 255
@@ -116,8 +120,13 @@ def nowy(p=None):
     return u
 
 
-def strata_pom(p, c):
-    """Błąd położenia liczy się tym mocniej, im bliżej rysika jest chwytak."""
+def nauczyciel(p):
+    a = Aktor(N_RUCH) if D415 else Aktor(); a.load_state_dict(torch.load(p, map_location="cpu")["akt"]); return a
+
+
+def strata_pom(p, c, teraz=False):
+    """Błąd położenia liczy się tym mocniej, im bliżej rysika jest chwytak. Etap 2: tylko gdy rysik jest w kadrze (`teraz`, oczy) albo był już widziany (pamięć)."""
+    if D415: w = c[..., 13:14] if teraz else c[..., 14:15]; e = F.smooth_l1_loss(p.contiguous(), c[..., :14], beta=.05, reduction="none"); v = w / (w.mean() + .02); return (e[..., :3] * v / (c[..., :3].norm(dim=-1, keepdim=True) + .3)).mean() + .3 * (e[..., 3:9] * v).mean() + .1 * (e[..., 9:13] * v).mean() + .1 * e[..., 13:].mean()
     w = 1 / (c[..., :3].norm(dim=-1, keepdim=True) + .3); e = F.smooth_l1_loss(p.contiguous(), c, beta=.05, reduction="none"); return (e[..., :3] * w).mean() + .3 * e[..., 3:].mean()
 
 
@@ -125,10 +134,10 @@ def main():
     """Oczy zamrożone; pamięć i ruch uczą się na własnych próbach, nauczyciel tylko mówi, co zrobiłby w każdej chwili.
     python uczen.py NAZWA ZIARNO MINUTY NAUCZYCIEL.pt SIEC.pt   (SIEC z oko.py albo wcześniejszego uczen.py)"""
     nazwa, ziarno, minuty = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]); kat = Path("logs/E34") / nazwa; kat.mkdir(parents=True, exist_ok=True); torch.manual_seed(ziarno); np.random.seed(ziarno)
-    N, TT, B, T, ROZ = 256, 2400, 128, 32, 8; na = Aktor().to("cpu"); na.load_state_dict(torch.load(sys.argv[4], map_location="cpu")["akt"]); p = torch.load(sys.argv[5], map_location=URZ); u = nowy(p["uczen"]); dalej = "krok" in p; razem = len(sys.argv) > 6 and sys.argv[6] == "razem"
-    if razem: TT = 700; PO = 80_000; O = [np.empty((PO, H, W, 3), np.uint8), np.empty((PO, HN, WN), np.uint8), np.empty((PO, N_CIALO), np.float32), np.empty((PO, N_POM), np.float32), np.empty((PO, N_AKC), np.float32)]; no = 0; po = [*u.o1.parameters(), *u.o2.parameters(), *u.wid.parameters(), *u.zgad.parameters()]; oo = torch.optim.AdamW(po, 3e-4, weight_decay=1e-4); so = []
+    N, TT, B, T, ROZ = 256, 2400, 128, 32, 8; na = nauczyciel(sys.argv[4]); p = torch.load(sys.argv[5], map_location=URZ); u = nowy(p["uczen"]); dalej = "krok" in p; razem = len(sys.argv) > 6 and sys.argv[6] == "razem"
+    if razem: TT = 700; PO = 80_000; O = [np.empty((PO, H, W, 3), np.uint8), np.empty((PO, HN, WN), np.uint8), np.empty((PO, N_CIALO), np.float32), np.empty((PO, N_CEL), np.float32), np.empty((PO, N_AKC), np.float32)]; no = 0; po = [*u.o1.parameters(), *(() if D415 else u.o2.parameters()), *u.wid.parameters(), *u.zgad.parameters()]; oo = torch.optim.AdamW(po, 3e-4, weight_decay=1e-4); so = []
     kl = Klasa(N, 200 + ziarno, znika=.25, wyg=20_000_000 * (ziarno + 1), poziom=1.0, ruch=.05, bank=8000, watki=2); ps = Psuj(N); par = [*u.l.parameters(), *u.g.parameters(), *u.akc.parameters(), *u.pom.parameters()]; op = torch.optim.AdamW(par, 5e-4, weight_decay=1e-4)
-    M = [torch.zeros((TT, N, k), device=URZ, dtype=d) for k, d in ((256 + N_POM, torch.float16), (N_CIALO, torch.float32), (N_AKC, torch.float32), (N_POM, torch.float32), (1, torch.float32))]
+    M = [torch.zeros((TT, N, k), device=URZ, dtype=d) for k, d in ((256 + N_POM, torch.float16), (N_CIALO, torch.float32), (N_AKC, torch.float32), (N_CEL, torch.float32), (1, torch.float32))]
     h = torch.zeros((1, N, u.h), device=URZ); zer = np.ones(N, np.float32); t = nu = 0; t0 = ost = time.time(); ud, st = [], []; caly = np.ones(N, bool); log = open(kat / "log.csv", "a"); log.write("minuta,decyzje,kroki_nauki,strata_ruchu,strata_pom,udane,dlon,upuszczone,prob\n"); kl.zacznij()
     while time.time() - t0 < minuty * 60:
         cz = (time.time() - t0) / (minuty * 60); lr = 5e-4 * min(1, (nu + 1) / 300) * (.03 + .97 * .5 * (1 + np.cos(np.pi * min(1, cz))))
@@ -140,9 +149,9 @@ def main():
         if razem and no > 6000:
             for g in oo.param_groups: g["lr"] = lr
             j = np.sort(kl.r.integers(0, min(no, PO), 512)); x1, x2, xc, xp, xa = (b[j] for b in O); xc, xp, xa = (torch.as_tensor(x, device=URZ) for x in (xc, xp, xa)); z = u.oczy(*Psuj(512)(T1(x1), T2(x2)), xc)[1]
-            l3 = strata_pom(z[:, :N_POM], xp) + .3 * F.smooth_l1_loss(z[:, N_POM:].contiguous(), xa, beta=.2); oo.zero_grad(); (1024 * l3).backward(); torch._foreach_div_([x.grad for x in po], 1024.0)
+            l3 = strata_pom(z[:, :N_POM], xp, True) + .3 * F.smooth_l1_loss(z[:, N_POM:].contiguous(), xa, beta=.2); oo.zero_grad(); (1024 * l3).backward(); torch._foreach_div_([x.grad for x in po], 1024.0)
             if torch.isfinite(nn.utils.clip_grad_norm_(po, 1.0)): oo.step()
-            if t % 10 == 0: e = (z[:, :3] - xp[:, :3]).norm(dim=1) * 100; so.append((e.median().item(), e[xp[:, :3].norm(dim=1) < .6].median().item()))
+            if t % 10 == 0: e = (z[:, :3] - xp[:, :3]).norm(dim=1) * 100; g = xp[:, 13] > 0 if D415 else xp[:, 0] < 1e9; so.append((e[g].median().item(), e[g & (xp[:, :3].norm(dim=1) < .6)].median().item()))
         i1, i2, c = kl.odbierz(); an = na(torch.as_tensor(kl.sw.obs()), False)[2].detach().numpy(); beta = 0 if dalej else max(0, 1 - cz * minuty / 3)
         with torch.no_grad():
             ct = torch.as_tensor(c, device=URZ); zt = torch.as_tensor(zer, device=URZ); f = u.oczy(*ps(T1(i1), T2(i2)), ct)[0]; a, _, h = u.ruch(f[:, None], ct[:, None], h * (1 - zt)[None, :, None]); a = a[:, 0].cpu().numpy()

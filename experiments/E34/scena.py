@@ -103,6 +103,7 @@ def model(ziarno=0, wyglad=False, losuj=True, d415=False):
         if "gripper_part" in m.file: continue
         if m.file not in _SIATKI: _SIATKI[m.file] = uprosc(KAT / "assets" / m.file)
         w, f = _SIATKI[m.file]; m.name = Path(m.file).stem; m.file = ""; m.uservert, m.userface = w.ravel(), f.ravel(); m.inertia = mujoco.mjtMeshInertia.mjMESH_INERTIA_CONVEX
+    if d415 and wyglad: _wzory(sp)
     if not wyglad:
         for g in list(sp.geoms):
             if g.contype == 0 and g.conaffinity == 0 and g.name not in ("rysik",) and not (g.mass > 0): sp.delete(g)
@@ -123,12 +124,42 @@ def model(ziarno=0, wyglad=False, losuj=True, d415=False):
     return m
 
 
+N_WZ = 32
+
+
+def _wzory(sp):
+    """Etap 2: wzorzyste tła (jak podkładka na prawdziwym biurku), ściany dookoła i kartki. Kolor i przydział losuje `_wyglad`."""
+    r = np.random.default_rng(77); n = 256; y, x = np.mgrid[:n, :n] / n
+    def szum(k): F = np.fft.fft2(r.normal(size=(n, n))); f = np.hypot(np.fft.fftfreq(n)[:, None], np.fft.fftfreq(n)[None]) * n; z = np.fft.ifft2(F * np.exp(-(f / k) ** 2)).real; return z / z.std()
+    for i in range(N_WZ):
+        p = np.sort(r.uniform(0, 1, (4, 1)), 0) * 255 * (1 + r.normal(0, .12, (4, 3))); k = r.uniform(4, 30); a = szum(k); w = p[np.digitize(a, [-.6, .1, .8])]
+        if i % 4 == 1: q = r.uniform(4, 25); w = p[((np.floor(x * q + .3 * a * r.random()) + (np.floor(y * q) if r.random() < .5 else 0)) % 2 * 3).astype(int)]  # pasy, szachownica
+        if i % 4 == 2: w = p[3 * (np.abs(szum(k * .6)) < r.uniform(.1, .3)).astype(int)]                                                                # cienkie, kręte linie
+        if i % 4 == 3: w = p[2] + (p[3] - p[2]) * (np.sin(40 * x + 2 * szum(3)) * .3 + szum(60) * .1)[..., None]                                         # słoje, tkanina
+        t = sp.add_texture(); t.name = f"wz{i}"; t.type = mujoco.mjtTexture.mjTEXTURE_2D; t.width = t.height = n; t.nchannel = 3; t.data = np.clip(w, 0, 255).astype(np.uint8).tobytes()
+        m = sp.add_material(); m.name = f"wz{i}"; m.textures[mujoco.mjtTextureRole.mjTEXROLE_RGB] = f"wz{i}"; m.texuniform = True; m.texrepeat = [q := r.uniform(1.5, 5), q]; m.specular = .1
+    B = mujoco.mjtGeom.mjGEOM_BOX
+    for nz, s, p in [("tlo0", [.01, 2, 1.6], [1.6, 0, .6]), ("tlo1", [1.6, .01, 1.6], [.3, 1.5, .6]), ("tlo2", [1.6, .01, 1.6], [.3, -1.5, .6]), ("tlo3", [2, 2, .01], [.3, 0, -.75])] + [(f"kartka{i}", [.1, .07, .0005], [0, 0, -1]) for i in range(4)]:
+        g = sp.worldbody.add_geom(); g.name, g.type, g.size, g.pos, g.contype, g.conaffinity, g.group = nz, B, s, p, 0, 0, 2
+
+
+def _wyglad_d415(m, r):
+    """Mebel, podłoga, stół: raz gładkie, raz we wzór; na stole jasne kartki i ciemne rzeczy."""
+    def los(n, p):
+        g = m.geom(n).id; wz = r.random() < p; m.geom_matid[g] = m.material(f"wz{r.integers(N_WZ)}").id if wz else -1; m.geom_rgba[g] = [*((np.ones(3) * r.uniform(.4, 1.1) * (1 + r.normal(0, .06, 3))).clip(0, 1) if wz else (r.uniform(0, 1, 3) if r.random() < .4 else np.clip(r.uniform(.02, 1) + r.normal(0, .04, 3), 0, 1))), 1]
+    for n, p in (("stol", .7), ("sciana", .3), ("tlo0", .5), ("tlo1", .5), ("tlo2", .5), ("tlo3", .6)): los(n, p)
+    for i in range(4):
+        if r.random() < .5: continue
+        g = m.geom(f"kartka{i}").id; h = r.uniform(.0005, .012); m.geom_size[g] = [r.uniform(.03, .16), r.uniform(.01, .11), h]; m.geom_pos[g] = [r.uniform(-.05, .6), r.uniform(-.5, .5), -.0022 + h + .0004 * i]; a = r.uniform(0, 3.1); m.geom_quat[g] = [np.cos(a / 2), 0, 0, np.sin(a / 2)]
+        m.geom_rgba[g] = [*np.clip((r.uniform(.8, 1) if r.random() < .6 else r.uniform(.02, .3)) + r.normal(0, .02, 3), 0, 1), 1]
+
+
 def _patrz(poz, cel, obrot=0.0):
     z = np.asarray(poz, float) - cel; z /= np.linalg.norm(z); x = np.cross([0, 0, 1], z); x /= np.linalg.norm(x); R = np.stack([x, np.cross(z, x), z], 1)
     c, s = np.cos(obrot), np.sin(obrot); q = np.zeros(4); mujoco.mju_mat2Quat(q, (R @ np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])).ravel()); return q
 
 
-POLA = ("mat_rgba", "geom_rgba", "geom_size", "geom_pos", "geom_quat", "light_diffuse", "light_pos", "light_dir", "cam_pos", "cam_quat", "cam_fovy")
+POLA = ("mat_rgba", "geom_rgba", "geom_size", "geom_pos", "geom_quat", "light_diffuse", "light_pos", "light_dir", "cam_pos", "cam_quat", "cam_fovy", "geom_matid")
 
 
 def wyglady(m, ziarna):
@@ -166,7 +197,7 @@ def _wyglad(m, r):
     k = m.camera("stala").id; a = r.uniform(-.6, .6); o = r.uniform(.6, .85)  # kamera przed ramieniem, trochę z boku, jak boczna z 23.12
     m.cam_pos[k] = [.12 + o * np.cos(a), o * np.sin(a), r.uniform(.2, .5)]; m.cam_quat[k] = _patrz(m.cam_pos[k], np.array([.15, 0, .15]) + r.uniform(-.03, .03, 3), r.normal(0, .03)); m.cam_fovy[k] = r.uniform(40, 45)
     k = m.camera("wrist_cam").id; m.cam_pos[k] += r.uniform(-.006, .006, 3); q = np.r_[1, (KAM_NADG + r.normal(0, .05, 3)) / 2]; mujoco.mju_mulQuat(m.cam_quat[k], m.cam_quat[k].copy(), q / np.linalg.norm(q)); m.cam_fovy[k] = r.uniform(69, 83)
-    if mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, "d415") >= 0: m.cam_fovy[k] = r.uniform(41, 44)
+    if mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, "d415") >= 0: m.cam_fovy[k] = r.uniform(41, 44); _wyglad_d415(m, r)
 
 
 if __name__ == "__main__":
