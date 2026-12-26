@@ -20,7 +20,7 @@ def _quat(R):
 
 class Swiat:
     def __init__(s, n, ziarno=0, watki=5, modele=None, poziom=0.0, ruch=0.0, bank=4000):
-        s.n, s.r = n, np.random.default_rng(ziarno); s.poziom, s.ruch = poziom, ruch
+        s.n, s.r = n, np.random.default_rng(ziarno); s.poziom, s.ruch, s.lmin = poziom, ruch, .5  # lmin = 1 w egzaminie: zawsze start z pozy gotowości
         s.m = modele or [model(1000 * ziarno + i) for i in range(n)]
         m = s.m0 = s.m[0]; s.d = [mujoco.MjData(m) for _ in range(watki)]; s.w = mujoco.MjData(m); s.ro = rollout.Rollout(nthread=watki)
         s.qa = np.array([m.joint(k).qposadr[0] for k in STAWY]); s.va = np.array([m.joint(k).dofadr[0] for k in STAWY]); s.ra = m.joint("rysik").qposadr[0]
@@ -46,7 +46,7 @@ class Swiat:
         out = []; r = s.r
         while len(out) < ile:
             q = r.uniform(s.lo, s.hi); q[0] = r.uniform(-1.2, 1.2); q[5] = r.uniform(.6, 1.1)
-            a = [r.uniform(0.0, .055), r.choice([-1, 1]), r.normal(0, .25), r.normal(0, .15)]; kat = r.uniform(-1.3, 1.3); z = r.uniform(.035, .055)
+            a = [r.uniform(.01, .06), r.choice([-1, 1]), r.normal(0, .25), r.normal(0, .15)]; kat = r.uniform(-1.3, 1.3); z = r.uniform(.035, .055)
             p, o, dp, dq, g = s._uklad(q, z, a, kat); R = np.hypot(*g[:2])
             if not (.14 < R < .38 and .05 < g[2] < .36 and g[0] > .05 and dp[2] > .05 and min(p[2] - abs(o[2]) * DL / 2, 9) > .015 and np.hypot(*dp[:2]) > R - .03): continue
             if s._wolne(q, p, dq, dp, dq): out.append(np.r_[q, z, a, kat])
@@ -57,7 +57,7 @@ class Swiat:
         for i in idx:
             while True:
                 c = s.cele[r.integers(len(s.cele))]; q1, z, a, kat = c[:6], c[6], c[7:11], c[11]
-                p, o, dp, dq, _ = s._uklad(q1, z, a, kat); l = r.uniform(.5 * s.poziom, s.poziom); dom = GOTOWY + r.normal(0, .25, 6); dom[0] = r.uniform(-1, 1)
+                p, o, dp, dq, _ = s._uklad(q1, z, a, kat); l = r.uniform(s.lmin * s.poziom, s.poziom); dom = GOTOWY + r.normal(0, .25, 6); dom[0] = r.uniform(-1, 1)
                 ok = False
                 for _ in range(8):
                     q0 = (1 - l) * q1 + l * dom + r.normal(0, .1 + .1 * l, 6); q0[5] = r.uniform(.6, 1.2); q0 = np.clip(q0, s.lo + .02, s.hi - .02)
@@ -73,9 +73,9 @@ class Swiat:
     # --- odczyty
     def _cechy(s):
         x = s.x; s.g = x[:, 0:3]; s.R = np.stack([x[:, 3:6], x[:, 6:9], x[:, 9:12]], 2); s.p, s.o = x[:, 12:15], x[:, 15:18]
-        a, b = -s.tz + .032, np.full(s.n, DL / 2 - .016); w = np.clip(((s.g - s.p) * s.o).sum(1), a, b); w = np.where(s.eq > 0, w, np.clip(((s.g - s.p) * s.o).sum(1), -b, b))
+        a, b = -s.tz + .045, np.full(s.n, DL / 2 - .016); w = np.clip(((s.g - s.p) * s.o).sum(1), a, b); w = np.where(s.eq > 0, w, np.clip(((s.g - s.p) * s.o).sum(1), -b, b))
         s.wek = np.einsum("nij,ni->nj", s.R, s.p + w[:, None] * s.o - s.g); s.osg = np.einsum("nij,ni->nj", s.R, s.o); s.odl = np.linalg.norm(s.wek, axis=1)
-        s.k1, s.k2 = x[:, 21] > 0, x[:, 25] > 0; s.oba = s.k1 & s.k2 & (s.odl < .035)
+        s.k1, s.k2 = x[:, 21] > 0, x[:, 25] > 0; s.oba = s.k1 & s.k2 & (s.odl < .05)
 
     def obs(s):
         dl = np.einsum("nij,ni->nj", s.R, s.dp - s.g); vr = np.einsum("nij,ni->nj", s.R, s.p - s.pp) / KROK
@@ -99,10 +99,11 @@ class Swiat:
         s.trz = np.where((s.eq == 0) & s.oba & ~pusc, s.trz + 1, 0); nowy = (s.trz >= 10) & (s.udane == 0); s.udane[nowy] = 1
         dlon = np.linalg.norm(s.x[:, 30:33], axis=1) * (s.x[:, 29] > 0); stol = s.x[:, 33] > 0
         upadl = (s.eq == 0) & ~s.oba & ((s.p[:, 2] < .04) | (s.odl > .08)); zly = ~np.isfinite(s.stan).all(1) | (np.abs(s.stan) > 1e3).any(1) | (np.abs(s.stan[:, 0] - s.t * KROK) > .01)  # po wybuchu MuJoCo po cichu zeruje świat i zegar
+        uderz = dlon > 2  # człowiek cofa rękę: próba skończona
         ust = 1 - np.abs(s.osg[:, 1]); blisko = np.exp(-s.odl / .03)
-        rew = .3 * np.exp(-s.odl / .08) + .3 * blisko * (1 - ust) + .3 * s.oba + 1.2 * (s.trz > 0) - .3 * np.clip(dlon / 2, 0, 1) * (s.eq > 0) - .1 * stol - .01 * (akc ** 2).sum(1) - .02 * ((akc - s.akc) ** 2).sum(1) - 2 * upadl
-        s.zle = getattr(s, 'zle', 0) + int(zly.sum()); s.akc = akc; kon = upadl | zly; uc = (s.t >= LIMIT) | (s.trz >= 25)
-        info = dict(udane=s.udane.copy(), koniec=kon | uc, upadl=upadl, dlon=dlon > 2)
+        rew = .3 * np.exp(-s.odl / .08) + .3 * blisko * (1 - ust) + .3 * s.oba + 1.2 * (s.trz > 0) - 1.5 * np.clip(dlon, 0, 1) - .1 * stol - .02 * (akc ** 2).sum(1) - .06 * ((akc - s.akc) ** 2).sum(1) - 5 * upadl - 5 * uderz
+        s.zle = getattr(s, 'zle', 0) + int(zly.sum()); s.akc = akc; kon = upadl | zly | uderz; uc = (s.t >= LIMIT) | (s.trz >= 25)
+        info = dict(udane=s.udane.copy(), koniec=kon | uc, upadl=upadl, dlon=uderz)
         o2 = np.nan_to_num(s.obs(), nan=0, posinf=0, neginf=0); f = np.flatnonzero(kon | uc)
         if len(f): s.reset(f)
         return np.nan_to_num(rew).astype(np.float32), kon.astype(np.float32), o2, info

@@ -32,7 +32,7 @@ def ocena(akt, sw, ile=121):
         with torch.no_grad(): a = akt(torch.as_tensor(o, device=URZ), False)[2].cpu().numpy()
         _, _, o, i = sw.krok(a); cz[zyw & (i["udane"] > 0) & np.isnan(cz)] = (k + 1) * .1; ud[zyw] = np.maximum(ud, i["udane"])[zyw]; up[zyw] = i["upadl"][zyw]; dl[zyw] = np.maximum(dl, i["dlon"])[zyw]; zyw &= ~i["koniec"]
         if not zyw.any(): break
-    return ud.mean(), up.mean(), dl.mean(), np.nanmedian(cz) if ud.any() else np.nan
+    return (ud * (dl == 0)).mean(), up.mean(), dl.mean(), np.nanmedian(cz) if ud.any() else np.nan
 
 
 def main():
@@ -52,7 +52,7 @@ def main():
         dobre = np.flatnonzero(~i["koniec"] | (kon > 0)); n = len(dobre); g = torch.as_tensor((wsk + np.arange(n)) % POJ, device=URZ); td = torch.as_tensor(dobre, device=URZ)
         for b, v in zip(pam, (to, a, torch.as_tensor(r[:, None], device=URZ), torch.as_tensor(kon[:, None], device=URZ), torch.as_tensor(o2, device=URZ))): b[g] = v[td]
         wsk = (wsk + n) % POJ; pel = min(POJ, pel + n); o = o2; krok += 1; nag.append(r.mean())
-        if i["koniec"].any(): kk = i["koniec"].sum(); w = min(1, kk / 400); srv = (1 - w) * srv + w * i["udane"][i["koniec"]].mean(); licz += kk
+        if i["koniec"].any(): kk = i["koniec"].sum(); w = min(1, kk / 400); srv = (1 - w) * srv + w * (i["udane"] * ~i["dlon"])[i["koniec"]].mean(); licz += kk
         if licz > 1500 and srv > .7:
             licz = 0
             if sw.poziom < 1: sw.poziom = min(1, sw.poziom + .1)

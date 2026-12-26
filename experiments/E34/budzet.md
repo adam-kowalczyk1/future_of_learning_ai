@@ -1,2 +1,5 @@
 - START Sat Dec 26 15:04:32 CET 2026: zgoda użytkownika na pilotaż E34 bez limitu czasu („póki ty nie będziesz zadowolony”), 0 USD, ≤5 procesów, tylko symulacja
 - Sat Dec 26 15:07:32 CET 2026: użytkownik: rysik = Apple Pencil (biały); raport o stanie o 20:00, potem można pracować dalej
+- Sat Dec 26 15:15:53 CET 2026: nauczyciel proba0 zatrzymany po ok. 5 min (za często trąca dłoń), dalej naucz1 z większą karą za dłoń
+- Sat Dec 26 15:26:54 CET 2026: naucz2: uderzenie dłoni kończy próbę, większe kary za szarpanie i zgubienie, chwyt dalej od palców
+- Sat Dec 26 15:36:17 CET 2026: uczen1 start, 70 min, nauczyciel_v1 (naucz2 po 8 min)

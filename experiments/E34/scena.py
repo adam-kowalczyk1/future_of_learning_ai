@@ -69,17 +69,14 @@ DODATKI = """
 """
 
 
-def _xml(r, wyglad):
+def _xml(wyglad):
     t = (KAT / "so101.xml").read_text()
     t = t.replace('meshdir="assets"', f'meshdir="{KAT}/assets"')
     t = t.replace('<site group="3" name="gripperframe"', f'<site group="4" name="chwyt" pos="{CHWYT[0]} {CHWYT[1]} {CHWYT[2]}"/><site group="3" name="gripperframe"')
     t = t.replace('<default class="so101">', '<default class="ozdoba"><geom contype="0" conaffinity="0" group="2"/></default><default class="dlon"><geom group="1" material="skora" condim="1" friction="0.4"/></default><default class="so101">', 1)
     g = ""
-    if wyglad:  # graty na stole i przy ścianie: sieć ma nie mylić ich z rysikiem
-        for i in range(r.integers(0, 7)):
-            p = (r.uniform(-0.3, 0.6), r.choice([-1, 1]) * r.uniform(0.3, 0.6), 0) if r.random() < .5 else (-0.3, r.uniform(-0.8, 0.8), r.uniform(0, 0.6))
-            s = r.uniform(0.004, 0.08, 3); k = r.uniform(0, 1, 3) if r.random() < .6 else np.full(3, r.uniform(.7, 1))
-            g += f'<geom class="ozdoba" type="{r.choice(["box", "cylinder", "capsule"])}" size="{s[0]} {s[1]} {s[2]}" pos="{p[0]} {p[1]} {p[2] + s[2]}" euler="0 0 {r.uniform(0, 3)}" rgba="{k[0]} {k[1]} {k[2]} 1"/>\n'
+    if wyglad:  # graty przy ścianie i na stole (położenie i kolor losuje `_wyglad`): sieć ma nie mylić ich z rysikiem
+        for i in range(10): g += f'<geom name="grat{i}" class="ozdoba" type="{("box", "cylinder", "capsule")[i % 3]}" size="0.01 0.01 0.01" pos="0 0 -1"/>\n'
     d = DODATKI.replace("%GRATY%", g).replace("%R%", str(PROM)).replace("%HC%", str(DL / 2 - PROM))
     return t.replace("</mujoco>", d + "</mujoco>")
 
@@ -90,7 +87,7 @@ _SIATKI = {}
 def model(ziarno=0, wyglad=False, losuj=True):
     """wyglad=False: sama fizyka (bez ozdób, szybka). wyglad=True: do rysowania. To samo ziarno → ta sama fizyka."""
     rf, rw = np.random.default_rng([34, ziarno]), np.random.default_rng([35, ziarno])
-    sp = mujoco.MjSpec.from_string(_xml(rw, wyglad))
+    sp = mujoco.MjSpec.from_string(_xml(wyglad))
     for m in sp.meshes:
         if "gripper_part" in m.file: continue
         if m.file not in _SIATKI: _SIATKI[m.file] = uprosc(KAT / "assets" / m.file)
@@ -100,6 +97,7 @@ def model(ziarno=0, wyglad=False, losuj=True):
             if g.contype == 0 and g.conaffinity == 0 and g.name not in ("rysik",) and not (g.mass > 0): sp.delete(g)
     m = sp.compile()
     m.opt.timestep = KROK / PODKROKI
+    m.stat.extent = .6; m.vis.map.znear = .008; m.vis.map.zfar = 12  # bez tego kamera na nadgarstku ucinała rysik z bliska
     u = (lambda a, b, n=None: rf.uniform(a, b, n)) if losuj else (lambda a, b, n=None: np.full(n, (a + b) / 2) if n else (a + b) / 2)
     kp = u(15, 40, 6); kv = u(0.6, 1.6, 6); F = u(1.6, 2.9, 6); F[5] = u(0.35, 0.9)
     kp[5] = u(8, 20); kv[5] = u(.3, .8)
@@ -119,6 +117,23 @@ def _patrz(poz, cel, obrot=0.0):
     c, s = np.cos(obrot), np.sin(obrot); q = np.zeros(4); mujoco.mju_mat2Quat(q, (R @ np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])).ravel()); return q
 
 
+POLA = ("mat_rgba", "geom_rgba", "geom_size", "geom_pos", "geom_quat", "light_diffuse", "light_pos", "light_dir", "cam_pos", "cam_quat", "cam_fovy")
+
+
+def wyglady(m, ziarna):
+    """Wiele wyglądów na jednym modelu do rysowania: lista słowników {pole: tablica}; `ustaw` podmienia je w miejscu."""
+    baza = {p: getattr(m, p).copy() for p in POLA}; out = []
+    for z in ziarna:
+        for p in POLA: getattr(m, p)[:] = baza[p]
+        _wyglad(m, np.random.default_rng([35, int(z)])); out.append({p: getattr(m, p).copy() for p in POLA} | dict(a=m.vis.headlight.ambient.copy(), d=m.vis.headlight.diffuse.copy()))
+    return out
+
+
+def ustaw(m, w):
+    for p in POLA: getattr(m, p)[:] = w[p]
+    m.vis.headlight.ambient[:], m.vis.headlight.diffuse[:] = w["a"], w["d"]
+
+
 def _wyglad(m, r):
     """Wygląd wokół prawdziwego stanowiska z 23.12: białe ramię, czarny stół, jasne drzwi; do tego losowe odchyłki."""
     def mat(n, k): m.mat_rgba[m.material(n).id, :3] = np.clip(k, 0, 1)
@@ -130,8 +145,13 @@ def _wyglad(m, r):
     mat("stol", szary(.02, .2, .02) if r.random() < .7 else r.uniform(0, 1, 3)); mat("sciana", szary(.5, .95) if r.random() < .7 else r.uniform(0, 1, 3))
     mat("skora", np.array([.80, .58, .47]) * r.uniform(.35, 1.2) + r.normal(0, .03, 3)); mat("rekaw", r.uniform(0, 1, 3) if r.random() < .5 else szary(.02, .2, .02))
     mat("bialy", szary(.85, 1., .015)); m.geom_rgba[m.geom("konc").id] = [*np.clip(szary(.35, 1., .02), 0, 1), 1] ; m.geom_matid[m.geom("konc").id] = -1
+    for i in range(10):
+        if r.random() < .45: continue
+        k = m.geom(f"grat{i}").id; s = r.uniform(.004, .07, 3); m.geom_size[k] = s; m.geom_rgba[k] = [*(r.uniform(0, 1, 3) if r.random() < .6 else szary(.7, 1)), 1]
+        m.geom_pos[k] = [r.uniform(-.3, .5), r.choice([-1, 1]) * r.uniform(.32, .6), s[2]] if r.random() < .5 else [-.3, r.uniform(-.8, .8), r.uniform(0, .8)]
+        a = r.normal(size=4) if r.random() < .3 else np.array([np.cos(z := r.uniform(0, 3)), 0, 0, np.sin(z)]); m.geom_quat[k] = a / np.linalg.norm(a)
     m.light_diffuse[:] = r.uniform(.1, .9, (2, 1)) * (1 + r.normal(0, .05, (2, 3))); m.light_pos[:, :2] += r.uniform(-.8, .8, (2, 2)); m.light_dir[:] = np.array([.2, 0, .05]) - m.light_pos; m.light_dir[:] /= np.linalg.norm(m.light_dir, axis=1, keepdims=True)
-    m.vis.headlight.ambient[:] = r.uniform(.1, .45); m.vis.headlight.diffuse[:] = r.uniform(0, .35); m.light_castshadow[:] = 0
+    m.vis.headlight.ambient[:] = r.uniform(.1, .45); m.vis.headlight.diffuse[:] = r.uniform(0, .35); 
     k = m.camera("stala").id; a = r.uniform(-.6, .6); o = r.uniform(.6, .85)  # kamera przed ramieniem, trochę z boku, jak boczna z 23.12
     m.cam_pos[k] = [.12 + o * np.cos(a), o * np.sin(a), r.uniform(.2, .5)]; m.cam_quat[k] = _patrz(m.cam_pos[k], np.array([.15, 0, .15]) + r.uniform(-.03, .03, 3), r.normal(0, .03)); m.cam_fovy[k] = r.uniform(40, 45)
     k = m.camera("wrist_cam").id; m.cam_pos[k] += r.uniform(-.006, .006, 3); q = np.r_[1, r.normal(0, .05, 3) / 2]; mujoco.mju_mulQuat(m.cam_quat[k], m.cam_quat[k].copy(), q / np.linalg.norm(q)); m.cam_fovy[k] = r.uniform(70, 82)
