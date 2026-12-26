@@ -71,10 +71,12 @@ DODATKI = """
 
 
 def _d415(t):
-    """Jedyna kamera etapu 2. Ze zdjęcia ramienia (26.12.2026): miejsce i kierunek starej kamery, ok. 1–2 cm wyżej; obudowa 99 × 23 × 20 mm. Masa 72 g NIEPOTWIERDZONA (do zważenia)."""
-    p0 = np.array([-.00296, .05436, -.05310]); q = np.zeros(4); k = np.r_[1, KAM_NADG / 2]; mujoco.mju_mulQuat(q, np.array([.958280, -.285792, -.001556, .004547]), k / np.linalg.norm(k)); R = np.zeros(9); mujoco.mju_quat2Mat(R, q); R = R.reshape(3, 3)
-    p = p0 + .012 * R[:, 1]; g = p + .011 * R[:, 2]; s = lambda v: " ".join(f"{x:.6f}" for x in v); a = 'pos="-0.00296 0.05436 -0.05310"'; assert t.count(a) == 1
-    return t.replace(a, f'pos="{s(p)}"').replace('<body name="camera_mount">', f'<body name="camera_mount"><geom name="d415" class="collision_gripper" type="box" size="0.0495 0.0115 0.010" pos="{s(g)}" quat="{s(q)}" mass="0.072" friction="0.4"/>', 1)
+    """Jedyna kamera etapu 2. Położenie i kierunek dopasowane do prawdziwej klatki z D415 na ramieniu (26.12.2026 17:42, dopasuj_d415.py; obrys białej szczęki zgodny w 96%).
+    Obudowa 99 × 23 × 20 mm. Masa 72 g NIEPOTWIERDZONA (do zważenia)."""
+    p, q = np.array([-0.03174, 0.07274, -0.05611]), np.array([0.922859, -0.384735, 0.000988, 0.017579]); R = np.zeros(9); mujoco.mju_quat2Mat(R, q); R = R.reshape(3, 3); g = p - p[0] * np.array([1, 0, 0]) + .011 * R[:, 2]  # obiektyw koloru jest z boku obudowy, a obudowa na środku uchwytu
+    k = np.r_[1, -KAM_NADG / 2]; w = np.zeros(4); mujoco.mju_mulQuat(w, q, k / np.linalg.norm(k)); s = lambda v: " ".join(f"{x:.6f}" for x in v)  # `_wyglad` doda KAM_NADG, więc tu go odejmujemy
+    a = 'pos="-0.00296 0.05436 -0.05310"\n                    quat="0.958280 -0.285792 -0.001556 0.004547" fovy="61"'; assert t.count(a) == 1
+    return t.replace(a, f'pos="{s(p)}" quat="{s(w)}" fovy="42.5"').replace('<body name="camera_mount">', f'<body name="camera_mount"><geom name="d415" class="collision_gripper" type="box" size="0.0495 0.0115 0.010" pos="{s(g)}" quat="{s(q)}" mass="0.072" friction="0.4"/>', 1)
 
 
 def _xml(wyglad, d415=False):
@@ -164,7 +166,7 @@ def _wyglad(m, r):
     k = m.camera("stala").id; a = r.uniform(-.6, .6); o = r.uniform(.6, .85)  # kamera przed ramieniem, trochę z boku, jak boczna z 23.12
     m.cam_pos[k] = [.12 + o * np.cos(a), o * np.sin(a), r.uniform(.2, .5)]; m.cam_quat[k] = _patrz(m.cam_pos[k], np.array([.15, 0, .15]) + r.uniform(-.03, .03, 3), r.normal(0, .03)); m.cam_fovy[k] = r.uniform(40, 45)
     k = m.camera("wrist_cam").id; m.cam_pos[k] += r.uniform(-.006, .006, 3); q = np.r_[1, (KAM_NADG + r.normal(0, .05, 3)) / 2]; mujoco.mju_mulQuat(m.cam_quat[k], m.cam_quat[k].copy(), q / np.linalg.norm(q)); m.cam_fovy[k] = r.uniform(69, 83)
-    if mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, "d415") >= 0: m.cam_pos[k] += r.uniform(-1, 1, 3) * [.010, .008, .004]; m.cam_fovy[k] = r.uniform(41, 44)
+    if mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, "d415") >= 0: m.cam_fovy[k] = r.uniform(41, 44)
 
 
 if __name__ == "__main__":

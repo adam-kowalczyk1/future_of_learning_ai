@@ -12,3 +12,4 @@
 - Sat Dec 26 16:53:38 CET 2026: etap 2 = tylko D415 na nadgarstku (decyzja użytkownika); policzona widoczność na starcie, dopisane do E34_PROJEKT.md
 - Sat Dec 26 17:00:49 CET 2026: D415 wstawiona do modelu wg zdjęcia; policzone, że pochylenie jej o ok. 25° w dół daje rysik w kadrze przy chwycie w 82% zamiast 37% położeń; bez nauki
 - Sat Dec 26 17:23:11 CET 2026: sprawdzian ustawiony w kolejce: ruszy sam po końcu ruch3, raz, na końcowej wadze, ziarno 5000
+- Sat Dec 26 17:45:10 CET 2026: D415 dopasowana do prawdziwej klatki; w kolejce po sprawdzianie: nauczyciel d415_n1, 30 min

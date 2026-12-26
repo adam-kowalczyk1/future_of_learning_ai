@@ -102,3 +102,9 @@ Decyzja użytkownika: „Ja chciałem, żeby ta nowa D415 była na nadgarstku i 
 - Użytkownik przysłał zdjęcie: D415 jest zamocowana w miejscu starej kamery. Porównanie ze zdjęciem „na oko”: ten sam kierunek patrzenia, ok. 1–2 cm wyżej. Do potwierdzenia jedną klatką z D415 (gdzie w kadrze są szczęki).
 - W fizyce dodana obudowa (zderza się) i masa 72 g, niepotwierdzona, do zważenia. Kod: `scena.model(d415=True)`, `swiat2.py` (nauczyciel zna tylko to, co kamera już pokazała).
 - Sama geometria, 1500 położeń, ziarno 33, bez zasłaniania: rysik w kadrze w pozie chwytu 37%, na starcie 5%. Po pochyleniu kamery o 25° bardziej w dół: 82% i 11%. O 40°: 88% i 17%.
+
+### D415: ustawienie z prawdziwej klatki (2026-12-26 17:42)
+
+- Nagranie z D415 na ramieniu (12 s, 1280×720, 15 klatek/s, USB 2 przez hub; plik tylko lokalnie). Obrys szczęk dopasowany w symulacji: biała szczęka zgodna w 96%, czarna w 73% (prawdziwa jest grubsza). Obiektyw koloru jest ok. 3 cm w bok od środka chwytaka, kamera patrzy o ok. 12° bardziej w dół, niż przyjęto ze zdjęcia.
+- Geometria od nowa (1200 położeń, ziarno 33): rysik w kadrze w pozie chwytu 45%, blisko 26%, na starcie 8%. Pochylona o 10° więcej: 69%, 34%, 10%. Uczymy z ustawieniem, jakie jest.
+- Prawdziwe tło jest trudniejsze niż w symulacji: podkładka z gęstym jasno-czarnym wzorem, biała kartka, biała szczęka. Przed nauką ucznia trzeba losować wzorzyste tła.
