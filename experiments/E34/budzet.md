@@ -13,3 +13,4 @@
 - Sat Dec 26 17:00:49 CET 2026: D415 wstawiona do modelu wg zdjęcia; policzone, że pochylenie jej o ok. 25° w dół daje rysik w kadrze przy chwycie w 82% zamiast 37% położeń; bez nauki
 - Sat Dec 26 17:23:11 CET 2026: sprawdzian ustawiony w kolejce: ruszy sam po końcu ruch3, raz, na końcowej wadze, ziarno 5000
 - Sat Dec 26 17:45:10 CET 2026: D415 dopasowana do prawdziwej klatki; w kolejce po sprawdzianie: nauczyciel d415_n1, 30 min
+- Sat Dec 26 18:03:23 CET 2026: sprawdzian etapu 1: S1 68,3, S2 75,8 (próg 80, NIEZALICZONY), S3 74,1, S4 71,6, zasłonięte 0,0, 20°/s 71,2%; ruszył nauczyciel d415_n1
