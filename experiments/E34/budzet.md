@@ -8,3 +8,4 @@
 - Sat Dec 26 16:30:48 CET 2026: ruch1 zatrzymany (34% w nauce, 32% uderzeń dłoni), start ruch2: oczy i ruch razem, widzi też dłoń, 60 min
 - Sat Dec 26 16:36:13 CET 2026: kierunek kamery na nadgarstku poprawiony wg nagrania z 23.12 (przesunięcie szczęki), ruch2 od nowa, 75 min. Mac ciepły (stan 1), karta liczy ok. 4 razy wolniej po kilku sekundach
 - Sat Dec 26 16:41:23 CET 2026: ruch2 zatrzymany po 4 min (za mało nauki oczu na minutę), ruch3 dalej od tej wagi: 1 krok pamięci na 1 krok oczu (512 klatek), 70 min
+- Sat Dec 26 16:50:50 CET 2026: pokaz na żywo dla użytkownika (waga z 7. min ruch3, ziarno 8888, 8 prób bez wybierania): 2 złapane, 4 uderzenia w dłoń, 2 upuszczone; ruch3 wstrzymany w sumie ok. 1,5 min. Kolejność od użytkownika: dokończyć i sprawdzić wersję z dwiema kamerami, potem trudniejszy etap z jedną kamerą
