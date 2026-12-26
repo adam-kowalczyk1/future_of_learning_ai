@@ -18,8 +18,7 @@ def proby(kl, siec, slepy=False, wolno=False):
     i1, i2, c = kl.widok(); h = torch.zeros((1, n, siec.h), device=U.URZ); zyw = np.ones(n, bool); w = {k: np.zeros(n) for k in ("udane", "dlon", "upadl", "czas", "puszczony", "wybuch")}
     for t in range(121):
         if slepy: i1[:] = 0; i2[:] = 0
-        with torch.no_grad(): a, _, h = siec(U.T1(i1[:, None]), U.T2(i2[:, None]), torch.as_tensor(c[:, None], device=U.URZ), h)
-        _, _, _, f = kl.krok(a[:, 0].cpu().numpy()); w["czas"][zyw & (f["udane"] > 0) & (w["udane"] == 0)] = (t + 1) / 10
+        a, h = siec.krok(i1, i2, c, h); _, _, _, f = kl.krok(a); w["czas"][zyw & (f["udane"] > 0) & (w["udane"] == 0)] = (t + 1) / 10
         for k in ("udane", "dlon", "upadl"): w[k][zyw] = np.maximum(w[k], f[k])[zyw]
         w["puszczony"][zyw] = np.maximum(w["puszczony"], (kl.sw.eq == 0) | f["upadl"] | (f["udane"] > 0))[zyw]; zyw &= ~f["koniec"]
         if not zyw.any(): break
@@ -27,8 +26,7 @@ def proby(kl, siec, slepy=False, wolno=False):
     return w
 
 
-def wczytaj(p):
-    s = U.Uczen().to(U.URZ); s(torch.zeros(1, 1, 3, U.H, U.W, device=U.URZ), torch.zeros(1, 1, 1, U.HN, U.WN, device=U.URZ), torch.zeros(1, 1, U.N_CIALO, device=U.URZ), torch.zeros(1, 1, s.h, device=U.URZ)); s.load_state_dict(torch.load(p, map_location=U.URZ)["uczen"]); return s.eval()
+def wczytaj(p): return U.nowy(torch.load(p, map_location=U.URZ)["uczen"]).eval()
 
 
 def main():

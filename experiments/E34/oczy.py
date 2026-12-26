@@ -33,10 +33,14 @@ class Oczy:
             a, b = ctx.Pipe(); ctx.Process(target=_praca, args=(b, nz, n, nq, np.arange(k, n, procesy), ile_wyg, ziarno + 100_000 * k), daemon=True).start(); s.r.append(a)
         for a in s.r: a.recv()
 
-    def rysuj(s):
+    def zacznij(s):
         for a in s.r: a.send(1)
+
+    def odbierz(s):
         for a in s.r: a.recv()
         return s.I1, s.I2
+
+    def rysuj(s): s.zacznij(); return s.odbierz()
 
     def koniec(s):
         for a in s.r: a.send(0)

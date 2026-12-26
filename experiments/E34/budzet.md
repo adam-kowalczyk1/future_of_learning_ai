@@ -3,3 +3,4 @@
 - Sat Dec 26 15:15:53 CET 2026: nauczyciel proba0 zatrzymany po ok. 5 min (za często trąca dłoń), dalej naucz1 z większą karą za dłoń
 - Sat Dec 26 15:26:54 CET 2026: naucz2: uderzenie dłoni kończy próbę, większe kary za szarpanie i zgubienie, chwyt dalej od palców
 - Sat Dec 26 15:36:17 CET 2026: uczen1 start, 70 min, nauczyciel_v1 (naucz2 po 8 min)
+- Sat Dec 26 15:49:08 CET 2026: uczen1 zatrzymany po ok. 13 min: 1–2% złapanych, tylko ok. 450 kroków uczenia (obraz liczył się za wolno). Zmiana: osobno nauka patrzenia (oko), potem ruchu

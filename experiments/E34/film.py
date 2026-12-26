@@ -14,9 +14,8 @@ from scena import model, ustaw, wyglady
 def main():
     p = torch.load(sys.argv[1], map_location=U.URZ); ruch = float(sys.argv[3]) if len(sys.argv) > 3 else 0; n = int(sys.argv[4]) if len(sys.argv) > 4 else 6; cz = "uczen" in p
     kl = U.Klasa(n, 7777, 1, wyg=77_000_000, poziom=1.0, ruch=ruch, bank=300, watki=1); m = model(0, True, losuj=False); d = mujoco.MjData(m); wyg = wyglady(m, 77_000_000 + np.arange(400)); r = mujoco.Renderer(m, 240, 320); r.scene.flags[mujoco.mjtRndFlag.mjRND_SHADOW] = 0
-    i1, i2, c = kl.widok(); h = torch.zeros((1, n, 384), device=U.URZ)
-    if cz:
-        s = U.Uczen().to(U.URZ); s(U.T1(i1[:, None]), U.T2(i2[:, None]), torch.as_tensor(c[:, None], device=U.URZ), h); s.load_state_dict(p["uczen"]); s.eval()
+    i1, i2, c = kl.widok(); h = torch.zeros((1, n, 512), device=U.URZ)
+    if cz: s = U.nowy(p["uczen"]).eval()
     else: s = U.Aktor().to(U.URZ); s.load_state_dict(p["akt"])
     kl_f = [[] for _ in range(n)]; zyw = np.ones(n, bool); wyn = [""] * n; wk = kl.oczy.wk.copy()
     for t in range(121):
@@ -25,9 +24,9 @@ def main():
             ustaw(m, wyg[wk[i] % 400]); d.qpos[:], d.mocap_pos[0], d.mocap_quat[0] = S[i, :kl.nq], S[i, kl.nq:kl.nq + 3], S[i, kl.nq + 3:]; mujoco.mj_forward(m, d); k = []
             for q in ("stala", "wrist_cam"): r.update_scene(d, camera=q); k.append(r.render().copy())
             k[1] = np.repeat(cv2.cvtColor(k[1], cv2.COLOR_RGB2GRAY)[:, :, None], 3, 2); o = np.hstack(k).copy(); cv2.putText(o, "TRZYMA" if kl.sw.trz[i] >= 10 else ("puszczony" if kl.sw.eq[i] == 0 else f"{t / 10:.1f} s"), (8, 230), 0, .6, (0, 200, 60) if kl.sw.trz[i] >= 10 else (255, 160, 0), 2); kl_f[i].append(o)
-        with torch.no_grad():
-            if cz: a, _, h = s(U.T1(i1[:, None]), U.T2(i2[:, None]), torch.as_tensor(c[:, None], device=U.URZ), h); a = a[:, 0].cpu().numpy()
-            else: a = s(torch.as_tensor(kl.sw.obs(), device=U.URZ), False)[2].cpu().numpy()
+        if cz: a, h = s.krok(i1, i2, c, h)
+        else:
+            with torch.no_grad(): a = s(torch.as_tensor(kl.sw.obs(), device=U.URZ), False)[2].cpu().numpy()
         inf = kl.krok(a)[3]; k = zyw & inf["koniec"]
         for i in np.flatnonzero(k): wyn[i] = "złapany" if inf["udane"][i] else "nieudane"
         zyw &= ~inf["koniec"]; i1, i2, c = kl.widok()
