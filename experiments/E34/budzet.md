@@ -4,3 +4,6 @@
 - Sat Dec 26 15:26:54 CET 2026: naucz2: uderzenie dłoni kończy próbę, większe kary za szarpanie i zgubienie, chwyt dalej od palców
 - Sat Dec 26 15:36:17 CET 2026: uczen1 start, 70 min, nauczyciel_v1 (naucz2 po 8 min)
 - Sat Dec 26 15:49:08 CET 2026: uczen1 zatrzymany po ok. 13 min: 1–2% złapanych, tylko ok. 450 kroków uczenia (obraz liczył się za wolno). Zmiana: osobno nauka patrzenia (oko), potem ruchu
+- Sat Dec 26 16:22:35 CET 2026: koniec oko1, start ruch1 (45 min)
+- Sat Dec 26 16:30:48 CET 2026: ruch1 zatrzymany (34% w nauce, 32% uderzeń dłoni), start ruch2: oczy i ruch razem, widzi też dłoń, 60 min
+- Sat Dec 26 16:36:13 CET 2026: kierunek kamery na nadgarstku poprawiony wg nagrania z 23.12 (przesunięcie szczęki), ruch2 od nowa, 75 min. Mac ciepły (stan 1), karta liczy ok. 4 razy wolniej po kilku sekundach

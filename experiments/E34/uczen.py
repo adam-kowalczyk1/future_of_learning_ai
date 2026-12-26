@@ -14,7 +14,7 @@ from nauczyciel import URZ, Aktor
 from oczy import H, HN, W, WN, Oczy
 from swiat import LIMIT, N_AKC, Swiat
 
-N_POM = 10
+N_POM = 13  # położenie rysika względem chwytaka 3, oś 3, położenie w świecie 3, czy puszczony 1, położenie dłoni względem chwytaka 3
 N_CIALO = 19  # 6 odczytów, 6 różnic cel–odczyt, 6 liczb poprzedniego ruchu, dozwolona prędkość: wszystko dostępne na prawdziwym ramieniu
 SZUM_ENK = np.radians(.3)
 
@@ -97,7 +97,7 @@ class Klasa:
         if len(k): s.nowe(k)
         return o
 
-    def pomoc(s): w = s.sw; return np.concatenate([w.wek * 10, w.osg, w.p * 4, (w.eq[:, None] == 0)], 1).astype(np.float32)
+    def pomoc(s): w = s.sw; return np.concatenate([w.wek * 10, w.osg, w.p * 4, (w.eq[:, None] == 0), np.einsum("nij,ni->nj", w.R, w.dp - w.g) * 5], 1).astype(np.float32)
 
 
 T1 = lambda i: torch.as_tensor(i, device=URZ).permute(*range(i.ndim - 3), -1, -3, -2).contiguous().float() / 255
@@ -106,7 +106,13 @@ T2 = lambda i: torch.as_tensor(i, device=URZ).unsqueeze(-3).float() / 255
 
 def nowy(p=None):
     u = Uczen().to(URZ); c = torch.zeros(2, N_CIALO, device=URZ); f, _ = u.oczy(torch.zeros(2, 3, H, W, device=URZ), torch.zeros(2, 1, HN, WN, device=URZ), c); u.ruch(f[:, None], c[:, None], torch.zeros(1, 2, u.h, device=URZ))
-    if p is not None: u.load_state_dict(p)
+    if p is not None:
+        if p["zgad.weight"].shape[0] == 10 + N_AKC:  # starsze sieci nie zgadywały położenia dłoni: dokładamy trzy wyjścia
+            s = u.state_dict(); p = dict(p)
+            for k in ("zgad.weight", "zgad.bias"): p[k] = torch.cat([p[k][:10], s[k][10:13], p[k][10:]])
+            for k in ("pom.2.weight", "pom.2.bias"): p[k] = torch.cat([p[k], s[k][10:13]])
+            w = p["l.0.weight"]; p["l.0.weight"] = torch.cat([w[:, :266], torch.zeros_like(w[:, :3]), w[:, 266:]], 1)
+        u.load_state_dict(p)
     return u
 
 
@@ -119,7 +125,8 @@ def main():
     """Oczy zamrożone; pamięć i ruch uczą się na własnych próbach, nauczyciel tylko mówi, co zrobiłby w każdej chwili.
     python uczen.py NAZWA ZIARNO MINUTY NAUCZYCIEL.pt SIEC.pt   (SIEC z oko.py albo wcześniejszego uczen.py)"""
     nazwa, ziarno, minuty = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]); kat = Path("logs/E34") / nazwa; kat.mkdir(parents=True, exist_ok=True); torch.manual_seed(ziarno); np.random.seed(ziarno)
-    N, TT, B, T, ROZ = 256, 2400, 128, 32, 8; na = Aktor().to("cpu"); na.load_state_dict(torch.load(sys.argv[4], map_location="cpu")["akt"]); p = torch.load(sys.argv[5], map_location=URZ); u = nowy(p["uczen"]); dalej = "krok" in p
+    N, TT, B, T, ROZ = 256, 2400, 128, 32, 8; na = Aktor().to("cpu"); na.load_state_dict(torch.load(sys.argv[4], map_location="cpu")["akt"]); p = torch.load(sys.argv[5], map_location=URZ); u = nowy(p["uczen"]); dalej = "krok" in p; razem = len(sys.argv) > 6 and sys.argv[6] == "razem"
+    if razem: TT = 700; PO = 80_000; O = [np.empty((PO, H, W, 3), np.uint8), np.empty((PO, HN, WN), np.uint8), np.empty((PO, N_CIALO), np.float32), np.empty((PO, N_POM), np.float32), np.empty((PO, N_AKC), np.float32)]; no = 0; po = [*u.o1.parameters(), *u.o2.parameters(), *u.wid.parameters(), *u.zgad.parameters()]; oo = torch.optim.AdamW(po, 3e-4, weight_decay=1e-4); so = []
     kl = Klasa(N, 200 + ziarno, znika=.25, wyg=20_000_000 * (ziarno + 1), poziom=1.0, ruch=.05, bank=8000, watki=2); ps = Psuj(N); par = [*u.l.parameters(), *u.g.parameters(), *u.akc.parameters(), *u.pom.parameters()]; op = torch.optim.AdamW(par, 5e-4, weight_decay=1e-4)
     M = [torch.zeros((TT, N, k), device=URZ, dtype=d) for k, d in ((256 + N_POM, torch.float16), (N_CIALO, torch.float32), (N_AKC, torch.float32), (N_POM, torch.float32), (1, torch.float32))]
     h = torch.zeros((1, N, u.h), device=URZ); zer = np.ones(N, np.float32); t = nu = 0; t0 = ost = time.time(); ud, st = [], []; caly = np.ones(N, bool); log = open(kat / "log.csv", "a"); log.write("minuta,decyzje,kroki_nauki,strata_ruchu,strata_pom,udane,dlon,upuszczone,prob\n"); kl.zacznij()
@@ -130,16 +137,25 @@ def main():
             pel = min(t, TT); s0 = torch.randint(0, pel - T, (B,)) + (t - pel); j = torch.randint(0, N, (B,)); ix = ((s0[:, None] + torch.arange(T)) % TT).to(URZ); jx = j[:, None].expand(B, T).to(URZ); f, c, a, q, z = (m[ix, jx].float() for m in M)
             y, w, _ = u.ruch(f, c, torch.zeros((1, B, u.h), device=URZ), z[..., 0]); l1 = F.smooth_l1_loss(y[:, ROZ:].contiguous(), a[:, ROZ:].contiguous(), beta=.1); l2 = strata_pom(w[:, ROZ:], q[:, ROZ:].contiguous()); op.zero_grad(); (l1 + .1 * l2).backward(); nn.utils.clip_grad_norm_(par, 1.0); op.step(); nu += 1
             if nu % 10 == 0: st.append((l1.item(), l2.item()))
+        if razem and no > 6000:
+            for g in oo.param_groups: g["lr"] = lr * .6
+            j = np.sort(kl.r.integers(0, min(no, PO), 384)); x1, x2, xc, xp, xa = (b[j] for b in O); xc, xp, xa = (torch.as_tensor(x, device=URZ) for x in (xc, xp, xa)); z = u.oczy(*Psuj(384)(T1(x1), T2(x2)), xc)[1]
+            l3 = strata_pom(z[:, :N_POM], xp) + .3 * F.smooth_l1_loss(z[:, N_POM:].contiguous(), xa, beta=.2); oo.zero_grad(); (1024 * l3).backward(); torch._foreach_div_([x.grad for x in po], 1024.0)
+            if torch.isfinite(nn.utils.clip_grad_norm_(po, 1.0)): oo.step()
+            if t % 10 == 0: e = (z[:, :3] - xp[:, :3]).norm(dim=1) * 100; so.append((e.median().item(), e[xp[:, :3].norm(dim=1) < .6].median().item()))
         i1, i2, c = kl.odbierz(); an = na(torch.as_tensor(kl.sw.obs()), False)[2].detach().numpy(); beta = 0 if dalej else max(0, 1 - cz * minuty / 3)
         with torch.no_grad():
             ct = torch.as_tensor(c, device=URZ); zt = torch.as_tensor(zer, device=URZ); f = u.oczy(*ps(T1(i1), T2(i2)), ct)[0]; a, _, h = u.ruch(f[:, None], ct[:, None], h * (1 - zt)[None, :, None]); a = a[:, 0].cpu().numpy()
             for m, v in zip(M, (f, ct, torch.as_tensor(an, device=URZ), torch.as_tensor(kl.pomoc(), device=URZ), zt[:, None])): m[t % TT] = v.to(m.dtype)
+        if razem:
+            w = kl.r.random(N) < .5; j = (no + np.arange(w.sum())) % PO; no += len(j)
+            for b, v in zip(O, (i1, i2, c, kl.pomoc(), an)): b[j] = v[w]
         if t % 16 == 0: kto = kl.r.random(N) < beta
         caly &= ~kto; a = np.where(kto[:, None], an, a) + kl.r.normal(0, .15, a.shape) * (kl.r.random((N, 1)) < .2); inf = kl.krok(a)[3]; kon = inf["koniec"]; zer = kon.astype(np.float32); k = np.flatnonzero(kon); t += 1
         if len(k): ud += [(inf["udane"][i] * (not inf["dlon"][i]), inf["dlon"][i], inf["upadl"][i]) for i in k if caly[i]]; caly[k] = True; ps.nowe(k)
         kl.zacznij()
         if time.time() - ost > 60:
-            ost = time.time(); s = np.mean(st, 0) if st else (0, 0); e = np.mean(ud[-800:], 0) if ud else (-1, -1, -1); log.write(f"{(ost - t0) / 60:.1f},{t * N},{nu},{s[0]:.4f},{s[1]:.4f},{e[0]:.3f},{e[1]:.3f},{e[2]:.3f},{len(ud)}\n"); log.flush(); st = []; torch.save(dict(uczen=u.state_dict(), krok=nu), kat / "siec.pt")
+            ost = time.time(); s = np.mean(st, 0) if st else (0, 0); e = np.mean(ud[-800:], 0) if ud else (-1, -1, -1); log.write(f"{(ost - t0) / 60:.1f},{t * N},{nu},{s[0]:.4f},{s[1]:.4f},{e[0]:.3f},{e[1]:.3f},{e[2]:.3f},{len(ud)}" + (",{:.1f},{:.1f}".format(*np.nanmean(so, 0)) if razem and so else "") + "\n"); log.flush(); st = []; so = []; torch.save(dict(uczen=u.state_dict(), krok=nu), kat / "siec.pt")
     kl.odbierz(); torch.save(dict(uczen=u.state_dict(), krok=nu), kat / "siec.pt"); log.write("KONIEC\n"); kl.oczy.koniec()
 
 

@@ -14,6 +14,7 @@ KAT = Path(__file__).resolve().parents[2] / "data/so101_tabletop/robotstudio_so1
 STAWY = ("shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper")
 DL, PROM = 0.1757, 0.00445  # Apple Pencil 1. gen.: długość i promień (m), 20,7 g; oś z rysika biegnie od nasadki (−) do końcówki (+)
 CHWYT = (-0.0035, 0.0, -0.088)  # środek chwytu w układzie członu „gripper”
+KAM_NADG = np.array([-.072, -.052, 0.0])  # poprawka kierunku kamery na nadgarstku: szczęka ma być tam, gdzie na nagraniu z 23.12.2026
 KROK, PODKROKI = 0.1, 20       # decyzja 10 razy na sekundę
 CZUJ = [("chwyt_p", 3), ("chwyt_R", 9), ("rys_p", 3), ("rys_R", 9), ("dlon_p", 3), ("st", 3), ("ru", 3), ("dl", 3), ("sl", 3)]  # ostatnie cztery: kontakt [czy, siła 3D bez „czy”]
 
@@ -154,7 +155,7 @@ def _wyglad(m, r):
     m.vis.headlight.ambient[:] = r.uniform(.1, .45); m.vis.headlight.diffuse[:] = r.uniform(0, .35); 
     k = m.camera("stala").id; a = r.uniform(-.6, .6); o = r.uniform(.6, .85)  # kamera przed ramieniem, trochę z boku, jak boczna z 23.12
     m.cam_pos[k] = [.12 + o * np.cos(a), o * np.sin(a), r.uniform(.2, .5)]; m.cam_quat[k] = _patrz(m.cam_pos[k], np.array([.15, 0, .15]) + r.uniform(-.03, .03, 3), r.normal(0, .03)); m.cam_fovy[k] = r.uniform(40, 45)
-    k = m.camera("wrist_cam").id; m.cam_pos[k] += r.uniform(-.006, .006, 3); q = np.r_[1, r.normal(0, .05, 3) / 2]; mujoco.mju_mulQuat(m.cam_quat[k], m.cam_quat[k].copy(), q / np.linalg.norm(q)); m.cam_fovy[k] = r.uniform(70, 82)
+    k = m.camera("wrist_cam").id; m.cam_pos[k] += r.uniform(-.006, .006, 3); q = np.r_[1, (KAM_NADG + r.normal(0, .05, 3)) / 2]; mujoco.mju_mulQuat(m.cam_quat[k], m.cam_quat[k].copy(), q / np.linalg.norm(q)); m.cam_fovy[k] = r.uniform(69, 83)
 
 
 if __name__ == "__main__":
