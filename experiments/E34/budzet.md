@@ -7,3 +7,4 @@
 - Sat Dec 26 16:22:35 CET 2026: koniec oko1, start ruch1 (45 min)
 - Sat Dec 26 16:30:48 CET 2026: ruch1 zatrzymany (34% w nauce, 32% uderzeń dłoni), start ruch2: oczy i ruch razem, widzi też dłoń, 60 min
 - Sat Dec 26 16:36:13 CET 2026: kierunek kamery na nadgarstku poprawiony wg nagrania z 23.12 (przesunięcie szczęki), ruch2 od nowa, 75 min. Mac ciepły (stan 1), karta liczy ok. 4 razy wolniej po kilku sekundach
+- Sat Dec 26 16:41:23 CET 2026: ruch2 zatrzymany po 4 min (za mało nauki oczu na minutę), ruch3 dalej od tej wagi: 1 krok pamięci na 1 krok oczu (512 klatek), 70 min

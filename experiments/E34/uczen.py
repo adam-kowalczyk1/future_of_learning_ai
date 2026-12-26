@@ -133,13 +133,13 @@ def main():
     while time.time() - t0 < minuty * 60:
         cz = (time.time() - t0) / (minuty * 60); lr = 5e-4 * min(1, (nu + 1) / 300) * (.03 + .97 * .5 * (1 + np.cos(np.pi * min(1, cz))))
         for g in op.param_groups: g["lr"] = lr
-        for _ in range(3 if t > T + 8 else 0):  # karta uczy, gdy procesory rysują następne obrazy
+        for _ in range((1 if razem else 3) if t > T + 8 else 0):  # karta uczy, gdy procesory rysują następne obrazy
             pel = min(t, TT); s0 = torch.randint(0, pel - T, (B,)) + (t - pel); j = torch.randint(0, N, (B,)); ix = ((s0[:, None] + torch.arange(T)) % TT).to(URZ); jx = j[:, None].expand(B, T).to(URZ); f, c, a, q, z = (m[ix, jx].float() for m in M)
             y, w, _ = u.ruch(f, c, torch.zeros((1, B, u.h), device=URZ), z[..., 0]); l1 = F.smooth_l1_loss(y[:, ROZ:].contiguous(), a[:, ROZ:].contiguous(), beta=.1); l2 = strata_pom(w[:, ROZ:], q[:, ROZ:].contiguous()); op.zero_grad(); (l1 + .1 * l2).backward(); nn.utils.clip_grad_norm_(par, 1.0); op.step(); nu += 1
             if nu % 10 == 0: st.append((l1.item(), l2.item()))
         if razem and no > 6000:
-            for g in oo.param_groups: g["lr"] = lr * .6
-            j = np.sort(kl.r.integers(0, min(no, PO), 384)); x1, x2, xc, xp, xa = (b[j] for b in O); xc, xp, xa = (torch.as_tensor(x, device=URZ) for x in (xc, xp, xa)); z = u.oczy(*Psuj(384)(T1(x1), T2(x2)), xc)[1]
+            for g in oo.param_groups: g["lr"] = lr
+            j = np.sort(kl.r.integers(0, min(no, PO), 512)); x1, x2, xc, xp, xa = (b[j] for b in O); xc, xp, xa = (torch.as_tensor(x, device=URZ) for x in (xc, xp, xa)); z = u.oczy(*Psuj(512)(T1(x1), T2(x2)), xc)[1]
             l3 = strata_pom(z[:, :N_POM], xp) + .3 * F.smooth_l1_loss(z[:, N_POM:].contiguous(), xa, beta=.2); oo.zero_grad(); (1024 * l3).backward(); torch._foreach_div_([x.grad for x in po], 1024.0)
             if torch.isfinite(nn.utils.clip_grad_norm_(po, 1.0)): oo.step()
             if t % 10 == 0: e = (z[:, :3] - xp[:, :3]).norm(dim=1) * 100; so.append((e.median().item(), e[xp[:, :3].norm(dim=1) < .6].median().item()))
