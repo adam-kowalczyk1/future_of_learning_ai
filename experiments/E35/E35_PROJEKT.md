@@ -18,3 +18,9 @@ Nagroda za kąt obrotu rysika względem chwytaka, dopóki rysik jest trzymany; k
 
 ## Ryzyka przeniesienia
 Obrót w szczękach zależy od tarcia, luzu przekładni i bardzo lekkiego docisku, którego prawdziwe serwo może nie umieć utrzymać. Potrzebuje też ruchów dużo szybszych niż bezpieczne 10°/s z procedury R1. Prawdziwe ramię: tylko po osobnej zgodzie.
+
+## Wzór od użytkownika i co z niego wynika (2026-12-26, 19:40–19:52)
+Wzór: https://www.youtube.com/shorts/wvhLQgMWFYU. Długopis robi pełne kółka między dwoma palcami, dłoń prawie stoi.
+- `szukaj_ruchu.py`: ruch z bujaniem nadgarstka kręci końcami rysika ok. 0,9 obr/s (fizyka policzona, bez sieci); po dopracowaniu 10–11 z 12 nowych fizyk bez upuszczenia przez 15 s. **Użytkownik odrzucił:** nadgarstek ma się prawie nie ruszać.
+- `szukaj_spokojny.py`: z karą za ruch nadgarstka 4 z 4 prób kończą się rysikiem, który się nie kręci (wynik negatywny; po ok. 5–8 pokoleń szukania, więc nie dowód niemożliwości).
+- Geometria: pełny obrót między szczękami przy nieruchomym nadgarstku wymaga, by od osi obrotu do końca rysika było najwyżej ok. 58–68 mm (chwyt 10–20 mm bliżej końców palców). Połowa Apple Pencila ma 88 mm. Brakuje więc 2–3 cm: potrzebny rysik do ok. 12 cm albo dłuższe palce chwytaka [INFERRED, model z siatek i brył].
