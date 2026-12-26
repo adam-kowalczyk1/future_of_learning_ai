@@ -32,3 +32,9 @@ Sprawdzian 2026-12-26, raz, na końcowej wadze `logs/E34/d415_r1/siec_egzamin.pt
 | 20°/s (bez progu, warunek gotowości) | 56,4% (53,3–59,5) | podawane | |
 
 **Wniosek: sieć z jedną kamerą D415 łapie w większości prób, ale oba progi są niespełnione; nie nadaje się jeszcze na prawdziwe ramię.** W S2: 13,4% uderzenie w dłoń, 10,4% upuszczenie bez uderzenia, 11,8% koniec czasu bez puszczenia rysika przez dłoń, 0,1% inne. Odsetki policzone drugi raz z plików npz: zgodne. Program sprawdzianu podał też 19 „wybuchów” fizyki w S2. Jedno ziarno nauki, tylko symulacja.
+
+### Diagnoza po niezaliczonym sprawdzianie (`diagnoza.py`, `diag_oczy.py`, ziarna robocze 7101 i 7102)
+- Na tych samych 250 próbach nauczyciel łapie 94,8%, uczeń 58,0%. Zadanie jest więc wykonalne.
+- Zawodzi patrzenie: gdy to nauczyciel kieruje ramieniem, oczy `d415_r1` mylą się (mediana) o 3 mm do 3 cm od rysika, 16 mm przy 3–6 cm, 32 mm przy 6–12 cm, choć rysik na klatkach jest wyraźny. Oczy z samego etapu patrzenia: 2, 13 i 27 mm.
+- Nowe i znane wyglądy otoczenia dają podobny błąd, więc to nie wygląd jest główną przyczyną.
+- 73% klatek pokazywało rysik już do 3 cm od chwytu, a nauka patrzenia trwała 18 min.

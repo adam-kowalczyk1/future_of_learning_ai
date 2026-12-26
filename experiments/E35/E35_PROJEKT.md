@@ -32,3 +32,5 @@ Prośba użytkownika: najpierw nauczyciel, czyli dwa palce, w których rysik kr�
 - Ślepy ruch jest kruchy: na 24 nowych fizykach przez 5 s rysik utrzymało 10 (A), 15 (B), 3 i 0 (C) z 24, mediana 1,1–2,5 obrotu. Rysik się zsuwa, bo nic tego nie koryguje.
 - Wariant D (dzisiejszy chwytak, palec tylko się otwiera i zamyka, dłoń przesuwa się do 10 mm): pół obrotu, nie kręci (jedno szukanie, 150 s; nie dowód niemożliwości).
 - `nauczyciel_palce.py`: sieć ucząca się od zera (SAC), zna stan rysika, palce do ok. 200°/s, połowa prób od bezruchu. Warianty A (4 ruchy), C (2), J (jeden staw). Założenie do sprawdzenia: mały opór obrotu w styku (0,3–1,2 mm), typowy dla twardych palców, nie dla miękkiej gumy [HYPOTHESIS].
+- 2026-12-26 ok. 20:40, uwaga użytkownika do filmu `palce_pierwsze_krecenie.mp4`: „prawie dobrze”, ale końcówka rysika za blisko (rozumiem: palce trzymają za blisko końca rysika; wiadomość urwana). Po powrocie: chwyt ok. 21 mm od środka (38:62 jak na filmie) zamiast 35 mm i mniejszy ślizg.
+- Nauka sieci (n_A, n_C, n_J) przerwana po ok. 5 min na prośbę użytkownika („Najpierw łapanie, potem kręcenie”); wtedy umiała tylko trzymać (0 obr/s). Wagi w `logs/E35/n_*`.

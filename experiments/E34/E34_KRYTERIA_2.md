@@ -12,3 +12,6 @@ Zapisane 2026-12-26 18:55, przed jakąkolwiek oceną ucznia z D415 poza liczbami
 | 20°/s | podawane; warunek gotowości, bez progu |
 
 S1 i S4 z etapu 1 odpadają: rysik i tak sam znika z kadru, a start „blisko” nie sprawdza szukania. Jedno ziarno nauki: „działa / nie działa”, bez porównań metod.
+
+## Drugi sprawdzian (zapisane 2026-12-26 20:51, przed startem nauki `d415_r2`)
+Pierwszy (`d415_r1`, ziarno 6000) niezaliczony; jego wynik zostaje. Zmiany po diagnozie na ziarnach roboczych 7101 i 7102: większe oko, klatki równo z różnych odległości, dłuższa nauka. Progi, warunki i liczba prób bez zmian; ziarno świata **6100**, raz, na końcowej wadze `d415_r2`.

@@ -35,10 +35,27 @@ class Oko(nn.Module):
         c, b = c.float(), b.float(); p = c.flatten(2).softmax(-1); return torch.cat([(p * s.sx).sum(-1), (p * s.sy).sum(-1), (p * c.flatten(2)).sum(-1) * .2, b], 1)
 
 
+class Blok(nn.Module):
+    def __init__(s, k): super().__init__(); s.b = nn.Sequential(nn.SiLU(), nn.Conv2d(k, k, 3, 1, 1), nn.SiLU(), nn.Conv2d(k, k, 3, 1, 1)); nn.init.zeros_(s.b[3].weight); nn.init.zeros_(s.b[3].bias)
+    def forward(s, x): return x + s.b(x)
+
+
+class Oko2(nn.Module):
+    """Większe oko (po diagnozie etapu 2: stare myliło się o 2–5 cm na wyraźnych klatkach). Te same „punkty uwagi”, więcej warstw, współrzędne obrazu na wejściu."""
+    def __init__(s, kan, h, w):
+        super().__init__(); y, x = torch.meshgrid(torch.linspace(-1, 1, h // 4), torch.linspace(-1, 1, w // 4), indexing="ij"); s.register_buffer("xy", torch.stack([x, y])[None])
+        s.a = nn.Sequential(nn.PixelUnshuffle(2), nn.Conv2d(4 * kan, 62, 3, 2, 1)); s.b = nn.Sequential(nn.GroupNorm(8, 64), Blok(64), Blok(64)); s.p = nn.Conv2d(64, 64, 1)
+        s.c = nn.Sequential(nn.Conv2d(64, 128, 3, 2, 1), nn.GroupNorm(8, 128), Blok(128), Blok(128), Blok(128), nn.SiLU(), nn.Conv2d(128, 48, 3, 2, 1), nn.SiLU(), nn.Flatten(), nn.LazyLinear(256))
+
+    def forward(s, i):
+        with torch.autocast(i.device.type, dtype=torch.float16, enabled=i.device.type == "mps"): x = s.a(i); x = s.b(torch.cat([x, s.xy.expand(len(x), -1, -1, -1).to(x.dtype)], 1)); k = s.p(x); b = s.c(x)
+        k, b = k.float(), b.float(); p = k.flatten(2).softmax(-1); x, y = s.xy.flatten(2)[:, :1], s.xy.flatten(2)[:, 1:]; return torch.cat([(p * x).sum(-1), (p * y).sum(-1), (p * k.flatten(2)).sum(-1) * .2, b], 1)
+
+
 class Uczen(nn.Module):
     """oczy: obraz → cechy (uczone w oko.py). Reszta: cechy + ciało → pamięć → ruch."""
-    def __init__(s, h=512):
-        super().__init__(); s.h = h; s.o1 = Oko(3, H, W); s.o2 = None if D415 else Oko(1, HN, WN); s.wid = nn.Sequential(nn.LazyLinear(512), nn.LayerNorm(512), nn.SiLU(), nn.Linear(512, 256), nn.LayerNorm(256), nn.SiLU()); s.zgad = nn.Linear(256, N_POM + N_AKC)
+    def __init__(s, h=512, duze=False):
+        super().__init__(); s.h = h; s.o1 = (Oko2 if duze else Oko)(3, H, W); s.o2 = None if D415 else Oko(1, HN, WN); s.wid = nn.Sequential(nn.LazyLinear(512), nn.LayerNorm(512), nn.SiLU(), nn.Linear(512, 256), nn.LayerNorm(256), nn.SiLU()); s.zgad = nn.Linear(256, N_POM + N_AKC)
         s.l = nn.Sequential(nn.LazyLinear(h), nn.LayerNorm(h), nn.SiLU()); s.g = nn.GRU(h, h, batch_first=True); s.akc = nn.Sequential(nn.Linear(h, 256), nn.SiLU(), nn.Linear(256, N_AKC)); s.pom = nn.Sequential(nn.Linear(h, 256), nn.SiLU(), nn.Linear(256, N_POM))
 
     def oczy(s, i1, i2, c):
@@ -108,8 +125,8 @@ T1 = lambda i: torch.as_tensor(i, device=URZ).permute(*range(i.ndim - 3), -1, -3
 T2 = lambda i: torch.as_tensor(i, device=URZ).unsqueeze(-3).float() / 255
 
 
-def nowy(p=None):
-    u = Uczen().to(URZ); c = torch.zeros(2, N_CIALO, device=URZ); f, _ = u.oczy(torch.zeros(2, 3, H, W, device=URZ), torch.zeros(2, 1, HN, WN, device=URZ), c); u.ruch(f[:, None], c[:, None], torch.zeros(1, 2, u.h, device=URZ))
+def nowy(p=None, duze=False):
+    u = Uczen(duze=duze or (p is not None and "o1.xy" in p)).to(URZ); c = torch.zeros(2, N_CIALO, device=URZ); f, _ = u.oczy(torch.zeros(2, 3, H, W, device=URZ), torch.zeros(2, 1, HN, WN, device=URZ), c); u.ruch(f[:, None], c[:, None], torch.zeros(1, 2, u.h, device=URZ))
     if p is not None:
         if p["zgad.weight"].shape[0] == 10 + N_AKC:  # starsze sieci nie zgadywały położenia dłoni: dokładamy trzy wyjścia
             s = u.state_dict(); p = dict(p)
@@ -147,8 +164,8 @@ def main():
             y, w, _ = u.ruch(f, c, torch.zeros((1, B, u.h), device=URZ), z[..., 0]); l1 = F.smooth_l1_loss(y[:, ROZ:].contiguous(), a[:, ROZ:].contiguous(), beta=.1); l2 = strata_pom(w[:, ROZ:], q[:, ROZ:].contiguous()); op.zero_grad(); (l1 + .1 * l2).backward(); nn.utils.clip_grad_norm_(par, 1.0); op.step(); nu += 1
             if nu % 10 == 0: st.append((l1.item(), l2.item()))
         if razem and no > 6000:
-            for g in oo.param_groups: g["lr"] = lr
-            j = np.sort(kl.r.integers(0, min(no, PO), 512)); x1, x2, xc, xp, xa = (b[j] for b in O); xc, xp, xa = (torch.as_tensor(x, device=URZ) for x in (xc, xp, xa)); z = u.oczy(*Psuj(512)(T1(x1), T2(x2)), xc)[1]
+            for g in oo.param_groups: g["lr"] = .4 * lr
+            j = np.sort(kl.r.integers(0, min(no, PO), 256)); x1, x2, xc, xp, xa = (b[j] for b in O); xc, xp, xa = (torch.as_tensor(x, device=URZ) for x in (xc, xp, xa)); z = u.oczy(*Psuj(256)(T1(x1), T2(x2)), xc)[1]
             l3 = strata_pom(z[:, :N_POM], xp, True) + .3 * F.smooth_l1_loss(z[:, N_POM:].contiguous(), xa, beta=.2); oo.zero_grad(); (1024 * l3).backward(); torch._foreach_div_([x.grad for x in po], 1024.0)
             if torch.isfinite(nn.utils.clip_grad_norm_(po, 1.0)): oo.step()
             if t % 10 == 0: e = (z[:, :3] - xp[:, :3]).norm(dim=1) * 100; g = xp[:, 13] > 0 if D415 else xp[:, 0] < 1e9; so.append((e[g].median().item(), e[g & (xp[:, :3].norm(dim=1) < .6)].median().item()))
@@ -157,7 +174,7 @@ def main():
             ct = torch.as_tensor(c, device=URZ); zt = torch.as_tensor(zer, device=URZ); f = u.oczy(*ps(T1(i1), T2(i2)), ct)[0]; a, _, h = u.ruch(f[:, None], ct[:, None], h * (1 - zt)[None, :, None]); a = a[:, 0].cpu().numpy()
             for m, v in zip(M, (f, ct, torch.as_tensor(an, device=URZ), torch.as_tensor(kl.pomoc(), device=URZ), zt[:, None])): m[t % TT] = v.to(m.dtype)
         if razem:
-            w = kl.r.random(N) < .5; j = (no + np.arange(w.sum())) % PO; no += len(j)
+            qp = kl.pomoc(); w = kl.r.random(N) < np.where(qp[:, 9] > 0, .05, np.where(np.linalg.norm(qp[:, :3], axis=1) < .3, .2, .7)); j = (no + np.arange(w.sum())) % PO; no += len(j)
             for b, v in zip(O, (i1, i2, c, kl.pomoc(), an)): b[j] = v[w]
         if t % 16 == 0: kto = kl.r.random(N) < beta
         caly &= ~kto; a = np.where(kto[:, None], an, a) + kl.r.normal(0, .15, a.shape) * (kl.r.random((N, 1)) < .2); inf = kl.krok(a)[3]; kon = inf["koniec"]; zer = kon.astype(np.float32); k = np.flatnonzero(kon); t += 1
