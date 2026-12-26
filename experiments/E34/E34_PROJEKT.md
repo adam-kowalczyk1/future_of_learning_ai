@@ -87,3 +87,12 @@ Zmierzone 26.12, 3 procesy naraz: obraz 64×64 bez cieni 238/s na proces (z cien
 - **Pilotaż na Macu, 0 USD, do 5 procesów, limit 4 h:** scena z rysikiem i dłonią, testy, pomiar czasu nauki, etap 1 dla A i B. Jedno ziarno na wariant, więc to tylko sprawdzenie, czy działa, a nie dowód, który lepszy.
 - **Bramka:** A lub B łapie w etapie 1 co najmniej 50% na nowych położeniach. Bez tego nie idę dalej, tylko opisuję przyczynę.
 - **Potem** decyzja: dalej Mac czy wynajęta karta NVIDIA. Kod Squint i jego symulator wymagają NVIDIA (na Macu bez liczenia na karcie). Cena do sprawdzenia i osobnej zgody.
+
+## Etap 2: jedyna kamera D415 na nadgarstku (dopisane 2026-12-26 ok. 16:55, nic nie uruchomiono)
+
+Decyzja użytkownika: „Ja chciałem, żeby ta nowa D415 była na nadgarstku i była jedyną.” Kolejność też od użytkownika: najpierw dokończyć i sprawdzić wersję z dwiema kamerami.
+
+- Kolor, pole widzenia 69° × 42° i migawka krocząca wg specyfikacji Intela; obudowa ok. 99 × 20 × 23 mm. Masa do zważenia (w wynikach wyszukiwania nie potwierdzona). Uchwytu dla SO-101 pod D415 nie znaleziono; są pod D405 i D435.
+- Geometria (600 losowych startów, ziarno 31, bez zasłaniania, kamera w miejscu i kierunku obecnej kamery na nadgarstku): na starcie choć kawałek rysika jest w kadrze D415 w 9,8% prób, ponad połowa rysika w 3,3%. Dla obecnego obiektywu w symulacji: 16,8% i 9,3%.
+- Wniosek: ramię musi najpierw samo się rozejrzeć. Obecny nauczyciel tego nie uczy, bo zna położenie rysika od razu. Potrzebny nowy nauczyciel, nagradzany też za trzymanie rysika w kadrze, i uczeń, który szuka, gdy nic nie widzi.
+- Przed nauką: masa i kształt kamery w fizyce, położenie wg prawdziwego uchwytu (do czasu zdjęcia: miejsce obecnej kamery, z szerszym losowaniem), osobne kryteria zapisane przed oceną.
