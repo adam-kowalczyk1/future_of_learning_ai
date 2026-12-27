@@ -11,3 +11,8 @@ Zapisane 2026-12-27 02:17, w trakcie nauki `t_H` (kontrola w 20. minucie: 75% na
 | Miękkie palce (bez `TWARDE`), prędkość, ślizg, ruch dłoni | podawane, bez progu |
 
 Jedno ziarno nauki: „działa / nie działa”, bez porównań wariantów. Sprawdzian nie mówi nic o prawdziwym ramieniu.
+
+## Wynik pierwszego sprawdzianu i drugi (zapisane 2026-12-27 02:57, przed dalszą nauką)
+Pierwszy (`t_H`, ziarno 8100): T1 **77,7%** (74,1–81,3), próg 80%, **niezaliczony**; bez położenia rysika 0,0%; miękkie palce 0,0%. Wynik zostaje.
+- **Drugi, dwa ruchome palce:** `t_H2` = dalsza nauka `t_H` z dyskontem 0,99 zamiast 0,98 (na 5 s trzyma 94%, na 10 s 78%, czyli sieć patrzy za krótko w przód), 45 min. Te same progi, ziarno 8200, raz, końcowa waga.
+- **Ruchy jak w SO-101 (RD, chwyt 10 mm):** te same progi, ziarno 8300, raz, dla jednej sieci wybranej na ziarnach roboczych (970, 960) spośród `rd_10b` i dalszej ewolucji (ziarna 4 i 5).

@@ -1,7 +1,7 @@
 """E35: sieć-nauczyciel (SAC od zera) kręci rysikiem w dwóch palcach. Zna stan rysika z symulatora. Oś stożka pionowa, dłuższy koniec w dół; dłoń stoi.
 Wariant A: oba palce (zgięcie, rozstaw) = 4 ruchy. C: jeden palec stoi, drugi ma 2 ruchy. J: drugi ma JEDEN staw (jak szczęka SO-101).
-python nauczyciel_palce.py NAZWA ZIARNO MINUTY A|C|J|H|HC|HJ [punkt_startowy.pt | mala_siec.npy CHWYT_MM]  → logs/E35/NAZWA/{log.csv, siec.pt}"""
-import copy, sys, time
+python nauczyciel_palce.py NAZWA ZIARNO MINUTY A|C|J|H|HC|HJ [punkt_startowy.pt | mala_siec.npy CHWYT_MM [ILE_POPRAWKI]]  → logs/E35/NAZWA/{log.csv, siec.pt}"""
+import copy, os, sys, time
 from pathlib import Path
 import mujoco, numpy as np, torch, torch.nn as nn
 from mujoco import rollout
@@ -26,7 +26,7 @@ def mlp(we, wy, h=256): return nn.Sequential(nn.Linear(we, h), nn.LayerNorm(h), 
 
 class Swiat:
     def __init__(s, n, ziarno, war, bank=128, lot=.5, watki=2, baza=0):
-        s.n, s.war, s.lot, s.W = n, war, lot, None; s.r = np.random.default_rng([353, ziarno]); s.m = [model(baza + 10000 * ziarno + i, "z-") for i in range(bank)]; s.d = [mujoco.MjData(s.m[0]) for _ in range(watki)]; s.ro = rollout.Rollout(nthread=watki); m = s.m[0]; s.nq, s.nv = m.nq, m.nv
+        s.n, s.war, s.lot, s.W, s.pop = n, war, lot, None, .7; s.r = np.random.default_rng([353, ziarno]); s.m = [model(baza + 10000 * ziarno + i, "z-") for i in range(bank)]; s.d = [mujoco.MjData(s.m[0]) for _ in range(watki)]; s.ro = rollout.Rollout(nthread=watki); m = s.m[0]; s.nq, s.nv = m.nq, m.nv
         s.stan = np.zeros((n, 1 + m.nq + m.nv)); s.u = np.zeros((n, NA)); s.idx = np.zeros(n, int); s.t = np.zeros(n, int); s.kat = np.zeros(n); s.ster = STER[war]; s.reset(np.arange(n))
 
     def reset(s, k):
@@ -43,7 +43,7 @@ class Swiat:
 
     def krok(s, akc):
         wl = akc  # koszt ruchu liczy się od tego, co dodaje duża sieć
-        if s.W is not None: import ewolucja as E; akc = np.clip(E.ruch(np.broadcast_to(s.W, (s.n, *s.W.shape)), E.cechy(s)) + .7 * akc, -1, 1)  # mała sieć z ewolucji + poprawka dużej
+        if s.W is not None: import ewolucja as E; akc = np.clip(E.ruch(np.broadcast_to(s.W, (s.n, *s.W.shape)), E.cechy(s)) + s.pop * akc, -1, 1)  # mała sieć z ewolucji + poprawka dużej
         c = np.tile(SR0, (s.n, 1)); c[:, s.ster] += akc * ZAK[s.ster] * np.where((s.war == "RD") & (np.array(s.ster) < 3), 2.5, 1); st0 = s.u.copy(); s.u += np.clip(c - s.u, -VM, VM); U = st0[:, None] + (s.u - st0)[:, None] * ((np.arange(POD) + 1) / POD)[None, :, None]
         Z, _ = s.ro.rollout([s.m[j] for j in s.idx], s.d, s.stan, U, nstep=POD, skip_checks=False); s.stan = Z[:, -1].copy(); s.t += 1; zle = ~np.isfinite(s.stan).all(1) | (np.abs(s.stan) > 1e3).any(1); s.stan[zle] = 0; s.stan[zle, 4 + RA] = 1
         q, v, o, do, g, a, odl = s.czytaj(); nach = np.degrees(np.arccos(np.clip(o[:, 2], -1, 1))); f = np.arctan2(o[:, 1], o[:, 0]); df = (f - s.kat + np.pi) % (2 * np.pi) - np.pi; s.kat = f; wst = np.clip((nach - 12) / 25, 0, 1) * np.clip((86 - nach) / 12, 0, 1); obr = df / 2 / np.pi * wst
@@ -62,10 +62,12 @@ def ocena(akt, sw, sek=8):
 
 def main():
     nazwa, zi, minuty, war = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]), sys.argv[4]; start = len(sys.argv) == 6; mala = np.load(sys.argv[5]) if len(sys.argv) > 6 else None
-    if mala is not None: global CEL_A; import ewolucja; CEL_A = ewolucja.N.CEL_A = float(sys.argv[6]) / 1000
-    kat = Path("logs/E35") / nazwa; kat.mkdir(parents=True, exist_ok=True); torch.manual_seed(zi); torch.set_num_threads(1); N, B, POJ, G = 256, 1024, 600_000, .98; na = len(STER[war])
-    sw = Swiat(N, 1 + zi, war); eg = Swiat(64, 500 + zi, war, bank=64, lot=0., watki=1); sw.W = eg.W = mala; akt = Aktor(na).to(URZ); kry = nn.ModuleList([mlp(N_OBS + na, 1) for _ in range(2)]).to(URZ); cel = copy.deepcopy(kry); la = torch.tensor(-2.5, device=URZ, requires_grad=True)
-    if start: p = torch.load(sys.argv[5], map_location=URZ); akt.load_state_dict(p["akt"]); kry.load_state_dict(p["kry"]); cel.load_state_dict(p["cel"]); la.data = p["la"]
+    global CEL_A; import ewolucja
+    if mala is not None: CEL_A = ewolucja.N.CEL_A = float(sys.argv[6]) / 1000
+    kat = Path("logs/E35") / nazwa; kat.mkdir(parents=True, exist_ok=True); torch.manual_seed(zi); torch.set_num_threads(1); N, B, POJ, G = 256, 1024, 600_000, float(os.environ.get("GAMMA", .98)); na = len(STER[war])
+    sw = Swiat(N, 1 + zi, war); eg = Swiat(64, 500 + zi, war, bank=64, lot=0., watki=1); sw.W = eg.W = mala; sw.pop = eg.pop = float(sys.argv[7]) if len(sys.argv) > 7 else .7; akt = Aktor(na).to(URZ); kry = nn.ModuleList([mlp(N_OBS + na, 1) for _ in range(2)]).to(URZ); cel = copy.deepcopy(kry); la = torch.tensor(-2.5, device=URZ, requires_grad=True)
+    if start: CH = torch.load(sys.argv[5], map_location="cpu", weights_only=False).get("chwyt", CEL_A); assert abs(CH - CEL_A) < 1e-9, "inny chwyt niż w pliku"
+    if start: p = torch.load(sys.argv[5], map_location=URZ, weights_only=False); akt.load_state_dict(p["akt"]); kry.load_state_dict(p["kry"]); cel.load_state_dict(p["cel"]); la.data = p["la"]; mala = sw.W = eg.W = p.get("mala"); sw.pop = eg.pop = p.get("pop", .7)
     oa, ok, ol = torch.optim.Adam(akt.parameters(), 3e-4), torch.optim.Adam(kry.parameters(), 3e-4), torch.optim.Adam([la], 3e-4); pam = [torch.zeros((POJ, k), device=URZ) for k in (N_OBS, na, 1, 1, N_OBS)]; wsk = pel = krok = 0; o = sw.obs(); t0 = ost = time.time(); nag = []
     log = open(kat / "log.csv", "a"); log.write("minuta,kroki,nagroda,trzyma_8s,obr_na_s,kreci,slizg_mm,nachylenie,alfa\n"); log.flush()
     while time.time() - t0 < minuty * 60:
@@ -85,7 +87,7 @@ def main():
                 ap, lp = akt(so); xp = torch.cat([so, ap], 1); st = (al * lp - torch.min(kry[0](xp), kry[1](xp))[:, 0]).mean(); oa.zero_grad(); st.backward(); oa.step(); sl = -(la.exp() * (lp.detach() - .8 * na)).mean(); ol.zero_grad(); sl.backward(); ol.step()
             with torch.no_grad(): torch._foreach_lerp_(list(cel.parameters()), list(kry.parameters()), .01)
         if time.time() - ost > 45:
-            ost = time.time(); e = ocena(akt, eg); log.write(f"{(ost - t0) / 60:.1f},{krok * N},{np.mean(nag):.3f},{e[0]:.3f},{e[1]:.2f},{e[2]:.3f},{e[3]:.0f},{e[4]:.0f},{la.exp().item():.4f}\n"); log.flush(); nag = []; torch.save(dict(akt=akt.state_dict(), kry=kry.state_dict(), cel=cel.state_dict(), la=la.data, war=war, mala=mala, chwyt=CEL_A), kat / "siec.pt")
+            ost = time.time(); e = ocena(akt, eg); log.write(f"{(ost - t0) / 60:.1f},{krok * N},{np.mean(nag):.3f},{e[0]:.3f},{e[1]:.2f},{e[2]:.3f},{e[3]:.0f},{e[4]:.0f},{la.exp().item():.4f}\n"); log.flush(); nag = []; torch.save(dict(akt=akt.state_dict(), kry=kry.state_dict(), cel=cel.state_dict(), la=la.data, war=war, mala=mala, chwyt=CEL_A, pop=sw.pop), kat / "siec.pt")
     log.write("KONIEC\n")
 
 

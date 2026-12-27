@@ -6,7 +6,7 @@ import numpy as np, torch, nauczyciel_palce as N, ewolucja as E
 
 def main():
     pl, war, zi = sys.argv[1], sys.argv[2], int(sys.argv[4]); N.CEL_A = float(sys.argv[3]) / 1000; n = int(sys.argv[5]) if len(sys.argv) > 5 else 512; sl = "slepy" in sys.argv; p = torch.load(pl, map_location="cpu", weights_only=False); assert p["war"] == war and abs(p["chwyt"] - N.CEL_A) < 1e-9
-    ak = N.Aktor(len(N.STER[war])); ak.load_state_dict(p["akt"]); sw = N.Swiat(n, zi, war, bank=n, lot=0., watki=4, baza=8_000_000); sw.idx[:] = np.arange(n); sw.W = p["mala"]; T = int(10 / N.KROK); z = np.ones(n, bool); O, A, D, NA = [], [], [], []
+    ak = N.Aktor(len(N.STER[war])); ak.load_state_dict(p["akt"]); sw = N.Swiat(n, zi, war, bank=n, lot=0., watki=4, baza=8_000_000); sw.idx[:] = np.arange(n); sw.W = p["mala"]; sw.pop = p.get("pop", .7); T = int(10 / N.KROK); z = np.ones(n, bool); O, A, D, NA = [], [], [], []
     if sl:  # zasłonięte położenie rysika: duża sieć widzi zera w miejscu rysika, mała tylko stałą
         f0, o0 = E.cechy, sw.obs
         E.cechy = lambda s: np.concatenate([np.ones((s.n, 1)), np.zeros((s.n, E.NF - 1))], 1)
