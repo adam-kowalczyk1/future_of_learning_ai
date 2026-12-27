@@ -1,6 +1,6 @@
 """E35: sieć-nauczyciel (SAC od zera) kręci rysikiem w dwóch palcach. Zna stan rysika z symulatora. Oś stożka pionowa, dłuższy koniec w dół; dłoń stoi.
 Wariant A: oba palce (zgięcie, rozstaw) = 4 ruchy. C: jeden palec stoi, drugi ma 2 ruchy. J: drugi ma JEDEN staw (jak szczęka SO-101).
-python nauczyciel_palce.py NAZWA ZIARNO MINUTY A|C|J [punkt_startowy.pt]  → logs/E35/NAZWA/{log.csv, siec.pt}"""
+python nauczyciel_palce.py NAZWA ZIARNO MINUTY A|C|J|H|HC|HJ [punkt_startowy.pt | mala_siec.npy CHWYT_MM]  → logs/E35/NAZWA/{log.csv, siec.pt}"""
 import copy, sys, time
 from pathlib import Path
 import mujoco, numpy as np, torch, torch.nn as nn
@@ -8,8 +8,9 @@ from mujoco import rollout
 from palce import DT, HL, NA, RA, YS, model
 
 URZ = "mps" if torch.backends.mps.is_available() else "cpu"; KROK = .02; POD = round(KROK / DT); VMAX = 3.5 * KROK  # rad na krok: ok. 200°/s, tyle co silnik SO-101 w modelu
-STER = {"A": [3, 4, 6, 7], "C": [6, 7], "J": [6]}; CEL_A = .035  # chwyt 35 mm nad środkiem: dłuższy koniec w dół
-SR0 = np.zeros(NA); SR0[4], SR0[7] = -.07, .07; ZAK = np.zeros(NA); ZAK[[3, 6]] = .45; ZAK[[4, 7]] = .16; N_OBS = 3 + 3 + 3 + 1 + 4 + 4 + 4
+STER = {"A": [3, 4, 6, 7], "C": [6, 7], "J": [6], "H": [0, 1, 3, 4, 6, 7], "HC": [0, 1, 6, 7], "HJ": [0, 1, 6]}  # H…: dłoń przesuwa się w poziomie do 10 mm, bez obracania
+CEL_A = .021  # chwyt 21 mm nad środkiem (38:62 jak na filmie użytkownika); biegi n_* miały 35 mm
+SR0 = np.zeros(NA); SR0[4], SR0[7] = -.07, .07; ZAK = np.zeros(NA); ZAK[[3, 6]] = .45; ZAK[[4, 7]] = .16; ZAK[:3] = .01; VM = np.r_[[.3 * KROK] * 3, [VMAX] * 6]; N_OBS = 3 + 3 + 3 + 1 + 4 + 4 + 4 + 4
 
 
 class Aktor(nn.Module):
@@ -24,7 +25,7 @@ def mlp(we, wy, h=256): return nn.Sequential(nn.Linear(we, h), nn.LayerNorm(h), 
 
 class Swiat:
     def __init__(s, n, ziarno, war, bank=128, lot=.5, watki=2, baza=0):
-        s.n, s.war, s.lot = n, war, lot; s.r = np.random.default_rng([353, ziarno]); s.m = [model(baza + 10000 * ziarno + i, "z-") for i in range(bank)]; s.d = [mujoco.MjData(s.m[0]) for _ in range(watki)]; s.ro = rollout.Rollout(nthread=watki); m = s.m[0]; s.nq, s.nv = m.nq, m.nv
+        s.n, s.war, s.lot, s.W = n, war, lot, None; s.r = np.random.default_rng([353, ziarno]); s.m = [model(baza + 10000 * ziarno + i, "z-") for i in range(bank)]; s.d = [mujoco.MjData(s.m[0]) for _ in range(watki)]; s.ro = rollout.Rollout(nthread=watki); m = s.m[0]; s.nq, s.nv = m.nq, m.nv
         s.stan = np.zeros((n, 1 + m.nq + m.nv)); s.u = np.zeros((n, NA)); s.idx = np.zeros(n, int); s.t = np.zeros(n, int); s.kat = np.zeros(n); s.ster = STER[war]; s.reset(np.arange(n))
 
     def reset(s, k):
@@ -34,16 +35,19 @@ class Swiat:
 
     def czytaj(s):
         q, v = s.stan[:, 1:1 + s.nq], s.stan[:, 1 + s.nq:]; w, x, y, z = q[:, RA + 3:RA + 7].T; o = np.stack([2 * (x * z + w * y), 2 * (y * z - w * x), 1 - 2 * (x * x + y * y)], 1); e1 = np.stack([1 - 2 * (y * y + z * z), 2 * (x * y + w * z), 2 * (x * z - w * y)], 1); e2 = np.cross(o, e1)
-        wl = v[:, NA + 3:NA + 6]; do = e1 * wl[:, 1:2] - e2 * wl[:, 0:1]; sz = np.stack([0 * w, 0 * w + YS, YS * np.sin((q[:, 3] + q[:, 6]) / 2)], 1); g = sz - q[:, RA:RA + 3]; a = (g * o).sum(1); return q, v, o, do, g, a, np.linalg.norm(g - np.clip(a, -HL, HL)[:, None] * o, axis=1)
+        wl = v[:, NA + 3:NA + 6]; do = e1 * wl[:, 1:2] - e2 * wl[:, 0:1]; sz = np.stack([0 * w, 0 * w + YS, YS * np.sin((q[:, 3] + q[:, 6]) / 2)], 1) + q[:, :3]; g = sz - q[:, RA:RA + 3]; a = (g * o).sum(1); return q, v, o, do, g, a, np.linalg.norm(g - np.clip(a, -HL, HL)[:, None] * o, axis=1)
 
     def obs(s):
-        q, v, o, do, g, a, odl = s.czytaj(); p = g - a[:, None] * o; f = [3, 4, 6, 7]; return np.concatenate([o, do / 10, p * 100, (a[:, None] - CEL_A) * 30, (q[:, f] - SR0[f]) * 4, v[:, f] / 5, (s.u[:, f] - SR0[f]) * 4], 1).astype(np.float32)
+        q, v, o, do, g, a, odl = s.czytaj(); p = g - a[:, None] * o; f = [3, 4, 6, 7]; return np.concatenate([o, do / 10, p * 100, (a[:, None] - CEL_A) * 30, (q[:, f] - SR0[f]) * 4, v[:, f] / 5, (s.u[:, f] - SR0[f]) * 4, q[:, :2] * 100, s.u[:, :2] * 100], 1).astype(np.float32)
 
     def krok(s, akc):
-        c = np.tile(SR0, (s.n, 1)); c[:, s.ster] += akc * ZAK[s.ster]; st0 = s.u.copy(); s.u += np.clip(c - s.u, -VMAX, VMAX); U = st0[:, None] + (s.u - st0)[:, None] * ((np.arange(POD) + 1) / POD)[None, :, None]
+        wl = akc  # koszt ruchu liczy się od tego, co dodaje duża sieć
+        if s.W is not None: import ewolucja as E; akc = np.clip(E.ruch(np.broadcast_to(s.W, (s.n, *s.W.shape)), E.cechy(s)) + .7 * akc, -1, 1)  # mała sieć z ewolucji + poprawka dużej
+        c = np.tile(SR0, (s.n, 1)); c[:, s.ster] += akc * ZAK[s.ster]; st0 = s.u.copy(); s.u += np.clip(c - s.u, -VM, VM); U = st0[:, None] + (s.u - st0)[:, None] * ((np.arange(POD) + 1) / POD)[None, :, None]
         Z, _ = s.ro.rollout([s.m[j] for j in s.idx], s.d, s.stan, U, nstep=POD, skip_checks=False); s.stan = Z[:, -1].copy(); s.t += 1; zle = ~np.isfinite(s.stan).all(1) | (np.abs(s.stan) > 1e3).any(1); s.stan[zle] = 0; s.stan[zle, 4 + RA] = 1
         q, v, o, do, g, a, odl = s.czytaj(); nach = np.degrees(np.arccos(np.clip(o[:, 2], -1, 1))); f = np.arctan2(o[:, 1], o[:, 0]); df = (f - s.kat + np.pi) % (2 * np.pi) - np.pi; s.kat = f; wst = np.clip((nach - 12) / 25, 0, 1) * np.clip((86 - nach) / 12, 0, 1); obr = df / 2 / np.pi * wst
-        upadl = zle | (odl > .028) | (np.abs(a) > .078); r = np.clip(obr / KROK, -2.5, 2.5) / 2 - .3 * np.minimum(np.abs(a - CEL_A) / .02, 2) ** 2 - .02 * (akc ** 2).mean(1) - 4 * upadl; return r.astype(np.float32), upadl, dict(obr=obr, nach=nach, a=a)
+        # nagroda rośnie już od małych kółek (sin² nachylenia); w biegach n_* poniżej 12° nie było nic i sieć tylko trzymała
+        upadl = zle | (odl > .028) | (np.abs(a) > .078); r = np.clip(df / 2 / np.pi / KROK, -2.5, 2.5) / 2 * np.minimum(np.sin(np.radians(np.minimum(nach, 90))) ** 2 / .4, 1) - .3 * np.minimum(np.abs(a - CEL_A) / .02, 2) ** 2 - .02 * (wl ** 2).mean(1) - 4 * upadl; return r.astype(np.float32), upadl, dict(obr=obr, nach=nach, a=a)
 
 
 def ocena(akt, sw, sek=8):
@@ -56,14 +60,16 @@ def ocena(akt, sw, sek=8):
 
 
 def main():
-    nazwa, zi, minuty, war = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]), sys.argv[4]; kat = Path("logs/E35") / nazwa; kat.mkdir(parents=True, exist_ok=True); torch.manual_seed(zi); torch.set_num_threads(1); N, B, POJ, G = 256, 1024, 600_000, .98; na = len(STER[war])
-    sw = Swiat(N, 1 + zi, war); eg = Swiat(64, 500 + zi, war, bank=64, lot=0., watki=1); akt = Aktor(na).to(URZ); kry = nn.ModuleList([mlp(N_OBS + na, 1) for _ in range(2)]).to(URZ); cel = copy.deepcopy(kry); la = torch.tensor(-2.5, device=URZ, requires_grad=True)
-    if len(sys.argv) > 5: p = torch.load(sys.argv[5], map_location=URZ); akt.load_state_dict(p["akt"]); kry.load_state_dict(p["kry"]); cel.load_state_dict(p["cel"]); la.data = p["la"]
+    nazwa, zi, minuty, war = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]), sys.argv[4]; start = len(sys.argv) == 6; mala = np.load(sys.argv[5]) if len(sys.argv) > 6 else None
+    if mala is not None: global CEL_A; import ewolucja; CEL_A = ewolucja.N.CEL_A = float(sys.argv[6]) / 1000
+    kat = Path("logs/E35") / nazwa; kat.mkdir(parents=True, exist_ok=True); torch.manual_seed(zi); torch.set_num_threads(1); N, B, POJ, G = 256, 1024, 600_000, .98; na = len(STER[war])
+    sw = Swiat(N, 1 + zi, war); eg = Swiat(64, 500 + zi, war, bank=64, lot=0., watki=1); sw.W = eg.W = mala; akt = Aktor(na).to(URZ); kry = nn.ModuleList([mlp(N_OBS + na, 1) for _ in range(2)]).to(URZ); cel = copy.deepcopy(kry); la = torch.tensor(-2.5, device=URZ, requires_grad=True)
+    if start: p = torch.load(sys.argv[5], map_location=URZ); akt.load_state_dict(p["akt"]); kry.load_state_dict(p["kry"]); cel.load_state_dict(p["cel"]); la.data = p["la"]
     oa, ok, ol = torch.optim.Adam(akt.parameters(), 3e-4), torch.optim.Adam(kry.parameters(), 3e-4), torch.optim.Adam([la], 3e-4); pam = [torch.zeros((POJ, k), device=URZ) for k in (N_OBS, na, 1, 1, N_OBS)]; wsk = pel = krok = 0; o = sw.obs(); t0 = ost = time.time(); nag = []
     log = open(kat / "log.csv", "a"); log.write("minuta,kroki,nagroda,trzyma_8s,obr_na_s,kreci,slizg_mm,nachylenie,alfa\n"); log.flush()
     while time.time() - t0 < minuty * 60:
         to = torch.as_tensor(o, device=URZ)
-        with torch.no_grad(): a = akt(to)[0] if krok > 20 or len(sys.argv) > 5 else 2 * torch.rand((N, na), device=URZ) - 1
+        with torch.no_grad(): a = akt(to)[0] if krok > 20 or start else (.4 if mala is not None else 1) * (2 * torch.rand((N, na), device=URZ) - 1)
         r, up, _ = sw.krok(a.cpu().numpy()); o2 = sw.obs(); g = torch.as_tensor((wsk + np.arange(N)) % POJ, device=URZ)
         for b, v in zip(pam, (to, a, torch.as_tensor(r[:, None], device=URZ), torch.as_tensor(up[:, None].astype(np.float32), device=URZ), torch.as_tensor(o2, device=URZ))): b[g] = v
         wsk = (wsk + N) % POJ; pel = min(POJ, pel + N); krok += 1; nag.append(r.mean()); k = np.flatnonzero(up | (sw.t >= 400))
@@ -78,7 +84,7 @@ def main():
                 ap, lp = akt(so); xp = torch.cat([so, ap], 1); st = (al * lp - torch.min(kry[0](xp), kry[1](xp))[:, 0]).mean(); oa.zero_grad(); st.backward(); oa.step(); sl = -(la.exp() * (lp.detach() - .8 * na)).mean(); ol.zero_grad(); sl.backward(); ol.step()
             with torch.no_grad(): torch._foreach_lerp_(list(cel.parameters()), list(kry.parameters()), .01)
         if time.time() - ost > 45:
-            ost = time.time(); e = ocena(akt, eg); log.write(f"{(ost - t0) / 60:.1f},{krok * N},{np.mean(nag):.3f},{e[0]:.3f},{e[1]:.2f},{e[2]:.3f},{e[3]:.0f},{e[4]:.0f},{la.exp().item():.4f}\n"); log.flush(); nag = []; torch.save(dict(akt=akt.state_dict(), kry=kry.state_dict(), cel=cel.state_dict(), la=la.data, war=war), kat / "siec.pt")
+            ost = time.time(); e = ocena(akt, eg); log.write(f"{(ost - t0) / 60:.1f},{krok * N},{np.mean(nag):.3f},{e[0]:.3f},{e[1]:.2f},{e[2]:.3f},{e[3]:.0f},{e[4]:.0f},{la.exp().item():.4f}\n"); log.flush(); nag = []; torch.save(dict(akt=akt.state_dict(), kry=kry.state_dict(), cel=cel.state_dict(), la=la.data, war=war, mala=mala, chwyt=CEL_A), kat / "siec.pt")
     log.write("KONIEC\n")
 
 
