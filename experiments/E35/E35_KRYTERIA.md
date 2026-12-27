@@ -31,3 +31,5 @@ Zastępuje zapowiedziany sprawdzian RD (ziarno 8300 niewykorzystane): RG jest bl
 - Kandydaci: sieci RG (chwyt 16 i 21 mm), małe i duże, z biegów do 27.12 ok. 06:30. Wybór jednej: największy odsetek T1 na 256 próbach roboczych (ziarno 970).
 - Sprawdzian: ziarno **8400**, raz, 512 prób po 10 s z bezruchu, twarde palce. T1 (nie wypadł i ≥1 obr/s w ostatnich 5 s) **≥80%**; bez położenia rysika najwyżej połowa T1. Raportuję też samo trzymanie i miękkie palce.
 - Jeśli na próbach roboczych żaden kandydat nie dojdzie do 75%, sprawdzianu nie robię i zapisuję „jeszcze nie gotowe”.
+
+**2026-12-27 06:24, wybór na ziarnie 970 (256 prób po 10 s):** najlepsza `rg21d` 45,3% (39,2–51,4), pozostałe 17–31%; małe sieci 38–40% na swoich próbach kontrolnych. Nikt nie doszedł do 75%, więc zgodnie z zasadą sprawdzianu na ziarnie 8400 **nie zrobiono: jeszcze nie gotowe**. Ziarno 8400 pozostaje niewykorzystane.

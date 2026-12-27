@@ -19,21 +19,21 @@ def start(war):
 
 
 def przejazd(sw, W, T):
-    sw.reset(np.arange(sw.n)); z = np.ones(sw.n, bool); ob, cz, ma, ob2 = (np.zeros(sw.n) for _ in range(4))
-    for t in range(T): _, up, i = sw.krok(ruch(W, cechy(sw))); z &= ~up; ob += i["obr"] * z; ob2 += i["obr"] * z * (t >= T // 2); ma += np.sin(np.radians(np.minimum(i["nach"], 90))) ** 2 * z; cz += z
-    sw.ok = z & (ob2 >= (T - T // 2) * N.KROK); return ob, cz / T, ma / T  # ok: jak w sprawdzianie, trzyma i ≥1 obr/s w drugiej połowie
+    sw.reset(np.arange(sw.n)); z = np.ones(sw.n, bool); ob, cz, ma, ob2, zs, nz = (np.zeros(sw.n) for _ in range(6))
+    for t in range(T): _, up, i = sw.krok(ruch(W, cechy(sw))); z &= ~up; ob += i["obr"] * z; ob2 += i["obr"] * z * (t >= T // 2); ma += np.sin(np.radians(np.minimum(i["nach"], 90))) ** 2 * z; cz += z; zs += i["da"] * z * (t > 50); nz += z * (t > 50)
+    sw.zsuw = zs / np.maximum(nz * N.KROK, .2); sw.ok = z & (ob2 >= (T - T // 2) * N.KROK); return ob, cz / T, ma / T  # ok: jak w sprawdzianie, trzyma i ≥1 obr/s w drugiej połowie
 
 
 def main():
     zi, minuty, ch, war = int(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3]), sys.argv[4]; N.CEL_A = ch / 1000; DL = len(sys.argv) > 6; P, K = (150, 3) if DL else (200, 2); sw = N.Swiat(P * K, 40 + zi, war, bank=128, lot=1., watki=1); r = np.random.default_rng(zi)
-    mu = np.load(sys.argv[5]) if len(sys.argv) > 5 else start(war); mu = np.pad(mu, ((0, 0), (0, NF - mu.shape[1]))); sd = np.full(mu.shape, .12); sd[:, :3] = .2; sd *= .3 if len(sys.argv) > 5 else 1; TM = 500 if len(sys.argv) > 5 else 250; T = 500 if DL else 150 if len(sys.argv) > 5 else 50; t0 = time.time(); g = 0; plik = f"logs/E35/ewo_{war}_{ch:.0f}_{zi}.npy"
+    mu = np.load(sys.argv[5]) if len(sys.argv) > 5 else start(war); mu = np.pad(mu, ((0, 0), (0, NF - mu.shape[1]))); sd = np.full(mu.shape, .12); sd[:, :3] = .2; sd *= .6 if DL else .3 if len(sys.argv) > 5 else 1; sw.zs = .03 if DL else 0; TM = 500 if len(sys.argv) > 5 else 250; T = 500 if DL else 150 if len(sys.argv) > 5 else 50; t0 = time.time(); g = 0; plik = f"logs/E35/ewo_{war}_{ch:.0f}_{zi}.npy"
     while time.time() - t0 < minuty * 60:
-        W = mu + sd * r.normal(size=(P, *mu.shape)); W[0] = mu; ob, cz, ma = (x.reshape(K, P).mean(0) for x in przejazd(sw, np.tile(W, (K, 1, 1)), T)); w = ob + .5 * cz + .5 * ma * cz + (5 * sw.ok.reshape(K, P).mean(0) if DL else 0); e = np.argsort(-w)[:25]; mu = .3 * mu + .7 * W[e].mean(0); sd = .3 * sd + .7 * W[e].std(0) + .006; g += 1
-        if g % 10 == 1: print(f"{war}{ch:.0f}/{zi} {(time.time() - t0) / 60:.1f} min pok. {g}, próba {T * N.KROK:.0f} s: czołówka {ob[e].mean():.2f} obr, trzyma {cz[e].mean():.2f} | wszystkie {ob.mean():.2f} obr, {cz.mean():.2f}", flush=True); np.save(plik, mu)
+        W = mu + sd * r.normal(size=(P, *mu.shape)); W[0] = mu; ob, cz, ma = (x.reshape(K, P).mean(0) for x in przejazd(sw, np.tile(W, (K, 1, 1)), T)); w = ob + .5 * cz + .5 * ma * cz + (5 * sw.ok.reshape(K, P).mean(0) - np.clip(sw.zsuw, -5, 10).reshape(K, P).mean(0) if DL else 0); e = np.argsort(-w)[:25]; mu = .3 * mu + .7 * W[e].mean(0); sd = .3 * sd + .7 * W[e].std(0) + .006; g += 1
+        if g % 10 == 1: print(f"{war}{ch:.0f}/{zi} {(time.time() - t0) / 60:.1f} min pok. {g}, próba {T * N.KROK:.0f} s: czołówka {ob[e].mean():.2f} obr, trzyma {cz[e].mean():.2f} zsuwanie {sw.zsuw.reshape(K, P).mean(0)[e].mean():+.1f} mm/s | wszystkie {ob.mean():.2f} obr, {cz.mean():.2f}", flush=True); np.save(plik, mu)
         if T < TM and cz[e].mean() > .9 and ob[e].mean() > 1.0 * T * N.KROK: T += 50; sd = np.maximum(sd, .03)
         if T >= 150: sw.lot = .7  # później także start z bezruchu
     np.save(plik, mu); n = 128
-    for lot in (1., 0.): sw = N.Swiat(n, 900 + zi, war, bank=128, lot=lot, watki=2, baza=5_000_000); ob, cz, _ = przejazd(sw, np.repeat(mu[None], n, 0), TM); print(f"KONIEC {war}{ch:.0f}/{zi}, 128 NOWYCH fizyk, {TM * N.KROK:.0f} s, {'rozpędzony' if lot else 'z bezruchu'}: utrzymane {(cz >= 1).mean():.2f}, obroty mediana {np.median(ob):.2f}, 90% {np.percentile(ob, 90):.2f}, utrzymane i ≥5 obr {((cz >= 1) & (ob >= 5)).mean():.2f}, jak w sprawdzianie {sw.ok.mean():.2f}", flush=True)
+    for lot in (1., 0.): sw = N.Swiat(n, 900 + zi, war, bank=128, lot=lot, watki=2, baza=5_000_000); ob, cz, _ = przejazd(sw, np.repeat(mu[None], n, 0), TM); print(f"KONIEC {war}{ch:.0f}/{zi}, 128 NOWYCH fizyk, {TM * N.KROK:.0f} s, {'rozpędzony' if lot else 'z bezruchu'}: utrzymane {(cz >= 1).mean():.2f}, obroty mediana {np.median(ob):.2f}, 90% {np.percentile(ob, 90):.2f}, utrzymane i ≥5 obr {((cz >= 1) & (ob >= 5)).mean():.2f}, jak w sprawdzianie {sw.ok.mean():.2f}, zsuwanie {np.median(sw.zsuw):+.1f} mm/s", flush=True)
 
 
 if __name__ == "__main__": main()

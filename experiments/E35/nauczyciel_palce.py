@@ -13,7 +13,8 @@ STER = {"A": [3, 4, 6, 7], "C": [6, 7], "J": [6], "H": [0, 1, 3, 4, 6, 7], "HC":
 # H…: dłoń przesuwa się w poziomie do 10 mm, bez obracania
 CEL_A = .021  # chwyt 21 mm nad środkiem (38:62 jak na filmie użytkownika); biegi n_* miały 35 mm
 SR0 = np.zeros(NA); SR0[4], SR0[7] = -.07, .07; ZAK = np.zeros(NA); ZAK[[3, 6]] = .45; ZAK[[4, 7]] = .16; ZAK[:3] = .01; VM = np.r_[[.3 * KROK] * 3, [VMAX] * 6]; N_OBS = 3 + 3 + 3 + 1 + 4 + 4 + 4 + 4
-KOLKA, SLIZG = float(os.environ.get("KOLKA", 0)), float(os.environ.get("SLIZG", .3))  # waga nagrody za szerokie kółka (liczone jak w sprawdzianie) i kary za zsuwanie się rysika
+KOLKA, SLIZG = float(os.environ.get("KOLKA", 0)), float(os.environ.get("SLIZG", .3)); PODC = float(os.environ.get("PODC", 0))  # PODC: nagroda za każdy mm podciągnięcia rysika (kara za mm zsunięcia)
+#  # waga nagrody za szerokie kółka (liczone jak w sprawdzianie) i kary za zsuwanie się rysika
 
 
 class Aktor(nn.Module):
@@ -28,12 +29,12 @@ def mlp(we, wy, h=256): return nn.Sequential(nn.Linear(we, h), nn.LayerNorm(h), 
 
 class Swiat:
     def __init__(s, n, ziarno, war, bank=128, lot=.5, watki=2, baza=0):
-        s.n, s.war, s.lot, s.W, s.pop = n, war, lot, None, .7; s.r = np.random.default_rng([353, ziarno]); s.m = [model(baza + 10000 * ziarno + i, "z-") for i in range(bank)]; s.d = [mujoco.MjData(s.m[0]) for _ in range(watki)]; s.ro = rollout.Rollout(nthread=watki); m = s.m[0]; s.nq, s.nv = m.nq, m.nv
+        s.n, s.war, s.lot, s.W, s.pop, s.zs = n, war, lot, None, .7, 0; s.r = np.random.default_rng([353, ziarno]); s.m = [model(baza + 10000 * ziarno + i, "z-") for i in range(bank)]; s.d = [mujoco.MjData(s.m[0]) for _ in range(watki)]; s.ro = rollout.Rollout(nthread=watki); m = s.m[0]; s.nq, s.nv = m.nq, m.nv
         s.stan = np.zeros((n, 1 + m.nq + m.nv)); s.u = np.zeros((n, NA)); s.idx = np.zeros(n, int); s.t = np.zeros(n, int); s.kat = np.zeros(n); s.ster = STER[war]; s.reset(np.arange(n))
 
     def reset(s, k):
         n = len(k); r = s.r; s.idx[k] = r.integers(len(s.m), size=n); s.t[k] = 0; s.u[k] = SR0; lot = r.random(n) < s.lot; a = np.where(lot, r.uniform(.5, 1.2, n), r.uniform(.1, .5, n)); st = np.zeros((n, s.stan.shape[1])); st[:, 1:1 + NA] = SR0
-        o = np.stack([0 * a, np.sin(a), np.cos(a)], 1) * np.where(r.random(n) < .5, 1, -1)[:, None] ** np.array([[0, 1, 0]]); zn = np.sign(o[:, 1]); st[:, 1 + RA:4 + RA] = [0, YS, 0]; st[:, 1 + RA:4 + RA] -= (CEL_A + r.uniform(-.008, .008, n))[:, None] * o; b = -a * zn; st[:, 4 + RA], st[:, 5 + RA] = np.cos(b / 2), np.sin(b / 2)
+        o = np.stack([0 * a, np.sin(a), np.cos(a)], 1) * np.where(r.random(n) < .5, 1, -1)[:, None] ** np.array([[0, 1, 0]]); zn = np.sign(o[:, 1]); st[:, 1 + RA:4 + RA] = [0, YS, 0]; st[:, 1 + RA:4 + RA] -= (CEL_A + r.uniform(-.008, .008 + s.zs, n))[:, None] * o; b = -a * zn; st[:, 4 + RA], st[:, 5 + RA] = np.cos(b / 2), np.sin(b / 2)
         w = 2 * np.pi * r.uniform(1, 2.2, n) * lot; st[:, 1 + s.nq + NA + 4] = -w * o[:, 1]; c = np.cross(np.stack([0 * w, 0 * w, w], 1), o) * -CEL_A; st[:, 1 + s.nq + NA:4 + s.nq + NA] = c; s.stan[k] = st; s.kat[k] = np.arctan2(o[:, 1], o[:, 0])
 
     def czytaj(s):
@@ -50,10 +51,10 @@ class Swiat:
         wl = akc  # koszt ruchu liczy się od tego, co dodaje duża sieć
         if s.W is not None: import ewolucja as E; akc = np.clip(E.ruch(np.broadcast_to(s.W, (s.n, *s.W.shape)), E.cechy(s)) + s.pop * akc, -1, 1)  # mała sieć z ewolucji + poprawka dużej
         c = np.tile(SR0, (s.n, 1)); c[:, s.ster] += akc * ZAK[s.ster] * np.where(np.isin(s.war, ["RD", "RG"]) & (np.array(s.ster) < 3), 2.5, 1); st0 = s.u.copy(); s.u += np.clip(c - s.u, -VM, VM) if s.war != "RG" else np.clip((c - s.u) * np.r_[[.25] * 3, [1] * 6], -VM * np.r_[[.8] * 3, [1] * 6], VM * np.r_[[.8] * 3, [1] * 6]); U = st0[:, None] + (s.u - st0)[:, None] * ((np.arange(POD) + 1) / POD)[None, :, None]
-        Z, _ = s.ro.rollout([s.m[j] for j in s.idx], s.d, s.stan, U, nstep=POD, skip_checks=False); s.stan = Z[:, -1].copy(); s.t += 1; zle = ~np.isfinite(s.stan).all(1) | (np.abs(s.stan) > 1e3).any(1); s.stan[zle] = 0; s.stan[zle, 4 + RA] = 1
+        Z, _ = s.ro.rollout([s.m[j] for j in s.idx], s.d, s.stan, U, nstep=POD, skip_checks=False); a0 = s.czytaj()[5]; s.stan = Z[:, -1].copy(); s.t += 1; zle = ~np.isfinite(s.stan).all(1) | (np.abs(s.stan) > 1e3).any(1); s.stan[zle] = 0; s.stan[zle, 4 + RA] = 1
         q, v, o, do, g, a, odl = s.czytaj(); nach = np.degrees(np.arccos(np.clip(o[:, 2], -1, 1))); f = np.arctan2(o[:, 1], o[:, 0]); df = (f - s.kat + np.pi) % (2 * np.pi) - np.pi; s.kat = f; wst = np.clip((nach - 12) / 25, 0, 1) * np.clip((86 - nach) / 12, 0, 1); obr = df / 2 / np.pi * wst
         # nagroda rośnie już od małych kółek (sin² nachylenia); w biegach n_* poniżej 12° nie było nic i sieć tylko trzymała
-        upadl = zle | (odl > .028) | (np.abs(a) > .078); r = KOLKA * np.clip(obr / KROK, -2.5, 2.5) / 2 + np.clip(df / 2 / np.pi / KROK, -2.5, 2.5) / 2 * np.minimum(np.sin(np.radians(np.minimum(nach, 90))) ** 2 / .4, 1) - SLIZG * np.clip((np.abs(a - CEL_A) - (.010 if s.war[0] == "R" else 0)) / .02, 0, 2) ** 2 - .02 * (wl ** 2).mean(1) - 4 * upadl; return r.astype(np.float32), upadl, dict(obr=obr, nach=nach, a=a)
+        upadl = zle | (odl > .028) | (np.abs(a) > .078); r = KOLKA * np.clip(obr / KROK, -2.5, 2.5) / 2 + np.clip(df / 2 / np.pi / KROK, -2.5, 2.5) / 2 * np.minimum(np.sin(np.radians(np.minimum(nach, 90))) ** 2 / .4, 1) - SLIZG * np.clip((np.abs(a - CEL_A) - (.010 if s.war[0] == "R" else 0)) / .02, 0, 2) ** 2 - .02 * (wl ** 2).mean(1) - PODC * np.clip((a - a0) * 1000, -1, 1) - 4 * upadl; return r.astype(np.float32), upadl, dict(obr=obr, nach=nach, a=a, da=(a - a0) * 1000)
 
 
 def ocena(akt, sw, sek=8):
@@ -70,7 +71,7 @@ def main():
     global CEL_A; import ewolucja
     if mala is not None: CEL_A = ewolucja.N.CEL_A = float(sys.argv[6]) / 1000
     kat = Path("logs/E35") / nazwa; kat.mkdir(parents=True, exist_ok=True); torch.manual_seed(zi); torch.set_num_threads(1); N, B, POJ, G = 256, 1024, 600_000, float(os.environ.get("GAMMA", .98)); na = len(STER[war])
-    sw = Swiat(N, 1 + zi, war); eg = Swiat(64, 500 + zi, war, bank=64, lot=0., watki=1); sw.W = eg.W = mala; sw.pop = eg.pop = float(sys.argv[7]) if len(sys.argv) > 7 else .7; akt = Aktor(na).to(URZ); kry = nn.ModuleList([mlp(N_OBS + na, 1) for _ in range(2)]).to(URZ); cel = copy.deepcopy(kry); la = torch.tensor(-2.5, device=URZ, requires_grad=True)
+    sw = Swiat(N, 1 + zi, war); eg = Swiat(64, 500 + zi, war, bank=64, lot=0., watki=1); sw.zs = float(os.environ.get("ZSUNIETY", 0)); sw.W = eg.W = mala; sw.pop = eg.pop = float(sys.argv[7]) if len(sys.argv) > 7 else .7; akt = Aktor(na).to(URZ); kry = nn.ModuleList([mlp(N_OBS + na, 1) for _ in range(2)]).to(URZ); cel = copy.deepcopy(kry); la = torch.tensor(-2.5, device=URZ, requires_grad=True)
     if start: CH = torch.load(sys.argv[5], map_location="cpu", weights_only=False).get("chwyt", CEL_A); assert abs(CH - CEL_A) < 1e-9, "inny chwyt niż w pliku"
     if start: p = torch.load(sys.argv[5], map_location=URZ, weights_only=False); akt.load_state_dict(p["akt"]); kry.load_state_dict(p["kry"]); cel.load_state_dict(p["cel"]); la.data = p["la"]; mala = sw.W = eg.W = p.get("mala"); sw.pop = eg.pop = p.get("pop", .7)
     oa, ok, ol = torch.optim.Adam(akt.parameters(), 3e-4), torch.optim.Adam(kry.parameters(), 3e-4), torch.optim.Adam([la], 3e-4); pam = [torch.zeros((POJ, k), device=URZ) for k in (N_OBS, na, 1, 1, N_OBS)]; wsk = pel = krok = 0; o = sw.obs(); t0 = ost = time.time(); nag = []; naj = 0
@@ -80,7 +81,7 @@ def main():
         with torch.no_grad(): a = akt(to)[0] if krok > 20 or start else (.4 if mala is not None else 1) * (2 * torch.rand((N, na), device=URZ) - 1)
         r, up, _ = sw.krok(a.cpu().numpy()); o2 = sw.obs(); g = torch.as_tensor((wsk + np.arange(N)) % POJ, device=URZ)
         for b, v in zip(pam, (to, a, torch.as_tensor(r[:, None], device=URZ), torch.as_tensor(up[:, None].astype(np.float32), device=URZ), torch.as_tensor(o2, device=URZ))): b[g] = v
-        wsk = (wsk + N) % POJ; pel = min(POJ, pel + N); krok += 1; nag.append(r.mean()); k = np.flatnonzero(up | (sw.t >= 400))
+        wsk = (wsk + N) % POJ; pel = min(POJ, pel + N); krok += 1; nag.append(r.mean()); k = np.flatnonzero(up | (sw.t >= 600))
         if len(k): sw.reset(k); o2 = sw.obs()
         o = o2
         if pel < 5000: continue
