@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 A = sys.argv; war = A[1]; N.CEL_A = float(A[2]) / 1000; SEK = float(A[6]) if len(A) > 6 else 8; n = int(A[7]) if len(A) > 7 else 4; zi = int(A[8]) if len(A) > 8 else 970; lot = float(A[9]) if len(A) > 9 else 0
 sw = N.Swiat(n, zi, war, bank=n, lot=lot, watki=1, baza=7_000_000); sw.idx[:] = np.arange(n); sw.W = np.load(A[3]); ak = None
-if A[4] != "-": ak = N.Aktor(len(N.STER[war])); ak.load_state_dict(torch.load(A[4], map_location="cpu", weights_only=False)["akt"])
+if A[4] != "-": ak = N.Aktor(len(N.STER[war])); P = torch.load(A[4], map_location="cpu", weights_only=False); ak.load_state_dict(P["akt"]); sw.pop = P.get("pop", .7)
 W, H = 640, 720; F = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{2 * W}x{H}", "-r", "50", "-i", "-", "-pix_fmt", "yuv420p", "-c:v", "libx264", "-crf", "18", A[5]], stdin=subprocess.PIPE); cz = ImageFont.truetype("/System/Library/Fonts/Helvetica.ttc", 28)
 S, O = [], []; z = np.ones(n, bool); ob = np.zeros(n); kon = np.full(n, int(SEK / N.KROK))
 for t in range(int(SEK / N.KROK)):

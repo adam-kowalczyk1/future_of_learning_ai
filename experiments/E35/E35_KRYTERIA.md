@@ -16,3 +16,12 @@ Jedno ziarno nauki: „działa / nie działa”, bez porównań wariantów. Spra
 Pierwszy (`t_H`, ziarno 8100): T1 **77,7%** (74,1–81,3), próg 80%, **niezaliczony**; bez położenia rysika 0,0%; miękkie palce 0,0%. Wynik zostaje.
 - **Drugi, dwa ruchome palce:** `t_H2` = dalsza nauka `t_H` z dyskontem 0,99 zamiast 0,98 (na 5 s trzyma 94%, na 10 s 78%, czyli sieć patrzy za krótko w przód), 45 min. Te same progi, ziarno 8200, raz, końcowa waga.
 - **Ruchy jak w SO-101 (RD, chwyt 10 mm):** te same progi, ziarno 8300, raz, dla jednej sieci wybranej na ziarnach roboczych (970, 960) spośród `rd_10b` i dalszej ewolucji (ziarna 4 i 5).
+
+## Wynik drugiego sprawdzianu: dwa ruchome palce (`t_H2`, ziarno 8200, 2026-12-27 ok. 03:43)
+| Sprawdzian | Wynik (95%) | Próg | |
+|---|---|---|---|
+| T1: kręci do końca 10 s | 85,9% (82,9–88,9), 512 prób | 80% | **zaliczony** |
+| Bez położenia rysika | 0,0% | najwyżej połowa T1 | zaliczony |
+| Miękkie palce | 0,0% (trzyma, ale nie kręci) | bez progu | |
+
+W zaliczonych próbach mediana 1,75 obr/s, ślizg 8,5 mm; dłoń oddala się od środka najwyżej 14,3 mm (po skosie). Odsetki policzone drugi raz z plików npz: zgodne. Jedno ziarno nauki, tylko symulacja, stan rysika znany z symulatora, twarde i gładkie palce. Pierwszy wynik (77,7%, niezaliczony) zostaje.
