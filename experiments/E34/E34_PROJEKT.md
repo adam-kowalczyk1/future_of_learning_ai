@@ -108,3 +108,9 @@ Decyzja użytkownika: „Ja chciałem, żeby ta nowa D415 była na nadgarstku i 
 - Nagranie z D415 na ramieniu (12 s, 1280×720, 15 klatek/s, USB 2 przez hub; plik tylko lokalnie). Obrys szczęk dopasowany w symulacji: biała szczęka zgodna w 96%, czarna w 73% (prawdziwa jest grubsza). Obiektyw koloru jest ok. 3 cm w bok od środka chwytaka, kamera patrzy o ok. 12° bardziej w dół, niż przyjęto ze zdjęcia.
 - Geometria od nowa (1200 położeń, ziarno 33): rysik w kadrze w pozie chwytu 45%, blisko 26%, na starcie 8%. Pochylona o 10° więcej: 69%, 34%, 10%. Uczymy z ustawieniem, jakie jest.
 - Prawdziwe tło jest trudniejsze niż w symulacji: podkładka z gęstym jasno-czarnym wzorem, biała kartka, biała szczęka. Przed nauką ucznia trzeba losować wzorzyste tła.
+
+## Przejście na prawdziwe ramię (2026-12-27, ok. 10:21; nic jeszcze nie ruszyło)
+- **Etap A, podgląd bez silników:** `podglad_ramie.sh` (`na_ramie.py`), uruchamia człowiek w Terminalu. Sieć `d415_r2` patrzy przez prawdziwą D415 i czyta kąty; pokazuje kółko tam, gdzie widzi rysik, i ruch, który by zrobiła. Na atrapie wysłane tylko odczyty zbiorcze (0x82), żadnego zapisu. Na nagraniu z 26.12 bez rysika sieć mówi „nie widzę” (wyjątek: pierwsza ciemna klatka, dziś pomijana).
+- **Kąty:** kierunki sześciu stawów zgodne z krokiem 3 procedury R1; chwytak +45°. Zera pozostałych stawów przyjęte za wspólne [INFERRED], sprawdzi je podgląd.
+- **Prędkość:** w symulacji przy 10°/s (dzisiejszy limit strażnika) 77,0% i 76,5% złapanych (ziarno robocze 7102, po 200 prób, limit 40 s, mediana ok. 11,5 s). Limitu prędkości nie trzeba podnosić.
+- **Otwarte przed etapem B (silniki):** strażnik pozwala na ±8° od pozy włączenia, a sieć potrzebuje większego zakresu; ramię startuje z podpórki, a sieć z pozy gotowości; masa D415 na nadgarstku. Każda zmiana i każde uruchomienie silników za osobną zgodą użytkownika.
