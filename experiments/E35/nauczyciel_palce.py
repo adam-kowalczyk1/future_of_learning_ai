@@ -1,7 +1,7 @@
 """E35: sieć-nauczyciel (SAC od zera) kręci rysikiem w dwóch palcach. Zna stan rysika z symulatora. Oś stożka pionowa, dłuższy koniec w dół; dłoń stoi.
 Wariant A: oba palce (zgięcie, rozstaw) = 4 ruchy. C: jeden palec stoi, drugi ma 2 ruchy. J: drugi ma JEDEN staw (jak szczęka SO-101).
 python nauczyciel_palce.py NAZWA ZIARNO MINUTY A|C|J|H|HC|HJ [punkt_startowy.pt | mala_siec.npy CHWYT_MM [ILE_POPRAWKI]]  → logs/E35/NAZWA/{log.csv, siec.pt}"""
-import copy, os, sys, time
+import copy, os, shutil, sys, time
 from pathlib import Path
 import mujoco, numpy as np, torch, torch.nn as nn
 from mujoco import rollout
@@ -13,6 +13,7 @@ STER = {"A": [3, 4, 6, 7], "C": [6, 7], "J": [6], "H": [0, 1, 3, 4, 6, 7], "HC":
 # H…: dłoń przesuwa się w poziomie do 10 mm, bez obracania
 CEL_A = .021  # chwyt 21 mm nad środkiem (38:62 jak na filmie użytkownika); biegi n_* miały 35 mm
 SR0 = np.zeros(NA); SR0[4], SR0[7] = -.07, .07; ZAK = np.zeros(NA); ZAK[[3, 6]] = .45; ZAK[[4, 7]] = .16; ZAK[:3] = .01; VM = np.r_[[.3 * KROK] * 3, [VMAX] * 6]; N_OBS = 3 + 3 + 3 + 1 + 4 + 4 + 4 + 4
+KOLKA, SLIZG = float(os.environ.get("KOLKA", 0)), float(os.environ.get("SLIZG", .3))  # waga nagrody za szerokie kółka (liczone jak w sprawdzianie) i kary za zsuwanie się rysika
 
 
 class Aktor(nn.Module):
@@ -52,7 +53,7 @@ class Swiat:
         Z, _ = s.ro.rollout([s.m[j] for j in s.idx], s.d, s.stan, U, nstep=POD, skip_checks=False); s.stan = Z[:, -1].copy(); s.t += 1; zle = ~np.isfinite(s.stan).all(1) | (np.abs(s.stan) > 1e3).any(1); s.stan[zle] = 0; s.stan[zle, 4 + RA] = 1
         q, v, o, do, g, a, odl = s.czytaj(); nach = np.degrees(np.arccos(np.clip(o[:, 2], -1, 1))); f = np.arctan2(o[:, 1], o[:, 0]); df = (f - s.kat + np.pi) % (2 * np.pi) - np.pi; s.kat = f; wst = np.clip((nach - 12) / 25, 0, 1) * np.clip((86 - nach) / 12, 0, 1); obr = df / 2 / np.pi * wst
         # nagroda rośnie już od małych kółek (sin² nachylenia); w biegach n_* poniżej 12° nie było nic i sieć tylko trzymała
-        upadl = zle | (odl > .028) | (np.abs(a) > .078); r = np.clip(df / 2 / np.pi / KROK, -2.5, 2.5) / 2 * np.minimum(np.sin(np.radians(np.minimum(nach, 90))) ** 2 / .4, 1) - .3 * np.clip((np.abs(a - CEL_A) - (.010 if s.war[0] == "R" else 0)) / .02, 0, 2) ** 2 - .02 * (wl ** 2).mean(1) - 4 * upadl; return r.astype(np.float32), upadl, dict(obr=obr, nach=nach, a=a)
+        upadl = zle | (odl > .028) | (np.abs(a) > .078); r = KOLKA * np.clip(obr / KROK, -2.5, 2.5) / 2 + np.clip(df / 2 / np.pi / KROK, -2.5, 2.5) / 2 * np.minimum(np.sin(np.radians(np.minimum(nach, 90))) ** 2 / .4, 1) - SLIZG * np.clip((np.abs(a - CEL_A) - (.010 if s.war[0] == "R" else 0)) / .02, 0, 2) ** 2 - .02 * (wl ** 2).mean(1) - 4 * upadl; return r.astype(np.float32), upadl, dict(obr=obr, nach=nach, a=a)
 
 
 def ocena(akt, sw, sek=8):
@@ -72,7 +73,7 @@ def main():
     sw = Swiat(N, 1 + zi, war); eg = Swiat(64, 500 + zi, war, bank=64, lot=0., watki=1); sw.W = eg.W = mala; sw.pop = eg.pop = float(sys.argv[7]) if len(sys.argv) > 7 else .7; akt = Aktor(na).to(URZ); kry = nn.ModuleList([mlp(N_OBS + na, 1) for _ in range(2)]).to(URZ); cel = copy.deepcopy(kry); la = torch.tensor(-2.5, device=URZ, requires_grad=True)
     if start: CH = torch.load(sys.argv[5], map_location="cpu", weights_only=False).get("chwyt", CEL_A); assert abs(CH - CEL_A) < 1e-9, "inny chwyt niż w pliku"
     if start: p = torch.load(sys.argv[5], map_location=URZ, weights_only=False); akt.load_state_dict(p["akt"]); kry.load_state_dict(p["kry"]); cel.load_state_dict(p["cel"]); la.data = p["la"]; mala = sw.W = eg.W = p.get("mala"); sw.pop = eg.pop = p.get("pop", .7)
-    oa, ok, ol = torch.optim.Adam(akt.parameters(), 3e-4), torch.optim.Adam(kry.parameters(), 3e-4), torch.optim.Adam([la], 3e-4); pam = [torch.zeros((POJ, k), device=URZ) for k in (N_OBS, na, 1, 1, N_OBS)]; wsk = pel = krok = 0; o = sw.obs(); t0 = ost = time.time(); nag = []
+    oa, ok, ol = torch.optim.Adam(akt.parameters(), 3e-4), torch.optim.Adam(kry.parameters(), 3e-4), torch.optim.Adam([la], 3e-4); pam = [torch.zeros((POJ, k), device=URZ) for k in (N_OBS, na, 1, 1, N_OBS)]; wsk = pel = krok = 0; o = sw.obs(); t0 = ost = time.time(); nag = []; naj = 0
     log = open(kat / "log.csv", "a"); log.write("minuta,kroki,nagroda,trzyma_8s,obr_na_s,kreci,slizg_mm,nachylenie,alfa\n"); log.flush()
     while time.time() - t0 < minuty * 60:
         to = torch.as_tensor(o, device=URZ)
@@ -92,6 +93,7 @@ def main():
             with torch.no_grad(): torch._foreach_lerp_(list(cel.parameters()), list(kry.parameters()), .01)
         if time.time() - ost > 45:
             ost = time.time(); e = ocena(akt, eg); log.write(f"{(ost - t0) / 60:.1f},{krok * N},{np.mean(nag):.3f},{e[0]:.3f},{e[1]:.2f},{e[2]:.3f},{e[3]:.0f},{e[4]:.0f},{la.exp().item():.4f}\n"); log.flush(); nag = []; torch.save(dict(akt=akt.state_dict(), kry=kry.state_dict(), cel=cel.state_dict(), la=la.data, war=war, mala=mala, chwyt=CEL_A, pop=sw.pop), kat / "siec.pt")
+            if e[2] > naj: naj = e[2]; shutil.copy(kat / "siec.pt", kat / "siec_naj.pt")
     log.write("KONIEC\n")
 
 
