@@ -1,7 +1,7 @@
 """E35, nauczyciel: dwa palce kręcą rysikiem jak na filmie użytkownika (fizyka MuJoCo, ruch okresowy szukany CEM od zera, bez sieci).
 Układ dłoni: palce wzdłuż +y, obok siebie w x, rysik w szczelinie; oś stożka = z. Warianty: A – oba palce po 2 stawy, dłoń stoi; B – jeden palec stoi, drugi ma JEDEN staw (jak szczęka SO-101) i dłoń przesuwa się do 10 mm; C – jak B, ale dłoń stoi; D – dzisiejszy chwytak: palec tylko się otwiera i zamyka, dłoń przesuwa się do 10 mm bez obracania.
 python palce.py ZIARNO SEKUNDY A|B|C GRAW(y-|y+|z-|z+|x-) [START.npy]"""
-import sys, time
+import os, sys, time
 import mujoco, numpy as np
 from mujoco import rollout
 
@@ -11,13 +11,17 @@ STAWY = ["bx", "by", "bz", "f1", "s1", "l1", "f2", "s2", "l2"]; NA = len(STAWY);
 AMP = np.array([.01, .01, .01, .5, .25, .012, .5, .25, .012]); MASKA = {"A": [0, 0, 0] + [1] * 6, "B": [1, 1, 1, 0, 0, 0, 1, 0, 0], "C": [0, 0, 0, 0, 0, 0, 1, 0, 0], "D": [1, 1, 1, 0, 0, 0, 0, 1, 0]}
 
 
+# tarcie poślizgu i opór skręcania w styku [m]. TWARDE=1: gładkie palce z twardego plastiku; domyślnie: miękka guma/skóra (z rachunku Hertza, zob. E35_PROJEKT.md)
+TARCIE = ((.3, .6), (.00002, .0002)) if os.environ.get("TWARDE") == "1" else ((.45, .85), (.0003, .0012))
+
+
 def model(ziarno, graw="y-", losuj=True, HL=HL):
     r = np.random.default_rng([35, ziarno]); u = (lambda a, b: r.uniform(a, b)) if losuj else (lambda a, b: (a + b) / 2)
-    g = np.zeros(3); g[OS[graw[0]]] = 9.81 if graw[1] == "+" else -9.81; g += r.normal(size=3) * .3 * losuj; mu = u(.45, .85)
+    g = np.zeros(3); g[OS[graw[0]]] = 9.81 if graw[1] == "+" else -9.81; g += r.normal(size=3) * .3 * losuj; mu = u(*TARCIE[0])
     pal = "".join(f'''<body name="p{i}" pos="{s * .0125} 0 0"><joint name="f{i}" axis="1 0 0" armature="1e-4" damping=".01" range="-.9 .9"/><joint name="s{i}" axis="0 0 1" armature="1e-4" damping=".01" range="-.6 .6"/><joint name="l{i}" type="slide" axis="0 1 0" armature=".02" damping=".5"/>
       <geom name="g{i}" type="capsule" fromto="0 .005 0 0 .095 0" size="{R}" mass=".02" rgba="{k}"/></body>''' for i, s, k in ((1, -1, ".93 .72 .58 1"), (2, 1, ".93 .72 .58 1")))
     return mujoco.MjModel.from_xml_string(f'''<mujoco><option timestep="{DT}" gravity="{g[0]} {g[1]} {g[2]}" integrator="implicitfast" cone="elliptic" impratio="5"/>
-    <default><geom condim="4" friction="{mu} {u(.0003, .0012)} .0001" solref=".006 1" solimp=".95 .99 .0005"/></default>
+    <default><geom condim="4" friction="{mu} {u(*TARCIE[1])} .0001" solref=".006 1" solimp=".95 .99 .0005"/></default>
     <worldbody><body name="dlon"><joint name="bx" type="slide" axis="1 0 0"/><joint name="by" type="slide" axis="0 1 0"/><joint name="bz" type="slide" axis="0 0 1"/><geom name="dl" type="box" size=".035 .035 .009" pos="0 -.036 0" mass=".3" rgba=".93 .72 .58 1"/>{pal}</body>
     <body name="rysik"><freejoint name="rysik"/><geom name="rys" type="capsule" size="{PR} {HL - PR}" mass="{.0207 * u(.85, 1.2)}" rgba="1 1 1 1"/></body></worldbody>
     <contact><exclude body1="p1" body2="p2"/><exclude body1="dlon" body2="p1"/><exclude body1="dlon" body2="p2"/></contact>
