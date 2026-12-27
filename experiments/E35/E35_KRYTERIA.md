@@ -25,3 +25,9 @@ Pierwszy (`t_H`, ziarno 8100): T1 **77,7%** (74,1–81,3), próg 80%, **niezalic
 | Miękkie palce | 0,0% (trzyma, ale nie kręci) | bez progu | |
 
 W zaliczonych próbach mediana 1,75 obr/s, ślizg 8,5 mm; dłoń oddala się od środka najwyżej 14,3 mm (po skosie). Odsetki policzone drugi raz z plików npz: zgodne. Jedno ziarno nauki, tylko symulacja, stan rysika znany z symulatora, twarde i gładkie palce. Pierwszy wynik (77,7%, niezaliczony) zostaje.
+
+## Ruchy jak w SO-101 z opóźnieniem ramienia (RG) (zapisane 2026-12-27 05:37, przed sprawdzianem)
+Zastępuje zapowiedziany sprawdzian RD (ziarno 8300 niewykorzystane): RG jest bliżej prawdziwego ramienia, więc trudniejsze.
+- Kandydaci: sieci RG (chwyt 16 i 21 mm), małe i duże, z biegów do 27.12 ok. 06:30. Wybór jednej: największy odsetek T1 na 256 próbach roboczych (ziarno 970).
+- Sprawdzian: ziarno **8400**, raz, 512 prób po 10 s z bezruchu, twarde palce. T1 (nie wypadł i ≥1 obr/s w ostatnich 5 s) **≥80%**; bez położenia rysika najwyżej połowa T1. Raportuję też samo trzymanie i miękkie palce.
+- Jeśli na próbach roboczych żaden kandydat nie dojdzie do 75%, sprawdzianu nie robię i zapisuję „jeszcze nie gotowe”.
