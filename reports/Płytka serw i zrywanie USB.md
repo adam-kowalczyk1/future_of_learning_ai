@@ -4,6 +4,8 @@ Stan na 27.12.2026
 
 **Przyczyna nie jest jeszcze udowodniona, a opisu takiej samej usterki nie udało się znaleźć.** Pomiary zawężają ją jednak do zasilacza i jego podłączenia: USB zrywa się dopiero po włożeniu jego wtyczki do płytki, także gdy zasilacz jest wyłączony. Zostają dwa główne podejrzenia, na razie równorzędne: **zakłócenia z sieci wchodzące przewodem zasilacza** albo **zły styk lub naprężenie złącza na płytce**. Rozdzieli je darmowy test na kilka minut. Podeprzyj ramię i wyłącz zasilacz. Sprawdź, że USB nadal się zrywa. Potem **wyjmij cały zasilacz z listwy lub gniazdka, a jego wtyczkę zostaw w płytce**, nie ruszając przewodu. Licz zerwania przez 3 minuty. Jeśli ustaną, winna jest droga przez sieć i następnym krokiem jest inny zasilacz. Jeśli nie ustaną, sprawdź wtyczkę, przewód i płytkę. Do tego czasu nie uruchamiaj ruchu ramienia.
 
+> **Wynik testu 1, 27.12, 14:40:** zasilacz wpięty wszędzie: 72–76 zerwań na minutę (14:23–14:24). Po wyjęciu ze ściany, z wtyczką zostawioną w płytce: ostatnie zerwanie o 14:40:02, potem zero do 14:41:26. Wskazuje to na drogę przez sieć i zasilacz, a nie na luźny styk przy płytce. Spokój trwał na razie ok. 1,5 minuty, a powrót zrywania po ponownym wpięciu do sieci nie jest jeszcze sprawdzony.
+
 ## Zrywa się tylko z wtyczką zasilacza
 
 | Układ | Wynik pomiaru |
