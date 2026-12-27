@@ -40,7 +40,10 @@ class Swiat:
         wl = v[:, NA + 3:NA + 6]; do = e1 * wl[:, 1:2] - e2 * wl[:, 0:1]; sz = np.stack([0 * w, 0 * w + YS, YS * np.sin((q[:, 3] + q[:, 6]) / 2)], 1) + q[:, :3]; g = sz - q[:, RA:RA + 3]; a = (g * o).sum(1); return q, v, o, do, g, a, np.linalg.norm(g - np.clip(a, -HL, HL)[:, None] * o, axis=1)
 
     def obs(s):
-        q, v, o, do, g, a, odl = s.czytaj(); p = g - a[:, None] * o; f = [3, 4, 6, 7]; return np.concatenate([o, do / 10, p * 100, (a[:, None] - CEL_A) * 30, (q[:, f] - SR0[f]) * 4, v[:, f] / 5, (s.u[:, f] - SR0[f]) * 4, q[:, :2] * 100, s.u[:, :2] * 100], 1).astype(np.float32)
+        q, v, o, do, g, a, odl = s.czytaj(); p = g - a[:, None] * o; f = [3, 4, 6, 7]; O = np.concatenate([o, do / 10, p * 100, (a[:, None] - CEL_A) * 30, (q[:, f] - SR0[f]) * 4, v[:, f] / 5, (s.u[:, f] - SR0[f]) * 4, q[:, :2] * 100, s.u[:, :2] * 100], 1).astype(np.float32)
+        if s.war[0] == "R": O[:, [10, 18]] = np.stack([q[:, 2], s.u[:, 2]], 1) * 100; O[:, [14, 11, 15]] = v[:, [2, 0, 1]] * 3
+        # wyżej: w R* palec pierwszy stoi, więc w jego miejsca wchodzi wysokość i prędkość chwytaka; do 27.12 04:25 sieci R* tego nie widziały
+        return O
 
     def krok(s, akc):
         wl = akc  # koszt ruchu liczy się od tego, co dodaje duża sieć
@@ -49,7 +52,7 @@ class Swiat:
         Z, _ = s.ro.rollout([s.m[j] for j in s.idx], s.d, s.stan, U, nstep=POD, skip_checks=False); s.stan = Z[:, -1].copy(); s.t += 1; zle = ~np.isfinite(s.stan).all(1) | (np.abs(s.stan) > 1e3).any(1); s.stan[zle] = 0; s.stan[zle, 4 + RA] = 1
         q, v, o, do, g, a, odl = s.czytaj(); nach = np.degrees(np.arccos(np.clip(o[:, 2], -1, 1))); f = np.arctan2(o[:, 1], o[:, 0]); df = (f - s.kat + np.pi) % (2 * np.pi) - np.pi; s.kat = f; wst = np.clip((nach - 12) / 25, 0, 1) * np.clip((86 - nach) / 12, 0, 1); obr = df / 2 / np.pi * wst
         # nagroda rośnie już od małych kółek (sin² nachylenia); w biegach n_* poniżej 12° nie było nic i sieć tylko trzymała
-        upadl = zle | (odl > .028) | (np.abs(a) > .078); r = np.clip(df / 2 / np.pi / KROK, -2.5, 2.5) / 2 * np.minimum(np.sin(np.radians(np.minimum(nach, 90))) ** 2 / .4, 1) - .3 * np.clip((np.abs(a - CEL_A) - (.025 if s.war[0] == "R" else 0)) / .02, 0, 2) ** 2 - .02 * (wl ** 2).mean(1) - 4 * upadl; return r.astype(np.float32), upadl, dict(obr=obr, nach=nach, a=a)
+        upadl = zle | (odl > .028) | (np.abs(a) > .078); r = np.clip(df / 2 / np.pi / KROK, -2.5, 2.5) / 2 * np.minimum(np.sin(np.radians(np.minimum(nach, 90))) ** 2 / .4, 1) - .3 * np.clip((np.abs(a - CEL_A) - (.010 if s.war[0] == "R" else 0)) / .02, 0, 2) ** 2 - .02 * (wl ** 2).mean(1) - 4 * upadl; return r.astype(np.float32), upadl, dict(obr=obr, nach=nach, a=a)
 
 
 def ocena(akt, sw, sek=8):

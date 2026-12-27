@@ -10,4 +10,8 @@ def test_swiat():
     assert up.mean() < .1 and np.abs(obr).max() < 1.2, (up.mean(), np.abs(obr).max())
 
 
-if __name__ == "__main__": test_swiat(); print("ok")
+def test_wysokosc():
+    s = Swiat(8, 1, "RG", bank=8, watki=1); [s.krok(np.ones((8, 4))) for _ in range(10)]; q = s.czytaj()[0]; o = s.obs(); assert np.allclose(o[:, 10], q[:, 2] * 100, atol=1e-4) and o[:, 10].min() > .3  # sieć widzi wysokość chwytaka
+
+
+if __name__ == "__main__": test_swiat(); test_wysokosc(); print("ok")

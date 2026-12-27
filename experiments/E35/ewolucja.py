@@ -6,11 +6,11 @@ import nauczyciel_palce as N, numpy as np
 
 def cechy(sw):
     q, v, o, do, g, a, odl = sw.czytaj(); si = np.hypot(o[:, 0], o[:, 1]) + 1e-6; k = np.clip(si / .3, 0, 1); c, s = o[:, 0] / si * k, o[:, 1] / si * k; w = np.clip((o[:, 0] * do[:, 1] - o[:, 1] * do[:, 0]) / si ** 2, -25, 25) / 12
-    p = (g - a[:, None] * o) * 100; return np.stack([np.ones(sw.n), c, s, c * c - s * s, 2 * c * s, si - .8, (si - .8) * c, (si - .8) * s, (w - 1) * k, (w - 1) * c, (w - 1) * s, p[:, 0], p[:, 1], p[:, 2], (a - N.CEL_A) * 50], 1)
+    p = (g - a[:, None] * o) * 100; return np.stack([np.ones(sw.n), c, s, c * c - s * s, 2 * c * s, si - .8, (si - .8) * c, (si - .8) * s, (w - 1) * k, (w - 1) * c, (w - 1) * s, p[:, 0], p[:, 1], p[:, 2], (a - N.CEL_A) * 50, (a - N.CEL_A) * 25 * c, (a - N.CEL_A) * 25 * s, q[:, 2] * 50], 1)  # trzy ostatnie: ruch zależny od zsunięcia się rysika i wysokość chwytaka
 
 
-NF = 15
-def ruch(W, f): return np.clip(np.einsum("nij,nj->ni", W, f), -1, 1)  # W [n, stawy, cechy]
+NF = 18
+def ruch(W, f): return np.clip(np.einsum("nij,nj->ni", W, f[:, :W.shape[2]]), -1, 1)  # W [n, stawy, cechy]
 
 
 def start(war):
@@ -26,7 +26,7 @@ def przejazd(sw, W, T):
 
 def main():
     zi, minuty, ch, war = int(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3]), sys.argv[4]; N.CEL_A = ch / 1000; P, K = 200, 2; sw = N.Swiat(P * K, 40 + zi, war, bank=128, lot=1., watki=1); r = np.random.default_rng(zi)
-    mu = np.load(sys.argv[5]) if len(sys.argv) > 5 else start(war); sd = np.full(mu.shape, .12); sd[:, :3] = .2; sd *= .3 if len(sys.argv) > 5 else 1; TM = 500 if len(sys.argv) > 5 else 250; T = 150 if len(sys.argv) > 5 else 50; t0 = time.time(); g = 0; plik = f"logs/E35/ewo_{war}_{ch:.0f}_{zi}.npy"
+    mu = np.load(sys.argv[5]) if len(sys.argv) > 5 else start(war); mu = np.pad(mu, ((0, 0), (0, NF - mu.shape[1]))); sd = np.full(mu.shape, .12); sd[:, :3] = .2; sd *= .3 if len(sys.argv) > 5 else 1; TM = 500 if len(sys.argv) > 5 else 250; T = 150 if len(sys.argv) > 5 else 50; t0 = time.time(); g = 0; plik = f"logs/E35/ewo_{war}_{ch:.0f}_{zi}.npy"
     while time.time() - t0 < minuty * 60:
         W = mu + sd * r.normal(size=(P, *mu.shape)); W[0] = mu; ob, cz, ma = (x.reshape(K, P).mean(0) for x in przejazd(sw, np.tile(W, (K, 1, 1)), T)); w = ob + .5 * cz + .5 * ma * cz; e = np.argsort(-w)[:25]; mu = .3 * mu + .7 * W[e].mean(0); sd = .3 * sd + .7 * W[e].std(0) + .006; g += 1
         if g % 10 == 1: print(f"{war}{ch:.0f}/{zi} {(time.time() - t0) / 60:.1f} min pok. {g}, próba {T * N.KROK:.0f} s: czołówka {ob[e].mean():.2f} obr, trzyma {cz[e].mean():.2f} | wszystkie {ob.mean():.2f} obr, {cz.mean():.2f}", flush=True); np.save(plik, mu)
