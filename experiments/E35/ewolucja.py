@@ -15,7 +15,7 @@ def ruch(W, f): return np.clip(np.einsum("nij,nj->ni", W, f), -1, 1)  # W [n, st
 
 def start(war):
     M = np.zeros((4, NF)); M[0, 1], M[2, 1] = .32, -.32; M[1, 0], M[3, 0] = -.12, .12; M[1, 2], M[3, 2] = .25, -.25  # palce okrążają rysik w przeciwfazie (geometria z palce.py)
-    D = np.zeros((2, NF)); D[0, 2], D[1, 1] = .4, -.4; return np.vstack([D, M])[[{0: 0, 1: 1, 3: 2, 4: 3, 6: 4, 7: 5}[j] for j in N.STER[war]]]  # dłoń wyprzedza rysik o ćwierć obrotu, jak przy hula-hoop
+    D = np.zeros((3, NF)); D[0, 2], D[1, 1] = .4, -.4; return np.vstack([D, M])[[{0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 6: 5, 7: 6}[j] for j in N.STER[war]]]  # dłoń wyprzedza rysik o ćwierć obrotu, jak przy hula-hoop
 
 
 def przejazd(sw, W, T):

@@ -8,7 +8,8 @@ from mujoco import rollout
 from palce import DT, HL, NA, RA, YS, model
 
 URZ = "mps" if torch.backends.mps.is_available() else "cpu"; KROK = .02; POD = round(KROK / DT); VMAX = 3.5 * KROK  # rad na krok: ok. 200°/s, tyle co silnik SO-101 w modelu
-STER = {"A": [3, 4, 6, 7], "C": [6, 7], "J": [6], "H": [0, 1, 3, 4, 6, 7], "HC": [0, 1, 6, 7], "HJ": [0, 1, 6]}  # H…: dłoń przesuwa się w poziomie do 10 mm, bez obracania
+STER = {"A": [3, 4, 6, 7], "C": [6, 7], "J": [6], "H": [0, 1, 3, 4, 6, 7], "HC": [0, 1, 6, 7], "HJ": [0, 1, 6], "R": [0, 1, 2, 7], "RD": [0, 1, 2, 7]}  # R, RD: jak SO-101: jedna szczęka stoi, druga tylko otwiera/zamyka, ramię przesuwa chwytak do 10 (RD: 25) mm bez obracania
+# H…: dłoń przesuwa się w poziomie do 10 mm, bez obracania
 CEL_A = .021  # chwyt 21 mm nad środkiem (38:62 jak na filmie użytkownika); biegi n_* miały 35 mm
 SR0 = np.zeros(NA); SR0[4], SR0[7] = -.07, .07; ZAK = np.zeros(NA); ZAK[[3, 6]] = .45; ZAK[[4, 7]] = .16; ZAK[:3] = .01; VM = np.r_[[.3 * KROK] * 3, [VMAX] * 6]; N_OBS = 3 + 3 + 3 + 1 + 4 + 4 + 4 + 4
 
@@ -43,7 +44,7 @@ class Swiat:
     def krok(s, akc):
         wl = akc  # koszt ruchu liczy się od tego, co dodaje duża sieć
         if s.W is not None: import ewolucja as E; akc = np.clip(E.ruch(np.broadcast_to(s.W, (s.n, *s.W.shape)), E.cechy(s)) + .7 * akc, -1, 1)  # mała sieć z ewolucji + poprawka dużej
-        c = np.tile(SR0, (s.n, 1)); c[:, s.ster] += akc * ZAK[s.ster]; st0 = s.u.copy(); s.u += np.clip(c - s.u, -VM, VM); U = st0[:, None] + (s.u - st0)[:, None] * ((np.arange(POD) + 1) / POD)[None, :, None]
+        c = np.tile(SR0, (s.n, 1)); c[:, s.ster] += akc * ZAK[s.ster] * np.where((s.war == "RD") & (np.array(s.ster) < 3), 2.5, 1); st0 = s.u.copy(); s.u += np.clip(c - s.u, -VM, VM); U = st0[:, None] + (s.u - st0)[:, None] * ((np.arange(POD) + 1) / POD)[None, :, None]
         Z, _ = s.ro.rollout([s.m[j] for j in s.idx], s.d, s.stan, U, nstep=POD, skip_checks=False); s.stan = Z[:, -1].copy(); s.t += 1; zle = ~np.isfinite(s.stan).all(1) | (np.abs(s.stan) > 1e3).any(1); s.stan[zle] = 0; s.stan[zle, 4 + RA] = 1
         q, v, o, do, g, a, odl = s.czytaj(); nach = np.degrees(np.arccos(np.clip(o[:, 2], -1, 1))); f = np.arctan2(o[:, 1], o[:, 0]); df = (f - s.kat + np.pi) % (2 * np.pi) - np.pi; s.kat = f; wst = np.clip((nach - 12) / 25, 0, 1) * np.clip((86 - nach) / 12, 0, 1); obr = df / 2 / np.pi * wst
         # nagroda rośnie już od małych kółek (sin² nachylenia); w biegach n_* poniżej 12° nie było nic i sieć tylko trzymała
