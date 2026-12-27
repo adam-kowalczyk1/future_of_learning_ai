@@ -22,14 +22,14 @@ def do_sieci(kl):
 class Kamera:
     """Tylko D415, znaleziona po nazwie (nigdy kamera MacBooka). Trzyma najnowszą klatkę i jej wiek."""
     def __init__(s, film=None):
-        s.kl, s.t, s.koniec, s.film = None, 0, False, film; prob = [None]
+        s.kl, s.t, s.film = None, 0, film; prob = [None]
         if not film:
             w = subprocess.run([FF, "-hide_banner", "-f", "avfoundation", "-list_devices", "true", "-i", ""], capture_output=True, text=True).stderr.split("audio devices")[0]; k = re.findall(r"\[(\d+)\] (.*realsense.*rgb.*)", w, re.I)
             if not k: sys.exit("Nie widzę D415. Podłącz jej kabel USB i spróbuj jeszcze raz.")
             prob = [("1280x720", f, k[0][0]) for f in (30, 15, 10, 6)]
         for p in prob:
             we = ["-re", "-i", film] if film else ["-f", "avfoundation", "-framerate", str(p[1]), "-video_size", p[0], "-i", f"{p[2]}:none"]
-            s.p = subprocess.Popen([FF, "-hide_banner", "-loglevel", "error", *we, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, bufsize=10 ** 7); threading.Thread(target=s._czytaj, args=(s.p,), daemon=True).start(); t = time.time()
+            s.p = subprocess.Popen([FF, "-nostdin", "-hide_banner", "-loglevel", "error", *we, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE, stderr=open("logs/E34/ramie/kamera.txt", "a"), bufsize=10 ** 7); threading.Thread(target=s._czytaj, args=(s.p,), daemon=True).start(); t = time.time()
             while s.kl is None and time.time() - t < 6 and s.p.poll() is None: time.sleep(.05)
             if s.kl is not None: time.sleep(1); return  # pierwsza sekunda bywa ciemna: kamera ustawia jasność
             s.p.kill()
@@ -37,7 +37,9 @@ class Kamera:
 
     def _czytaj(s, p):
         while len(b := p.stdout.read(BW * BH * 3)) == BW * BH * 3: s.kl, s.t = np.frombuffer(b, np.uint8).reshape(BH, BW, 3), time.time()
-        s.koniec = True
+
+    @property
+    def koniec(s): return s.p.poll() is not None  # tylko bieżący ffmpeg; nieudana próba z inną liczbą klatek się nie liczy
 
 
 class Siec:
@@ -66,7 +68,7 @@ def test():
 def main():
     A = sys.argv; port = A[A.index("--port") + 1] if "--port" in A else None; film = A[A.index("--film") + 1] if "--film" in A else None; bus = None
     if port: import magistrala as M; bus, kal = M.otworz_odczyt(port), M.Kalibracja(); C = M.Czytnik(bus)
-    print("Wczytuję sieć..."); s = Siec(); kam = Kamera(film); k = Path("logs/E34/ramie"); k.mkdir(parents=True, exist_ok=True); n = k / time.strftime("%m%d_%H%M%S"); wy = cv2.VideoWriter(f"{n}.mp4", cv2.VideoWriter_fourcc(*"avc1"), 10, (960, 700)); zap = open(f"{n}.jsonl", "w"); okno = "bez_okna" not in A; T = time.time(); zly = 0
+    print("Wczytuję sieć..."); k = Path("logs/E34/ramie"); k.mkdir(parents=True, exist_ok=True); s = Siec(); kam = Kamera(film); n = k / time.strftime("%m%d_%H%M%S"); wy = cv2.VideoWriter(f"{n}.mp4", cv2.VideoWriter_fourcc(*"avc1"), 10, (960, 700)); zap = open(f"{n}.jsonl", "w"); okno = "bez_okna" not in A; T = time.time(); zly = 0
     print("Silniki są wyłączone i takie zostaną. Klawisz q kończy, r czyści pamięć sieci.")
     try:
         while not kam.koniec:
@@ -93,7 +95,9 @@ def main():
     finally:
         kam.p.kill(); wy.release(); zap.close()
         if bus: bus.ser.close()
-    L = [json.loads(x) for x in open(f"{n}.jsonl")]; print(f"Zapis: {n}.mp4, {len(L)} decyzji, rysik widziany w {np.mean([x['widzi'] > .5 for x in L]):.0%}, liczenie {np.median([x['licz_ms'] for x in L]):.0f} ms, złe odczyty {zly}")
+    L = [json.loads(x) for x in open(f"{n}.jsonl")]
+    if not L: sys.exit("Kamera nie dała ani jednego obrazu do sieci. Powód: logs/E34/ramie/kamera.txt")
+    print(f"Zapis: {n}.mp4, {len(L)} decyzji, rysik widziany w {np.mean([x['widzi'] > .5 for x in L]):.0%}, liczenie {np.median([x['licz_ms'] for x in L]):.0f} ms, złe odczyty {zly}")
 
 
 if __name__ == "__main__": test() if "--test" in sys.argv else main()
