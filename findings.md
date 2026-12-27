@@ -4721,4 +4721,4 @@ Wersja na 8 robotach została w `logs/E28/w5c/etap5_8robotow/`.
 - **Ruchy jak w SO-101 z opóźnieniem ok. 70 ms (RG):** najlepsza sieć 45,3% [39,2; 51,4] na próbach roboczych, poniżej 75% wymaganych do sprawdzianu; sprawdzianu nie zrobiono.
 - **Mechanizm:** rysik zsuwa się w dół przez szczęki. Nauczyciel podciąga go z powrotem przy zsunięciu 25–35 mm, sieci RG nie podciągają prawie nigdy (stałe ok. 3–5,5 mm/s).
 - **Prędkości:** powtórzenie ruchu bez opóźnienia (RD) wymaga w stawach w szczytach ok. 200°/s (sama geometria); obecny limit bezpieczeństwa to 10°/s.
-- **[HYPOTHESIS]** Podciąganie jedną ruchomą szczęką jest możliwe przez ściskanie przy ruchu w górę i luzowanie przy ruchu w dół. W trakcie sprawdzania.
+- **Podciąganie jedną ruchomą szczęką (ściśnij i unieś, poluzuj i opuść): nie udało się w 4 biegach** z nagrodą lub karą wprost za to (07:10). Zsuwanie nadal ok. 2–5 mm/s, podciągań 0–5%; warunek sprawdzianu 14–30% (duże sieci) i 23–34% (małe). To wynik negatywny dla tych biegów, nie dowód, że się nie da.
