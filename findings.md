@@ -4701,3 +4701,24 @@ Wersja na 8 robotach została w `logs/E28/w5c/etap5_8robotow/`.
 - **H3 POTWIERDZONE:** doszlifowanie modelu ciała na własnych widzianych pozach: iloraz 0,64 [0,48; 0,83].
 - **Po fakcie, opisowo:** największe błędy w światach z nową kombinacją zmian (ok. 52–55 px) i poza kadrem (82 px); z BootsTAPIR ok. 30 px (31 póz) i bez zysku z doszlifowania.
 - Wpływu na liczbę trafień nie badano.
+
+## 1zz-R. E34: SO-101 z jedną kamerą D415 łapie w symulacji podany rysik; drugi sprawdzian zaliczony (2026-12-27 06:25, zegar systemowy)
+
+`[VERIFIED]` Kryteria przed wynikiem (`6d003639`), ziarno 6100, po 1000 prób, odsetki przeliczone drugi raz z plików npz. Źródła: `logs/E34/d415_r2/`, `experiments/E34/E34_KRYTERIA_2.md`, `E34_RAPORT.md`. Jedno ziarno nauki, tylko symulacja.
+
+- **S2 ZALICZONY:** 85,5% [83,3; 87,7], próg 80%. **S3 ZALICZONY** (trudniejsze warunki): 80,4% [77,9; 82,9], próg 60%. Bez obrazu 0,0%; przy limicie 20°/s 83,0%.
+- **Pierwszy sprawdzian zostaje NIEZALICZONY:** 64,3% i 58,2% (ziarno 6000). Wcześniejsza wersja z dwiema kamerami też nie doszła do progu (75,8% przy 80%).
+- **Diagnoza przed poprawką (ziarno robocze 7101):** nauczyciel znający stan 94,8%, uczeń z obrazu 58,0%, więc zawodziło widzenie. Zmieniono naraz trzy rzeczy, nie wiadomo, która pomogła.
+- **Błędy S2:** 6,5% upuszczeń, 5,8% uderzeń w dłoń (S3: 8,8%), 2,2% innych.
+- **Granica:** nie sprawdzono na prawdziwym ramieniu; brakuje m.in. przejściówki enkoderów i obrazu oraz potwierdzenia masy kamery.
+
+## 1zz-S. E35: dwa palce kręcą rysikiem w symulacji; ruchy możliwe dla SO-101 na razie tylko odwlekają zsunięcie (2026-12-27 06:25, zegar systemowy)
+
+`[VERIFIED]` Kryteria przed sprawdzianami (`ce226dd6`, `54925b1d`, `15b3ed36`). Źródła: `logs/E35/`, `experiments/E35/E35_KRYTERIA.md`, `E35_PROJEKT.md`. Jedno ziarno nauki, stan rysika znany z symulatora, palce to walce, bez ramienia i bez kamery.
+
+- **Nauczyciel z dwoma ruchomymi palcami:** pierwszy sprawdzian NIEZALICZONY (77,7%, próg 80%, ziarno 8100), po dalszej nauce z dłuższym horyzontem drugi ZALICZONY (85,9% [82,9; 88,9], ziarno 8200); ok. 1,75 obr/s, bez położenia rysika 0,0%.
+- **Warunek:** twarde, gładkie palce. Z miękkimi 0,0%. Tarcie prawdziwych szczęk niezmierzone.
+- **Ruchy jak w SO-101 z opóźnieniem ok. 70 ms (RG):** najlepsza sieć 45,3% [39,2; 51,4] na próbach roboczych, poniżej 75% wymaganych do sprawdzianu; sprawdzianu nie zrobiono.
+- **Mechanizm:** rysik zsuwa się w dół przez szczęki. Nauczyciel podciąga go z powrotem przy zsunięciu 25–35 mm, sieci RG nie podciągają prawie nigdy (stałe ok. 3–5,5 mm/s).
+- **Prędkości:** powtórzenie ruchu bez opóźnienia (RD) wymaga w stawach w szczytach ok. 200°/s (sama geometria); obecny limit bezpieczeństwa to 10°/s.
+- **[HYPOTHESIS]** Podciąganie jedną ruchomą szczęką jest możliwe przez ściskanie przy ruchu w górę i luzowanie przy ruchu w dół. W trakcie sprawdzania.

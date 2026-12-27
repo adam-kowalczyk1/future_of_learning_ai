@@ -3034,3 +3034,7 @@ Protokół, warianty i kryteria J1–J3, M1–M9, W1–W3: `experiments/E31/E31_
 Tylko zapisy E31, bez symulatora. Kryteria H1–H3: `experiments/E33/E33_PREREGISTRATION.md`; kod: `experiments/E33/FROZEN.sha256`.
 
 **Dopisek do E33 (wynik, 2026-12-24 20:19, zegar systemowy).** H1 NIEROZSTRZYGNIĘTE, H2 i H3 POTWIERDZONE. Po wyniku dodane, tylko opisowo: `diagnoza.py`, `uczciwe_c.py`, `uczciwe_h2.py` (w H2 uczeń C nie znał enkoderów po ruchu). Szczegóły: findings 1zz-Q.
+
+## Iteracje 139 i 140 — E34 i E35 (wpis porządkowy, 2026-12-27 06:25, po wynikach)
+
+Kryteria zapisano przed sprawdzianami w osobnych plikach: `experiments/E34/E34_KRYTERIA_2.md` (`6d003639`) i `experiments/E35/E35_KRYTERIA.md` (`ce226dd6`, `54925b1d`, `15b3ed36`); tu wpisane dopiero teraz. E34 drugi sprawdzian: S2 i S3 zaliczone. E35 nauczyciel: pierwszy niezaliczony, drugi zaliczony; sprawdzian ruchów SO-101 (ziarno 8400) nie odbył się. Szczegóły: findings 1zz-R, 1zz-S.
