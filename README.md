@@ -1,5 +1,7 @@
 # future_of_learning_ai
 
+[English version](README_EN.md)
+
 Autonomiczna pętla badawcza: jak trenować **od zera** modele językowe i sterowanie robotów taniej — mniej obliczeń i pamięci, mniej energii, mniej danych, przy lepszej jakości. Każda hipoteza ma kryteria zapisane w gicie przed pomiarem, zamrożony ewaluator, kontrolę negatywną i dokładnie jeden werdykt.
 
 Stan na 2026-12-03: 87 zakończonych iteracji; wiersze werdyktów w `results.tsv`: 46 potwierdzonych, 23 odrzucone, 19 nierozstrzygniętych (iteracje z kilkoma hipotezami mają kilka wierszy; wiele potwierdzeń to pomiary kontrolne rzeczy znanych). Iteracja 88 została przerwana przez uśpienie i restart laptopa, bez werdyktu. Do tej pory wszystko liczone na Apple M1 Max (32 GB); od tego miejsca praca przenosi się na serwer.
